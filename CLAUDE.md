@@ -1,13 +1,14 @@
 # MathsWins — CLAUDE.md
 
 ## Identity
-Platform: Academy (9 courses), Tools (28 calculators), Games (7), Everyday Maths (6 courses), Learn (articles). Separate from MaffsGames (schools site, zero crossover).
+Platform: Academy (11 courses), Tools (28), Games (7), Everyday Maths (6), Learn (7 articles). Separate from MaffsGames (schools site, zero crossover).
 - **Site:** mathswins.co.uk (GitHub Pages) | **Repo:** OrthogonalMaffs/MathsWins
 - **Contact:** contact@mathswins.co.uk
 - **Standalone and Stripe-only as of Dec 2026.** The QF dApp, contracts and backend are archived at git tag `archive/qf-final`.
+- PROJECT.md is the decisions source of truth; CLAUDE.md must not contradict it.
 
 ## Reference Files (read on demand)
-- `.claude/rules/` — academy courses, tools list, parents guides, games roster, payment config, auth flow, directory structure
+- `.claude/rules/` — academy courses, tools list, games roster, payment config, auth flow, directory structure
 - `docs/stripe-payments.md` — Stripe Payment Links, access keys, upgrade credit, pricing.js rule
 
 ## Tech Stack
@@ -17,9 +18,8 @@ Platform: Academy (9 courses), Tools (28 calculators), Games (7), Everyday Maths
 - Google Identity Services for sign-in, GA4 consent mode (`G-7GTLYCZMXN`)
 
 ## Business Model
-- **Premium:** Annual £99.99 / Lifetime £149.99 (9 core academy courses)
-- **Standalone:** Options Maths, Crypto Trading (NOT in Premium)
-- **Free:** Games, Everyday Maths, Tools, Parents, Module 1 of all courses
+- **Premium:** Annual £99.99 / Lifetime £149.99, includes all 11 courses including Options and Crypto Trading
+- **Free:** Games, Everyday Maths, Tools, Module 1 of all courses
 - **Upgrade credit:** spend toward individual courses credited against Premium
 
 ## Theme
@@ -28,7 +28,7 @@ Platform: Academy (9 courses), Tools (28 calculators), Games (7), Everyday Maths
 - `.mb` math box | `.pln` plain English | `.pt` practical tip | `.dg` danger warning
 
 ## Relationship to Other Projects
-- **maffsgames.co.uk** — sister site, schools-only. Shares 5 games. Zero branding crossover.
+- **maffsgames.co.uk** — sister site, schools-only. No content shared with MaffsGames; only link is the About credibility line. Zero branding crossover.
 
 ## Safety
 - No wallet connection code without explicit approval

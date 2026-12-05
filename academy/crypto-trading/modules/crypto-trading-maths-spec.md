@@ -128,7 +128,6 @@ Solana: Scalable + Relatively Secure, less decentralised
   Block time: ~0.4 seconds
   ~2,000 validators (vs Ethereum's ~900,000+)
 
-QF Network: Scalable + Secure, smaller validator set
   Block time: ~0.1 seconds
   Near-zero gas
   PolkaVM runtime

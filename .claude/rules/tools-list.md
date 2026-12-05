@@ -1,30 +1,5 @@
 # Tools (28 Free Calculators)
-| # | Title | Tier | Status |
-|---|-------|------|--------|
-| 1 | What Options Actually Are | Free | LIVE |
-| 2 | Probability & Expected Value | Basic | Content received, not yet integrated |
-| 3 | The Binomial Model | Basic | Content received, not yet integrated |
-| 4 | Black-Scholes | Basic | Content received, not yet integrated |
-| 5 | Delta | Basic | Content received, not yet integrated |
-| 6 | The Greeks | Basic | Content received, not yet integrated |
-| 7 | Implied Volatility | TBC | Not yet written |
-| 8 | Multi-leg Strategies | TBC | Not yet written |
-| 9 | TBA | TBC | Not yet written |
-| 10 | Real-world Scenarios | TBC | Not yet written |
 
-### Course accent colours
-| Course | Accent |
-|--------|--------|
-| Blackjack | Gold #d4a847 |
-| Poker | Green #2dd4a0 |
-| Roulette | Red #ef5350 |
-| Sports Betting | Blue #2563eb |
-| Craps | Gold #d4a847 |
-| Slots | Magenta #e040fb |
-| Lottery | Yellow #facc15 |
-| Baccarat | Dark Gold #b8860b |
-| Trading | Emerald #10b981 |
-| Options | Cyan #06b6d4 |
 
 ## Everyday Maths (Free — 3rd pillar, 6 courses, all live)
 Free courses teaching the mathematics behind everyday financial decisions. No gating, no payment — free forever. Accent colour: Sky Blue #0ea5e9.
@@ -44,7 +19,6 @@ Tools hub at `/tools/` with filter pills: All, Most Popular, Self-Employment, Ho
 
 Every tool has: FAQ schema, WebApplication schema, full SEO, cookie consent, educational content.
 12 tools have GOV.UK links for direct access to apply/check entitlements.
-BMC link: buymeacoffee.com/maffsgames (shared with MaffsGames).
 
 ### Most Popular
 | Tool | Slug | Key features |
@@ -102,4 +76,3 @@ BMC link: buymeacoffee.com/maffsgames (shared with MaffsGames).
 | Impermanent Loss Calculator | `tools/impermanent-loss` | IL calculation, fee break-even, hold vs LP |
 | Crypto Liquidation Calculator | `tools/crypto-liquidation` | Liquidation price, margin of safety |
 
-## Parents Section (20 Guides — built 23 March 2026)

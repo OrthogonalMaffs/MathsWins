@@ -15,20 +15,20 @@
 ---
 
 ## Origin Story
-MathsWins started as the crypto/commercial half of the MaffsGames project. MaffsGames began as a single platform combining free schools games with QF Network crypto games and a gambling mathematics academy. In March 2025 we separated the two concerns:
+MathsWins started as the commercial half of the MaffsGames project, which began as a single platform mixing free schools games with commercial content. The two were split into separate sites.
 
 - **maffsgames.co.uk** — schools only. Free curriculum-aligned maths games for UK classrooms. No crypto, no gambling content. Repo: `OrthogonalMaffs/maffsgames`
-- **mathswins.co.uk** — this repo. QF original games + Maths Always Wins academy. Crypto-integrated but NOT crypto-exclusive. Repo: `OrthogonalMaffs/MathsWins`
+- **mathswins.co.uk** — this repo. Free maths games + Maths Always Wins academy + Everyday Maths + Tools. Stripe only. Repo: `OrthogonalMaffs/MathsWins`
 
 The separation was a clean migration — games were moved (not rebuilt), git history for the originals lives in the maffsgames repo. The two brands must have zero crossover — separate domains, separate email, separate branding.
 
 ## What MathsWins Is
 A platform with four pillars:
 
-### 1. Games — Free skill-based maths games (13, all live)
-Pure logic, reasoning, and number sense. No luck, no gambling. These are the "QF originals" — games built for the QF Network community but enjoyable by anyone.
+### 1. Games — Free skill-based maths games (7, all live)
+Pure logic, reasoning, and number sense. No luck, no gambling.
 
-### 2. Academy — "Maths Always Wins" courses (9 core + 2 standalone, Premium £149.99 lifetime)
+### 2. Academy — "Maths Always Wins" courses (11 courses, all in Premium £149.99 lifetime)
 Educational deep-dives into the mathematics behind games of chance, betting, and trading. Not gambling tools — mathematical education. The thesis: understand the maths BEFORE you play.
 
 ### 3. Everyday Maths — Free financial literacy courses (6 courses, all live)
@@ -41,14 +41,13 @@ Focused single-purpose tools. Finance, self-employment, property, family, lifest
 SEO-focused articles explaining mathematical concepts. Hub at `/learn/` with CollectionPage schema.
 
 ## Business Model
-**Dual payment — card or QF tokens:**
-- Stripe (card) — full price, accessible to anyone without crypto
-- QF tokens — discounted via badge tier system + 10% burn
+**Stripe only (card):**
+- Stripe Payment Links, GBP
 
 **Stripe payment integration (Phase 1 — LIVE):**
 - 10 products, 19 prices, 18 Payment Links created
 - localStorage-based access: `mw_access_SLUG` per course, `mw_access_all` for All Access
-- Buy buttons on all 9 academy course pages + Academy hub
+- Buy buttons on all 11 academy course pages + Academy hub
 - Redirect URL pattern: `?session_id={CHECKOUT_SESSION_ID}` (deferred — not yet set in Stripe dashboard)
 - Phase 1 is client-side only — any payment unlocks all content for that course
 - **Purchases gated behind Google login** — buy buttons replaced with "Sign in to purchase" when not logged in

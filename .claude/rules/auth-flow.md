@@ -37,11 +37,11 @@
 4. Frontend sets localStorage flags (`mw_access_SLUG`, `mw_premium`, etc.) → page reloads
 5. If user owns the course: buy section hidden, locked modules unlocked
 6. If user doesn't own: buy section shows Stripe Payment Link buttons
-7. After Stripe purchase: `?session_id=` redirect sets localStorage, `mwAuth.refreshPurchases()` syncs to server
+7. After Stripe purchase: on a `?session_id=` return, `mw-auth.js` strips it from the URL; signed in, it calls `refreshPurchases()` (flags from the Worker's verified data) and reloads; signed out, it shows a "Payment received, sign in" notice. The URL never sets an access flag.
 
 ## SEO (Updated 28 March 2026)
-- Sitemap: 90+ URLs (`sitemap.xml`)
-- All 90+ pages have: title, meta description, canonical, OG tags, twitter:card
+- Sitemap: 67 URLs (`sitemap.xml`)
+- All pages have: title, meta description, canonical, OG tags, twitter:card
 - All 28 tools have: FAQPage schema, WebApplication schema
 - Learn hub and articles indexed and in sitemap (previously /learn/ was noindex, fixed 28 March)
 - Homepage cards converted from onclick divs to semantic `<a>` tags (40 cards, 28 March)
@@ -53,15 +53,11 @@
 GA4 (`G-7GTLYCZMXN`) with **cookie consent banner** on all pages — **separate property from maffsgames.co.uk** (zero crossover). Consent mode defaults to denied; upgrades to granted when user accepts. Cookie consent persisted in localStorage (`mw_cookies`). Collects full session data when accepted, modelled data when declined.
 
 ## Relationship to Other Projects
-- **maffsgames.co.uk** — sister site, schools-only. Shares 5 games. Different repo, different branding, different audience. Zero crossover in branding or contact details.
-- **QF Network** — the blockchain. MathsWins is a dApp on QF Network. Payments in QF tokens (with card alternative).
-- **Project 52F** — broader QF ecosystem. MathsWins games feed into project52f.uk.
-- **Diamond Lock** — separate QF project (token locking/vesting). No direct relationship.
+- **maffsgames.co.uk** — sister site, schools-only. No content shared with MaffsGames; only link is the About credibility line. Different repo, different branding, different audience. Zero crossover in branding or contact details.
 
 ## Tech Stack
 - Single-file HTML games and courses (no build step, no framework)
 - KaTeX CDN for math rendering where needed
-- Foundry for smart contracts
 - GitHub Pages for hosting
 - Stripe for card payments (Phase 1 live — Payment Links + localStorage)
 - Cloudflare Workers + KV for auth and access restoration
