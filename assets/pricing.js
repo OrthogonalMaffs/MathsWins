@@ -1,41 +1,120 @@
-/* MathsWins prices: the single source of truth (GBP).
- * Any element with data-price="<key>" gets its text filled from this table.
- * Keys: annual, lifetime, course-min, or a course key from `courses`.
- * auth/mw-auth.js reads annual/lifetime from window.MW_PRICES.
- * Load this before auth/mw-auth.js. */
+/* MathsWins prices and courses: the single source of truth (GBP).
+ *
+ * - Any element with data-price="<key>" gets its text filled from this table.
+ *   Keys: annual, lifetime, course-min, <slug> (card label: "From £x" or "£x"),
+ *   or <slug>.<tier> (one tier's price, e.g. "poker.pro").
+ * - The homepage Academy grid is built from `courses` (see index.html).
+ * - auth/mw-auth.js reads annual/lifetime from window.MW_PRICES.
+ * Load this before auth/mw-auth.js, so prices are filled in before mw-auth
+ * saves a copy of a gated buy section.
+ *
+ * Every price here must match its Stripe payment link (checked 5 Dec 2026).
+ * The JSON-LD "offers" blocks in the course pages' <head> still carry the
+ * entry price for crawlers and must be kept in step by hand. */
 (function () {
   var P = {
     annual: 99.99,
     lifetime: 149.99,
-    courses: {
-      'blackjack':      { gbp: 6.99, from: true },
-      'poker':          { gbp: 6.99, from: true },
-      'sports-betting': { gbp: 6.99, from: true },
-      'trading':        { gbp: 6.99, from: true },
-      'roulette':       { gbp: 3.99 },
-      'craps':          { gbp: 3.99 },
-      'slots':          { gbp: 1.99 },
-      'lottery':        { gbp: 1.99 },
-      'baccarat':       { gbp: 1.99 },
-      'crypto-trading': { gbp: 9.99, from: true },
-      'options':        { gbp: 9.99, from: true }
+    courses: [
+    {
+      slug: 'blackjack', name: "BLACKJACK ACADEMY", accent: 'var(--gold)', modules: 11,
+      tiers: { basic: 6.99, advanced: 12.99, master: 17.99 },
+      desc: "Basic strategy, splitting, insurance maths, card counting theory, 10,000-hand simulations, session replay with EV analysis. Every decision has a mathematically correct answer — learn them all.",
+      stats: [{ num: "78+", label: "Scenarios" }, { num: "−0.5%", label: "Optimal edge", color: "var(--gold)" }, { num: "5", label: "Interactive tools" }]
+    },
+    {
+      slug: 'poker', name: "POKER SCHOOL", accent: 'var(--green)', modules: 20,
+      tiers: { basic: 6.99, advanced: 12.99, master: 17.99, pro: 24.99 },
+      desc: "Pot odds, equity vs range, GTO fundamentals, ICM tournament theory. The only casino game where the house doesn't have an edge — your opponents do.",
+      stats: [{ num: "75+", label: "Scenarios" }, { num: "+5 BB/hr", label: "Winning rate", color: "var(--green)" }, { num: "10", label: "Tutorials" }]
+    },
+    {
+      slug: 'sports-betting', name: "SPORTS BETTING MATHS", accent: 'var(--blue)', modules: 16,
+      tiers: { basic: 6.99, advanced: 12.99, master: 17.99 },
+      desc: "How odds work, implied probability, overround calculation, value betting, why accumulators are terrible, bankroll management. The maths every bettor should know.",
+      stats: [{ num: "95%", label: "Of bettors lose" }, { num: "5-20%", label: "Bookie margin", color: "var(--blue)" }, { num: "2", label: "Live calculators" }]
+    },
+    {
+      slug: 'roulette', name: "ROULETTE REALITY CHECK", accent: 'var(--red)', modules: 5,
+      tiers: { full: 3.99 },
+      desc: "Every system fails. We prove it with 100,000-spin simulations. Martingale, Fibonacci, D'Alembert — all demolished with pure mathematics.",
+      stats: [{ num: "2.70%", label: "House edge", color: "var(--red)" }, { num: "0", label: "Systems that work" }, { num: "100k", label: "Simulated spins" }]
+    },
+    {
+      slug: 'craps', name: "CRAPS DECODED", accent: 'var(--gold)', modules: 5,
+      tiers: { full: 3.99 },
+      desc: "The most intimidating game in the casino has the best AND worst bets, inches apart. The odds bet has 0% house edge — the only fair bet in any casino.",
+      stats: [{ num: "0%", label: "Odds bet edge", color: "var(--green)" }, { num: "16.67%", label: "\"Any 7\" edge", color: "var(--red)" }, { num: "36", label: "Dice outcomes" }]
+    },
+    {
+      slug: 'slots', name: "SLOTS: THE UGLY TRUTH", accent: '#e040fb', modules: 7,
+      tiers: { full: 1.99 },
+      desc: "RTP doesn't mean what you think. Near misses are programmed. Bonus features are priced in. We run 1,000 spins live and watch the maths do its thing.",
+      stats: [{ num: "2-15%", label: "House edge", color: "#e040fb" }, { num: "0", label: "Strategies" }, { num: "1k", label: "Live sim spins" }]
+    },
+    {
+      slug: 'lottery', name: "LOTTERY MATHS", accent: '#facc15', modules: 5,
+      tiers: { full: 1.99 },
+      desc: "6 from 59. The combinatorics, the expected value of a ticket, why \"lucky numbers\" are nonsense, and what £2/week actually costs you over a lifetime.",
+      stats: [{ num: "1 in 45m", label: "Jackpot odds", color: "#facc15" }, { num: "−53%", label: "Expected return", color: "var(--red)" }, { num: "£5,200", label: "Lifetime cost" }]
+    },
+    {
+      slug: 'baccarat', name: "BACCARAT BREAKDOWN", accent: '#b8860b', modules: 4,
+      tiers: { full: 1.99 },
+      desc: "The game with no decisions to make — and the casino still wins. Player, Banker, Tie: the full probability breakdown. Why the scorecard is a trap.",
+      stats: [{ num: "1.06%", label: "Banker edge", color: "#b8860b" }, { num: "14.36%", label: "Tie edge", color: "var(--red)" }, { num: "0", label: "Decisions" }]
+    },
+    {
+      slug: 'trading', name: "TRADING MATHS", accent: '#10b981', modules: 6,
+      tiers: { basic: 6.99, advanced: 12.99 },
+      desc: "Why most traders lose, risk/reward ratios, position sizing, Kelly criterion, survivorship bias, and the variance that kills accounts. The maths behind the charts.",
+      stats: [{ num: "80%", label: "Of traders lose", color: "var(--red)" }, { num: "1-2%", label: "Risk per trade", color: "#10b981" }, { num: "6", label: "Core concepts" }]
+    },
+    {
+      slug: 'crypto-trading', name: "CRYPTO TRADING MATHS", accent: '#f97316', modules: 10,
+      tiers: { basic: 9.99, advanced: 14.99, master: 24.99 },
+      desc: "Volatility, leverage, AMMs, impermanent loss, funding rates, MEV, and risk management — the mathematics behind every crypto trade.",
+      stats: [{ num: "129", label: "Scenarios" }, { num: "10", label: "Interactive tools" }, { num: "$2T+", label: "Market", color: "#f97316" }]
+    },
+    {
+      slug: 'options', name: "OPTIONS MATHS", accent: '#06b6d4', modules: 10,
+      tiers: { basic: 9.99, advanced: 17.99, master: 29.99 },
+      desc: "Black-Scholes, the Greeks, implied volatility, and multi-leg strategies — explained from first principles.",
+      stats: [{ num: "120", label: "Scenarios" }, { num: "10", label: "Interactive tools" }, { num: "Free", label: "Module 1", color: "#06b6d4" }]
     }
+    ]
   };
 
-  function fmt(n) { return '£' + n.toFixed(2); }
+  var bySlug = {};
+  P.courses.forEach(function (c) { bySlug[c.slug] = c; });
 
-  function courseMin() {
-    var min = Infinity;
-    for (var k in P.courses) { if (P.courses[k].gbp < min) min = P.courses[k].gbp; }
-    return min;
-  }
+  function fmt(n) { return '\u00a3' + n.toFixed(2); }
+
+  function tierPrices(c) { return Object.keys(c.tiers).map(function (k) { return c.tiers[k]; }); }
+
+  function fromPrice(c) { return Math.min.apply(null, tierPrices(c)); }
+
+  function tierCount(c) { return Object.keys(c.tiers).length; }
 
   function label(key) {
     if (key === 'annual' || key === 'lifetime') return fmt(P[key]);
-    if (key === 'course-min') return fmt(courseMin());
-    var c = P.courses[key];
+    if (key === 'course-min') {
+      return fmt(Math.min.apply(null, P.courses.map(fromPrice)));
+    }
+    var dot = key.indexOf('.');
+    if (dot !== -1) {
+      var c1 = bySlug[key.slice(0, dot)];
+      var t = c1 && c1.tiers[key.slice(dot + 1)];
+      return t ? fmt(t) : '';
+    }
+    var c = bySlug[key];
     if (!c) return '';
-    return (c.from ? 'From ' : '') + fmt(c.gbp);
+    return (tierCount(c) > 1 ? 'From ' : '') + fmt(fromPrice(c));
+  }
+
+  function eyebrow(c) {
+    var n = tierCount(c);
+    return c.modules + ' Modules \u00b7 ' + (n > 1 ? n + ' Tiers' : 'Single Tier');
   }
 
   function render(root) {
@@ -48,8 +127,10 @@
 
   P.fmt = fmt;
   P.label = label;
+  P.eyebrow = eyebrow;
   P.render = render;
-  P.courseCount = Object.keys(P.courses).length;
+  P.course = function (slug) { return bySlug[slug]; };
+  P.courseCount = P.courses.length;
   window.MW_PRICES = P;
 
   if (document.readyState === 'loading') {

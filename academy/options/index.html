@@ -160,7 +160,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 
 <div class="standalone-notice">
 <p><strong>This is a standalone course</strong>, included in MathsWins Premium.<br>
-Module 1 is free. Three paid tiers: <strong>Basic</strong> (M2&ndash;4, &pound;9.99) &middot; <strong>Advanced</strong> (M5&ndash;7, &pound;17.99) &middot; <strong>Master</strong> (M8&ndash;10, &pound;29.99).</p>
+Module 1 is free. Three paid tiers: <strong>Basic</strong> (M2&ndash;4, <span data-price="options.basic"></span>) &middot; <strong>Advanced</strong> (M5&ndash;7, <span data-price="options.advanced"></span>) &middot; <strong>Master</strong> (M8&ndash;10, <span data-price="options.master"></span>).</p>
 </div>
 
 <div class="stats-bar">
@@ -180,7 +180,7 @@ Module 1 is free. Three paid tiers: <strong>Basic</strong> (M2&ndash;4, &pound;9
 </div>
 
 <!-- BASIC -->
-<div class="tier-hdr"><span class="tb tb-b">Basic</span><span class="tp">&pound;9.99 &middot; Modules 2&ndash;4</span></div>
+<div class="tier-hdr"><span class="tb tb-b">Basic</span><span class="tp"><span data-price="options.basic"></span> &middot; Modules 2&ndash;4</span></div>
 <div class="mc locked" onclick="loadMod('om2')">
   <div><div class="mn">2. Probability &amp; Expected Value in Options</div><div class="md">How probability connects to option pricing. Lognormal distribution explained.</div></div>
   <div class="mq">Tutorial + 10 Scenarios + Tool</div>
@@ -195,7 +195,7 @@ Module 1 is free. Three paid tiers: <strong>Basic</strong> (M2&ndash;4, &pound;9
 </div>
 
 <!-- ADVANCED -->
-<div class="tier-hdr"><span class="tb tb-a">Advanced</span><span class="tp">&pound;17.99 &middot; Modules 5&ndash;7</span></div>
+<div class="tier-hdr"><span class="tb tb-a">Advanced</span><span class="tp"><span data-price="options.advanced"></span> &middot; Modules 5&ndash;7</span></div>
 <div class="mc locked" onclick="loadMod('om5')">
   <div><div class="mn">5. The Greeks &mdash; Delta</div><div class="md">What Delta measures, why it matters, and how to use it in real trades.</div></div>
   <div class="mq">Tutorial + 10 Scenarios + Tool</div>
@@ -210,7 +210,7 @@ Module 1 is free. Three paid tiers: <strong>Basic</strong> (M2&ndash;4, &pound;9
 </div>
 
 <!-- MASTER -->
-<div class="tier-hdr"><span class="tb tb-m">Master</span><span class="tp">&pound;29.99 &middot; Modules 8&ndash;10</span></div>
+<div class="tier-hdr"><span class="tb tb-m">Master</span><span class="tp"><span data-price="options.master"></span> &middot; Modules 8&ndash;10</span></div>
 <div class="mc locked" onclick="loadMod('om8')">
   <div><div class="mn">8. Options Strategy Mathematics</div><div class="md">Spreads, straddles, iron condors &mdash; broken down into their mathematics.</div></div>
   <div class="mq">Tutorial + 15 Scenarios + Tool</div>
@@ -233,14 +233,14 @@ Module 1 is free. Three paid tiers: <strong>Basic</strong> (M2&ndash;4, &pound;9
 
 <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem;text-align:center;">
 <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);">BASIC</div>
-<div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:var(--green-bright);margin:.5rem 0;">&pound;9.99</div>
+<div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:var(--green-bright);margin:.5rem 0;"><span data-price="options.basic"></span></div>
 <div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;">Modules 2&ndash;4</div>
 <a href="https://buy.stripe.com/6oU14gcrrdS76wPgPncwg0H" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:var(--green-bright);color:var(--bg);font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Basic</a>
 </div>
 
 <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem;text-align:center;">
 <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);">ADVANCED</div>
-<div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:var(--green-bright);margin:.5rem 0;">&pound;17.99</div>
+<div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:var(--green-bright);margin:.5rem 0;"><span data-price="options.advanced"></span></div>
 <div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;">Modules 5&ndash;7</div>
 <a href="https://buy.stripe.com/5kQ7sEdvvbJZf3l6aJcwg0J" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:var(--green-bright);color:var(--bg);font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Advanced</a>
 </div>
@@ -248,7 +248,7 @@ Module 1 is free. Three paid tiers: <strong>Basic</strong> (M2&ndash;4, &pound;9
 <div style="background:var(--surface);border:2px solid var(--green-bright);border-radius:8px;padding:1.25rem;text-align:center;position:relative;">
 <div style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--green-bright);color:var(--bg);font-family:'DM Mono',monospace;font-size:.55rem;padding:1px 10px;border-radius:3px;letter-spacing:.06em;">BEST VALUE</div>
 <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);">MASTER</div>
-<div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:var(--green-bright);margin:.5rem 0;">&pound;29.99</div>
+<div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:var(--green-bright);margin:.5rem 0;"><span data-price="options.master"></span></div>
 <div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;">Modules 8&ndash;10</div>
 <a href="https://buy.stripe.com/14A28k7778xN4oHaqZcwg0I" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:var(--green-bright);color:var(--bg);font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Master</a>
 </div>
@@ -4688,6 +4688,7 @@ if(typeof window!=='undefined'){window.OPTIONS_MODULE_10=OPTIONS_MODULE_10;}
 
 </script>
 
+<script src="/assets/pricing.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <script>
 // Access check — Premium only (standalone course, not unlocked by mw_access_all)

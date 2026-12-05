@@ -166,7 +166,7 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 <!-- ═══════════════════════════════════ HERO ═══════════════════════════════════ -->
 <div class="hero">
 <h1 class="site-title">MATHS<span class="w">WINS</span></h1>
-<div class="tagline">The maths behind every decision — finance, tax, property, parenting, and games of chance.</div>
+<div class="tagline">The maths behind every decision — finance, tax, property, and games of chance.</div>
 
 <div class="hero-sub">
 <div class="hero-stat"><div class="hs-num" id="hs-games"></div><div class="hs-label">Free games</div></div>
@@ -251,124 +251,28 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 <a href="/academy/" style="display:inline-block;margin-top:.75rem;font-family:'Outfit',sans-serif;font-weight:600;font-size:.8rem;color:var(--gold);text-decoration:none;border:1px solid var(--gold);padding:.4rem 1.2rem;border-radius:4px;">View Full Academy & Premium →</a>
 </div>
 
-<div class="academy-grid">
-<a href="academy/blackjack/" class="academy-card ac-bj">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">11 Modules · 3 Tiers</div>
-<div class="ac-title">BLACKJACK ACADEMY</div>
-<div class="ac-desc">Basic strategy, splitting, insurance maths, card counting theory, 10,000-hand simulations, session replay with EV analysis. Every decision has a mathematically correct answer — learn them all.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num">78+</div><div class="as-label">Scenarios</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--gold)">−0.5%</div><div class="as-label">Optimal edge</div></div>
-<div class="ac-stat"><div class="as-num">5</div><div class="as-label">Interactive tools</div></div>
-</div>
-<div class="ac-price" data-price="blackjack"></div>
-</a>
+<div class="academy-grid" id="academy-grid"></div>
+<script>
+// Academy cards are built from /assets/pricing.js (MW_PRICES.courses): one table for courses and prices.
+(function(){
+  var P=window.MW_PRICES, grid=document.getElementById('academy-grid');
+  if(!P||!grid) return;
+  function el(tag,cls,text,style){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(style)e.setAttribute('style',style);return e;}
+  P.courses.forEach(function(c){
+    var a=el('a','academy-card');a.href='academy/'+c.slug+'/';
+    a.appendChild(el('div','ac-accent',null,'background:'+c.accent));
+    a.appendChild(el('div','ac-eyebrow',P.eyebrow(c),'color:'+c.accent));
+    a.appendChild(el('div','ac-title',c.name));
+    a.appendChild(el('div','ac-desc',c.desc));
+    var st=el('div','ac-stats');
+    c.stats.forEach(function(x){var d=el('div','ac-stat');d.appendChild(el('div','as-num',x.num,x.color?'color:'+x.color:null));d.appendChild(el('div','as-label',x.label));st.appendChild(d);});
+    a.appendChild(st);
+    var pr=el('div','ac-price',P.label(c.slug));pr.setAttribute('data-price',c.slug);a.appendChild(pr);
+    grid.appendChild(a);
+  });
+})();
+</script>
 
-<a href="academy/poker/" class="academy-card ac-pk">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">20 Modules · 4 Tiers</div>
-<div class="ac-title">POKER SCHOOL</div>
-<div class="ac-desc">Pot odds, equity vs range, GTO fundamentals, ICM tournament theory. The only casino game where the house doesn't have an edge — your opponents do.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num">75+</div><div class="as-label">Scenarios</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">+5 BB/hr</div><div class="as-label">Winning rate</div></div>
-<div class="ac-stat"><div class="as-num">10</div><div class="as-label">Tutorials</div></div>
-</div>
-<div class="ac-price" data-price="poker"></div>
-</a>
-
-<a href="academy/sports-betting/" class="academy-card ac-sb">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">16 Modules · 3 Tiers</div>
-<div class="ac-title">SPORTS BETTING MATHS</div>
-<div class="ac-desc">How odds work, implied probability, overround calculation, value betting, why accumulators are terrible, bankroll management. The maths every bettor should know.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num">95%</div><div class="as-label">Of bettors lose</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--blue)">5-20%</div><div class="as-label">Bookie margin</div></div>
-<div class="ac-stat"><div class="as-num">2</div><div class="as-label">Live calculators</div></div>
-</div>
-<div class="ac-price" data-price="sports-betting"></div>
-</a>
-
-<a href="academy/roulette/" class="academy-card ac-rl">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">5 Modules · Single Tier</div>
-<div class="ac-title">ROULETTE REALITY CHECK</div>
-<div class="ac-desc">Every system fails. We prove it with 100,000-spin simulations. Martingale, Fibonacci, D'Alembert — all demolished with pure mathematics.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:var(--red)">2.70%</div><div class="as-label">House edge</div></div>
-<div class="ac-stat"><div class="as-num">0</div><div class="as-label">Systems that work</div></div>
-<div class="ac-stat"><div class="as-num">100k</div><div class="as-label">Simulated spins</div></div>
-</div>
-<div class="ac-price" data-price="roulette"></div>
-</a>
-
-<a href="academy/craps/" class="academy-card ac-cr">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">5 Modules · Single Tier</div>
-<div class="ac-title">CRAPS DECODED</div>
-<div class="ac-desc">The most intimidating game in the casino has the best AND worst bets, inches apart. The odds bet has 0% house edge — the only fair bet in any casino.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">0%</div><div class="as-label">Odds bet edge</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--red)">16.67%</div><div class="as-label">"Any 7" edge</div></div>
-<div class="ac-stat"><div class="as-num">36</div><div class="as-label">Dice outcomes</div></div>
-</div>
-<div class="ac-price" data-price="craps"></div>
-</a>
-
-<a href="academy/slots/" class="academy-card ac-sl">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">7 Modules · Single Tier</div>
-<div class="ac-title">SLOTS: THE UGLY TRUTH</div>
-<div class="ac-desc">RTP doesn't mean what you think. Near misses are programmed. Bonus features are priced in. We run 1,000 spins live and watch the maths do its thing.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:#e040fb">2-15%</div><div class="as-label">House edge</div></div>
-<div class="ac-stat"><div class="as-num">0</div><div class="as-label">Strategies</div></div>
-<div class="ac-stat"><div class="as-num">1k</div><div class="as-label">Live sim spins</div></div>
-</div>
-<div class="ac-price" data-price="slots"></div>
-</a>
-
-<a href="academy/lottery/" class="academy-card ac-lt">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">5 Modules · Single Tier</div>
-<div class="ac-title">LOTTERY MATHS</div>
-<div class="ac-desc">6 from 59. The combinatorics, the expected value of a ticket, why "lucky numbers" are nonsense, and what £2/week actually costs you over a lifetime.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:#facc15">1 in 45m</div><div class="as-label">Jackpot odds</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--red)">−53%</div><div class="as-label">Expected return</div></div>
-<div class="ac-stat"><div class="as-num">£5,200</div><div class="as-label">Lifetime cost</div></div>
-</div>
-<div class="ac-price" data-price="lottery"></div>
-</a>
-
-<a href="academy/baccarat/" class="academy-card ac-bc">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">4 Modules · Single Tier</div>
-<div class="ac-title">BACCARAT BREAKDOWN</div>
-<div class="ac-desc">The game with no decisions to make — and the casino still wins. Player, Banker, Tie: the full probability breakdown. Why the scorecard is a trap.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:#b8860b">1.06%</div><div class="as-label">Banker edge</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--red)">14.36%</div><div class="as-label">Tie edge</div></div>
-<div class="ac-stat"><div class="as-num">0</div><div class="as-label">Decisions</div></div>
-</div>
-<div class="ac-price" data-price="baccarat"></div>
-</a>
-
-<a href="academy/trading/" class="academy-card ac-tr">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">6 Modules · Single Tier</div>
-<div class="ac-title">TRADING MATHS</div>
-<div class="ac-desc">Why most traders lose, risk/reward ratios, position sizing, Kelly criterion, survivorship bias, and the variance that kills accounts. The maths behind the charts.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:var(--red)">80%</div><div class="as-label">Of traders lose</div></div>
-<div class="ac-stat"><div class="as-num" style="color:#10b981">1-2%</div><div class="as-label">Risk per trade</div></div>
-<div class="ac-stat"><div class="as-num">6</div><div class="as-label">Core concepts</div></div>
-</div>
-<div class="ac-price" data-price="trading"></div>
-</a>
-</div>
 </div>
 
 <!-- ═══════════════════════════════════ EVERYDAY ═══════════════════════════════════ -->
@@ -574,7 +478,7 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 <!-- ═══════════════════════════════════ FOOTER ═══════════════════════════════════ -->
 <div class="footer">
 <p>
-MathsWins · Schools: <a href="https://maffsgames.co.uk/schools/">maffsgames.co.uk</a><br>
+MathsWins<br>
 No personal data collected · Cookieless analytics · <a href="mailto:contact@mathswins.co.uk">Contact</a> · <a href="/restore/">Restore Access</a>
 </p>
 </div>
@@ -582,9 +486,9 @@ No personal data collected · Cookieless analytics · <a href="mailto:contact@ma
 </div>
 
 <script>
-// Hero counts: games = cards rendered in the Games section; courses = entries in the price table.
+// Hero counts: games = cards rendered in the Games section; courses = entries in the course table (/assets/pricing.js).
 document.getElementById('hs-games').textContent=document.querySelectorAll('#sec-games .game-card').length;
-document.getElementById('hs-courses').textContent=window.MW_PRICES?MW_PRICES.courseCount:document.querySelectorAll('#sec-academy .academy-card').length;
+document.getElementById('hs-courses').textContent=window.MW_PRICES?MW_PRICES.courseCount:'';
 function showSection(id){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.getElementById('sec-'+id).classList.add('active');
