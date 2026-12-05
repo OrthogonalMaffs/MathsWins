@@ -19,7 +19,7 @@
  */
 
 // ---------------------------------------------------------------------------
-// Product mapping — Stripe product name → localStorage shape
+// Product mapping — Stripe price ID → localStorage shape
 // ---------------------------------------------------------------------------
 
 const ALL_COURSE_KEYS = [
@@ -36,60 +36,66 @@ const ALL_COURSE_KEYS = [
   'mw_access_crypto-trading',
 ];
 
+// PRICE-MAP-START (cloudflare-worker/test-price-map.mjs reads this block)
 /**
- * Maps a Stripe product name to { key, value }.
- * Returns null for products we don't recognise (e.g. Card Counter subscription).
+ * Every purchasable Stripe price, keyed by price ID: the only stable
+ * identifier. Product names are editable in Stripe and must never be used
+ * to decide access. A new price must be added here or it grants nothing.
  */
-function mapProduct(productName) {
-  if (!productName) return null;
+const PREMIUM = { key: 'mw_premium', value: 'true', premium: true };
+const PRICE_MAP = {
+  // Blackjack Academy
+  price_1TBD3x5tIQAZCUbikewx1OXg: { key: 'mw_access_blackjack', value: 'basic' },          // 6.99
+  price_1TBD3x5tIQAZCUbiFfvBqsRq: { key: 'mw_access_blackjack', value: 'advanced' },       // 12.99
+  price_1TBD3x5tIQAZCUbi1U6bSsbS: { key: 'mw_access_blackjack', value: 'master' },         // 17.99
+  // Poker School
+  price_1TBD545tIQAZCUbiPMBckdDP: { key: 'mw_access_poker', value: 'basic' },              // 6.99
+  price_1TBD6Y5tIQAZCUbiHcTv2aw6: { key: 'mw_access_poker', value: 'advanced' },           // 12.99
+  price_1TBD695tIQAZCUbi2BCWjkM3: { key: 'mw_access_poker', value: 'master' },             // 17.99
+  price_1TBDIR5tIQAZCUbiSMTEfkFM: { key: 'mw_access_poker', value: 'pro' },                // 24.99
+  // Sports Betting Maths
+  price_1TBD7r5tIQAZCUbiX1fxwsrc: { key: 'mw_access_sports-betting', value: 'basic' },     // 6.99
+  price_1TBD7r5tIQAZCUbiVM9iLG2c: { key: 'mw_access_sports-betting', value: 'advanced' },  // 12.99
+  price_1TBD7r5tIQAZCUbiL0OkahYM: { key: 'mw_access_sports-betting', value: 'master' },    // 17.99
+  // Trading Maths
+  price_1TBD8N5tIQAZCUbi4EmFO8rn: { key: 'mw_access_trading', value: 'basic' },            // 6.99
+  price_1TBD9w5tIQAZCUbi7p73J7Lx: { key: 'mw_access_trading', value: 'advanced' },         // 12.99
+  // Crypto Trading Maths
+  price_1TBcg35tIQAZCUbiM33j8rrH: { key: 'mw_access_crypto-trading', value: 'basic' },     // 9.99
+  price_1TBcga5tIQAZCUbiWMGchWKR: { key: 'mw_access_crypto-trading', value: 'advanced' },  // 14.99
+  price_1TBcgm5tIQAZCUbir7FBORdn: { key: 'mw_access_crypto-trading', value: 'master' },    // 24.99
+  // Options Maths
+  price_1TBchH5tIQAZCUbivgTHQaPS: { key: 'mw_access_options', value: 'basic' },            // 9.99
+  price_1TBchT5tIQAZCUbijLdKJzGY: { key: 'mw_access_options', value: 'advanced' },         // 17.99
+  price_1TBchd5tIQAZCUbiTnfoqMAP: { key: 'mw_access_options', value: 'master' },           // 29.99
+  // Single-price courses
+  price_1TBDAL5tIQAZCUbitkKQxpyv: { key: 'mw_access_roulette', value: 'true' },            // 3.99
+  price_1TBDDR5tIQAZCUbiSevmwTg9: { key: 'mw_access_craps', value: 'true' },               // 3.99
+  price_1TBDEJ5tIQAZCUbiB24CcBjX: { key: 'mw_access_slots', value: 'true' },               // 1.99
+  price_1TBDEf5tIQAZCUbihOyVJ8AP: { key: 'mw_access_lottery', value: 'true' },             // 1.99
+  price_1TBDHX5tIQAZCUbiLwFWc6uW: { key: 'mw_access_baccarat', value: 'true' },            // 1.99
+  // Premium
+  price_1TBLoK5tIQAZCUbi3dRdR2fh: PREMIUM, // Lifetime 149.99
+  price_1TBLnT5tIQAZCUbir1J9czLr: PREMIUM, // Annual 99.99/yr
+  price_1TBLlx5tIQAZCUbiUlacboBR: PREMIUM, // legacy one-off 99.99
+  price_1TBDKf5tIQAZCUbi6tdVAmBk: PREMIUM, // legacy 39.99
+};
 
-  const name = productName.trim();
-
-  // Premium — lifetime or annual
-  if (/^MathsWins Premium/i.test(name)) {
-    return { key: 'mw_premium', value: 'true', premium: true };
+/**
+ * Maps a Checkout Session line item to { key, value } (plus premium: true
+ * for Premium) by its Stripe price ID. Returns null for an unknown price.
+ */
+function mapPrice(item) {
+  const priceId = item && item.price && item.price.id;
+  if (!priceId) return null;
+  const mapped = Object.prototype.hasOwnProperty.call(PRICE_MAP, priceId) ? PRICE_MAP[priceId] : null;
+  if (!mapped) {
+    console.warn(`mapPrice: unknown Stripe price ID ${priceId}`);
+    return null;
   }
-
-  // All Access Pass
-  if (/^All Access Pass$/i.test(name)) {
-    return { key: 'mw_access_all', value: 'true', allAccess: true };
-  }
-
-  // Tiered courses — product name contains a tier suffix like "Basic", "Advanced", etc.
-  const tieredPatterns = [
-    { regex: /^Blackjack Academy\s*[–—:-]?\s*(.+)$/i, key: 'mw_access_blackjack' },
-    { regex: /^Poker School\s*[–—:-]?\s*(.+)$/i, key: 'mw_access_poker' },
-    { regex: /^Sports Betting Maths\s*[–—:-]?\s*(.+)$/i, key: 'mw_access_sports-betting' },
-    { regex: /^Trading Maths\s*[–—:-]?\s*(.+)$/i, key: 'mw_access_trading' },
-    { regex: /^Options Maths\s*[–—:-]?\s*(.+)$/i, key: 'mw_access_options' },
-    { regex: /^Crypto Trading Maths\s*[–—:-]?\s*(.+)$/i, key: 'mw_access_crypto-trading' },
-  ];
-
-  for (const { regex, key } of tieredPatterns) {
-    const match = name.match(regex);
-    if (match) {
-      const tierName = match[1].trim().toLowerCase(); // e.g. "basic", "advanced", "master", "pro"
-      return { key, value: tierName };
-    }
-  }
-
-  // Fixed-price (single tier) courses
-  const fixedCourses = {
-    'Roulette Reality Check': 'mw_access_roulette',
-    'Craps Decoded': 'mw_access_craps',
-    'Slots: The Ugly Truth': 'mw_access_slots',
-    'Lottery Maths': 'mw_access_lottery',
-    'Baccarat Breakdown': 'mw_access_baccarat',
-  };
-
-  for (const [productKey, lsKey] of Object.entries(fixedCourses)) {
-    if (name.toLowerCase() === productKey.toLowerCase()) {
-      return { key: lsKey, value: 'true' };
-    }
-  }
-
-  return null; // Unknown product (Card Counter sub, etc.)
+  return { ...mapped };
 }
+// PRICE-MAP-END
 
 // ---------------------------------------------------------------------------
 // Crypto helpers (Web Crypto API — available in Workers)
@@ -268,7 +274,8 @@ async function lookupPurchases(email, stripeKey) {
 
   // Helper to process a checkout session's line items
   async function processSession(session) {
-    if (session.payment_status !== 'paid') return;
+    // 'no_payment_required' = a 100%-off checkout; it grants access like a paid one.
+    if (session.payment_status !== 'paid' && session.payment_status !== 'no_payment_required') return;
 
     const lineItems = await stripeGet(
       `checkout/sessions/${session.id}/line_items`,
@@ -280,8 +287,7 @@ async function lookupPurchases(email, stripeKey) {
     let hasPremiumInSession = false;
 
     for (const item of lineItems.data) {
-      const productName = item.description || (item.price && item.price.product && item.price.product.name);
-      const mapped = mapProduct(productName);
+      const mapped = mapPrice(item);
       if (!mapped) continue;
 
       hasRecognizedProduct = true;
