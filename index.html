@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MathsWins — The Maths Behind Every Decision</title>
-<meta name="description" content="Free finance calculators, parent homework guides, everyday maths courses, and the mathematics behind games of chance. 27 free tools, 20+ courses, 13 games. Maths Always Wins.">
+<meta name="description" content="Free finance calculators, everyday maths courses, free maths games, and the mathematics behind games of chance. Maths Always Wins.">
 <meta property="og:title" content="MathsWins — The Maths Behind Every Decision">
-<meta property="og:description" content="Free finance calculators, parent homework guides, everyday maths courses, and the mathematics behind games of chance. 27 free tools, 20+ courses. Maths Always Wins.">
+<meta property="og:description" content="Free finance calculators, everyday maths courses, free maths games, and the mathematics behind games of chance. Maths Always Wins.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mathswins.co.uk">
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
@@ -159,6 +159,7 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 </style>
 </head>
 <body>
+<script src="/assets/pricing.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="outer">
 
@@ -168,8 +169,8 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 <div class="tagline">The maths behind every decision — finance, tax, property, parenting, and games of chance.</div>
 
 <div class="hero-sub">
-<div class="hero-stat"><div class="hs-num">13</div><div class="hs-label">Free games</div></div>
-<div class="hero-stat"><div class="hs-num">11</div><div class="hs-label">Academy courses</div></div>
+<div class="hero-stat"><div class="hs-num" id="hs-games"></div><div class="hs-label">Free games</div></div>
+<div class="hero-stat"><div class="hs-num" id="hs-courses"></div><div class="hs-label">Academy courses</div></div>
 <div class="hero-stat"><div class="hs-num">0%</div><div class="hs-label">Guesswork</div></div>
 </div>
 </div>
@@ -180,7 +181,6 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 <button class="nav-pill" onclick="showSection('academy')">Academy</button>
 <button class="nav-pill" onclick="showSection('everyday')">Everyday</button>
 <button class="nav-pill" onclick="showSection('tools')">Tools</button>
-<button class="nav-pill" onclick="showSection('parents')">Parents</button>
 <button class="nav-pill" onclick="showSection('learn')">Learn</button>
 <button class="nav-pill" onclick="showSection('about')">About</button>
 </div>
@@ -199,17 +199,7 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 <div class="gc-tags"><span class="gc-tag free">Free</span><span class="gc-tag competitive">Competitive</span><span class="gc-tag">Arithmetic</span></div>
 </a>
 
-<a href="games/52dle/" class="game-card cat-puzzle">
-<div class="gc-title">52-dle</div>
-<div class="gc-desc">Daily word puzzle. Crypto edition. One word per day — share your score on-chain.</div>
-<div class="gc-tags"><span class="gc-tag free">Free</span><span class="gc-tag">Daily</span><span class="gc-tag">Words</span></div>
-</a>
 
-<a href="games/maffsy/" class="game-card cat-number">
-<div class="gc-title">Maffsy</div>
-<div class="gc-desc">Build the equation. Like Wordle, but with numbers and operators.</div>
-<div class="gc-tags"><span class="gc-tag free">Free</span><span class="gc-tag">Daily</span><span class="gc-tag">Equations</span></div>
-</a>
 
 <a href="games/sudoku-duel/" class="game-card cat-strategy">
 <div class="gc-title">Sudoku Duel</div>
@@ -217,29 +207,9 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 <div class="gc-tags"><span class="gc-tag free">Free</span><span class="gc-tag competitive">VS</span><span class="gc-tag">Logic</span></div>
 </a>
 
-<a href="games/higher-or-lower/" class="game-card cat-number">
-<div class="gc-title">Higher or Lower</div>
-<div class="gc-desc">Predict the next number. Build a streak. How far can your intuition carry you?</div>
-<div class="gc-tags"><span class="gc-tag free">Free</span><span class="gc-tag">Number Sense</span></div>
-</a>
 
-<a href="games/prime-or-composite/" class="game-card cat-number">
-<div class="gc-title">Prime or Composite</div>
-<div class="gc-desc">Rapid classification. Is this number prime? Five seconds to decide.</div>
-<div class="gc-tags"><span class="gc-tag free">Free</span><span class="gc-tag">Primes</span></div>
-</a>
 
-<a href="games/estimation-engine/" class="game-card cat-number">
-<div class="gc-title">Estimation Engine</div>
-<div class="gc-desc">Mental arithmetic with a tolerance. Close enough counts.</div>
-<div class="gc-tags"><span class="gc-tag free">Free</span><span class="gc-tag">Mental Maths</span></div>
-</a>
 
-<a href="games/sequence-solver/" class="game-card cat-puzzle">
-<div class="gc-title">Sequence Solver</div>
-<div class="gc-desc">Spot the pattern. Complete the sequence. Escalates from obvious to evil.</div>
-<div class="gc-tags"><span class="gc-tag free">Free</span><span class="gc-tag">Patterns</span></div>
-</a>
 
 <a href="games/towers-of-hanoi/" class="game-card cat-logic">
 <div class="gc-title">Towers of Hanoi</div>
@@ -292,7 +262,7 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 <div class="ac-stat"><div class="as-num" style="color:var(--gold)">−0.5%</div><div class="as-label">Optimal edge</div></div>
 <div class="ac-stat"><div class="as-num">5</div><div class="as-label">Interactive tools</div></div>
 </div>
-<div class="ac-price">From 500 QF</div>
+<div class="ac-price" data-price="blackjack"></div>
 </a>
 
 <a href="academy/poker/" class="academy-card ac-pk">
@@ -305,7 +275,7 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 <div class="ac-stat"><div class="as-num" style="color:var(--green)">+5 BB/hr</div><div class="as-label">Winning rate</div></div>
 <div class="ac-stat"><div class="as-num">10</div><div class="as-label">Tutorials</div></div>
 </div>
-<div class="ac-price">From 500 QF</div>
+<div class="ac-price" data-price="poker"></div>
 </a>
 
 <a href="academy/sports-betting/" class="academy-card ac-sb">
@@ -318,7 +288,7 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 <div class="ac-stat"><div class="as-num" style="color:var(--blue)">5-20%</div><div class="as-label">Bookie margin</div></div>
 <div class="ac-stat"><div class="as-num">2</div><div class="as-label">Live calculators</div></div>
 </div>
-<div class="ac-price">From 500 QF</div>
+<div class="ac-price" data-price="sports-betting"></div>
 </a>
 
 <a href="academy/roulette/" class="academy-card ac-rl">
@@ -331,7 +301,7 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 <div class="ac-stat"><div class="as-num">0</div><div class="as-label">Systems that work</div></div>
 <div class="ac-stat"><div class="as-num">100k</div><div class="as-label">Simulated spins</div></div>
 </div>
-<div class="ac-price">250 QF</div>
+<div class="ac-price" data-price="roulette"></div>
 </a>
 
 <a href="academy/craps/" class="academy-card ac-cr">
@@ -344,7 +314,7 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 <div class="ac-stat"><div class="as-num" style="color:var(--red)">16.67%</div><div class="as-label">"Any 7" edge</div></div>
 <div class="ac-stat"><div class="as-num">36</div><div class="as-label">Dice outcomes</div></div>
 </div>
-<div class="ac-price">250 QF</div>
+<div class="ac-price" data-price="craps"></div>
 </a>
 
 <a href="academy/slots/" class="academy-card ac-sl">
@@ -357,7 +327,7 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 <div class="ac-stat"><div class="as-num">0</div><div class="as-label">Strategies</div></div>
 <div class="ac-stat"><div class="as-num">1k</div><div class="as-label">Live sim spins</div></div>
 </div>
-<div class="ac-price">250 QF</div>
+<div class="ac-price" data-price="slots"></div>
 </a>
 
 <a href="academy/lottery/" class="academy-card ac-lt">
@@ -370,7 +340,7 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 <div class="ac-stat"><div class="as-num" style="color:var(--red)">−53%</div><div class="as-label">Expected return</div></div>
 <div class="ac-stat"><div class="as-num">£5,200</div><div class="as-label">Lifetime cost</div></div>
 </div>
-<div class="ac-price">250 QF</div>
+<div class="ac-price" data-price="lottery"></div>
 </a>
 
 <a href="academy/baccarat/" class="academy-card ac-bc">
@@ -383,7 +353,7 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 <div class="ac-stat"><div class="as-num" style="color:var(--red)">14.36%</div><div class="as-label">Tie edge</div></div>
 <div class="ac-stat"><div class="as-num">0</div><div class="as-label">Decisions</div></div>
 </div>
-<div class="ac-price">250 QF</div>
+<div class="ac-price" data-price="baccarat"></div>
 </a>
 
 <a href="academy/trading/" class="academy-card ac-tr">
@@ -396,7 +366,7 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 <div class="ac-stat"><div class="as-num" style="color:#10b981">1-2%</div><div class="as-label">Risk per trade</div></div>
 <div class="ac-stat"><div class="as-num">6</div><div class="as-label">Core concepts</div></div>
 </div>
-<div class="ac-price">250 QF</div>
+<div class="ac-price" data-price="trading"></div>
 </a>
 </div>
 </div>
@@ -561,78 +531,6 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 </div>
 </div>
 
-<!-- ═══════════════════════════════════ PARENTS ═══════════════════════════════════ -->
-<div id="sec-parents" class="section">
-<div class="section-header">
-<h2>HELP YOUR CHILD WITH MATHS</h2>
-<p>Plain English guides to every KS3 and GCSE topic. Written by a working maths tutor for parents who haven't touched maths in years.</p>
-<a href="/parents/" style="display:inline-block;margin-top:.75rem;font-family:'Outfit',sans-serif;font-weight:600;font-size:.8rem;color:var(--gold);text-decoration:none;border:1px solid var(--gold);padding:.4rem 1.2rem;border-radius:4px;">See All 20 Parent Guides →</a>
-</div>
-
-<div class="academy-grid">
-<a href="parents/negative-numbers/" class="academy-card ac-tx">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">KS3 · Parent Guide</div>
-<div class="ac-title">NEGATIVE NUMBERS</div>
-<div class="ac-desc">The number line extends below zero. Here's what your child is learning, how schools teach it now, and the mistakes to watch for.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Always</div></div>
-</div>
-</a>
-
-<a href="parents/algebra-basics/" class="academy-card ac-tx">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">KS3 · Parent Guide</div>
-<div class="ac-title">ALGEBRA BASICS</div>
-<div class="ac-desc">What the letters actually mean, collecting like terms, and forming expressions. The foundation of everything that follows.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Always</div></div>
-</div>
-</a>
-
-<a href="parents/fractions/" class="academy-card ac-tx">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">KS3 · Parent Guide</div>
-<div class="ac-title">FRACTIONS, DECIMALS & PERCENTAGES</div>
-<div class="ac-desc">Three ways to write the same thing. Converting between them, bar models, and the mistakes that trip everyone up.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Always</div></div>
-</div>
-</a>
-
-<a href="parents/trigonometry/" class="academy-card ac-tx">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">GCSE · Parent Guide</div>
-<div class="ac-title">TRIGONOMETRY</div>
-<div class="ac-desc">SOH CAH TOA — finding missing sides and angles in right-angled triangles. It looks harder than it is.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Always</div></div>
-</div>
-</a>
-
-<a href="parents/simultaneous-equations/" class="academy-card ac-tx">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">GCSE · Parent Guide</div>
-<div class="ac-title">SIMULTANEOUS EQUATIONS</div>
-<div class="ac-desc">Two unknowns, two equations — elimination and substitution methods explained step by step.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Always</div></div>
-</div>
-</a>
-
-<a href="parents/expanding-factorising/" class="academy-card ac-tx">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">GCSE · Parent Guide</div>
-<div class="ac-title">EXPANDING & FACTORISING</div>
-<div class="ac-desc">Multiplying out brackets and putting them back in. The middle term everyone forgets.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Always</div></div>
-</div>
-</a>
-
-</div>
-</div>
-
 <!-- ═══════════════════════════════════ LEARN ═══════════════════════════════════ -->
 <div id="sec-learn" class="section">
 <div class="section-header">
@@ -669,7 +567,6 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 <p>Our free games test mental arithmetic, pattern recognition, logic, and strategic thinking. No luck required — just your brain.</p>
 <p>Our <strong>Maths Always Wins</strong> academy teaches the probability, expected value, and decision theory behind casino games and sports betting. Not to help you gamble — to help you <strong>understand the numbers before you do</strong>.</p>
 <p>We also build <strong>free maths games for UK schools</strong> at <a href="https://maffsgames.co.uk/schools/" target="_blank">maffsgames.co.uk</a> — curriculum-aligned, no sign-up, no data collected, used in classrooms across the country.</p>
-<p>Built on the <strong>QF Network</strong>. Payments in QF tokens. Soulbound NFTs as course credentials.</p>
 <p style="font-size:.8rem;margin-top:1.5rem"><strong>Contact:</strong> <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p>
 </div>
 </div>
@@ -677,7 +574,7 @@ a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
 <!-- ═══════════════════════════════════ FOOTER ═══════════════════════════════════ -->
 <div class="footer">
 <p>
-MathsWins · Built on <a href="#">QF Network</a> · Schools: <a href="https://maffsgames.co.uk/schools/">maffsgames.co.uk</a><br>
+MathsWins · Schools: <a href="https://maffsgames.co.uk/schools/">maffsgames.co.uk</a><br>
 No personal data collected · Cookieless analytics · <a href="mailto:contact@mathswins.co.uk">Contact</a> · <a href="/restore/">Restore Access</a>
 </p>
 </div>
@@ -685,6 +582,9 @@ No personal data collected · Cookieless analytics · <a href="mailto:contact@ma
 </div>
 
 <script>
+// Hero counts: games = cards rendered in the Games section; courses = entries in the price table.
+document.getElementById('hs-games').textContent=document.querySelectorAll('#sec-games .game-card').length;
+document.getElementById('hs-courses').textContent=window.MW_PRICES?MW_PRICES.courseCount:document.querySelectorAll('#sec-academy .academy-card').length;
 function showSection(id){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
   document.getElementById('sec-'+id).classList.add('active');

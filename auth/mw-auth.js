@@ -445,17 +445,22 @@
           var url = a.href.split('?')[0];
           a.href = url + '?prefilled_promo_code=' + encodeURIComponent(data.promoCode);
 
-          // Update button text to show effective price if visible
+          // Update button text to show effective price if visible.
+          // Base prices come from /assets/pricing.js (window.MW_PRICES) when the page loads it;
+          // pages without it fall back to the base price the API returned.
+          var MP = window.MW_PRICES;
           if (a.href.indexOf(PREMIUM_LINK_LIFETIME) !== -1 && data.lifetimeEffective < data.lifetimePrice) {
             var text = a.textContent || a.innerText;
-            if (text.indexOf('149.99') !== -1) {
-              a.textContent = text.replace('£149.99', '£' + data.lifetimeEffective.toFixed(2));
+            var lifeBase = '£' + (MP ? MP.lifetime : data.lifetimePrice).toFixed(2);
+            if (text.indexOf(lifeBase) !== -1) {
+              a.textContent = text.replace(lifeBase, '£' + data.lifetimeEffective.toFixed(2));
             }
           }
           if (a.href.indexOf(PREMIUM_LINK_ANNUAL) !== -1 && data.annualEffective < data.annualPrice) {
             var text2 = a.textContent || a.innerText;
-            if (text2.indexOf('99.99') !== -1) {
-              a.textContent = text2.replace('£99.99', '£' + data.annualEffective.toFixed(2));
+            var annBase = '£' + (MP ? MP.annual : data.annualPrice).toFixed(2);
+            if (text2.indexOf(annBase) !== -1) {
+              a.textContent = text2.replace(annBase, '£' + data.annualEffective.toFixed(2));
             }
           }
         });

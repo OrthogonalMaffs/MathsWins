@@ -66,6 +66,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 </head>
 <body>
+<script src="/assets/pricing.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="container">
 
@@ -83,18 +84,18 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 <div style="display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin:1.5rem 0 1rem">
 <div style="flex:1;min-width:220px;max-width:300px;border:1px solid var(--border);border-radius:8px;padding:1.2rem;text-align:center">
 <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem">Annual</div>
-<div class="price" style="margin:0">£99.99<span style="font-size:.7rem;color:var(--muted)">/year</span></div>
-<a href="https://buy.stripe.com/4gMcMY4YZdS7bR9gPncwg0n" target="_blank" class="buy-btn" style="margin-top:.8rem;font-size:.85rem">Get Annual — £99.99/yr</a>
+<div class="price" style="margin:0"><span data-price="annual"></span><span style="font-size:.7rem;color:var(--muted)">/year</span></div>
+<a href="https://buy.stripe.com/4gMcMY4YZdS7bR9gPncwg0n" target="_blank" class="buy-btn" style="margin-top:.8rem;font-size:.85rem">Get Annual — <span data-price="annual"></span>/yr</a>
 </div>
 <div style="flex:1;min-width:220px;max-width:300px;border:2px solid var(--gold);border-radius:8px;padding:1.2rem;text-align:center;position:relative">
 <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:#050709;font-size:.6rem;font-weight:700;padding:2px 10px;border-radius:4px;text-transform:uppercase;letter-spacing:.08em">Best Value</div>
 <div style="font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem">Lifetime</div>
-<div class="price" style="margin:0">£149.99</div>
-<a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" class="buy-btn" style="margin-top:.8rem;font-size:.85rem">Get Lifetime — £149.99</a>
+<div class="price" style="margin:0" data-price="lifetime"></div>
+<a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" class="buy-btn" style="margin-top:.8rem;font-size:.85rem">Get Lifetime — <span data-price="lifetime"></span></a>
 </div>
 </div>
 <div class="save">All courses · All tools · All future releases</div>
-<div style="font-size:.75rem;color:var(--muted);margin-top:.5rem;">Not sure yet? Individual courses available from £1.99</div>
+<div style="font-size:.75rem;color:var(--muted);margin-top:.5rem;">Not sure yet? Individual courses available from <span data-price="course-min"></span></div>
 </div>
 
 <!-- COURSES -->
@@ -106,7 +107,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 <div class="card-eyebrow" style="color:#d4a847;">11 Modules · 3 Tiers</div>
 <div class="card-title">BLACKJACK ACADEMY</div>
 <div class="card-desc">Basic strategy, card counting theory, Monte Carlo simulations, session replay with EV analysis. Every decision has a mathematically correct answer.</div>
-<div class="card-price" style="color:#d4a847;">From £6.99</div>
+<div class="card-price" style="color:#d4a847;" data-price="blackjack"></div>
 <div class="card-free">Module 1 free — try before you buy</div>
 </a>
 
@@ -116,7 +117,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 <div class="card-eyebrow" style="color:#2dd4a0;">20 Modules · 4 Tiers</div>
 <div class="card-title">POKER SCHOOL</div>
 <div class="card-desc">Pot odds, equity, GTO fundamentals, ICM, bankroll management, variance, bluffing frequency, and bet sizing theory. 10 interactive tools.</div>
-<div class="card-price" style="color:#2dd4a0;">From £6.99</div>
+<div class="card-price" style="color:#2dd4a0;" data-price="poker"></div>
 <div class="card-free">Module 1 free — try before you buy</div>
 </a>
 
@@ -126,7 +127,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 <div class="card-eyebrow" style="color:#2563eb;">16 Modules · 3 Tiers</div>
 <div class="card-title">SPORTS BETTING MATHS</div>
 <div class="card-desc">Odds, implied probability, value betting, Asian handicaps, Poisson modelling, exchange maths, in-play mathematics. 5 interactive tools.</div>
-<div class="card-price" style="color:#2563eb;">From £6.99</div>
+<div class="card-price" style="color:#2563eb;" data-price="sports-betting"></div>
 <div class="card-free">Module 1 free — try before you buy</div>
 </a>
 
@@ -136,7 +137,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 <div class="card-eyebrow" style="color:#10b981;">6 Modules · 2 Tiers</div>
 <div class="card-title">TRADING MATHS</div>
 <div class="card-desc">Risk/reward ratios, position sizing, Kelly criterion, survivorship bias, and the variance that kills accounts.</div>
-<div class="card-price" style="color:#10b981;">From £6.99</div>
+<div class="card-price" style="color:#10b981;" data-price="trading"></div>
 <div class="card-free">Module 1 free — try before you buy</div>
 </a>
 
@@ -146,7 +147,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 <div class="card-eyebrow" style="color:#ef5350;">5 Modules</div>
 <div class="card-title">ROULETTE REALITY CHECK</div>
 <div class="card-desc">Every system fails. We prove it with 100,000-spin simulations. Martingale, Fibonacci, D'Alembert — all demolished.</div>
-<div class="card-price" style="color:#ef5350;">£3.99</div>
+<div class="card-price" style="color:#ef5350;" data-price="roulette"></div>
 <div class="card-free">Module 1 free — try before you buy</div>
 </a>
 
@@ -156,7 +157,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 <div class="card-eyebrow" style="color:#d4a847;">5 Modules</div>
 <div class="card-title">CRAPS DECODED</div>
 <div class="card-desc">The odds bet has 0% house edge — the only fair bet in any casino. The rest are terrible. We show you exactly why.</div>
-<div class="card-price" style="color:#d4a847;">£3.99</div>
+<div class="card-price" style="color:#d4a847;" data-price="craps"></div>
 <div class="card-free">Module 1 free — try before you buy</div>
 </a>
 
@@ -166,7 +167,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 <div class="card-eyebrow" style="color:#e040fb;">7 Modules</div>
 <div class="card-title">SLOTS: THE UGLY TRUTH</div>
 <div class="card-desc">RTP doesn't mean what you think. Near misses are programmed. 1,000-spin live simulation shows the maths in action.</div>
-<div class="card-price" style="color:#e040fb;">£1.99</div>
+<div class="card-price" style="color:#e040fb;" data-price="slots"></div>
 <div class="card-free">Module 1 free — try before you buy</div>
 </a>
 
@@ -176,7 +177,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 <div class="card-eyebrow" style="color:#facc15;">5 Modules</div>
 <div class="card-title">LOTTERY MATHS</div>
 <div class="card-desc">1 in 45 million. The combinatorics, the expected value per ticket, and what £2/week costs you over a lifetime.</div>
-<div class="card-price" style="color:#facc15;">£1.99</div>
+<div class="card-price" style="color:#facc15;" data-price="lottery"></div>
 <div class="card-free">Module 1 free — try before you buy</div>
 </a>
 
@@ -186,7 +187,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 <div class="card-eyebrow" style="color:#b8860b;">4 Modules</div>
 <div class="card-title">BACCARAT BREAKDOWN</div>
 <div class="card-desc">No decisions to make — and the casino still wins. Player, Banker, Tie: the full probability breakdown.</div>
-<div class="card-price" style="color:#b8860b;">£1.99</div>
+<div class="card-price" style="color:#b8860b;" data-price="baccarat"></div>
 <div class="card-free">Module 1 free — try before you buy</div>
 </a>
 
@@ -196,7 +197,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 <div class="card-eyebrow" style="color:#f97316;">10 Modules · 3 Tiers</div>
 <div class="card-title">CRYPTO TRADING MATHS</div>
 <div class="card-desc">Volatility, leverage, AMMs, impermanent loss, funding rates, MEV, and risk management — the mathematics behind every crypto trade.</div>
-<div class="card-price" style="color:#f97316;">From £9.99</div>
+<div class="card-price" style="color:#f97316;" data-price="crypto-trading"></div>
 <div class="card-free">Module 1 free — try before you buy</div>
 </a>
 
@@ -206,7 +207,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 <div class="card-eyebrow" style="color:#06b6d4;">10 Modules · 3 Tiers</div>
 <div class="card-title">OPTIONS MATHS</div>
 <div class="card-desc">Black-Scholes, the Greeks, implied volatility, and multi-leg strategies — explained from first principles.</div>
-<div class="card-price" style="color:#06b6d4;">From £9.99</div>
+<div class="card-price" style="color:#06b6d4;" data-price="options"></div>
 <div class="card-free">Module 1 free — try before you buy</div>
 </a>
 

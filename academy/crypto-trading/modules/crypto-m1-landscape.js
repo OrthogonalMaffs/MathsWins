@@ -80,14 +80,13 @@ Chain comparison:
 │ Arbitrum   │ ~4,000   │  ~0.25s   │  ~7 days* │  Inherits L1 │
 │ Solana     │ ~4,000   │  ~0.4s    │  ~12 sec  │  ~2,000      │
 │ Polygon    │ ~7,000   │  ~2 sec   │  ~30 min  │  ~100        │
-│ QF Network │  High    │  ~0.1s    │  Seconds  │  Smaller set │
 └────────────┴──────────┴───────────┴───────────┴──────────────┘
 
 *Arbitrum finality: transactions are "soft final" in seconds
  but withdrawal to Ethereum L1 requires 7-day challenge period.
 
 Trading implication:
-  Fast chain (Solana, QF): can execute trades quickly,
+  Fast chain (Solana): can execute trades quickly,
     but may have fewer validators and different trust model.
   Slow chain (Bitcoin, Ethereum L1): higher security guarantees
     but expensive and slow for frequent trading.
@@ -127,7 +126,6 @@ Cost comparison for a token swap:
   Arbitrum:      ~$0.10-0.50
   Polygon:       ~$0.01-0.05
   Solana:        ~$0.001-0.01
-  QF Network:    ~$0 (near-zero gas)
 
 For a $200 trade, $50 in Ethereum gas is 25% of your trade.
 On L2, the same swap costs under $1 — a 50× difference.
@@ -677,8 +675,7 @@ Module 10: Risk Management for Fat-Tailed Markets        [Master]
         { value: 'optimism', label: 'Optimism', gasUSD: 0.25 },
         { value: 'polygon', label: 'Polygon', gasUSD: 0.03 },
         { value: 'solana', label: 'Solana', gasUSD: 0.005 },
-        { value: 'base', label: 'Base', gasUSD: 0.10 },
-        { value: 'qf', label: 'QF Network', gasUSD: 0.001 }
+        { value: 'base', label: 'Base', gasUSD: 0.10 }
       ]},
       { id: 'cc-dex-fee', label: 'DEX fee (%)', type: 'number', default: 0.30, min: 0, max: 5, step: 0.01 },
       { id: 'cc-slippage', label: 'Est. slippage (%)', type: 'number', default: 0.10, min: 0, max: 10, step: 0.01 },
