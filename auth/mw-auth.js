@@ -507,6 +507,54 @@
   }
 
   // ---------------------------------------------------------------------------
+  // Return from Stripe checkout (?session_id=...)
+  // The URL is never trusted. Access flags are set only from the Worker's
+  // verified purchase data (refreshPurchases / sign-in), never from the URL.
+  // ---------------------------------------------------------------------------
+
+  var CHECKOUT_NOTICE = 'Payment received. Sign in with the Google account for the email you paid with to unlock your course.';
+
+  function showPaymentReceivedNotice() {
+    var note = document.createElement('div');
+    note.id = 'mw-payment-notice';
+    note.setAttribute('role', 'status');
+    note.textContent = CHECKOUT_NOTICE;
+    note.style.cssText = 'margin:1rem auto;max-width:40rem;padding:.8rem 1rem;border:1px solid #d4a847;border-radius:8px;' +
+      'background:rgba(212,168,71,.08);color:#e8eaf0;font-family:Outfit,system-ui,sans-serif;font-size:.85rem;line-height:1.5;text-align:center';
+    // Sit just before the buy section, so mw-auth's sign-in gate (which rewrites
+    // the section's contents) leaves the notice in place.
+    var ids = ['mw-buy-section', 'ct-buy-section', 'om-buy-section', 'mw-premium-section'];
+    for (var i = 0; i < ids.length; i++) {
+      var section = document.getElementById(ids[i]);
+      if (section && section.parentNode) {
+        section.parentNode.insertBefore(note, section);
+        return;
+      }
+    }
+    document.body.insertBefore(note, document.body.firstChild);
+  }
+
+  function handleCheckoutReturn() {
+    var params;
+    try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+    if (!params.has('session_id')) return;
+
+    params.delete('session_id');
+    var qs = params.toString();
+    try {
+      window.history.replaceState({}, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+    } catch (e) { /* ignore */ }
+
+    if (getSession()) {
+      refreshPurchases()
+        .then(function () { window.location.reload(); })
+        .catch(function (err) { console.warn('[mw-auth] purchase refresh after checkout failed:', err); });
+    } else {
+      showPaymentReceivedNotice();
+    }
+  }
+
+  // ---------------------------------------------------------------------------
   // Init
   // ---------------------------------------------------------------------------
 
@@ -516,11 +564,13 @@
         createAuthBar();
         loadGoogleGIS();
         restoreSession();
+        handleCheckoutReturn();
       });
     } else {
       createAuthBar();
       loadGoogleGIS();
       restoreSession();
+      handleCheckoutReturn();
     }
   }
 
