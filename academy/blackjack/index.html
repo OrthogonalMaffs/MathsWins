@@ -1179,6 +1179,7 @@ function loadMod(id){
     document.getElementById('actR').style.display='none';
     document.getElementById('hudArea').style.display='none';
     document.getElementById('tutArea').innerHTML=TUTORIALS[id];
+    if (document.getElementById('rulesCalc')) calcRules();
     document.getElementById('lProg').textContent='Tutorial';
     document.getElementById('pFill').style.width='100%';
     return;
@@ -1891,7 +1892,6 @@ function calcRules(){
 
   document.getElementById('rulesResult').innerHTML = html;
 }
-setTimeout(calcRules, 100);
 </script>
 <!-- Cookie Consent Banner -->
 <div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;display:none;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
