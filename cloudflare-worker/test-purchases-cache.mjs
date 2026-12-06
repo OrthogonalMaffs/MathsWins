@@ -22,8 +22,10 @@ assert.ok(!/purchases:\$\{/.test(outside), 'purchases:${...} used outside the ge
 // --- Stubs -----------------------------------------------------------------
 const lookupCalls = [];
 let stripeAnswer = { label: 'from-stripe' };
+let stripeDown = false;
 async function lookupPurchases(email, stripeKey) {
   lookupCalls.push({ email, stripeKey });
+  if (stripeDown) throw new Error('Stripe checkout/sessions 401: invalid api key');
   return stripeAnswer;
 }
 function buildProductList(result) {
@@ -79,7 +81,7 @@ const cachedList = [{ key: 'mw_access_poker', value: 'pro' }];
   lookupCalls.length = 0;
   const kv = makeKV({ 'purchases:a@b.com': JSON.stringify(cachedList) });
   const got = await api.getPurchases('a@b.com', { RESTORE_KV: kv, STRIPE_SECRET_KEY: 'sk' });
-  assert.deepEqual(got, cachedList);
+  assert.deepEqual(got, { products: cachedList, upstreamError: false });
   assert.equal(lookupCalls.length, 0, 'cache hit must not call Stripe');
   assert.deepEqual(kv.ops.map((o) => o[0]), ['get']);
 }
@@ -87,7 +89,8 @@ const cachedList = [{ key: 'mw_access_poker', value: 'pro' }];
 {
   lookupCalls.length = 0;
   const kv = makeKV({ 'upgrade-credit:a@b.com': '{"stale":true}' });
-  const got = await api.getPurchases('A@B.com ', { RESTORE_KV: kv, STRIPE_SECRET_KEY: 'sk' });
+  const { products: got, upstreamError } = await api.getPurchases('A@B.com ', { RESTORE_KV: kv, STRIPE_SECRET_KEY: 'sk' });
+  assert.equal(upstreamError, false);
   assert.deepEqual(got, [{ key: 'mw_access_lottery', value: 'true', src: 'from-stripe' }]);
   assert.deepEqual(lookupCalls, [{ email: 'a@b.com', stripeKey: 'sk' }], 'email normalised before Stripe lookup');
   assert.deepEqual(JSON.parse(kv.store.get('purchases:a@b.com')), got);
@@ -99,12 +102,24 @@ const cachedList = [{ key: 'mw_access_poker', value: 'pro' }];
   lookupCalls.length = 0;
   stripeAnswer = { label: 'forced' };
   const kv = makeKV({ 'purchases:a@b.com': JSON.stringify(cachedList), 'upgrade-credit:a@b.com': 'x' });
-  const got = await api.getPurchases('a@b.com', { RESTORE_KV: kv, STRIPE_SECRET_KEY: 'sk' }, { force: true });
+  const { products: got } = await api.getPurchases('a@b.com', { RESTORE_KV: kv, STRIPE_SECRET_KEY: 'sk' }, { force: true });
   assert.equal(got[0].src, 'forced');
   assert.equal(lookupCalls.length, 1);
   assert.ok(!kv.ops.some((o) => o[0] === 'get'), 'force must not read the cache');
   assert.equal(JSON.parse(kv.store.get('purchases:a@b.com'))[0].src, 'forced');
   assert.equal(kv.store.has('upgrade-credit:a@b.com'), false);
+}
+
+// Stripe error: no throw, products null, upstreamError, cache untouched.
+for (const force of [false, true]) {
+  stripeDown = true;
+  logs.length = 0;
+  const kv = makeKV({ 'upgrade-credit:a@b.com': 'keep' });
+  const got = await api.getPurchases('a@b.com', { RESTORE_KV: kv, STRIPE_SECRET_KEY: 'sk_wrong' }, { force });
+  assert.deepEqual(got, { products: null, upstreamError: true });
+  assert.ok(!kv.ops.some((o) => o[0] === 'put' || o[0] === 'delete'), 'never write or clear the cache on error');
+  assert.ok(logs.some(([lvl]) => lvl === 'warn'), 'logs a warning');
+  stripeDown = false;
 }
 
 // --- 3. Webhook handler ------------------------------------------------------
@@ -180,4 +195,101 @@ const env = (kv) => ({ RESTORE_KV: kv, STRIPE_WEBHOOK_SECRET: SECRET });
   assert.equal(kv.ops.length, 0);
 }
 
-console.log('OK: signature accept/reject/stale, getPurchases hit/miss/force, webhook invalidation, purchases:${...} only inside getPurchases block.');
+// --- 4. Whole Worker: Stripe failing (deliberately wrong STRIPE_SECRET_KEY) ----
+// Runs the real worker.js routing and handlers with a stub fetch: Stripe
+// answers 401 (bad key), Google's tokeninfo answers as a valid sign-in.
+{
+  const src = worker.replace('export default {', 'const __worker = {');
+  let stripeOk = false;
+  const fetchLog = [];
+  const stubFetch = async (url) => {
+    const u = String(url);
+    fetchLog.push(u);
+    if (u.startsWith('https://api.stripe.com/')) {
+      return stripeOk
+        ? new Response(JSON.stringify({ data: [], has_more: false }), { status: 200 })
+        : new Response('{"error":{"message":"Invalid API Key provided"}}', { status: 401 });
+    }
+    if (u.startsWith('https://oauth2.googleapis.com/tokeninfo')) {
+      return new Response(JSON.stringify({
+        aud: 'cid', iss: 'accounts.google.com', exp: String(Math.floor(Date.now() / 1000) + 600),
+        email: 'Buyer@X.com', email_verified: 'true', name: 'B', picture: '',
+      }), { status: 200 });
+    }
+    throw new Error('unexpected fetch ' + u);
+  };
+  const { worker: W, signToken } = new Function('fetch', 'console', `${src}\nreturn { worker: __worker, signToken };`)(stubFetch, fakeConsole);
+
+  const HMAC = 'a'.repeat(64);
+  const tokenProducts = [{ key: 'mw_access_lottery', value: 'true' }];
+  const nowS = Math.floor(Date.now() / 1000);
+  const goodToken = await signToken({ email: 'buyer@x.com', name: 'B', picture: '', products: tokenProducts, premium: false, iat: nowS - 7200, exp: nowS + 3600 }, HMAC);
+  const expiredToken = await signToken({ email: 'buyer@x.com', products: tokenProducts, iat: nowS - 7200, exp: nowS - 1 }, HMAC);
+  const tamperedToken = goodToken.slice(0, -1) + (goodToken.endsWith('0') ? '1' : '0');
+  const envFor = (kv) => ({ RESTORE_KV: kv, STRIPE_SECRET_KEY: 'sk_wrong', HMAC_SECRET: HMAC, GOOGLE_CLIENT_ID: 'cid' });
+  const call = async (kv, method, path, { token, body } = {}) => {
+    const headers = {};
+    if (token) headers.Authorization = 'Bearer ' + token;
+    if (body) headers['Content-Type'] = 'application/json';
+    const r = await W.fetch(new Request('https://api.mathswins.co.uk' + path, { method, headers, body: body && JSON.stringify(body) }), envFor(kv));
+    return { status: r.status, json: await r.json() };
+  };
+  const writes = (kv) => kv.ops.filter((o) => o[0] === 'put' || o[0] === 'delete');
+
+  // /auth/session, cache miss, Stripe down: 200, token products, stale, nothing cached.
+  let kv = makeKV();
+  let r = await call(kv, 'GET', '/auth/session', { token: goodToken });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.ok, true);
+  assert.deepEqual(r.json.products, tokenProducts);
+  assert.equal(r.json.stale, true);
+  assert.equal(r.json.premium, false);
+  assert.equal(r.json.user.email, 'buyer@x.com');
+  assert.deepEqual(writes(kv), [], 'no cache write when Stripe fails');
+
+  // /auth/session, cache hit: cache wins, Stripe not called, no stale flag.
+  kv = makeKV({ 'purchases:buyer@x.com': JSON.stringify([{ key: 'mw_access_poker', value: 'pro' }]) });
+  fetchLog.length = 0;
+  r = await call(kv, 'GET', '/auth/session', { token: goodToken });
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.json.products, [{ key: 'mw_access_poker', value: 'pro' }]);
+  assert.equal('stale' in r.json, false);
+  assert.equal(fetchLog.length, 0);
+
+  // Tampered, expired or missing token: still 401.
+  for (const token of [tamperedToken, expiredToken, undefined]) {
+    r = await call(makeKV(), 'GET', '/auth/session', { token });
+    assert.equal(r.status, 401, 'bad session → 401');
+    assert.equal(r.json.ok, false);
+  }
+
+  // /auth/google with Stripe down: 503 retryable, nothing cached.
+  kv = makeKV();
+  r = await call(kv, 'POST', '/auth/google', { body: { credential: 'google-id-token' } });
+  assert.equal(r.status, 503);
+  assert.deepEqual(r.json, { ok: false, error: 'Purchase lookup temporarily unavailable', retryable: true });
+  assert.deepEqual(writes(kv), []);
+
+  // /auth/refresh-purchases with Stripe down: 503 retryable, nothing cached.
+  kv = makeKV({ 'purchases:buyer@x.com': '[]' });
+  r = await call(kv, 'POST', '/auth/refresh-purchases', { token: goodToken, body: {} });
+  assert.equal(r.status, 503);
+  assert.equal(r.json.retryable, true);
+  assert.deepEqual(writes(kv), []);
+  r = await call(makeKV(), 'POST', '/auth/refresh-purchases', { token: tamperedToken, body: {} });
+  assert.equal(r.status, 401, 'refresh with a bad token is still 401');
+
+  // Stripe healthy again: fresh list, cached, no stale flag.
+  stripeOk = true;
+  kv = makeKV();
+  r = await call(kv, 'GET', '/auth/session', { token: goodToken });
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.json.products, []);
+  assert.equal('stale' in r.json, false);
+  assert.ok(kv.store.has('purchases:buyer@x.com'));
+  r = await call(makeKV(), 'POST', '/auth/google', { body: { credential: 'google-id-token' } });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.ok, true);
+}
+
+console.log('OK: signature accept/reject/stale, getPurchases hit/miss/force/Stripe-error, webhook invalidation, whole-Worker Stripe-down (session 200 stale, google/refresh 503, bad token 401), purchases:${...} only inside getPurchases block.');

@@ -98,6 +98,35 @@
   // API calls
   // ---------------------------------------------------------------------------
 
+  // A failed call rejects with err.status = the HTTP status (absent for a
+  // network error). Only a 401 means "this session is invalid"; anything else
+  // (network, 5xx, 503 from a Stripe outage) is transient. See isAuthFailure.
+  function checkResponse(r) {
+    if (!r.ok) {
+      var err = new Error('API error ' + r.status);
+      err.status = r.status;
+      throw err;
+    }
+    return r.json();
+  }
+
+  function isAuthFailure(err) {
+    return !!err && err.status === 401;
+  }
+
+  // The one place a failed API call may sign the user out: on a 401 only.
+  // Returns true if it signed out. Purchase flags are left as they are.
+  function endSessionIfUnauthorised(err, context) {
+    if (isAuthFailure(err)) {
+      clearSession();
+      currentUser = null;
+      updateUI();
+      return true;
+    }
+    console.warn('[mw-auth] ' + context + ' failed; keeping the session:', err);
+    return false;
+  }
+
   function apiPost(path, body, token) {
     var headers = { 'Content-Type': 'application/json' };
     if (token) headers['Authorization'] = 'Bearer ' + token;
@@ -105,10 +134,7 @@
       method: 'POST',
       headers: headers,
       body: JSON.stringify(body),
-    }).then(function (r) {
-      if (!r.ok) throw new Error('API error ' + r.status);
-      return r.json();
-    });
+    }).then(checkResponse);
   }
 
   function apiGet(path, token) {
@@ -117,10 +143,7 @@
     return fetch(API_BASE + path, {
       method: 'GET',
       headers: headers,
-    }).then(function (r) {
-      if (!r.ok) throw new Error('API error ' + r.status);
-      return r.json();
-    });
+    }).then(checkResponse);
   }
 
   // ---------------------------------------------------------------------------
@@ -191,7 +214,8 @@
 
     apiGet('/auth/session', token)
       .then(function (data) {
-        if (!data.ok) throw new Error('Session invalid');
+        if (!data.ok) throw new Error('Session check returned ok:false');
+        if (data.stale) console.warn('[mw-auth] purchase lookup unavailable; using last-known purchases');
         applyPurchases(data.products, data.premium);
         setUser({
           email: data.user.email,
@@ -201,10 +225,8 @@
           premium: data.premium,
         });
       })
-      .catch(function () {
-        clearSession();
-        currentUser = null;
-        updateUI();
+      .catch(function (err) {
+        endSessionIfUnauthorised(err, 'session check');
       });
   }
 
@@ -240,6 +262,9 @@
         }
         notifyListeners();
         return data;
+      }, function (err) {
+        endSessionIfUnauthorised(err, 'purchase refresh');
+        throw err;
       });
   }
 
@@ -513,12 +538,13 @@
   // ---------------------------------------------------------------------------
 
   var CHECKOUT_NOTICE = 'Payment received. Sign in with the Google account for the email you paid with to unlock your course.';
+  var CHECKOUT_RETRY_NOTICE = "Couldn't confirm your purchase just now. Reload in a minute.";
 
-  function showPaymentReceivedNotice() {
+  function showPaymentReceivedNotice(text) {
     var note = document.createElement('div');
     note.id = 'mw-payment-notice';
     note.setAttribute('role', 'status');
-    note.textContent = CHECKOUT_NOTICE;
+    note.textContent = text || CHECKOUT_NOTICE;
     note.style.cssText = 'margin:1rem auto;max-width:40rem;padding:.8rem 1rem;border:1px solid #d4a847;border-radius:8px;' +
       'background:rgba(212,168,71,.08);color:#e8eaf0;font-family:Outfit,system-ui,sans-serif;font-size:.85rem;line-height:1.5;text-align:center';
     // Sit just before the buy section, so mw-auth's sign-in gate (which rewrites
@@ -548,7 +574,11 @@
     if (getSession()) {
       refreshPurchases()
         .then(function () { window.location.reload(); })
-        .catch(function (err) { console.warn('[mw-auth] purchase refresh after checkout failed:', err); });
+        .catch(function (err) {
+          // A 401 has already signed the user out, so ask them to sign in;
+          // anything else is transient, so they stay signed in and retry.
+          showPaymentReceivedNotice(isAuthFailure(err) ? CHECKOUT_NOTICE : CHECKOUT_RETRY_NOTICE);
+        });
     } else {
       showPaymentReceivedNotice();
     }

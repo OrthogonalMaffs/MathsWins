@@ -447,6 +447,10 @@ function buildProductList(purchaseResult) {
  * buyer's product list calls this; nothing else reads or writes purchases:<email>.
  * Cache-aside: KV first (unless force), else Stripe, then cache for 1 hour.
  * A Stripe webhook deletes the entry when a payment completes or is refunded.
+ *
+ * Returns { products, upstreamError }. If Stripe fails, products is null and
+ * upstreamError is true; nothing is cached, and the caller decides the
+ * fallback. A Stripe outage must never look like "this user bought nothing".
  */
 async function getPurchases(email, env, { force = false } = {}) {
   const normEmail = String(email || '').trim().toLowerCase();
@@ -454,11 +458,17 @@ async function getPurchases(email, env, { force = false } = {}) {
 
   if (!force) {
     const cached = await env.RESTORE_KV.get(cacheKey);
-    if (cached) return JSON.parse(cached);
+    if (cached) return { products: JSON.parse(cached), upstreamError: false };
   }
 
-  const purchaseResult = await lookupPurchases(normEmail, env.STRIPE_SECRET_KEY);
-  const productList = buildProductList(purchaseResult);
+  let productList;
+  try {
+    const purchaseResult = await lookupPurchases(normEmail, env.STRIPE_SECRET_KEY);
+    productList = buildProductList(purchaseResult);
+  } catch (err) {
+    console.warn('getPurchases: Stripe lookup failed:', err && err.message);
+    return { products: null, upstreamError: true };
+  }
 
   await env.RESTORE_KV.put(cacheKey, JSON.stringify(productList), {
     expirationTtl: 3600,
@@ -466,8 +476,14 @@ async function getPurchases(email, env, { force = false } = {}) {
   // Spend may have changed, so any cached upgrade-credit result is stale.
   await env.RESTORE_KV.delete(`upgrade-credit:${normEmail}`);
 
-  return productList;
+  return { products: productList, upstreamError: false };
 }
+
+const UPSTREAM_UNAVAILABLE = {
+  ok: false,
+  error: 'Purchase lookup temporarily unavailable',
+  retryable: true,
+};
 
 /** Drop every cached answer for an email (called from the Stripe webhook). */
 async function invalidatePurchases(email, env) {
@@ -862,7 +878,11 @@ async function handleGoogleAuth(request, env) {
 
   const email = googleUser.email.toLowerCase();
 
-  const productList = await getPurchases(email, env);
+  const { products: productList, upstreamError } = await getPurchases(email, env);
+  if (upstreamError) {
+    // 503, not 401: the sign-in was fine, Stripe wasn't. Retry later.
+    return jsonResponse(UPSTREAM_UNAVAILABLE, 503, request);
+  }
 
   // Build session token (30-day expiry)
   const now = Math.floor(Date.now() / 1000);
@@ -911,9 +931,12 @@ async function handleSessionCheck(request, env) {
     return jsonResponse({ ok: false, error: 'Invalid or expired session.' }, 401, request);
   }
 
-  // Always the current list (KV, or Stripe on a miss), never the products
-  // frozen into the token, so a purchase shows on the next page load.
-  const products = await getPurchases(payload.email, env);
+  // The current list (KV, or Stripe on a miss), so a purchase shows on the
+  // next page load. If Stripe is down, fall back to the products frozen into
+  // the token (stale: true) rather than failing: a valid session stays valid.
+  const lookup = await getPurchases(payload.email, env);
+  const stale = lookup.upstreamError;
+  const products = stale ? (Array.isArray(payload.products) ? payload.products : []) : lookup.products;
 
   return jsonResponse(
     {
@@ -925,6 +948,7 @@ async function handleSessionCheck(request, env) {
       },
       products,
       premium: products.some((p) => p.key === 'mw_premium'),
+      ...(stale ? { stale: true } : {}),
     },
     200,
     request,
@@ -951,7 +975,10 @@ async function handleRefreshPurchases(request, env) {
   const email = payload.email;
 
   // Force fresh Stripe lookup (also re-caches and clears upgrade credit)
-  const productList = await getPurchases(email, env, { force: true });
+  const { products: productList, upstreamError } = await getPurchases(email, env, { force: true });
+  if (upstreamError) {
+    return jsonResponse(UPSTREAM_UNAVAILABLE, 503, request);
+  }
 
   // Issue new session token with updated products
   const now = Math.floor(Date.now() / 1000);
