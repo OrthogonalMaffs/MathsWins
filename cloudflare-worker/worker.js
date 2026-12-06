@@ -9,12 +9,14 @@
  *   GET  /auth/session — verify a session JWT, return user info + products
  *   POST /auth/refresh-purchases — force Stripe re-lookup after new purchase
  *   GET  /auth/upgrade-credit — calculate upgrade credit, generate Stripe coupon
+ *   POST /stripe/webhook — Stripe events; clears cached purchases for the buyer
  *
  * Environment bindings
  *   STRIPE_SECRET_KEY   — Stripe secret key (restricted to read-only customers/charges)
  *   RESEND_API_KEY      — Resend API key
  *   HMAC_SECRET         — 256-bit hex secret for HMAC-SHA256 token signing
  *   GOOGLE_CLIENT_ID    — Google OAuth 2.0 Client ID (for Sign In with Google)
+ *   STRIPE_WEBHOOK_SECRET — signing secret (whsec_...) of the /stripe/webhook endpoint
  *   RESTORE_KV          — Cloudflare KV namespace
  */
 
@@ -436,6 +438,143 @@ function buildProductList(purchaseResult) {
 }
 
 // ---------------------------------------------------------------------------
+// Purchases cache + Stripe webhook invalidation
+// ---------------------------------------------------------------------------
+
+// PURCHASES-CACHE-START (cloudflare-worker/test-purchases-cache.mjs reads this block)
+/**
+ * The one answer to "what has this email bought?". Every handler that needs a
+ * buyer's product list calls this; nothing else reads or writes purchases:<email>.
+ * Cache-aside: KV first (unless force), else Stripe, then cache for 1 hour.
+ * A Stripe webhook deletes the entry when a payment completes or is refunded.
+ */
+async function getPurchases(email, env, { force = false } = {}) {
+  const normEmail = String(email || '').trim().toLowerCase();
+  const cacheKey = `purchases:${normEmail}`;
+
+  if (!force) {
+    const cached = await env.RESTORE_KV.get(cacheKey);
+    if (cached) return JSON.parse(cached);
+  }
+
+  const purchaseResult = await lookupPurchases(normEmail, env.STRIPE_SECRET_KEY);
+  const productList = buildProductList(purchaseResult);
+
+  await env.RESTORE_KV.put(cacheKey, JSON.stringify(productList), {
+    expirationTtl: 3600,
+  });
+  // Spend may have changed, so any cached upgrade-credit result is stale.
+  await env.RESTORE_KV.delete(`upgrade-credit:${normEmail}`);
+
+  return productList;
+}
+
+/** Drop every cached answer for an email (called from the Stripe webhook). */
+async function invalidatePurchases(email, env) {
+  const normEmail = String(email || '').trim().toLowerCase();
+  await env.RESTORE_KV.delete(`purchases:${normEmail}`);
+  await env.RESTORE_KV.delete(`upgrade-credit:${normEmail}`);
+}
+
+const STRIPE_SIGNATURE_TOLERANCE_S = 300;
+
+function timingSafeEqualHex(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let mismatch = 0;
+  for (let i = 0; i < a.length; i++) {
+    mismatch |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return mismatch === 0;
+}
+
+/**
+ * Verifies a Stripe-Signature header ("t=<unix>,v1=<hex>[,v1=<hex>...]"):
+ * HMAC-SHA256 over `${t}.${rawBody}` with the endpoint's signing secret, and
+ * the timestamp within 5 minutes of now. Returns true or false, never throws.
+ */
+async function verifyStripeSignature(rawBody, header, secret, nowSec = Math.floor(Date.now() / 1000)) {
+  if (!header || !secret || typeof rawBody !== 'string') return false;
+
+  let t = null;
+  const v1 = [];
+  for (const part of header.split(',')) {
+    const eq = part.indexOf('=');
+    if (eq === -1) continue;
+    const k = part.slice(0, eq).trim();
+    const v = part.slice(eq + 1).trim();
+    if (k === 't') t = v;
+    else if (k === 'v1') v1.push(v);
+  }
+  if (!t || !/^\d+$/.test(t) || v1.length === 0) return false;
+  if (Math.abs(nowSec - Number(t)) > STRIPE_SIGNATURE_TOLERANCE_S) return false;
+
+  try {
+    const encoder = new TextEncoder();
+    const key = await crypto.subtle.importKey(
+      'raw',
+      encoder.encode(secret),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign'],
+    );
+    const sig = await crypto.subtle.sign('HMAC', key, encoder.encode(`${t}.${rawBody}`));
+    const expected = [...new Uint8Array(sig)]
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+    return v1.some((candidate) => timingSafeEqualHex(candidate, expected));
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * POST /stripe/webhook: clears the cached purchases for the buyer's email so
+ * their next page load sees what they just bought (or had refunded).
+ */
+async function handleStripeWebhook(request, env) {
+  const rawBody = await request.text();
+  const valid = await verifyStripeSignature(
+    rawBody,
+    request.headers.get('Stripe-Signature'),
+    env.STRIPE_WEBHOOK_SECRET,
+  );
+  if (!valid) {
+    console.warn('stripe webhook: signature check failed');
+    return new Response('Invalid signature', { status: 400 });
+  }
+
+  let event;
+  try {
+    event = JSON.parse(rawBody);
+  } catch {
+    return new Response('Invalid body', { status: 400 });
+  }
+
+  const obj = (event && event.data && event.data.object) || {};
+  let email = null;
+  if (event.type === 'checkout.session.completed') {
+    email = obj.customer_details && obj.customer_details.email;
+  } else if (event.type === 'charge.refunded') {
+    email = (obj.billing_details && obj.billing_details.email) || obj.receipt_email;
+  } else {
+    return new Response('Ignored', { status: 200 });
+  }
+
+  if (!email) {
+    console.warn(`stripe webhook: ${event.type} ${event.id} has no email; nothing invalidated`);
+    return new Response('OK', { status: 200 });
+  }
+
+  try {
+    await invalidatePurchases(email, env);
+  } catch (err) {
+    console.error(`stripe webhook: KV invalidation failed for ${event.type} ${event.id}:`, err.message);
+  }
+  return new Response('OK', { status: 200 });
+}
+// PURCHASES-CACHE-END
+
+// ---------------------------------------------------------------------------
 // Rate limiting (KV-based, 3 requests per email per hour)
 // ---------------------------------------------------------------------------
 
@@ -723,23 +862,7 @@ async function handleGoogleAuth(request, env) {
 
   const email = googleUser.email.toLowerCase();
 
-  // Check KV cache first (avoids hitting Stripe on every login)
-  const cacheKey = `purchases:${email}`;
-  const cached = await env.RESTORE_KV.get(cacheKey);
-  let productList;
-
-  if (cached) {
-    productList = JSON.parse(cached);
-  } else {
-    // Look up purchases in Stripe
-    const purchaseResult = await lookupPurchases(email, env.STRIPE_SECRET_KEY);
-    productList = buildProductList(purchaseResult);
-
-    // Cache for 1 hour (purchases don't change frequently)
-    await env.RESTORE_KV.put(cacheKey, JSON.stringify(productList), {
-      expirationTtl: 3600,
-    });
-  }
+  const productList = await getPurchases(email, env);
 
   // Build session token (30-day expiry)
   const now = Math.floor(Date.now() / 1000);
@@ -788,16 +911,9 @@ async function handleSessionCheck(request, env) {
     return jsonResponse({ ok: false, error: 'Invalid or expired session.' }, 401, request);
   }
 
-  // Optionally refresh purchases from cache/Stripe if session is older than 1 hour
-  let products = payload.products;
-  const age = Math.floor(Date.now() / 1000) - payload.iat;
-  if (age > 3600) {
-    const cacheKey = `purchases:${payload.email}`;
-    const cached = await env.RESTORE_KV.get(cacheKey);
-    if (cached) {
-      products = JSON.parse(cached);
-    }
-  }
+  // Always the current list (KV, or Stripe on a miss), never the products
+  // frozen into the token, so a purchase shows on the next page load.
+  const products = await getPurchases(payload.email, env);
 
   return jsonResponse(
     {
@@ -834,18 +950,8 @@ async function handleRefreshPurchases(request, env) {
 
   const email = payload.email;
 
-  // Force fresh Stripe lookup
-  const purchaseResult = await lookupPurchases(email, env.STRIPE_SECRET_KEY);
-  const productList = buildProductList(purchaseResult);
-
-  // Invalidate upgrade credit cache (spend may have changed)
-  await env.RESTORE_KV.delete(`upgrade-credit:${email}`);
-
-  // Update cache
-  const cacheKey = `purchases:${email}`;
-  await env.RESTORE_KV.put(cacheKey, JSON.stringify(productList), {
-    expirationTtl: 3600,
-  });
+  // Force fresh Stripe lookup (also re-caches and clears upgrade credit)
+  const productList = await getPurchases(email, env, { force: true });
 
   // Issue new session token with updated products
   const now = Math.floor(Date.now() / 1000);
@@ -1054,6 +1160,11 @@ export default {
     // Upgrade credit — calculate spend, generate coupon
     if (url.pathname === '/auth/upgrade-credit' && request.method === 'GET') {
       return handleUpgradeCredit(request, env);
+    }
+
+    // Stripe webhook — clears cached purchases when a payment completes or is refunded
+    if (url.pathname === '/stripe/webhook' && request.method === 'POST') {
+      return handleStripeWebhook(request, env);
     }
 
     // Health check
