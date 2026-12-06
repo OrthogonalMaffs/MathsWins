@@ -1,6 +1,6 @@
 # MathsWins — Project Document (v10)
 
-**Last updated:** 5 December 2026
+**Last updated:** 6 December 2026
 **Status:** Standalone, Stripe-only. QF Network failed; all QF work (dApp, contracts, backend, specs) is archived at git tag `archive/qf-final` in OrthogonalMaffs/MathsWins. Nothing QF-related is planned.
 
 This is the single source of truth for facts and decisions (process lives in the project instructions). The repo's `PROJECT.md` should be an exact copy of this file. `CLAUDE.md` holds deployed state for Code Claude and must not contradict this document. If it's not in here, it hasn't been decided.
@@ -42,8 +42,9 @@ MaffsGames (maffsgames.co.uk) is Jon's free schools site. Separate domain, repo,
 | Payments | Stripe Payment Links (GBP) |
 | Prices | `/assets/pricing.js`: single source for every displayed price, the homepage course cards and the course count |
 | Auth | Google Identity Services sign-in; magic-link restore at `/restore/` as fallback |
-| Backend | Cloudflare Worker `mathswins-restore` at api.mathswins.co.uk (auth, Stripe purchase lookup, upgrade credit) |
-| User data | Cloudflare KV `RESTORE_KV`; session JWT and `mw_access_*` / `mw_premium` flags in localStorage |
+| Backend | Cloudflare Worker `mathswins-restore` (auth, Stripe purchase lookup, upgrade credit, Stripe webhook). Reachable at api.mathswins.co.uk and mathswins-restore.jonfox78.workers.dev; `mw-auth.js` calls the workers.dev URL. Deployed by pasting `cloudflare-worker/worker.js` into the Cloudflare dashboard (not wrangler). Secrets: STRIPE_SECRET_KEY, HMAC_SECRET, GOOGLE_CLIENT_ID, RESEND_API_KEY, STRIPE_WEBHOOK_SECRET |
+| User data | Cloudflare KV `RESTORE_KV` (`purchases:<email>` cache, 1h; `upgrade-credit:<email>`); session JWT and `mw_access_*` / `mw_premium` flags in localStorage |
+| Stripe webhook | Event destination `mathswins-purchase-cache` → https://api.mathswins.co.uk/stripe/webhook; snapshot payloads; events `checkout.session.completed`, `charge.refunded`; clears the buyer's cache keys |
 | Analytics | GA4 `G-7GTLYCZMXN`, consent mode (default denied) with a cookie banner |
 
 Retired GA4 IDs, never use: G-CLNF7GSB28, G-57E4YC6454, G-WEGLD3L2VQ, G-28ZYY6MXKP.
@@ -54,9 +55,10 @@ Retired GA4 IDs, never use: G-CLNF7GSB28, G-57E4YC6454, G-WEGLD3L2VQ, G-28ZYY6MX
 
 1. User signs in with Google (required before buying; buy sections are hidden behind sign-in).
 2. Buy → Stripe Checkout.
-3. Worker looks up the user's Stripe purchases (checkout sessions with `payment_status = 'paid'`, mapped to courses by product name in `mapProduct()`) and returns a session; frontend sets `mw_access_<slug>` / `mw_premium` flags. Returning from Checkout with `?session_id=` only triggers a verified refresh; no flag is ever set from the URL (since 49c3f7c).
-4. On a new device: sign in with Google → purchases restored from Stripe.
-5. **Upgrade credit:** spend on individual courses (net of refunds) is credited against Premium via single-use Stripe promo codes. The Worker floors the effective price at £0 and caps the coupon at the Lifetime price (total spend ≥ £99.99 → Annual free; ≥ £149.99 → Lifetime free).
+3. Worker looks up the user's Stripe checkout sessions (`payment_status` `paid` or `no_payment_required`) and identifies each line item by **Stripe price ID** via `PRICE_MAP` in `worker.js`. All purchase reads go through `getPurchases()` (KV cache, 1h, Stripe on a miss); the Stripe webhook clears the cache when a checkout completes or a charge is refunded, so a purchase shows on the buyer's next page load (allow up to ~1 minute). Returning from Checkout with `?session_id=` triggers a forced refresh; no flag is ever set from the URL.
+4. **Failure handling:** only an HTTP 401 signs a user out. If Stripe is unavailable, `/auth/session` returns the purchases in the session token (`stale: true`) and the user stays signed in.
+5. On a new device: sign in with Google → purchases restored from Stripe.
+6. **Upgrade credit:** spend on individual courses (net of refunds) is credited against Premium via single-use Stripe promo codes. The Worker floors the effective price at £0 and caps the coupon at the Lifetime price (total spend ≥ £99.99 → Annual free; ≥ £149.99 → Lifetime free).
 
 **Premium unlocks every course, including Options Maths and Crypto Trading Maths** (the `mw_premium` flag unlocks all slugs).
 
@@ -82,7 +84,7 @@ Retired GA4 IDs, never use: G-CLNF7GSB28, G-57E4YC6454, G-WEGLD3L2VQ, G-28ZYY6MX
 
 **Free:** Module 1 of every course, all Everyday Maths, all tools, all games, all Learn articles.
 
-To change a price: change the Stripe Payment Link and `pricing.js` together, then update the JSON-LD `offers` in that course page's `<head>` by hand (crawlers can't read JS-filled prices).
+To change a price: **any new Stripe price must be added to `PRICE_MAP` in `worker.js` and the Worker redeployed, or buyers of that price get nothing.** Then update the Payment Link and `pricing.js` together, and the JSON-LD `offers` in that course page's `<head>` by hand (crawlers can't read JS-filled prices). Test and gift links may be new Payment Links, but must use an existing price.
 
 ---
 
@@ -156,14 +158,16 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 
 ## Open Items
 
-1. **Analytics claim contradicts reality.** The homepage says "Cookieless analytics", but the site runs a consent banner and GA4 sets cookies once accepted. Either drop the claim or return to cookieless (`storage: 'none'`, no banner). Decision for Jon.
-2. **Worker may not recognise some purchases (found 5 Dec 2026, unconfirmed).** `mapProduct()` reads the tier from the product name (e.g. "Sports Betting Maths – Basic"), but Stripe's Sports Betting product is named "Sports Betting Maths" with three prices and no tier suffix, so those purchases may map to nothing. Jon to confirm line-item names in Stripe. If more than one course is affected, map purchases by Stripe price ID instead of by name. Must be fixed before tiers are enforced.
-3. **£0 checkouts are ignored.** The Worker skips sessions whose `payment_status` isn't `'paid'`; 100%-off checkouts are `'no_payment_required'`. Blocks the planned gift upgrade for the one Sports Betting Basic buyer (decided: gift them Master via a 100%-off code rather than grandfather in code).
-4. **Tier enforcement (decided: enforce).** Any tier currently unlocks the whole course, because pages check that an `mw_access_<slug>` flag exists, not its tier. Tier ranges move into `pricing.js` and drive both the copy and the unlocking. Flags must be reconciled with the Worker's list on every load: stale values such as `"granted"` from the old `?session_id=` handler count as no access. Pending: confirm cumulative tiers. Paid content also ships in public HTML in a public repo; browser-side gating only stops casual sharing (accepted for now).
-5. **Compliance gaps.** Poker School lacks the helpline and GamCare; Roulette lacks GamCare. Notices are written by hand on each page, so a shared component is the likely fix. Decide whether Trading and Options carry a general capital-at-risk line.
-6. **Stripe settings to confirm (Jon):** each Payment Link's after-payment redirect (recommended: back to its course page with `?session_id={CHECKOUT_SESSION_ID}`); whether any minimum charge is set on upgrade-credit coupons.
-7. **Search Console:** request removal of the deleted `/parents/` and game URLs.
-8. **Undecided / unknown:** FPL Maths (planned for Aug 2026; not in repo); Card Counter Tool (originally depended on QF NFTs; would need a Stripe-based design).
+1. **Tier enforcement (decided: enforce; committed to a customer "this week", 6 Dec 2026).** Any tier currently unlocks the whole course because pages check that an `mw_access_<slug>` flag exists, not its tier (the Worker returns the correct tier). Tier ranges move into `pricing.js` and drive both copy and unlocking via a shared `mwAuth.hasAccess(slug, module)`; flags are reconciled with the Worker's list on every load (stale values such as `"granted"` from the old `?session_id=` handler count as no access). **Pending: ladder (cumulative) vs slices** — PC recommends ladder. The one Sports Betting Basic buyer was emailed a free Master upgrade (single-use 100%-off code) on 6 Dec. Paid content also ships in public HTML in a public repo; browser-side gating only stops casual sharing (accepted for now).
+2. **Annual Premium never expires.** It's a yearly subscription, but the Worker treats any Premium purchase as permanent; cancellation or non-renewal isn't checked. No Annual buyers yet.
+3. **Refunds don't revoke access.** The webhook clears the cache on `charge.refunded`, but `lookupPurchases` still grants the course. Decision for Jon: should a refund remove access?
+4. **Analytics claim contradicts reality.** The homepage says "Cookieless analytics", but the site runs a consent banner and GA4 sets cookies once accepted. Either drop the claim or return to cookieless (`storage: 'none'`, no banner). Decision for Jon.
+5. **Compliance gaps.** Poker School lacks the helpline and GamCare; Roulette lacks GamCare. Notices are hand-written per page, so a shared component is the likely fix. Decide whether Trading and Options carry a general capital-at-risk line.
+6. **Stripe settings (Jon):** set each Payment Link's after-payment redirect back to its course page with `?session_id={CHECKOUT_SESSION_ID}`; deactivate test links (Lottery `…0K`, Slots `…0N`, and the Sports Betting gift link `…0M` once redeemed) and the test promotion codes; check whether any minimum charge is set on upgrade-credit coupons.
+7. **Existing buyers:** ask the Lifetime buyer and the £17.99 Sports Betting buyer to sign in once, so their access is confirmed through the Worker rather than an old browser flag.
+8. **KV write limits:** free plan allows 1,000 writes and 1,000 deletes a day; each cache miss costs one of each. Watch Workers analytics as traffic grows.
+9. **Search Console:** request removal of the deleted `/parents/` and game URLs.
+10. **Undecided / unknown:** FPL Maths (planned for Aug 2026; not in repo); Card Counter Tool (originally depended on QF NFTs; would need a Stripe-based design).
 
 ---
 
@@ -183,3 +187,6 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 | Same content on MathsWins and MaffsGames split SEO and blurred brands | No shared content between the sites |
 | Building on QF Network: chain failed, bridged funds stranded, the dApp had to be withdrawn | Don't make core revenue or access depend on a single third-party chain or token |
 | Ground-truth docs went stale after a big change | After any structural change, update this doc, PROJECT.md and CLAUDE.md in the same task |
+| Worker identified purchases by product name; tiered courses and Premium ("MathsWin" vs "MathsWins") never matched, so most buyers were invisible to sign-in (fixed 6 Dec 2026) | Identify purchases by Stripe price ID; never by editable display names |
+| Purchase cache and session token were never invalidated on payment, so buyers who signed in before paying saw nothing | Event-driven invalidation (Stripe webhook) and one shared read path |
+| Any API error signed users out | Only a 401 ends a session; upstream failures degrade to last-known data |
