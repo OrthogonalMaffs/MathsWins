@@ -124,4 +124,5 @@ scripts/
   test-partials.js                  # The partials and the lint
   test-ground-truth.js              # CLAUDE.md and the rules hold no module counts, prices or Payment Link counts
   test-maths-boxes.js               # Maths boxes use the shared rule and the one source convention
+  test-course-screens.js            # On every course page the screens are siblings and <div> tags balance
 ```
