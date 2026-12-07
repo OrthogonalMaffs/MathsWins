@@ -1,57 +1,74 @@
 # MathsWins — CLAUDE.md
 
-## Identity
-Platform: Academy (11 courses), Tools (28), Games (7), Everyday Maths (6), Learn (7 articles). Separate from MaffsGames (schools site, zero crossover).
-- **Site:** mathswins.co.uk (GitHub Pages) | **Repo:** OrthogonalMaffs/MathsWins
-- **Contact:** contact@mathswins.co.uk
-- **Standalone and Stripe-only as of Dec 2026.** The QF dApp, contracts and backend are archived at git tag `archive/qf-final`.
-- PROJECT.md is the decisions source of truth; CLAUDE.md must not contradict it.
+How to work in this repo. **Facts and decisions live in `PROJECT.md`** (brand, catalogue, prices, stack, design system, compliance, open items, roadmap). This file and `.claude/rules/` say how to work in the code and point to PROJECT.md instead of restating it. If a fact is needed here, write "See PROJECT.md §Section", never the fact itself: `scripts/test-ground-truth.js` fails the build if a course module count, a price or a Payment Link count appears in this file or a rules file.
 
-## Reference Files (read on demand)
-- `.claude/rules/` — academy courses, tools list, games roster, payment config, auth flow, directory structure
-- `docs/stripe-payments.md` — Stripe Payment Links, access keys, upgrade credit, pricing.js rule
+## Where things are
+- `PROJECT.md` — the single source of truth for facts and decisions. Read it first.
+- `.claude/rules/academy-courses.md` — how a course page is built and gated
+- `.claude/rules/tools-list.md` — how a tool page is built
+- `.claude/rules/auth-flow.md` — sign-in, sessions and magic-link restore
+- `.claude/rules/payment-config.md` — Stripe and Worker purchase mechanics, access functions, upgrade credit
+- `.claude/rules/directory-structure.md` — the directory tree
 
-## Tech Stack
-- Single-file HTML (no runtime build, no framework), KaTeX 0.16.9 served from `/assets/katex/0.16.9/` for maths rendering
-- Fonts are self-hosted: woff2 files and `fonts.css` in `/assets/fonts/`, linked on every page by the generated `<!-- gen:fonts -->` block (`scripts/partials/fonts.html`). A new page must carry that marker pair in its `<head>`. No page may reference Google Fonts or jsDelivr; the drift check fails if one does. A new family or weight means a new woff2 file and `@font-face` rule in `fonts.css`
-- Course cards on `index.html` and `academy/index.html` are generated from `assets/pricing.js`: after editing course data run `node scripts/build.js` and commit the result (the `Tests and generated HTML` GitHub Action fails a PR otherwise; it also runs every test file in `cloudflare-worker/` and `scripts/`). Never edit between the `COURSE-CARDS` markers by hand
-- The GA4 snippet and cookie banner are generated into every page from `scripts/partials/analytics.html` and `scripts/partials/cookie-banner.html`, between `<!-- gen:analytics -->` and `<!-- gen:cookie-banner -->` markers. A new page must carry both marker pairs (and the fonts pair); no page may have analytics or banner code of its own. Google's tag loads only after the visitor accepts. To send an event, call `mwTrack(name, {tool, ...})`: it sends nothing without consent and only the bands and labels listed in `MW_TRACK_PARAMS` in the analytics partial (never a raw number or free text); pages must not call `gtag` directly. Edit the partial, run `node scripts/build.js`
-- GitHub Pages hosting, Stripe Payment Links + localStorage (Phase 1 live)
-- Cloudflare Workers + KV for auth (`api.mathswins.co.uk`)
-- Google Identity Services for sign-in, GA4 (`G-7GTLYCZMXN`) loaded only after consent
+One topic, one file. Before adding a section anywhere, check it isn't already owned by another file.
 
-## Business Model
-- **Premium:** Annual £99.99 / Lifetime £149.99, includes all 11 courses including Options and Crypto Trading
-- **Free:** Games, Everyday Maths, Tools, Module 1 of all courses
-- **Upgrade credit:** spend toward individual courses credited against Premium
+## Task contract
+Tasks arrive from Jon, written by Project Claude, with seven fields. Do not begin work unless all seven are present; if one is missing, ask Jon for it.
 
-## Theme
-- **Main site:** #050709 bg, #d4a847 gold, #0d9488 teal | Fonts: DM Mono, Bebas Neue, Crimson Pro, Outfit
-- **Tone:** Confident, mathematical, zero-bullshit. Educational, not gambling.
-- `.mb` math box | `.pln` plain English | `.pt` practical tip | `.dg` danger warning
-
-## Relationship to Other Projects
-- **maffsgames.co.uk** — sister site, schools-only. No content shared with MaffsGames; only link is the About credibility line. Zero branding crossover.
-
-## Safety
-- No wallet connection code without explicit approval
-- No crossover with maffsgames.co.uk branding or contact
-
-## Task Contract
-
-All tasks arriving from Jon (relayed from Claude chat) will be structured as follows.
-Do not begin work unless all six fields are present:
-
-TASK: [one sentence description]
+```
+TASK: [one sentence]
 ROOT CAUSE: [what is actually wrong]
+CLASS CHECK: [is this finding an instance of a bug class per the criteria below? If yes, EXACT CHANGE addresses the architectural layer. If no, state why the bug is local.]
 EXACT CHANGE: [file, function, what changes to what]
 DO NOT TOUCH: [explicit exclusions]
-SUCCESS CONDITION: [how to know the task is complete]
-STOP IF: [conditions that require you to halt and report back to Jon]
+SUCCESS CONDITION: [how to know it's done]
+STOP IF: [conditions requiring Jon's input before proceeding]
+```
+
+CLASS CHECK comes third, before EXACT CHANGE, because its answer decides what EXACT CHANGE looks like. A finding is an instance of a bug class when any of these hold:
+- the same bug shape appears in two or more components;
+- the bug is in shared infrastructure called by multiple components;
+- the bug is the absence of safety in a function called from multiple paths.
+
+If it is a class, the fix goes in the shared layer. A flag or patch in one caller to work around shared code is the wrong answer. If the bug is local (a typo, one page's own logic), fix it locally and say why it is local.
 
 ### Behaviour rules
 - Before touching any file, state your understanding of the ROOT CAUSE in one sentence.
 - If you hit something unexpected, do not improvise. Invoke STOP IF and report back.
-- Do not refactor, rename, reformat, or tidy anything outside EXACT CHANGE.
-- One pass. If it isn't right, stop and report — do not attempt iterative self-correction.
-- If a task arrives without this structure, ask Jon for the missing fields before proceeding.
+- Do not refactor, rename, reformat or tidy anything outside EXACT CHANGE. Report stale items instead.
+- One pass. If it isn't right, stop and report; do not attempt iterative self-correction.
+- When stuck or uncertain, say so immediately, with what you know and what you don't. Bad news delivered immediately is better than a problem discovered later.
+
+## Working rules
+- **Who decides:** Jon owns all architecture, mathematics and financial decisions. Project Claude owns design and approach, and writes the contracts. Code Claude implements what is specified. If you think a better approach exists, state it once, clearly, then implement what Jon decides.
+- **Branch and PR:** work on a branch and open a PR. Never merge without Jon's explicit approval.
+- **PROJECT.md:** when a contract changes a fact, update PROJECT.md in the same PR. Never restate its facts in this file or the rules.
+- **Report in plain English:** what changed, the result of each success condition, any decisions you made, and what Jon must do. Run every test before reporting.
+- **Safety:** no wallet connection code without explicit approval. No crossover with MaffsGames in content, branding or contact details (see PROJECT.md §Separation From MaffsGames).
+
+## Build and test
+- `node scripts/build.js` — runs every generator. Run it after editing `assets/pricing.js` or anything in `scripts/partials/`, and commit the result.
+- `node scripts/build.js --check` — what CI runs: fails if a page differs from the generators' output.
+- Tests: every `test-*` file in `cloudflare-worker/` and `scripts/`. Run them all from the repo root:
+  ```bash
+  for f in cloudflare-worker/test-*.mjs scripts/test-*.js; do node "$f" || echo "FAILED $f"; done
+  ```
+  They need no network, secrets or dependencies.
+- The "Tests and generated HTML" GitHub Action (`.github/workflows/generated-html.yml`) runs the build check and every test file on each PR and each push to main. A new `test-*` file in either folder is picked up without editing the workflow.
+- Tests take course data (module counts, tiers, unlocks, display prices) from `assets/pricing.js`; they hold none of their own. The one hand-written table is the Stripe price list in `test-price-map.mjs`, which is the independent side of a cross-check against `pricing.js`.
+
+## Building pages
+Pages are single-file HTML with no runtime build and no framework (stack: PROJECT.md §Technical Stack; look and components: §Design System; what every page needs before it ships: §Deployment Checklist; notices: §Compliance).
+
+- **Generated blocks.** Every page carries three marker pairs, filled by `scripts/build-partials.js` from `scripts/partials/`: `<!-- gen:fonts -->` in the `<head>`, `<!-- gen:analytics -->` and `<!-- gen:cookie-banner -->`. A new page must carry all three. Never edit between the markers by hand; edit the partial and run the build.
+- **Fonts and KaTeX** are self-hosted under `/assets/`. No page may reference Google Fonts or jsDelivr; the drift check fails if one does. A new font family or weight needs a new woff2 file and an `@font-face` rule in `/assets/fonts/fonts.css`.
+- **Analytics.** No page has analytics or banner code of its own. Google's tag loads only after the visitor accepts (consent is stored in localStorage as `mw_cookies`). To send an event call `mwTrack(name, {tool, ...})`: it sends nothing without consent, and only the bands and labels listed in `MW_TRACK_PARAMS` in the analytics partial, never a raw number or free text. Pages must not call `gtag` directly.
+- **Prices and course data** come from `assets/pricing.js` only. An element with `data-price="<key>"` is filled from it. The course cards on `index.html` and `academy/index.html` are generated from it between the `COURSE-CARDS` markers; never edit between those markers by hand.
+- **Access.** No page reads purchase flags from localStorage. Pages ask `mwAuth` (see `payment-config.md`).
+- **JavaScript:** no non-ASCII identifiers.
+
+## Deploying the Worker
+`cloudflare-worker/worker.js` is deployed by Jon pasting the file into the Cloudflare dashboard, not by wrangler. Code Claude cannot deploy it. The repo must always match what is live, so:
+- any PR that changes `worker.js` says so in its report, and after the merge the report gives Jon the exact commit to paste from;
+- never describe a Worker change as live until Jon confirms the paste;
+- secrets are set in the dashboard (names: PROJECT.md §Technical Stack) and never appear in the repo.

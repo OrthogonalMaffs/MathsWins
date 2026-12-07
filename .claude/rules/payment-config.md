@@ -1,58 +1,45 @@
-# Payment Configuration
-- Do not interpret tool output — show raw output and wait for instruction
-- When stuck or uncertain — say so immediately with what you know and what you don't
-- Bad news delivered immediately is better than a problem discovered later
+# Stripe and Worker purchase mechanics
 
-### Division of Labour
-- Jon owns all architecture, mathematics, and financial decisions
-- Pretty Claude (architecture instance) owns design and approach decisions
-- Claude Code implements what is specified by Jon and Pretty Claude
-- If you think a better approach exists — state it once clearly, then implement what Jon decides
+How a purchase is recognised, cached and turned into access. Prices, what is on sale, how many Stripe prices exist and the purchase decisions are in PROJECT.md §Pricing and §Access & Purchase Flow. Sign-in and tokens are in `auth-flow.md`.
 
-### Platform Content Policy
-- Words "idiot" and "stupid" must never appear anywhere on any platform. "Muppet" is actively encouraged where appropriate.
+## Recognising a purchase — `cloudflare-worker/worker.js`
+- **`PRICE_MAP`** maps each Stripe price ID to `{ key, value }` (plus `premium: true` for Premium). `key` is `mw_access_<slug>` or `mw_premium`; `value` is the tier name for a tiered course, `'true'` otherwise. `mapPrice()` returns null, with a warning, for an unknown ID.
+- A purchase is identified by price ID only, never by a product name (names are editable in Stripe).
+- **A new Stripe price must be added to `PRICE_MAP`, and the Worker redeployed, or its buyers get nothing.** `test-price-map.mjs` holds the same list by hand, with each amount, and checks it against `PRICE_MAP` and `assets/pricing.js`; add the new price there too.
+- `lookupPurchases()` reads the buyer's Stripe checkout sessions by email. The highest tier bought for a course wins. Premium sets every course key.
+- **`getPurchases(email, env, { force })`** is the only read path: KV cache first, Stripe on a miss. Only `/auth/refresh-purchases` forces a fresh Stripe lookup.
+- If Stripe is unavailable, `/auth/session` answers from the purchases in the session token and marks the response `stale: true`.
 
----
+## Cache and webhook
+- KV namespace `RESTORE_KV`: `purchases:<email>` and `upgrade-credit:<email>` (lifetimes: PROJECT.md §Technical Stack, User data; the upgrade-credit result is kept for 24 hours).
+- `POST /stripe/webhook` verifies Stripe's signature with `STRIPE_WEBHOOK_SECRET` and, on `checkout.session.completed` or `charge.refunded`, deletes both of the buyer's cache keys (`invalidatePurchases()`). A bad signature gets a 400 and deletes nothing.
+- `STRIPE_SECRET_KEY` needs Read on Checkout Sessions and Customers, and Write on Coupons and Promotion Codes.
 
-## Origin Story
-MathsWins started as the commercial half of the MaffsGames project, which began as a single platform mixing free schools games with commercial content. The two were split into separate sites.
+## Purchase flags in the browser — `auth/mw-auth.js`
+- The Worker's purchase list is copied into localStorage as `mw_access_<slug>` (tier name or `true`) and `mw_premium`.
+- **Reconciliation:** every fresh response from sign-in, `/auth/session`, `/auth/refresh-purchases` or `/verify` clears all purchase flags and applies the Worker's list. A `stale: true` response leaves them as they are. Sign-out clears them.
+- The flags are a copy, not proof: they count only for a signed-in user, and only `mw-auth.js` reads them. **No page reads `mw_access_*` or `mw_premium` itself**; `test-page-access.mjs` and `test-access-ladder.mjs` check this.
+- There is no "All Access" product. A leftover `mw_access_all` flag opens nothing and is deleted at reconciliation.
 
-- **maffsgames.co.uk** — schools only. Free curriculum-aligned maths games for UK classrooms. No crypto, no gambling content. Repo: `OrthogonalMaffs/maffsgames`
-- **mathswins.co.uk** — this repo. Free maths games + Maths Always Wins academy + Everyday Maths + Tools. Stripe only. Repo: `OrthogonalMaffs/MathsWins`
+## Deciding access — one place
+All three functions apply the same rules: nothing beyond the free first module when signed out, and only a flag value that is in the course's ladder counts (`granted`, an unknown tier or any other value counts as nothing).
+- `mwAuth.canOpen(slug, n)` — may the user open module `n`? Module 1 is always free. Otherwise the user must be signed in and hold Premium, or a tier whose entry in the course's `unlocks` table in `assets/pricing.js` reaches `n`.
+- `mwAuth.hasAccess(slug)` — full access: the user can open the course's last module.
+- `mwAuth.getTier(slug)` — what to display: `premium`, the tier name, `full` for a single-tier course, or null.
 
-The separation was a clean migration — games were moved (not rebuilt), git history for the originals lives in the maffsgames repo. The two brands must have zero crossover — separate domains, separate email, separate branding.
+The ladder (which tier opens which modules) is the `unlocks` table in `assets/pricing.js` and nowhere else.
 
-## What MathsWins Is
-A platform with four pillars:
+## Buying
+- Buy sections are hidden behind sign-in: `#mw-buy-section` on course pages and `#mw-premium-section` on the academy hub show a sign-in prompt to a signed-out visitor.
+- On a course page the buy section is hidden only with the top tier or Premium. With a lower tier, that tier shows "Owned", lower tiers "Included", and higher tiers stay for sale.
+- **Return from Checkout:** on a `?session_id=` return, `mw-auth.js` strips it from the URL. Signed in, it calls `mwAuth.refreshPurchases()` and reloads; signed out, it shows a "Payment received, sign in" notice. The URL never sets a flag.
+- To change a price or add a product, follow PROJECT.md §Pricing.
 
-### 1. Games — Free skill-based maths games (7, all live)
-Pure logic, reasoning, and number sense. No luck, no gambling.
+## Upgrade credit
+- `GET /auth/upgrade-credit` totals the user's spend on individual courses, net of refunds, creates a single-use Stripe coupon and promotion code for that amount, and returns the effective Premium prices. Limits and thresholds: PROJECT.md §Access & Purchase Flow.
+- `/auth/refresh-purchases` and the webhook both discard the cached result.
+- When a user is signed in, `mw-auth.js` calls the endpoint and adds `?prefilled_promo_code=CODE` and the effective price to every Premium link on the page. Both Premium Payment Links must have "Allow promotion codes" switched on in Stripe.
 
-### 2. Academy — "Maths Always Wins" courses (11 courses, all in Premium £149.99 lifetime)
-Educational deep-dives into the mathematics behind games of chance, betting, and trading. Not gambling tools — mathematical education. The thesis: understand the maths BEFORE you play.
-
-### 3. Everyday Maths — Free financial literacy courses (6 courses, all live)
-The mathematics behind everyday financial decisions. Tax, mortgages, pensions, compound interest, inflation, probability. Free forever.
-
-### 4. Tools — Free standalone calculators (28 live)
-Focused single-purpose tools. Finance, self-employment, property, family, lifestyle, betting, crypto.
-
-### 5. Learn — Free educational articles
-SEO-focused articles explaining mathematical concepts. Hub at `/learn/` with CollectionPage schema.
-
-## Business Model
-**Stripe only (card):**
-- Stripe Payment Links, GBP
-
-**Stripe payment integration (Phase 1 — LIVE):**
-- 10 products, 19 prices, 18 Payment Links created
-- localStorage-based access: `mw_access_SLUG` per course, `mw_access_all` for All Access
-- Buy buttons on all 11 academy course pages + Academy hub
-- Redirect URL pattern: `?session_id={CHECKOUT_SESSION_ID}` (deferred — not yet set in Stripe dashboard)
-- Phase 1 is client-side only — any payment unlocks all content for that course
-- **Purchases gated behind Google login** — buy buttons replaced with "Sign in to purchase" when not logged in
-
-**Confirmed pricing:**
-- Slots, Lottery, Baccarat: £1.99 (single tier)
-- Roulette, Craps: £3.99 (single tier)
-- Trading: Basic £6.99, Advanced £12.99
+## What the pages show
+- **Academy hub:** the "Premium — active" banner replaces the Premium offer only for a signed-in user whose `getTier()` is `premium`, and follows sign-in and sign-out through `mwAuth.onAuthChange()`.
+- **Account page:** "Your Courses" and "Available Courses" list every course in `pricing.js`, labelled from `getTier()`, with prices from `MW_PRICES.label()`. The upgrade banner uses `/auth/upgrade-credit` and has four states: no spend, partial credit, Annual free, Lifetime free.
