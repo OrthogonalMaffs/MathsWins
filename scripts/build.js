@@ -10,7 +10,7 @@ var spawnSync = require('child_process').spawnSync;
 var path = require('path');
 var args = process.argv.slice(2);
 var failed = false;
-['build-course-cards.js', 'build-partials.js'].forEach(function (script) {
+['build-course-cards.js', 'build-partials.js', 'build-sitemap.js'].forEach(function (script) {
   var r = spawnSync(process.execPath, [path.join(__dirname, script)].concat(args), { stdio: 'inherit' });
   if (r.status !== 0) failed = true;
 });
