@@ -43,7 +43,7 @@
 - **Upgrade Credit System** — server-side spend calculation, Stripe coupon generation, auto-applied promo codes
 - **Access restoration** via email magic link (`/restore/`) or automatic on Google login
 - **Cloudflare Worker** (`mathswins-restore`) — auth, restore, upgrade credit endpoints (deployed via dashboard)
-- **Cookie consent banner** on all pages — GA4 with consent mode (defaults denied, upgrades to granted on accept); snippet and banner generated from `scripts/partials/`
+- **Cookie consent banner** on all pages — GA4 loads only after Accept; snippet and banner generated from `scripts/partials/`
 - **Privacy Notice** (`/privacy/`) — indexable, in the sitemap, linked from the banner and footers
 - **About page** (`/about/`) — four pillars, MaffsGames credibility line
 - **Learn hub** (`/learn/`) — educational articles with CollectionPage schema
@@ -149,7 +149,7 @@ scripts/
   build.js                          # Runs every generator (--check for CI). Run after editing pricing.js or a partial
   build-course-cards.js             # Generates the course cards in index.html and academy/index.html from pricing.js
   build-partials.js                 # Writes scripts/partials/*.html into every page between gen: markers; lints for stray analytics/banner code
-  partials/analytics.html           # The one GA4 consent-mode snippet
+  partials/analytics.html           # The one GA4 snippet: loads Google's tag only after consent; defines mwTrack()
   partials/cookie-banner.html       # The one cookie banner
   test-partials.js                  # Checks the partials and the lint
   test-course-cards.js              # Proves a pricing.js change reaches both pages

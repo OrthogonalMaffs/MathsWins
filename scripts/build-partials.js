@@ -14,7 +14,8 @@
  * Rules checked on every page (see lint()):
  *   - it carries each REQUIRED partial exactly once;
  *   - it has no analytics or cookie-banner code outside the markers.
- * Calls that only send an event, gtag('event', ...), are allowed anywhere.
+ * A page sends an analytics event only through mwTrack(name, params), which
+ * is defined in the analytics partial; gtag may not be called from a page.
  */
 'use strict';
 var fs = require('fs');
@@ -40,7 +41,7 @@ var FORBIDDEN = [
   [/google-analytics\.com/i, 'Google Analytics host'],
   [/function\s+gtag\b/, 'gtag() definition'],
   [/\bdataLayer\b/, 'dataLayer'],
-  [/gtag\(\s*['"](?:config|consent|js|set)['"]/, "gtag('config' | 'consent' | 'js' | 'set')"],
+  [/\bgtag\b/, 'direct gtag use (send events with mwTrack)'],
   [/storage\s*:\s*['"]none['"]/, "storage:'none' analytics setting"],
   [/\bcookieConsent\b|\bcookieBanner\b/, 'cookie banner element'],
   [/function\s+(?:accept|decline)Cookies\b/, 'cookie banner handlers'],

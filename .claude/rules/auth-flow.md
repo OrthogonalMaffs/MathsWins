@@ -54,7 +54,7 @@
 - 12 tools have GOV.UK links for direct entitlement/application access
 
 ## Analytics (Updated 23 March 2026)
-GA4 (`G-7GTLYCZMXN`) with **cookie consent banner** on all pages, both generated from `scripts/partials/` (never hand-written per page) — **separate property from maffsgames.co.uk** (zero crossover). Consent mode defaults to denied; upgrades to granted when user accepts. Cookie consent persisted in localStorage (`mw_cookies`). Collects full session data when accepted, modelled data when declined.
+GA4 (`G-7GTLYCZMXN`) with **cookie consent banner** on all pages, both generated from `scripts/partials/` (never hand-written per page) — **separate property from maffsgames.co.uk** (zero crossover). Google's tag is not loaded until the visitor accepts (and on later pages while `mw_cookies` is `accepted`); nothing is sent to Google before that or after Decline. Cookie consent persisted in localStorage (`mw_cookies`). Events go through `mwTrack()` only: approved bands and labels, never raw figures.
 
 ## Relationship to Other Projects
 - **maffsgames.co.uk** — sister site, schools-only. No content shared with MaffsGames; only link is the About credibility line. Different repo, different branding, different audience. Zero crossover in branding or contact details.

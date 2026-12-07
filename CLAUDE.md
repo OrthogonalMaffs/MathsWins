@@ -14,10 +14,10 @@ Platform: Academy (11 courses), Tools (28), Games (7), Everyday Maths (6), Learn
 ## Tech Stack
 - Single-file HTML (no runtime build, no framework), KaTeX CDN for maths rendering
 - Course cards on `index.html` and `academy/index.html` are generated from `assets/pricing.js`: after editing course data run `node scripts/build.js` and commit the result (the `Generated HTML` GitHub Action fails a PR otherwise). Never edit between the `COURSE-CARDS` markers by hand
-- The GA4 snippet and cookie banner are generated into every page from `scripts/partials/analytics.html` and `scripts/partials/cookie-banner.html`, between `<!-- gen:analytics -->` and `<!-- gen:cookie-banner -->` markers. A new page must carry both marker pairs; no page may have analytics or banner code of its own (`gtag('event', ...)` calls are fine). Edit the partial, run `node scripts/build.js`
+- The GA4 snippet and cookie banner are generated into every page from `scripts/partials/analytics.html` and `scripts/partials/cookie-banner.html`, between `<!-- gen:analytics -->` and `<!-- gen:cookie-banner -->` markers. A new page must carry both marker pairs; no page may have analytics or banner code of its own. Google's tag loads only after the visitor accepts. To send an event, call `mwTrack(name, {tool, ...})`: it sends nothing without consent and only the bands and labels listed in `MW_TRACK_PARAMS` in the analytics partial (never a raw number or free text); pages must not call `gtag` directly. Edit the partial, run `node scripts/build.js`
 - GitHub Pages hosting, Stripe Payment Links + localStorage (Phase 1 live)
 - Cloudflare Workers + KV for auth (`api.mathswins.co.uk`)
-- Google Identity Services for sign-in, GA4 consent mode (`G-7GTLYCZMXN`)
+- Google Identity Services for sign-in, GA4 (`G-7GTLYCZMXN`) loaded only after consent
 
 ## Business Model
 - **Premium:** Annual £99.99 / Lifetime £149.99, includes all 11 courses including Options and Crypto Trading
