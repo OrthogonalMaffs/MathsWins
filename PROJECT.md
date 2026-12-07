@@ -45,7 +45,7 @@ MaffsGames (maffsgames.co.uk) is Jon's free schools site. Separate domain, repo,
 | Backend | Cloudflare Worker `mathswins-restore` (auth, Stripe purchase lookup, upgrade credit, Stripe webhook). Reachable at api.mathswins.co.uk and mathswins-restore.jonfox78.workers.dev; `mw-auth.js` calls the workers.dev URL. Deployed by pasting `cloudflare-worker/worker.js` into the Cloudflare dashboard (not wrangler). Secrets: STRIPE_SECRET_KEY, HMAC_SECRET, GOOGLE_CLIENT_ID, RESEND_API_KEY, STRIPE_WEBHOOK_SECRET |
 | User data | Cloudflare KV `RESTORE_KV` (`purchases:<email>` cache, 1h; `upgrade-credit:<email>`); session JWT and `mw_access_*` / `mw_premium` flags in localStorage |
 | Stripe webhook | Event destination `mathswins-purchase-cache` → https://api.mathswins.co.uk/stripe/webhook; snapshot payloads; events `checkout.session.completed`, `charge.refunded`; clears the buyer's cache keys |
-| Analytics | GA4 `G-7GTLYCZMXN`, consent mode (default denied) with a cookie banner; one generated snippet and banner on every page (`scripts/partials/`). Google's tag is loaded only after Accept (nothing is requested from Google before, or after Decline). Pages send events only through `mwTrack()`, which passes approved bands and labels and never raw figures. Described at `/privacy/` |
+| Analytics | GA4 `G-7GTLYCZMXN`, consent mode (default denied) with a cookie banner; one generated snippet and banner on every page (`scripts/partials/`). Google's tag is loaded only after Accept (nothing is requested from Google before, or after Decline). Pages send events only through `mwTrack()`, which passes approved bands and labels and never raw figures. Described at `/privacy/`. Tracking cookies are wanted on MathsWins (unlike MaffsGames), with consent. GA4 event data retention 14 months (changed from the 2-month default, 7 Dec 2026) |
 
 Retired GA4 IDs, never use: G-CLNF7GSB28, G-57E4YC6454, G-WEGLD3L2VQ, G-28ZYY6MXKP.
 
@@ -159,16 +159,26 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 
 ## Open Items
 
-1. **Tier enforcement (decided: enforce; committed to a customer "this week", 6 Dec 2026).** Any tier currently unlocks the whole course because pages check that an `mw_access_<slug>` flag exists, not its tier (the Worker returns the correct tier). Tier ranges move into `pricing.js` and drive both copy and unlocking via a shared `mwAuth.canOpen(slug, module)` (`mwAuth.hasAccess(slug)` = full access); flags are reconciled with the Worker's list on every load (stale values such as `"granted"` from the old `?session_id=` handler count as no access). **Decided 7 Dec 2026: ladder** — each tier opens every module up to its top module (Module 1 always free); the `unlocks` table lives in `pricing.js`. Purchase flags count only for a signed-in user. Later: "pay the difference" upgrades between tiers. The one Sports Betting Basic buyer was emailed a free Master upgrade (single-use 100%-off code) on 6 Dec. Paid content also ships in public HTML in a public repo; browser-side gating only stops casual sharing (accepted for now).
-2. **Annual Premium never expires.** It's a yearly subscription, but the Worker treats any Premium purchase as permanent; cancellation or non-renewal isn't checked. No Annual buyers yet.
-3. **Refunds don't revoke access.** The webhook clears the cache on `charge.refunded`, but `lookupPurchases` still grants the course. Decision for Jon: should a refund remove access?
-4. **Analytics claim contradicted reality (resolved 7 Dec 2026).** "Cookieless analytics" claims removed; every page now has the same consent-first GA4 snippet and banner, generated from `scripts/partials/`; `/privacy/` describes the cookies. Analytics loads only after Accept, and the 11 calculators send bands and labels only, through `mwTrack()`.
+1. **Tier enforcement (live 7 Dec 2026):** ladder tiers enforced through `mwAuth.canOpen()`/`getTier()` from the `unlocks` table in `pricing.js`; flags count only when signed in and are reconciled with the Worker on every load; no page reads purchase flags directly. Later: "pay the difference" upgrades between tiers. Paid content still ships in public HTML in a public repo; browser-side gating only stops casual sharing (accepted for now).
+2. **Purchase validity (decided 7 Dec 2026; Contract W not yet run):** a full refund or a lost chargeback removes access; a partial refund keeps it. Annual Premium = access while its Stripe subscription is paid up (each payment covers 365 days; cancelled → until end of paid period). Legacy one-off £99.99 Premium = 365 days from purchase. Lifetime permanent.
+3. **Cookies (resolved 7 Dec 2026):** pre-consent `_ga` cookies on 8 pages and all "cookieless" claims fixed site-wide (PR #3). Fonts and KaTeX self-hosted (PR #4), so no third party sees visitors for them.
+4. **Terms page** was corrected for analytics and accounts (§11); a full read-through of the remaining Terms text is still owed.
 5. **Compliance gaps.** Poker School lacks the helpline and GamCare; Roulette lacks GamCare. Notices are hand-written per page, so a shared component is the likely fix. Decide whether Trading and Options carry a general capital-at-risk line.
 6. **Stripe settings (Jon):** set each Payment Link's after-payment redirect back to its course page with `?session_id={CHECKOUT_SESSION_ID}`; deactivate test links (Lottery `…0K`, Slots `…0N`, and the Sports Betting gift link `…0M` once redeemed) and the test promotion codes; check whether any minimum charge is set on upgrade-credit coupons.
-7. **Existing buyers:** ask the Lifetime buyer and the £17.99 Sports Betting buyer to sign in once, so their access is confirmed through the Worker rather than an old browser flag.
+7. **Existing buyers:** emailed 7 Dec 2026 asking them to sign in once; the Sports Betting Basic buyer was sent a free Master upgrade code.
 8. **KV write limits:** free plan allows 1,000 writes and 1,000 deletes a day; each cache miss costs one of each. Watch Workers analytics as traffic grows.
 9. **Search Console:** request removal of the deleted `/parents/` and game URLs.
 10. **Undecided / unknown:** FPL Maths (planned for Aug 2026; not in repo); Card Counter Tool (originally depended on QF NFTs; would need a Stripe-based design).
+
+---
+
+## Roadmap (agreed 7 Dec 2026)
+
+**Now, in order:** (1) static course cards on homepage and hub generated from `pricing.js` by a general marker-based generator + GitHub Action drift check; (2) Poker Module 21 — Bluffing in Practice (semi-bluff EV, bluff selection, multiway, beating the all-in bully), Pro tier; (3) shared gambling-notice component (fixes Poker/Roulette gaps); (4) Slots stake-limit and Sports Betting duty content; (5) Horse Racing Maths course, then Premium Bonds (free).
+
+**Done 7 Dec 2026:** static course cards (PR #2), consent-first analytics + accurate privacy notice (PR #3). Self-hosted fonts and KaTeX (PR #4).
+
+**Then — SEO and site quality (high priority):** generate everything currently hand-written (JSON-LD offers, sitemap, related-course links, nav, footers, notices) from one source; full SEO audit (crawlable links everywhere, internal linking, meta/canonical, Search Console); design refresh once the structure is right.
 
 ---
 
