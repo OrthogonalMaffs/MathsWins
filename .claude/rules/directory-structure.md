@@ -83,7 +83,7 @@ academy/                            # Paid courses (single-file HTML each)
   roulette/index.html               # 5 modules, single tier, 100k-spin sims
   craps/index.html                  # 5 modules, single tier
   slots/index.html                  # 7 modules, single tier, 1k-spin sim
-  lottery/index.html                # 5 modules, single tier
+  lottery/index.html                # 6 modules, single tier
   baccarat/index.html               # 4 modules, single tier
   trading/index.html                # 6 modules, 2 tiers
   options/index.html                # Standalone, included in Premium. 10 modules, M1 free
