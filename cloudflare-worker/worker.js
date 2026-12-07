@@ -4,7 +4,7 @@
  *
  * Endpoints
  *   POST /request      — send magic link to the supplied email (restore flow)
- *   GET  /verify       — redeem a restore token, return purchased products
+ *   GET  /verify       — redeem a restore (magic-link) token, return a session (same shape as /auth/google)
  *   POST /auth/google  — verify Google ID token, return session JWT with purchases
  *   GET  /auth/session — verify a session JWT, return user info + products
  *   POST /auth/refresh-purchases — force Stripe re-lookup after new purchase
@@ -130,7 +130,22 @@ async function signToken(payload, secret) {
   return `${payloadB64}.${sigHex}`;
 }
 
-async function verifyToken(token, secret) {
+// Every token carries a type claim (typ) and each endpoint accepts only its
+// own kind, so a magic-link token can never be used as a session or vice versa.
+const TOKEN_MAGIC = 'magic';     // emailed restore links, 1 hour, single use
+const TOKEN_SESSION = 'session'; // signed-in sessions, 30 days
+
+// TRANSITION (added 7 Dec 2026): session tokens issued before typed tokens
+// were deployed have no typ and live up to 30 days, so until this date an
+// untyped token is accepted as a session (never as a magic link). Covers a
+// deploy on or before 14 Dec 2026 (deploy + 31 days). DELETE this constant
+// and the line that uses it in verifyToken after 14 Jan 2027.
+const UNTYPED_SESSION_ACCEPTED_UNTIL = Date.UTC(2027, 0, 14, 23, 59, 59) / 1000;
+
+async function verifyToken(token, secret, expectedType) {
+  if (expectedType !== TOKEN_MAGIC && expectedType !== TOKEN_SESSION) {
+    throw new Error('verifyToken: expectedType is required');
+  }
   const dotIndex = token.lastIndexOf('.');
   if (dotIndex === -1) return null;
 
@@ -173,6 +188,13 @@ async function verifyToken(token, secret) {
   // Check expiry
   const now = Math.floor(Date.now() / 1000);
   if (payload.exp && now > payload.exp) return null;
+
+  // Check type
+  if (payload.typ !== expectedType) {
+    // TRANSITION: delete this line after 14 Jan 2027 (see UNTYPED_SESSION_ACCEPTED_UNTIL).
+    const untypedSession = payload.typ === undefined && expectedType === TOKEN_SESSION && now <= UNTYPED_SESSION_ACCEPTED_UNTIL;
+    if (!untypedSession) return null;
+  }
 
   return payload;
 }
@@ -755,6 +777,7 @@ async function handleRequest(request, env) {
     // Build and sign token
     const now = Math.floor(Date.now() / 1000);
     const payload = {
+      typ: TOKEN_MAGIC,
       email,
       products: productList,
       premium: purchaseResult.isPremium,
@@ -786,7 +809,7 @@ async function handleVerify(request, env) {
   }
 
   // Verify signature and expiry
-  const payload = await verifyToken(token, env.HMAC_SECRET);
+  const payload = await verifyToken(token, env.HMAC_SECRET, TOKEN_MAGIC);
   if (!payload) {
     return jsonResponse({ ok: false, error: 'Invalid or expired token.' }, 401, request);
   }
@@ -805,16 +828,59 @@ async function handleVerify(request, env) {
     expirationTtl: remainingTtl,
   });
 
-  return jsonResponse(
+  // The link proved control of the email address: sign the user in, exactly
+  // as Google sign-in does (current purchases, not the token's copy).
+  const issued = await issueSession(payload.email, '', '', env);
+  if (issued.upstreamError) {
+    return jsonResponse(UPSTREAM_UNAVAILABLE, 503, request);
+  }
+  return jsonResponse(sessionResponse(issued), 200, request);
+}
+
+// ---------------------------------------------------------------------------
+// Session issuing — the one place a session token is created
+// ---------------------------------------------------------------------------
+
+/**
+ * Sign a 30-day session for an already-verified email (Google sign-in, a
+ * redeemed magic link, or a purchase refresh). Purchases come from
+ * getPurchases: the cache by default (the Stripe webhook clears it on every
+ * purchase or refund), or straight from Stripe when the caller passes
+ * { force: true }. Returns { upstreamError: true } if Stripe is unavailable,
+ * otherwise { sessionToken, user, products, premium }.
+ */
+async function issueSession(email, name, picture, env, { force = false } = {}) {
+  const normEmail = String(email || '').trim().toLowerCase();
+  const { products, upstreamError } = await getPurchases(normEmail, env, { force });
+  if (upstreamError) return { upstreamError: true };
+
+  const user = { email: normEmail, name: name || '', picture: picture || '' };
+  const premium = products.some((p) => p.key === 'mw_premium');
+  const now = Math.floor(Date.now() / 1000);
+  const sessionToken = await signToken(
     {
-      ok: true,
-      email: payload.email,
-      products: payload.products,
-      premium: payload.premium,
+      typ: TOKEN_SESSION,
+      email: user.email,
+      name: user.name,
+      picture: user.picture,
+      products,
+      premium,
+      iat: now,
+      exp: now + 30 * 24 * 3600, // 30 days
     },
-    200,
-    request,
+    env.HMAC_SECRET,
   );
+  return { sessionToken, user, products, premium };
+}
+
+function sessionResponse(issued) {
+  return {
+    ok: true,
+    session: issued.sessionToken,
+    user: issued.user,
+    products: issued.products,
+    premium: issued.premium,
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -876,42 +942,12 @@ async function handleGoogleAuth(request, env) {
     return jsonResponse({ ok: false, error: 'Email not verified with Google.' }, 401, request);
   }
 
-  const email = googleUser.email.toLowerCase();
-
-  const { products: productList, upstreamError } = await getPurchases(email, env);
-  if (upstreamError) {
+  const issued = await issueSession(googleUser.email, googleUser.name, googleUser.picture, env);
+  if (issued.upstreamError) {
     // 503, not 401: the sign-in was fine, Stripe wasn't. Retry later.
     return jsonResponse(UPSTREAM_UNAVAILABLE, 503, request);
   }
-
-  // Build session token (30-day expiry)
-  const now = Math.floor(Date.now() / 1000);
-  const payload = {
-    email,
-    name: googleUser.name,
-    picture: googleUser.picture,
-    products: productList,
-    premium: productList.some((p) => p.key === 'mw_premium'),
-    iat: now,
-    exp: now + 30 * 24 * 3600, // 30 days
-  };
-  const sessionToken = await signToken(payload, env.HMAC_SECRET);
-
-  return jsonResponse(
-    {
-      ok: true,
-      session: sessionToken,
-      user: {
-        email,
-        name: googleUser.name,
-        picture: googleUser.picture,
-      },
-      products: productList,
-      premium: payload.premium,
-    },
-    200,
-    request,
-  );
+  return jsonResponse(sessionResponse(issued), 200, request);
 }
 
 // ---------------------------------------------------------------------------
@@ -926,7 +962,7 @@ async function handleSessionCheck(request, env) {
     return jsonResponse({ ok: false, error: 'Missing session token.' }, 401, request);
   }
 
-  const payload = await verifyToken(token, env.HMAC_SECRET);
+  const payload = await verifyToken(token, env.HMAC_SECRET, TOKEN_SESSION);
   if (!payload) {
     return jsonResponse({ ok: false, error: 'Invalid or expired session.' }, 401, request);
   }
@@ -967,38 +1003,24 @@ async function handleRefreshPurchases(request, env) {
     return jsonResponse({ ok: false, error: 'Missing session token.' }, 401, request);
   }
 
-  const payload = await verifyToken(token, env.HMAC_SECRET);
+  const payload = await verifyToken(token, env.HMAC_SECRET, TOKEN_SESSION);
   if (!payload) {
     return jsonResponse({ ok: false, error: 'Invalid or expired session.' }, 401, request);
   }
 
-  const email = payload.email;
-
-  // Force fresh Stripe lookup (also re-caches and clears upgrade credit)
-  const { products: productList, upstreamError } = await getPurchases(email, env, { force: true });
-  if (upstreamError) {
+  // Fresh Stripe lookup (also re-caches and clears upgrade credit) and a new
+  // session token carrying the updated products.
+  const issued = await issueSession(payload.email, payload.name, payload.picture, env, { force: true });
+  if (issued.upstreamError) {
     return jsonResponse(UPSTREAM_UNAVAILABLE, 503, request);
   }
-
-  // Issue new session token with updated products
-  const now = Math.floor(Date.now() / 1000);
-  const newPayload = {
-    email,
-    name: payload.name,
-    picture: payload.picture,
-    products: productList,
-    premium: productList.some((p) => p.key === 'mw_premium'),
-    iat: now,
-    exp: now + 30 * 24 * 3600,
-  };
-  const sessionToken = await signToken(newPayload, env.HMAC_SECRET);
 
   return jsonResponse(
     {
       ok: true,
-      session: sessionToken,
-      products: productList,
-      premium: newPayload.premium,
+      session: issued.sessionToken,
+      products: issued.products,
+      premium: issued.premium,
     },
     200,
     request,
@@ -1056,7 +1078,7 @@ async function handleUpgradeCredit(request, env) {
     return jsonResponse({ ok: false, error: 'Missing session token.' }, 401, request);
   }
 
-  const payload = await verifyToken(token, env.HMAC_SECRET);
+  const payload = await verifyToken(token, env.HMAC_SECRET, TOKEN_SESSION);
   if (!payload) {
     return jsonResponse({ ok: false, error: 'Invalid or expired session.' }, 401, request);
   }

@@ -112,7 +112,7 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 </div>
 
 <div style="margin:1rem 0">
-<div class="mc" onclick="loadMod(0)"><div><div class="mn">1. The Mathematics of the Wheel</div><div class="md">Every bet, its true probability, and the house edge. No exceptions.</div></div><div class="mq">Tutorial</div></div>
+<div class="mc" data-module="1" onclick="loadMod(0)"><div><div class="mn">1. The Mathematics of the Wheel</div><div class="md">Every bet, its true probability, and the house edge. No exceptions.</div></div><div class="mq">Tutorial</div></div>
 
 <div class="unlock-banner" id="mw-buy-section">
 <h4>Get Full Access — <span data-price="roulette"></span></h4>
@@ -126,10 +126,10 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 <a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.8rem;color:#d4a847;text-decoration:none;">MathsWins Premium →</a>
 </div>
 
-<div class="mc locked" onclick="loadMod(1)"><div><div class="mn">2. Martingale Destruction</div><div class="md">The most popular system. 100,000 spins prove why it fails.</div></div><div class="mq">Simulation</div></div>
-<div class="mc locked" onclick="loadMod(2)"><div><div class="mn">3. System Graveyard</div><div class="md">Fibonacci, D'Alembert, Labouchère, Paroli — all demolished</div></div><div class="mq">4 simulations</div></div>
-<div class="mc locked" onclick="loadMod(3)"><div><div class="mn">4. The Gambler's Fallacy</div><div class="md">"Red is due." No it isn't. Here's 10,000 spins of proof.</div></div><div class="mq">Simulation</div></div>
-<div class="mc locked" onclick="loadMod(4)"><div><div class="mn">5. The Only Honest Advice</div><div class="md">If you're going to play anyway, here's how to lose the least.</div></div><div class="mq">Tutorial</div></div>
+<div class="mc locked" data-module="2" onclick="loadMod(1)"><div><div class="mn">2. Martingale Destruction</div><div class="md">The most popular system. 100,000 spins prove why it fails.</div></div><div class="mq">Simulation</div></div>
+<div class="mc locked" data-module="3" onclick="loadMod(2)"><div><div class="mn">3. System Graveyard</div><div class="md">Fibonacci, D'Alembert, Labouchère, Paroli — all demolished</div></div><div class="mq">4 simulations</div></div>
+<div class="mc locked" data-module="4" onclick="loadMod(3)"><div><div class="mn">4. The Gambler's Fallacy</div><div class="md">"Red is due." No it isn't. Here's 10,000 spins of proof.</div></div><div class="mq">Simulation</div></div>
+<div class="mc locked" data-module="5" onclick="loadMod(4)"><div><div class="mn">5. The Only Honest Advice</div><div class="md">If you're going to play anyway, here's how to lose the least.</div></div><div class="mq">Tutorial</div></div>
 </div>
 
 <button class="cta" onclick="loadMod(0)">Try Module 1 Free</button>
@@ -176,19 +176,10 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 <script src="/assets/pricing.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <script>
-// Access check
-(function(){
-  var slug='roulette';
-  if(localStorage.getItem('mw_access_'+slug)||localStorage.getItem('mw_access_all')||localStorage.getItem('mw_premium')){
-    document.addEventListener('DOMContentLoaded',function(){
-      var b=document.getElementById('mw-buy-section');if(b)b.style.display='none';
-      document.querySelectorAll('.mc.locked').forEach(function(el){el.classList.remove('locked');});
-    });
-  }
-})();
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
 
 function loadMod(idx){
+  if(window.mwAuth&&!mwAuth.canOpen('roulette',idx+1))return;
   show('lesson');
   const c=document.getElementById('content');
   if(idx===0)modWheel(c);

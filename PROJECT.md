@@ -1,6 +1,6 @@
 # MathsWins — Project Document (v10)
 
-**Last updated:** 6 December 2026
+**Last updated:** 7 December 2026
 **Status:** Standalone, Stripe-only. QF Network failed; all QF work (dApp, contracts, backend, specs) is archived at git tag `archive/qf-final` in OrthogonalMaffs/MathsWins. Nothing QF-related is planned.
 
 This is the single source of truth for facts and decisions (process lives in the project instructions). The repo's `PROJECT.md` should be an exact copy of this file. `CLAUDE.md` holds deployed state for Code Claude and must not contradict this document. If it's not in here, it hasn't been decided.
@@ -56,9 +56,10 @@ Retired GA4 IDs, never use: G-CLNF7GSB28, G-57E4YC6454, G-WEGLD3L2VQ, G-28ZYY6MX
 1. User signs in with Google (required before buying; buy sections are hidden behind sign-in).
 2. Buy → Stripe Checkout.
 3. Worker looks up the user's Stripe checkout sessions (`payment_status` `paid` or `no_payment_required`) and identifies each line item by **Stripe price ID** via `PRICE_MAP` in `worker.js`. All purchase reads go through `getPurchases()` (KV cache, 1h, Stripe on a miss); the Stripe webhook clears the cache when a checkout completes or a charge is refunded, so a purchase shows on the buyer's next page load (allow up to ~1 minute). Returning from Checkout with `?session_id=` triggers a forced refresh; no flag is ever set from the URL.
-4. **Failure handling:** only an HTTP 401 signs a user out. If Stripe is unavailable, `/auth/session` returns the purchases in the session token (`stale: true`) and the user stays signed in.
-5. On a new device: sign in with Google → purchases restored from Stripe.
-6. **Upgrade credit:** spend on individual courses (net of refunds) is credited against Premium via single-use Stripe promo codes. The Worker floors the effective price at £0 and caps the coupon at the Lifetime price (total spend ≥ £99.99 → Annual free; ≥ £149.99 → Lifetime free).
+4. **One meaning of signed in:** Google sign-in and the `/restore/` magic link both end with a Worker-issued session token. Tokens carry a type (`session` or `magic`) and each endpoint accepts only its own (Contract B, Dec 2026).
+5. **Failure handling:** only an HTTP 401 signs a user out. If Stripe is unavailable, `/auth/session` returns the purchases in the session token (`stale: true`) and the user stays signed in.
+6. On a new device: sign in with Google → purchases restored from Stripe.
+7. **Upgrade credit:** spend on individual courses (net of refunds) is credited against Premium via single-use Stripe promo codes. The Worker floors the effective price at £0 and caps the coupon at the Lifetime price (total spend ≥ £99.99 → Annual free; ≥ £149.99 → Lifetime free).
 
 **Premium unlocks every course, including Options Maths and Crypto Trading Maths** (the `mw_premium` flag unlocks all slugs).
 
@@ -158,7 +159,7 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 
 ## Open Items
 
-1. **Tier enforcement (decided: enforce; committed to a customer "this week", 6 Dec 2026).** Any tier currently unlocks the whole course because pages check that an `mw_access_<slug>` flag exists, not its tier (the Worker returns the correct tier). Tier ranges move into `pricing.js` and drive both copy and unlocking via a shared `mwAuth.hasAccess(slug, module)`; flags are reconciled with the Worker's list on every load (stale values such as `"granted"` from the old `?session_id=` handler count as no access). **Pending: ladder (cumulative) vs slices** — PC recommends ladder. The one Sports Betting Basic buyer was emailed a free Master upgrade (single-use 100%-off code) on 6 Dec. Paid content also ships in public HTML in a public repo; browser-side gating only stops casual sharing (accepted for now).
+1. **Tier enforcement (decided: enforce; committed to a customer "this week", 6 Dec 2026).** Any tier currently unlocks the whole course because pages check that an `mw_access_<slug>` flag exists, not its tier (the Worker returns the correct tier). Tier ranges move into `pricing.js` and drive both copy and unlocking via a shared `mwAuth.canOpen(slug, module)` (`mwAuth.hasAccess(slug)` = full access); flags are reconciled with the Worker's list on every load (stale values such as `"granted"` from the old `?session_id=` handler count as no access). **Decided 7 Dec 2026: ladder** — each tier opens every module up to its top module (Module 1 always free); the `unlocks` table lives in `pricing.js`. Purchase flags count only for a signed-in user. Later: "pay the difference" upgrades between tiers. The one Sports Betting Basic buyer was emailed a free Master upgrade (single-use 100%-off code) on 6 Dec. Paid content also ships in public HTML in a public repo; browser-side gating only stops casual sharing (accepted for now).
 2. **Annual Premium never expires.** It's a yearly subscription, but the Worker treats any Premium purchase as permanent; cancellation or non-renewal isn't checked. No Annual buyers yet.
 3. **Refunds don't revoke access.** The webhook clears the cache on `charge.refunded`, but `lookupPurchases` still grants the course. Decision for Jon: should a refund remove access?
 4. **Analytics claim contradicts reality.** The homepage says "Cookieless analytics", but the site runs a consent banner and GA4 sets cookies once accepted. Either drop the claim or return to cookieless (`storage: 'none'`, no banner). Decision for Jon.

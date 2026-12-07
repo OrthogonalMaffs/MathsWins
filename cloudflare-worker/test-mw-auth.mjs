@@ -134,11 +134,13 @@ for (const [label, responder] of [
   assert.equal(r.signedIn, false, '401: signed out');
 }
 
-// 3. Page load, stale 200 (Worker fell back to token products): signed in, products applied.
+// 3. Page load, stale 200 (Worker fell back to token products): signed in,
+//    purchase flags left exactly as they were (a stale list is not verified).
 {
   const r = await runMwAuth({ responder: () => sessionOk({ stale: true }) });
   assert.equal(r.signedIn, true);
-  assert.equal(r.storage.get('mw_access_poker'), 'pro');
+  assert.equal(r.lottery, 'true');
+  assert.equal(r.storage.has('mw_access_poker'), false);
   assert.ok(r.warnings.some((w) => w.includes('last-known purchases')));
 }
 

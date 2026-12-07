@@ -252,31 +252,31 @@ a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
 
 <div class="tier-group">
 <div class="tier-hdr"><span class="tier-badge tb-b">Basic</span><span class="tier-price"><span data-price="blackjack.basic"></span></span></div>
-<div class="mc" onclick="loadMod('m1')"><div><div class="mn">1. Hard Hands Masterclass</div><div class="md">When to hit, stand, or double — and the exact EV of each decision</div></div><div class="mq">20 scenarios</div></div>
+<div class="mc" data-module="1" onclick="loadMod('m1')"><div><div class="mn">1. Hard Hands Masterclass</div><div class="md">When to hit, stand, or double — and the exact EV of each decision</div></div><div class="mq">20 scenarios</div></div>
 
 <div id="mw-buy-section" style="margin:1.5rem 0;">
 <h4 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:#e8ecf4;letter-spacing:.03em;margin-bottom:1rem;text-align:center;">CHOOSE YOUR ACCESS</h4>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
 
-<div style="background:#0a0d14;border:1px solid #161c28;border-radius:8px;padding:1.25rem;text-align:center;">
+<div style="background:#0a0d14;border:1px solid #161c28;border-radius:8px;padding:1.25rem;text-align:center;" data-tier="basic">
 <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#e8ecf4;">BASIC</div>
 <div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:#d4a847;margin:.5rem 0;"><span data-price="blackjack.basic"></span></div>
-<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;">Modules 1–4</div>
+<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;"><span data-tier-range="blackjack.basic"></span></div>
 <a href="https://buy.stripe.com/eVq9AMezzaFV9J1gPncwg0B" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:#d4a847;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Basic</a>
 </div>
 
-<div style="background:#0a0d14;border:2px solid #d4a847;border-radius:8px;padding:1.25rem;text-align:center;position:relative;">
+<div style="background:#0a0d14;border:2px solid #d4a847;border-radius:8px;padding:1.25rem;text-align:center;position:relative;" data-tier="advanced">
 <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#d4a847;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:.6rem;padding:2px 10px;border-radius:4px;text-transform:uppercase;letter-spacing:.08em;">Most Popular</div>
 <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#e8ecf4;">ADVANCED</div>
 <div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:#d4a847;margin:.5rem 0;"><span data-price="blackjack.advanced"></span></div>
-<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;">Modules 1–7</div>
+<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;"><span data-tier-range="blackjack.advanced"></span></div>
 <a href="https://buy.stripe.com/8x2aEQ0IJ01h1cv9mVcwg0C" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:#d4a847;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Advanced</a>
 </div>
 
-<div style="background:#0a0d14;border:1px solid #161c28;border-radius:8px;padding:1.25rem;text-align:center;">
+<div style="background:#0a0d14;border:1px solid #161c28;border-radius:8px;padding:1.25rem;text-align:center;" data-tier="master">
 <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#e8ecf4;">MASTER</div>
 <div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:#d4a847;margin:.5rem 0;"><span data-price="blackjack.master"></span></div>
-<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;">Modules 1–11</div>
+<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;"><span data-tier-range="blackjack.master"></span></div>
 <a href="https://buy.stripe.com/14A9AM1MN7tJ08reHfcwg0D" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:#d4a847;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Master</a>
 </div>
 
@@ -289,24 +289,24 @@ a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
 <a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.8rem;color:#d4a847;text-decoration:none;">MathsWins Premium →</a>
 </div>
 
-<div class="mc locked" onclick="loadMod('m2')"><div><div class="mn">2. Soft Hands</div><div class="md">"You CANNOT bust." Why standing on soft 17 is the costliest mistake</div></div><div class="mq">15 scenarios</div></div>
-<div class="mc locked" onclick="loadMod('m3')"><div><div class="mn">3. Splitting Pairs</div><div class="md">Turn one losing hand into two winning ones</div></div><div class="mq">15 scenarios</div></div>
-<div class="mc locked" onclick="loadMod('m4')"><div><div class="mn">4. Insurance & Side Bets</div><div class="md">EV analysis of every side bet. Spoiler: they're all negative</div></div><div class="mq">Tutorial + 10</div></div>
+<div class="mc locked" data-module="2" onclick="loadMod('m2')"><div><div class="mn">2. Soft Hands</div><div class="md">"You CANNOT bust." Why standing on soft 17 is the costliest mistake</div></div><div class="mq">15 scenarios</div></div>
+<div class="mc locked" data-module="3" onclick="loadMod('m3')"><div><div class="mn">3. Splitting Pairs</div><div class="md">Turn one losing hand into two winning ones</div></div><div class="mq">15 scenarios</div></div>
+<div class="mc locked" data-module="4" onclick="loadMod('m4')"><div><div class="mn">4. Insurance & Side Bets</div><div class="md">EV analysis of every side bet. Spoiler: they're all negative</div></div><div class="mq">Tutorial + 10</div></div>
 </div>
 
 <div class="tier-group">
 <div class="tier-hdr"><span class="tier-badge tb-a">Advanced</span><span class="tier-price"><span data-price="blackjack.advanced"></span></span></div>
-<div class="mc locked" onclick="loadMod('m5')"><div><div class="mn">5. Myth Destruction Lab</div><div class="md">10,000-hand simulations demolishing "he took my card" and other fallacies</div></div><div class="mq">5 simulations</div></div>
-<div class="mc locked" onclick="loadMod('m6')"><div><div class="mn">6. Bankroll & Variance</div><div class="md">Ruin probability, Kelly criterion, session simulation</div></div><div class="mq">Tutorial + sim</div></div>
-<div class="mc locked" onclick="loadMod('m7')"><div><div class="mn">7. Casino Rules Analyser</div><div class="md">Input your casino's rules. See exactly how each shifts the house edge</div></div><div class="mq">Interactive tool</div></div>
+<div class="mc locked" data-module="5" onclick="loadMod('m5')"><div><div class="mn">5. Myth Destruction Lab</div><div class="md">10,000-hand simulations demolishing "he took my card" and other fallacies</div></div><div class="mq">5 simulations</div></div>
+<div class="mc locked" data-module="6" onclick="loadMod('m6')"><div><div class="mn">6. Bankroll & Variance</div><div class="md">Ruin probability, Kelly criterion, session simulation</div></div><div class="mq">Tutorial + sim</div></div>
+<div class="mc locked" data-module="7" onclick="loadMod('m7')"><div><div class="mn">7. Casino Rules Analyser</div><div class="md">Input your casino's rules. See exactly how each shifts the house edge</div></div><div class="mq">Interactive tool</div></div>
 </div>
 
 <div class="tier-group">
 <div class="tier-hdr"><span class="tier-badge tb-m">Master</span><span class="tier-price"><span data-price="blackjack.master"></span></span></div>
-<div class="mc locked" onclick="loadMod('m8')"><div><div class="mn">8. Card Counting Theory</div><div class="md">Hi-Lo system. Running count, true count, bet spread</div></div><div class="mq">Tutorial</div></div>
-<div class="mc locked" onclick="loadMod('m9')"><div><div class="mn">9. Counting Speed Drills</div><div class="md">Flash cards at increasing speed. Maintain the count under pressure</div></div><div class="mq">4 speed tiers</div></div>
-<div class="mc locked" onclick="loadMod('m10')"><div><div class="mn">10. Strategy Deviations</div><div class="md">The "Illustrious 18" — when the count changes the correct play</div></div><div class="mq">18 scenarios</div></div>
-<div class="mc locked" onclick="loadMod('m11')"><div><div class="mn">11. Full Session Replay</div><div class="md">50-hand session with complete post-analysis and EV impact report</div></div><div class="mq">Session + report</div></div>
+<div class="mc locked" data-module="8" onclick="loadMod('m8')"><div><div class="mn">8. Card Counting Theory</div><div class="md">Hi-Lo system. Running count, true count, bet spread</div></div><div class="mq">Tutorial</div></div>
+<div class="mc locked" data-module="9" onclick="loadMod('m9')"><div><div class="mn">9. Counting Speed Drills</div><div class="md">Flash cards at increasing speed. Maintain the count under pressure</div></div><div class="mq">4 speed tiers</div></div>
+<div class="mc locked" data-module="10" onclick="loadMod('m10')"><div><div class="mn">10. Strategy Deviations</div><div class="md">The "Illustrious 18" — when the count changes the correct play</div></div><div class="mq">18 scenarios</div></div>
+<div class="mc locked" data-module="11" onclick="loadMod('m11')"><div><div class="mn">11. Full Session Replay</div><div class="md">50-hand session with complete post-analysis and EV impact report</div></div><div class="mq">Session + report</div></div>
 </div>
 </div>
 
@@ -378,16 +378,6 @@ a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
 <script src="/assets/pricing.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <script>
-// Access check
-(function(){
-  var slug='blackjack';
-  if(localStorage.getItem('mw_access_'+slug)||localStorage.getItem('mw_access_all')||localStorage.getItem('mw_premium')){
-    document.addEventListener('DOMContentLoaded',function(){
-      var b=document.getElementById('mw-buy-section');if(b)b.style.display='none';
-      document.querySelectorAll('.mc.locked').forEach(function(el){el.classList.remove('locked');});
-    });
-  }
-})();
 // ════════════════════════════════════════
 //  NAVIGATION
 // ════════════════════════════════════════
@@ -1153,6 +1143,7 @@ let pCards=[],dCards=[],hAct=false,dRev=false;
 const MOD_NAMES={m1:'1: Hard Hands',m2:'2: Soft Hands',m3:'3: Splitting',m4:'4: Insurance & Side Bets',m5:'5: Myth Destruction Lab',m6:'6: Bankroll & Variance',m7:'7: Casino Rules Analyser',m8:'8: Card Counting Theory',m9:'9: Counting Speed Drills',m10:'10: Strategy Deviations',m11:'11: Full Session Replay'};
 
 function loadMod(id){
+  if(window.mwAuth&&!mwAuth.canOpen('blackjack',parseInt(String(id).replace(/\D/g,''),10)))return;
   curMod=id;scIdx=0;optP=0;totD=0;strk=0;
   document.getElementById('lTitle').textContent=MOD_NAMES[id]||id;
   document.getElementById('hOpt').textContent='0/0';

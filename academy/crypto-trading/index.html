@@ -186,7 +186,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 
 <div class="standalone-notice">
 <p><strong>This is a standalone course</strong>, included in MathsWins Premium.<br>
-Module 1 is free. <strong>Basic</strong> unlocks Modules 2&ndash;4 (<span data-price="crypto-trading.basic"></span>) &middot; <strong>Advanced</strong> unlocks Modules 5&ndash;7 (<span data-price="crypto-trading.advanced"></span>) &middot; <strong>Master</strong> unlocks Modules 8&ndash;10 (<span data-price="crypto-trading.master"></span>).</p>
+Module 1 is free. <strong>Basic</strong>: <span data-tier-range="crypto-trading.basic"></span> (<span data-price="crypto-trading.basic"></span>) &middot; <strong>Advanced</strong>: <span data-tier-range="crypto-trading.advanced"></span> (<span data-price="crypto-trading.advanced"></span>) &middot; <strong>Master</strong>: <span data-tier-range="crypto-trading.master"></span> (<span data-price="crypto-trading.master"></span>).</p>
 </div>
 
 <div class="stats-bar">
@@ -201,52 +201,52 @@ Module 1 is free. <strong>Basic</strong> unlocks Modules 2&ndash;4 (<span data-p
 
 <!-- FREE -->
 <div class="tier-hdr"><span class="tb tb-free">Free</span><span class="tp">Module 1</span></div>
-<div class="mc" onclick="loadMod('c1')">
+<div class="mc" data-module="1" onclick="loadMod('c1')">
   <div><div class="mn">1. The Crypto Landscape</div><div class="md">Chains, tokens, stablecoins, liquidity pools, gas, slippage, MEV &mdash; the complete vocabulary</div></div>
   <div class="mq">Free &middot; 15 Scenarios + Tool</div>
 </div>
 
 <!-- BASIC -->
-<div class="tier-hdr"><span class="tb tb-b">Basic</span><span class="tp"><span data-price="crypto-trading.basic"></span> &middot; Modules 2&ndash;4</span></div>
-<div class="mc locked" onclick="loadMod('c2')">
+<div class="tier-hdr"><span class="tb tb-b">Basic</span><span class="tp"><span data-price="crypto-trading.basic"></span> &middot; <span data-tier-range="crypto-trading.basic"></span></span></div>
+<div class="mc locked" data-module="2" onclick="loadMod('c2')">
   <div><div class="mn">2. Volatility Mathematics</div><div class="md">Log returns, annualised vol, fat tails, position sizing, variance drag</div></div>
   <div class="mq">12 Scenarios + Tool</div>
 </div>
-<div class="mc locked" onclick="loadMod('c3')">
+<div class="mc locked" data-module="3" onclick="loadMod('c3')">
   <div><div class="mn">3. Leverage &amp; Liquidation</div><div class="md">Liquidation prices, probability of ruin, funding costs, cross vs isolated margin</div></div>
   <div class="mq">12 Scenarios + Tool</div>
 </div>
-<div class="mc locked" onclick="loadMod('c4')">
+<div class="mc locked" data-module="4" onclick="loadMod('c4')">
   <div><div class="mn">4. AMM &amp; Impermanent Loss</div><div class="md">Constant product formula, IL derivation, concentrated liquidity, fee break-even</div></div>
   <div class="mq">12 Scenarios + Tool</div>
 </div>
 
 <!-- ADVANCED -->
-<div class="tier-hdr"><span class="tb tb-a">Advanced</span><span class="tp"><span data-price="crypto-trading.advanced"></span> &middot; Modules 5&ndash;7</span></div>
-<div class="mc locked" onclick="loadMod('c5')">
+<div class="tier-hdr"><span class="tb tb-a">Advanced</span><span class="tp"><span data-price="crypto-trading.advanced"></span> &middot; <span data-tier-range="crypto-trading.advanced"></span></span></div>
+<div class="mc locked" data-module="5" onclick="loadMod('c5')">
   <div><div class="mn">5. Funding Rates &amp; Perpetual Swaps</div><div class="md">Funding mechanics, annualised cost, carry trade arbitrage, sentiment signals</div></div>
   <div class="mq">12 Scenarios + Tool</div>
 </div>
-<div class="mc locked" onclick="loadMod('c6')">
+<div class="mc locked" data-module="6" onclick="loadMod('c6')">
   <div><div class="mn">6. Token Supply &amp; On-Chain Analytics</div><div class="md">FDV, unlock schedules, inflation, Metcalfe&rsquo;s Law, MVRV, overfitting</div></div>
   <div class="mq">12 Scenarios + Tool</div>
 </div>
-<div class="mc locked" onclick="loadMod('c7')">
+<div class="mc locked" data-module="7" onclick="loadMod('c7')">
   <div><div class="mn">7. Predatory Market Mechanics</div><div class="md">Stop hunting, liquidation cascades, rug pulls, oracle attacks, sandwich MEV</div></div>
   <div class="mq">12 Scenarios + Tool</div>
 </div>
 
 <!-- MASTER -->
-<div class="tier-hdr"><span class="tb tb-m">Master</span><span class="tp"><span data-price="crypto-trading.master"></span> &middot; Modules 8&ndash;10</span></div>
-<div class="mc locked" onclick="loadMod('c8')">
+<div class="tier-hdr"><span class="tb tb-m">Master</span><span class="tp"><span data-price="crypto-trading.master"></span> &middot; <span data-tier-range="crypto-trading.master"></span></span></div>
+<div class="mc locked" data-module="8" onclick="loadMod('c8')">
   <div><div class="mn">8. Correlation &amp; Portfolio Mathematics</div><div class="md">Crypto correlations, portfolio variance, beta, effective diversification, rebalancing</div></div>
   <div class="mq">12 Scenarios + Tool</div>
 </div>
-<div class="mc locked" onclick="loadMod('c9')">
+<div class="mc locked" data-module="9" onclick="loadMod('c9')">
   <div><div class="mn">9. Stablecoin &amp; Yield Mathematics</div><div class="md">APY vs APR, token-denominated vs USD yield, real yield, auto-compounding</div></div>
   <div class="mq">12 Scenarios + Tool</div>
 </div>
-<div class="mc locked" onclick="loadMod('c10')">
+<div class="mc locked" data-module="10" onclick="loadMod('c10')">
   <div><div class="mn">10. Risk Management for Fat-Tailed Markets</div><div class="md">Power law VaR, CVaR, Kelly criterion, stress testing, position sizing, exit strategies</div></div>
   <div class="mq">15 Scenarios + Tool</div>
 </div>
@@ -254,29 +254,29 @@ Module 1 is free. <strong>Basic</strong> unlocks Modules 2&ndash;4 (<span data-p
 </div>
 
 <!-- PRICING / BUY SECTION -->
-<div id="ct-buy-section" style="margin:1.5rem 0;">
+<div id="mw-buy-section" style="margin:1.5rem 0;">
 <h4 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:1rem;text-align:center;">CHOOSE YOUR ACCESS</h4>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
 
-<div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem;text-align:center;">
+<div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem;text-align:center;" data-tier="basic">
 <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);">BASIC</div>
 <div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:var(--accent);margin:.5rem 0;"><span data-price="crypto-trading.basic"></span></div>
-<div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;">Modules 1&ndash;4</div>
+<div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;"><span data-tier-range="crypto-trading.basic"></span></div>
 <a href="https://buy.stripe.com/fZu28kgHHaFV5sLdDbcwg0E" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:var(--accent);color:var(--bg);font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Basic</a>
 </div>
 
-<div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem;text-align:center;">
+<div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem;text-align:center;" data-tier="advanced">
 <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);">ADVANCED</div>
 <div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:var(--accent);margin:.5rem 0;"><span data-price="crypto-trading.advanced"></span></div>
-<div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;">Modules 5&ndash;7</div>
+<div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;"><span data-tier-range="crypto-trading.advanced"></span></div>
 <a href="https://buy.stripe.com/8x228kdvvaFVg7pbv3cwg0G" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:var(--accent);color:var(--bg);font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Advanced</a>
 </div>
 
-<div style="background:var(--surface);border:2px solid var(--accent);border-radius:8px;padding:1.25rem;text-align:center;position:relative;">
+<div style="background:var(--surface);border:2px solid var(--accent);border-radius:8px;padding:1.25rem;text-align:center;position:relative;" data-tier="master">
 <div style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--bg);font-family:'DM Mono',monospace;font-size:.55rem;padding:1px 10px;border-radius:3px;letter-spacing:.06em;">BEST VALUE</div>
 <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);">MASTER</div>
 <div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:var(--accent);margin:.5rem 0;"><span data-price="crypto-trading.master"></span></div>
-<div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;">Modules 8&ndash;10</div>
+<div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;"><span data-tier-range="crypto-trading.master"></span></div>
 <a href="https://buy.stripe.com/5kQ5kwcrrcO38EXdDbcwg0F" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:var(--accent);color:var(--bg);font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Master</a>
 </div>
 
@@ -371,18 +371,6 @@ Module 1 is free. <strong>Basic</strong> unlocks Modules 2&ndash;4 (<span data-p
 <script src="/assets/pricing.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <script>
-// ════════════════════════════════════════
-//  ACCESS CONTROL
-// ════════════════════════════════════════
-(function(){
-  var slug='crypto';
-  if(localStorage.getItem('mw_access_'+slug)||localStorage.getItem('mw_premium')){
-    document.addEventListener('DOMContentLoaded',function(){
-      var b=document.getElementById('ct-buy-section');if(b)b.style.display='none';
-      document.querySelectorAll('.mc.locked').forEach(function(el){el.classList.remove('locked');});
-    });
-  }
-})();
 
 // ════════════════════════════════════════
 //  NAVIGATION
@@ -1018,6 +1006,7 @@ var streak = 0;
 var answered = 0;
 
 function loadMod(modKey) {
+  if(window.mwAuth&&!mwAuth.canOpen('crypto-trading',parseInt(String(modKey).replace(/\D/g,''),10)))return;
   if (!TUTORIALS[modKey]) return;
 
   curMod = modKey;

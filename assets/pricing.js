@@ -5,6 +5,14 @@
  *   or <slug>.<tier> (one tier's price, e.g. "poker.pro").
  * - The homepage Academy grid is built from `courses` (see index.html).
  * - auth/mw-auth.js reads annual/lifetime from window.MW_PRICES.
+ * - `unlocks` is the access ladder for a tiered course: tier -> the highest
+ *   module that tier opens (it opens every module from 1 up to that number).
+ *   Module 1 is always free. The keys are the tier names the Worker stores in
+ *   mw_access_<slug>. A single-tier course has no `unlocks`: its stored value
+ *   'true' opens every module (see P.unlocks). auth/mw-auth.js (mwAuth.canOpen)
+ *   is the only code that decides access, and it reads this table.
+ * - Any element with data-tier-range="<slug>.<tier>" gets "Modules 1–N", or
+ *   "All N modules" for the top tier, from the same table.
  * Load this before auth/mw-auth.js, so prices are filled in before mw-auth
  * saves a copy of a gated buy section.
  *
@@ -19,18 +27,21 @@
     {
       slug: 'blackjack', name: "BLACKJACK ACADEMY", accent: 'var(--gold)', modules: 11,
       tiers: { basic: 6.99, advanced: 12.99, master: 17.99 },
+      unlocks: { basic: 4, advanced: 7, master: 11 },
       desc: "Basic strategy, splitting, insurance maths, card counting theory, 10,000-hand simulations, session replay with EV analysis. Every decision has a mathematically correct answer — learn them all.",
       stats: [{ num: "78+", label: "Scenarios" }, { num: "−0.5%", label: "Optimal edge", color: "var(--gold)" }, { num: "5", label: "Interactive tools" }]
     },
     {
       slug: 'poker', name: "POKER SCHOOL", accent: 'var(--green)', modules: 20,
       tiers: { basic: 6.99, advanced: 12.99, master: 17.99, pro: 24.99 },
+      unlocks: { basic: 7, advanced: 14, master: 17, pro: 20 },
       desc: "Pot odds, equity vs range, GTO fundamentals, ICM tournament theory. The only casino game where the house doesn't have an edge — your opponents do.",
       stats: [{ num: "75+", label: "Scenarios" }, { num: "+5 BB/hr", label: "Winning rate", color: "var(--green)" }, { num: "10", label: "Tutorials" }]
     },
     {
       slug: 'sports-betting', name: "SPORTS BETTING MATHS", accent: 'var(--blue)', modules: 16,
       tiers: { basic: 6.99, advanced: 12.99, master: 17.99 },
+      unlocks: { basic: 5, advanced: 11, master: 16 },
       desc: "How odds work, implied probability, overround calculation, value betting, why accumulators are terrible, bankroll management. The maths every bettor should know.",
       stats: [{ num: "95%", label: "Of bettors lose" }, { num: "5-20%", label: "Bookie margin", color: "var(--blue)" }, { num: "2", label: "Live calculators" }]
     },
@@ -67,18 +78,21 @@
     {
       slug: 'trading', name: "TRADING MATHS", accent: '#10b981', modules: 6,
       tiers: { basic: 6.99, advanced: 12.99 },
+      unlocks: { basic: 3, advanced: 6 },
       desc: "Why most traders lose, risk/reward ratios, position sizing, Kelly criterion, survivorship bias, and the variance that kills accounts. The maths behind the charts.",
       stats: [{ num: "80%", label: "Of traders lose", color: "var(--red)" }, { num: "1-2%", label: "Risk per trade", color: "#10b981" }, { num: "6", label: "Core concepts" }]
     },
     {
       slug: 'crypto-trading', name: "CRYPTO TRADING MATHS", accent: '#f97316', modules: 10,
       tiers: { basic: 9.99, advanced: 14.99, master: 24.99 },
+      unlocks: { basic: 4, advanced: 7, master: 10 },
       desc: "Volatility, leverage, AMMs, impermanent loss, funding rates, MEV, and risk management — the mathematics behind every crypto trade.",
       stats: [{ num: "129", label: "Scenarios" }, { num: "10", label: "Interactive tools" }, { num: "$2T+", label: "Market", color: "#f97316" }]
     },
     {
       slug: 'options', name: "OPTIONS MATHS", accent: '#06b6d4', modules: 10,
       tiers: { basic: 9.99, advanced: 17.99, master: 29.99 },
+      unlocks: { basic: 4, advanced: 7, master: 10 },
       desc: "Black-Scholes, the Greeks, implied volatility, and multi-leg strategies — explained from first principles.",
       stats: [{ num: "120", label: "Scenarios" }, { num: "10", label: "Interactive tools" }, { num: "Free", label: "Module 1", color: "#06b6d4" }]
     }
@@ -117,18 +131,41 @@
     return c.modules + ' Modules \u00b7 ' + (n > 1 ? n + ' Tiers' : 'Single Tier');
   }
 
-  function render(root) {
-    var els = (root || document).querySelectorAll('[data-price]');
+  // Stored flag value -> highest module it opens, for one course.
+  function unlocks(slug) {
+    var c = bySlug[slug];
+    if (!c) return null;
+    return c.unlocks || { 'true': c.modules };
+  }
+
+  // "<slug>.<tier>" -> "Modules 1–N", or "All N modules" for the top tier.
+  function tierRange(key) {
+    var dot = key.indexOf('.');
+    var c = bySlug[key.slice(0, dot)];
+    var n = c && c.unlocks && c.unlocks[key.slice(dot + 1)];
+    if (!n) return '';
+    return n >= c.modules ? 'All ' + c.modules + ' modules' : 'Modules 1\u2013' + n;
+  }
+
+  function fill(root, attr, fn) {
+    var els = (root || document).querySelectorAll('[' + attr + ']');
     for (var i = 0; i < els.length; i++) {
-      var t = label(els[i].getAttribute('data-price'));
+      var t = fn(els[i].getAttribute(attr));
       if (t) els[i].textContent = t;
     }
+  }
+
+  function render(root) {
+    fill(root, 'data-price', label);
+    fill(root, 'data-tier-range', tierRange);
   }
 
   P.fmt = fmt;
   P.label = label;
   P.eyebrow = eyebrow;
   P.render = render;
+  P.unlocks = unlocks;
+  P.tierRange = tierRange;
   P.course = function (slug) { return bySlug[slug]; };
   P.courseCount = P.courses.length;
   window.MW_PRICES = P;

@@ -168,30 +168,27 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 
     fetch('https://mathswins-restore.jonfox78.workers.dev/verify?token=' + encodeURIComponent(tk))
       .then(function(res) {
+        if (res.status === 503) throw new Error('unavailable');
         if (!res.ok) throw new Error('invalid');
         return res.json();
       })
       .then(function(data) {
-        // Set localStorage flags
-        // Products come as [{key:'mw_access_poker', value:'master'}, ...] or as plain slugs
-        if (data.premium) {
-          localStorage.setItem('mw_premium', 'true');
-        }
+        // Sign in through the shared auth module: it stores the session and
+        // sets the purchase flags. This page never writes access flags itself.
+        window.mwAuth.setSessionFromResponse(data);
+
+        function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+        function title(t) { return t.replace(/-/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); }); }
+
         var items = [];
-        if (data.premium) items.push('MathsWins Premium');
-        if (data.products && Array.isArray(data.products)) {
-          data.products.forEach(function(p) {
-            if (typeof p === 'object' && p.key) {
-              localStorage.setItem(p.key, p.value || 'true');
-              var name = p.key.replace('mw_access_', '').replace('mw_', '').replace(/-/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); });
-              if (p.value && p.value !== 'true') name += ' (' + p.value.charAt(0).toUpperCase() + p.value.slice(1) + ')';
-              items.push(name);
-            } else {
-              localStorage.setItem('mw_access_' + p, 'true');
-              items.push(p.replace(/-/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); }));
-            }
-          });
-        }
+        if (data.premium) items.push('<a href="/academy/">MathsWins Premium</a>');
+        (data.products || []).forEach(function(p) {
+          if (!p || typeof p.key !== 'string' || p.key.indexOf('mw_access_') !== 0) return;
+          var slug = p.key.slice('mw_access_'.length);
+          var name = title(slug);
+          if (p.value && p.value !== 'true') name += ' (' + title(String(p.value)) + ')';
+          items.push('<a href="/academy/' + encodeURIComponent(slug) + '/">' + esc(name) + '</a>');
+        });
 
         var listHtml = '';
         if (items.length) {
@@ -201,16 +198,18 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
         verifyView.innerHTML =
           '<div class="success-box">' +
             '<strong style="color:var(--text-bright);">Access restored successfully.</strong><br>' +
-            'The following products have been unlocked on this device:' +
+            'You are signed in as ' + esc(data.user.email) + ' on this device' +
+            (items.length ? ', with access to:' : '.') +
             listHtml +
           '</div>' +
           '<a href="/academy/" class="btn-green">Go to Academy &rarr;</a>';
       })
-      .catch(function() {
+      .catch(function(err) {
+        var message = err && err.message === 'unavailable'
+          ? 'We couldn\'t confirm your purchases just now. Please request a new link in a minute.'
+          : 'This link has expired or has already been used. Please request a new one.';
         verifyView.innerHTML =
-          '<div class="error-box">' +
-            'This link has expired or has already been used. Please request a new one.' +
-          '</div>' +
+          '<div class="error-box">' + message + '</div>' +
           '<button class="btn-link" id="new-request-btn">Request New Link</button>';
 
         document.getElementById('new-request-btn').addEventListener('click', function() {
