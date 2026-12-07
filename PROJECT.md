@@ -78,7 +78,7 @@ Retired GA4 IDs, never use: G-CLNF7GSB28, G-57E4YC6454, G-WEGLD3L2VQ, G-28ZYY6MX
 | Roulette Reality Check | roulette | 5 | £3.99 (single tier) | | | |
 | Craps Decoded | craps | 5 | £3.99 | | | |
 | Slots: The Ugly Truth | slots | 7 | £1.99 | | | |
-| Lottery Maths | lottery | 5 | £1.99 | | | |
+| Lottery Maths | lottery | 6 | £1.99 | | | |
 | Baccarat Breakdown | baccarat | 4 | £1.99 | | | |
 
 **Premium:** Annual £99.99/year · Lifetime £149.99 one-time. Includes all 11 courses, all tools, all future releases. (First Lifetime sale: Dec 2026.)
@@ -169,6 +169,12 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 8. **KV write limits:** free plan allows 1,000 writes and 1,000 deletes a day; each cache miss costs one of each. Watch Workers analytics as traffic grows.
 9. **Search Console:** request removal of the deleted `/parents/` and game URLs.
 10. **Undecided / unknown:** FPL Maths (planned for Aug 2026; not in repo); Card Counter Tool (originally depended on QF NFTs; would need a Stripe-based design).
+
+---
+
+## Content Currency
+
+Courses that quote real-world rules or figures must be re-checked when those rules change. Known dependencies: Lottery (Lotto two-round format from 7 June 2026; UK Powerball from July 2026; rewritten Dec 2026), Slots (online stake limits £5 / £2 under-25s since April/May 2025), Sports Betting (remote betting duty 25% from April 2027). Every rewritten module cites its source in-page.
 
 ---
 
