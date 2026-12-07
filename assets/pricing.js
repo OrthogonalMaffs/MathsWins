@@ -34,11 +34,11 @@
       stats: [{ num: "78+", label: "Scenarios" }, { num: "−0.5%", label: "Optimal edge", color: "var(--gold)" }, { num: "5", label: "Interactive tools" }]
     },
     {
-      slug: 'poker', name: "POKER SCHOOL", accent: 'var(--green)', modules: 20,
+      slug: 'poker', name: "POKER SCHOOL", accent: 'var(--green)', modules: 21,
       tiers: { basic: 6.99, advanced: 12.99, master: 17.99, pro: 24.99 },
-      unlocks: { basic: 7, advanced: 14, master: 17, pro: 20 },
-      desc: "Pot odds, equity vs range, GTO, ICM, Nash push/fold, bankroll and Kelly. 20 modules, 10 interactive tools. The only casino game where the house has no edge — your opponents do.",
-      stats: [{ num: "105", label: "Scenarios" }, { num: "20", label: "Tutorials" }, { num: "10", label: "Interactive tools", color: "var(--green)" }]
+      unlocks: { basic: 7, advanced: 14, master: 17, pro: 21 },
+      desc: "Pot odds, equity vs range, GTO, ICM, Nash push/fold, bankroll and Kelly. 21 modules, 11 interactive tools. The only casino game where the house has no edge — your opponents do.",
+      stats: [{ num: "280+", label: "Scenarios" }, { num: "21", label: "Tutorials" }, { num: "11", label: "Interactive tools", color: "var(--green)" }]
     },
     {
       slug: 'sports-betting', name: "SPORTS BETTING MATHS", accent: 'var(--blue)', modules: 16,

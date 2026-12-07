@@ -71,7 +71,7 @@ Retired GA4 IDs, never use: G-CLNF7GSB28, G-57E4YC6454, G-WEGLD3L2VQ, G-28ZYY6MX
 | Course | Slug | Modules | Basic | Advanced | Master | Pro |
 |---|---|---|---|---|---|---|
 | Blackjack Academy | blackjack | 11 | £6.99 | £12.99 | £17.99 | — |
-| Poker School | poker | 20 | £6.99 | £12.99 | £17.99 | £24.99 |
+| Poker School | poker | 21 | £6.99 | £12.99 | £17.99 | £24.99 |
 | Sports Betting Maths | sports-betting | 16 | £6.99 | £12.99 | £17.99 | — |
 | Trading Maths | trading | 6 | £6.99 | £12.99 | — | — |
 | Crypto Trading Maths | crypto-trading | 10 | £9.99 | £14.99 | £24.99 | — |
@@ -178,12 +178,13 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 8. **KV write limits:** free plan allows 1,000 writes and 1,000 deletes a day; each cache miss costs one of each. Watch Workers analytics as traffic grows.
 9. **Search Console:** request removal of the deleted `/parents/` and game URLs.
 10. **Undecided / unknown:** FPL Maths (planned for Aug 2026; not in repo); Card Counter Tool (originally depended on QF NFTs; would need a Stripe-based design).
+11. **Known issues, Poker School:** Poker Modules 5–10 have no practice questions while their cards claim 15–20 each. The scenario answer checker accepts any 2+ character substring of the answer.
 
 ---
 
 ## Roadmap (agreed 7 Dec 2026)
 
-**Now, in order:** (1) Poker Module 21 — Bluffing in Practice (semi-bluff EV, bluff selection, multiway, beating the all-in bully), Pro tier; (2) Slots stake-limit and Sports Betting duty content; (3) Horse Racing Maths course, then Premium Bonds (free).
+**Now, in order:** (1) Slots stake-limit and Sports Betting duty content; (2) Horse Racing Maths course, then Premium Bonds (free).
 
 **Done 7 Dec 2026:** static course cards (PR #2), consent-first analytics + accurate privacy notice (PR #3). Self-hosted fonts and KaTeX (PR #4).
 
