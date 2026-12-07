@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lottery Maths — Maths Always Wins</title>
-<meta name="description" content="5 modules on lottery mathematics: combinatorics, expected value per ticket (−53%), why 'lucky numbers' don't exist, and the £5,200 lifetime cost of £2/week.">
+<meta name="description" content="6 modules on lottery maths: two-round Lotto odds, the value of a £2 line (−55%), rolldowns, the £5,200 lifetime cost and Powerball's 30-year jackpot.">
 <meta property="og:title" content="Lottery Maths — What £2/Week Actually Costs You">
-<meta property="og:description" content="1 in 45 million jackpot odds. −53% expected return. £5,200 lifetime cost at £2/week. The combinatorics and expected value of every lottery ticket.">
+<meta property="og:description" content="Two rounds, 1 in 22.5 million, about 91p back per £2 line. The maths of UK Lotto and Powerball.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mathswins.co.uk/academy/lottery/">
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mathswins.co.uk/academy/lottery/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"Lottery Maths","description":"5 modules on lottery mathematics and expected value","provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"offers":{"@type":"Offer","price":"1.99","priceCurrency":"GBP"},"educationalLevel":"Adult Education","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"Self-paced"}}
+{"@context":"https://schema.org","@type":"Course","name":"Lottery Maths","description":"6 modules on lottery mathematics and expected value","provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"offers":{"@type":"Offer","price":"1.99","priceCurrency":"GBP"},"educationalLevel":"Adult Education","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"Self-paced"}}
 </script>
 <script async src="https://js.stripe.com/v3/buy-button.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,21 +67,21 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 <div class="hero">
 <div class="hero-ey">Maths Always Wins</div>
 <h1>LOTTERY <span>MATHS</span></h1>
-<div class="tag">A £2 ticket. A 1 in 45 million chance. What are you actually buying?</div>
+<div class="tag">A £2 line. Two draws. A 1 in 22.5 million chance. What are you actually buying?</div>
 </div>
 
 <div class="stats-bar">
-<div class="sc"><div class="sn">1 in 45m</div><div class="sl">Jackpot odds<br>UK Lotto (6 from 59)</div></div>
-<div class="sc"><div class="sn">~53%</div><div class="sl">House edge<br>worst bet in existence</div></div>
-<div class="sc"><div class="sn">−£1.06</div><div class="sl">Expected value<br>per £2 ticket</div></div>
+<div class="sc"><div class="sn">1 in 22.5m</div><div class="sl">Jackpot odds<br>per £2 line (two rounds)</div></div>
+<div class="sc"><div class="sn">~55%</div><div class="sl">House edge</div></div>
+<div class="sc"><div class="sn">−£1.09</div><div class="sl">Expected value<br>per £2 line</div></div>
 </div>
 
 <div style="margin:1rem 0">
-<div class="mc" data-module="1" onclick="loadMod(0)"><div><div class="mn">1. The Combinatorics</div><div class="md">6 from 59. How many possible combinations? How is the probability calculated?</div></div></div>
+<div class="mc" data-module="1" onclick="loadMod(0)"><div><div class="mn">1. The Combinatorics</div><div class="md">6 from 59, drawn twice. How the two-round format changes the odds.</div></div></div>
 
 <div class="unlock-banner" id="mw-buy-section">
 <h4>Get Full Access — <span data-price="lottery"></span></h4>
-<p>Lifetime access to all 5 modules. Pay once. Learn forever.</p>
+<p>Lifetime access to all 6 modules. Pay once. Learn forever.</p>
 <a href="https://buy.stripe.com/4gMcMYcrr3dtaN59mVcwg0s" target="_blank" class="unlock-btn" style="display:inline-block;padding:.75rem 2rem;background:#facc15;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:1rem;border-radius:6px;text-decoration:none;letter-spacing:.03em;cursor:pointer;">Get Full Access — <span data-price="lottery"></span></a>
 <div class="unlock-price" style="margin-top:.75rem;font-size:.85rem;color:#4a5568;">Lifetime access · Instant delivery · No subscription</div>
 </div>
@@ -93,8 +93,9 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 
 <div class="mc locked" data-module="2" onclick="loadMod(1)"><div><div class="mn">2. Expected Value of a Ticket</div><div class="md">What is a £2 lottery ticket actually worth? The answer will depress you.</div></div></div>
 <div class="mc locked" data-module="3" onclick="loadMod(2)"><div><div class="mn">3. "Lucky Numbers" & Systems</div><div class="md">Every combination is equally likely. Yes, even 1-2-3-4-5-6.</div></div></div>
-<div class="mc locked" data-module="4" onclick="loadMod(3)"><div><div class="mn">4. Syndicates & Rollovers</div><div class="md">Do syndicates improve your odds? Do rollovers make the lottery +EV?</div></div></div>
+<div class="mc locked" data-module="4" onclick="loadMod(3)"><div><div class="mn">4. Syndicates & Rollovers</div><div class="md">Syndicates, rollovers and Must Be Won rolldowns: can a draw ever be +EV?</div></div></div>
 <div class="mc locked" data-module="5" onclick="loadMod(4)"><div><div class="mn">5. What £2/Week Actually Costs You</div><div class="md">The opportunity cost over a lifetime. The number that changes minds.</div></div></div>
+<div class="mc locked" data-module="6" onclick="loadMod(5)"><div><div class="mn">6. Powerball UK & the 30-Year Jackpot</div><div class="md">1 in 292 million odds, a 58.8% edge, and what a jackpot paid over 30 years is really worth.</div></div></div>
 </div>
 
 <button class="cta" onclick="loadMod(0)">Try Module 1 Free</button>
@@ -122,10 +123,17 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 </a>
 <a href="/academy/baccarat/" style="display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid #b8860b;border-radius:6px;text-decoration:none;transition:border-color .2s">
 <span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#b8860b;display:block;margin-bottom:.25rem">BACCARAT BREAKDOWN</span>
-<span style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.9rem;color:var(--text);line-height:1.4">From 1-in-45-million to 1.06% house edge. See the full spectrum of gambling mathematics.</span>
+<span style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.9rem;color:var(--text);line-height:1.4">From 1-in-22.5-million to 1.06% house edge. See the full spectrum of gambling mathematics.</span>
 </a>
 </div>
 </section>
+
+<div style="margin-top:2rem;padding:1rem 1.25rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-family:'Outfit',sans-serif;font-size:.8rem;color:var(--muted);line-height:1.7;text-align:center">
+This course teaches mathematics, not a way to win. If gambling is causing you or someone you know harm:<br>
+<strong style="color:var(--text)">National Gambling Helpline: 0808 8020 133</strong> (free, 24/7)<br>
+<a href="https://www.gamcare.org.uk" target="_blank" rel="noopener" style="color:var(--muted)">GamCare</a> &middot;
+<a href="https://www.begambleaware.org" target="_blank" rel="noopener" style="color:var(--muted)">BeGambleAware</a>
+</div>
 </div>
 
 <div id="lesson" class="screen">
@@ -138,177 +146,281 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 <script src="/auth/mw-auth.js"></script>
 <script>
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
-function loadMod(i){if(window.mwAuth&&!mwAuth.canOpen('lottery',i+1))return;show('lesson');const c=document.getElementById('content');[modCombo,modEV,modLucky,modSynd,modCost][i](c)}
+function loadMod(i){if(window.mwAuth&&!mwAuth.canOpen('lottery',i+1))return;show('lesson');const c=document.getElementById('content');[modCombo,modEV,modLucky,modSynd,modCost,modPowerball][i](c)}
 
 function modCombo(c){c.innerHTML=`
 <div class="tut">
-<h3>The Combinatorics: 6 from 59</h3>
-<p>The UK National Lottery asks you to pick 6 numbers from 59. The order doesn't matter. How many possible combinations are there?</p>
+<h3>The Combinatorics: 6 from 59, Twice</h3>
+<p>UK Lotto asks you to pick 6 numbers from 59. Order doesn't matter. Since 7 June 2026, every £2 line is checked against <strong>two separate draws</strong> (Round 1 and Round 2), each using its own set of 59 balls. Start with one round.</p>
 
 <div class="mb">
 <strong>The formula — "n choose k":</strong><br><br>
 C(n,k) = n! / (k! × (n−k)!)<br><br>
-C(59,6) = 59! / (6! × 53!)<br><br>
-= (59 × 58 × 57 × 56 × 55 × 54) / (6 × 5 × 4 × 3 × 2 × 1)<br><br>
+C(59,6) = (59 × 58 × 57 × 56 × 55 × 54) / (6 × 5 × 4 × 3 × 2 × 1)<br><br>
 = 32,441,381,280 / 720<br><br>
 = <span class="hl">45,057,474</span>
 </div>
 
-<div class="pt">There are 45,057,474 possible combinations. Your ticket covers ONE of them. P(jackpot) = 1/45,057,474 = 0.0000022%.</div>
+<div class="pt">In one round there are 45,057,474 possible lines. Yours is one of them. P(jackpot in a round) = 1/45,057,474.</div>
 
-<div class="pln">In plain English: if you bought one ticket every week, you'd expect to win the jackpot once every 866,489 years. The human species has existed for about 300,000 years. You'd need nearly three times the entire history of humanity.</div>
-
+<h3>Two Rounds: Twice the Chance, Not Twice the Value</h3>
 <div class="mb">
-<strong>Putting 1 in 45 million in context:</strong><br><br>
-P(jackpot): <span class="neg">1 in 45,057,474</span><br>
-P(struck by lightning this year): 1 in 1,222,000<br>
-P(dying in a plane crash): 1 in 11,000,000<br>
-P(being attacked by a shark): 1 in 3,750,000<br><br>
-You are <span class="neg">37× more likely to be struck by lightning</span> than to win the lottery jackpot. You are <span class="neg">12× more likely to be attacked by a shark</span> — and you probably don't worry about sharks on your way to the newsagent.
+P(jackpot in at least one round) = 1 − (1 − p)²<br>
+where p = 1/45,057,474<br><br>
+= 2p − p² ≈ 2p<br><br>
+= <span class="hl">1 in 22,528,737</span> per £2 line
 </div>
 
-<h3>Lower Prize Tiers</h3>
+<div class="pln">In plain English: two draws means two chances, so the jackpot odds per line halve, to about 1 in 22.5 million. Play one line every week and you'd expect to wait around 433,000 years for a jackpot. Modern humans have existed for roughly 300,000.</div>
+
+<h3>Every Prize Tier (per round)</h3>
 <div class="mb">
-<strong>UK Lotto prize probabilities:</strong><br><br>
-Match 6 (jackpot): 1 in 45,057,474 → <span class="hl">~£7.5M average</span><br>
-Match 5 + bonus: 1 in 7,509,579 → ~£1,000,000<br>
-Match 5: 1 in 144,415 → ~£1,750<br>
-Match 4: 1 in 2,180 → ~£140<br>
-Match 3: 1 in 97 → ~£30<br>
-Match 2: 1 in 10.3 → free Lucky Dip<br><br>
-Total chance of winning ANY prize: ~1 in 9.3
+<strong>Lotto prizes from 7 June 2026, same in each round:</strong><br><br>
+Match 6: 1 in 45,057,474 → <span class="hl">Jackpot</span> (shared equally by all Match 6 lines in both rounds)<br>
+Match 5 + Bonus: 1 in 7,509,579 → £1,000,000<br>
+Match 5: 1 in 144,415 → £1,000 <span class="neg">(was £1,750)</span><br>
+Match 4: 1 in 2,180 → £50 <span class="neg">(was £140)</span><br>
+Match 3: 1 in 96.2 → £10 <span class="neg">(was £30)</span><br>
+Match 2: 1 in 10.3 → £1 <span class="neg">(was a £2 Lucky Dip)</span><br><br>
+Any prize, one round: 1 in 9.2<br>
+Any prize, either round (per £2 line): <span class="hl">1 in 4.9</span>
 </div>
 
-<div class="pln">"1 in 9.3 chance of winning" sounds reasonable until you realise most of those "wins" are a free ticket (worth £2) or £30. The expected value of the prize distribution is what matters — not the probability of getting something back.</div>
+<div class="pln">"1 in 4.9 chance of winning" is the headline. The fine print: the most common "win" is £1 — half your stake back. And 79.5% of lines still win nothing at all. The chance of winning something went up because the prizes went down. Module 2 shows what that does to the value of a ticket.</div>
+
+<div class="pt">Source: The National Lottery, Lotto Game Procedures, Edition 22 (effective 7 June 2026). Odds are per round unless marked "per line".</div>
 </div>`}
 
 function modEV(c){c.innerHTML=`
 <div class="tut">
-<h3>Expected Value of a £2 Ticket</h3>
-<p>Expected value is the average amount you'd receive per ticket if you bought millions of them. It tells you what a ticket is actually worth.</p>
+<h3>Expected Value of a £2 Line</h3>
+<p>Expected value (EV) is what a line returns on average, if you could play it millions of times. Because each line plays two rounds, its EV is simply twice the EV of one round — expectations add, whatever happens in the other round.</p>
 
 <div class="mb">
-<strong>EV = Σ (probability × prize) for each tier:</strong><br><br>
-Match 6: (1/45,057,474) × £7,500,000 = <span class="pos">£0.166</span><br>
-Match 5+B: (1/7,509,579) × £1,000,000 = <span class="pos">£0.133</span><br>
-Match 5: (1/144,415) × £1,750 = <span class="pos">£0.012</span><br>
-Match 4: (1/2,180) × £140 = <span class="pos">£0.064</span><br>
-Match 3: (1/97) × £30 = <span class="pos">£0.309</span><br>
-Match 2: (1/10.3) × £2 = <span class="pos">£0.194</span><br><br>
-Total EV ≈ <span class="pos">£0.878</span><br><br>
-Cost of ticket: <span class="neg">£2.00</span><br><br>
-<strong>Net EV = £0.878 − £2.00 = <span class="neg">−£1.12</span></strong>
+<strong>Fixed prizes: EV = Σ (probability × prize), per round:</strong><br><br>
+Match 5+B: (1/7,509,579) × £1,000,000 = <span class="pos">£0.1332</span><br>
+Match 5: (1/144,415) × £1,000 = <span class="pos">£0.0069</span><br>
+Match 4: (1/2,180) × £50 = <span class="pos">£0.0229</span><br>
+Match 3: (1/96.2) × £10 = <span class="pos">£0.1040</span><br>
+Match 2: (1/10.3) × £1 = <span class="pos">£0.0975</span><br><br>
+Per round: <span class="pos">£0.3645</span><br>
+Per £2 line (two rounds): <span class="pos">£0.7290</span>
 </div>
 
-<div class="pt">Every £2 lottery ticket is worth approximately 88p. You lose £1.12 on average — a house edge of about 56%. This is the worst expected value of any mainstream gambling product. Worse than slots, roulette, or any casino game.</div>
-
-<div class="pln">In plain English: if you could buy every possible combination (45 million tickets at £2 each = £90 million), you'd win back roughly £40 million in prizes. You'd lose £50 million. The lottery keeps more than half of all ticket sales.</div>
+<h3>The Jackpot: Use the Allocation, Not the Headline</h3>
+<p>The jackpot changes every draw, so its EV changes too. But the rules fix how much of every ticket goes into it: <strong>8.88% of sales</strong>. Over time, every penny of that is paid out — to a jackpot winner, or rolled down to smaller prizes.</p>
 
 <div class="mb">
-<strong>Where does your £2 go?</strong><br><br>
-Prizes: <span class="pos">~47%</span> (£0.94)<br>
-"Good causes" (charity): ~28% (£0.56)<br>
-Government duty: ~12% (£0.24)<br>
-Retailer commission: ~5% (£0.10)<br>
-Camelot operating costs + profit: ~8% (£0.16)<br><br>
-<strong>You're not "playing the lottery." You're donating to charity with a 47% cashback rate and extra steps.</strong>
+Jackpot allocation per line: 8.88% × £2 = <span class="pos">£0.1776</span><br><br>
+Long-run value of a £2 line:<br>
+£0.7290 (fixed prizes) + £0.1776 (jackpot fund) = <span class="pos">£0.9066</span><br><br>
+Cost: <span class="neg">£2.00</span><br>
+<strong>Expected loss: <span class="neg">£1.09 per line</span> — a house edge of about <span class="neg">55%</span></strong>
 </div>
 
-<div class="pln">If you want to donate to charity, donate to charity — 100% goes to the cause. If you want to gamble, play a game with a 1-3% edge instead of 56%. The lottery is the worst of both worlds.</div>
+<div class="pln">In plain English: every £2 line is worth about 91p. On average you lose £1.09 every time you play. No casino game in this Academy comes close to that edge — roulette's is 2.7%.</div>
+
+<h3>"Two Chances, Same Price" — Better Value?</h3>
+<div class="mb">
+Old format (one round, until June 2026):<br>
+Fixed prizes £0.7164 + jackpot fund (9.79%) £0.1958 = <strong>£0.9122</strong><br><br>
+New format (two rounds):<br>
+Fixed prizes £0.7290 + jackpot fund (8.88%) £0.1776 = <strong>£0.9066</strong><br><br>
+Change: <span class="neg">−0.56p per line</span>
+</div>
+
+<div class="pt">Twice the chances, for the same £2 — and very slightly less value. The second round was paid for by cutting Match 3 from £30 to £10, Match 4 from £140 to £50 and Match 5 from £1,750 to £1,000, and by a smaller jackpot allocation. More frequent wins feel better. The maths says you're buying the same thing, marginally worse.</div>
+
+<h3>A Single Draw</h3>
+<div class="mb">
+EV(this draw) ≈ £0.729 + J × 2/45,057,474<br>
+(J = advertised jackpot, before any sharing)<br><br>
+Starting jackpot £2m: £0.729 + £0.089 = <span class="neg">£0.818</span><br>
+£10m rollover: £0.729 + £0.444 = <span class="neg">£1.173</span>
+</div>
+
+<h3>Where Your Pound Goes</h3>
+<div class="mb">
+<strong>All National Lottery sales, April 2024 – March 2025 (Gambling Commission):</strong><br><br>
+Prizes: 55p<br>
+Good causes: about 23p<br>
+Lottery Duty (Treasury): 12p<br>
+Operator costs and profit: 7p<br>
+Retailer commission: 3p<br><br>
+That 55p covers <em>every</em> game, including scratchcards, which pay out more. Lotto itself returns about <span class="neg">45p</span> per £1.
+</div>
+
+<div class="pln">If you want to support good causes, give to them directly and every pound arrives. If you want a gamble, almost anything else gives you more back. The lottery is the most expensive way to do either.</div>
+
+<div class="pt">Sources: Lotto Game Procedures Edition 22 (prizes, 8.88% jackpot allocation) and Edition 20 (old format, 9.79%); Gambling Commission, pence-per-pound breakdown of National Lottery sales, 2024–25.</div>
 </div>`}
 
 function modLucky(c){c.innerHTML=`
 <div class="tut">
 <h3>"Lucky Numbers" Don't Exist</h3>
-<p>Every combination of 6 numbers from 59 has exactly the same probability of being drawn: 1 in 45,057,474. No exceptions.</p>
+<p>In each round, every combination of 6 numbers from 59 has exactly the same probability: 1 in 45,057,474. No exceptions. The second round doesn't change that — it's a second, independent draw from a second set of 59 balls.</p>
 
-<div class="pt">1-2-3-4-5-6 is exactly as likely as 7-14-23-31-42-58. The lottery machine doesn't know or care which numbers you picked. It's random. Truly, physically, mechanically random.</div>
+<div class="pt">1-2-3-4-5-6 is exactly as likely as 7-14-23-31-42-58, in Round 1 and in Round 2. The machines don't know which numbers you picked, or what happened in the other round.</div>
 
 <div class="mb">
 <strong>Common beliefs that are mathematically wrong:</strong><br><br>
 <span class="neg">"Some numbers come up more often"</span><br>
-In a fair draw, any apparent pattern is noise. 10,000 draws isn't enough for the frequencies to converge perfectly. This is called sampling variance, not a pattern.<br><br>
+In a fair draw, apparent hot numbers are noise. Even thousands of draws aren't enough for every number's count to even out. That's sampling variance, not a pattern.<br><br>
 
 <span class="neg">"Numbers that haven't come up are 'due'"</span><br>
-Gambler's fallacy. Each draw is independent. The balls don't remember previous draws.<br><br>
+The gambler's fallacy. Each draw is independent. The balls have no memory — of last week, or of the other round tonight.<br><br>
 
-<span class="neg">"Birthday numbers (1-31) are bad because too many people pick them"</span><br>
-This one is actually HALF right — not because those numbers are less likely to WIN, but because more people pick them, so if you DO win, you share the prize with more people. Picking higher numbers (32-59) doesn't improve your odds but it improves your expected prize share.<br><br>
+<span class="neg">"If my numbers came up in Round 1, they're less likely in Round 2"</span><br>
+Same fallacy, new format. The two rounds are separate draws. Your chance in Round 2 is 1 in 45,057,474 whatever Round 1 did.<br><br>
 
-<span class="neg">"Quick Picks are worse/better than choosing your own"</span><br>
-Identical probability. The machine's random is no different from your random. But Quick Picks are slightly better in practice because they avoid popular number patterns, reducing shared prizes.
+<span class="neg">"Birthday numbers (1–31) are bad"</span><br>
+Half right. They're no less likely to be drawn — but so many people pick them that, if they do win, the jackpot is split more ways. And the Lotto jackpot is shared equally between every Match 6 line in <em>both</em> rounds.
 </div>
 
-<div class="pln">The only "strategy" that has any mathematical basis: avoid popular combinations (birthdays, patterns like 7-14-21-28-35-42, sequences) to reduce the chance of sharing a jackpot. This doesn't change your probability of winning — it changes how much you win IF you win.</div>
+<div class="mb">
+<strong>Why sharing matters:</strong><br><br>
+Your EV from the jackpot = P(win) × (jackpot ÷ number of winners)<br><br>
+P(win) is fixed: you can't change it.<br>
+The number of people you'd share with is not.
+</div>
 
-<div class="dg">"But someone HAS to win!" No, they don't. Rollovers happen precisely because nobody wins. The jackpot isn't owed to anyone. It could theoretically roll over forever.</div>
+<div class="pln">The only "strategy" with any mathematical basis: avoid lines lots of other people choose — birthdays, patterns, sequences. It doesn't change your chance of winning. It changes how much you'd keep if you did. A Lucky Dip line, picked at random, avoids human-popular patterns on average.</div>
+
+<div class="dg">"But someone HAS to win!" Not in any particular draw. That's why jackpots roll over. Module 4 covers the one rule that forces a payout.</div>
 </div>`}
 
 function modSynd(c){c.innerHTML=`
 <div class="tut">
-<h3>Syndicates & Rollovers</h3>
-
 <h3>Syndicates</h3>
 <div class="mb">
-A syndicate of 10 people buys 10 tickets instead of 1.<br><br>
-P(winning) goes from 1/45M to <span class="pos">10/45M = 1/4.5M</span>.<br>
-Your share of the jackpot: 1/10th.<br><br>
-Expected value per person:<br>
-Solo: 1/45M × £7.5M = £0.166<br>
-Syndicate: 10/45M × £7.5M × 1/10 = £0.166<br><br>
-<strong>Identical.</strong> Syndicates don't improve expected value. They reduce variance (more likely to win something, but you win less when you do).
+A syndicate of 10 people buys 10 lines instead of 1.<br><br>
+P(jackpot) per draw: from 1 in 22.5m to <span class="pos">10 in 22.5m (1 in 2.25m)</span><br>
+Your share of any jackpot: 1/10<br><br>
+Jackpot EV per person:<br>
+Solo: J × (1/22.5m)<br>
+Syndicate: J × (10/22.5m) × 1/10 = J × (1/22.5m)<br><br>
+<strong>Identical.</strong> And the same holds for every other prize.
 </div>
 
-<div class="pln">In plain English: syndicates make the experience more social and the results less volatile, but they don't change the maths. You're still paying £2 for ~88p of expected value. Ten people doing it together doesn't change that arithmetic.</div>
+<div class="pln">In plain English: a syndicate makes it more likely that you win something and less likely that it's much. It reduces variance — not the 55% loss. Ten people paying £2 for 91p each is still ten people losing £1.09.</div>
 
-<h3>Rollovers — Do They Make the Lottery +EV?</h3>
+<h3>Rollovers: Can a Big Jackpot Make a Line +EV?</h3>
 <div class="mb">
-When nobody wins, the jackpot rolls over and grows.<br>
-Does a bigger jackpot eventually make a ticket worth more than £2?<br><br>
-
-<strong>The break-even jackpot:</strong><br>
-For a £2 ticket to have +EV, the jackpot needs to be roughly:<br>
-£2 / (1/45,057,474) = <span class="pos">~£90,115,000</span><br><br>
-The jackpot needs to exceed <span class="pos">£90 million</span> for a £2 ticket to be theoretically +EV.<br><br>
-<strong>BUT:</strong> Multiple winners share the prize. If a £90M jackpot attracts heavy ticket sales, the probability of sharing increases dramatically. After adjusting for shared prizes, the lottery NEVER reaches +EV in practice.
+A line is worth £0.729 + J × 2/45,057,474 (Module 2).<br>
+Set that equal to £2:<br><br>
+J = (£2 − £0.729) × 45,057,474 / 2<br><br>
+= <span class="pos">£28.6 million</span> — before sharing.
 </div>
 
-<div class="pt">In theory, a large enough rollover could make the lottery +EV. In practice, the surge in ticket sales at high jackpots increases the chance of multiple winners, which dilutes the prize per winner. The lottery operators know this — it's why they let jackpots roll over. More tickets sold = more revenue.</div>
+<div class="pt">In theory, a jackpot above about £28.6m makes a line worth more than £2. In practice, big jackpots sell far more tickets, which makes a shared jackpot more likely and shrinks each winner's slice. And under the current rules the jackpot can only roll over five times in a row, so it rarely gets that far.</div>
+
+<h3>Must Be Won Draws: the Rolldown</h3>
+<p>When the jackpot has rolled over five times, that draw is a <strong>Must Be Won</strong> draw. If nobody matches 6 in either round, the jackpot "rolls down": every Match 2 winner gets £5 instead of £1, and everything left is shared between the Match 3 winners.</p>
+
+<div class="mb">
+<strong>EV of a line in a rolldown (no jackpot winner):</strong><br>
+Fixed tiers as normal, Match 2 = £5, Match 3 = R (unknown in advance)<br><br>
+Per round: £0.1332 + £0.0069 + £0.0229 + R/96.2 + £5/10.3<br>
+Break-even when the line is worth £2: <span class="hl">R ≈ £33.62</span><br><br>
+Reported rolldowns: Match 3 paid £35 (10 Oct 2026) → <span class="pos">£2.03</span> per line<br>
+and £31 (21 Nov 2026) → <span class="neg">£1.95</span> per line
+</div>
+
+<div class="dg">This is the one Lotto situation that can approach break-even — and it still isn't a strategy. You don't know R until after the draw: more tickets sold means more Match 3 winners sharing the pot. If anyone wins the jackpot, there is no rolldown at all. And even in a rolldown, about four lines in five win nothing.</div>
+
+<div class="pln">The rolldown exists to make sure the jackpot money always goes back to players. It doesn't change the long-run figure from Module 2: about 91p back for every £2.</div>
 </div>`}
 
 function modCost(c){c.innerHTML=`
 <div class="tut">
 <h3>What £2/Week Actually Costs You</h3>
-<p>Most lottery players think of £2 as trivial. Over a lifetime, it's not.</p>
+<p>Most players think of £2 as trivial. Over an adult lifetime — say from 18 to 68 — it isn't.</p>
 
 <div class="mb">
-<strong>£2 per week for 40 years:</strong><br><br>
-Total spent: 52 × 40 × £2 = <span class="neg">£4,160</span><br>
-Expected return: £4,160 × 47% = £1,955<br>
-Expected net loss: <span class="neg">£2,205</span><br><br>
+<strong>One £2 line a week for 50 years:</strong><br><br>
+Total spent: 52 × 50 × £2 = <span class="neg">£5,200</span><br>
+Expected back: £5,200 × 45.3% = £2,357<br>
+Expected loss: <span class="neg">£2,843</span><br><br>
 <strong>But that's not the real cost.</strong>
 </div>
 
 <div class="mb">
-<strong>Opportunity cost — if you invested £2/week instead:</strong><br><br>
+<strong>Opportunity cost — the same £2/week saved instead:</strong><br><br>
 £2/week = £104/year<br>
-Invested at 7% annual return (stock market average) for 40 years:<br><br>
-Future value = £104 × ((1.07^40 − 1) / 0.07) = <span class="pos">£22,280</span><br><br>
-The lottery costs you £4,160 in tickets.<br>
-The REAL cost is the <span class="neg">£22,280</span> you could have had.
+Future value = £104 × ((1 + r)<sup>50</sup> − 1) / r<br><br>
+At 4% a year: <span class="pos">£15,877</span><br>
+At 7% a year: <span class="pos">£42,279</span>
 </div>
 
-<div class="pt">£2 per week for 40 years, invested instead of gambled, becomes over £22,000. The lottery didn't cost you £4,160 — it cost you £22,280. That's the opportunity cost.</div>
+<div class="pt">The lottery's direct cost is £5,200. The cost of not having saved it is somewhere between £15,000 and £42,000, depending on the return. Those rates are illustrations, not forecasts: savings rates change, and investments can fall as well as rise.</div>
 
-<div class="pln">We're not saying don't play the lottery. We're saying understand what it costs. If £2/week for a dream is worth it to you — genuinely, with full knowledge of the maths — that's your choice. But make it with open eyes, not closed ones.</div>
+<div class="pln">We're not telling you not to play. We're showing you the price. If £2 a week for the dream is worth it to you — knowing the maths — that's your decision to make. Just make it with your eyes open.</div>
 
 <div class="mb">
 <strong>The honest framing:</strong><br><br>
-The lottery is a voluntary tax with a 47% rebate and a 0.000002% chance of life-changing money.<br><br>
-If you enjoy the dream and the £2 doesn't hurt: play.<br>
-If you're playing because you think you'll win: stop.<br>
-If you're spending more than you can afford: <strong>please call 0808 8020 133</strong>.
+Lotto pays back about 45p for every £1, with a 1 in 22.5 million shot at life-changing money.<br><br>
+If you enjoy the dream and the £2 doesn't hurt: that's a choice.<br>
+If you're playing because you expect to win: the numbers say you won't.<br>
+If you're spending more than you can afford: <strong>National Gambling Helpline, 0808 8020 133</strong> (free, 24/7).
 </div>
+</div>`}
+
+function modPowerball(c){c.innerHTML=`
+<div class="tut">
+<h3>Powerball UK: the Biggest Jackpot, the Worst Odds</h3>
+<p>Since July 2026 the National Lottery has sold Powerball, the American game. A UK line costs <strong>£4</strong>: pick 5 numbers from 69, plus one Powerball from 26. The jackpot is pooled with the US game.</p>
+
+<div class="mb">
+<strong>Two drums, multiplied:</strong><br><br>
+Main numbers: C(69,5) = 11,238,513<br>
+Powerball: 26<br><br>
+P(jackpot) = 1 / (11,238,513 × 26) = <span class="neg">1 in 292,201,338</span>
+</div>
+
+<div class="mb">
+<strong>Prize structure (UK):</strong><br><br>
+5 + Powerball: 1 in 292,201,338 → Jackpot (13.6% of sales)<br>
+5: 1 in 11,688,054 → £1,000,000 (fixed)<br>
+4 + Powerball: 1 in 913,129 → shared pool (1.4%)<br>
+4: 1 in 36,525 → shared pool (0.8%)<br>
+3 + Powerball: 1 in 14,494 → shared pool (0.9%)<br>
+3: 1 in 579.8 → shared pool (2.3%)<br>
+2 + Powerball: 1 in 701.3 → shared pool (1.1%)<br>
+1 + Powerball: 1 in 92.0 → shared pool (4.2%)<br>
+Powerball only: 1 in 38.3 → shared pool (7.8%)<br>
+2: 1 in 28.1 → £8 (fixed)<br><br>
+<strong>Average prize payout: 41.2% of sales</strong>
+</div>
+
+<div class="mb">
+Value of a £4 line: £4 × 41.2% = <span class="pos">£1.65</span><br>
+Expected loss: <span class="neg">£2.35 per line</span> — an edge of <span class="neg">58.8%</span><br><br>
+<strong>Jackpot odds per £1 spent:</strong><br>
+Lotto: 1 in 45 million<br>
+Powerball: <span class="neg">1 in 1.17 billion</span> — 26 times worse
+</div>
+
+<div class="pln">In plain English: Powerball takes a bigger slice than Lotto and gives you a far smaller chance of the top prize for every pound. The jackpots are bigger because tens of millions of Americans are paying into the same pot — not because the game is better for you.</div>
+
+<h3>The 30-Year Jackpot: What Is It Really Worth?</h3>
+<p>Unlike Lotto, a UK Powerball jackpot isn't paid as a lump sum. The first year's payment comes from the operator; the other 29 come from an annuity whose payments rise by a set percentage each year. The advertised jackpot is the total of those 30 payments. But money paid in 2050 is not worth money paid today.</p>
+
+<div class="mb">
+<strong>Present value — what future payments are worth now:</strong><br><br>
+PV = Σ payment<sub>k</sub> / (1 + r)<sup>k</sup>, k = 0 … 29<br>
+(r = the return you could earn on money held today)<br><br>
+<strong>A "£100 million" jackpot, r = 4%:</strong><br><br>
+Paid in 30 equal payments (£3.33m a year): PV = <span class="neg">£59.9m</span><br>
+Paid rising 5% a year (£1.51m in year 1, £6.20m in year 30): PV = <span class="neg">£52.1m</span>
+</div>
+
+<div class="pt">The step rate for UK Powerball isn't published. 5% a year is the rate the US Powerball annuity uses, so treat the second line as an illustration. Either way, the jackpot is worth only about 50–60% of its headline in today's money — and rising payments make that worse, because more of the money arrives later.</div>
+
+<div class="pln">A headline of £100 million paid over 30 years is worth something like £50–60 million today. Lotto and EuroMillions pay their jackpots at once — another reason to compare lotteries by value, not by headline.</div>
+
+<div class="pt">Source: The National Lottery, Powerball licence under section 6 of the National Lottery etc. Act 1993 (21 July 2026): prize structure, sales shares (at 80p = $1), 41.2% average payout, stepped-annuity payment.</div>
+
+<div class="dg">If you're spending more on lotteries than you can afford: National Gambling Helpline 0808 8020 133 (free, 24/7) · GamCare · BeGambleAware.</div>
 </div>`}
 </script>
 <!-- Cookie Consent Banner -->

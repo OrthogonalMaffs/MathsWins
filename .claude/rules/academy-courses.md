@@ -16,7 +16,7 @@
 | Roulette Reality Check | `roulette` | 5 | £3.99 | 100k-spin simulations demolishing Martingale, Fibonacci, D'Alembert |
 | Craps Decoded | `craps` | 5 | £3.99 | 36 dice outcomes, odds bet (0% edge) vs proposition bets (16.67% edge) |
 | Slots: The Ugly Truth | `slots` | 7 | £1.99 | RTP maths, volatility, near-miss programming, 1,000-spin live sim |
-| Lottery Maths | `lottery` | 5 | £1.99 | Combinatorics, expected value per ticket, lifetime opportunity cost |
+| Lottery Maths | `lottery` | 6 | £1.99 | Two-round Lotto combinatorics, value of a £2 line, rolldowns, lifetime opportunity cost, Powerball |
 | Baccarat Breakdown | `baccarat` | 4 | £1.99 | Three-bet analysis, commission maths, pattern-tracking debunking |
 
 ### Poker School — Module Breakdown (20 modules)

@@ -64,10 +64,10 @@
       stats: [{ num: "2-15%", label: "House edge", color: "#e040fb" }, { num: "0", label: "Strategies" }, { num: "1k", label: "Live sim spins" }]
     },
     {
-      slug: 'lottery', name: "LOTTERY MATHS", accent: '#facc15', modules: 5,
+      slug: 'lottery', name: "LOTTERY MATHS", accent: '#facc15', modules: 6,
       tiers: { full: 1.99 },
-      desc: "6 from 59. The combinatorics, the expected value of a ticket, why \"lucky numbers\" are nonsense, and what £2/week actually costs you over a lifetime.",
-      stats: [{ num: "1 in 45m", label: "Jackpot odds", color: "#facc15" }, { num: "−53%", label: "Expected return", color: "var(--red)" }, { num: "£5,200", label: "Lifetime cost" }]
+      desc: "Two rounds, 6 from 59: the combinatorics, the value of a £2 line, why lucky numbers are nonsense, Must Be Won rolldowns, the lifetime cost, and Powerball's 30-year jackpot.",
+      stats: [{ num: "1 in 22.5m", label: "Jackpot odds per line", color: "#facc15" }, { num: "−55%", label: "Expected return", color: "var(--red)" }, { num: "£5,200", label: "50-year cost" }]
     },
     {
       slug: 'baccarat', name: "BACCARAT BREAKDOWN", accent: '#b8860b', modules: 4,
