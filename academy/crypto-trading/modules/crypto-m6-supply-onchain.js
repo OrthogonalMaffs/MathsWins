@@ -175,7 +175,7 @@ validate a thesis formed from other analysis — not to
 generate the thesis in the first place.</div>
 
       <div class="dg" style="margin-top:1.5rem;">
-        <strong>FCA risk warning:</strong> Cryptoassets are not regulated in the UK. Token supply analysis and on-chain analytics do not predict future prices. Capital at risk. This is mathematical education, not financial advice.
+        <strong>FCA risk warning:</strong> Token supply analysis and on-chain analytics do not predict future prices.
       </div>
     </div>
   `,

@@ -151,7 +151,7 @@ Optimal compounding frequency:
   at high APR. On L2, they're beneficial for most positions.</div>
 
       <div class="dg" style="margin-top:1.5rem;">
-        <strong>FCA risk warning:</strong> DeFi yields involve risk of impermanent loss, smart contract exploit, and token devaluation. Advertised APY figures are not guaranteed. Capital at risk. This is mathematical education, not financial advice.
+        <strong>FCA risk warning:</strong> DeFi yields involve risk of impermanent loss, smart contract exploit, and token devaluation. Advertised APY figures are not guaranteed.
       </div>
     </div>
   `,

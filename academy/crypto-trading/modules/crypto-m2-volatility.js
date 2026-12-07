@@ -143,10 +143,6 @@ Leveraged positions in volatile assets decay mathematically
 even if the underlying goes NOWHERE. This is variance drag —
 and it's why leveraged crypto ETFs are wealth destruction
 machines over any holding period longer than a day.</div>
-
-      <div class="dg" style="margin-top:1.5rem;">
-        <strong>FCA risk warning:</strong> Cryptoassets are not regulated in the UK. Capital at risk. This is mathematical education, not financial advice.
-      </div>
     </div>
   `,
 

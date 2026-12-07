@@ -113,7 +113,7 @@ It AMPLIFIES it through high-beta exposure.</div>
       </div>
 
       <div class="dg" style="margin-top:1.5rem;">
-        <strong>FCA risk warning:</strong> Cryptoassets are not regulated in the UK. Past performance does not indicate future results. Diversification does not guarantee against loss. Capital at risk. This is mathematical education, not financial advice.
+        <strong>FCA risk warning:</strong> Past performance does not indicate future results. Diversification does not guarantee against loss.
       </div>
     </div>
   `,

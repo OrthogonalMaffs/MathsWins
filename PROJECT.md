@@ -131,8 +131,10 @@ Rules: every mathematical claim shown in a `.mb`; every `.mb` has a `.pln`; no m
 
 ## Compliance (every page, no exceptions)
 
-- **Gambling content** (Blackjack, Poker, Sports Betting, Roulette, Craps, Slots, Lottery, Baccarat): responsible gambling notice: National Gambling Helpline 0808 8020 133, GamCare, BeGambleAware.
-- **Crypto content** (Crypto Trading, crypto tools): "Cryptoassets are not regulated in the UK. Capital at risk."
+Each notice is a generated partial (`scripts/partials/*-notice.html`). Which pages carry which notice is listed once, in `PAGE_PARTIALS` in `scripts/build-partials.js`, and CI fails if a listed page lacks its notice.
+
+- **Gambling content:** 18+ notice naming the National Gambling Helpline (0808 8020 133) and GamCare. BeGambleAware was dropped because GambleAware closed on 31 March 2026.
+- **Crypto content:** "Cryptoassets are not regulated in the UK. Capital at risk."
 - **Trading, Options, Crypto Trading:** "Not financial advice." A general capital-at-risk line for Trading and Options is pending Jon's decision (Open Items).
 - No financial advice, trade recommendations or outcome predictions. No marketing to under-18s.
 
@@ -170,7 +172,7 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 2. **Purchase validity (decided 7 Dec 2026; Contract W not yet run):** a full refund or a lost chargeback removes access; a partial refund keeps it. Annual Premium = access while its Stripe subscription is paid up (each payment covers 365 days; cancelled → until end of paid period). Legacy one-off £99.99 Premium = 365 days from purchase. Lifetime permanent.
 3. **Cookies (resolved 7 Dec 2026):** pre-consent `_ga` cookies on 8 pages and all "cookieless" claims fixed site-wide (PR #3). Fonts and KaTeX self-hosted (PR #4), so no third party sees visitors for them.
 4. **Terms page** was corrected for analytics and accounts (§11); a full read-through of the remaining Terms text is still owed.
-5. **Compliance gaps.** Poker School lacks the helpline and GamCare; Roulette lacks GamCare. Notices are hand-written per page, so a shared component is the likely fix. Decide whether Trading and Options carry a general capital-at-risk line.
+5. **Capital-at-risk line (Jon):** decide whether Trading and Options carry a general capital-at-risk line.
 6. **Stripe settings (Jon):** set each Payment Link's after-payment redirect back to its course page with `?session_id={CHECKOUT_SESSION_ID}`; deactivate test links (Lottery `…0K`, Slots `…0N`, and the Sports Betting gift link `…0M` once redeemed) and the test promotion codes; check whether any minimum charge is set on upgrade-credit coupons.
 7. **Existing buyers:** emailed 7 Dec 2026 asking them to sign in once; the Sports Betting Basic buyer was sent a free Master upgrade code.
 8. **KV write limits:** free plan allows 1,000 writes and 1,000 deletes a day; each cache miss costs one of each. Watch Workers analytics as traffic grows.
@@ -182,7 +184,7 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 
 ## Roadmap (agreed 7 Dec 2026)
 
-**Now, in order:** (1) shared gambling-notice component (fixes Poker/Roulette gaps); (2) Slots stake-limit and Sports Betting duty content; (3) Horse Racing Maths course, then Premium Bonds (free).
+**Now, in order:** (1) Slots stake-limit and Sports Betting duty content; (2) Horse Racing Maths course, then Premium Bonds (free).
 
 **Done 7 Dec 2026:** static course cards (PR #2), consent-first analytics + accurate privacy notice (PR #3). Self-hosted fonts and KaTeX (PR #4).
 

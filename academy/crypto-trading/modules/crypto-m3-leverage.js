@@ -201,7 +201,7 @@ Example — $10,000 account, 10× long $5,000:
       </div>
 
       <div class="dg" style="margin-top:1.5rem;">
-        <strong>FCA risk warning:</strong> Cryptoassets are not regulated in the UK. Leveraged crypto trading can result in losses exceeding your initial deposit. Capital at risk. This is mathematical education, not financial advice.
+        <strong>FCA risk warning:</strong> Leveraged crypto trading can result in losses exceeding your initial deposit.
       </div>
     </div>
   `,

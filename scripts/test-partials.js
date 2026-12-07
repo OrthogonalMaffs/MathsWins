@@ -101,7 +101,7 @@ assert.ok(/function declineCookies\(\)\{[^}]*mwStopAnalytics\(\)[^}]*mwClearAnal
 assert.ok(!/\bgtag\b/.test(b), 'the banner never calls gtag itself');
 
 // 4. A change to a partial reaches every page, and nothing else on the page moves.
-var edited = { fonts: partials.fonts, analytics: partials.analytics + '\n<!-- TEST-EDIT -->', 'cookie-banner': partials['cookie-banner'] };
+var edited = Object.assign({}, partials, { analytics: partials.analytics + '\n<!-- TEST-EDIT -->' });
 pages.forEach(function (file) {
   var html = fs.readFileSync(path.join(ROOT, file), 'utf8');
   var next = gen.applyToHtml(html, edited, file);
@@ -143,5 +143,44 @@ refs.forEach(function (u) {
 });
 var faces = css.match(/@font-face\s*\{[^}]*\}/g) || [];
 assert.ok(faces.length > 0 && faces.every(function (x) { return /font-display:\s*swap/.test(x); }), 'every @font-face uses font-display: swap');
+
+// 6. Compliance notices: PAGE_PARTIALS decides which page carries which.
+var notices = Object.keys(gen.PAGE_PARTIALS);
+assert.deepStrictEqual(notices.slice().sort(), ['crypto-notice', 'gambling-notice', 'nfa-notice'], 'the three notices');
+var g = partials['gambling-notice'];
+assert.ok(g.indexOf('<a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>') !== -1, 'the helpline number is a phone link');
+assert.ok(g.indexOf('GamCare') !== -1 && !/gamble\s?aware/i.test(g), 'the gambling notice names GamCare and not GambleAware');
+assert.ok(partials['crypto-notice'].indexOf('Cryptoassets are not regulated in the UK. Capital at risk.') !== -1, 'crypto wording');
+assert.ok(partials['nfa-notice'].indexOf('Not financial advice.') !== -1, 'not-financial-advice wording');
+function block(name) { return gen.open(name) + '\n' + partials[name] + '\n' + gen.close(name) + '\n'; }
+notices.forEach(function (name) {
+  gen.PAGE_PARTIALS[name].forEach(function (file) {
+    assert.ok(pages.indexOf(file) !== -1, 'PAGE_PARTIALS lists a real page: ' + file);
+    var html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    var without = html.replace(block(name), '');
+    assert.notStrictEqual(without, html, file + ' carries ' + name);
+    assert.ok(gen.lint(without, partials, file).length > 0, file + ': a missing ' + name + ' is caught');
+    assert.ok(gen.lint(html.replace(block(name), block(name) + block(name)), partials, file).length > 0, file + ': a second ' + name + ' is caught');
+    // In the page body, not in a script: no <script> is open where the block starts.
+    var before = html.slice(0, html.indexOf(gen.open(name)));
+    assert.ok(before.lastIndexOf('</script>') > before.lastIndexOf('<script'), file + ': ' + name + ' is in the page HTML');
+  });
+  assert.ok(breaks(sample.replace('</body>', block(name) + '</body>')), name + ' on an unlisted page is caught');
+});
+
+// The helpline number and GambleAware are caught when hand-written, in a page
+// or in a script it loads. Only the Terms page may carry the number.
+var number = '<p>0808 8020 133</p></body>', closed = '<a href="https://www.begambleaware.org">x</a></body>';
+assert.ok(breaks(sample.replace('</body>', number)), 'a hand-written helpline number is caught');
+assert.ok(breaks(sample.replace('</body>', closed)), 'GambleAware is caught');
+var terms = fs.readFileSync(path.join(ROOT, 'terms/index.html'), 'utf8');
+assert.deepStrictEqual(gen.lint(terms.replace('</body>', number), partials, 'terms/index.html'), [], 'Terms may carry the helpline number');
+assert.ok(gen.lint(terms.replace('</body>', closed), partials, 'terms/index.html').length > 0, 'Terms may not name GambleAware');
+assert.ok(gen.loadedScripts('<script src="modules/crypto-m1-landscape.js"></script><script src="/assets/pricing.js"></script><script src="https://example.com/x.js"></script>', 'academy/crypto-trading/index.html').join() === 'academy/crypto-trading/modules/crypto-m1-landscape.js,assets/pricing.js', 'the scripts a page loads are found');
+var readFile = fs.readFileSync;
+fs.readFileSync = function (p) { return /pricing\.js$/.test(String(p)) ? 'x = "0808 8020 133"' : readFile.apply(fs, arguments); };
+try {
+  assert.ok(breaks(sample.replace('</body>', '<script src="/assets/pricing.js"></script></body>')), 'the helpline number in a loaded script is caught');
+} finally { fs.readFileSync = readFile; }
 
 console.log('partials: all checks passed on ' + pages.length + ' pages');
