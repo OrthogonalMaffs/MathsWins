@@ -274,14 +274,27 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 </div>
 
 <script>
-// Premium check
+// Premium banner: shown in place of the Premium offer only to a signed-in
+// user whose Premium the Worker has confirmed (asked through mwAuth; this
+// page reads no purchase flags itself). Re-checked on every auth change.
 (function(){
-  if(localStorage.getItem('mw_access_all')||localStorage.getItem('mw_premium')){
-    document.addEventListener('DOMContentLoaded',function(){
-      var a=document.getElementById('mw-premium-section');
-      if(a){a.innerHTML='<h2>MATHSWINS PREMIUM — ACTIVE</h2><p style="color:#2dd4a0;font-family:Crimson Pro,serif;font-style:italic;">You have access to all courses, tools, and future releases.</p>';}
-    });
+  function update(){
+    var offer=document.getElementById('mw-premium-section');
+    if(!offer||!window.mwAuth||!window.MW_PRICES)return;
+    var active=mwAuth.isSignedIn()&&mwAuth.getTier(MW_PRICES.courses[0].slug)==='premium';
+    var banner=document.getElementById('mw-premium-active');
+    if(active&&!banner){
+      banner=document.createElement('div');
+      banner.id='mw-premium-active';
+      banner.className=offer.className;
+      banner.innerHTML='<h2>MATHSWINS PREMIUM — ACTIVE</h2><p style="color:#2dd4a0;font-family:Crimson Pro,serif;font-style:italic;">You have access to all courses, tools, and future releases.</p>';
+      offer.parentNode.insertBefore(banner,offer);
+    }
+    if(banner)banner.style.display=active?'':'none';
+    offer.style.display=active?'none':'';
   }
+  if(window.mwAuth)mwAuth.onAuthChange(update);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',update);else update();
 })();
 </script>
 <!-- gen:cookie-banner -->
