@@ -101,7 +101,7 @@ assert.ok(/function declineCookies\(\)\{[^}]*mwStopAnalytics\(\)[^}]*mwClearAnal
 assert.ok(!/\bgtag\b/.test(b), 'the banner never calls gtag itself');
 
 // 4. A change to a partial reaches every page, and nothing else on the page moves.
-var edited = { analytics: partials.analytics + '\n<!-- TEST-EDIT -->', 'cookie-banner': partials['cookie-banner'] };
+var edited = { fonts: partials.fonts, analytics: partials.analytics + '\n<!-- TEST-EDIT -->', 'cookie-banner': partials['cookie-banner'] };
 pages.forEach(function (file) {
   var html = fs.readFileSync(path.join(ROOT, file), 'utf8');
   var next = gen.applyToHtml(html, edited, file);
@@ -120,5 +120,28 @@ assert.ok(breaks(sample.replace(gen.open('analytics'), '').replace(gen.close('an
 assert.ok(breaks(sample.replace('</head>', '<script async src="https://js.stripe.com/v3/buy-button.js"></script></head>')), 'Stripe buy-button script is caught');
 assert.ok(breaks(sample.replace('</body>', "<script>gtag('event','calculate',{income:48250});</script></body>")), 'a direct gtag event is caught');
 assert.ok(!breaks(sample.replace('</body>', "<script>mwTrack('calculate',{tool:'about'});</script></body>")), 'mwTrack calls are allowed');
+
+// Fonts and KaTeX are served from this site only.
+var gf = 'https://fonts.' + 'googleapis.com/css2?family=Outfit', gs = 'https://fonts.' + 'gstatic.com', jd = 'https://cdn.' + 'jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js';
+assert.ok(breaks(sample.replace('</head>', '<link href="' + gf + '" rel="stylesheet"></head>')), 'a Google Fonts stylesheet is caught');
+assert.ok(breaks(sample.replace('</head>', '<link rel="preconnect" href="' + gs + '" crossorigin></head>')), 'a Google Fonts preconnect is caught');
+assert.ok(breaks(sample.replace('</head>', '<style>@import url(' + gf + ');</style></head>')), 'a Google Fonts @import is caught');
+assert.ok(breaks(sample.replace('</head>', '<script defer src="' + jd + '"></script></head>')), 'a jsDelivr script is caught');
+assert.ok(breaks(sample.replace(gen.open('fonts'), '').replace(gen.close('fonts'), '')), 'a page without the fonts partial is caught');
+
+// The fonts partial and fonts.css point only at files that exist in the repo.
+var f = partials.fonts;
+assert.ok(!/https?:|\/\//.test(f.replace(/font\/woff2/g, '')), 'fonts partial has no absolute URL');
+assert.ok(f.indexOf('<link rel="stylesheet" href="/assets/fonts/fonts.css">') !== -1, 'fonts partial links fonts.css');
+assert.strictEqual((f.match(/rel="preload"/g) || []).length, 2, 'two preloads');
+var css = fs.readFileSync(path.join(ROOT, 'assets/fonts/fonts.css'), 'utf8');
+var refs = (f.match(/href="([^"]+\.woff2)"/g) || []).map(function (x) { return x.slice(6, -1); }).concat((css.match(/url\(([^)]+)\)/g) || []).map(function (x) { return x.slice(4, -1); }));
+assert.ok(refs.length > 20, 'font files are referenced');
+refs.forEach(function (u) {
+  assert.ok(/^\/assets\/fonts\/[a-z0-9-]+\.woff2$/.test(u), 'font URL is local: ' + u);
+  assert.ok(fs.existsSync(path.join(ROOT, u)), 'font file exists: ' + u);
+});
+var faces = css.match(/@font-face\s*\{[^}]*\}/g) || [];
+assert.ok(faces.length > 0 && faces.every(function (x) { return /font-display:\s*swap/.test(x); }), 'every @font-face uses font-display: swap');
 
 console.log('partials: all checks passed on ' + pages.length + ' pages');

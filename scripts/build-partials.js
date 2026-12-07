@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/* Shared page partials: one copy of the analytics snippet and the cookie
- * banner, written into every page.
+/* Shared page partials: one copy of the font links, the analytics snippet and
+ * the cookie banner, written into every page.
  *
  * Each file scripts/partials/<name>.html is copied into every page between
  *
@@ -13,7 +13,8 @@
  *
  * Rules checked on every page (see lint()):
  *   - it carries each REQUIRED partial exactly once;
- *   - it has no analytics or cookie-banner code outside the markers.
+ *   - it has no analytics or cookie-banner code outside the markers;
+ *   - it loads no fonts or KaTeX from a third-party host.
  * A page sends an analytics event only through mwTrack(name, params), which
  * is defined in the analytics partial; gtag may not be called from a page.
  */
@@ -25,7 +26,7 @@ var ROOT = path.join(__dirname, '..');
 var PARTIAL_DIR = path.join(__dirname, 'partials');
 
 // Every page must carry these.
-var REQUIRED = ['analytics', 'cookie-banner'];
+var REQUIRED = ['fonts', 'analytics', 'cookie-banner'];
 
 // Pages that deliberately carry no partials. Keep this list short and say why.
 var EXEMPT = {
@@ -46,7 +47,9 @@ var FORBIDDEN = [
   [/\bcookieConsent\b|\bcookieBanner\b/, 'cookie banner element'],
   [/function\s+(?:accept|decline)Cookies\b/, 'cookie banner handlers'],
   [/\bmw_cookies\b/, 'cookie choice storage'],
-  [/js\.stripe\.com\/v3\/buy-button\.js/, 'unused Stripe buy-button script']
+  [/js\.stripe\.com\/v3\/buy-button\.js/, 'unused Stripe buy-button script'],
+  [/fonts\.(?:googleapis|gstatic)\.com/i, 'Google Fonts host (fonts are served from /assets/fonts/)'],
+  [/cdn\.jsdelivr\.net/i, 'jsDelivr host (KaTeX is served from /assets/katex/)']
 ];
 
 function open(name) { return '<!-- gen:' + name + ' -->'; }
