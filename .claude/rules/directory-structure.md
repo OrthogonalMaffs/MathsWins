@@ -1,160 +1,125 @@
-# MathsWins Directory Structure
-- Blackjack, Sports Betting: Basic £6.99, Advanced £12.99, Master £17.99
-- Poker School: Basic £6.99 (M1-7), Advanced £12.99 (M1-14), Master £17.99 (M1-17), Pro £24.99 (M1-20)
-- Options Maths: Basic £9.99, Advanced £17.99, Master £29.99 (standalone course, included in Premium)
-- Crypto Trading Maths: Basic £9.99, Advanced £14.99, Master £24.99 (standalone course, included in Premium)
-- **MathsWins Premium:** Annual £99.99/year, Lifetime £149.99 (all 11 courses, including Options and Crypto Trading)
-- FREE: Games, Everyday Maths, Module 1 of all academy courses, Tools
+# Directory tree
 
-**Upgrade Credit System (LIVE — built 2026-03-17):**
-- Users who bought individual courses get credit toward Premium upgrade
-- Worker endpoint `GET /auth/upgrade-credit` calculates total spend (refund-aware), creates single-use Stripe coupons
-- Promo codes auto-applied via `?prefilled_promo_code=CODE` on Payment Links
-- Four UI states on account page: no spend, partial credit, annual free (spend >= £99.99), lifetime free (spend >= £149.99)
-- `mw-auth.js` injects promo codes into all Premium Stripe links site-wide when user is signed in
-- Stripe API key requires Coupons (Write) + Promotion Codes (Write) permissions
-- Both Premium Payment Links have "Allow promotion codes" enabled in Stripe dashboard
-- Results cached in KV for 24 hours, invalidated on purchase refresh
+Where things are in the repo. What the site contains and why: PROJECT.md §Catalogue. Every page is `<folder>/index.html`.
 
-**Payment phases:**
-- Phase 1: Stripe Payment Links + localStorage (LIVE)
-- Phase 1.5: Google login + Cloudflare Worker auth + purchase restoration + upgrade credit (LIVE — built 2026-03-17)
-- Phase 2: Cloudflare Workers for server-side payment verification (api.mathswins.co.uk)
-
-## Current State
-
-### Tagline
-"The Maths Behind Every Decision" (updated 23 March 2026, was "The Mathematics Behind Every Game of Chance")
-
-### Deployed & Live
-- Landing page with game cards, academy cards, everyday cards, tools
-- 7 free games (all built and playable)
-- 11 academy courses with Stripe payment integration (Module 1 free on each), all included in Premium
-- Academy hub page with MathsWins Premium (£149.99 lifetime / £99.99 annual)
-- Options Maths and Crypto Trading Maths standalone courses (10 modules each, Module 1 free)
-- 6 Everyday Maths courses (all live, free forever)
-- **28 free tools** (finance, self-employment, property, family, lifestyle, betting, crypto) — see Tools section below
-- Terms of Use page (16 sections, UK law, noindex)
-- GitHub Pages enabled, CNAME set to mathswins.co.uk
-- DNS configured at IONOS with A records pointing to GitHub Pages
-- HTTPS enforced
-- **Google Sign-In** on ALL pages site-wide (fixed top bar)
-- **Account page** (`/account/`) — profile, owned courses, available courses, server-side upgrade pricing
-- **Upgrade Credit System** — server-side spend calculation, Stripe coupon generation, auto-applied promo codes
-- **Access restoration** via email magic link (`/restore/`) or automatic on Google login
-- **Cloudflare Worker** (`mathswins-restore`) — auth, restore, upgrade credit endpoints (deployed via dashboard)
-- **Cookie consent banner** on all pages — GA4 loads only after Accept; snippet and banner generated from `scripts/partials/`
-- **Privacy Notice** (`/privacy/`) — indexable, in the sitemap, linked from the banner and footers
-- **About page** (`/about/`) — four pillars, MaffsGames credibility line
-- **Learn hub** (`/learn/`) — educational articles with CollectionPage schema
-- **7 Learn articles** (see the Learn section of the directory tree)
-- **Full SEO** on all pages (sitemap: 68 URLs) — title, description, canonical, OG tags, twitter:card, FAQ schema on tools, WebApplication schema on tools
-- **SEO fix (28 March 2026):** homepage cards converted from onclick divs to `<a>` tags (40 cards)
-
-### Not Yet Built / In Progress
-- Stripe redirect URLs (need to set `?session_id=` on all 18 Payment Links in Stripe dashboard)
-- Card Counter Tool (£4.99/month or £29.99/year, requires BJ Master — build after Phase 1 verified)
-- FPL Maths (build April 2026, launch August 2026)
-
-## Directory Structure
 ```
-index.html                          # Landing page (dark theme, nav pills)
-CNAME                               # mathswins.co.uk
+index.html                          # Landing page; course cards generated from assets/pricing.js
+CNAME                               # Custom domain for GitHub Pages
+robots.txt
+sitemap.xml
+PROJECT.md                          # Facts and decisions: the single source of truth
+CLAUDE.md                           # How to work in this repo
+.claude/rules/                      # Implementation guidance, one topic per file
+.github/workflows/generated-html.yml  # "Tests and generated HTML": build check and every test file, on each PR and push to main
+
 auth/
-  mw-auth.js                       # Shared auth module — Google Sign-In, session management, purchase gating
-account/
-  index.html                        # My Account page — profile, purchases, upgrade prompts
-restore/
-  index.html                        # Access restoration — Google login + email magic link fallback
+  mw-auth.js                        # Shared sign-in and access module (see auth-flow.md, payment-config.md)
+account/index.html                  # My Account: profile, owned and available courses, upgrade banner
+restore/index.html                  # Restore access: Google sign-in or emailed magic link
 cloudflare-worker/
-  worker.js                         # Cloudflare Worker — auth + restore endpoints (deployed via dashboard)
-  wrangler.toml                     # Worker config (KV namespace, secrets, routes)
-games/                              # Free games (single-file HTML each)
-  countdown-numbers/index.html      # Classic 6-number target challenge with solver
-  sudoku-duel/index.html
-  towers-of-hanoi/index.html
-  cryptarithmetic-club/index.html
-  memory-matrix/index.html
-  dont-press-it/index.html
-  rps-vs-machine/index.html
-academy/                            # Paid courses (single-file HTML each)
-  blackjack/index.html              # 11 modules, 3 tiers, 78+ scenarios
-  poker/index.html                  # 20 modules, 4 tiers, 350+ scenarios, 10 interactive tools
-  sports-betting/index.html         # 16 modules, 3 tiers, live calculators
-  roulette/index.html               # 5 modules, single tier, 100k-spin sims
-  craps/index.html                  # 5 modules, single tier
-  slots/index.html                  # 7 modules, single tier, 1k-spin sim
-  lottery/index.html                # 6 modules, single tier
-  baccarat/index.html               # 4 modules, single tier
-  trading/index.html                # 6 modules, 2 tiers
-  options/index.html                # Standalone, included in Premium. 10 modules, M1 free
-  options/modules/                  # JS module files (M1-M10)
-  crypto-trading/index.html         # Standalone, included in Premium. 10 modules, M1 free
-  crypto-trading/modules/           # JS module files (M1-M10)
-everyday/                           # Free everyday maths courses
-  index.html                        # Everyday Maths hub page
-  tax/index.html                    # 5 modules, UK income tax calculators
-  compound-interest/index.html      # 4 modules, compound interest & debt calculators
-  mortgages/index.html              # 5 modules, mortgage amortisation & overpayment calculator
-  pensions/index.html               # 4 modules, tax relief, compound growth, lump sum, calculator
-  inflation/index.html              # 3 modules, purchasing power, real vs nominal, shrinkflation
-  probability/index.html            # 4 modules, base rates, Bayes, Monty Hall, birthday problem
-about/
-  index.html                        # About page — four pillars, MaffsGames credibility line
-learn/
-  index.html                        # Learn hub — CollectionPage schema, article cards by topic
-  how-to-calculate-poker-odds/index.html   # Poker odds article
-  salary-sacrifice-explained/index.html    # Salary sacrifice article
-  overround-explained/index.html           # Overround explained article
-  how-to-calculate-pot-odds/index.html     # Pot odds article
-  is-card-counting-illegal-uk/index.html   # Card counting legality article
-  what-is-impermanent-loss/index.html      # Impermanent loss article
-  why-your-pay-rise-is-making-you-poorer/index.html  # Fiscal drag article
-terms/index.html                    # Terms of Use (noindex, 16 sections, UK law)
-privacy/index.html                  # Privacy Notice (cookies and analytics, indexable)
-tools/                              # 28 free calculators (see Tools section below)
-  index.html                        # Tools hub with filter pills
-  student-loan/index.html
-  take-home-pay/index.html
-  pension-gap/index.html
-  stamp-duty/index.html
-  mortgage-overpayment/index.html
-  compound-interest/index.html
-  salary-sacrifice/index.html
-  debt-snowball/index.html
-  savings-goal/index.html
-  emergency-fund/index.html
-  self-employment-tax/index.html
-  side-hustle-tax/index.html
-  invoice-tax-reserve/index.html
-  ir35-calculator/index.html
-  dividend-vs-salary/index.html
-  vat-threshold/index.html
-  mileage-expenses/index.html
-  childcare-costs/index.html
-  child-benefit/index.html
-  life-insurance/index.html
-  rent-vs-buy/index.html
-  habit-cost/index.html
-  free-bet-calculator/index.html
-  accumulator-calculator/index.html
-  poker-odds/index.html
-  impermanent-loss/index.html
-  overround/index.html
-  crypto-liquidation/index.html
+  worker.js                         # The Worker: sign-in, purchases, upgrade credit, Stripe webhook. Deployed by Jon via the dashboard
+  wrangler.toml                     # Reference config only; the Worker is not deployed with wrangler
+  test-access-ladder.mjs            # Tier ladder, canOpen, reconciliation, and each course page's structure
+  test-page-access.mjs              # Academy hub banner and account page ask mwAuth; no page reads flags
+  test-mw-auth.mjs                  # Only a 401 signs out; checkout-return handling
+  test-price-map.mjs                # PRICE_MAP against the hand-kept Stripe price list and pricing.js
+  test-purchases-cache.mjs          # getPurchases cache and webhook invalidation
+  test-typed-tokens.mjs             # Token types per endpoint; magic-link sign-in
+
+academy/                            # Courses (see academy-courses.md)
+  index.html                        # Academy hub; course cards generated from assets/pricing.js
+  blackjack/
+  poker/
+  sports-betting/                   # index.html plus modules/ (.js files the page does not load)
+  roulette/
+  craps/
+  slots/
+  lottery/
+  baccarat/
+  trading/
+  options/                          # index.html plus modules/ (.js files the page does not load)
+  crypto-trading/                   # index.html plus modules/ (each module a .js file the page loads)
+  options/options-maths-product-spec.md       # Planning document
+  sports-betting-expansion-spec.md            # Planning document
+
+everyday/                           # Everyday Maths courses
+  index.html                        # Hub
+  tax/
+  compound-interest/
+  mortgages/
+  pensions/
+  inflation/
+  probability/
+
+tools/                              # Calculators (see tools-list.md)
+  index.html                        # Hub with filter pills
+  accumulator-calculator/
+  child-benefit/
+  childcare-costs/
+  compound-interest/
+  crypto-liquidation/
+  debt-snowball/
+  dividend-vs-salary/
+  emergency-fund/
+  free-bet-calculator/
+  habit-cost/
+  impermanent-loss/
+  invoice-tax-reserve/
+  ir35-calculator/
+  life-insurance/
+  mileage-expenses/
+  mortgage-overpayment/
+  overround/
+  pension-gap/
+  poker-odds/
+  rent-vs-buy/
+  salary-sacrifice/
+  savings-goal/
+  self-employment-tax/
+  side-hustle-tax/
+  stamp-duty/
+  student-loan/
+  take-home-pay/
+  vat-threshold/
+
+games/                              # Games, one single-file page each
+  countdown-numbers/
+  cryptarithmetic-club/
+  dont-press-it/
+  memory-matrix/
+  rps-vs-machine/
+  sudoku-duel/
+  towers-of-hanoi/
+
+learn/                              # Articles
+  index.html                        # Hub
+  how-to-calculate-poker-odds/
+  how-to-calculate-pot-odds/
+  is-card-counting-illegal-uk/
+  overround-explained/
+  salary-sacrifice-explained/
+  what-is-impermanent-loss/
+  why-your-pay-rise-is-making-you-poorer/
+
+about/index.html                    # About
+terms/index.html                    # Terms of Use (noindex)
+privacy/index.html                  # Privacy Notice (indexable)
+qf-dapp/index.html                  # Notice that QF Games has closed (noindex)
+
 assets/
-  og-image.png                      # 1200x630 OG image for social sharing
-  pricing.js                        # Single source for prices and course data
-  fonts/                            # Self-hosted woff2 files, fonts.css (@font-face rules) and OFL licences
-  katex/0.16.9/                     # Self-hosted KaTeX (css, js, fonts/, MIT LICENSE); used by academy/blackjack
+  pricing.js                        # Single source for prices, course data and the access ladder
+  og-image.png                      # Social sharing image
+  fonts/                            # Self-hosted woff2 files, fonts.css and licences
+  katex/0.16.9/                     # Self-hosted KaTeX
+
 scripts/
-  build.js                          # Runs every generator (--check for CI). Run after editing pricing.js or a partial
-  build-course-cards.js             # Generates the course cards in index.html and academy/index.html from pricing.js
-  build-partials.js                 # Writes scripts/partials/*.html into every page between gen: markers; lints for stray analytics/banner code
-  partials/fonts.html               # The one font set-up: two preloads and the /assets/fonts/fonts.css link
-  partials/analytics.html           # The one GA4 snippet: loads Google's tag only after consent; defines mwTrack()
+  build.js                          # Runs every generator (--check for CI)
+  build-course-cards.js             # Course cards on index.html and academy/index.html, from pricing.js
+  build-partials.js                 # Writes scripts/partials/ into every page between gen: markers; lints for stray analytics or banner code
+  partials/fonts.html               # The one font set-up
+  partials/analytics.html           # The one analytics snippet; defines mwTrack()
   partials/cookie-banner.html       # The one cookie banner
-  test-partials.js                  # Checks the partials and the lint
-  test-course-cards.js              # Proves a pricing.js change reaches both pages
-.github/workflows/generated-html.yml  # "Tests and generated HTML": fails a PR if any test file in cloudflare-worker/ or scripts/ fails, or pages differ from the generators' output or carry their own analytics/banner code
+  test-course-cards.js              # A pricing.js change reaches both pages
+  test-partials.js                  # The partials and the lint
+  test-ground-truth.js              # CLAUDE.md and the rules hold no module counts, prices or Payment Link counts
 ```

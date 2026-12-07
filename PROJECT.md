@@ -27,6 +27,7 @@ MaffsGames (maffsgames.co.uk) is Jon's free schools site. Separate domain, repo,
 - **The only link allowed:** one credibility line in the MathsWins About section. MaffsGames never references MathsWins.
 - **No shared content.** No game, guide or page exists on both sites. Parent guides, 52-dle, Maffsy/Equatle, Estimation Engine, Prime or Composite, Sequence Solver and Higher or Lower were removed from MathsWins in Dec 2026 for this reason.
 - Anything that crosses between the two sites is a bug.
+- **Origin:** MathsWins began as the commercial half of a single MaffsGames platform that mixed free schools games with commercial content; the two were split into separate sites (MaffsGames repo: `OrthogonalMaffs/maffsgames`).
 
 ---
 
@@ -85,6 +86,8 @@ Retired GA4 IDs, never use: G-CLNF7GSB28, G-57E4YC6454, G-WEGLD3L2VQ, G-28ZYY6MX
 
 **Free:** Module 1 of every course, all Everyday Maths, all tools, all games, all Learn articles.
 
+**Stripe prices and links:** `PRICE_MAP` holds 27 Stripe price IDs: the 23 course-tier prices, Annual and Lifetime (the 25 on sale, matching `pricing.js`), and 2 legacy Premium prices that are no longer on sale but still recognised for past buyers. The site carries 25 Payment Links: one per course tier and one each for Annual and Lifetime. These counts are stated here and nowhere else.
+
 To change a price: **any new Stripe price must be added to `PRICE_MAP` in `worker.js` and the Worker redeployed, or buyers of that price get nothing.** Then update the Payment Link and `pricing.js` together, and the JSON-LD `offers` in that course page's `<head>` by hand (crawlers can't read JS-filled prices). Test and gift links may be new Payment Links, but must use an existing price.
 
 ---
@@ -119,6 +122,10 @@ Dark theme only. `--bg #050709`, `--surface #0a0d14`, `--surface2 #0f1319`, `--b
 Components: stats bar · `.mb` maths box · `.pln` plain-English translation · `.pt` key point · `.dg` danger · `.gd` positive.
 
 Rules: every mathematical claim shown in a `.mb`; every `.mb` has a `.pln`; no marketing language; every tool usable by someone who has never seen the terminology; all navigation uses crawlable `<a>` tags.
+
+**Tone:** confident, mathematical, zero-bullshit. Educational, not gambling.
+
+**Content policy:** the words "idiot" and "stupid" never appear anywhere on the site. "Muppet" is actively encouraged where appropriate.
 
 ---
 
