@@ -160,7 +160,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 
 <div class="standalone-notice">
 <p><strong>This is a standalone course</strong>, included in MathsWins Premium.<br>
-Module 1 is free. Three paid tiers: <strong>Basic</strong> (M2&ndash;4, <span data-price="options.basic"></span>) &middot; <strong>Advanced</strong> (M5&ndash;7, <span data-price="options.advanced"></span>) &middot; <strong>Master</strong> (M8&ndash;10, <span data-price="options.master"></span>).</p>
+Module 1 is free. Three paid tiers: <strong>Basic</strong> (<span data-tier-range="options.basic"></span>, <span data-price="options.basic"></span>) &middot; <strong>Advanced</strong> (<span data-tier-range="options.advanced"></span>, <span data-price="options.advanced"></span>) &middot; <strong>Master</strong> (<span data-tier-range="options.master"></span>, <span data-price="options.master"></span>).</p>
 </div>
 
 <div class="stats-bar">
@@ -174,52 +174,52 @@ Module 1 is free. Three paid tiers: <strong>Basic</strong> (M2&ndash;4, <span da
 
 <!-- FREE -->
 <div class="tier-hdr"><span class="tb tb-free">Free</span><span class="tp">Module 1</span></div>
-<div class="mc" onclick="loadMod('om1')">
+<div class="mc" data-module="1" onclick="loadMod('om1')">
   <div><div class="mn">1. What Options Actually Are</div><div class="md">Calls, puts, payoff formulas, intrinsic vs time value, put-call parity</div></div>
   <div class="mq">Free &middot; Tutorial + 10 Scenarios + Tool</div>
 </div>
 
 <!-- BASIC -->
-<div class="tier-hdr"><span class="tb tb-b">Basic</span><span class="tp"><span data-price="options.basic"></span> &middot; Modules 2&ndash;4</span></div>
-<div class="mc locked" onclick="loadMod('om2')">
+<div class="tier-hdr"><span class="tb tb-b">Basic</span><span class="tp"><span data-price="options.basic"></span> &middot; <span data-tier-range="options.basic"></span></span></div>
+<div class="mc locked" data-module="2" onclick="loadMod('om2')">
   <div><div class="mn">2. Probability &amp; Expected Value in Options</div><div class="md">How probability connects to option pricing. Lognormal distribution explained.</div></div>
   <div class="mq">Tutorial + 10 Scenarios + Tool</div>
 </div>
-<div class="mc locked" onclick="loadMod('om3')">
+<div class="mc locked" data-module="3" onclick="loadMod('om3')">
   <div><div class="mn">3. The Binomial Model &mdash; Pricing from First Principles</div><div class="md">Price an option from scratch with a simple tree that converges to Black-Scholes.</div></div>
   <div class="mq">Tutorial + 15 Scenarios + Tool</div>
 </div>
-<div class="mc locked" onclick="loadMod('om4')">
+<div class="mc locked" data-module="4" onclick="loadMod('om4')">
   <div><div class="mn">4. Black-Scholes &mdash; The Formula Explained</div><div class="md">The most famous equation in finance, derived, explained, and calculated.</div></div>
   <div class="mq">Tutorial + 15 Scenarios + Tool</div>
 </div>
 
 <!-- ADVANCED -->
-<div class="tier-hdr"><span class="tb tb-a">Advanced</span><span class="tp"><span data-price="options.advanced"></span> &middot; Modules 5&ndash;7</span></div>
-<div class="mc locked" onclick="loadMod('om5')">
+<div class="tier-hdr"><span class="tb tb-a">Advanced</span><span class="tp"><span data-price="options.advanced"></span> &middot; <span data-tier-range="options.advanced"></span></span></div>
+<div class="mc locked" data-module="5" onclick="loadMod('om5')">
   <div><div class="mn">5. The Greeks &mdash; Delta</div><div class="md">What Delta measures, why it matters, and how to use it in real trades.</div></div>
   <div class="mq">Tutorial + 10 Scenarios + Tool</div>
 </div>
-<div class="mc locked" onclick="loadMod('om6')">
+<div class="mc locked" data-module="6" onclick="loadMod('om6')">
   <div><div class="mn">6. The Greeks &mdash; Gamma, Theta, Vega, Rho</div><div class="md">The full Greek alphabet of risk. Quantifying time decay, volatility sensitivity, and more.</div></div>
   <div class="mq">Tutorial + 15 Scenarios + Tool</div>
 </div>
-<div class="mc locked" onclick="loadMod('om7')">
+<div class="mc locked" data-module="7" onclick="loadMod('om7')">
   <div><div class="mn">7. Implied Volatility</div><div class="md">The single most important number in options that most traders can't explain.</div></div>
   <div class="mq">Tutorial + 10 Scenarios + Tool</div>
 </div>
 
 <!-- MASTER -->
-<div class="tier-hdr"><span class="tb tb-m">Master</span><span class="tp"><span data-price="options.master"></span> &middot; Modules 8&ndash;10</span></div>
-<div class="mc locked" onclick="loadMod('om8')">
+<div class="tier-hdr"><span class="tb tb-m">Master</span><span class="tp"><span data-price="options.master"></span> &middot; <span data-tier-range="options.master"></span></span></div>
+<div class="mc locked" data-module="8" onclick="loadMod('om8')">
   <div><div class="mn">8. Options Strategy Mathematics</div><div class="md">Spreads, straddles, iron condors &mdash; broken down into their mathematics.</div></div>
   <div class="mq">Tutorial + 15 Scenarios + Tool</div>
 </div>
-<div class="mc locked" onclick="loadMod('om9')">
+<div class="mc locked" data-module="9" onclick="loadMod('om9')">
   <div><div class="mn">9. Risk Management &amp; Position Sizing</div><div class="md">Maximum loss analysis, portfolio Greeks, Kelly criterion for options.</div></div>
   <div class="mq">Tutorial + 10 Scenarios + Tool</div>
 </div>
-<div class="mc locked" onclick="loadMod('om10')">
+<div class="mc locked" data-module="10" onclick="loadMod('om10')">
   <div><div class="mn">10. Putting It Together &mdash; Case Studies</div><div class="md">Earnings plays, crashes, covered calls &mdash; analysed with numbers, not guesswork.</div></div>
   <div class="mq">Tutorial + 10 Scenarios + Tool</div>
 </div>
@@ -227,29 +227,29 @@ Module 1 is free. Three paid tiers: <strong>Basic</strong> (M2&ndash;4, <span da
 </div>
 
 <!-- PRICING / BUY SECTION -->
-<div id="om-buy-section" style="margin:1.5rem 0;">
+<div id="mw-buy-section" style="margin:1.5rem 0;">
 <h4 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:1rem;text-align:center;">CHOOSE YOUR ACCESS</h4>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
 
-<div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem;text-align:center;">
+<div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem;text-align:center;" data-tier="basic">
 <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);">BASIC</div>
 <div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:var(--green-bright);margin:.5rem 0;"><span data-price="options.basic"></span></div>
-<div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;">Modules 2&ndash;4</div>
+<div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;"><span data-tier-range="options.basic"></span></div>
 <a href="https://buy.stripe.com/6oU14gcrrdS76wPgPncwg0H" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:var(--green-bright);color:var(--bg);font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Basic</a>
 </div>
 
-<div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem;text-align:center;">
+<div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem;text-align:center;" data-tier="advanced">
 <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);">ADVANCED</div>
 <div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:var(--green-bright);margin:.5rem 0;"><span data-price="options.advanced"></span></div>
-<div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;">Modules 5&ndash;7</div>
+<div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;"><span data-tier-range="options.advanced"></span></div>
 <a href="https://buy.stripe.com/5kQ7sEdvvbJZf3l6aJcwg0J" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:var(--green-bright);color:var(--bg);font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Advanced</a>
 </div>
 
-<div style="background:var(--surface);border:2px solid var(--green-bright);border-radius:8px;padding:1.25rem;text-align:center;position:relative;">
+<div style="background:var(--surface);border:2px solid var(--green-bright);border-radius:8px;padding:1.25rem;text-align:center;position:relative;" data-tier="master">
 <div style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--green-bright);color:var(--bg);font-family:'DM Mono',monospace;font-size:.55rem;padding:1px 10px;border-radius:3px;letter-spacing:.06em;">BEST VALUE</div>
 <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);">MASTER</div>
 <div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:var(--green-bright);margin:.5rem 0;"><span data-price="options.master"></span></div>
-<div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;">Modules 8&ndash;10</div>
+<div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;"><span data-tier-range="options.master"></span></div>
 <a href="https://buy.stripe.com/14A28k7778xN4oHaqZcwg0I" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:var(--green-bright);color:var(--bg);font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Master</a>
 </div>
 
@@ -4691,16 +4691,6 @@ if(typeof window!=='undefined'){window.OPTIONS_MODULE_10=OPTIONS_MODULE_10;}
 <script src="/assets/pricing.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <script>
-// Access check — Premium only (standalone course, not unlocked by mw_access_all)
-(function(){
-  var slug='options';
-  if(localStorage.getItem('mw_access_'+slug)||localStorage.getItem('mw_premium')){
-    document.addEventListener('DOMContentLoaded',function(){
-      var b=document.getElementById('om-buy-section');if(b)b.style.display='none';
-      document.querySelectorAll('.mc.locked').forEach(function(el){el.classList.remove('locked');});
-    });
-  }
-})();
 // ════════════════════════════════════════
 //  NAVIGATION
 // ════════════════════════════════════════
@@ -5396,6 +5386,7 @@ let streak = 0;
 let answered = 0;
 
 function loadMod(modKey) {
+  if(window.mwAuth&&!mwAuth.canOpen('options',parseInt(String(modKey).replace(/\D/g,''),10)))return;
   if (!TUTORIALS[modKey]) return;
 
   curMod = modKey;

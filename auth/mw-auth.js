@@ -5,6 +5,8 @@
  * Renders a fixed top bar with Google Sign-In / user info.
  * Gates purchases behind login — buy buttons become "Sign in to purchase".
  * Manages session JWT + localStorage access flags.
+ * Decides all course access: mwAuth.canOpen(slug, moduleNumber), from the
+ * ladder table in /assets/pricing.js (load pricing.js first).
  */
 (function () {
   'use strict';
@@ -67,14 +69,23 @@
   // Purchase flags
   // ---------------------------------------------------------------------------
 
-  function applyPurchases(products, premium) {
+  // Purchase flags (mw_premium, mw_access_<slug>) are a copy of the Worker's
+  // verified list for the signed-in user. They are replaced, never added to,
+  // from every fresh Worker response, so nothing an older page version or
+  // another account left behind survives. canOpen() ignores them when signed out.
+  function isPurchaseKey(k) {
+    return k === 'mw_premium' || (typeof k === 'string' && k.indexOf('mw_access_') === 0);
+  }
+
+  function replacePurchases(products, premium) {
     if (!products || !Array.isArray(products)) return;
+    clearPurchaseFlags();
     if (premium) {
       try { localStorage.setItem('mw_premium', 'true'); } catch (e) { /* ignore */ }
     }
     products.forEach(function (p) {
       try {
-        if (typeof p === 'object' && p.key) {
+        if (p && typeof p === 'object' && isPurchaseKey(p.key)) {
           localStorage.setItem(p.key, p.value || 'true');
         }
       } catch (e) { /* ignore */ }
@@ -92,6 +103,68 @@
       }
       keys.forEach(function (k) { localStorage.removeItem(k); });
     } catch (e) { /* ignore */ }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Access — the one place that decides what a user can open
+  // ---------------------------------------------------------------------------
+
+  function getFlag(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  // Signed in = a session token and a user. Flags alone prove nothing.
+  function hasSession() {
+    return !!currentUser && !!getSession();
+  }
+
+  // The course's ladder from /assets/pricing.js: stored flag value -> highest
+  // module it opens. null if pricing.js isn't loaded or the slug is unknown.
+  function unlocksFor(slug) {
+    var MP = window.MW_PRICES;
+    return MP && typeof MP.unlocks === 'function' ? MP.unlocks(slug) : null;
+  }
+
+  // The tier the signed-in user holds for a course, or null. Only a value
+  // that is in the course's ladder counts ('granted', an unknown tier and
+  // mw_access_all all count as nothing).
+  function ownedTier(slug) {
+    if (!hasSession()) return null;
+    var ladder = unlocksFor(slug);
+    var value = getFlag('mw_access_' + slug);
+    if (!ladder || value === null || !Object.prototype.hasOwnProperty.call(ladder, value)) return null;
+    return value;
+  }
+
+  // Can the user open module n (1-based) of a course? Module 1 is free.
+  function canOpen(slug, n) {
+    n = Number(n);
+    if (n === 1) return true;
+    if (!(n > 1) || Math.floor(n) !== n) return false;
+    if (!hasSession()) return false;
+    if (getFlag('mw_premium') === 'true') return true;
+    var tier = ownedTier(slug);
+    return tier !== null && n <= unlocksFor(slug)[tier];
+  }
+
+  // Full access: the user can open the course's last module.
+  function hasAccess(slug) {
+    var MP = window.MW_PRICES;
+    var course = MP && typeof MP.course === 'function' ? MP.course(slug) : null;
+    if (!course) return hasSession() && getFlag('mw_premium') === 'true';
+    return canOpen(slug, course.modules);
+  }
+
+  // Lock or unlock every module card (.mc[data-module="N"]) on a course page.
+  function applyModuleLocks() {
+    var slug = getPageSlug();
+    if (!slug) return;
+    var cards = document.querySelectorAll('.mc[data-module]');
+    for (var i = 0; i < cards.length; i++) {
+      var n = parseInt(cards[i].getAttribute('data-module'), 10);
+      if (canOpen(slug, n)) cards[i].classList.remove('locked');
+      else cards[i].classList.add('locked');
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -173,7 +246,7 @@
       throw new Error((data && data.error) || 'Auth failed');
     }
     setSession(data.session);
-    applyPurchases(data.products, data.premium);
+    replacePurchases(data.products, data.premium);
     setUser({
       email: data.user.email,
       name: data.user.name || '',
@@ -226,8 +299,10 @@
     apiGet('/auth/session', token)
       .then(function (data) {
         if (!data.ok) throw new Error('Session check returned ok:false');
+        // A stale answer is the Worker's fallback during a Stripe outage, not
+        // a verified list: keep the flags as they are.
         if (data.stale) console.warn('[mw-auth] purchase lookup unavailable; using last-known purchases');
-        applyPurchases(data.products, data.premium);
+        else replacePurchases(data.products, data.premium);
         setUser({
           email: data.user.email,
           name: data.user.name,
@@ -265,12 +340,14 @@
       .then(function (data) {
         if (!data.ok) throw new Error(data.error || 'Refresh failed');
         setSession(data.session);
-        applyPurchases(data.products, data.premium);
+        replacePurchases(data.products, data.premium);
         if (currentUser) {
           currentUser.products = data.products;
           currentUser.premium = data.premium;
           setCachedUser(currentUser);
         }
+        applyModuleLocks();
+        updateBuySection();
         notifyListeners();
         return data;
       }, function (err) {
@@ -319,6 +396,8 @@
   }
 
   function updateUI() {
+    applyModuleLocks();
+
     var bar = document.getElementById('mw-auth-bar');
     if (!bar) return;
     var inner = bar.querySelector('.mw-auth-inner');
@@ -345,7 +424,7 @@
 
       // Show buy buttons (user is signed in)
       showBuyButtons();
-      hideBuySectionIfOwned();
+      updateBuySection();
     } else {
       // Not signed in — show Google button only (My Account appears after sign-in)
       inner.innerHTML =
@@ -357,6 +436,7 @@
 
       // Gate buy buttons behind login
       gateBuyButtons();
+      updateBuySection();
     }
   }
 
@@ -425,29 +505,43 @@
     injectUpgradeCredit();
   }
 
-  function hideBuySectionIfOwned() {
+  // Course-page buy section. Hidden only when the user has full access (top
+  // tier or Premium). With a lower tier it stays visible, with that tier's
+  // box marked "Owned" and any tier below it "Included", in place of their
+  // buy buttons. Boxes are the [data-tier] elements inside the section.
+  function updateBuySection() {
     var buySection = document.getElementById('mw-buy-section');
-    if (!buySection) return;
-
     var slug = getPageSlug();
-    if (slug) {
-      var hasAccess = localStorage.getItem('mw_access_' + slug) ||
-                      localStorage.getItem('mw_access_all') ||
-                      localStorage.getItem('mw_premium');
-      if (hasAccess) {
-        buySection.style.display = 'none';
-      }
-    }
+    if (!buySection || !slug) return;
 
-    // Also unlock locked modules
-    if (slug) {
-      var hasAnyAccess = localStorage.getItem('mw_access_' + slug) ||
-                         localStorage.getItem('mw_access_all') ||
-                         localStorage.getItem('mw_premium');
-      if (hasAnyAccess) {
-        document.querySelectorAll('.mc.locked').forEach(function (el) {
-          el.classList.remove('locked');
-        });
+    if (hasAccess(slug)) {
+      buySection.style.display = 'none';
+      return;
+    }
+    buySection.style.display = '';
+
+    var ladder = unlocksFor(slug);
+    var owned = ownedTier(slug);
+    var boxes = buySection.querySelectorAll('[data-tier]');
+    for (var i = 0; i < boxes.length; i++) {
+      var box = boxes[i];
+      var tier = box.getAttribute('data-tier');
+      var covered = !!owned && Object.prototype.hasOwnProperty.call(ladder, tier) && ladder[tier] <= ladder[owned];
+      var link = box.querySelector('a[href*="buy.stripe.com"]');
+      var label = box.querySelector('.mw-owned-label');
+      if (link) {
+        if (!link.hasAttribute('data-mw-display')) link.setAttribute('data-mw-display', link.style.display || '');
+        link.style.display = covered ? 'none' : link.getAttribute('data-mw-display');
+      }
+      if (covered && !label) {
+        label = document.createElement('div');
+        label.className = 'mw-owned-label';
+        label.style.cssText = 'display:inline-block;padding:.6rem 1.5rem;border:1px solid #2dd4a0;border-radius:6px;color:#2dd4a0;font-family:Outfit,sans-serif;font-weight:600;font-size:.85rem;';
+        box.appendChild(label);
+      }
+      if (label) {
+        label.textContent = tier === owned ? 'Owned' : 'Included';
+        label.style.display = covered ? 'inline-block' : 'none';
       }
     }
   }
@@ -560,7 +654,7 @@
       'background:rgba(212,168,71,.08);color:#e8eaf0;font-family:Outfit,system-ui,sans-serif;font-size:.85rem;line-height:1.5;text-align:center';
     // Sit just before the buy section, so mw-auth's sign-in gate (which rewrites
     // the section's contents) leaves the notice in place.
-    var ids = ['mw-buy-section', 'ct-buy-section', 'om-buy-section', 'mw-premium-section'];
+    var ids = ['mw-buy-section', 'mw-premium-section'];
     for (var i = 0; i < ids.length; i++) {
       var section = document.getElementById(ids[i]);
       if (section && section.parentNode) {
@@ -599,19 +693,21 @@
   // Init
   // ---------------------------------------------------------------------------
 
+  function start() {
+    createAuthBar();
+    loadGoogleGIS();
+    restoreSession();
+    applyModuleLocks();
+    handleCheckoutReturn();
+  }
+
   function init() {
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', function () {
-        createAuthBar();
-        loadGoogleGIS();
-        restoreSession();
-        handleCheckoutReturn();
+        start();
       });
     } else {
-      createAuthBar();
-      loadGoogleGIS();
-      restoreSession();
-      handleCheckoutReturn();
+      start();
     }
   }
 
@@ -622,13 +718,8 @@
   window.mwAuth = {
     getUser: function () { return currentUser; },
     isSignedIn: function () { return !!currentUser; },
-    hasAccess: function (slug) {
-      return !!(
-        localStorage.getItem('mw_access_' + slug) ||
-        localStorage.getItem('mw_access_all') ||
-        localStorage.getItem('mw_premium')
-      );
-    },
+    canOpen: canOpen,
+    hasAccess: hasAccess,
     signOut: signOut,
     setSessionFromResponse: setSessionFromResponse,
     refreshPurchases: refreshPurchases,

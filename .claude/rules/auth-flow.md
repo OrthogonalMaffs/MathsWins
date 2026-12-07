@@ -17,11 +17,13 @@
 ### Frontend Auth Module — `auth/mw-auth.js`
 - Loaded on ALL pages site-wide (50+ pages)
 - Google Identity Services (GIS) renders sign-in button
-- On login: calls `/auth/google`, stores session JWT in localStorage (`mw_session`), sets all `mw_access_*` flags, reloads page
+- On login: calls `/auth/google`, stores session JWT in localStorage (`mw_session`), replaces the `mw_access_*` / `mw_premium` flags with the Worker's list, reloads page
+- **Access is decided in one place:** `mwAuth.canOpen(slug, moduleNumber)`, from the ladder table (`unlocks`) in `/assets/pricing.js`. Module 1 is free; otherwise the user must be signed in and hold Premium, or a flag value in that course's ladder that reaches the module. Any other value (`granted`, `mw_access_all`, an unknown tier) opens nothing. Course pages call it at the top of `loadMod()`; `applyModuleLocks()` sets `.locked` on every `.mc[data-module]` card
+- **Flag reconciliation:** every non-stale `/auth/session`, sign-in, refresh or `/verify` response clears all purchase flags and applies the Worker's list; a `stale: true` response leaves them; sign-out clears them
 - **Purchase gating:** both `#mw-buy-section` (course pages) and `#mw-premium-section` (academy hub) gated behind login
 - **Promo code injection:** when signed in, calls `/auth/upgrade-credit` and injects promo codes + effective prices into all Premium Stripe links on the page
 - Session auto-restored on page load from cached user data
-- Public API: `mwAuth.getUser()`, `mwAuth.isSignedIn()`, `mwAuth.hasAccess(slug)`, `mwAuth.signOut()`, `mwAuth.refreshPurchases()`
+- Public API: `mwAuth.getUser()`, `mwAuth.isSignedIn()`, `mwAuth.canOpen(slug, n)`, `mwAuth.hasAccess(slug)` (full access = can open the last module), `mwAuth.signOut()`, `mwAuth.setSessionFromResponse(data)`, `mwAuth.refreshPurchases()`
 
 ### Account Page — `/account/`
 - Profile card with Google avatar, name, email, membership badge
@@ -36,8 +38,8 @@
 1. User visits academy course page → sees fixed auth bar at top
 2. Buy section shows "Sign in to purchase" with Google button
 3. User signs in → worker verifies Google token, looks up Stripe purchases, returns session JWT
-4. Frontend sets localStorage flags (`mw_access_SLUG`, `mw_premium`, etc.) → page reloads
-5. If user owns the course: buy section hidden, locked modules unlocked
+4. Frontend replaces the localStorage flags (`mw_access_SLUG` = tier or `true`, `mw_premium`) with the Worker's list → page reloads
+5. Modules unlock up to the user's tier (ladder in `pricing.js`). Buy section is hidden only with the top tier or Premium; with a lower tier it shows that tier as "Owned" and lower tiers as "Included"
 6. If user doesn't own: buy section shows Stripe Payment Link buttons
 7. After Stripe purchase: on a `?session_id=` return, `mw-auth.js` strips it from the URL; signed in, it calls `refreshPurchases()` (flags from the Worker's verified data) and reloads; signed out, it shows a "Payment received, sign in" notice. The URL never sets an access flag.
 

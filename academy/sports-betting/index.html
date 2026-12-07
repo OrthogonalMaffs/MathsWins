@@ -125,32 +125,32 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 </div>
 
 <div style="margin:1rem 0">
-<div class="tier-hdr"><span class="tb tb-b">Basic</span><span class="tp"><span data-price="sports-betting.basic"></span> — Modules 1-5</span></div>
-<div class="mc" onclick="loadMod(0)"><div><div class="mn">1. How Odds Work</div><div class="md">Fractional, decimal, American. Converting between them. What they actually mean.</div></div><div class="mq">Tutorial + calc</div></div>
+<div class="tier-hdr"><span class="tb tb-b">Basic</span><span class="tp"><span data-price="sports-betting.basic"></span> — <span data-tier-range="sports-betting.basic"></span></span></div>
+<div class="mc" data-module="1" onclick="loadMod(0)"><div><div class="mn">1. How Odds Work</div><div class="md">Fractional, decimal, American. Converting between them. What they actually mean.</div></div><div class="mq">Tutorial + calc</div></div>
 
 <div id="mw-buy-section" style="margin:1.5rem 0;">
 <h4 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:#e8ecf4;letter-spacing:.03em;margin-bottom:1rem;text-align:center;">CHOOSE YOUR ACCESS</h4>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
 
-<div style="background:#0a0d14;border:1px solid #161c28;border-radius:8px;padding:1.25rem;text-align:center;">
+<div style="background:#0a0d14;border:1px solid #161c28;border-radius:8px;padding:1.25rem;text-align:center;" data-tier="basic">
 <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#e8ecf4;">BASIC</div>
 <div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:#2563eb;margin:.5rem 0;"><span data-price="sports-betting.basic"></span></div>
-<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;">Modules 1-5</div>
+<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;"><span data-tier-range="sports-betting.basic"></span></div>
 <a href="https://buy.stripe.com/00w9AM1MNeWbf3lbv3cwg0y" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:#2563eb;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Basic</a>
 </div>
 
-<div style="background:#0a0d14;border:2px solid #2563eb;border-radius:8px;padding:1.25rem;text-align:center;position:relative;">
+<div style="background:#0a0d14;border:2px solid #2563eb;border-radius:8px;padding:1.25rem;text-align:center;position:relative;" data-tier="advanced">
 <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#2563eb;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:.6rem;padding:2px 10px;border-radius:4px;text-transform:uppercase;letter-spacing:.08em;">Most Popular</div>
 <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#e8ecf4;">ADVANCED</div>
 <div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:#2563eb;margin:.5rem 0;"><span data-price="sports-betting.advanced"></span></div>
-<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;">Modules 1-11</div>
+<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;"><span data-tier-range="sports-betting.advanced"></span></div>
 <a href="https://buy.stripe.com/eVqcMY6339BR6wPdDbcwg0z" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:#2563eb;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Advanced</a>
 </div>
 
-<div style="background:#0a0d14;border:1px solid #161c28;border-radius:8px;padding:1.25rem;text-align:center;">
+<div style="background:#0a0d14;border:1px solid #161c28;border-radius:8px;padding:1.25rem;text-align:center;" data-tier="master">
 <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#e8ecf4;">MASTER</div>
 <div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:#2563eb;margin:.5rem 0;"><span data-price="sports-betting.master"></span></div>
-<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;">All 16 modules</div>
+<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;"><span data-tier-range="sports-betting.master"></span></div>
 <a href="https://buy.stripe.com/5kQ7sEbnn3dtaN5eHfcwg0A" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:#2563eb;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Master</a>
 </div>
 
@@ -163,25 +163,25 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 <a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.8rem;color:#d4a847;text-decoration:none;">MathsWins Premium →</a>
 </div>
 
-<div class="mc locked" onclick="loadMod(1)"><div><div class="mn">2. Implied Probability</div><div class="md">Convert odds to probability. The most important skill in betting.</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" onclick="loadMod(2)"><div><div class="mn">3. The Overround</div><div class="md">How bookmakers build in their profit margin on every market.</div></div><div class="mq">Tutorial + calc</div></div>
-<div class="mc locked" onclick="loadMod(3)"><div><div class="mn">4. Value Betting</div><div class="md">The ONLY way to win long-term. Identifying +EV opportunities.</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" onclick="loadMod(4)"><div><div class="mn">5. Why Accumulators Are Terrible</div><div class="md">The maths of compounding house edges. Multi-bet destruction.</div></div><div class="mq">Tutorial + sim</div></div>
+<div class="mc locked" data-module="2" onclick="loadMod(1)"><div><div class="mn">2. Implied Probability</div><div class="md">Convert odds to probability. The most important skill in betting.</div></div><div class="mq">Tutorial + 15</div></div>
+<div class="mc locked" data-module="3" onclick="loadMod(2)"><div><div class="mn">3. The Overround</div><div class="md">How bookmakers build in their profit margin on every market.</div></div><div class="mq">Tutorial + calc</div></div>
+<div class="mc locked" data-module="4" onclick="loadMod(3)"><div><div class="mn">4. Value Betting</div><div class="md">The ONLY way to win long-term. Identifying +EV opportunities.</div></div><div class="mq">Tutorial + 15</div></div>
+<div class="mc locked" data-module="5" onclick="loadMod(4)"><div><div class="mn">5. Why Accumulators Are Terrible</div><div class="md">The maths of compounding house edges. Multi-bet destruction.</div></div><div class="mq">Tutorial + sim</div></div>
 
-<div class="tier-hdr"><span class="tb tb-a">Advanced</span><span class="tp"><span data-price="sports-betting.advanced"></span> — Modules 6-11</span></div>
-<div class="mc locked" onclick="loadMod(5)"><div><div class="mn">6. Bankroll Management</div><div class="md">Kelly criterion, staking plans, variance. Survive the losing runs.</div></div><div class="mq">Tutorial</div></div>
-<div class="mc locked" onclick="loadMod(6)"><div><div class="mn">7. Building a Model</div><div class="md">Rate your own probabilities. Compare to the market. Find edges.</div></div><div class="mq">Tutorial</div></div>
-<div class="mc locked" onclick="loadMod(7)"><div><div class="mn">8. Market Efficiency & Closing Lines</div><div class="md">The closing line is the most efficient predictor. Can you beat it?</div></div><div class="mq">Tutorial</div></div>
-<div class="mc locked" onclick="loadMod(8)"><div><div class="mn">9. Asian Handicap Mathematics</div><div class="md">Eliminate the draw. Lower overround. Quarter-goal lines decoded.</div></div><div class="mq">Tutorial + 20 + calc</div></div>
-<div class="mc locked" onclick="loadMod(9)"><div><div class="mn">10. HT/FT & Conditional Probability</div><div class="md">Why HT/FT markets carry 15-25% overround. BTTS maths. Correct score traps.</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" onclick="loadMod(10)"><div><div class="mn">11. The Poisson Distribution</div><div class="md">Model football goals. Price every market from two numbers. Dixon-Coles correction.</div></div><div class="mq">Tutorial + 15</div></div>
+<div class="tier-hdr"><span class="tb tb-a">Advanced</span><span class="tp"><span data-price="sports-betting.advanced"></span> — <span data-tier-range="sports-betting.advanced"></span></span></div>
+<div class="mc locked" data-module="6" onclick="loadMod(5)"><div><div class="mn">6. Bankroll Management</div><div class="md">Kelly criterion, staking plans, variance. Survive the losing runs.</div></div><div class="mq">Tutorial</div></div>
+<div class="mc locked" data-module="7" onclick="loadMod(6)"><div><div class="mn">7. Building a Model</div><div class="md">Rate your own probabilities. Compare to the market. Find edges.</div></div><div class="mq">Tutorial</div></div>
+<div class="mc locked" data-module="8" onclick="loadMod(7)"><div><div class="mn">8. Market Efficiency & Closing Lines</div><div class="md">The closing line is the most efficient predictor. Can you beat it?</div></div><div class="mq">Tutorial</div></div>
+<div class="mc locked" data-module="9" onclick="loadMod(8)"><div><div class="mn">9. Asian Handicap Mathematics</div><div class="md">Eliminate the draw. Lower overround. Quarter-goal lines decoded.</div></div><div class="mq">Tutorial + 20 + calc</div></div>
+<div class="mc locked" data-module="10" onclick="loadMod(9)"><div><div class="mn">10. HT/FT & Conditional Probability</div><div class="md">Why HT/FT markets carry 15-25% overround. BTTS maths. Correct score traps.</div></div><div class="mq">Tutorial + 15</div></div>
+<div class="mc locked" data-module="11" onclick="loadMod(10)"><div><div class="mn">11. The Poisson Distribution</div><div class="md">Model football goals. Price every market from two numbers. Dixon-Coles correction.</div></div><div class="mq">Tutorial + 15</div></div>
 
-<div class="tier-hdr"><span class="tb tb-m">Master</span><span class="tp"><span data-price="sports-betting.master"></span> — Modules 12-16</span></div>
-<div class="mc locked" onclick="loadMod(11)"><div><div class="mn">12. The Mistakes Punters Make</div><div class="md">Quantify every common error in pounds and pence. Favourite-longshot bias. Chasing losses.</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" onclick="loadMod(12)"><div><div class="mn">13. Discipline & Selectivity</div><div class="md">Kelly sizing, correlated bets, half-Kelly. Why fewer bets wins more.</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" onclick="loadMod(13)"><div><div class="mn">14. Free Bet Mathematics</div><div class="md">SNR vs SR, qualifying bets, lay-off extraction. Maximise every offer.</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" onclick="loadMod(14)"><div><div class="mn">15. Exchange Mathematics</div><div class="md">Back, lay, trade. Commission models. Why exchanges beat bookmakers.</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" onclick="loadMod(15)"><div><div class="mn">16. In-Play Maths & Live Traps</div><div class="md">Time-adjusted Poisson. Cash-out margins. The speed disadvantage quantified.</div></div><div class="mq">Tutorial + 15</div></div>
+<div class="tier-hdr"><span class="tb tb-m">Master</span><span class="tp"><span data-price="sports-betting.master"></span> — <span data-tier-range="sports-betting.master"></span></span></div>
+<div class="mc locked" data-module="12" onclick="loadMod(11)"><div><div class="mn">12. The Mistakes Punters Make</div><div class="md">Quantify every common error in pounds and pence. Favourite-longshot bias. Chasing losses.</div></div><div class="mq">Tutorial + 15</div></div>
+<div class="mc locked" data-module="13" onclick="loadMod(12)"><div><div class="mn">13. Discipline & Selectivity</div><div class="md">Kelly sizing, correlated bets, half-Kelly. Why fewer bets wins more.</div></div><div class="mq">Tutorial + 15</div></div>
+<div class="mc locked" data-module="14" onclick="loadMod(13)"><div><div class="mn">14. Free Bet Mathematics</div><div class="md">SNR vs SR, qualifying bets, lay-off extraction. Maximise every offer.</div></div><div class="mq">Tutorial + 15</div></div>
+<div class="mc locked" data-module="15" onclick="loadMod(14)"><div><div class="mn">15. Exchange Mathematics</div><div class="md">Back, lay, trade. Commission models. Why exchanges beat bookmakers.</div></div><div class="mq">Tutorial + 15</div></div>
+<div class="mc locked" data-module="16" onclick="loadMod(15)"><div><div class="mn">16. In-Play Maths & Live Traps</div><div class="md">Time-adjusted Poisson. Cash-out margins. The speed disadvantage quantified.</div></div><div class="mq">Tutorial + 15</div></div>
 </div>
 
 <button class="cta" onclick="loadMod(0)">Try Module 1 Free</button>
@@ -236,23 +236,13 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 <script src="/assets/pricing.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <script>
-// Access check
-(function(){
-  var slug='sports-betting';
-  if(localStorage.getItem('mw_access_'+slug)||localStorage.getItem('mw_access_all')||localStorage.getItem('mw_premium')){
-    document.addEventListener('DOMContentLoaded',function(){
-      var b=document.getElementById('mw-buy-section');if(b)b.style.display='none';
-      document.querySelectorAll('.mc.locked').forEach(function(el){el.classList.remove('locked');});
-    });
-  }
-})();
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
 function backToLanding(){document.getElementById('scenarioArea').style.display='none';document.getElementById('resultArea').style.display='none';show('landing')}
 
 var MOD_FUNCS=[modOdds,modImplied,modOverround,modValue,modAccas,modBankroll,modModel,modEfficiency,modAsianHC,modHTFT,modPoisson,modMistakes,modDiscipline,modFreeBets,modExchange,modInPlay];
 var MOD_NAMES=['How Odds Work','Implied Probability','The Overround','Value Betting','Accumulators','Bankroll Management','Building a Model','Market Efficiency','Asian Handicaps','HT/FT & Conditional Probability','Poisson Distribution','Punter Mistakes','Discipline & Selectivity','Free Bet Maths','Exchange Mathematics','In-Play Maths'];
 
-function loadMod(i){show('lesson');document.getElementById('scenarioArea').style.display='none';document.getElementById('resultArea').style.display='none';const c=document.getElementById('content');MOD_FUNCS[i](c)}
+function loadMod(i){if(window.mwAuth&&!mwAuth.canOpen('sports-betting',i+1))return;show('lesson');document.getElementById('scenarioArea').style.display='none';document.getElementById('resultArea').style.display='none';const c=document.getElementById('content');MOD_FUNCS[i](c)}
 
 // ════════════════════════════════════════
 //  SCENARIO PLAYER (question/answer format)

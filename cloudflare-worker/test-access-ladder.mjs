@@ -1,0 +1,395 @@
+// Tests for tier enforcement. No network, no browser.
+// Run from the repo root:  node cloudflare-worker/test-access-ladder.mjs
+//
+// Loads the real assets/pricing.js and auth/mw-auth.js into a small fake DOM
+// shaped like a course page (module cards + buy boxes) and checks:
+//  - mwAuth.canOpen and the cards' .locked class for every course and tier;
+//  - purchase flags count only when signed in, and only with a ladder value;
+//  - flags are replaced from every fresh Worker response, left alone on a
+//    stale one, and cleared on sign-out;
+//  - the buy section: hidden with full access, "Owned" on a lower tier;
+//  - the course pages themselves: one guard in loadMod, data-module on every
+//    card, no inline access check, no hand-written tier ranges.
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, '..');
+const PRICING_SRC = readFileSync(join(root, 'assets', 'pricing.js'), 'utf8');
+const AUTH_SRC = readFileSync(join(root, 'auth', 'mw-auth.js'), 'utf8');
+
+// The ladder as contracted (7 Dec 2026): tier -> highest module it opens.
+const LADDER = {
+  blackjack: { modules: 11, unlocks: { basic: 4, advanced: 7, master: 11 } },
+  poker: { modules: 20, unlocks: { basic: 7, advanced: 14, master: 17, pro: 20 } },
+  'sports-betting': { modules: 16, unlocks: { basic: 5, advanced: 11, master: 16 } },
+  trading: { modules: 6, unlocks: { basic: 3, advanced: 6 } },
+  'crypto-trading': { modules: 10, unlocks: { basic: 4, advanced: 7, master: 10 } },
+  options: { modules: 10, unlocks: { basic: 4, advanced: 7, master: 10 } },
+};
+const SINGLE = { roulette: 5, craps: 5, slots: 7, lottery: 5, baccarat: 4 };
+const range = (n) => Array.from({ length: n }, (_, i) => i + 1);
+
+function classList(initial) {
+  const set = new Set(initial);
+  return { add: (c) => set.add(c), remove: (c) => set.delete(c), contains: (c) => set.has(c) };
+}
+function element(extra = {}) {
+  const attrs = new Map();
+  return {
+    id: '', innerHTML: '', textContent: '', className: '', style: {}, dataset: {}, children: [],
+    classList: classList([]),
+    getAttribute: (k) => (attrs.has(k) ? attrs.get(k) : null),
+    setAttribute: (k, v) => attrs.set(k, String(v)),
+    hasAttribute: (k) => attrs.has(k),
+    addEventListener() {},
+    querySelector() { return null; },
+    querySelectorAll() { return []; },
+    appendChild(c) { this.children.push(c); return c; },
+    insertBefore(c) { this.children.unshift(c); return c; },
+    ...extra,
+  };
+}
+
+// A fake course page for `slug`: one card per module (Module 1 unlocked in
+// the markup, the rest .locked, as the real pages ship) and one buy box per tier.
+function coursePage(slug, storageInit, responder) {
+  const modules = (LADDER[slug] || { modules: SINGLE[slug] }).modules;
+  const cards = range(modules).map((n) => {
+    const c = element();
+    c.setAttribute('data-module', n);
+    c.classList = classList(n === 1 ? ['mc'] : ['mc', 'locked']);
+    return c;
+  });
+  const boxes = Object.keys((LADDER[slug] || { unlocks: {} }).unlocks).map((tier) => {
+    const link = element(); link.style.display = 'inline-block';
+    const box = element({
+      link,
+      querySelector(sel) {
+        if (sel.startsWith('a[')) return link;
+        if (sel === '.mw-owned-label') return this.children.find((c) => c.className === 'mw-owned-label') || null;
+        return null;
+      },
+    });
+    box.setAttribute('data-tier', tier);
+    return box;
+  });
+  const buy = element({ querySelectorAll: (sel) => (sel === '[data-tier]' ? boxes : []) });
+  buy.id = 'mw-buy-section';
+  buy.dataset.originalHtml = 'x'; // as if gated once; innerHTML swaps don't matter here
+  const bar = { inner: element() };
+  const byId = new Map([['mw-buy-section', buy]]);
+  const body = element({ insertBefore(c) { if (c.id) byId.set(c.id, c); return c; } });
+  const head = element({ appendChild(c) { if (c.id) byId.set(c.id, c); return c; } });
+  const document = {
+    readyState: 'complete', currentScript: null, body, head,
+    createElement: () => element({ querySelector: (sel) => (sel === '.mw-auth-inner' ? bar.inner : null) }),
+    getElementById: (id) => byId.get(id) || (id === 'mw-signout-btn' ? element() : null),
+    querySelectorAll: (sel) => (sel === '.mc[data-module]' ? cards : []),
+    addEventListener() {},
+  };
+  const m = new Map(Object.entries(storageInit));
+  const localStorage = {
+    getItem: (k) => (m.has(k) ? m.get(k) : null),
+    setItem: (k, v) => m.set(k, String(v)),
+    removeItem: (k) => m.delete(k),
+    key: (i) => [...m.keys()][i] ?? null,
+    get length() { return m.size; },
+  };
+  let reloads = 0;
+  const sandbox = {
+    document, localStorage, Response, URLSearchParams, JSON, Promise, Error, Array, String, Object, Math, Number, parseInt,
+    setTimeout, clearTimeout,
+    console: { log() {}, error() {}, warn() {} },
+    location: { search: '', pathname: `/academy/${slug}/`, hash: '', reload: () => { reloads++; } },
+    history: { replaceState() {} },
+    fetch: async (url, opts) => {
+      const r = responder(String(url).replace(/^https?:\/\/[^/]+/, ''), opts);
+      return new Response(JSON.stringify(r.body ?? {}), { status: r.status });
+    },
+  };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(PRICING_SRC, sandbox);
+  vm.runInContext(AUTH_SRC, sandbox);
+  const page = {
+    sandbox, storage: m, buy, boxes, modules,
+    mwAuth: sandbox.mwAuth,
+    settle: async () => { for (let i = 0; i < 10; i++) await new Promise((r) => setTimeout(r, 0)); },
+    // Modules whose card is unlocked, and modules canOpen allows: must agree.
+    open() {
+      const byCard = cards.filter((c) => !c.classList.contains('locked')).map((c) => Number(c.getAttribute('data-module')));
+      const byFn = range(modules).filter((n) => sandbox.mwAuth.canOpen(slug, n));
+      assert.deepEqual(byCard, byFn, `${slug}: cards and canOpen disagree`);
+      return byFn;
+    },
+    labels: () => Object.fromEntries(boxes.map((b) => {
+      const l = b.querySelector('.mw-owned-label');
+      const shown = l && l.style.display !== 'none';
+      return [b.getAttribute('data-tier'), { label: shown ? l.textContent : null, buyVisible: b.link.style.display !== 'none' }];
+    })),
+    get reloads() { return reloads; },
+  };
+  return page;
+}
+
+const SIGNED_IN = { mw_session: 'tok', mw_user: JSON.stringify({ email: 'buyer@x.com', name: 'B' }) };
+// A Worker that is unreachable: the session and the stored flags are kept, so
+// these cases test canOpen against exactly the flags given.
+const DOWN = () => ({ status: 503, body: { ok: false, retryable: true } });
+async function load(slug, flags, { signedIn = true, responder = DOWN } = {}) {
+  const page = coursePage(slug, { ...(signedIn ? SIGNED_IN : {}), ...flags }, responder);
+  await page.settle();
+  return page;
+}
+
+// --- 0. pricing.js carries exactly the contracted ladder ----------------------
+{
+  const sb = {}; sb.window = sb; sb.document = { readyState: 'complete', querySelectorAll: () => [] };
+  vm.createContext(sb); vm.runInContext(PRICING_SRC, sb);
+  const P = sb.MW_PRICES;
+  for (const [slug, c] of Object.entries(LADDER)) {
+    assert.equal(P.course(slug).modules, c.modules, slug);
+    assert.deepEqual({ ...P.unlocks(slug) }, c.unlocks, `${slug} ladder`);
+    assert.deepEqual(Object.keys(P.course(slug).unlocks), Object.keys(P.course(slug).tiers), `${slug}: a ladder entry for every priced tier`);
+    const tiers = Object.keys(c.unlocks);
+    assert.equal(c.unlocks[tiers.at(-1)], c.modules, `${slug}: top tier opens the last module`);
+    tiers.forEach((t, i) => {
+      const expected = i === tiers.length - 1 ? `All ${c.modules} modules` : `Modules 1–${c.unlocks[t]}`;
+      assert.equal(P.tierRange(`${slug}.${t}`), expected);
+    });
+  }
+  for (const [slug, modules] of Object.entries(SINGLE)) {
+    assert.equal(P.course(slug).unlocks, undefined, `${slug} is single-tier`);
+    assert.deepEqual({ ...P.unlocks(slug) }, { true: modules });
+  }
+  assert.equal(P.unlocks('nope'), null);
+  assert.equal(P.courses.length, 11);
+}
+
+// --- 1. Tiered courses: each tier opens exactly modules 1..unlocks[tier] ------
+for (const [slug, c] of Object.entries(LADDER)) {
+  const tiers = Object.keys(c.unlocks);
+  for (const tier of tiers) {
+    const page = await load(slug, { [`mw_access_${slug}`]: tier });
+    assert.deepEqual(page.open(), range(c.unlocks[tier]), `${slug} ${tier}`);
+    const full = c.unlocks[tier] === c.modules;
+    assert.equal(page.mwAuth.hasAccess(slug), full, `${slug} ${tier} hasAccess`);
+    // Buy section: hidden only with the top tier; otherwise this tier is
+    // "Owned", lower tiers "Included", higher tiers still for sale.
+    assert.equal(page.buy.style.display, full ? 'none' : '', `${slug} ${tier} buy section`);
+    if (!full) {
+      const labels = page.labels();
+      for (const t of tiers) {
+        const want = t === tier ? 'Owned' : (c.unlocks[t] < c.unlocks[tier] ? 'Included' : null);
+        assert.equal(labels[t].label, want, `${slug} ${tier}: label on ${t}`);
+        assert.equal(labels[t].buyVisible, want === null, `${slug} ${tier}: buy button on ${t}`);
+      }
+    }
+  }
+  // No flag: Module 1 only, every tier for sale.
+  const none = await load(slug, {});
+  assert.deepEqual(none.open(), [1], `${slug} no purchase`);
+  assert.equal(none.buy.style.display, '');
+  assert.ok(Object.values(none.labels()).every((l) => l.label === null && l.buyVisible));
+  // Premium: everything, buy section hidden.
+  const premium = await load(slug, { mw_premium: 'true' });
+  assert.deepEqual(premium.open(), range(c.modules), `${slug} premium`);
+  assert.equal(premium.buy.style.display, 'none');
+  // Values that are not in the ladder open nothing beyond Module 1.
+  for (const flags of [
+    { [`mw_access_${slug}`]: 'granted' },
+    { [`mw_access_${slug}`]: 'true' },
+    { [`mw_access_${slug}`]: 'platinum' },
+    { [`mw_access_${slug}`]: 'constructor' },
+    { [`mw_access_${slug}`]: '' },
+    { mw_access_all: 'true' },
+    { mw_access_all: 'granted', [`mw_access_${slug}`]: 'granted' },
+    { mw_premium: 'granted' },
+  ]) {
+    const page = await load(slug, flags);
+    assert.deepEqual(page.open(), [1], `${slug} ${JSON.stringify(flags)}`);
+    assert.equal(page.mwAuth.hasAccess(slug), false);
+  }
+  // Signed out: flags count for nothing, whatever they say.
+  for (const flags of [{ [`mw_access_${slug}`]: tiers.at(-1) }, { mw_premium: 'true' }, { mw_access_all: 'true' }]) {
+    const page = await load(slug, flags, { signedIn: false });
+    assert.deepEqual(page.open(), [1], `${slug} signed out ${JSON.stringify(flags)}`);
+    assert.equal(page.mwAuth.hasAccess(slug), false);
+  }
+}
+
+// --- 2. Single-tier courses ---------------------------------------------------
+for (const [slug, modules] of Object.entries(SINGLE)) {
+  const owned = await load(slug, { [`mw_access_${slug}`]: 'true' });
+  assert.deepEqual(owned.open(), range(modules), `${slug} owned`);
+  assert.equal(owned.buy.style.display, 'none');
+  assert.deepEqual((await load(slug, { mw_premium: 'true' })).open(), range(modules));
+  assert.deepEqual((await load(slug, {})).open(), [1]);
+  assert.deepEqual((await load(slug, { [`mw_access_${slug}`]: 'granted' })).open(), [1]);
+  assert.deepEqual((await load(slug, { [`mw_access_${slug}`]: 'basic' })).open(), [1]);
+  assert.deepEqual((await load(slug, { mw_access_all: 'true' })).open(), [1]);
+  assert.deepEqual((await load(slug, { [`mw_access_${slug}`]: 'true' }, { signedIn: false })).open(), [1]);
+}
+
+// --- 3. canOpen argument handling ----------------------------------------------
+{
+  const page = await load('poker', { mw_access_poker: 'pro' });
+  const can = (n) => page.mwAuth.canOpen('poker', n);
+  assert.equal(can(1), true);
+  assert.equal(can(20), true);
+  assert.equal(can(21), false);
+  for (const bad of [0, -1, 1.5, NaN, undefined, null, 'x']) assert.equal(can(bad), false, String(bad));
+  assert.equal(page.mwAuth.canOpen('not-a-course', 2), false);
+  assert.equal(page.mwAuth.canOpen('not-a-course', 1), true);
+  // Another course's flag opens nothing here.
+  assert.equal(page.mwAuth.canOpen('blackjack', 2), false);
+}
+
+// --- 4. Reconciliation ----------------------------------------------------------
+const session = (products, extra = {}) => () => ({
+  status: 200,
+  body: { ok: true, user: { email: 'buyer@x.com', name: 'B', picture: '' }, products, premium: products.some((p) => p.key === 'mw_premium'), ...extra },
+});
+{
+  // Stored "granted" + Worker "basic" -> "basic"; a course the Worker doesn't
+  // list is removed; leftovers (mw_access_all, mw_premium) are removed.
+  const page = await load('poker', {
+    mw_access_poker: 'granted', mw_access_lottery: 'true', mw_access_all: 'true', mw_premium: 'true', mw_cookies: 'accepted',
+  }, { responder: session([{ key: 'mw_access_poker', value: 'basic' }]) });
+  assert.equal(page.storage.get('mw_access_poker'), 'basic');
+  assert.equal(page.storage.has('mw_access_lottery'), false);
+  assert.equal(page.storage.has('mw_access_all'), false);
+  assert.equal(page.storage.has('mw_premium'), false);
+  assert.equal(page.storage.get('mw_cookies'), 'accepted', 'unrelated keys untouched');
+  assert.equal(page.storage.get('mw_session'), 'tok');
+  assert.deepEqual(page.open(), range(7));
+}
+{
+  // Worker says no purchases at all: every flag goes.
+  const page = await load('poker', { mw_access_poker: 'pro', mw_premium: 'true' }, { responder: session([]) });
+  assert.equal([...page.storage.keys()].some((k) => k.startsWith('mw_access_') || k === 'mw_premium'), false);
+  assert.deepEqual(page.open(), [1]);
+}
+{
+  // Premium from the Worker.
+  const page = await load('options', { mw_access_options: 'granted' }, {
+    responder: session([{ key: 'mw_premium', value: 'true' }, { key: 'mw_access_options', value: 'true' }]),
+  });
+  assert.equal(page.storage.get('mw_premium'), 'true');
+  assert.deepEqual(page.open(), range(10));
+}
+{
+  // Stale response: flags exactly as they were.
+  const before = { mw_access_poker: 'granted', mw_access_lottery: 'true' };
+  const page = await load('poker', before, { responder: session([{ key: 'mw_access_poker', value: 'pro' }], { stale: true }) });
+  assert.equal(page.storage.get('mw_access_poker'), 'granted');
+  assert.equal(page.storage.get('mw_access_lottery'), 'true');
+  assert.deepEqual(page.open(), [1]);
+}
+{
+  // The Worker's list can only set purchase keys.
+  const page = await load('poker', {}, { responder: session([{ key: 'mw_session', value: 'evil' }, { key: 'other', value: 'x' }, { key: 'mw_access_poker', value: 'advanced' }]) });
+  assert.equal(page.storage.get('mw_session'), 'tok');
+  assert.equal(page.storage.has('other'), false);
+  assert.deepEqual(page.open(), range(14));
+}
+{
+  // Sign-in (Google or magic link): flags replaced, cards re-locked at once.
+  const page = await load('blackjack', { mw_access_blackjack: 'master', mw_access_slots: 'true' }, { signedIn: false });
+  assert.deepEqual(page.open(), [1]);
+  page.mwAuth.setSessionFromResponse({
+    ok: true, session: 's2', user: { email: 'other@x.com', name: '', picture: '' },
+    products: [{ key: 'mw_access_blackjack', value: 'basic' }], premium: false,
+  });
+  assert.equal(page.storage.get('mw_access_blackjack'), 'basic');
+  assert.equal(page.storage.has('mw_access_slots'), false);
+  assert.deepEqual(page.open(), range(4));
+  assert.equal(page.labels().basic.label, 'Owned');
+}
+{
+  // Refresh: flags replaced, cards and buy section updated.
+  const page = await load('trading', { mw_access_trading: 'basic', mw_access_craps: 'true' }, {
+    responder: (path) => (path === '/auth/refresh-purchases'
+      ? { status: 200, body: { ok: true, session: 's3', products: [{ key: 'mw_access_trading', value: 'advanced' }], premium: false } }
+      : DOWN()),
+  });
+  assert.deepEqual(page.open(), range(3));
+  await page.mwAuth.refreshPurchases();
+  assert.equal(page.storage.get('mw_access_trading'), 'advanced');
+  assert.equal(page.storage.has('mw_access_craps'), false);
+  assert.deepEqual(page.open(), range(6));
+  assert.equal(page.buy.style.display, 'none');
+}
+{
+  // Sign-out clears every purchase flag.
+  const page = await load('poker', { mw_access_poker: 'pro', mw_premium: 'true', mw_access_all: 'true', mw_cookies: 'accepted' });
+  page.mwAuth.signOut();
+  assert.deepEqual([...page.storage.keys()], ['mw_cookies']);
+  assert.equal(page.reloads, 1);
+}
+{
+  // A 401 ends the session; the flags it leaves behind open nothing.
+  const page = await load('poker', { mw_access_poker: 'pro' }, { responder: () => ({ status: 401, body: { ok: false } }) });
+  assert.equal(page.mwAuth.isSignedIn(), false);
+  assert.deepEqual(page.open(), [1]);
+}
+
+// --- 5. The course pages ---------------------------------------------------------
+const ALL = { ...Object.fromEntries(Object.entries(LADDER).map(([s, c]) => [s, c.modules])), ...SINGLE };
+for (const [slug, modules] of Object.entries(ALL)) {
+  const html = readFileSync(join(root, 'academy', slug, 'index.html'), 'utf8');
+  assert.ok(!/Access check/i.test(html), `${slug}: inline access check`);
+  assert.ok(!/ACCESS CONTROL/.test(html), `${slug}: inline access control`);
+  assert.ok(!/getItem\(\s*['"]mw_(access|premium)/.test(html), `${slug}: reads a purchase flag itself`);
+  assert.ok(!/(om|ct)-buy-section/.test(html), `${slug}: non-standard buy section id`);
+  assert.equal((html.match(/id="mw-buy-section"/g) || []).length, 1, `${slug}: one buy section`);
+  assert.ok(html.indexOf('/assets/pricing.js') < html.indexOf('/auth/mw-auth.js') && html.includes('/assets/pricing.js'), `${slug}: pricing.js before mw-auth.js`);
+
+  // Every card: data-module 1..N in order, matching the id loadMod is given.
+  const cards = [...html.matchAll(/<div class="mc( locked)?"([^>]*)>/g)];
+  assert.equal(cards.length, modules, `${slug}: card count`);
+  cards.forEach((c, i) => {
+    const n = Number((c[2].match(/data-module="(\d+)"/) || [])[1]);
+    const arg = (c[2].match(/onclick="loadMod\(([^)]*)\)"/) || [])[1];
+    assert.equal(n, i + 1, `${slug}: card ${i + 1} data-module`);
+    const fromArg = /^\d+$/.test(arg) ? Number(arg) + 1 : Number(arg.replace(/\D/g, ''));
+    assert.equal(fromArg, n, `${slug}: card ${n} opens module ${fromArg}`);
+    assert.equal(!!c[1], n !== 1, `${slug}: card ${n} default lock`);
+  });
+
+  // loadMod starts with the guard, for this slug.
+  const lm = html.match(/function loadMod\((\w+)\) ?\{\s*([^\n]*)/);
+  assert.ok(lm, `${slug}: loadMod`);
+  const n = lm[1] === 'i' || lm[1] === 'idx' ? `${lm[1]}+1` : `parseInt(String(${lm[1]}).replace(/\\D/g,''),10)`;
+  assert.ok(lm[2].startsWith(`if(window.mwAuth&&!mwAuth.canOpen('${slug}',${n}))return;`), `${slug}: loadMod guard is the first statement`);
+  assert.equal((html.match(/function loadMod\(/g) || []).length, 1);
+
+  // Run the page's real guard expression against mwAuth for a locked and an open module.
+  const guard = new Function('window', 'mwAuth', lm[1], `${lm[2].match(/^if\([^;]*\)return;/)[0].replace('return;', 'return "blocked";')} return "opened";`);
+  const page = await load(slug, {});
+  const idFor = (k) => { const a = cards[k - 1][2].match(/loadMod\(([^)]*)\)/)[1]; return /^\d+$/.test(a) ? Number(a) : a.replace(/'/g, ''); };
+  assert.equal(guard(page.sandbox, page.mwAuth, idFor(1)), 'opened', `${slug}: Module 1 opens`);
+  assert.equal(guard(page.sandbox, page.mwAuth, idFor(2)), 'blocked', `${slug}: loadMod(locked) does nothing`);
+  assert.equal(guard(page.sandbox, page.mwAuth, idFor(modules)), 'blocked');
+  assert.equal(guard(page.sandbox, page.mwAuth, 'nonsense'), 'blocked');
+
+  // No hand-written tier ranges outside module content: none in the landing
+  // markup (everything before the first <script> that follows the cards).
+  const landing = html.slice(0, html.indexOf('<script', html.lastIndexOf('class="mc locked"')));
+  // (Tiered pages only: a single-tier page's "all N modules" is not a tier range.)
+  if (LADDER[slug]) {
+    assert.ok(!/Modules?\s*\d+\s*(–|-|&ndash;|to)\s*\d+/i.test(landing), `${slug}: hand-written module range`);
+    assert.ok(!/\bM\d+\s*(–|-|&ndash;)\s*\d+/.test(landing), `${slug}: hand-written M-range`);
+    assert.ok(!/All \d+ modules/i.test(landing), `${slug}: hand-written "All N modules"`);
+    for (const tier of Object.keys(LADDER[slug].unlocks)) {
+      assert.ok(landing.includes(`data-tier-range="${slug}.${tier}"`), `${slug}: ${tier} range comes from pricing.js`);
+      assert.equal((landing.match(new RegExp(`data-tier="${tier}"`, 'g')) || []).length, 1, `${slug}: one ${tier} buy box`);
+    }
+  }
+}
+
+console.log('test-access-ladder: all passed');
