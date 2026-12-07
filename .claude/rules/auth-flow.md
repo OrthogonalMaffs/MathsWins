@@ -1,10 +1,12 @@
 # Authentication & Access Control
-  - `POST /auth/google` — verify Google ID token, look up Stripe purchases, return 30-day session JWT
+  - `POST /auth/google` — verify Google ID token, read purchases (KV cache, Stripe on a miss), return a 30-day session token
   - `GET /auth/session` — validate existing session, return user info + products
   - `POST /auth/refresh-purchases` — force Stripe re-lookup (call after new purchase), invalidates upgrade credit cache
   - `GET /auth/upgrade-credit` — calculate total spend (refund-aware), create Stripe coupon + promo code, return personalised pricing
-  - `POST /request` — send magic-link email for access restoration (legacy)
-  - `GET /verify` — redeem magic-link token (legacy)
+  - `POST /request` — send a magic-link email (token type `magic`, 1 hour, single use) to an address that has purchases
+  - `GET /verify` — magic-link sign-in: redeem the `magic` token and return a 30-day typed session token in the same response shape as `/auth/google` (`ok, session, user, products, premium`; `name` and `picture` are empty). Purchases come from the KV cache, Stripe on a miss. 503 `retryable` if Stripe is unavailable (the link is already spent; request a new one)
+- **Token types:** every token carries a `typ` claim and `verifyToken(token, secret, expectedType)` rejects a missing or mismatched one. `/verify` accepts only `magic`; `/auth/session`, `/auth/refresh-purchases` and `/auth/upgrade-credit` accept only `session`. All sessions are created by `issueSession()` (Google sign-in, `/verify`, refresh; only refresh forces a fresh Stripe lookup).
+- **Untyped-session transition:** a token with no `typ` is accepted as a session (never as a magic link) until 14 Jan 2027, so sessions issued before typing was deployed survive. Delete `UNTYPED_SESSION_ACCEPTED_UNTIL` and its line in `verifyToken` after that date.
 - **Environment secrets** (set via Cloudflare dashboard → Settings → Variables and Secrets):
   - `STRIPE_SECRET_KEY` — Stripe key (needs Read: Checkout Sessions, Customers; Write: Coupons, Promotion Codes)
   - `RESEND_API_KEY` — transactional email

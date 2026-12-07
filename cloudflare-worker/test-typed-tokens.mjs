@@ -47,10 +47,15 @@ function makeKV() {
 }
 
 let stripeDown = false;
+let stripeCalls = 0;
+// Google's tokeninfo answer for the next /auth/google call (null = not expected).
+let googleUser = null;
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (url) => {
   const u = String(url);
+  if (u.startsWith('https://oauth2.googleapis.com/tokeninfo') && googleUser) return Response.json(googleUser);
   if (!u.startsWith('https://api.stripe.com/')) throw new Error('unexpected fetch: ' + u);
+  stripeCalls++;
   if (stripeDown) return new Response('down', { status: 500 });
   if (u.includes('/line_items')) {
     return Response.json({ data: [{ price: { id: LOTTERY_PRICE }, amount_total: 199 }], has_more: false });
@@ -66,10 +71,10 @@ globalThis.fetch = async (url) => {
 
 const env = () => ({ HMAC_SECRET: SECRET, STRIPE_SECRET_KEY: 'sk_test', RESTORE_KV: makeKV() });
 const now = Math.floor(Date.now() / 1000);
-const call = async (e, path, { method = 'GET', token } = {}) => {
+const call = async (e, path, { method = 'GET', token, json } = {}) => {
   const headers = { Origin: 'https://mathswins.co.uk' };
   if (token) headers.Authorization = 'Bearer ' + token;
-  const res = await worker.fetch(new Request('https://api.mathswins.co.uk' + path, { method, headers, body: method === 'POST' ? '{}' : undefined }), e, {});
+  const res = await worker.fetch(new Request('https://api.mathswins.co.uk' + path, { method, headers, body: method === 'POST' ? JSON.stringify(json || {}) : undefined }), e, {});
   let body = null;
   try { body = await res.json(); } catch { /* no body */ }
   return { status: res.status, body };
@@ -152,6 +157,42 @@ assert.equal((await call(env(), '/verify?token=' + encodeURIComponent(magic({ ex
 {
   const r = await call(env(), '/auth/refresh-purchases', { method: 'POST', token: untyped() });
   assert.equal(decode(r.body.session).typ, 'session');
+}
+
+// 7b. Google sign-in and /verify read purchases from the cache when an entry
+//     exists (no Stripe call); refresh bypasses the cache.
+{
+  const CACHED = [{ key: 'mw_access_slots', value: 'true' }];
+  const FRESH = [{ key: 'mw_access_lottery', value: 'true' }];
+  const cachedEnv = () => {
+    const e = env();
+    e.GOOGLE_CLIENT_ID = 'client-id';
+    e.RESTORE_KV.store.set(`purchases:${EMAIL}`, JSON.stringify(CACHED));
+    return e;
+  };
+
+  googleUser = { aud: 'client-id', iss: 'https://accounts.google.com', email: EMAIL, email_verified: 'true', name: 'B', picture: '', exp: String(now + 600) };
+  stripeCalls = 0;
+  const g = await call(cachedEnv(), '/auth/google', { method: 'POST', json: { credential: 'google-id-token' } });
+  googleUser = null;
+  assert.equal(g.status, 200);
+  assert.deepEqual(g.body.products, CACHED, 'Google sign-in uses the cached purchases');
+  assert.equal(stripeCalls, 0, 'Google sign-in made no Stripe call');
+  assert.equal(decode(g.body.session).typ, 'session');
+
+  stripeCalls = 0;
+  const v = await call(cachedEnv(), '/verify?token=' + encodeURIComponent(magic()));
+  assert.equal(v.status, 200);
+  assert.deepEqual(v.body.products, CACHED, '/verify uses the cached purchases');
+  assert.equal(stripeCalls, 0, '/verify made no Stripe call');
+
+  stripeCalls = 0;
+  const e = cachedEnv();
+  const r = await call(e, '/auth/refresh-purchases', { method: 'POST', token: session() });
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.body.products, FRESH, 'refresh bypasses the cache');
+  assert.ok(stripeCalls > 0, 'refresh called Stripe');
+  assert.equal(e.RESTORE_KV.store.get(`purchases:${EMAIL}`), JSON.stringify(FRESH), 'refresh re-cached the fresh list');
 }
 
 // 8. Every verifyToken call names its expected type.

@@ -829,7 +829,7 @@ async function handleVerify(request, env) {
   });
 
   // The link proved control of the email address: sign the user in, exactly
-  // as Google sign-in does (fresh purchases from Stripe, not the token's copy).
+  // as Google sign-in does (current purchases, not the token's copy).
   const issued = await issueSession(payload.email, '', '', env);
   if (issued.upstreamError) {
     return jsonResponse(UPSTREAM_UNAVAILABLE, 503, request);
@@ -843,13 +843,15 @@ async function handleVerify(request, env) {
 
 /**
  * Sign a 30-day session for an already-verified email (Google sign-in, a
- * redeemed magic link, or a purchase refresh). Purchases are read fresh from
- * Stripe. Returns { upstreamError: true } if Stripe is unavailable, otherwise
- * { sessionToken, user, products, premium }.
+ * redeemed magic link, or a purchase refresh). Purchases come from
+ * getPurchases: the cache by default (the Stripe webhook clears it on every
+ * purchase or refund), or straight from Stripe when the caller passes
+ * { force: true }. Returns { upstreamError: true } if Stripe is unavailable,
+ * otherwise { sessionToken, user, products, premium }.
  */
-async function issueSession(email, name, picture, env) {
+async function issueSession(email, name, picture, env, { force = false } = {}) {
   const normEmail = String(email || '').trim().toLowerCase();
-  const { products, upstreamError } = await getPurchases(normEmail, env, { force: true });
+  const { products, upstreamError } = await getPurchases(normEmail, env, { force });
   if (upstreamError) return { upstreamError: true };
 
   const user = { email: normEmail, name: name || '', picture: picture || '' };
@@ -1008,7 +1010,7 @@ async function handleRefreshPurchases(request, env) {
 
   // Fresh Stripe lookup (also re-caches and clears upgrade credit) and a new
   // session token carrying the updated products.
-  const issued = await issueSession(payload.email, payload.name, payload.picture, env);
+  const issued = await issueSession(payload.email, payload.name, payload.picture, env, { force: true });
   if (issued.upstreamError) {
     return jsonResponse(UPSTREAM_UNAVAILABLE, 503, request);
   }
