@@ -3,7 +3,9 @@
  * - Any element with data-price="<key>" gets its text filled from this table.
  *   Keys: annual, lifetime, course-min, <slug> (card label: "From £x" or "£x"),
  *   or <slug>.<tier> (one tier's price, e.g. "poker.pro").
- * - The homepage Academy grid is built from `courses` (see index.html).
+ * - The course cards on index.html and academy/index.html are generated from
+ *   `courses` by scripts/build-course-cards.js. After changing a course here,
+ *   run that script and commit the pages (a GitHub Action checks they match).
  * - auth/mw-auth.js reads annual/lifetime from window.MW_PRICES.
  * - `unlocks` is the access ladder for a tiered course: tier -> the highest
  *   module that tier opens (it opens every module from 1 up to that number).
