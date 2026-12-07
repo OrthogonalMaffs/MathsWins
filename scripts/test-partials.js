@@ -1,0 +1,124 @@
+#!/usr/bin/env node
+/* Checks the shared partials and the rules around them.
+ * Run: node scripts/test-partials.js
+ */
+'use strict';
+var assert = require('assert');
+var fs = require('fs');
+var path = require('path');
+var vm = require('vm');
+var gen = require('./build-partials.js');
+
+var ROOT = path.join(__dirname, '..');
+var partials = gen.loadPartials();
+var pages = gen.listPages();
+
+// 1. Every page is up to date, carries each required partial once, and has no
+//    analytics or banner code of its own.
+assert.ok(pages.length > 60, 'expected the whole site, found ' + pages.length + ' pages');
+pages.forEach(function (file) {
+  var html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  assert.strictEqual(gen.applyToHtml(html, partials, file), html, file + ' is out of date');
+  assert.deepStrictEqual(gen.lint(html, partials, file), [], file + ' breaks a rule');
+});
+
+// 2. The analytics partial requests nothing from Google until consent.
+var a = partials.analytics;
+assert.ok(!/<script[^>]+src=/.test(a), 'no static script tag: the Google tag is added only by mwLoadAnalytics()');
+assert.ok(a.indexOf("gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})") !== -1, 'consent default denies all four storage types');
+assert.ok(!/storage\s*:\s*['"]none['"]/.test(a), "no storage:'none'");
+assert.deepStrictEqual((a.match(/G-[A-Z0-9]{6,}/g) || []).filter(function (id) { return id !== 'G-7GTLYCZMXN'; }), [], 'only the live measurement ID');
+
+// Runs the partial's script in a stand-in browser and returns what it did.
+function runAnalytics(choice) {
+  var appended = [];
+  var store = choice ? { mw_cookies: choice } : {};
+  var sandbox = {
+    localStorage: { getItem: function (k) { return k in store ? store[k] : null; }, setItem: function (k, v) { store[k] = String(v); } },
+    document: { createElement: function () { return {}; }, head: { appendChild: function (el) { appended.push(el.src); } } },
+    Date: Date
+  };
+  sandbox.window = sandbox;
+  vm.runInNewContext(a.replace(/^<script>/, '').replace(/<\/script>$/, ''), sandbox);
+  return { w: sandbox, appended: appended, store: store, events: function () { return JSON.parse(JSON.stringify(Array.prototype.slice.call(sandbox.dataLayer).map(function (x) { return Array.prototype.slice.call(x); }))); } };
+}
+function sent(run) { return run.events().filter(function (e) { return e[0] === 'event'; }); }
+
+var fresh = runAnalytics(null);
+assert.deepStrictEqual(fresh.appended.slice(), [], 'fresh visitor: Google tag not requested');
+assert.ok(!fresh.events().some(function (e) { return e[0] === 'config' || e[0] === 'js'; }), 'fresh visitor: no config queued');
+assert.strictEqual(fresh.w.mwTrack('calculate', { tool: 'take-home-pay', salary_band: '30k-50k' }), false, 'mwTrack is a no-op without consent');
+assert.deepStrictEqual(sent(fresh), [], 'nothing queued before consent, so nothing is flushed later');
+
+var declined = runAnalytics('declined');
+assert.deepStrictEqual(declined.appended.slice(), [], 'declined visitor: Google tag not requested');
+assert.strictEqual(declined.w.mwTrack('calculate', { tool: 'take-home-pay' }), false, 'declined visitor: mwTrack is a no-op');
+
+var accepted = runAnalytics('accepted');
+assert.deepStrictEqual(accepted.appended.slice(), ['https://www.googletagmanager.com/gtag/js?id=G-7GTLYCZMXN'], 'accepted visitor: Google tag requested once');
+var order = accepted.events().map(function (e) { return e[0] + (e[0] !== 'js' && typeof e[1] === 'string' ? ':' + e[1] : ''); });
+assert.deepStrictEqual(order.slice(0, 4), ['consent:default', 'consent:update', 'js', 'config:G-7GTLYCZMXN'], 'default denied, then granted, then config');
+accepted.w.mwLoadAnalytics();
+assert.strictEqual(accepted.appended.length, 1, 'the tag is never added twice');
+
+// mwTrack: no number and no free text can leave the page.
+accepted.w.mwTrack('calculate_everything', {
+  tool: 'stamp-duty',
+  property_price: 350000, income: '48250', annual_income: 48250.5, value: 12, children: 3,
+  habit: 'two flat whites a day', event_label: '2_children_61000', effective_rate: 31,
+  salary_band: 48250, income_band: 'about 48k', price_band: '250k-500k', winner: 'buy', eligible: true,
+  location: 'england', buyer_type: 'ftb<script>', nested: { income: 1 }, list: [1, 2]
+});
+assert.deepStrictEqual(sent(accepted), [['event', 'calculate_everything', { tool: 'stamp-duty', price_band: '250k-500k', location: 'england', winner: 'buy' }]], 'only approved bands and labels are sent');
+var allowed = accepted.w.MW_TRACK_PARAMS;
+Object.keys(allowed).forEach(function (k) {
+  allowed[k].forEach(function (v) {
+    assert.ok(typeof v === 'string' && !/^[\d.,\s£-]+$/.test(v), 'approved value ' + k + '=' + v + ' is a label, not a number');
+  });
+});
+assert.strictEqual(accepted.w.mwTrack('Bad Name 123', { tool: 'x' }), false, 'event names are fixed slugs');
+assert.strictEqual(accepted.w.mwTrack('calculate', { tool: '48250' }), true);
+assert.deepStrictEqual(sent(accepted)[1], ['event', 'calculate', {}], 'a numeric tool name is dropped');
+[0, 29999, 30000, 49999, 50000, 99999, 100000, 1e7].forEach(function (n) {
+  assert.ok(allowed.income_band.indexOf(accepted.w.mwBand.income(n)) !== -1, 'income band for ' + n);
+});
+[0, 249999, 250000, 499999, 500000, 999999, 1000000, 1e8].forEach(function (n) {
+  assert.ok(allowed.price_band.indexOf(accepted.w.mwBand.price(n)) !== -1, 'price band for ' + n);
+});
+
+// Withdrawing consent stops further events in the same page view.
+accepted.store.mw_cookies = 'declined';
+accepted.w.mwStopAnalytics();
+assert.strictEqual(accepted.w.mwTrack('calculate', { tool: 'stamp-duty' }), false, 'no events after Decline');
+assert.strictEqual(accepted.w['ga-disable-G-7GTLYCZMXN'], true, 'Google Analytics is switched off after Decline');
+
+// 3. The banner loads analytics only on Accept and links to the privacy page.
+var b = partials['cookie-banner'];
+assert.ok(b.indexOf('href="/privacy/"') !== -1, 'banner links to /privacy/');
+assert.strictEqual(b.split('mwLoadAnalytics()').length - 1, 1, 'analytics is loaded from the banner only in acceptCookies');
+assert.ok(/function acceptCookies\(\)\{[^}]*mwLoadAnalytics\(\)/.test(b), 'Accept loads analytics');
+assert.ok(/function declineCookies\(\)\{[^}]*mwStopAnalytics\(\)[^}]*mwClearAnalyticsCookies\(\)/.test(b), 'Decline stops analytics and clears its cookies');
+assert.ok(!/\bgtag\b/.test(b), 'the banner never calls gtag itself');
+
+// 4. A change to a partial reaches every page, and nothing else on the page moves.
+var edited = { analytics: partials.analytics + '\n<!-- TEST-EDIT -->', 'cookie-banner': partials['cookie-banner'] };
+pages.forEach(function (file) {
+  var html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  var next = gen.applyToHtml(html, edited, file);
+  assert.strictEqual(next.split('<!-- TEST-EDIT -->').length - 1, 1, file + ': edit reaches the page once');
+  assert.strictEqual(gen.outsideBlocks(next, edited), gen.outsideBlocks(html, partials), file + ': nothing outside the blocks changed');
+});
+
+// 5. The lint catches hand-written analytics, a second banner, and a missing partial.
+var sample = fs.readFileSync(path.join(ROOT, 'about/index.html'), 'utf8');
+function breaks(html) { return gen.lint(html, partials, 'sample').length > 0; }
+assert.ok(!breaks(sample), 'clean sample passes');
+assert.ok(breaks(sample.replace('</body>', "<script>gtag('config','G-7GTLYCZMXN',{storage:'none'});</script></body>")), 'hand-written config is caught');
+assert.ok(breaks(sample.replace('</body>', '<script async src="https://www.googletagmanager.com/gtag/js?id=G-X"></script></body>')), 'hand-written loader is caught');
+assert.ok(breaks(sample.replace('</body>', '<div id="cookieBanner"></div></body>')), 'hand-written banner is caught');
+assert.ok(breaks(sample.replace(gen.open('analytics'), '').replace(gen.close('analytics'), '')), 'missing partial is caught');
+assert.ok(breaks(sample.replace('</head>', '<script async src="https://js.stripe.com/v3/buy-button.js"></script></head>')), 'Stripe buy-button script is caught');
+assert.ok(breaks(sample.replace('</body>', "<script>gtag('event','calculate',{income:48250});</script></body>")), 'a direct gtag event is caught');
+assert.ok(!breaks(sample.replace('</body>', "<script>mwTrack('calculate',{tool:'about'});</script></body>")), 'mwTrack calls are allowed');
+
+console.log('partials: all checks passed on ' + pages.length + ' pages');

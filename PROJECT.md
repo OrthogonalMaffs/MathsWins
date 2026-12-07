@@ -36,7 +36,7 @@ MaffsGames (maffsgames.co.uk) is Jon's free schools site. Separate domain, repo,
 |---|---|
 | Hosting | GitHub Pages, repo OrthogonalMaffs/MathsWins, branch `main` |
 | DNS | IONOS |
-| Build step | No runtime build. scripts/ generates static course cards from pricing.js into index.html and academy/index.html; a GitHub Action fails any PR where the committed HTML differs from the generator's output. Single-file HTML pages; course modules may be separate `.js` files |
+| Build step | No runtime build. scripts/ generates static course cards from pricing.js into index.html and academy/index.html, and the analytics snippet and cookie banner from scripts/partials/ into every page; a GitHub Action fails any PR where the committed HTML differs from the generator's output or a page carries analytics or banner code of its own. Run `node scripts/build.js` after editing pricing.js or a partial. Single-file HTML pages; course modules may be separate `.js` files |
 | Fonts | DM Mono, Bebas Neue, Crimson Pro, Outfit (Google Fonts) |
 | Maths rendering | KaTeX 0.16.9 CDN where needed |
 | Payments | Stripe Payment Links (GBP) |
@@ -45,7 +45,7 @@ MaffsGames (maffsgames.co.uk) is Jon's free schools site. Separate domain, repo,
 | Backend | Cloudflare Worker `mathswins-restore` (auth, Stripe purchase lookup, upgrade credit, Stripe webhook). Reachable at api.mathswins.co.uk and mathswins-restore.jonfox78.workers.dev; `mw-auth.js` calls the workers.dev URL. Deployed by pasting `cloudflare-worker/worker.js` into the Cloudflare dashboard (not wrangler). Secrets: STRIPE_SECRET_KEY, HMAC_SECRET, GOOGLE_CLIENT_ID, RESEND_API_KEY, STRIPE_WEBHOOK_SECRET |
 | User data | Cloudflare KV `RESTORE_KV` (`purchases:<email>` cache, 1h; `upgrade-credit:<email>`); session JWT and `mw_access_*` / `mw_premium` flags in localStorage |
 | Stripe webhook | Event destination `mathswins-purchase-cache` → https://api.mathswins.co.uk/stripe/webhook; snapshot payloads; events `checkout.session.completed`, `charge.refunded`; clears the buyer's cache keys |
-| Analytics | GA4 `G-7GTLYCZMXN`, consent mode (default denied) with a cookie banner |
+| Analytics | GA4 `G-7GTLYCZMXN`, consent mode (default denied) with a cookie banner; one generated snippet and banner on every page (`scripts/partials/`). Google's tag is loaded only after Accept (nothing is requested from Google before, or after Decline). Pages send events only through `mwTrack()`, which passes approved bands and labels and never raw figures. Described at `/privacy/` |
 
 Retired GA4 IDs, never use: G-CLNF7GSB28, G-57E4YC6454, G-WEGLD3L2VQ, G-28ZYY6MXKP.
 
@@ -101,7 +101,7 @@ To change a price: **any new Stripe price must be added to `PRICE_MAP` in `worke
 
 **Learn articles (7):** How to Calculate Poker Odds, How to Calculate Pot Odds, Is Card Counting Illegal in the UK?, Overround Explained, Salary Sacrifice Explained, What Is Impermanent Loss?, Why Your Pay Rise Is Making You Poorer.
 
-**Sitemap:** 67 URLs.
+**Sitemap:** 68 URLs.
 
 ---
 
@@ -162,7 +162,7 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 1. **Tier enforcement (decided: enforce; committed to a customer "this week", 6 Dec 2026).** Any tier currently unlocks the whole course because pages check that an `mw_access_<slug>` flag exists, not its tier (the Worker returns the correct tier). Tier ranges move into `pricing.js` and drive both copy and unlocking via a shared `mwAuth.canOpen(slug, module)` (`mwAuth.hasAccess(slug)` = full access); flags are reconciled with the Worker's list on every load (stale values such as `"granted"` from the old `?session_id=` handler count as no access). **Decided 7 Dec 2026: ladder** — each tier opens every module up to its top module (Module 1 always free); the `unlocks` table lives in `pricing.js`. Purchase flags count only for a signed-in user. Later: "pay the difference" upgrades between tiers. The one Sports Betting Basic buyer was emailed a free Master upgrade (single-use 100%-off code) on 6 Dec. Paid content also ships in public HTML in a public repo; browser-side gating only stops casual sharing (accepted for now).
 2. **Annual Premium never expires.** It's a yearly subscription, but the Worker treats any Premium purchase as permanent; cancellation or non-renewal isn't checked. No Annual buyers yet.
 3. **Refunds don't revoke access.** The webhook clears the cache on `charge.refunded`, but `lookupPurchases` still grants the course. Decision for Jon: should a refund remove access?
-4. **Analytics claim contradicts reality.** The homepage says "Cookieless analytics", but the site runs a consent banner and GA4 sets cookies once accepted. Either drop the claim or return to cookieless (`storage: 'none'`, no banner). Decision for Jon.
+4. **Analytics claim contradicted reality (resolved 7 Dec 2026).** "Cookieless analytics" claims removed; every page now has the same consent-first GA4 snippet and banner, generated from `scripts/partials/`; `/privacy/` describes the cookies. Analytics loads only after Accept, and the 11 calculators send bands and labels only, through `mwTrack()`.
 5. **Compliance gaps.** Poker School lacks the helpline and GamCare; Roulette lacks GamCare. Notices are hand-written per page, so a shared component is the likely fix. Decide whether Trading and Options carry a general capital-at-risk line.
 6. **Stripe settings (Jon):** set each Payment Link's after-payment redirect back to its course page with `?session_id={CHECKOUT_SESSION_ID}`; deactivate test links (Lottery `…0K`, Slots `…0N`, and the Sports Betting gift link `…0M` once redeemed) and the test promotion codes; check whether any minimum charge is set on upgrade-credit coupons.
 7. **Existing buyers:** ask the Lifetime buyer and the £17.99 Sports Betting buyer to sign in once, so their access is confirmed through the Worker rather than an old browser flag.

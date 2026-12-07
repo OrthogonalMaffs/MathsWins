@@ -43,11 +43,12 @@
 - **Upgrade Credit System** — server-side spend calculation, Stripe coupon generation, auto-applied promo codes
 - **Access restoration** via email magic link (`/restore/`) or automatic on Google login
 - **Cloudflare Worker** (`mathswins-restore`) — auth, restore, upgrade credit endpoints (deployed via dashboard)
-- **Cookie consent banner** on all pages — GA4 with consent mode (defaults denied, upgrades to granted on accept)
+- **Cookie consent banner** on all pages — GA4 loads only after Accept; snippet and banner generated from `scripts/partials/`
+- **Privacy Notice** (`/privacy/`) — indexable, in the sitemap, linked from the banner and footers
 - **About page** (`/about/`) — four pillars, MaffsGames credibility line
 - **Learn hub** (`/learn/`) — educational articles with CollectionPage schema
 - **7 Learn articles** (see the Learn section of the directory tree)
-- **Full SEO** on all pages (sitemap: 67 URLs) — title, description, canonical, OG tags, twitter:card, FAQ schema on tools, WebApplication schema on tools
+- **Full SEO** on all pages (sitemap: 68 URLs) — title, description, canonical, OG tags, twitter:card, FAQ schema on tools, WebApplication schema on tools
 - **SEO fix (28 March 2026):** homepage cards converted from onclick divs to `<a>` tags (40 cards)
 
 ### Not Yet Built / In Progress
@@ -110,6 +111,7 @@ learn/
   what-is-impermanent-loss/index.html      # Impermanent loss article
   why-your-pay-rise-is-making-you-poorer/index.html  # Fiscal drag article
 terms/index.html                    # Terms of Use (noindex, 16 sections, UK law)
+privacy/index.html                  # Privacy Notice (cookies and analytics, indexable)
 tools/                              # 28 free calculators (see Tools section below)
   index.html                        # Tools hub with filter pills
   student-loan/index.html
@@ -144,7 +146,12 @@ assets/
   og-image.png                      # 1200x630 OG image for social sharing
   pricing.js                        # Single source for prices and course data
 scripts/
-  build-course-cards.js             # Generates the course cards in index.html and academy/index.html from pricing.js (--check for CI)
+  build.js                          # Runs every generator (--check for CI). Run after editing pricing.js or a partial
+  build-course-cards.js             # Generates the course cards in index.html and academy/index.html from pricing.js
+  build-partials.js                 # Writes scripts/partials/*.html into every page between gen: markers; lints for stray analytics/banner code
+  partials/analytics.html           # The one GA4 snippet: loads Google's tag only after consent; defines mwTrack()
+  partials/cookie-banner.html       # The one cookie banner
+  test-partials.js                  # Checks the partials and the lint
   test-course-cards.js              # Proves a pricing.js change reaches both pages
-.github/workflows/course-cards.yml  # Fails a PR whose committed cards differ from the generator's output
+.github/workflows/generated-html.yml  # Fails a PR whose pages differ from the generators' output or carry their own analytics/banner code
 ```

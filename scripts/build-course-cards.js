@@ -9,7 +9,8 @@
  *   node scripts/build-course-cards.js           rewrite the pages
  *   node scripts/build-course-cards.js --check   exit 1 if a page is out of date
  *
- * The --check form runs in .github/workflows/course-cards.yml on every PR.
+ * scripts/build.js runs this with the other generators; its --check form
+ * runs in .github/workflows/generated-html.yml on every PR.
  */
 'use strict';
 var fs = require('fs');

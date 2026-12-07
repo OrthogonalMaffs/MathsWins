@@ -5,7 +5,7 @@
  *   or <slug>.<tier> (one tier's price, e.g. "poker.pro").
  * - The course cards on index.html and academy/index.html are generated from
  *   `courses` by scripts/build-course-cards.js. After changing a course here,
- *   run that script and commit the pages (a GitHub Action checks they match).
+ *   run `node scripts/build.js` and commit the pages (a GitHub Action checks they match).
  * - auth/mw-auth.js reads annual/lifetime from window.MW_PRICES.
  * - `unlocks` is the access ladder for a tiered course: tier -> the highest
  *   module that tier opens (it opens every module from 1 up to that number).
