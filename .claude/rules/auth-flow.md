@@ -44,7 +44,7 @@
 7. After Stripe purchase: on a `?session_id=` return, `mw-auth.js` strips it from the URL; signed in, it calls `refreshPurchases()` (flags from the Worker's verified data) and reloads; signed out, it shows a "Payment received, sign in" notice. The URL never sets an access flag.
 
 ## SEO (Updated 28 March 2026)
-- Sitemap: 67 URLs (`sitemap.xml`)
+- Sitemap: 68 URLs (`sitemap.xml`)
 - All pages have: title, meta description, canonical, OG tags, twitter:card
 - All 28 tools have: FAQPage schema, WebApplication schema
 - Learn hub and articles indexed and in sitemap (previously /learn/ was noindex, fixed 28 March)
@@ -54,7 +54,7 @@
 - 12 tools have GOV.UK links for direct entitlement/application access
 
 ## Analytics (Updated 23 March 2026)
-GA4 (`G-7GTLYCZMXN`) with **cookie consent banner** on all pages — **separate property from maffsgames.co.uk** (zero crossover). Consent mode defaults to denied; upgrades to granted when user accepts. Cookie consent persisted in localStorage (`mw_cookies`). Collects full session data when accepted, modelled data when declined.
+GA4 (`G-7GTLYCZMXN`) with **cookie consent banner** on all pages, both generated from `scripts/partials/` (never hand-written per page) — **separate property from maffsgames.co.uk** (zero crossover). Consent mode defaults to denied; upgrades to granted when user accepts. Cookie consent persisted in localStorage (`mw_cookies`). Collects full session data when accepted, modelled data when declined.
 
 ## Relationship to Other Projects
 - **maffsgames.co.uk** — sister site, schools-only. No content shared with MaffsGames; only link is the About credibility line. Different repo, different branding, different audience. Zero crossover in branding or contact details.

@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Notice | MathsWins</title>
     <meta name="description" content="How MathsWins collects, uses, and protects your data. Clear, honest, no legalese.">
-    <meta name="robots" content="noindex">
     <link rel="canonical" href="https://mathswins.co.uk/privacy/">
     <meta property="og:title" content="Privacy Notice | MathsWins">
     <meta property="og:description" content="How MathsWins collects, uses, and protects your data.">
@@ -176,6 +175,10 @@
             .data-table th, .data-table td { padding: 0.5rem; }
         }
     </style>
+<!-- gen:analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GTLYCZMXN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('config','G-7GTLYCZMXN',{send_page_view:true,anonymize_ip:true});</script>
+<!-- /gen:analytics -->
 </head>
 <body>
 
@@ -192,7 +195,7 @@
 <div class="container">
 
     <h1>Privacy Notice</h1>
-    <p class="last-updated">Last updated: March 2026</p>
+    <p class="last-updated">Last updated: 7 December 2026</p>
     <!-- JON: Update this date whenever the notice changes -->
 
     <p>MathsWins is a mathematical education platform. This notice explains what data we collect, why, and what we do with it. No legalese, no hiding behind walls of text.</p>
@@ -221,9 +224,9 @@
                 <td>Cloudflare KV</td>
             </tr>
             <tr>
-                <td>Analytics (pages visited, traffic source, device type, region)</td>
+                <td>Analytics (pages viewed, traffic source, device and browser type, approximate location)</td>
                 <td>To understand which content is useful</td>
-                <td>Google Analytics (cookieless)</td>
+                <td>Google Analytics 4 (cookies only if you accept)</td>
             </tr>
         </tbody>
     </table>
@@ -233,23 +236,65 @@
     <ul>
         <li>Passwords — Google handles your authentication, not us</li>
         <li>Payment card details — Stripe processes all payments; we never see your card number</li>
-        <li>Tracking cookies — our analytics run in cookieless mode, setting zero cookies on your device</li>
+        <li>Advertising or cross-site tracking cookies — there are no adverts and no advertising pixels on MathsWins</li>
         <li>Browsing history outside this site</li>
     </ul>
 
-    <h2>Cookies</h2>
+    <h2 id="cookies">Cookies and Analytics</h2>
 
-    <p>We use one cookie: a session cookie set when you sign in with Google. This is a strictly necessary functional cookie (it keeps you logged in) and does not require consent under UK PECR. It expires after 90 days, or 365 days if you hold a lifetime subscription.</p>
+    <p>We use Google Analytics 4 to see which pages and tools are used. It sets cookies only if you choose <strong>Accept</strong> on the cookie banner.</p>
 
-    <p>We do not use advertising cookies, tracking cookies, or third-party cookies. No cookie banner is needed because there's nothing to consent to.</p>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Set by</th>
+                <th>What it does</th>
+                <th>How long it lasts</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>_ga</code></td>
+                <td>Google Analytics, only after you accept</td>
+                <td>Tells one visitor's browser from another's</td>
+                <td>2 years</td>
+            </tr>
+            <tr>
+                <td><code>_ga_*</code></td>
+                <td>Google Analytics, only after you accept</td>
+                <td>Keeps the pages of one visit together</td>
+                <td>2 years</td>
+            </tr>
+            <tr>
+                <td><code>g_state</code></td>
+                <td>Google sign-in</td>
+                <td>Remembers the state of the sign-in prompt, such as whether you closed it. Functional, not used for analytics</td>
+                <td>About 6 months</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p><strong>If you accept,</strong> Google Analytics records the pages you view, your device and browser type, your approximate location (country and region, worked out from your IP address) and how you reached the site, such as a search engine or a link. On some calculators it also records that a calculation was run, with the figures entered or the result (for example a salary band or a property price). None of this is linked to your name or email address.</p>
+
+    <p><strong>If you decline, or have not chosen yet,</strong> no analytics cookies are set or read. Google's tag still sends Google a cookie-free signal that a page was viewed, with no identifier that follows you from page to page, so that visits can be counted in aggregate.</p>
+
+    <p><strong>Changing your mind.</strong> You can withdraw consent at any time: <a href="#cookies" onclick="mwCookieSettings();return false;">change your cookie choice</a> and select Decline. That stops analytics cookies being used and deletes the <code>_ga</code> cookies from this browser. Clearing this site's cookies and site data in your browser settings has the same effect and brings the banner back.</p>
+
+    <p><strong>Strictly necessary storage.</strong> When you sign in with Google, we keep your sign-in session in your browser's local storage, not in a cookie: a session token valid for 30 days, your name, email address and profile picture, and which courses you own. It keeps you signed in and unlocks what you have bought, and it is removed when you sign out. Your cookie choice is stored the same way. These do not require consent under UK PECR.</p>
+
+    <p><strong>Stripe.</strong> Payments happen on Stripe's own checkout pages, where Stripe sets its own cookies to run the checkout and prevent fraud. Stripe does not set cookies on mathswins.co.uk. See <a href="https://stripe.com/gb/privacy" target="_blank" rel="noopener">Stripe's privacy policy</a>.</p>
+
+    <p>We do not use advertising cookies or advertising pixels.</p>
 
     <h2>Lawful Basis</h2>
 
-    <p>Under UK GDPR, we process your data on two bases:</p>
+    <p>Under UK GDPR, we process your data on three bases:</p>
 
     <ul>
         <li><strong>Contract</strong> — your email and purchase history are necessary to deliver the courses you've paid for and restore access across devices</li>
-        <li><strong>Legitimate interests</strong> — cookieless analytics help us understand which tools and courses are useful, so we can build better ones</li>
+        <li><strong>Consent</strong> — analytics cookies are set only if you accept them, and you can withdraw that consent at any time (see <a href="#cookies">Cookies and Analytics</a>)</li>
+        <li><strong>Legitimate interests</strong> — cookie-free, aggregate page counts help us understand which tools and courses are useful, so we can build better ones</li>
     </ul>
 
     <h2>How Long We Keep It</h2>
@@ -320,21 +365,24 @@
 </div>
 
 <footer class="footer">
-    &copy; 2026 MathsWins. All rights reserved.
+    &copy; 2026 MathsWins. All rights reserved. &middot; <a href="/terms/">Terms of Use</a>
 </footer>
 
-<!-- GA4 — CC: Replace CURRENT_LIVE_ID with the actual measurement ID from the live site -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=CURRENT_LIVE_ID"></script>
-<script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'CURRENT_LIVE_ID', {
-        send_page_view: true,
-        storage: 'none',
-        anonymize_ip: true
-    });
-</script>
 
+
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
+<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');gtag('consent','update',{analytics_storage:'granted'});document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');gtag('consent','update',{analytics_storage:'denied'});mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){var c=localStorage.getItem('mw_cookies');if(c==='accepted'){gtag('consent','update',{analytics_storage:'granted'});}else if(!c){document.getElementById('cookieConsent').style.display='flex';}})();
+</script>
+<!-- /gen:cookie-banner -->
 </body>
 </html>

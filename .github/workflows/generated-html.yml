@@ -1,0 +1,29 @@
+name: Generated HTML
+
+# Fails when any page differs from what the generators in scripts/ produce
+# (course cards from assets/pricing.js; analytics snippet and cookie banner
+# from scripts/partials/), or when a page carries analytics or cookie-banner
+# code outside the generated blocks.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Committed pages match the generators
+        run: node scripts/build.js --check
+      - name: Course card test
+        run: node scripts/test-course-cards.js
+      - name: Partials test
+        run: node scripts/test-partials.js
