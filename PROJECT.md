@@ -36,7 +36,7 @@ MaffsGames (maffsgames.co.uk) is Jon's free schools site. Separate domain, repo,
 |---|---|
 | Hosting | GitHub Pages, repo OrthogonalMaffs/MathsWins, branch `main` |
 | DNS | IONOS |
-| Build step | No runtime build. scripts/ generates static course cards from pricing.js into index.html and academy/index.html, and the analytics snippet and cookie banner from scripts/partials/ into every page; a GitHub Action fails any PR where the committed HTML differs from the generator's output or a page carries analytics or banner code of its own. Run `node scripts/build.js` after editing pricing.js or a partial. Single-file HTML pages; course modules may be separate `.js` files |
+| Build step | No runtime build. scripts/ generates static course cards from pricing.js into index.html and academy/index.html, and the analytics snippet and cookie banner from scripts/partials/ into every page; a GitHub Action ("Tests and generated HTML") fails any PR where the committed HTML differs from the generator's output, a page carries analytics or banner code of its own, or any test file in `cloudflare-worker/` or `scripts/` fails (tests take course data from pricing.js; they hold none of their own). Run `node scripts/build.js` after editing pricing.js or a partial. Single-file HTML pages; course modules may be separate `.js` files |
 | Fonts | DM Mono, Bebas Neue, Crimson Pro, Outfit (plus Inter on six games), self-hosted in `/assets/fonts/` |
 | Maths rendering | KaTeX 0.16.9, self-hosted in `/assets/katex/0.16.9/`, where needed |
 | Payments | Stripe Payment Links (GBP) |
@@ -174,7 +174,7 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 
 ## Roadmap (agreed 7 Dec 2026)
 
-**Now, in order:** (1) static course cards on homepage and hub generated from `pricing.js` by a general marker-based generator + GitHub Action drift check; (2) Poker Module 21 — Bluffing in Practice (semi-bluff EV, bluff selection, multiway, beating the all-in bully), Pro tier; (3) shared gambling-notice component (fixes Poker/Roulette gaps); (4) Slots stake-limit and Sports Betting duty content; (5) Horse Racing Maths course, then Premium Bonds (free).
+**Now, in order:** (1) Poker Module 21 — Bluffing in Practice (semi-bluff EV, bluff selection, multiway, beating the all-in bully), Pro tier; (2) shared gambling-notice component (fixes Poker/Roulette gaps); (3) Slots stake-limit and Sports Betting duty content; (4) Horse Racing Maths course, then Premium Bonds (free).
 
 **Done 7 Dec 2026:** static course cards (PR #2), consent-first analytics + accurate privacy notice (PR #3). Self-hosted fonts and KaTeX (PR #4).
 

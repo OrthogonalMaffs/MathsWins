@@ -156,5 +156,5 @@ scripts/
   partials/cookie-banner.html       # The one cookie banner
   test-partials.js                  # Checks the partials and the lint
   test-course-cards.js              # Proves a pricing.js change reaches both pages
-.github/workflows/generated-html.yml  # Fails a PR whose pages differ from the generators' output or carry their own analytics/banner code
+.github/workflows/generated-html.yml  # "Tests and generated HTML": fails a PR if any test file in cloudflare-worker/ or scripts/ fails, or pages differ from the generators' output or carry their own analytics/banner code
 ```

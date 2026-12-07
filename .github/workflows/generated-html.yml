@@ -1,9 +1,13 @@
-name: Generated HTML
+name: Tests and generated HTML
 
-# Fails when any page differs from what the generators in scripts/ produce
-# (course cards from assets/pricing.js; analytics snippet and cookie banner
-# from scripts/partials/), or when a page carries analytics or cookie-banner
-# code outside the generated blocks.
+# Fails when:
+#  - any test file in cloudflare-worker/ or scripts/ fails (every test-* file
+#    there is run; a new one is picked up without editing this workflow);
+#  - any page differs from what the generators in scripts/ produce (course
+#    cards from assets/pricing.js; fonts, analytics snippet and cookie banner
+#    from scripts/partials/), or a page carries analytics or cookie-banner
+#    code outside the generated blocks.
+# The tests need no network, secrets or dependencies.
 
 on:
   pull_request:
@@ -23,7 +27,28 @@ jobs:
           node-version: 22
       - name: Committed pages match the generators
         run: node scripts/build.js --check
-      - name: Course card test
-        run: node scripts/test-course-cards.js
-      - name: Partials test
-        run: node scripts/test-partials.js
+      - name: Every test file in cloudflare-worker/ and scripts/
+        if: always()
+        run: |
+          shopt -s nullglob
+          files=(cloudflare-worker/test-*.mjs scripts/test-*.js)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "::error::No test files found"
+            exit 1
+          fi
+          failed=()
+          for f in "${files[@]}"; do
+            echo "::group::node $f"
+            if node "$f"; then
+              echo "PASS $f"
+            else
+              failed+=("$f")
+              echo "::error file=$f::Test failed: $f"
+            fi
+            echo "::endgroup::"
+          done
+          echo "${#files[@]} test files run, ${#failed[@]} failed"
+          if [ "${#failed[@]}" -ne 0 ]; then
+            printf 'FAILED %s\n' "${failed[@]}"
+            exit 1
+          fi
