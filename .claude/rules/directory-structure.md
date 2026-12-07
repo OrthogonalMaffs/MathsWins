@@ -145,10 +145,13 @@ tools/                              # 28 free calculators (see Tools section bel
 assets/
   og-image.png                      # 1200x630 OG image for social sharing
   pricing.js                        # Single source for prices and course data
+  fonts/                            # Self-hosted woff2 files, fonts.css (@font-face rules) and OFL licences
+  katex/0.16.9/                     # Self-hosted KaTeX (css, js, fonts/, MIT LICENSE); used by academy/blackjack
 scripts/
   build.js                          # Runs every generator (--check for CI). Run after editing pricing.js or a partial
   build-course-cards.js             # Generates the course cards in index.html and academy/index.html from pricing.js
   build-partials.js                 # Writes scripts/partials/*.html into every page between gen: markers; lints for stray analytics/banner code
+  partials/fonts.html               # The one font set-up: two preloads and the /assets/fonts/fonts.css link
   partials/analytics.html           # The one GA4 snippet: loads Google's tag only after consent; defines mwTrack()
   partials/cookie-banner.html       # The one cookie banner
   test-partials.js                  # Checks the partials and the lint

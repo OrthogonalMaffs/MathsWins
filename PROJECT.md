@@ -37,8 +37,8 @@ MaffsGames (maffsgames.co.uk) is Jon's free schools site. Separate domain, repo,
 | Hosting | GitHub Pages, repo OrthogonalMaffs/MathsWins, branch `main` |
 | DNS | IONOS |
 | Build step | No runtime build. scripts/ generates static course cards from pricing.js into index.html and academy/index.html, and the analytics snippet and cookie banner from scripts/partials/ into every page; a GitHub Action fails any PR where the committed HTML differs from the generator's output or a page carries analytics or banner code of its own. Run `node scripts/build.js` after editing pricing.js or a partial. Single-file HTML pages; course modules may be separate `.js` files |
-| Fonts | DM Mono, Bebas Neue, Crimson Pro, Outfit (Google Fonts) |
-| Maths rendering | KaTeX 0.16.9 CDN where needed |
+| Fonts | DM Mono, Bebas Neue, Crimson Pro, Outfit (plus Inter on six games), self-hosted in `/assets/fonts/` |
+| Maths rendering | KaTeX 0.16.9, self-hosted in `/assets/katex/0.16.9/`, where needed |
 | Payments | Stripe Payment Links (GBP) |
 | Prices | `/assets/pricing.js`: single source for every displayed price, the homepage course cards and the course count |
 | Auth | Google Identity Services sign-in; magic-link restore at `/restore/` as fallback |

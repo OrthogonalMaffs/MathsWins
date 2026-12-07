@@ -61,7 +61,7 @@ GA4 (`G-7GTLYCZMXN`) with **cookie consent banner** on all pages, both generated
 
 ## Tech Stack
 - Single-file HTML games and courses (no runtime build, no framework); course cards generated from `pricing.js` by `scripts/build-course-cards.js`
-- KaTeX CDN for math rendering where needed
+- KaTeX 0.16.9 (self-hosted, `/assets/katex/0.16.9/`) for math rendering where needed; fonts self-hosted in `/assets/fonts/`
 - GitHub Pages for hosting
 - Stripe for card payments (Phase 1 live — Payment Links + localStorage)
 - Cloudflare Workers + KV for auth and access restoration
