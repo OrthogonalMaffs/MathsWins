@@ -95,4 +95,3 @@ for (const c of P.courses) {
 }
 
 console.log(`OK: ${TABLE.length} price IDs map as contracted; unknown ID returns null with a warning; ${compared} amounts match pricing.js.`);
-throw new Error('DELIBERATE FAILURE: proving the Action fails when a test fails; reverted in the next commit');
