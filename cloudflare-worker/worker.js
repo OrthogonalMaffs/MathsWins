@@ -292,7 +292,6 @@ async function stripePost(path, params, apiKey) {
 async function lookupPurchases(email, stripeKey) {
   const products = new Map(); // key → value (higher tier wins)
   let isPremium = false;
-  let isAllAccess = false;
   let totalSpendPence = 0; // Track total spend for upgrade credit
   const tierRank = { basic: 1, advanced: 2, master: 3, pro: 4 };
 
@@ -319,10 +318,6 @@ async function lookupPurchases(email, stripeKey) {
       if (mapped.premium) {
         isPremium = true;
         hasPremiumInSession = true;
-        continue;
-      }
-      if (mapped.allAccess) {
-        isAllAccess = true;
         continue;
       }
 
@@ -423,28 +418,22 @@ async function lookupPurchases(email, stripeKey) {
     }
   }
 
-  return { products, isPremium, isAllAccess, totalSpendPence };
+  return { products, isPremium, totalSpendPence };
 }
 
 /**
  * Build the final product list to embed in the token.
- * Premium and All Access set ALL course keys.
+ * Premium sets ALL course keys.
  */
 function buildProductList(purchaseResult) {
-  const { products, isPremium, isAllAccess } = purchaseResult;
+  const { products, isPremium } = purchaseResult;
   const result = [];
 
   if (isPremium) {
     result.push({ key: 'mw_premium', value: 'true' });
-  }
-
-  if (isPremium || isAllAccess) {
     // Unlock everything
-    if (isAllAccess) {
-      result.push({ key: 'mw_access_all', value: 'true' });
-    }
     for (const courseKey of ALL_COURSE_KEYS) {
-      // For premium/all-access, use the highest tier the user actually bought
+      // For premium, use the highest tier the user actually bought
       // (if they bought a specific tier), otherwise default to "true"
       const existing = products.get(courseKey);
       result.push({ key: courseKey, value: existing || 'true' });

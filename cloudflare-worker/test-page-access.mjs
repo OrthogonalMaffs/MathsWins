@@ -177,12 +177,20 @@ async function account(storage, responder = DOWN) {
 
   // Signed in: labels match the stored tiers; everything else is "available".
   const r = await account({ ...SIGNED_IN, mw_access_poker: 'advanced', mw_access_lottery: 'true', mw_access_blackjack: 'granted', mw_access_all: 'true' });
-  assert.equal(Object.keys(r.rows).length, 11, 'one row per course in pricing.js');
+  // Expected rows, prices and accents are read from pricing.js, not typed in here.
+  const MP = r.sandbox.MW_PRICES;
+  assert.deepEqual(Object.keys(r.rows).sort(), Array.from(MP.courses, (c) => c.slug).sort(), 'one row per course in pricing.js');
   assert.deepEqual(r.rows.poker, { name: 'Poker School', tier: 'Advanced', owned: true });
   assert.deepEqual(r.rows.lottery, { name: 'Lottery Maths', tier: 'Full Access', owned: true });
   assert.equal(r.rows.blackjack.owned, false, '"granted" is not a tier');
-  assert.equal(r.rows.blackjack.tier, 'Module 1 free · From £6.99');
-  assert.equal(r.rows.slots.tier, 'Module 1 free · £1.99');
+  assert.equal(r.rows.blackjack.tier, `Module 1 free · ${MP.label('blackjack')}`);
+  assert.equal(r.rows.slots.tier, `Module 1 free · ${MP.label('slots')}`);
+  assert.match(MP.label('blackjack'), /^From £\d+\.\d\d$/, 'a tiered course shows its entry price');
+  assert.match(MP.label('slots'), /^£\d+\.\d\d$/, 'a single-tier course shows its price');
+  // Each row's accent is the course's accent in pricing.js (no list of its own).
+  for (const c of MP.courses) {
+    assert.ok(r.html.includes(`<div class="course-row" style="border-left:3px solid ${c.accent}"><a href="/academy/${c.slug}/">`), `${c.slug}: accent from pricing.js`);
+  }
   assert.equal(r.rows.slots.name, 'Slots: The Ugly Truth');
   assert.equal(Object.values(r.rows).filter((x) => x.owned).length, 2);
   assert.ok(r.html.includes('YOUR COURSES (2)'));
