@@ -19,8 +19,7 @@ const CRYPTO_MODULE_3 = {
 
       <h3>Leverage Fundamentals</h3>
 
-      <div class="mb">
-Position = Margin × Leverage
+      <div class="mb">Position = Margin × Leverage
 
 £1,000 margin at 10× leverage = £10,000 position.
 You control £10,000 of BTC with £1,000 of your money.
@@ -37,13 +36,11 @@ If BTC falls 5%:
 If BTC falls 10%:
   Position loss: £10,000 × 10% = £1,000
   Your margin is gone. £1,000 / £1,000 = -100%.
-  LIQUIDATION. Position forcibly closed. Margin = zero.
-      </div>
+  LIQUIDATION. Position forcibly closed. Margin = zero.</div>
 
       <h3>Liquidation Price — The Exact Formula</h3>
 
-      <div class="mb">
-Long position:
+      <div class="mb">Long position:
   Liquidation price = Entry × (1 - 1/Leverage + maintenance_margin)
 
   At 10× leverage (maintenance margin ~0.5%):
@@ -67,8 +64,7 @@ Short position:
 Summary — distance to liquidation:
   2×:   ~49%     5×:   ~19%
   10×:  ~9.5%    20×:  ~4.5%
-  50×:  ~1.5%    100×: ~0.5%
-      </div>
+  50×:  ~1.5%    100×: ~0.5%</div>
 
       <div class="pln">
         At 10× leverage, a 9.5% move against you is total loss. At 50× leverage, a 1.5% move wipes you out. BTC regularly moves 5% in a day. ETH regularly moves 8%. At 20× leverage on ETH, a single average-volatility day can liquidate you. The formula is simple. The consequences are absolute.
@@ -76,8 +72,7 @@ Summary — distance to liquidation:
 
       <h3>Probability of Liquidation</h3>
 
-      <div class="mb">
-Given BTC daily σ ≈ 3.5%, what's the probability of
+      <div class="mb">Given BTC daily σ ≈ 3.5%, what's the probability of
 reaching liquidation price within N days?
 
 Using a simplified random walk model:
@@ -113,8 +108,7 @@ At 100× (liquidation at -0.5%):
 These are mathematical facts, not opinions. The random walk
 model slightly underestimates risk because it ignores
 fat tails and volatility clustering — the real probabilities
-are WORSE than these numbers.
-      </div>
+are WORSE than these numbers.</div>
 
       <div class="dg">
         20× leverage on BTC gives you a 62% chance of being liquidated within 30 days. Not a 62% chance of losing money — a 62% chance of losing ALL your margin. And this assumes normal distribution; with fat tails, the actual probability is higher. If you wouldn't flip a coin for your entire position, you shouldn't use 20× leverage in crypto.
@@ -122,8 +116,7 @@ are WORSE than these numbers.
 
       <h3>How Exchanges Profit From Your Liquidation</h3>
 
-      <div class="mb">
-When you get liquidated, the exchange doesn't just close
+      <div class="mb">When you get liquidated, the exchange doesn't just close
 your position at zero. They close it at a profit.
 
 Liquidation fee: typically 0.5-1.5% of position value
@@ -154,13 +147,11 @@ Example — 10× long BTC at $60,000, $1,000 margin:
   that your liquidation creates.
 
   Liquidation is not a neutral event. It's a revenue line
-  for the exchange.
-      </div>
+  for the exchange.</div>
 
       <h3>Funding Costs — The Silent Drain</h3>
 
-      <div class="mb">
-Holding a leveraged position costs money even when the
+      <div class="mb">Holding a leveraged position costs money even when the
 price doesn't move.
 
 Funding rate (perpetual swaps):
@@ -183,13 +174,11 @@ Funding rate (perpetual swaps):
   Funding rates are the invisible tax on leveraged positions.
   Most traders never calculate the annualised cost.
   They hold a leveraged long for weeks and wonder why
-  they're losing money despite the price going sideways.
-      </div>
+  they're losing money despite the price going sideways.</div>
 
       <h3>Cross Margin vs Isolated Margin</h3>
 
-      <div class="mb">
-Isolated margin: only the margin for THIS position is at risk.
+      <div class="mb">Isolated margin: only the margin for THIS position is at risk.
   Liquidation affects this trade only.
   Your other funds are safe.
   Downside: tighter liquidation price.
@@ -205,8 +194,7 @@ Example — $10,000 account, 10× long $5,000:
 
   Cross margin feels safer (wider liq distance).
   But the maximum loss is 20× larger.
-  You're protecting one trade by risking everything else.
-      </div>
+  You're protecting one trade by risking everything else.</div>
 
       <div class="pt" style="border-left-color:#f97316; background:rgba(249,115,22,0.08);">
         The mathematically rational approach to leverage in crypto: (1) never use more than 3-5× on any position, (2) always use isolated margin, (3) calculate the annualised funding cost before opening, (4) know your liquidation price before you enter, (5) accept that even at 5× with isolated margin, you have a ~20% chance of liquidation within 30 days on BTC. If those numbers aren't acceptable, the position is too large or the leverage is too high.

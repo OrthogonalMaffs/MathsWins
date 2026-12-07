@@ -16,6 +16,7 @@
 <link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -192,13 +193,13 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <p><strong>Simple interest</strong> is calculated only on the original amount. £1,000 at 5% simple interest earns £50 every year, forever. After 10 years you have £1,500.</p>
     <p><strong>Compound interest</strong> is calculated on the original amount <em>plus all the interest already earned</em>. The interest earns interest. After 10 years at 5% compounded annually, you have £1,628.89 — not £1,500.</p>
 
-    <div class="mb">
-      Simple interest: A = P × (1 + r × t)<br>
-      £1,000 × (1 + 0.05 × 10) = <span class="result">£1,500.00</span><br><br>
-      Compound interest: A = P × (1 + r)^t<br>
-      £1,000 × (1.05)^10 = <span class="result">£1,628.89</span><br><br>
-      Difference: <span class="highlight">£128.89</span> — the interest earned on interest
-    </div>
+    <div class="mb">Simple interest: A = P × (1 + r × t)
+£1,000 × (1 + 0.05 × 10) = <span class="result">£1,500.00</span>
+
+Compound interest: A = P × (1 + r)^t
+£1,000 × (1.05)^10 = <span class="result">£1,628.89</span>
+
+Difference: <span class="highlight">£128.89</span> — the interest earned on interest</div>
 
     <div class="pln">
       That £128.89 difference is free money — it came from your interest earning its own interest. Over 10 years on £1,000 it's modest. Over 30 years on £100,000 it's transformative. Compounding rewards patience.
@@ -209,13 +210,11 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <h3>TIME IS THE MULTIPLIER</h3>
     <p>The power of compound interest isn't the rate — it's the time. Watch what happens to £1,000 at 5% over different periods:</p>
 
-    <div class="mb">
-      After 10 years: £1,000 × 1.05^10 = <span class="result">£1,629</span><br>
-      After 20 years: £1,000 × 1.05^20 = <span class="result">£2,653</span><br>
-      After 30 years: £1,000 × 1.05^30 = <span class="result">£4,322</span><br>
-      After 40 years: £1,000 × 1.05^40 = <span class="result">£7,040</span><br>
-      After 50 years: £1,000 × 1.05^50 = <span class="result">£11,467</span>
-    </div>
+    <div class="mb">After 10 years: £1,000 × 1.05^10 = <span class="result">£1,629</span>
+After 20 years: £1,000 × 1.05^20 = <span class="result">£2,653</span>
+After 30 years: £1,000 × 1.05^30 = <span class="result">£4,322</span>
+After 40 years: £1,000 × 1.05^40 = <span class="result">£7,040</span>
+After 50 years: £1,000 × 1.05^50 = <span class="result">£11,467</span></div>
 
     <div class="pln">
       Your money didn't grow by £200 per decade. It grew by £1,024 in decade one, £1,024 more in decade two, £1,669 in decade three, £2,718 in decade four, and £4,427 in decade five. The growth accelerates because each year there's more money earning interest. This is what exponential growth means — and it's why starting early matters so much.
@@ -274,19 +273,18 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <h3>WORKED EXAMPLE: £3,000 AT 21.9% APR</h3>
     <p>Minimum payment = max(2.5% of balance, £5). Let's trace the first few months and see how the interest eats into your payments.</p>
 
-    <div class="mb">
-      <span class="highlight">Month 1:</span><br>
-      Balance: £3,000.00<br>
-      Interest: £3,000 × (21.9% ÷ 12) = <span class="negative">£54.75</span><br>
-      Minimum payment: £3,000 × 2.5% = £75.00<br>
-      Principal paid: £75.00 − £54.75 = <span class="result">£20.25</span><br>
-      New balance: <span class="highlight">£2,979.75</span><br><br>
-      <span class="highlight">Month 2:</span><br>
-      Interest: £2,979.75 × 1.825% = <span class="negative">£54.38</span><br>
-      Minimum: £2,979.75 × 2.5% = £74.49<br>
-      Principal paid: <span class="result">£20.11</span><br>
-      New balance: <span class="highlight">£2,959.64</span>
-    </div>
+    <div class="mb"><span class="highlight">Month 1:</span>
+Balance: £3,000.00
+Interest: £3,000 × (21.9% ÷ 12) = <span class="negative">£54.75</span>
+Minimum payment: £3,000 × 2.5% = £75.00
+Principal paid: £75.00 − £54.75 = <span class="result">£20.25</span>
+New balance: <span class="highlight">£2,979.75</span>
+
+<span class="highlight">Month 2:</span>
+Interest: £2,979.75 × 1.825% = <span class="negative">£54.38</span>
+Minimum: £2,979.75 × 2.5% = £74.49
+Principal paid: <span class="result">£20.11</span>
+New balance: <span class="highlight">£2,959.64</span></div>
 
     <div class="pln">
       In the first month, you paid £75 but only £20.25 actually reduced your debt. The other £54.75 — nearly 73% of your payment — went straight to interest. And the minimum payment drops next month, so even less goes to the balance. This is why it takes 28 years.
@@ -297,13 +295,13 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <h3>FIXED PAYMENTS CHANGE EVERYTHING</h3>
     <p>If instead of paying the minimum (which shrinks), you fix your payment at £100/month:</p>
 
-    <div class="mb">
-      £3,000 at 21.9% APR:<br><br>
-      Minimum payments only: <span class="negative">28 years</span>, £4,800 interest, <span class="negative">£7,800 total</span><br>
-      Fixed £100/month:      <span class="result">3 years 2 months</span>, £815 interest, <span class="result">£3,815 total</span><br>
-      Fixed £150/month:      <span class="result">2 years</span>, £510 interest, <span class="result">£3,510 total</span><br><br>
-      Saving (£100 vs min):  <span class="result">25 years and £3,985</span>
-    </div>
+    <div class="mb">£3,000 at 21.9% APR:
+
+Minimum payments only: <span class="negative">28 years</span>, £4,800 interest, <span class="negative">£7,800 total</span>
+Fixed £100/month:      <span class="result">3 years 2 months</span>, £815 interest, <span class="result">£3,815 total</span>
+Fixed £150/month:      <span class="result">2 years</span>, £510 interest, <span class="result">£3,510 total</span>
+
+Saving (£100 vs min):  <span class="result">25 years and £3,985</span></div>
 
     <div class="pln">
       Paying £100 instead of the minimum saves you £3,985 and 25 years. That's the difference between being debt-free at 30 or still paying at 55. The maths is not subtle.
@@ -348,13 +346,13 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <p>APR (Annual Percentage Rate) is designed to be a standardised way to compare borrowing costs. It includes the interest rate plus any mandatory fees, expressed as a yearly figure.</p>
     <p>But here's what catches people: credit card interest compounds <em>monthly</em>, not annually. A 21.9% APR doesn't mean you pay 21.9% per year on your balance — it means you pay approximately 1.825% per month, and each month's interest is added to the balance before next month's interest is calculated.</p>
 
-    <div class="mb">
-      APR: <span class="highlight">21.9%</span><br>
-      Monthly rate: 21.9% ÷ 12 = <span class="highlight">1.825%</span><br><br>
-      Effective annual rate (with monthly compounding):<br>
-      (1 + 0.219/12)^12 − 1 = (1.01825)^12 − 1 = <span class="negative">24.2%</span><br><br>
-      The actual annual cost is <span class="negative">24.2%</span>, not 21.9%.
-    </div>
+    <div class="mb">APR: <span class="highlight">21.9%</span>
+Monthly rate: 21.9% ÷ 12 = <span class="highlight">1.825%</span>
+
+Effective annual rate (with monthly compounding):
+(1 + 0.219/12)^12 − 1 = (1.01825)^12 − 1 = <span class="negative">24.2%</span>
+
+The actual annual cost is <span class="negative">24.2%</span>, not 21.9%.</div>
 
     <div class="pln">
       A credit card advertising 21.9% APR actually costs you 24.2% per year because of monthly compounding. The APR understates the true cost. This is legal and standard — but it's worth understanding that the number on the tin isn't quite the number in your pocket.
@@ -372,13 +370,12 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
 
     <p>The most honest comparison is <strong>total cost of borrowing</strong> — the total amount you pay back minus the amount you borrowed. That number tells you exactly what the debt cost you in real money.</p>
 
-    <div class="mb">
-      £3,000 borrowed for 3 years:<br><br>
-      Credit card at 21.9% (min payments): total repaid ≈ <span class="negative">£7,800</span> → cost: <span class="negative">£4,800</span><br>
-      Credit card at 21.9% (£100/month):  total repaid ≈ <span class="negative">£3,815</span> → cost: <span class="negative">£815</span><br>
-      Personal loan at 6.9% APR (fixed):  total repaid ≈ <span class="negative">£3,327</span> → cost: <span class="negative">£327</span><br>
-      0% balance transfer (24 months):    total repaid ≈ <span class="result">£3,090</span> → cost: <span class="result">£90 fee</span>
-    </div>
+    <div class="mb">£3,000 borrowed for 3 years:
+
+Credit card at 21.9% (min payments): total repaid ≈ <span class="negative">£7,800</span> → cost: <span class="negative">£4,800</span>
+Credit card at 21.9% (£100/month):  total repaid ≈ <span class="negative">£3,815</span> → cost: <span class="negative">£815</span>
+Personal loan at 6.9% APR (fixed):  total repaid ≈ <span class="negative">£3,327</span> → cost: <span class="negative">£327</span>
+0% balance transfer (24 months):    total repaid ≈ <span class="result">£3,090</span> → cost: <span class="result">£90 fee</span></div>
 
     <div class="pln">
       Same £3,000, four different approaches, costs ranging from £90 to £4,800. The interest rate matters, but how you repay matters more. A 0% balance transfer with a small fee and disciplined fixed payments is the cheapest option by far.
@@ -397,14 +394,13 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <h3>THE FORMULA</h3>
     <p>The Rule of 72 is beautifully simple:</p>
 
-    <div class="mb">
-      Years to double ≈ 72 ÷ interest rate<br><br>
-      At 4%: 72 ÷ 4 = <span class="result">18 years</span> to double<br>
-      At 6%: 72 ÷ 6 = <span class="result">12 years</span> to double<br>
-      At 8%: 72 ÷ 8 = <span class="result">9 years</span> to double<br>
-      At 10%: 72 ÷ 10 = <span class="result">7.2 years</span> to double<br>
-      At 24%: 72 ÷ 24 = <span class="negative">3 years</span> to double
-    </div>
+    <div class="mb">Years to double ≈ 72 ÷ interest rate
+
+At 4%: 72 ÷ 4 = <span class="result">18 years</span> to double
+At 6%: 72 ÷ 6 = <span class="result">12 years</span> to double
+At 8%: 72 ÷ 8 = <span class="result">9 years</span> to double
+At 10%: 72 ÷ 10 = <span class="result">7.2 years</span> to double
+At 24%: 72 ÷ 24 = <span class="negative">3 years</span> to double</div>
 
     <div class="pln">
       At a 4% savings rate, your money doubles in about 18 years. At a 24% credit card rate, your debt doubles in about 3 years if you make no payments. Same maths, opposite direction.
@@ -415,13 +411,14 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <h3>WHY IT WORKS</h3>
     <p>The exact formula for doubling time is:</p>
 
-    <div class="mb">
-      t = ln(2) ÷ ln(1 + r)<br><br>
-      where ln is the natural logarithm and r is the rate as a decimal.<br><br>
-      At 6%: t = 0.6931 ÷ ln(1.06) = 0.6931 ÷ 0.0583 = <span class="result">11.90 years</span><br>
-      Rule of 72 estimate: 72 ÷ 6 = <span class="result">12 years</span><br><br>
-      Close enough for mental arithmetic.
-    </div>
+    <div class="mb">t = ln(2) ÷ ln(1 + r)
+
+where ln is the natural logarithm and r is the rate as a decimal.
+
+At 6%: t = 0.6931 ÷ ln(1.06) = 0.6931 ÷ 0.0583 = <span class="result">11.90 years</span>
+Rule of 72 estimate: 72 ÷ 6 = <span class="result">12 years</span>
+
+Close enough for mental arithmetic.</div>
 
     <div class="pln">
       The Rule of 72 is an approximation that works because ln(2) ≈ 0.6931 and for small rates, ln(1 + r) ≈ r. The 72 comes from rounding 69.3 to a more divisible number. It's most accurate between 4% and 12% — which conveniently covers most savings and investment rates.

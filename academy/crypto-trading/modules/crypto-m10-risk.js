@@ -18,8 +18,7 @@ const CRYPTO_MODULE_10 = {
       </div>
 
       <h3>Why Normal Distribution Fails — The Evidence</h3>
-      <div class="mb">
-If BTC returns were normally distributed (daily σ = 3.5%):
+      <div class="mb">If BTC returns were normally distributed (daily σ = 3.5%):
 
   Observed vs Expected extreme events (2017-2025):
 
@@ -48,12 +47,10 @@ Power law distribution:
   They underestimate the 99.9% VaR by 100-200%.
 
   Your risk model is wrong at exactly the moment
-  it matters most — during extreme moves.
-      </div>
+  it matters most — during extreme moves.</div>
 
       <h3>Expected Shortfall (CVaR) — When Things Go Wrong, HOW Wrong?</h3>
-      <div class="mb">
-VaR asks: "What's the maximum loss on 95% of days?"
+      <div class="mb">VaR asks: "What's the maximum loss on 95% of days?"
 CVaR asks: "On the 5% of days that exceed VaR, how bad is it?"
 
 For BTC ($100,000 position):
@@ -71,12 +68,10 @@ For BTC ($100,000 position):
 
   For a leveraged position at 5×:
     CVaR = 14.4% × 5 = 72% of margin on the worst days.
-    At 10×: 144% → guaranteed liquidation.
-      </div>
+    At 10×: 144% → guaranteed liquidation.</div>
 
       <h3>Kelly Criterion for Crypto</h3>
-      <div class="mb">
-Kelly optimal fraction: f* = (μ - r) / σ²
+      <div class="mb">Kelly optimal fraction: f* = (μ - r) / σ²
 
 where:
   μ = expected return
@@ -108,12 +103,10 @@ Problems with Kelly in crypto:
 
   This is why most quantitative funds allocate
   5-20% of portfolio to crypto — it matches
-  Kelly-based sizing with conservative μ estimates.
-      </div>
+  Kelly-based sizing with conservative μ estimates.</div>
 
       <h3>Stress Testing Against Real Crashes</h3>
-      <div class="mb">
-Historical crypto crash scenarios:
+      <div class="mb">Historical crypto crash scenarios:
 
 1. March 2020 "COVID crash"
    BTC: -50% in 2 days
@@ -149,12 +142,10 @@ For ANY portfolio, calculate:
     SOL: $5,000 × -75% = -$3,750
     Portfolio: -$27,750 (-55.5%)
 
-  Can you survive that? If no, the portfolio is too aggressive.
-      </div>
+  Can you survive that? If no, the portfolio is too aggressive.</div>
 
       <h3>Position Sizing for Crypto — Practical Framework</h3>
-      <div class="mb">
-Step 1: Define maximum acceptable portfolio drawdown.
+      <div class="mb">Step 1: Define maximum acceptable portfolio drawdown.
   Example: I can tolerate -30% on my total portfolio.
 
 Step 2: Stress test against worst historical scenario.
@@ -180,12 +171,10 @@ Step 5: Rebalance quarterly.
   Buy crypto when it underperforms (average in at lower prices).
 
 This isn't exciting. It's mathematically sound.
-The exciting approaches are the ones that blow up.
-      </div>
+The exciting approaches are the ones that blow up.</div>
 
       <h3>Exit Strategy Mathematics</h3>
-      <div class="mb">
-Three exit frameworks, each with mathematical properties:
+      <div class="mb">Three exit frameworks, each with mathematical properties:
 
 1. Laddered selling
    Sell 25% at 2× entry, 25% at 3×, 25% at 5×, hold 25%.
@@ -214,8 +203,7 @@ Three exit frameworks, each with mathematical properties:
 3. Time-based exit
    "I sell 10% of my crypto position on the 1st of each month."
    Dollar-cost AVERAGING OUT. Systematic. Removes emotion.
-   Optimal? No. Emotional? No. Practical? Very.
-      </div>
+   Optimal? No. Emotional? No. Practical? Very.</div>
 
       <div class="pt" style="border-left-color:#f97316; background:rgba(249,115,22,0.08);">
         <strong>The final lesson:</strong> risk management isn't about maximising returns. It's about surviving long enough for the returns to compound. The mathematically optimal strategy means nothing if a single crash wipes you out. In a fat-tailed market like crypto, survival IS the strategy. Everything else is secondary.

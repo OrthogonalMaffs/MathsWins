@@ -18,8 +18,7 @@ const CRYPTO_MODULE_5 = {
       </div>
 
       <h3>How Perps Work</h3>
-      <div class="mb">
-A perpetual swap tracks the spot price without an expiry date.
+      <div class="mb">A perpetual swap tracks the spot price without an expiry date.
 
 Traditional future: buy BTC June contract at $60,000.
   At expiry, it settles to spot price. The basis (future-spot)
@@ -45,12 +44,10 @@ Typical rates:
   Neutral market: ±0.005% per 8hr
   Bullish market: +0.01% to +0.10% per 8hr (longs pay)
   Extreme bull: +0.30%+ per 8hr (longs pay heavily)
-  Bearish market: -0.01% to -0.05% per 8hr (shorts pay)
-      </div>
+  Bearish market: -0.01% to -0.05% per 8hr (shorts pay)</div>
 
       <h3>The Annualised Cost of Holding</h3>
-      <div class="mb">
-Funding at 0.01% per 8 hours:
+      <div class="mb">Funding at 0.01% per 8 hours:
   Daily: 0.03%
   Monthly: 0.9%
   Annual: 10.95%
@@ -66,12 +63,10 @@ At 0.05% per 8hr (common in bull runs):
 
 The perp must appreciate MORE than the funding cost
 for you to profit. At 0.05%/8hr, BTC needs to rise
-54.75% per year JUST TO BREAK EVEN on your leveraged long.
-      </div>
+54.75% per year JUST TO BREAK EVEN on your leveraged long.</div>
 
       <h3>Funding Rate Arbitrage (Cash & Carry)</h3>
-      <div class="mb">
-Delta-neutral carry trade:
+      <div class="mb">Delta-neutral carry trade:
   Long spot BTC + Short BTC perpetual (same size)
 
   Price up: spot gains, perp loses → net zero P&L on price
@@ -93,12 +88,10 @@ Delta-neutral carry trade:
   5. Execution: entering/exiting both legs simultaneously
 
   This is a REAL arbitrage used by professional desks.
-  The yield is genuine but not risk-free.
-      </div>
+  The yield is genuine but not risk-free.</div>
 
       <h3>Funding as a Sentiment Indicator</h3>
-      <div class="mb">
-Funding rate = real-time measure of leveraged demand.
+      <div class="mb">Funding rate = real-time measure of leveraged demand.
 
   High positive funding (+0.05%+):
     Market is extremely long. Longs are paying a premium.
@@ -116,8 +109,7 @@ Funding rate = real-time measure of leveraged demand.
 
   Funding is not a perfect signal — it's a COST signal.
   It tells you how expensive it is to hold your position.
-  When the cost is extreme, the market is fragile.
-      </div>
+  When the cost is extreme, the market is fragile.</div>
 
       <div class="dg" style="margin-top:1.5rem;">
         <strong>FCA risk warning:</strong> Cryptoassets are not regulated in the UK. Perpetual swap trading involves significant risk including leveraged losses exceeding deposits. Capital at risk. This is mathematical education, not financial advice.

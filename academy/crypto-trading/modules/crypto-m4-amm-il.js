@@ -19,8 +19,7 @@ const CRYPTO_MODULE_4 = {
 
       <h3>The Constant Product Formula — Deep Dive</h3>
 
-      <div class="mb">
-Uniswap v2: x × y = k
+      <div class="mb">Uniswap v2: x × y = k
 
 x = quantity of Token A, y = quantity of Token B
 k is preserved during every swap (before fees).
@@ -33,13 +32,11 @@ After someone buys Δx of Token A:
   Buyer pays: y' - y = k/(x-Δx) - k/x = k·Δx / [x(x-Δx)]
 
 This is why price impact grows with trade size:
-the denominator x(x-Δx) shrinks as Δx grows.
-      </div>
+the denominator x(x-Δx) shrinks as Δx grows.</div>
 
       <h3>Deriving Impermanent Loss</h3>
 
-      <div class="mb">
-Setup:
+      <div class="mb">Setup:
   You deposit x₀ of Token A and y₀ of Token B.
   Initial price: P₀ = y₀/x₀
   k = x₀ × y₀
@@ -70,11 +67,9 @@ Impermanent Loss:
   IL = V_LP/V_HOLD - 1
      = 2√r/(1+r) - 1
 
-THIS IS THE FORMULA. Memorise it.
-      </div>
+THIS IS THE FORMULA. Memorise it.</div>
 
-      <div class="mb">
-IL at various price ratios:
+      <div class="mb">IL at various price ratios:
 
   r (price ratio) | Price change | IL
   0.50            | -50%         | -5.72%
@@ -91,8 +86,7 @@ IL at various price ratios:
 
 Key insight: IL is SYMMETRICAL.
 A 2× move up causes the same IL as a 2× move down (0.5×).
-IL = 2√r/(1+r) - 1 depends only on the ratio, not direction.
-      </div>
+IL = 2√r/(1+r) - 1 depends only on the ratio, not direction.</div>
 
       <div class="pln">
         If ETH doubles, you'd have been better off just holding. Your LP position is worth 5.7% less than if you'd done nothing. If ETH goes up 10×, you've lost 42.5% compared to holding. The pool constantly sells your winners and buys your losers — that's the rebalancing mechanism, and it's the mathematical source of impermanent loss.
@@ -100,8 +94,7 @@ IL = 2√r/(1+r) - 1 depends only on the ratio, not direction.
 
       <h3>When Do Fees Overcome IL?</h3>
 
-      <div class="mb">
-LP profit = Fees earned - Impermanent loss
+      <div class="mb">LP profit = Fees earned - Impermanent loss
 
 Fee income depends on:
   - Volume through the pool
@@ -133,13 +126,11 @@ Example: ETH/USDC 0.30% fee pool
   The higher the volatility, the more fees you need to
   compensate. This is why stable pairs (USDC/USDT) with
   low IL and steady fees are the safest LP strategies,
-  and volatile pairs are the most dangerous.
-      </div>
+  and volatile pairs are the most dangerous.</div>
 
       <h3>Concentrated Liquidity (Uniswap v3)</h3>
 
-      <div class="mb">
-V3 lets you provide liquidity in a PRICE RANGE instead of
+      <div class="mb">V3 lets you provide liquidity in a PRICE RANGE instead of
 across all prices. This amplifies both fees AND IL.
 
 Example: ETH at $3,000. You LP in the $2,500-$3,500 range.
@@ -161,8 +152,7 @@ But IL is also amplified:
   Outside range: you hold 100% of the losing side
 
 Concentrated liquidity is a leveraged LP position.
-Higher reward within range. Catastrophic if price leaves range.
-      </div>
+Higher reward within range. Catastrophic if price leaves range.</div>
 
       <div class="pln">
         "Impermanent" is misleading. The loss is only impermanent if the price returns to where you entered. In crypto, where tokens can go to zero or up 100×, the price often never returns. For most volatile pairs, impermanent loss is just... loss.

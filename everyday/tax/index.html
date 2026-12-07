@@ -16,6 +16,7 @@
 <link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1007,14 +1008,12 @@ footer a:hover { color: var(--accent); }
     <h3>WORKED EXAMPLE: £55,000 SALARY</h3>
     <p>Let's calculate the exact tax bill for someone earning £55,000 in 2025/26.</p>
 
-    <div class="mb">
-      <span class="highlight">First £12,570</span>  × 0%  = <span class="result">£0.00</span><br>
-      <span class="highlight">Next £37,700</span>   × 20% = <span class="result">£7,540.00</span><br>
-      <span class="highlight">Next £4,730</span>    × 40% = <span class="result">£1,892.00</span><br>
-      ─────────────────────────────────<br>
-      Total income tax: <span class="result">£9,432.00</span><br>
-      Effective rate: £9,432 ÷ £55,000 = <span class="result">17.1%</span>
-    </div>
+    <div class="mb"><span class="highlight">First £12,570</span>  × 0%  = <span class="result">£0.00</span>
+<span class="highlight">Next £37,700</span>   × 20% = <span class="result">£7,540.00</span>
+<span class="highlight">Next £4,730</span>    × 40% = <span class="result">£1,892.00</span>
+─────────────────────────────────
+Total income tax: <span class="result">£9,432.00</span>
+Effective rate: £9,432 ÷ £55,000 = <span class="result">17.1%</span></div>
 
     <div class="pln">
       You earn £55,000. Your tax bill is £9,432. That's 17.1% of your total income — not 40%. The 40% rate only applies to the £4,730 that sits above the higher-rate threshold. You keep £45,568 before National Insurance.
@@ -1052,12 +1051,10 @@ footer a:hover { color: var(--accent); }
 
     <p>Combined marginal rates (income tax + NI) — the <em>real</em> rate on each pound you earn:</p>
 
-    <div class="mb">
-      £0 – £12,570       → <span class="result">0%</span>   (0% IT + 0% NI)<br>
-      £12,571 – £50,270  → <span class="negative">28%</span>  (20% IT + 8% NI)<br>
-      £50,271 – £125,140 → <span class="negative">42%</span>  (40% IT + 2% NI)<br>
-      £125,141+          → <span class="negative">47%</span>  (45% IT + 2% NI)
-    </div>
+    <div class="mb">£0 – £12,570       → <span class="result">0%</span>   (0% IT + 0% NI)
+£12,571 – £50,270  → <span class="negative">28%</span>  (20% IT + 8% NI)
+£50,271 – £125,140 → <span class="negative">42%</span>  (40% IT + 2% NI)
+£125,141+          → <span class="negative">47%</span>  (45% IT + 2% NI)</div>
 
     <div class="pln">
       For most working people, the real rate is 28p in the pound — 20p income tax plus 8p National Insurance. Cross the higher-rate threshold and it jumps to 42p. The government separates these into "income tax" and "National Insurance" but from your perspective, it's all tax on your earnings.
@@ -1112,31 +1109,30 @@ footer a:hover { color: var(--accent); }
 
     <p>Here's the mechanics. At £100,000 your Personal Allowance is the full £12,570. At £125,140 it's £0. The withdrawal happens at a rate of £1 lost for every £2 earned.</p>
 
-    <div class="mb">
-      Personal Allowance at income X (where X > £100,000):<br><br>
-      Allowance = £12,570 − ((X − £100,000) ÷ 2)<br><br>
-      At £100,000: £12,570 − £0 = <span class="result">£12,570</span><br>
-      At £110,000: £12,570 − £5,000 = <span class="result">£7,570</span><br>
-      At £120,000: £12,570 − £10,000 = <span class="result">£2,570</span><br>
-      At £125,140: £12,570 − £12,570 = <span class="negative">£0</span>
-    </div>
+    <div class="mb">Personal Allowance at income X (where X > £100,000):
+
+Allowance = £12,570 − ((X − £100,000) ÷ 2)
+
+At £100,000: £12,570 − £0 = <span class="result">£12,570</span>
+At £110,000: £12,570 − £5,000 = <span class="result">£7,570</span>
+At £120,000: £12,570 − £10,000 = <span class="result">£2,570</span>
+At £125,140: £12,570 − £12,570 = <span class="negative">£0</span></div>
   </div>
 
   <div class="tut">
     <h3>THE REAL MARGINAL RATE</h3>
     <p>When your Personal Allowance shrinks, income that was previously tax-free becomes taxable. This is an additional tax cost on top of the 40% higher rate.</p>
 
-    <div class="mb">
-      Someone earning £110,000 vs £100,000:<br><br>
-      Extra £10,000 earned:<br>
-        Income tax at 40%:             <span class="negative">£4,000</span><br>
-        NI at 2%:                      <span class="negative">£200</span><br>
-        Lost Personal Allowance: £5,000<br>
-        Tax on that lost £5,000 at 40%: <span class="negative">£2,000</span><br>
-      ─────────────────────────────────<br>
-      Total tax on extra £10,000: <span class="negative">£6,200</span><br>
-      Effective marginal rate: <span class="negative">62%</span>
-    </div>
+    <div class="mb">Someone earning £110,000 vs £100,000:
+
+Extra £10,000 earned:
+  Income tax at 40%:             <span class="negative">£4,000</span>
+  NI at 2%:                      <span class="negative">£200</span>
+  Lost Personal Allowance: £5,000
+  Tax on that lost £5,000 at 40%: <span class="negative">£2,000</span>
+─────────────────────────────────
+Total tax on extra £10,000: <span class="negative">£6,200</span>
+Effective marginal rate: <span class="negative">62%</span></div>
 
     <div class="pln">
       Earn £10,000 more between £100k and £125k, and £6,200 goes to the taxman. You keep £3,800. That's a 62% marginal rate — higher than the 45% "additional rate" that kicks in above £125,140. The £100k–£125k band is the most heavily taxed income in the UK.
@@ -1257,12 +1253,11 @@ footer a:hover { color: var(--accent); }
       </tbody>
     </table>
 
-    <div class="mb">
-      Plan 2 example — earning £35,000:<br><br>
-      Income above threshold: £35,000 − £27,295 = <span class="highlight">£7,705</span><br>
-      Repayment: £7,705 × 9% = <span class="negative">£693.45/year</span><br>
-      Monthly deduction: <span class="negative">£57.79</span>
-    </div>
+    <div class="mb">Plan 2 example — earning £35,000:
+
+Income above threshold: £35,000 − £27,295 = <span class="highlight">£7,705</span>
+Repayment: £7,705 × 9% = <span class="negative">£693.45/year</span>
+Monthly deduction: <span class="negative">£57.79</span></div>
 
     <div class="pln">
       If you're on Plan 2 earning £35,000, you repay 9% of the £7,705 above the threshold — that's £693 per year, or £58 per month. You don't repay 9% of your whole salary. And if you earn below the threshold, you repay nothing.
@@ -1277,9 +1272,7 @@ footer a:hover { color: var(--accent); }
     <h3>MARRIAGE ALLOWANCE</h3>
     <p>If one partner earns less than £12,570 (using none or not all of their Personal Allowance) and the other is a basic-rate taxpayer, you can transfer £1,260 of unused allowance. The receiving partner's tax-free amount increases from £12,570 to £13,830.</p>
 
-    <div class="mb">
-      Tax saving: £1,260 × 20% = <span class="result">£252/year</span>
-    </div>
+    <div class="mb">Tax saving: £1,260 × 20% = <span class="result">£252/year</span></div>
 
     <div class="pln">
       It's worth £252 per year. Simple maths, simple claim, but HMRC estimates millions of eligible couples don't claim it. You can also backdate the claim by up to 4 years — that's up to £1,008 in unclaimed tax relief.
@@ -1294,14 +1287,14 @@ footer a:hover { color: var(--accent); }
 
     <p><strong>Salary sacrifice:</strong> Your employer reduces your gross salary and pays the difference into your pension. You save income tax AND National Insurance on the sacrificed amount.</p>
 
-    <div class="mb">
-      £100 pension contribution — true cost by tax band:<br><br>
-      Basic rate (relief at source):  £100 − £20 relief  = <span class="result">costs you £80</span><br>
-      Higher rate (claim via SA):     £100 − £40 relief  = <span class="result">costs you £60</span><br>
-      Additional rate:                £100 − £45 relief  = <span class="result">costs you £55</span><br>
-      £100k–£125k band:              £100 − £62 relief  = <span class="result">costs you £38</span><br><br>
-      Salary sacrifice (basic rate):  saves IT + NI      = <span class="result">costs you £72</span>
-    </div>
+    <div class="mb">£100 pension contribution — true cost by tax band:
+
+Basic rate (relief at source):  £100 − £20 relief  = <span class="result">costs you £80</span>
+Higher rate (claim via SA):     £100 − £40 relief  = <span class="result">costs you £60</span>
+Additional rate:                £100 − £45 relief  = <span class="result">costs you £55</span>
+£100k–£125k band:              £100 − £62 relief  = <span class="result">costs you £38</span>
+
+Salary sacrifice (basic rate):  saves IT + NI      = <span class="result">costs you £72</span></div>
 
     <div class="pln">
       Every £100 your employer puts into your pension in the £100k–£125k band effectively costs you only £38. That's a 62% "return" before your investments even do anything. There is no other legal tax relief this generous.
@@ -1323,16 +1316,16 @@ footer a:hover { color: var(--accent); }
     <p>The Personal Allowance has been frozen at £12,570 since April 2021. The basic-rate threshold has been frozen at £50,270. Both are due to remain frozen until at least 2028.</p>
     <p>Meanwhile, average wages rise with inflation. When wages go up but thresholds don't, more of your income gets pushed into higher tax bands. This is called <strong>fiscal drag</strong> — a stealth tax increase that requires no legislation, no parliamentary vote, and no headline announcement.</p>
 
-    <div class="mb">
-      Example: Someone earning £50,000 in 2021/22 with 3% annual raises:<br><br>
-      2021/22: £50,000 → all within basic rate (threshold: £50,270)<br>
-      2022/23: £51,500 → <span class="negative">£1,230</span> in higher rate band<br>
-      2023/24: £53,045 → <span class="negative">£2,775</span> in higher rate band<br>
-      2024/25: £54,636 → <span class="negative">£4,366</span> in higher rate band<br>
-      2025/26: £56,275 → <span class="negative">£6,005</span> in higher rate band<br><br>
-      Extra tax from fiscal drag (2025/26 vs 2021/22):<br>
-      £6,005 × (40% − 20%) = <span class="negative">£1,201/year</span>
-    </div>
+    <div class="mb">Example: Someone earning £50,000 in 2021/22 with 3% annual raises:
+
+2021/22: £50,000 → all within basic rate (threshold: £50,270)
+2022/23: £51,500 → <span class="negative">£1,230</span> in higher rate band
+2023/24: £53,045 → <span class="negative">£2,775</span> in higher rate band
+2024/25: £54,636 → <span class="negative">£4,366</span> in higher rate band
+2025/26: £56,275 → <span class="negative">£6,005</span> in higher rate band
+
+Extra tax from fiscal drag (2025/26 vs 2021/22):
+£6,005 × (40% − 20%) = <span class="negative">£1,201/year</span></div>
 
     <div class="pln">
       You got a pay rise every year, but the tax thresholds didn't move. Result: you're paying £1,201 more in tax than you would if the thresholds had risen with your wages. The government raised your taxes without changing a single rate.
@@ -1676,10 +1669,8 @@ function buildScotlandComparison() {
         <div class="comparison-row"><span class="comparison-label">Effective IT rate</span><span class="comparison-value">${fmtPct(scotResult.total / salary)}</span></div>
       </div>
     </div>
-    <div class="mb" style="margin-top:1rem; text-align:center;">
-      Difference: Scotland pays <span class="negative">£${fmt(diff)}</span> more income tax per year
-      (<span class="negative">£${fmt(Math.round(diff/12))}/month</span>)
-    </div>`;
+    <div class="mb" style="margin-top:1rem; text-align:center;">Difference: Scotland pays <span class="negative">£${fmt(diff)}</span> more income tax per year
+(<span class="negative">£${fmt(Math.round(diff/12))}/month</span>)</div>`;
 }
 
 // ============================================================

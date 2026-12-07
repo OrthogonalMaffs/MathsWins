@@ -16,6 +16,7 @@
 <link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"UK Student Loan Repayment Calculator","url":"https://mathswins.co.uk/tools/student-loan/","description":"Calculate your UK student loan repayments across all plans with 2025/26 thresholds.","provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"operatingSystem":"Web Browser"}
 </script>
@@ -255,16 +256,15 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
   <h3>THE KEY QUESTION: SHOULD YOU OVERPAY?</h3>
   <p>This depends entirely on whether you'll clear the balance before the write-off date. Use the calculator above to find out.</p>
 
-  <div class="mb">
-    <span class="highlight">If your loan will be written off:</span><br>
-    Every pound you overpay is a pound you would have never had to repay anyway.<br>
-    Overpaying is literally giving money away.<br>
-    → <span class="negative">Do NOT overpay.</span><br><br>
-    <span class="highlight">If you'll clear the balance before write-off:</span><br>
-    Overpaying reduces the total interest you pay.<br>
-    But compare the interest rate to your alternatives.<br>
-    → <span class="result">Overpay only if the loan interest exceeds your savings/investment returns.</span>
-  </div>
+  <div class="mb"><span class="highlight">If your loan will be written off:</span>
+Every pound you overpay is a pound you would have never had to repay anyway.
+Overpaying is literally giving money away.
+→ <span class="negative">Do NOT overpay.</span>
+
+<span class="highlight">If you'll clear the balance before write-off:</span>
+Overpaying reduces the total interest you pay.
+But compare the interest rate to your alternatives.
+→ <span class="result">Overpay only if the loan interest exceeds your savings/investment returns.</span></div>
 
   <div class="pln">
     For the estimated 83% of Plan 2 borrowers who will never repay in full, overpaying is mathematically equivalent to burning money. The write-off date is your friend. Treat the repayment as a tax — 9% on earnings above the threshold — and forget about the balance. The balance is a number on a screen that will eventually be set to zero regardless of how big it is.
@@ -279,16 +279,17 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
   <h3>COMBINED MARGINAL RATES</h3>
   <p>A student loan repayment stacks on top of income tax and NI. Your actual marginal rate on each extra pound earned:</p>
 
-  <div class="mb">
-    Basic rate taxpayer + Plan 2:<br>
-    20% IT + 8% NI + 9% student loan = <span class="negative">37%</span><br><br>
-    Higher rate taxpayer + Plan 2:<br>
-    40% IT + 2% NI + 9% student loan = <span class="negative">51%</span><br><br>
-    Higher rate + Plan 2 + Postgraduate:<br>
-    40% IT + 2% NI + 9% UG + 6% PG = <span class="negative">57%</span><br><br>
-    £100k–£125k band + Plan 2:<br>
-    62% effective IT/NI + 9% student loan = <span class="negative">71%</span>
-  </div>
+  <div class="mb">Basic rate taxpayer + Plan 2:
+20% IT + 8% NI + 9% student loan = <span class="negative">37%</span>
+
+Higher rate taxpayer + Plan 2:
+40% IT + 2% NI + 9% student loan = <span class="negative">51%</span>
+
+Higher rate + Plan 2 + Postgraduate:
+40% IT + 2% NI + 9% UG + 6% PG = <span class="negative">57%</span>
+
+£100k–£125k band + Plan 2:
+62% effective IT/NI + 9% student loan = <span class="negative">71%</span></div>
 
   <div class="pln">
     A higher-rate taxpayer with both an undergraduate and postgraduate loan keeps just 43p of every extra pound they earn. In the £100k–£125k band with a student loan, you keep 29p. These are real marginal rates that affect real take-home pay — and they link directly to the tax analysis in our <a href="/everyday/tax/" style="color:var(--accent)">UK Tax Maths</a> course.

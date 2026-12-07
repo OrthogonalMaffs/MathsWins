@@ -16,6 +16,7 @@
 <link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Course","name":"Mortgage Maths","description":"How mortgage amortisation works, overpayment savings, and the real cost of term length.","provider":{"@type":"EducationalOrganization","name":"MathsWins","url":"https://mathswins.co.uk"},"educationalLevel":"Adult Education","isAccessibleForFree":true,"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"Self-paced"}}
 </script>
@@ -181,13 +182,12 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <h3>THE PAYMENT FORMULA</h3>
     <p>Every repayment mortgage uses the same formula to calculate your monthly payment. It looks intimidating but the principle is simple: you pay the same amount every month, and the split between interest and principal shifts over time.</p>
 
-    <div class="mb">
-      Monthly payment M = P × [r(1+r)ⁿ] / [(1+r)ⁿ − 1]<br><br>
-      Where:<br>
-      P = loan amount (principal)<br>
-      r = monthly interest rate (annual rate ÷ 12)<br>
-      n = total number of monthly payments (years × 12)
-    </div>
+    <div class="mb">Monthly payment M = P × [r(1+r)ⁿ] / [(1+r)ⁿ − 1]
+
+Where:
+P = loan amount (principal)
+r = monthly interest rate (annual rate ÷ 12)
+n = total number of monthly payments (years × 12)</div>
 
     <div class="pln">
       You don't need to memorise this formula — that's what calculators are for. What matters is understanding what it produces: a fixed monthly payment that starts almost entirely as interest and gradually shifts to almost entirely principal.
@@ -198,18 +198,19 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <h3>WORKED EXAMPLE: £200,000 AT 4.5% OVER 25 YEARS</h3>
     <p>This is close to a typical UK mortgage. Let's see what the first payment looks like.</p>
 
-    <div class="mb">
-      Loan: <span class="highlight">£200,000</span><br>
-      Rate: <span class="highlight">4.5%</span> annual → 0.375% monthly<br>
-      Term: <span class="highlight">25 years</span> (300 months)<br><br>
-      Monthly payment: <span class="result">£1,111.05</span><br><br>
-      <span class="highlight">Month 1:</span><br>
-      Interest: £200,000 × 0.375% = <span class="negative">£750.00</span><br>
-      Principal: £1,111.05 − £750.00 = <span class="result">£361.05</span><br>
-      Remaining balance: £199,638.95<br><br>
-      Interest share: <span class="negative">67.5%</span> of your payment<br>
-      Principal share: <span class="result">32.5%</span> of your payment
-    </div>
+    <div class="mb">Loan: <span class="highlight">£200,000</span>
+Rate: <span class="highlight">4.5%</span> annual → 0.375% monthly
+Term: <span class="highlight">25 years</span> (300 months)
+
+Monthly payment: <span class="result">£1,111.05</span>
+
+<span class="highlight">Month 1:</span>
+Interest: £200,000 × 0.375% = <span class="negative">£750.00</span>
+Principal: £1,111.05 − £750.00 = <span class="result">£361.05</span>
+Remaining balance: £199,638.95
+
+Interest share: <span class="negative">67.5%</span> of your payment
+Principal share: <span class="result">32.5%</span> of your payment</div>
 
     <div class="pln">
       You paid £1,111. Only £361 actually reduced your debt. The other £750 — two thirds of your payment — went straight to the lender as the cost of borrowing. And next month's interest is calculated on £199,639, not £200,000, so the shift is glacially slow at first.
@@ -220,16 +221,15 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <h3>HOW THE SPLIT CHANGES OVER TIME</h3>
     <p>The payment stays the same every month. But the split between interest and principal shifts dramatically:</p>
 
-    <div class="mb">
-      Year 1:  Interest <span class="negative">£8,920</span> | Principal <span class="result">£4,413</span> | Balance <span class="highlight">£195,587</span><br>
-      Year 5:  Interest <span class="negative">£8,394</span> | Principal <span class="result">£4,939</span> | Balance <span class="highlight">£177,016</span><br>
-      Year 10: Interest <span class="negative">£7,487</span> | Principal <span class="result">£5,846</span> | Balance <span class="highlight">£149,832</span><br>
-      Year 15: Interest <span class="negative">£6,170</span> | Principal <span class="result">£7,163</span> | Balance <span class="highlight">£116,252</span><br>
-      Year 20: Interest <span class="negative">£4,289</span> | Principal <span class="result">£9,044</span> | Balance <span class="highlight">£74,133</span><br>
-      Year 25: Interest <span class="negative">£1,560</span> | Principal <span class="result">£11,773</span> | Balance <span class="result">£0</span><br><br>
-      Total paid: <span class="negative">£333,315</span><br>
-      Total interest: <span class="negative">£133,315</span> (66.7% of the loan amount)
-    </div>
+    <div class="mb">Year 1:  Interest <span class="negative">£8,920</span> | Principal <span class="result">£4,413</span> | Balance <span class="highlight">£195,587</span>
+Year 5:  Interest <span class="negative">£8,394</span> | Principal <span class="result">£4,939</span> | Balance <span class="highlight">£177,016</span>
+Year 10: Interest <span class="negative">£7,487</span> | Principal <span class="result">£5,846</span> | Balance <span class="highlight">£149,832</span>
+Year 15: Interest <span class="negative">£6,170</span> | Principal <span class="result">£7,163</span> | Balance <span class="highlight">£116,252</span>
+Year 20: Interest <span class="negative">£4,289</span> | Principal <span class="result">£9,044</span> | Balance <span class="highlight">£74,133</span>
+Year 25: Interest <span class="negative">£1,560</span> | Principal <span class="result">£11,773</span> | Balance <span class="result">£0</span>
+
+Total paid: <span class="negative">£333,315</span>
+Total interest: <span class="negative">£133,315</span> (66.7% of the loan amount)</div>
 
     <div class="pln">
       You borrowed £200,000. You paid back £333,315. The extra £133,315 is the price of borrowing — and most of it was paid in the first half of the mortgage. By year 20, your payments are mostly principal. By year 25, interest is a sliver. This is why overpaying early is so powerful — every pound of extra principal in year 1 saves interest for the next 24 years.
@@ -252,14 +252,14 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <h3>25 YEARS VS 30 YEARS VS 35 YEARS</h3>
     <p>Extending your mortgage term reduces monthly payments — that's why people do it. But the total cost difference is enormous.</p>
 
-    <div class="mb">
-      £200,000 at 4.5%:<br><br>
-      <span class="highlight">25 years:</span> £1,111/month | Total interest: <span class="negative">£133,315</span><br>
-      <span class="highlight">30 years:</span> £1,013/month | Total interest: <span class="negative">£164,813</span><br>
-      <span class="highlight">35 years:</span>   £949/month | Total interest: <span class="negative">£198,577</span><br><br>
-      25→30: save <span class="result">£98/month</span>, pay <span class="negative">£31,498 more</span> total<br>
-      25→35: save <span class="result">£162/month</span>, pay <span class="negative">£65,262 more</span> total
-    </div>
+    <div class="mb">£200,000 at 4.5%:
+
+<span class="highlight">25 years:</span> £1,111/month | Total interest: <span class="negative">£133,315</span>
+<span class="highlight">30 years:</span> £1,013/month | Total interest: <span class="negative">£164,813</span>
+<span class="highlight">35 years:</span>   £949/month | Total interest: <span class="negative">£198,577</span>
+
+25→30: save <span class="result">£98/month</span>, pay <span class="negative">£31,498 more</span> total
+25→35: save <span class="result">£162/month</span>, pay <span class="negative">£65,262 more</span> total</div>
 
     <div class="pln">
       Extending from 25 to 30 years saves you £98 per month but costs an extra £31,498 in total interest. That's paying £31,498 for the privilege of having £98/month in your pocket. Each extra year of mortgage term costs you roughly £6,300 in additional interest at these rates.
@@ -274,15 +274,15 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <h3>THE 40-YEAR MORTGAGE</h3>
     <p>Increasingly common for first-time buyers in the UK, especially with high property prices. The maths is sobering.</p>
 
-    <div class="mb">
-      £200,000 at 4.5% over 40 years:<br><br>
-      Monthly payment: <span class="result">£906</span><br>
-      Total interest: <span class="negative">£234,784</span><br>
-      Total repaid: <span class="negative">£434,784</span><br><br>
-      Compared to 25 years:<br>
-      Save <span class="result">£205/month</span><br>
-      Pay <span class="negative">£101,469 more</span> in total interest
-    </div>
+    <div class="mb">£200,000 at 4.5% over 40 years:
+
+Monthly payment: <span class="result">£906</span>
+Total interest: <span class="negative">£234,784</span>
+Total repaid: <span class="negative">£434,784</span>
+
+Compared to 25 years:
+Save <span class="result">£205/month</span>
+Pay <span class="negative">£101,469 more</span> in total interest</div>
 
     <div class="pln">
       A 40-year mortgage on £200,000 at 4.5% costs you £234,784 in interest — more than the amount you borrowed. You pay for the house, and then you pay for it again in interest. The monthly saving of £205 versus a 25-year term costs you over £100,000 in extra interest.
@@ -309,17 +309,18 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
   <div class="tut">
     <h3>WORKED EXAMPLE: £200/MONTH OVERPAYMENT</h3>
 
-    <div class="mb">
-      £200,000 at 4.5% over 25 years:<br><br>
-      <span class="highlight">Without overpayment:</span><br>
-      Monthly: £1,111 | Term: 25 years | Interest: <span class="negative">£133,315</span><br><br>
-      <span class="highlight">With £200/month overpayment:</span><br>
-      Monthly: £1,311 | Term: <span class="result">20 years 7 months</span> | Interest: <span class="result">£110,040</span><br><br>
-      Interest saved: <span class="result">£23,275</span><br>
-      Term reduced by: <span class="result">4 years 5 months</span><br>
-      Total extra paid: £200 × 247 months = £49,400<br>
-      Net benefit: £23,275 saved on £49,400 invested = <span class="result">47% return</span>
-    </div>
+    <div class="mb">£200,000 at 4.5% over 25 years:
+
+<span class="highlight">Without overpayment:</span>
+Monthly: £1,111 | Term: 25 years | Interest: <span class="negative">£133,315</span>
+
+<span class="highlight">With £200/month overpayment:</span>
+Monthly: £1,311 | Term: <span class="result">20 years 7 months</span> | Interest: <span class="result">£110,040</span>
+
+Interest saved: <span class="result">£23,275</span>
+Term reduced by: <span class="result">4 years 5 months</span>
+Total extra paid: £200 × 247 months = £49,400
+Net benefit: £23,275 saved on £49,400 invested = <span class="result">47% return</span></div>
 
     <div class="pln">
       You put in £49,400 extra over the life of the mortgage. You saved £23,275 in interest and got 4.5 years of your life back. That's effectively a 47% return on your overpayments — guaranteed, tax-free, and risk-free. No investment can promise that.
@@ -333,13 +334,12 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
   <div class="tut">
     <h3>EVEN SMALL AMOUNTS MATTER</h3>
 
-    <div class="mb">
-      £200,000 at 4.5% over 25 years — overpayment comparison:<br><br>
-      +£50/month:  saves <span class="result">£6,800</span>, clears <span class="result">1yr 4mo</span> early<br>
-      +£100/month: saves <span class="result">£12,600</span>, clears <span class="result">2yr 7mo</span> early<br>
-      +£200/month: saves <span class="result">£23,275</span>, clears <span class="result">4yr 5mo</span> early<br>
-      +£500/month: saves <span class="result">£44,800</span>, clears <span class="result">8yr 10mo</span> early
-    </div>
+    <div class="mb">£200,000 at 4.5% over 25 years — overpayment comparison:
+
++£50/month:  saves <span class="result">£6,800</span>, clears <span class="result">1yr 4mo</span> early
++£100/month: saves <span class="result">£12,600</span>, clears <span class="result">2yr 7mo</span> early
++£200/month: saves <span class="result">£23,275</span>, clears <span class="result">4yr 5mo</span> early
++£500/month: saves <span class="result">£44,800</span>, clears <span class="result">8yr 10mo</span> early</div>
 
     <div class="pln">
       Even £50 extra per month — roughly the price of two takeaway coffees per week — saves nearly £7,000 in interest and clears your mortgage over a year early. The returns are non-linear: doubling from £100 to £200 doesn't double the saving, it nearly doubles it. Compounding favours consistency.
@@ -369,17 +369,18 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <p><strong>Standard Variable Rate (SVR):</strong> Set by the lender. Can change at any time, for any reason. Usually the most expensive option — this is what you fall onto when your fixed deal expires if you don't remortgage.</p>
     <p><strong>Tracker rate:</strong> Follows the Bank of England base rate plus a fixed margin. If the base rate is 4.5% and your tracker is base + 0.75%, you pay 5.25%. When the base rate moves, your payment moves by exactly the same amount.</p>
 
-    <div class="mb">
-      Example: £200,000 mortgage, 25 years<br><br>
-      Fixed at 4.5%:      £1,111/month (guaranteed 5 years)<br>
-      Tracker at 4.0%+0.75% = 4.75%: £1,137/month (today)<br><br>
-      If base rate drops 0.5%:<br>
-      Fixed: still <span class="highlight">£1,111</span><br>
-      Tracker: drops to 4.25% → <span class="result">£1,085</span><br><br>
-      If base rate rises 1%:<br>
-      Fixed: still <span class="highlight">£1,111</span><br>
-      Tracker: rises to 5.75% → <span class="negative">£1,246</span>
-    </div>
+    <div class="mb">Example: £200,000 mortgage, 25 years
+
+Fixed at 4.5%:      £1,111/month (guaranteed 5 years)
+Tracker at 4.0%+0.75% = 4.75%: £1,137/month (today)
+
+If base rate drops 0.5%:
+Fixed: still <span class="highlight">£1,111</span>
+Tracker: drops to 4.25% → <span class="result">£1,085</span>
+
+If base rate rises 1%:
+Fixed: still <span class="highlight">£1,111</span>
+Tracker: rises to 5.75% → <span class="negative">£1,246</span></div>
 
     <div class="pln">
       The fixed rate doesn't move. The tracker moves with every base rate change. If rates fall, the tracker wins. If rates rise, the fixed rate wins. Nobody — not your lender, not the Bank of England, not any economist — knows which way rates will go. The decision is about your personal risk tolerance, not a prediction.
@@ -392,12 +393,12 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
       <strong>Never sit on the SVR.</strong> When your fixed or tracker deal expires, you're typically moved to the lender's Standard Variable Rate — which can be 1–2% higher than the best available deals. On a £200,000 mortgage, that's £100–£200+ extra per month for no benefit. Remortgaging to a new deal when your current one expires is the single most impactful financial decision most homeowners can make.
     </div>
 
-    <div class="mb">
-      £200,000, 20 years remaining:<br><br>
-      New fixed at 4.5%: <span class="result">£1,265/month</span><br>
-      SVR at 6.5%: <span class="negative">£1,491/month</span><br><br>
-      Difference: <span class="negative">£226/month</span> = <span class="negative">£2,712/year</span> wasted
-    </div>
+    <div class="mb">£200,000, 20 years remaining:
+
+New fixed at 4.5%: <span class="result">£1,265/month</span>
+SVR at 6.5%: <span class="negative">£1,491/month</span>
+
+Difference: <span class="negative">£226/month</span> = <span class="negative">£2,712/year</span> wasted</div>
   </div>
 </div>
 

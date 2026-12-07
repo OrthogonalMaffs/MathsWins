@@ -20,6 +20,7 @@
 <link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
 <!-- gen:analytics -->
 <script>
 /* Analytics: nothing is requested from Google until the visitor accepts.
@@ -138,7 +139,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .tut p{margin-bottom:.4rem}
 .tut .pt{padding:.5rem .8rem;margin:.5rem 0;border-radius:6px;border-left:3px solid var(--accent);background:rgba(6,182,212,.06)}
 .tut .dg{padding:.4rem .7rem;margin:.4rem 0;border-radius:6px;border-left:3px solid var(--red-bright);background:rgba(239,83,80,.06);color:var(--red-bright)}
-.tut .mb{font-family:'DM Mono',monospace;background:var(--bg);border-radius:6px;padding:.6rem;margin:.5rem 0;font-size:.78rem;line-height:1.8;white-space:pre-wrap}
+.tut .mb{font-family:'DM Mono',monospace;background:var(--bg);border-radius:6px;padding:.6rem;margin:.5rem 0;font-size:.78rem;line-height:1.8}
 .tut .mb .pos{color:var(--green-bright)}.tut .mb .neg{color:var(--red-bright)}
 .tut .pln{font-family:'Crimson Pro',serif;font-size:.9rem;color:var(--accent);font-style:italic;margin:.4rem 0;line-height:1.7}
 .tut .gd{padding:.5rem .8rem;margin:.5rem 0;border-radius:6px;border-left:3px solid var(--green-bright);background:rgba(45,212,160,.06)}
@@ -432,8 +433,7 @@ const OPTIONS_MODULE_2 = {
         Your gut might say "probably not worth it." Let's put a number on "probably not."
       </p>
 
-      <div class="mb">
-The raffle:
+      <div class="mb">The raffle:
   100 tickets. You buy 1. Prize: £100.
 
   Probability of winning: 1/100 = 1%
@@ -476,8 +476,7 @@ The raffle:
         Let's make this concrete. Imagine a very simple world where a share can only end up at one of five prices:
       </p>
 
-      <div class="mb">
-Share is currently £100. Call option strike: £100.
+      <div class="mb">Share is currently £100. Call option strike: £100.
 At expiry, the share will be one of these prices:
 
   Price    │  Probability  │  Call payoff (max(S−100, 0))
@@ -492,8 +491,7 @@ At expiry, the share will be one of these prices:
         Now we calculate the expected value exactly like the raffle ticket — multiply each payoff by its probability and add them up:
       </p>
 
-      <div class="mb">
-Expected value of the call:
+      <div class="mb">Expected value of the call:
 
   Step 1: Multiply each payoff by its probability
     £0 × 0.10 = £0.00
@@ -551,8 +549,7 @@ Expected value of the call:
         Here's something that trips up even experienced traders. Share <em>prices</em> don't follow a bell curve. Share <em>returns</em> do. Let me explain why this matters with a simple example.
       </p>
 
-      <div class="mb">
-A share is at £100. It can go up or down by 10% each month.
+      <div class="mb">A share is at £100. It can go up or down by 10% each month.
 
 After month 1:
   Up 10%:   £100 × 1.10 = £110
@@ -603,8 +600,7 @@ And the possible prices after 2 months are:
         Now imagine buying a call option with a £110 strike on each.
       </p>
 
-      <div class="mb">
-Call option, strike £110, one month to expiry.
+      <div class="mb">Call option, strike £110, one month to expiry.
 
 Share A (low volatility): likely range £95–£105
   The share almost certainly won't reach £110.
@@ -628,8 +624,7 @@ The volatile option costs 80× more.</div>
         Volatility is measured as a percentage — the annualised standard deviation of returns. Don't worry about the formula yet. Just understand the intuition:
       </p>
 
-      <div class="mb">
-Volatility examples:
+      <div class="mb">Volatility examples:
 
   10% volatility: calm, stable share
     → In one year, there's a 68% chance the share
@@ -680,8 +675,7 @@ Volatility examples:
         That's it. That's the entire logic behind Black-Scholes, the binomial model, and every options pricing model ever invented. They differ in HOW they do steps 2–6, but the logic is always the same.
       </p>
 
-      <div class="mb">
-Let's redo our earlier example, but think about what each step does:
+      <div class="mb">Let's redo our earlier example, but think about what each step does:
 
 Share: £100. Strike: £100. Three months to expiry.
 Volatility: 20% annually.
@@ -723,8 +717,7 @@ Step 6: Adjust for time value of money.
         In Module 1, we listed five things that affect an option's price. Now you can see <em>why</em> each one matters:
       </p>
 
-      <div class="mb">
-1. Share price vs strike price
+      <div class="mb">1. Share price vs strike price
    Determines how much of the distribution is "in the money."
    Deeper ITM → higher probability of payoff → more expensive.
 
@@ -779,8 +772,7 @@ Step 6: Adjust for time value of money.
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-top:2.5rem;">WHAT YOU NOW KNOW</h3>
 
-      <div class="mb">
-Module 2 covered:
+      <div class="mb">Module 2 covered:
   ✓ Expected value — the raffle ticket logic
   ✓ An option's fair price = expected payoff (weighted by probability)
   ✓ Probability distributions — the range of possible outcomes
@@ -1059,8 +1051,7 @@ const OPTIONS_MODULE_3 = {
         Let's simplify the world. A share is at £100 today. In one month, one of two things will happen:
       </p>
 
-      <div class="mb">
-Today: Share price = £100
+      <div class="mb">Today: Share price = £100
 
 In one month, either:
   UP:   Share goes to £120  (a 20% rise)
@@ -1074,8 +1065,7 @@ anywhere. We'll fix that later by adding more steps.)</div>
         Now consider a call option on this share: strike £100, expiring in one month. What's it worth?
       </p>
 
-      <div class="mb">
-Call option: strike £100, expiry one month.
+      <div class="mb">Call option: strike £100, expiry one month.
 
 If the share goes UP to £120:
   Call payoff = max(120 − 100, 0) = £20  ✓
@@ -1111,8 +1101,7 @@ The option pays £20 in one scenario and £0 in the other.</div>
         Here's how it works. We're going to buy some shares and borrow some money, in exactly the right amounts so that the combination produces the same payoff as the option. Let's call:
       </p>
 
-      <div class="mb">
-Δ (Delta) = the number of shares we buy
+      <div class="mb">Δ (Delta) = the number of shares we buy
 B = the amount we borrow (at the risk-free rate)
 r = the risk-free interest rate (let's use 5% per year,
     so about 0.4% per month)
@@ -1131,8 +1120,7 @@ If share goes DOWN to £80:
         Two equations, two unknowns. We can solve this. Let's go step by step:
       </p>
 
-      <div class="mb">
-Step 1: Find Δ (how many shares to buy)
+      <div class="mb">Step 1: Find Δ (how many shares to buy)
 
   Subtract the DOWN equation from the UP equation:
     Δ × 120 − Δ × 80 = 20 − 0
@@ -1170,8 +1158,7 @@ Step 3: The option price
         Let's verify our answer. If the option costs £10.16 and we've built the hedge correctly, there should be no risk:
       </p>
 
-      <div class="mb">
-Verification:
+      <div class="mb">Verification:
 
 If share goes UP to £120:
   0.5 × £120 = £60.00 (value of shares)
@@ -1212,8 +1199,7 @@ Both scenarios check out. The hedge is perfect.</div>
         It sounds like cheating. It's not — it gives <em>exactly</em> the same answer as the replicating portfolio. Let's see it work:
       </p>
 
-      <div class="mb">
-Risk-neutral probability of going UP:
+      <div class="mb">Risk-neutral probability of going UP:
 
   q = (e^(rT) − d) / (u − d)
 
@@ -1234,8 +1220,7 @@ Risk-neutral probability of going UP:
         These are NOT the real probabilities. The real chance of the share going up might be 60% or 40% — we don't know and don't need to know. These "risk-neutral" probabilities are just a mathematical tool. Think of them as imaginary weights that happen to produce the correct option price.
       </div>
 
-      <div class="mb">
-Now price the option using these probabilities:
+      <div class="mb">Now price the option using these probabilities:
 
   Step 1: Expected payoff under risk-neutral probabilities
     = q × (payoff if UP) + (1−q) × (payoff if DOWN)
@@ -1267,8 +1252,7 @@ Now price the option using these probabilities:
         Our one-step tree was a toy. The share could only be £120 or £80 — obviously too simple. But we can add more steps. Each step splits into two more outcomes, creating a tree:
       </p>
 
-      <div class="mb">
-Two-step tree (share can go up or down each month):
+      <div class="mb">Two-step tree (share can go up or down each month):
 
                             £144  (up, up)
                     £120 ──┤
@@ -1292,8 +1276,7 @@ Final possible prices: £144, £96, £96, £64
         To price the option with a two-step tree, we work <strong>backwards</strong> from expiry:
       </p>
 
-      <div class="mb">
-Call option, strike £100, expiring at month 2.
+      <div class="mb">Call option, strike £100, expiring at month 2.
 
 Step 1: Calculate payoffs at the END (month 2)
   At £144: max(144 − 100, 0) = £44
@@ -1341,8 +1324,7 @@ Step 3: Work backwards to today (month 0)
         Here's the punchline. As the number of steps increases:
       </p>
 
-      <div class="mb">
-Steps    Call price (strike £100, vol 20%, 3 months)
+      <div class="mb">Steps    Call price (strike £100, vol 20%, 3 months)
   1       £10.16
   2       £11.35
   5       £4.89
@@ -1370,8 +1352,7 @@ The tree converges to Black-Scholes as steps → ∞</div>
         Remember the Δ = 0.5 we calculated? That number has a name: <strong>Delta</strong>. It's the first of the "Greeks" you've heard about on your broker's platform.
       </p>
 
-      <div class="mb">
-Delta = 0.5 means:
+      <div class="mb">Delta = 0.5 means:
 
   1. You need 0.5 shares to hedge one option.
      (That's why it's called the "hedge ratio.")
@@ -1395,8 +1376,7 @@ properly in Module 5.</div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-top:2.5rem;">WHAT YOU NOW KNOW</h3>
 
-      <div class="mb">
-Module 3 covered:
+      <div class="mb">Module 3 covered:
   ✓ The binomial model — two outcomes per step
   ✓ The replicating portfolio — matching payoffs with shares + borrowing
   ✓ Why you don't need real probabilities to price options
@@ -1719,8 +1699,7 @@ const OPTIONS_MODULE_4 = {
         Here it is. Take a breath, read it, and don't try to understand it all at once. We'll go through every piece.
       </p>
 
-      <div class="mb">
-The Black-Scholes formula for a European call option:
+      <div class="mb">The Black-Scholes formula for a European call option:
 
   C = S × N(d₁) − K × e^(−rT) × N(d₂)
 
@@ -1765,8 +1744,7 @@ and:
         What's the card worth? It depends on: (a) how likely the sale price is to exceed £100, and (b) how much you'd save if it does.
       </p>
 
-      <div class="mb">
-S × N(d₁)  — "What you expect to receive"
+      <div class="mb">S × N(d₁)  — "What you expect to receive"
 
   S = the share price now (£100 in our examples)
   N(d₁) = the probability-weighted share price you receive
@@ -1781,8 +1759,7 @@ S × N(d₁)  — "What you expect to receive"
   In plain English: N(d₁) is the "expected receipt"
   side of the trade, as a fraction of the share price.</div>
 
-      <div class="mb">
-K × e^(−rT) × N(d₂)  — "What you expect to pay"
+      <div class="mb">K × e^(−rT) × N(d₂)  — "What you expect to pay"
 
   K = the strike price (£100)
   e^(−rT) = the discount factor (what £100 in 3 months
@@ -1818,8 +1795,7 @@ K × e^(−rT) × N(d₂)  — "What you expect to pay"
         Think about exam results. If the pass mark is 50% and you know the average score is 62% with a standard deviation of 10%, you can work out how many standard deviations above the pass mark the average student is:
       </p>
 
-      <div class="mb">
-Exam analogy:
+      <div class="mb">Exam analogy:
   How far above the pass mark is the average?
   z = (average − pass mark) / standard deviation
   z = (62 − 50) / 10 = 1.2 standard deviations
@@ -1835,8 +1811,7 @@ d₁ and d₂ do the same thing for share prices:
 
   Let's decode each bit:</div>
 
-      <div class="mb">
-Breaking down d₁:
+      <div class="mb">Breaking down d₁:
 
   ln(S/K)
     → How far the current price is from the strike.
@@ -1863,8 +1838,7 @@ Breaking down d₁:
   It's a signal-to-noise ratio. Big d₁ = high confidence
   the option finishes in the money.</div>
 
-      <div class="mb">
-d₂ = d₁ − σ√T
+      <div class="mb">d₂ = d₁ − σ√T
 
   d₂ is always slightly less than d₁.
   The difference is exactly σ√T (one "standard deviation of price").
@@ -1894,23 +1868,20 @@ d₂ = d₁ − σ√T
         Let's price a call option by hand. We'll show every keystroke.
       </p>
 
-      <div class="mb">
-Our inputs:
+      <div class="mb">Our inputs:
   S = £100     (share price)
   K = £100     (strike price — at-the-money)
   T = 0.25     (3 months = 3/12 = 0.25 years)
   r = 0.05     (5% risk-free rate)
   σ = 0.20     (20% annual volatility)</div>
 
-      <div class="mb">
-Step 1: Calculate σ√T
+      <div class="mb">Step 1: Calculate σ√T
 
   σ√T = 0.20 × √0.25
       = 0.20 × 0.5
       = 0.10</div>
 
-      <div class="mb">
-Step 2: Calculate ln(S/K)
+      <div class="mb">Step 2: Calculate ln(S/K)
 
   S/K = 100/100 = 1.0
   ln(1.0) = 0
@@ -1918,30 +1889,26 @@ Step 2: Calculate ln(S/K)
   (When the option is at-the-money, this term is zero.
    That simplifies things nicely for this example.)</div>
 
-      <div class="mb">
-Step 3: Calculate (r + σ²/2) × T
+      <div class="mb">Step 3: Calculate (r + σ²/2) × T
 
   σ² = 0.20² = 0.04
   σ²/2 = 0.02
   r + σ²/2 = 0.05 + 0.02 = 0.07
   × T = 0.07 × 0.25 = 0.0175</div>
 
-      <div class="mb">
-Step 4: Calculate d₁
+      <div class="mb">Step 4: Calculate d₁
 
   d₁ = [ln(S/K) + (r + σ²/2) × T] / (σ√T)
      = [0 + 0.0175] / 0.10
      = 0.175</div>
 
-      <div class="mb">
-Step 5: Calculate d₂
+      <div class="mb">Step 5: Calculate d₂
 
   d₂ = d₁ − σ√T
      = 0.175 − 0.10
      = 0.075</div>
 
-      <div class="mb">
-Step 6: Look up N(d₁) and N(d₂)
+      <div class="mb">Step 6: Look up N(d₁) and N(d₂)
 
   N(0.175) = 0.5695  (from a standard normal table or calculator)
   N(0.075) = 0.5299
@@ -1950,8 +1917,7 @@ Step 6: Look up N(d₁) and N(d₂)
     56.95% → adjusted probability of receiving shares (delta)
     52.99% → probability of finishing in the money</div>
 
-      <div class="mb">
-Step 7: Calculate K × e^(−rT)
+      <div class="mb">Step 7: Calculate K × e^(−rT)
 
   This is the present value of the strike price.
   e^(−0.05 × 0.25) = e^(−0.0125) = 0.9876
@@ -1961,8 +1927,7 @@ Step 7: Calculate K × e^(−rT)
   (£100 payable in 3 months is worth £98.76 today
    at a 5% annual discount rate.)</div>
 
-      <div class="mb">
-Step 8: Put it all together
+      <div class="mb">Step 8: Put it all together
 
   C = S × N(d₁) − K × e^(−rT) × N(d₂)
     = 100 × 0.5695 − 98.76 × 0.5299
@@ -1995,8 +1960,7 @@ Step 8: Put it all together
         Good news: you don't need a separate formula for puts. Remember put-call parity from Module 1?
       </p>
 
-      <div class="mb">
-Put-Call Parity:
+      <div class="mb">Put-Call Parity:
   C − P = S − K × e^(−rT)
 
 Rearrange for put price:
@@ -2027,8 +1991,7 @@ Or directly:
         Use the calculator below to experiment. But here's a summary of what happens when you change each input. These sensitivities are the Greeks — Module 5 and 6 cover them in depth.
       </p>
 
-      <div class="mb">
-Input              │ Call price │ Put price │ Why
+      <div class="mb">Input              │ Call price │ Put price │ Why
 ━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━┿━━━━━━━━━━━┿━━━━━━━━━━━━━━━━━━━━━━
 Share price ↑      │    ↑      │    ↓      │ Call more likely ITM
 Strike price ↑     │    ↓      │    ↑      │ Call needs bigger move
@@ -2052,8 +2015,7 @@ Most sensitive to: VOLATILITY (by far)</div>
         Black-Scholes is brilliant. It's also wrong. Every model is — the question is whether it's useful. Black-Scholes makes six assumptions, and none of them perfectly hold in reality:
       </p>
 
-      <div class="mb">
-Assumption 1: Returns are normally distributed.
+      <div class="mb">Assumption 1: Returns are normally distributed.
   Reality: Fat tails. Crashes happen far more often than
   the bell curve predicts. Black Monday 1987 was a 20+
   standard deviation event — the bell curve says that
@@ -2097,8 +2059,7 @@ Assumption 6: European exercise only (can only exercise at expiry).
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-top:2.5rem;">WHAT YOU CAN NOW DO</h3>
 
-      <div class="mb">
-Module 4 covered:
+      <div class="mb">Module 4 covered:
   ✓ The Black-Scholes formula — every symbol explained
   ✓ What S×N(d₁) and K×e^(−rT)×N(d₂) mean in plain English
   ✓ What d₁ and d₂ measure (signal-to-noise ratio)
@@ -2421,8 +2382,7 @@ const OPTIONS_MODULE_5 = {
         Delta has three interpretations. All three are useful. All three come from the same number.
       </p>
 
-      <div class="mb">
-THREE MEANINGS OF DELTA
+      <div class="mb">THREE MEANINGS OF DELTA
 
 1. SENSITIVITY: How much the option price moves per £1 share move.
    Delta = 0.60 → option gains £0.60 when share rises £1.
@@ -2458,8 +2418,7 @@ Delta ranges:
         Let's make this tangible. You own a call option with delta = 0.50. The share is at £100.
       </p>
 
-      <div class="mb">
-Share goes from £100 to £101 (rises £1):
+      <div class="mb">Share goes from £100 to £101 (rises £1):
   Option price change ≈ Δ × £1 = 0.50 × £1 = +£0.50
   If the option was worth £4.62, it's now worth ≈ £5.12.
 
@@ -2488,8 +2447,7 @@ Share goes from £100 to £105 (rises £5):
         Delta isn't fixed. It changes based on three things:
       </p>
 
-      <div class="mb">
-1. WHERE THE SHARE PRICE IS RELATIVE TO STRIKE
+      <div class="mb">1. WHERE THE SHARE PRICE IS RELATIVE TO STRIKE
 
    Share well below strike (deep OTM): Δ ≈ 0
      Option will almost certainly expire worthless.
@@ -2535,8 +2493,7 @@ Share goes from £100 to £105 (rises £5):
         Market makers sell you options all day. If they just held the exposure, they'd be gambling on direction. Instead, they hedge using delta.
       </p>
 
-      <div class="mb">
-You sell 10 call options on Company X.
+      <div class="mb">You sell 10 call options on Company X.
 Each option has delta = 0.55.
 Each option covers 100 shares.
 
@@ -2566,8 +2523,7 @@ You're delta-neutral. Share direction doesn't hurt you.</div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-top:2.5rem;">DELTA FOR COMMON POSITIONS</h3>
 
-      <div class="mb">
-Position                    │  Delta
+      <div class="mb">Position                    │  Delta
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━
 Long 1 share                │  +1.00
 Long 1 ATM call             │  +0.50
@@ -2596,8 +2552,7 @@ across multiple positions instantly.</div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-top:2.5rem;">THE FORMULA (FOR REFERENCE)</h3>
 
-      <div class="mb">
-Delta for a call: Δ_call = N(d₁)
+      <div class="mb">Delta for a call: Δ_call = N(d₁)
 Delta for a put:  Δ_put  = N(d₁) − 1
 
 where d₁ is from the Black-Scholes formula (Module 4).
@@ -2811,8 +2766,7 @@ const OPTIONS_MODULE_6 = {
         In options, gamma measures how quickly delta changes when the share price moves:
       </p>
 
-      <div class="mb">
-Gamma example:
+      <div class="mb">Gamma example:
 
 Call option. Delta = 0.50. Gamma = 0.03.
 Share rises £1.
@@ -2855,8 +2809,7 @@ When is gamma lowest?
         Imagine renting a hotel room. Every night costs you money, even if you spend the whole day in bed doing nothing. Theta is the nightly cost of your option. Every day that passes, the option loses a little value — even if the share price doesn't move at all.
       </p>
 
-      <div class="mb">
-Theta example:
+      <div class="mb">Theta example:
 
 Call option worth £4.62. Theta = −£0.05 per day.
 
@@ -2879,8 +2832,7 @@ and theta quietly eats the premium.</div>
         Theta isn't constant — it accelerates near expiry:
       </p>
 
-      <div class="mb">
-Theta decay curve (ATM option):
+      <div class="mb">Theta decay curve (ATM option):
 
 Days to expiry │ Daily theta │ Monthly decay
 ━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━┿━━━━━━━━━━━━━━
@@ -2914,8 +2866,7 @@ Theta ∝ 1/√T</div>
         Vega works the same way. It measures how much the option price changes when the market's expectation of future volatility (implied volatility) changes — even if the share price doesn't move.
       </p>
 
-      <div class="mb">
-Vega example:
+      <div class="mb">Vega example:
 
 Call option worth £4.62. Vega = £0.15.
 Implied volatility is currently 20%.
@@ -2936,8 +2887,7 @@ The option gained £0.75 purely from increased fear.</div>
         Vega is why options prices spike before earnings announcements, elections, and central bank decisions. Everyone expects a big move, so implied volatility rises, and all options become more expensive. After the event, volatility crashes back down ("IV crush") and option prices deflate — even if the share moved in your favour. Many traders who "got the direction right" on earnings still lost money because IV crush destroyed more value than the move created.
       </div>
 
-      <div class="mb">
-Key vega facts:
+      <div class="mb">Key vega facts:
 
   Vega is always POSITIVE for long options (call or put).
     Higher volatility → more valuable option.
@@ -2969,8 +2919,7 @@ Key vega facts:
         The analogy: if you're buying a house in 12 months, and interest rates drop, the present value of your future payment decreases — which makes the right to buy (a call) more valuable. Rho captures this effect.
       </p>
 
-      <div class="mb">
-Rho:
+      <div class="mb">Rho:
   Call rho is POSITIVE: higher rates → higher call price
   Put rho is NEGATIVE: higher rates → lower put price
 
@@ -2992,8 +2941,7 @@ Rho:
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-top:2.5rem;">ALL FIVE GREEKS TOGETHER</h3>
 
-      <div class="mb">
-Summary table:
+      <div class="mb">Summary table:
 
 Greek │ Measures                    │ Buyer │ Seller │ Biggest when
 ━━━━━━┿━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━┿━━━━━━━━┿━━━━━━━━━━━━━
@@ -3191,8 +3139,7 @@ const OPTIONS_MODULE_7 = {
         Think of it like a recipe. Normally you know the ingredients and follow the recipe to get the dish. Implied volatility is like tasting a dish and working out how much chilli was used. You have the result (the option price) and you work backwards to find the missing ingredient (volatility).
       </p>
 
-      <div class="mb">
-The forward problem (Module 4):
+      <div class="mb">The forward problem (Module 4):
   S=100, K=100, T=0.25, r=5%, σ=20% → C = £4.62
 
 The backward problem (this module):
@@ -3217,8 +3164,7 @@ The backward problem (this module):
         Options work the same way. The "house" (the mathematical value) is determined by actual volatility. The "auction price" (the market price) is determined by implied volatility. When IV is high, you're paying auction prices. When IV is low, you're getting a bargain.
       </p>
 
-      <div class="mb">
-Historical volatility of Company X: 22% (what it actually does)
+      <div class="mb">Historical volatility of Company X: 22% (what it actually does)
 Current implied volatility: 35% (what the market is pricing)
 
 The gap: 35% − 22% = 13 percentage points
@@ -3249,8 +3195,7 @@ options at 35% IV and profit from the gap.</div>
         In reality, you don't. And the pattern tells a story.
       </p>
 
-      <div class="mb">
-Typical equity option IV across strikes (same expiry):
+      <div class="mb">Typical equity option IV across strikes (same expiry):
 
 Strike   │  IV    │  What it means
 ━━━━━━━━━┿━━━━━━━┿━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -3276,8 +3221,7 @@ The model assumes constant volatility. The market disagrees.</div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-top:2.5rem;">IV CRUSH — THE EARNINGS TRAP</h3>
 
-      <div class="mb">
-Before earnings:
+      <div class="mb">Before earnings:
   Historical vol: 25%. Implied vol: 55%.
   The market expects a HUGE move.
   ATM call costs £8.00 (inflated by high IV).
@@ -3294,8 +3238,7 @@ even when you correctly predict the direction of the move.
 You need the share to move MORE than the market expects
 (more than the "implied move") to overcome IV crush.</div>
 
-      <div class="mb">
-The implied move — how to calculate it:
+      <div class="mb">The implied move — how to calculate it:
 
   ATM straddle price (call + put) ≈ implied move
 
@@ -3328,8 +3271,7 @@ The implied move — how to calculate it:
         </div>
       </div>
 
-      <div class="mb">
-Example:
+      <div class="mb">Example:
   52-week IV range: Low = 18%, High = 55%, Current = 42%
 
   IV Rank = (42 − 18) / (55 − 18) = 24/37 = 64.9%
@@ -3351,8 +3293,7 @@ Between 30-70%: neutral — no strong signal</div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-top:2.5rem;">THE VIX — FEAR INDEX</h3>
 
-      <div class="mb">
-The VIX (CBOE Volatility Index):
+      <div class="mb">The VIX (CBOE Volatility Index):
 
   Calculated from S&P 500 option prices.
   Represents the market's expectation of 30-day volatility.
@@ -3545,8 +3486,7 @@ const OPTIONS_MODULE_8 = {
         That's a covered call.
       </p>
 
-      <div class="mb">
-Covered call: Own 100 shares at £100 + Sell 1 call (strike £105, premium £3)
+      <div class="mb">Covered call: Own 100 shares at £100 + Sell 1 call (strike £105, premium £3)
 
 Payoff at expiry:
 
@@ -3579,8 +3519,7 @@ Break-even: £100 − £3 = £97</div>
         The covered call turns shares into an income-generating position. You collect premium every month (like rent) but cap your upside. It's the most popular options strategy because it's simple, low-risk relative to just owning shares, and produces steady income in flat or slowly rising markets. The trade-off: if the share surges, you miss the extra gains.
       </div>
 
-      <div class="mb">
-Covered call Greeks:
+      <div class="mb">Covered call Greeks:
   Delta: +0.50 (100 shares = +1.00, short call = −0.50)
   Theta: POSITIVE (you collect time decay — the call you sold loses value daily)
   Vega: NEGATIVE (you benefit from falling IV)
@@ -3592,8 +3531,7 @@ Covered call Greeks:
         Think of it like a capped lottery ticket. You pay a fixed amount. If the share goes up, you win — but only up to a maximum. If it doesn't, you lose what you paid. Nothing more.
       </p>
 
-      <div class="mb">
-Bull call spread: Buy £100 call (£4) + Sell £110 call (£1.50)
+      <div class="mb">Bull call spread: Buy £100 call (£4) + Sell £110 call (£1.50)
 Net cost: £4 − £1.50 = £2.50
 
 At expiry:
@@ -3619,8 +3557,7 @@ Risk/reward: risk £2.50 to make £7.50 = 3:1</div>
         Imagine you know a court verdict is coming, but you don't know which way it'll go. The share will definitely move — you just don't know which direction. A straddle profits from movement itself, regardless of direction.
       </p>
 
-      <div class="mb">
-Long straddle: Buy ATM call (£4.62) + Buy ATM put (£3.38)
+      <div class="mb">Long straddle: Buy ATM call (£4.62) + Buy ATM put (£3.38)
 Strike: £100. Total cost: £8.00
 
 At expiry:
@@ -3638,8 +3575,7 @@ Maximum loss: £8 (at exactly the strike price — no movement)</div>
         The straddle is a pure volatility bet. You're not predicting direction — you're predicting that the share will move more than the market expects. Remember the implied move from Module 7? If the straddle costs £8 on a £100 share, the implied move is 8%. You profit only if the share moves MORE than 8% in either direction. That's why straddle buyers need to compare the implied move to their own expectation of the actual move.
       </div>
 
-      <div class="mb">
-Straddle Greeks:
+      <div class="mb">Straddle Greeks:
   Delta: ~0 (call delta + put delta ≈ +0.50 + (−0.50) = 0)
   Gamma: HIGH positive (you benefit from large moves in either direction)
   Theta: HIGH negative (you pay heavy daily rent — both legs decay)
@@ -3657,8 +3593,7 @@ You're paying daily rent for the right to profit from a big move.</div>
         Think of it like running a quiet hotel. Most nights, nothing happens and you collect your room fees. Occasionally there's a fire alarm at 3am and everything goes wrong. The iron condor collects steady income from quiet markets and loses when the market moves big.
       </p>
 
-      <div class="mb">
-Iron condor:
+      <div class="mb">Iron condor:
   Sell £90 put (£1.50) + Buy £85 put (£0.50)     ← put spread
   Sell £110 call (£1.50) + Buy £115 call (£0.50)  ← call spread
 
@@ -3683,8 +3618,7 @@ Probability of profit: roughly 60-70% (depends on IV)</div>
         The iron condor wins most of the time (the share stays in the range 60-70% of the time). But when it loses, it loses more than it wins. £2 profit vs £3 loss. Over many trades, this needs a win rate above 60% to be profitable. The key is choosing strikes wide enough that the share is unlikely to breach them — which Module 7's IV analysis helps you do.
       </div>
 
-      <div class="mb">
-Iron condor Greeks:
+      <div class="mb">Iron condor Greeks:
   Delta: ~0 (neutral — balanced between call and put sides)
   Gamma: NEGATIVE (large moves hurt you)
   Theta: POSITIVE (you collect daily rent from both sides)
@@ -3696,8 +3630,7 @@ You collect rent daily, but fear any big move.</div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-top:2.5rem;">PROTECTIVE PUT — PORTFOLIO INSURANCE</h3>
 
-      <div class="mb">
-Protective put: Own shares + Buy put
+      <div class="mb">Protective put: Own shares + Buy put
 
 Like car insurance: you pay a premium (the put cost)
 and if the "accident" happens (share crashes), the
@@ -3716,8 +3649,7 @@ That's 0.8% of the portfolio per year — cheap insurance.</div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-top:2.5rem;">CHOOSING THE RIGHT STRATEGY</h3>
 
-      <div class="mb">
-Strategy selection based on your view:
+      <div class="mb">Strategy selection based on your view:
 
 Your view              │  Strategy               │  Greek exposure
 ━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━━━━━━━━━━┿━━━━━━━━━━━━━━━━
@@ -3951,8 +3883,7 @@ const OPTIONS_MODULE_9 = {
         Before entering any trade, calculate the absolute worst case. Not the likely case. The worst case.
       </p>
 
-      <div class="mb">
-Defined risk (max loss is known):
+      <div class="mb">Defined risk (max loss is known):
   Long call: lose the premium. £400 on 1 contract at £4.
   Bull call spread: lose the net debit. £250 on a £2.50 spread.
   Iron condor: lose width minus premium. £300 on a £5 wide, £2 credit.
@@ -3973,8 +3904,7 @@ RULE: Never have undefined risk that exceeds your account.
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-top:2.5rem;">RULE 2: SIZE BY MAXIMUM LOSS, NOT PREMIUM</h3>
 
-      <div class="mb">
-Wrong way to size:
+      <div class="mb">Wrong way to size:
   "I have £10,000. Iron condors cost £2 each. I can afford 50!"
   
   Max loss per condor: £3 (£5 width − £2 premium)
@@ -3999,8 +3929,7 @@ Right way to size:
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-top:2.5rem;">PORTFOLIO GREEKS — YOUR TOTAL EXPOSURE</h3>
 
-      <div class="mb">
-Individual position Greeks ADD UP to portfolio Greeks:
+      <div class="mb">Individual position Greeks ADD UP to portfolio Greeks:
 
 Position 1: Long 5 calls, delta +0.55 each
   Position delta: 5 × 100 × 0.55 = +275
@@ -4032,8 +3961,7 @@ This tells you your TOTAL exposure to each risk factor.</div>
         Black-Scholes assumes returns follow a bell curve. Real markets have "fat tails" — extreme events happen far more often than the bell curve predicts.
       </p>
 
-      <div class="mb">
-The bell curve says:
+      <div class="mb">The bell curve says:
   3-sigma event (3 SD daily move): once every ~1.5 years
   5-sigma event: once every ~14,000 years
   10-sigma event: once every 10^23 years (never)
@@ -4058,8 +3986,7 @@ Practical implication:
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-top:2.5rem;">KELLY CRITERION FOR OPTIONS</h3>
 
-      <div class="mb">
-From Poker School Module 18 (same formula, different application):
+      <div class="mb">From Poker School Module 18 (same formula, different application):
 
   f* = edge / odds = expected profit / max loss
 
@@ -4091,8 +4018,7 @@ From Poker School Module 18 (same formula, different application):
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-top:2.5rem;">CORRELATION — THE HIDDEN RISK</h3>
 
-      <div class="mb">
-"I diversified — I sold iron condors on 10 different shares!"
+      <div class="mb">"I diversified — I sold iron condors on 10 different shares!"
 
 Problem: in a crash, ALL shares fall together.
   Correlation spikes from 0.3 (normal) to 0.9+ (crisis).
@@ -4252,8 +4178,7 @@ const OPTIONS_MODULE_10 = {
         </div>
       </div>
 
-      <div class="mb">
-Step 1: Check implied volatility.
+      <div class="mb">Step 1: Check implied volatility.
 
   Current IV on the ATM options: 58%
   Historical IV for this share: 28%
@@ -4261,8 +4186,7 @@ Step 1: Check implied volatility.
 
   Options are VERY expensive right now.</div>
 
-      <div class="mb">
-Step 2: Calculate the implied move.
+      <div class="mb">Step 2: Calculate the implied move.
 
   ATM call (strike £150, 2 days to expiry): £6.50
   ATM put (same): £6.00
@@ -4272,8 +4196,7 @@ Step 2: Calculate the implied move.
 
   The market "expects" an 8.3% move on earnings.</div>
 
-      <div class="mb">
-Step 3: Compare to historical earnings moves.
+      <div class="mb">Step 3: Compare to historical earnings moves.
 
   Last 8 earnings announcements for this company:
     +5%, −3%, +7%, −2%, +4%, +6%, −4%, +3%
@@ -4284,8 +4207,7 @@ Step 3: Compare to historical earnings moves.
   The implied move (8.3%) is nearly DOUBLE the average
   actual move (4.3%) and higher than any recent move.</div>
 
-      <div class="mb">
-Step 4: Model the outcomes.
+      <div class="mb">Step 4: Model the outcomes.
 
   Scenario A: Share rises 5% to £157.50 (typical good earnings)
     Call payoff: max(157.50 − 150, 0) = £7.50
@@ -4324,8 +4246,7 @@ Step 4: Model the outcomes.
         </div>
       </div>
 
-      <div class="mb">
-The timeline (approximate):
+      <div class="mb">The timeline (approximate):
 
   Feb 19: S&P at 3,386. VIX at 14. Everything calm.
   Feb 24: First big drop. S&P −3.4%. VIX jumps to 25.
@@ -4337,8 +4258,7 @@ The timeline (approximate):
 
   Then recovery: by August 2020, back to new highs.</div>
 
-      <div class="mb">
-What happened to the Greeks during the crash:
+      <div class="mb">What happened to the Greeks during the crash:
 
   DELTA: Shifted massively. Call deltas collapsed toward 0.
     Calls that were ATM became deep OTM as shares fell.
@@ -4365,8 +4285,7 @@ What happened to the Greeks during the crash:
         The 2020 crash illustrates the most important options lesson: <strong>in a crisis, vega dominates everything.</strong> Options that were "cheap" at VIX 14 became 3-5× more expensive at VIX 82, even if their underlying share hadn't moved. Put sellers were destroyed — not just by the market falling (delta loss), but by the simultaneous IV explosion (vega loss). They were hit on both sides.
       </div>
 
-      <div class="mb">
-Who won and who lost:
+      <div class="mb">Who won and who lost:
 
   LOSERS:
     Iron condor sellers: breached on the downside + IV explosion
@@ -4395,8 +4314,7 @@ Who won and who lost:
         </div>
       </div>
 
-      <div class="mb">
-The numbers:
+      <div class="mb">The numbers:
   Share: £40. Volatility: 18%. Dividend yield: 5% (£2/year, quarterly £0.50)
   Monthly ATM call (strike £40): premium ≈ £0.65
   Monthly OTM call (strike £42): premium ≈ £0.20
@@ -4407,8 +4325,7 @@ Strategy: Sell 5 monthly ATM calls (strike £40) against 500 shares.
   Plus dividends: £2 × 500 = £1,000
   Total annual income: £4,900 on £20,000 = 24.5% yield</div>
 
-      <div class="mb">
-But watch for the dividend trap:
+      <div class="mb">But watch for the dividend trap:
 
   Ex-dividend date: share drops by roughly the dividend amount.
   If dividend is £0.50, share drops from £40 to ~£39.50.
@@ -4448,8 +4365,7 @@ But watch for the dividend trap:
         </div>
       </div>
 
-      <div class="mb">
-The problem with selling premium in low IV:
+      <div class="mb">The problem with selling premium in low IV:
 
   Your iron condor at VIX 12:
     Premium collected: £0.80 per contract
@@ -4465,8 +4381,7 @@ The problem with selling premium in low IV:
   The risk/reward is terrible. You need an 84% win rate
   at VIX 12 just to break even, vs 60% at VIX 25.</div>
 
-      <div class="mb">
-The second problem: vol expansion risk.
+      <div class="mb">The second problem: vol expansion risk.
 
   VIX at 12 is historically low. It's mean-reverting.
   If VIX goes from 12 to 20 (a routine normalisation):
@@ -4502,8 +4417,7 @@ The second problem: vol expansion risk.
         </div>
       </div>
 
-      <div class="mb">
-Comparison: 100 shares vs deep ITM LEAPS call
+      <div class="mb">Comparison: 100 shares vs deep ITM LEAPS call
 
   100 shares at £200:
     Cost: £20,000
@@ -4524,8 +4438,7 @@ Comparison: 100 shares vs deep ITM LEAPS call
     LEAPS: £5,800 committed (71% less capital)
     The remaining £14,200 stays in your account earning interest.</div>
 
-      <div class="mb">
-Annual cost analysis:
+      <div class="mb">Annual cost analysis:
 
   Shares: £20,000 invested. Dividends: +£400. Interest on £0: £0.
   Net annual cost of holding: −£400 (you EARN from dividends)
@@ -4556,8 +4469,7 @@ Annual cost analysis:
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-top:2.5rem;">WHAT YOU'VE LEARNED</h3>
 
-      <div class="mb">
-The complete Options Maths journey:
+      <div class="mb">The complete Options Maths journey:
 
 Module 1:  What options are — payoffs, intrinsic vs time value
 Module 2:  Probability and expected value — the pricing logic
@@ -4849,8 +4761,7 @@ TUTORIALS.om1 = `
         Now think about what happens in different scenarios:
       </p>
 
-      <div class="mb">
-Scenario A: House prices rise to \u00a3350,000
+      <div class="mb">Scenario A: House prices rise to \u00a3350,000
   You exercise your option: buy for \u00a3300,000 \u2713
   House is worth \u00a3350,000
   Your profit: \u00a3350,000 \u2212 \u00a3300,000 \u2212 \u00a35,000 = \u00a345,000
@@ -4902,8 +4813,7 @@ Scenario C: House prices drop to \u00a3250,000
         Let's work out what happens at different prices. We'll go slowly &mdash; no skipping.
       </p>
 
-      <div class="mb">
-The share price at expiry is \u00a3115.
+      <div class="mb">The share price at expiry is \u00a3115.
 
 Step 1: Do you want to exercise?
   Your right: buy at \u00a3100 (the strike price)
@@ -4929,8 +4839,7 @@ Step 4: What was your return?
         Now the other side:
       </p>
 
-      <div class="mb">
-The share price at expiry is \u00a395.
+      <div class="mb">The share price at expiry is \u00a395.
 
 Step 1: Do you want to exercise?
   Your right: buy at \u00a3100
@@ -4950,8 +4859,7 @@ Step 3: What did you lose?
         This leads us to a simple formula. Don't worry &mdash; it's just writing out what we already worked out:
       </p>
 
-      <div class="mb">
-Call option payoff at expiry:
+      <div class="mb">Call option payoff at expiry:
 
   If share price is ABOVE the strike:
     Payoff = Share price \u2212 Strike price
@@ -4991,8 +4899,7 @@ Call option payoff at expiry:
         That's a put option. The right to <strong>sell</strong> at a fixed price.
       </p>
 
-      <div class="mb">
-Put option on Company X shares.
+      <div class="mb">Put option on Company X shares.
 Strike price: \u00a3100. Premium paid: \u00a33. Expiry: one month.
 
 Share price at expiry: \u00a382.
@@ -5021,8 +4928,7 @@ Step 1: Do you want to exercise?
 Step 2: The put expires worthless.
   Your loss: the \u00a33 premium. Nothing more.</div>
 
-      <div class="mb">
-Put option payoff at expiry:
+      <div class="mb">Put option payoff at expiry:
 
   If share price is BELOW the strike:
     Payoff = Strike price \u2212 Share price
@@ -5051,8 +4957,7 @@ Put option payoff at expiry:
         Take our call option: strike \u00a3100, premium \u00a34. Let's calculate the profit at lots of different share prices:
       </p>
 
-      <div class="mb">
-Share price  \u2502  Payoff (max(S-K,0))  \u2502  Minus premium  \u2502  Profit
+      <div class="mb">Share price  \u2502  Payoff (max(S-K,0))  \u2502  Minus premium  \u2502  Profit
 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u253f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u253f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u253f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501
     \u00a380       \u2502  max(80-100, 0) = \u00a30  \u2502   \u00a30 \u2212 \u00a34       \u2502   \u2212\u00a34
     \u00a390       \u2502  max(90-100, 0) = \u00a30  \u2502   \u00a30 \u2212 \u00a34       \u2502   \u2212\u00a34
@@ -5095,8 +5000,7 @@ Share price  \u2502  Payoff (max(S-K,0))  \u2502  Minus premium  \u2502  Profit
         An option's price works exactly the same way:
       </p>
 
-      <div class="mb">
-Option price = Intrinsic value + Time value
+      <div class="mb">Option price = Intrinsic value + Time value
 
 Example:
   Share price: \u00a3105
@@ -5121,8 +5025,7 @@ Example:
         A quick way to check you've got this:
       </p>
 
-      <div class="mb">
-Share price: \u00a3100. Call strike: \u00a3100. Option costs \u00a34.
+      <div class="mb">Share price: \u00a3100. Call strike: \u00a3100. Option costs \u00a34.
 
 Intrinsic value: max(100 \u2212 100, 0) = \u00a30
 Time value: \u00a34 \u2212 \u00a30 = \u00a34
@@ -5149,8 +5052,7 @@ For you to profit, the share needs to rise above \u00a3104
         <strong style="color:var(--text-bright);">Selling options works the same way.</strong> The seller collects the premium. Most OTM options expire worthless &mdash; the seller keeps the money. Occasionally the market moves against them and they pay out, but the premiums usually compensate.
       </p>
 
-      <div class="mb">
-Buying a call option:
+      <div class="mb">Buying a call option:
   You pay the premium.
   Max loss: the premium (fixed, known in advance).
   Max profit: unlimited (share can rise to any price).
@@ -5184,8 +5086,7 @@ The buyer's profit is the seller's loss, and vice versa.</div>
         Intuitively, the price depends on a few things:
       </p>
 
-      <div class="mb">
-What affects the price of an option?
+      <div class="mb">What affects the price of an option?
 
 1. How far is the share price from the strike?
    (Closer = more likely to finish in the money = more valuable)
@@ -5223,8 +5124,7 @@ What affects the price of an option?
         Let's work out what happens at expiry for different share prices:
       </p>
 
-      <div class="mb">
-Share price at expiry: \u00a3120
+      <div class="mb">Share price at expiry: \u00a3120
   Call pays: max(120 \u2212 100, 0) = \u00a320 \u2713 (you receive)
   Put pays:  max(100 \u2212 120, 0) = \u00a30   (you pay nothing)
   Combined: +\u00a320
@@ -5249,8 +5149,7 @@ That's identical to just owning the shares!</div>
         This relationship is called <strong>put-call parity</strong>. It's the first real mathematical constraint on options prices, and we've just derived it from nothing more than working out payoffs in a table. No calculus. No complex formulas. Just logic and arithmetic.
       </div>
 
-      <div class="mb">
-Put-Call Parity (simplified):
+      <div class="mb">Put-Call Parity (simplified):
 
   Call price \u2212 Put price \u2248 Share price \u2212 Strike price
 
@@ -5267,8 +5166,7 @@ Put-Call Parity (simplified):
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-top:2.5rem;">WHAT YOU NOW KNOW &mdash; AND WHAT COMES NEXT</h3>
 
-      <div class="mb">
-Module 1 covered:
+      <div class="mb">Module 1 covered:
   \u2713 What a call option is (and the real-world analogy)
   \u2713 What a put option is
   \u2713 The payoff formulas: max(S\u2212K, 0) and max(K\u2212S, 0)

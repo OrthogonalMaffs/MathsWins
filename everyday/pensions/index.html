@@ -16,6 +16,7 @@
 <link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Course","name":"Pension Maths","description":"How pension tax relief works, compound growth over decades, the 25% tax-free lump sum, and shopping around at retirement.","provider":{"@type":"EducationalOrganization","name":"MathsWins","url":"https://mathswins.co.uk"},"educationalLevel":"Adult Education","isAccessibleForFree":true,"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"Self-paced"}}
 </script>
@@ -194,18 +195,20 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <h3>TAX RELIEF BY BAND</h3>
     <p>The amount of relief depends on your marginal tax rate — the rate you pay on the next pound you earn. This links directly to the tax bands covered in our <a href="/everyday/tax/" style="color:var(--accent)">UK Tax Maths</a> course.</p>
 
-    <div class="mb">
-      You contribute £100 to your pension. True cost by tax band:<br><br>
-      <span class="highlight">Basic rate (20%):</span><br>
-      Provider claims 20% from HMRC → £100 in your pot costs you <span class="result">£80</span><br><br>
-      <span class="highlight">Higher rate (40%):</span><br>
-      Provider claims 20% + you claim 20% via self-assessment<br>
-      £100 in your pot costs you <span class="result">£60</span><br><br>
-      <span class="highlight">Additional rate (45%):</span><br>
-      £100 in your pot costs you <span class="result">£55</span><br><br>
-      <span class="highlight">£100k–£125k band (62% effective — see <a href="/everyday/tax/" style="color:var(--accent)">Tax Module 2</a>):</span><br>
-      £100 in your pot costs you <span class="result">£38</span>
-    </div>
+    <div class="mb">You contribute £100 to your pension. True cost by tax band:
+
+<span class="highlight">Basic rate (20%):</span>
+Provider claims 20% from HMRC → £100 in your pot costs you <span class="result">£80</span>
+
+<span class="highlight">Higher rate (40%):</span>
+Provider claims 20% + you claim 20% via self-assessment
+£100 in your pot costs you <span class="result">£60</span>
+
+<span class="highlight">Additional rate (45%):</span>
+£100 in your pot costs you <span class="result">£55</span>
+
+<span class="highlight">£100k–£125k band (62% effective — see <a href="/everyday/tax/" style="color:var(--accent)">Tax Module 2</a>):</span>
+£100 in your pot costs you <span class="result">£38</span></div>
 
     <div class="pln">
       A basic-rate taxpayer gets £20 free for every £80 they put in. A higher-rate taxpayer gets £40 free for every £60. And someone in the £100k–£125k Personal Allowance trap? They effectively get £62 free for every £38 they contribute. There is no other savings vehicle in the UK with returns like these — and these returns happen before your investments grow by a single penny.
@@ -216,16 +219,16 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <h3>EMPLOYER MATCHING — THE GUARANTEED 100% RETURN</h3>
     <p>Most workplace pension schemes include employer contributions. Under auto-enrolment, the minimum is 3% from your employer plus 5% from you (8% total). Many employers offer to match additional contributions.</p>
 
-    <div class="mb">
-      Example: You earn £35,000. Employer matches up to 5%.<br><br>
-      You contribute 5%:  <span class="highlight">£1,750</span><br>
-      Employer matches 5%: <span class="result">£1,750</span> (free money)<br>
-      Tax relief at 20%:   <span class="result">£437.50</span> (government top-up)<br>
-      ────────────────────────<br>
-      Total into your pension: <span class="result">£3,937.50</span><br>
-      Your actual cost (after tax relief): <span class="highlight">£1,312.50</span><br><br>
-      Effective return: <span class="result">200%</span> — your £1,312.50 became £3,937.50
-    </div>
+    <div class="mb">Example: You earn £35,000. Employer matches up to 5%.
+
+You contribute 5%:  <span class="highlight">£1,750</span>
+Employer matches 5%: <span class="result">£1,750</span> (free money)
+Tax relief at 20%:   <span class="result">£437.50</span> (government top-up)
+────────────────────────
+Total into your pension: <span class="result">£3,937.50</span>
+Your actual cost (after tax relief): <span class="highlight">£1,312.50</span>
+
+Effective return: <span class="result">200%</span> — your £1,312.50 became £3,937.50</div>
 
     <div class="dg">
       <strong>Not claiming employer matching is refusing free money.</strong> If your employer offers to match your contributions and you're not taking the maximum match, you are leaving guaranteed, risk-free, tax-free returns on the table. No investment, no savings account, no side hustle offers a guaranteed 100% return. Max out the match first, then consider anything else.
@@ -269,18 +272,19 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <h3>INCLUDING TAX RELIEF AND EMPLOYER MATCHING</h3>
     <p>The comparison above uses raw contributions. In reality, tax relief and employer matching turbocharge the numbers.</p>
 
-    <div class="mb">
-      Alice, age 25, earning £35,000, contributing 5% with employer match:<br><br>
-      Her contribution: £1,750/year (£145.83/month)<br>
-      Employer match: £1,750/year<br>
-      Tax relief (20%): £437.50/year<br>
-      Total annual input: <span class="highlight">£3,937.50</span><br><br>
-      At 5% growth for 40 years:<br>
-      Pot at 65: <span class="result">£497,800</span><br><br>
-      Alice's actual cost (post-tax-relief): £52,500 over 40 years<br>
-      Alice's pot: <span class="result">£497,800</span><br>
-      Growth multiple: <span class="result">9.5×</span>
-    </div>
+    <div class="mb">Alice, age 25, earning £35,000, contributing 5% with employer match:
+
+Her contribution: £1,750/year (£145.83/month)
+Employer match: £1,750/year
+Tax relief (20%): £437.50/year
+Total annual input: <span class="highlight">£3,937.50</span>
+
+At 5% growth for 40 years:
+Pot at 65: <span class="result">£497,800</span>
+
+Alice's actual cost (post-tax-relief): £52,500 over 40 years
+Alice's pot: <span class="result">£497,800</span>
+Growth multiple: <span class="result">9.5×</span></div>
 
     <div class="pln">
       Alice paid £52,500 out of her own pocket over 40 years. Her employer put in the same again. The government added tax relief. And compound interest did the rest. Her pension pot is nearly half a million pounds — from £109 per month out of her take-home pay.
@@ -349,14 +353,14 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <h3>HOW IT WORKS</h3>
     <p>When you access your pension (from age 55, rising to 57 from April 2028), you can take up to <strong>25% of your pot as a tax-free lump sum</strong>. No income tax. No National Insurance. Just cash in your account.</p>
 
-    <div class="mb">
-      Pension pot: <span class="highlight">£200,000</span><br><br>
-      25% tax-free lump sum: <span class="result">£50,000</span> (no tax)<br>
-      Remaining 75%: <span class="highlight">£150,000</span> (taxed as income when withdrawn)<br><br>
-      Maximum tax-free lump sum (Lump Sum Allowance): <span class="highlight">£268,275</span><br>
-      This means pots up to £1,073,100 get the full 25% tax-free.<br>
-      Pots above this: 25% on the first £1,073,100, then taxed on the rest.
-    </div>
+    <div class="mb">Pension pot: <span class="highlight">£200,000</span>
+
+25% tax-free lump sum: <span class="result">£50,000</span> (no tax)
+Remaining 75%: <span class="highlight">£150,000</span> (taxed as income when withdrawn)
+
+Maximum tax-free lump sum (Lump Sum Allowance): <span class="highlight">£268,275</span>
+This means pots up to £1,073,100 get the full 25% tax-free.
+Pots above this: 25% on the first £1,073,100, then taxed on the rest.</div>
 
     <div class="pln">
       If your pot is £200,000, you can take £50,000 in cash without paying a penny of tax. The remaining £150,000 is then available through drawdown or an annuity, and withdrawals from that portion are taxed as income. But that first 25%? Completely free of tax. It's one of the most generous features of the UK pension system.
@@ -379,15 +383,15 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
       <strong>Warning — the Money Purchase Annual Allowance (MPAA):</strong> Once you take any taxable income from your pension (not just the tax-free lump sum), your annual allowance for future contributions drops from £60,000 to £10,000. If you're still working and contributing, think carefully about when you start drawing.
     </div>
 
-    <div class="mb">
-      Example: £200,000 pot, you take 25% lump sum + drawdown<br><br>
-      Year 1: Take £50,000 tax-free lump sum → <span class="result">£0 tax</span><br>
-      Year 1: Draw £12,570 from remaining pot → <span class="result">£0 tax</span> (within Personal Allowance)<br>
-      Year 2: Draw £12,570 → <span class="result">£0 tax</span><br>
-      Year 3: Draw £12,570 → <span class="result">£0 tax</span><br><br>
-      Three years of tax-free income totalling <span class="result">£87,710</span><br>
-      (assumes pension is your only income)
-    </div>
+    <div class="mb">Example: £200,000 pot, you take 25% lump sum + drawdown
+
+Year 1: Take £50,000 tax-free lump sum → <span class="result">£0 tax</span>
+Year 1: Draw £12,570 from remaining pot → <span class="result">£0 tax</span> (within Personal Allowance)
+Year 2: Draw £12,570 → <span class="result">£0 tax</span>
+Year 3: Draw £12,570 → <span class="result">£0 tax</span>
+
+Three years of tax-free income totalling <span class="result">£87,710</span>
+(assumes pension is your only income)</div>
 
     <div class="pln">
       If you time your withdrawals and your pension is your only income, you can take the 25% lump sum plus up to £12,570 per year in drawdown completely tax-free (using your Personal Allowance). Combined with your State Pension starting later, this can create several years of very tax-efficient retirement income.
@@ -417,15 +421,15 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
 
     <p>Industry data consistently shows that shopping around produces 10–20% more income. On a £100,000 pot, that's an extra £650–£1,300 per year. Over a 20-year retirement, that's £13,000–£26,000 more income from the same pot.</p>
 
-    <div class="mb">
-      £100,000 pot, age 65, single-life level annuity (2025/26 rates):<br><br>
-      Lowest provider:  ~<span class="negative">£6,800/year</span><br>
-      Average provider: ~<span class="highlight">£7,200/year</span><br>
-      Best provider:    ~<span class="result">£7,500/year</span><br><br>
-      Difference (best vs worst): <span class="result">£700/year</span><br>
-      Over 20 years: <span class="result">£14,000</span><br>
-      Over 25 years: <span class="result">£17,500</span>
-    </div>
+    <div class="mb">£100,000 pot, age 65, single-life level annuity (2025/26 rates):
+
+Lowest provider:  ~<span class="negative">£6,800/year</span>
+Average provider: ~<span class="highlight">£7,200/year</span>
+Best provider:    ~<span class="result">£7,500/year</span>
+
+Difference (best vs worst): <span class="result">£700/year</span>
+Over 20 years: <span class="result">£14,000</span>
+Over 25 years: <span class="result">£17,500</span></div>
 
     <div class="pln">
       Same pot. Same age. Same type of annuity. But £700 per year more income — simply by getting quotes from multiple providers instead of accepting the first offer. Over a 25-year retirement, that's £17,500 extra from one phone call (or one comparison website visit). There is no easier money in personal finance.
@@ -436,12 +440,12 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
     <h3>ENHANCED ANNUITIES — MORE MONEY FOR WORSE HEALTH</h3>
     <p>If you have any health conditions — even common ones like high blood pressure, diabetes, or a history of smoking — you may qualify for an <strong>enhanced annuity</strong>. These pay more because the provider expects to pay out for a shorter period.</p>
 
-    <div class="mb">
-      £100,000 pot, age 65:<br><br>
-      Standard annuity:  ~<span class="highlight">£7,200/year</span><br>
-      Enhanced annuity:  ~<span class="result">£7,900–£8,600/year</span> (8–20% more)<br><br>
-      Extra income: <span class="result">£700–£1,400/year</span>
-    </div>
+    <div class="mb">£100,000 pot, age 65:
+
+Standard annuity:  ~<span class="highlight">£7,200/year</span>
+Enhanced annuity:  ~<span class="result">£7,900–£8,600/year</span> (8–20% more)
+
+Extra income: <span class="result">£700–£1,400/year</span></div>
 
     <div class="pt">
       <strong>You must declare your health conditions.</strong> Providers don't automatically check — you have to tell them. Conditions that commonly qualify include: high blood pressure, high cholesterol, diabetes, heart conditions, cancer history, obesity (BMI over 30), and smoking. Even conditions you've recovered from may qualify. Always complete the health questionnaire honestly and thoroughly.
@@ -456,19 +460,19 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
 
     <p><strong>Drawdown:</strong> You keep your pot invested and take income from it. You control how much you take and when. Your pot can grow if investments perform well — but it can also shrink if they don't. You bear the risk of running out of money.</p>
 
-    <div class="mb">
-      £200,000 pot, age 65:<br><br>
-      <span class="highlight">Annuity (7.2% rate):</span><br>
-      Income: <span class="result">£14,400/year</span> guaranteed for life<br>
-      Risk: none (income is guaranteed)<br>
-      Flexibility: none (rate and amount are fixed forever)<br>
-      On death: income stops (unless protection bought)<br><br>
-      <span class="highlight">Drawdown (4% withdrawal rate):</span><br>
-      Income: <span class="result">£8,000/year</span> (adjustable)<br>
-      Risk: investment performance, longevity<br>
-      Flexibility: full (change amount, timing, investments)<br>
-      On death: remaining pot passes to beneficiaries
-    </div>
+    <div class="mb">£200,000 pot, age 65:
+
+<span class="highlight">Annuity (7.2% rate):</span>
+Income: <span class="result">£14,400/year</span> guaranteed for life
+Risk: none (income is guaranteed)
+Flexibility: none (rate and amount are fixed forever)
+On death: income stops (unless protection bought)
+
+<span class="highlight">Drawdown (4% withdrawal rate):</span>
+Income: <span class="result">£8,000/year</span> (adjustable)
+Risk: investment performance, longevity
+Flexibility: full (change amount, timing, investments)
+On death: remaining pot passes to beneficiaries</div>
 
     <div class="pln">
       The annuity pays nearly double the drawdown withdrawal in this example — but you lose control and flexibility. Drawdown pays less initially but preserves capital and can grow. Many people use a combination: annuity for essential spending (so you never run out), drawdown for extras (so you keep flexibility). There's no single right answer — it depends on your health, your other income, your attitude to risk, and how long you expect to live.

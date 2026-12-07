@@ -109,6 +109,7 @@ qf-dapp/index.html                  # Notice that QF Games has closed (noindex)
 assets/
   pricing.js                        # Single source for prices, course data and the access ladder
   og-image.png                      # Social sharing image
+  maths-box.css                     # The one rule for how maths boxes (.mb) break lines
   fonts/                            # Self-hosted woff2 files, fonts.css and licences
   katex/0.16.9/                     # Self-hosted KaTeX
 
@@ -122,4 +123,5 @@ scripts/
   test-course-cards.js              # A pricing.js change reaches both pages
   test-partials.js                  # The partials and the lint
   test-ground-truth.js              # CLAUDE.md and the rules hold no module counts, prices or Payment Link counts
+  test-maths-boxes.js               # Maths boxes use the shared rule and the one source convention
 ```

@@ -21,8 +21,7 @@ const CRYPTO_MODULE_2 = {
 
       <p>Volatility is the standard deviation of returns. We use logarithmic returns because they're additive over time and symmetrical.</p>
 
-      <div class="mb">
-Simple return: r = (P₁ - P₀) / P₀
+      <div class="mb">Simple return: r = (P₁ - P₀) / P₀
 Log return:    r = ln(P₁ / P₀)
 
 BTC $30,000 → $60,000: simple = +100%, log = +69.3%
@@ -38,8 +37,7 @@ Typical annualised volatilities:
   S&P 500:      15-20%     Gold:         12-18%
   EUR/USD:       8-12%     Bitcoin:      60-80%
   Ethereum:     80-100%    Large alts:  100-150%
-  Small alts:  150-300%+
-      </div>
+  Small alts:  150-300%+</div>
 
       <div class="pln">
         Bitcoin moves in a day what the S&P 500 moves in a week. Ethereum moves in a day what the S&P moves in a month. Every position sizing decision must account for this.
@@ -47,8 +45,7 @@ Typical annualised volatilities:
 
       <h3>Vol-Adjusted Position Sizing</h3>
 
-      <div class="mb">
-If you'd hold £1,000 of FTSE 100 (vol ~15%),
+      <div class="mb">If you'd hold £1,000 of FTSE 100 (vol ~15%),
 the equivalent-RISK crypto positions are:
 
   BTC (vol ~70%):      £1,000 × (15/70)  = £214
@@ -58,13 +55,11 @@ the equivalent-RISK crypto positions are:
 
 Most retail crypto traders hold 5-10× larger positions
 than the equivalent risk in equities. They think in pounds,
-not in sigma. That's the mistake.
-      </div>
+not in sigma. That's the mistake.</div>
 
       <h3>Fat Tails — Why Normal Distribution Fails</h3>
 
-      <div class="mb">
-Normal distribution predicts (for BTC daily σ ≈ 3.5%):
+      <div class="mb">Normal distribution predicts (for BTC daily σ ≈ 3.5%):
   P(>2σ daily move, >7%):   4.6%  → ~17 days/year
   P(>3σ, >10.5%):           0.27% → ~1 day/year
   P(>4σ, >14%):             0.006% → once per 44 years
@@ -82,8 +77,7 @@ extreme crypto moves by a factor of ~4,000×.
 
 Crypto follows a power law: P(|r| > x) ∝ x^(-α), α ≈ 2.5-3.5
 This means extreme events are ORDERS OF MAGNITUDE more likely
-than Gaussian models predict.
-      </div>
+than Gaussian models predict.</div>
 
       <div class="dg">
         Any risk model using normal distribution for crypto is wrong at the tails by orders of magnitude. A "5-sigma event" happens nearly annually in Bitcoin. Risk frameworks must use fat-tailed distributions — Module 10 covers this completely.
@@ -91,8 +85,7 @@ than Gaussian models predict.
 
       <h3>Volatility Clustering</h3>
 
-      <div class="mb">
-High vol follows high vol. Low vol follows low vol.
+      <div class="mb">High vol follows high vol. Low vol follows low vol.
 
 Autocorrelation of |daily returns|:
   Lag 1 day:   ρ ≈ 0.25-0.35
@@ -105,13 +98,11 @@ term. Direction is not. You can estimate HOW MUCH it will
 move. You cannot estimate WHICH WAY.
 
 Action: after a large daily move, tighten risk management.
-Reduce positions or widen stops. The cluster hasn't ended.
-      </div>
+Reduce positions or widen stops. The cluster hasn't ended.</div>
 
       <h3>Drawdown Asymmetry</h3>
 
-      <div class="mb">
-  Loss  → Gain needed to recover
+      <div class="mb">  Loss  → Gain needed to recover
   -10%  → +11.1%        -50% → +100%
   -20%  → +25.0%        -70% → +233%
   -30%  → +42.9%        -80% → +400%
@@ -126,8 +117,7 @@ Historical max drawdowns:
   LUNA: -99.99% (2022)
 
 After -90%, you need +900% to break even.
-Most altcoins that drop 90%+ never recover.
-      </div>
+Most altcoins that drop 90%+ never recover.</div>
 
       <div class="pln">
         Position sizing matters more than entry price. You can survive a 50% drawdown on a small position. You cannot survive a 90% drawdown on your entire portfolio. The asymmetry of drawdowns is the most important number in crypto risk management.
@@ -135,8 +125,7 @@ Most altcoins that drop 90%+ never recover.
 
       <h3>Variance Drag on Leveraged Positions</h3>
 
-      <div class="mb">
-Expected compound return ≈ μ - σ²/2 (per period)
+      <div class="mb">Expected compound return ≈ μ - σ²/2 (per period)
 
 At 1× leverage, BTC daily σ = 3.5%:
   Daily drag = (0.035)²/2 = 0.06%
@@ -153,8 +142,7 @@ At 10× leverage, effective σ = 35%:
 Leveraged positions in volatile assets decay mathematically
 even if the underlying goes NOWHERE. This is variance drag —
 and it's why leveraged crypto ETFs are wealth destruction
-machines over any holding period longer than a day.
-      </div>
+machines over any holding period longer than a day.</div>
 
       <div class="dg" style="margin-top:1.5rem;">
         <strong>FCA risk warning:</strong> Cryptoassets are not regulated in the UK. Capital at risk. This is mathematical education, not financial advice.

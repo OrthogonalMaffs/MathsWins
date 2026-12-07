@@ -20,6 +20,7 @@
 <link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
 <!-- gen:analytics -->
 <script>
 /* Analytics: nothing is requested from Google until the visitor accepts.
@@ -205,21 +206,18 @@ function modHow(c){c.innerHTML=`
 <h3>How Baccarat Works</h3>
 <p>Baccarat is the simplest table game in the casino. You make one decision (Player, Banker, or Tie), then cards are dealt according to fixed rules. You have NO further decisions. The game plays itself.</p>
 
-<div class="mb">
-<strong>Card values:</strong><br>
-Ace = 1, 2-9 = face value, 10/J/Q/K = 0<br>
-Hand value = sum of cards, take the last digit only.<br>
-Example: 7 + 8 = 15 → hand value = <span class="pos">5</span><br>
-Example: K + 6 = 6 → hand value = <span class="pos">6</span><br>
-Best hand: 9 ("natural nine")
-</div>
+<div class="mb"><strong>Card values:</strong>
+Ace = 1, 2-9 = face value, 10/J/Q/K = 0
+Hand value = sum of cards, take the last digit only.
+Example: 7 + 8 = 15 → hand value = <span class="pos">5</span>
+Example: K + 6 = 6 → hand value = <span class="pos">6</span>
+Best hand: 9 ("natural nine")</div>
 
-<div class="mb">
-<strong>The draw rules (you don't choose — these are automatic):</strong><br><br>
-<span class="pos">Natural:</span> If Player or Banker has 8 or 9, no more cards. Highest wins.<br>
-<span class="pos">Player:</span> Stands on 6-7. Draws on 0-5.<br>
-<span class="pos">Banker:</span> Depends on Banker's total AND what the Player drew. Complex table — but the point is YOU DON'T DECIDE. The dealer follows the rules automatically.
-</div>
+<div class="mb"><strong>The draw rules (you don't choose — these are automatic):</strong>
+
+<span class="pos">Natural:</span> If Player or Banker has 8 or 9, no more cards. Highest wins.
+<span class="pos">Player:</span> Stands on 6-7. Draws on 0-5.
+<span class="pos">Banker:</span> Depends on Banker's total AND what the Player drew. Complex table — but the point is YOU DON'T DECIDE. The dealer follows the rules automatically.</div>
 
 <div class="pln">In plain English: baccarat is the only casino card game where the player makes ZERO strategic decisions after the initial bet. There is no skill, no strategy, no card counting that changes the outcome. You pick a side and watch.</div>
 
@@ -230,42 +228,39 @@ function modBets(c){c.innerHTML=`
 <div class="tut">
 <h3>The Three Bets — Full Probability Breakdown</h3>
 
-<div class="mb">
-<strong>Using an 8-deck shoe:</strong><br><br>
-P(Banker wins) = <span class="pos">45.86%</span><br>
-P(Player wins) = <span class="pos">44.62%</span><br>
-P(Tie) = <span class="pos">9.52%</span><br><br>
-Total: 100% ✓
-</div>
+<div class="mb"><strong>Using an 8-deck shoe:</strong>
+
+P(Banker wins) = <span class="pos">45.86%</span>
+P(Player wins) = <span class="pos">44.62%</span>
+P(Tie) = <span class="pos">9.52%</span>
+
+Total: 100% ✓</div>
 
 <div class="pt">Banker wins more often than Player. This is because of the draw rules — Banker acts second and its draw decision depends on what the Player drew. This gives Banker a slight information advantage, similar to the dealer's advantage in blackjack.</div>
 
 <h3>Bet 1: Banker (Best Bet)</h3>
-<div class="mb">
-Pays: 1:1 minus 5% commission (so you get 0.95:1)<br>
-P(win): 45.86%<br>
-P(lose): 44.62% (ties push — you get your bet back)<br><br>
-EV = (0.4586 × 0.95) − (0.4462 × 1) = 0.4357 − 0.4462 = <span class="neg">−0.0106</span><br>
-House edge: <span class="neg">1.06%</span>
-</div>
+<div class="mb">Pays: 1:1 minus 5% commission (so you get 0.95:1)
+P(win): 45.86%
+P(lose): 44.62% (ties push — you get your bet back)
+
+EV = (0.4586 × 0.95) − (0.4462 × 1) = 0.4357 − 0.4462 = <span class="neg">−0.0106</span>
+House edge: <span class="neg">1.06%</span></div>
 
 <h3>Bet 2: Player (Second Best)</h3>
-<div class="mb">
-Pays: 1:1 (no commission)<br>
-P(win): 44.62%<br>
-P(lose): 45.86%<br><br>
-EV = (0.4462 × 1) − (0.4586 × 1) = <span class="neg">−0.0124</span><br>
-House edge: <span class="neg">1.24%</span>
-</div>
+<div class="mb">Pays: 1:1 (no commission)
+P(win): 44.62%
+P(lose): 45.86%
+
+EV = (0.4462 × 1) − (0.4586 × 1) = <span class="neg">−0.0124</span>
+House edge: <span class="neg">1.24%</span></div>
 
 <h3>Bet 3: Tie (THE TRAP)</h3>
-<div class="mb">
-Pays: 8:1<br>
-P(win): 9.52%<br>
-P(lose): 90.48%<br><br>
-EV = (0.0952 × 8) − (0.9048 × 1) = 0.7616 − 0.9048 = <span class="neg">−0.1432</span><br>
-House edge: <span class="neg">14.36%</span>
-</div>
+<div class="mb">Pays: 8:1
+P(win): 9.52%
+P(lose): 90.48%
+
+EV = (0.0952 × 8) − (0.9048 × 1) = 0.7616 − 0.9048 = <span class="neg">−0.1432</span>
+House edge: <span class="neg">14.36%</span></div>
 
 <div class="dg">The Tie bet has a 14.36% house edge — worse than American roulette (5.26%), worse than most slot machines. Never bet Tie. The 8:1 payout looks attractive. The probability makes it a disaster.</div>
 
@@ -279,29 +274,29 @@ function modComm(c){c.innerHTML=`
 
 <div class="pt">No. The commission exists BECAUSE Banker wins more often. Without commission, Banker would be a +EV bet (the player would have the edge). The 5% commission is exactly calibrated to give the casino a thin margin while still making Banker the best bet.</div>
 
-<div class="mb">
-<strong>Without commission:</strong><br>
-Banker EV = 0.4586 − 0.4462 = <span class="pos">+0.0124 (+1.24%)</span> — player has the edge!<br><br>
+<div class="mb"><strong>Without commission:</strong>
+Banker EV = 0.4586 − 0.4462 = <span class="pos">+0.0124 (+1.24%)</span> — player has the edge!
 
-<strong>With 5% commission:</strong><br>
-Banker EV = (0.4586 × 0.95) − 0.4462 = <span class="neg">−0.0106 (−1.06%)</span> — casino's edge<br><br>
+<strong>With 5% commission:</strong>
+Banker EV = (0.4586 × 0.95) − 0.4462 = <span class="neg">−0.0106 (−1.06%)</span> — casino's edge
 
-<strong>Player (no commission):</strong><br>
-Player EV = 0.4462 − 0.4586 = <span class="neg">−0.0124 (−1.24%)</span><br><br>
+<strong>Player (no commission):</strong>
+Player EV = 0.4462 − 0.4586 = <span class="neg">−0.0124 (−1.24%)</span>
 
-Banker with commission: <span class="neg">−1.06%</span><br>
-Player without commission: <span class="neg">−1.24%</span><br><br>
-<strong>Banker is STILL better despite the commission.</strong>
-</div>
+Banker with commission: <span class="neg">−1.06%</span>
+Player without commission: <span class="neg">−1.24%</span>
+
+<strong>Banker is STILL better despite the commission.</strong></div>
 
 <div class="pln">The commission sounds like a penalty but it's just the price of being on the winning side more often. Even after paying 5% on every win, the Banker bet has a lower house edge than the commission-free Player bet. The maths is clear: always bet Banker.</div>
 
-<div class="mb">
-<strong>"No commission" baccarat tables:</strong><br><br>
-Some casinos offer "no commission" baccarat where Banker pays 1:1 like Player... BUT Banker wins on a 6 only pay 0.5:1 (half).<br><br>
-This changes the house edge to approximately <span class="neg">1.46%</span> — WORSE than standard commission baccarat (1.06%) and worse than Player (1.24%).<br><br>
-<span class="neg">"No commission" is a marketing trick that costs you more.</span>
-</div>
+<div class="mb"><strong>"No commission" baccarat tables:</strong>
+
+Some casinos offer "no commission" baccarat where Banker pays 1:1 like Player... BUT Banker wins on a 6 only pay 0.5:1 (half).
+
+This changes the house edge to approximately <span class="neg">1.46%</span> — WORSE than standard commission baccarat (1.06%) and worse than Player (1.24%).
+
+<span class="neg">"No commission" is a marketing trick that costs you more.</span></div>
 
 <div class="pt">The optimal baccarat strategy is the simplest in any casino game: bet Banker every hand. That's it. No pattern tracking, no alternating, no "follow the streak." Just Banker, every time, at 1.06% house edge.</div>
 </div>`}
@@ -313,25 +308,25 @@ function modScore(c){c.innerHTML=`
 
 <div class="dg">Why would the casino help you find patterns that could beat them? Because patterns DON'T exist. And tracking them keeps you at the table longer.</div>
 
-<div class="mb">
-<strong>The truth about baccarat patterns:</strong><br><br>
-Each hand is dealt from the same shoe — but the shoe contains hundreds of cards.<br>
-The outcome of hand #47 has no meaningful correlation with hand #48.<br>
-"Banker has won 5 in a row" does not make Player more likely on hand #6.<br>
-"The pattern says BBPBBP" tells you nothing about the next result.<br><br>
-The scorecard is the gambler's fallacy, made physical.
-</div>
+<div class="mb"><strong>The truth about baccarat patterns:</strong>
+
+Each hand is dealt from the same shoe — but the shoe contains hundreds of cards.
+The outcome of hand #47 has no meaningful correlation with hand #48.
+"Banker has won 5 in a row" does not make Player more likely on hand #6.
+"The pattern says BBPBBP" tells you nothing about the next result.
+
+The scorecard is the gambler's fallacy, made physical.</div>
 
 <div class="pln">In plain English: the casino gives you a scorecard because it WANTS you to believe in patterns. A player who thinks they've spotted a pattern bets bigger and stays longer. A player who bets Banker every hand for 2 hours and leaves is the casino's nightmare — low edge, short session, minimum revenue.</div>
 
-<div class="mb">
-<strong>Can you count cards in baccarat?</strong><br><br>
-Technically, yes. The composition of the remaining shoe slightly affects the probability of Banker vs Player.<br>
-Practically, no. The edge gained from baccarat card counting is approximately <span class="neg">0.01%</span> — one hundredth of one percent. You'd need to play millions of hands to see any benefit.<br><br>
-Compare to blackjack counting: ~1-2% edge.<br>
-Baccarat counting: ~0.01% edge.<br>
-It's not worth the effort. The game simply doesn't have enough decision-dependent variability.
-</div>
+<div class="mb"><strong>Can you count cards in baccarat?</strong>
+
+Technically, yes. The composition of the remaining shoe slightly affects the probability of Banker vs Player.
+Practically, no. The edge gained from baccarat card counting is approximately <span class="neg">0.01%</span> — one hundredth of one percent. You'd need to play millions of hands to see any benefit.
+
+Compare to blackjack counting: ~1-2% edge.
+Baccarat counting: ~0.01% edge.
+It's not worth the effort. The game simply doesn't have enough decision-dependent variability.</div>
 
 <div class="pt">Baccarat is the most honest game in the casino: there's nothing you can do to change the outcome. The house edge is low (1.06% on Banker), the game is fast, and no skill can help or hurt you. It's pure mathematics playing out in real time. Bet Banker. Ignore the scorecard. Accept the 1.06% cost of entertainment.</div>
 </div>`}
