@@ -62,11 +62,13 @@
 
 /* Maths: monospace, set apart, always followed by a plain-English line. */
 .lesson .mb{font-family:'DM Mono',monospace;font-size:.95rem;line-height:1.75;background:var(--surface2);
-  border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;margin:1rem 0 .4rem;color:var(--head);overflow-x:auto;white-space:pre}
+  border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;margin:1rem 0 .4rem;color:var(--head);overflow-x:auto}
 .lesson .mb .hl{color:var(--c-one)}
 .lesson .pln{color:var(--muted);font-size:.98rem;margin:.2rem 0 1rem;padding-left:.9rem;border-left:2px solid var(--border)}
 
-/* Tables */
+/* Tables: wide ones scroll inside their own box, never the page */
+.lesson .tw{overflow-x:auto;margin:1rem 0}
+.lesson .tw table{margin:0}
 .lesson table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.97rem}
 .lesson th,.lesson td{border-bottom:1px solid var(--border);padding:.45rem .6rem;text-align:left}
 .lesson th{font-family:'Outfit',sans-serif;font-weight:600;color:var(--muted);font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
@@ -89,4 +91,4 @@
 .lesson .roadmap b{display:block;color:var(--accent);font-family:'Outfit',sans-serif;font-size:.8rem}
 .lesson .card-sheet{border-left-color:var(--c-one)} .lesson .card-sheet .tag{color:var(--c-one)}
 .lesson .next{margin-top:2.5rem;color:var(--muted)}
-@media (max-width:600px){.lesson{font-size:1rem;padding:1rem .9rem 3rem}.lesson h1{font-size:1.6rem}.lesson .mb{font-size:.68rem;padding:.7rem .7rem}}
+@media (max-width:600px){.lesson{font-size:1rem;padding:1rem .9rem 3rem}.lesson h1{font-size:1.6rem}.lesson .mb{font-size:.68rem;padding:.7rem .7rem}.lesson table{font-size:.85rem}.lesson th,.lesson td{padding:.4rem .35rem}}

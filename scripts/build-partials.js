@@ -60,7 +60,8 @@ var PAGE_PARTIALS = {
     'learn/how-to-calculate-poker-odds/index.html',
     'learn/how-to-calculate-pot-odds/index.html',
     'learn/is-card-counting-illegal-uk/index.html',
-    'learn/overround-explained/index.html'
+    'learn/overround-explained/index.html',
+    'lab/gtv59rp7jh/index.html'
   ],
   'crypto-notice': [
     'academy/crypto-trading/index.html',
