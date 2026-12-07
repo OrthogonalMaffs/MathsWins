@@ -163,6 +163,26 @@
     updateUI();
   }
 
+  // The one place a sign-in response becomes a session: used by Google
+  // sign-in (/auth/google) and the magic-link restore page (/verify), which
+  // return the same shape { ok, session, user, products, premium }.
+  // name and picture may be empty (magic-link users); the UI falls back to
+  // the email and an initial.
+  function setSessionFromResponse(data) {
+    if (!data || !data.ok || !data.session || !data.user || !data.user.email) {
+      throw new Error((data && data.error) || 'Auth failed');
+    }
+    setSession(data.session);
+    applyPurchases(data.products, data.premium);
+    setUser({
+      email: data.user.email,
+      name: data.user.name || '',
+      picture: data.user.picture || '',
+      products: data.products,
+      premium: data.premium,
+    });
+  }
+
   // ---------------------------------------------------------------------------
   // Google Sign-In callback
   // ---------------------------------------------------------------------------
@@ -177,16 +197,7 @@
 
     apiPost('/auth/google', { credential: response.credential })
       .then(function (data) {
-        if (!data.ok) throw new Error(data.error || 'Auth failed');
-        setSession(data.session);
-        applyPurchases(data.products, data.premium);
-        setUser({
-          email: data.user.email,
-          name: data.user.name,
-          picture: data.user.picture,
-          products: data.products,
-          premium: data.premium,
-        });
+        setSessionFromResponse(data);
         window.location.reload();
       })
       .catch(function (err) {
@@ -619,6 +630,7 @@
       );
     },
     signOut: signOut,
+    setSessionFromResponse: setSessionFromResponse,
     refreshPurchases: refreshPurchases,
     onAuthChange: function (fn) {
       listeners.push(fn);
