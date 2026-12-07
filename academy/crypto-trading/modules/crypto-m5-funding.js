@@ -112,7 +112,7 @@ for you to profit. At 0.05%/8hr, BTC needs to rise
   When the cost is extreme, the market is fragile.</div>
 
       <div class="dg" style="margin-top:1.5rem;">
-        <strong>FCA risk warning:</strong> Cryptoassets are not regulated in the UK. Perpetual swap trading involves significant risk including leveraged losses exceeding deposits. Capital at risk. This is mathematical education, not financial advice.
+        <strong>FCA risk warning:</strong> Perpetual swap trading involves significant risk including leveraged losses exceeding deposits.
       </div>
     </div>
   `,

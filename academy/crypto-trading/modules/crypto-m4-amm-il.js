@@ -159,7 +159,7 @@ Higher reward within range. Catastrophic if price leaves range.</div>
       </div>
 
       <div class="dg" style="margin-top:1.5rem;">
-        <strong>FCA risk warning:</strong> Cryptoassets are not regulated in the UK. Providing liquidity in DeFi pools involves risk of impermanent loss, smart contract exploit, and total loss of deposited assets. Capital at risk.
+        <strong>FCA risk warning:</strong> Providing liquidity in DeFi pools involves risk of impermanent loss, smart contract exploit, and total loss of deposited assets.
       </div>
     </div>
   `,

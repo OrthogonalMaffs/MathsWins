@@ -522,8 +522,8 @@ Module 10: Risk Management for Fat-Tailed Markets        [Master]</div>
       </div>
 
       <div class="dg" style="margin-top:1.5rem;">
-        <strong>Important:</strong> This is mathematical education, not financial or investment advice. Cryptocurrency trading involves significant risk of loss. Never invest more than you can afford to lose.<br><br>
-        <strong>FCA risk warning:</strong> Cryptoassets are not regulated in the UK. The value of cryptoassets can go down as well as up, and you could lose all the money you invest. Capital at risk.
+        <strong>Important:</strong> Cryptocurrency trading involves significant risk of loss. Never invest more than you can afford to lose.<br><br>
+        <strong>FCA risk warning:</strong> The value of cryptoassets can go down as well as up, and you could lose all the money you invest.
       </div>
     </div>
   `,

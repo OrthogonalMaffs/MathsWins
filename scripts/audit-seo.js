@@ -14,6 +14,7 @@
 var fs = require('fs');
 var path = require('path');
 var loadPrices = require('./build-course-cards.js').loadPrices;
+var PAGE_PARTIALS = require('./build-partials.js').PAGE_PARTIALS;
 
 var ROOT = path.join(__dirname, '..');
 var SITE = 'https://mathswins.co.uk';
@@ -21,20 +22,20 @@ var TITLE_MIN = 30, TITLE_MAX = 60;
 var DESC_MIN = 70, DESC_MAX = 160;
 var OG = ['og:title', 'og:description', 'og:url', 'og:type', 'og:image'];
 
-// Section 12. Strings are matched exactly, including case. `variant` finds
-// near misses, which are quoted in the report and never counted as a match.
-var GAMBLING = ['0808 8020 133', 'GamCare', 'BeGambleAware'];
+// Section 12. The pages come from PAGE_PARTIALS; these are the strings each
+// notice must put on them. Strings are matched exactly, including case.
+// VARIANTS finds near misses, which are quoted in the report and never counted
+// as a match.
 var ADVICE = 'Not financial advice';
 var CRYPTO = 'Cryptoassets are not regulated in the UK';
-var NOTICES = {};
-['blackjack', 'poker', 'sports-betting', 'roulette', 'craps', 'slots', 'lottery', 'baccarat'].forEach(function (s) { NOTICES[s] = GAMBLING; });
-NOTICES['crypto-trading'] = [CRYPTO, ADVICE];
-NOTICES.trading = [ADVICE];
-NOTICES.options = [ADVICE];
+var NOTICE_STRINGS = {
+  'gambling-notice': ['0808 8020 133', 'GamCare'],
+  'crypto-notice': [CRYPTO],
+  'nfa-notice': [ADVICE]
+};
 var VARIANTS = {
   '0808 8020 133': /0808[\s-]*80[\s-]*20[\s-]*133|gambling helpline/i,
-  'GamCare': /gam\s?care/i,
-  'BeGambleAware': /(?:be\s?)?gamble\s?aware/i
+  'GamCare': /gam\s?care/i
 };
 VARIANTS[ADVICE] = /not\s+(?:\w+\s+){0,3}advice/i;
 VARIANTS[CRYPTO] = /crypto\s?(?:assets?|currenc\w+)\s[^.]{0,30}regulated/i;
@@ -403,10 +404,10 @@ function imgCheck(pages) {
 
 function noticeCheck(pages) {
   var rows = [], variants = [], gaps = 0;
-  Object.keys(NOTICES).forEach(function (slug) {
-    var p = pages.filter(function (q) { return q.path === '/academy/' + slug + '/'; })[0];
-    if (!p) { gaps++; rows.push([code('/academy/' + slug + '/'), '', '**page not found**']); return; }
-    NOTICES[slug].forEach(function (s) {
+  Object.keys(PAGE_PARTIALS).forEach(function (notice) { PAGE_PARTIALS[notice].forEach(function (file) {
+    var p = pages.filter(function (q) { return q.file === file; })[0];
+    if (!p) { gaps++; rows.push([code(urlPath(file)), '', '**page not found**']); return; }
+    NOTICE_STRINGS[notice].forEach(function (s) {
       var res;
       if (p.text.indexOf(s) !== -1) res = 'yes';
       else if (p.js.indexOf(s) !== -1) res = 'only in script text';
@@ -420,7 +421,7 @@ function noticeCheck(pages) {
         });
       }
     });
-  });
+  }); });
   return {
     count: gaps,
     summary: gaps + ' of ' + rows.length + ' required strings absent; ' + rows.filter(function (r) { return r[2] === 'only in script text'; }).length + ' only in script text',

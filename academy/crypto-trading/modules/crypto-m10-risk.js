@@ -210,7 +210,7 @@ The exciting approaches are the ones that blow up.</div>
       </div>
 
       <div class="dg" style="margin-top:1.5rem;">
-        <strong>FCA risk warning:</strong> Cryptoassets are not regulated in the UK. The value of cryptoassets can go down as well as up, and you could lose all the money you invest. Past performance is not indicative of future results. Risk models are approximations and may underestimate actual losses. Capital at risk. This is mathematical education, not financial advice.
+        <strong>FCA risk warning:</strong> The value of cryptoassets can go down as well as up, and you could lose all the money you invest. Past performance is not indicative of future results. Risk models are approximations and may underestimate actual losses.
       </div>
     </div>
   `,

@@ -340,7 +340,7 @@ finance. The attack surface is mathematically novel.</div>
       </div>
 
       <div class="dg" style="margin-top:1.5rem;">
-        <strong>FCA risk warning:</strong> Cryptoassets are not regulated in the UK. DeFi protocols carry smart contract risk, oracle risk, and exploit risk. Capital at risk. This is mathematical education, not financial advice.
+        <strong>FCA risk warning:</strong> DeFi protocols carry smart contract risk, oracle risk, and exploit risk.
       </div>
     </div>
   `,

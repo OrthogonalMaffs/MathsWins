@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* Shared page partials: one copy of the font links, the analytics snippet and
- * the cookie banner, written into every page.
+ * the cookie banner, written into every page, and one copy of each compliance
+ * notice, written into the pages listed for it in PAGE_PARTIALS.
  *
  * Each file scripts/partials/<name>.html is copied into every page between
  *
@@ -14,7 +15,13 @@
  * Rules checked on every page (see lint()):
  *   - it carries each REQUIRED partial exactly once;
  *   - it has no analytics or cookie-banner code outside the markers;
- *   - it loads no fonts or KaTeX from a third-party host.
+ *   - it loads no fonts or KaTeX from a third-party host;
+ *   - it carries each notice that PAGE_PARTIALS lists it for exactly once, and
+ *     no other notice;
+ *   - neither it nor a script it loads has the gambling helpline number outside
+ *     the gambling-notice block, or names GambleAware, which has closed.
+ * To give a page a notice, add it to PAGE_PARTIALS and put the empty markers
+ * directly before its cookie-banner block.
  * A page sends an analytics event only through mwTrack(name, params), which
  * is defined in the analytics partial; gtag may not be called from a page.
  */
@@ -33,10 +40,47 @@ var EXEMPT = {
   'qf-dapp/index.html': 'closure notice for the withdrawn QF dApp: no scripts, no analytics, noindex'
 };
 
+// Which pages carry which compliance notice. This is the only such list: the
+// lint below and scripts/audit-seo.js both read it.
+var PAGE_PARTIALS = {
+  'gambling-notice': [
+    'academy/index.html',
+    'academy/blackjack/index.html',
+    'academy/poker/index.html',
+    'academy/sports-betting/index.html',
+    'academy/roulette/index.html',
+    'academy/craps/index.html',
+    'academy/slots/index.html',
+    'academy/lottery/index.html',
+    'academy/baccarat/index.html',
+    'tools/poker-odds/index.html',
+    'tools/overround/index.html',
+    'tools/accumulator-calculator/index.html',
+    'tools/free-bet-calculator/index.html',
+    'learn/how-to-calculate-poker-odds/index.html',
+    'learn/how-to-calculate-pot-odds/index.html',
+    'learn/is-card-counting-illegal-uk/index.html',
+    'learn/overround-explained/index.html'
+  ],
+  'crypto-notice': [
+    'academy/crypto-trading/index.html',
+    'tools/crypto-liquidation/index.html',
+    'tools/impermanent-loss/index.html',
+    'learn/what-is-impermanent-loss/index.html'
+  ],
+  'nfa-notice': [
+    'academy/trading/index.html',
+    'academy/options/index.html',
+    'academy/crypto-trading/index.html'
+  ]
+};
+
 // Directories that hold no site pages.
 var SKIP_DIRS = { '.git': 1, '.github': 1, '.claude': 1, 'node_modules': 1, 'scripts': 1, 'docs': 1, 'cloudflare-worker': 1 };
 
-// Code that may exist only inside a generated block.
+// Code that may exist only inside a generated block: [pattern, description,
+// options]. With scripts: true the rule also covers the site scripts a page
+// loads. `exempt` names the pages a rule skips, and why.
 var FORBIDDEN = [
   [/googletagmanager\.com/i, 'Google tag loader'],
   [/google-analytics\.com/i, 'Google Analytics host'],
@@ -49,7 +93,9 @@ var FORBIDDEN = [
   [/\bmw_cookies\b/, 'cookie choice storage'],
   [/js\.stripe\.com\/v3\/buy-button\.js/, 'unused Stripe buy-button script'],
   [/fonts\.(?:googleapis|gstatic)\.com/i, 'Google Fonts host (fonts are served from /assets/fonts/)'],
-  [/cdn\.jsdelivr\.net/i, 'jsDelivr host (KaTeX is served from /assets/katex/)']
+  [/cdn\.jsdelivr\.net/i, 'jsDelivr host (KaTeX is served from /assets/katex/)'],
+  [/0808\s*8020\s*133/, 'gambling helpline outside the gambling-notice partial', { scripts: true, exempt: { 'terms/index.html': 'the Terms support list' } }],
+  [/begambleaware|gambleaware\.org/i, 'GambleAware closed 31 March 2026', { scripts: true }]
 ];
 
 function open(name) { return '<!-- gen:' + name + ' -->'; }
@@ -108,6 +154,18 @@ function outsideBlocks(html, partials) {
   return html;
 }
 
+// The site's own scripts that a page loads, as repo paths.
+function loadedScripts(html, file) {
+  var out = [], m, re = /<script\b[^>]*\ssrc\s*=\s*["']([^"']+)["']/gi;
+  while ((m = re.exec(html))) {
+    var src = m[1].replace(/[?#].*$/, '');
+    if (/^(?:[a-z]+:)?\/\//i.test(src)) continue;
+    var rel = src[0] === '/' ? src.slice(1) : path.posix.join(path.posix.dirname(file), src);
+    if (fs.existsSync(path.join(ROOT, rel))) out.push(rel);
+  }
+  return out;
+}
+
 // Returns a list of rule breaks for one page (empty when clean).
 function lint(html, partials, file) {
   var problems = [];
@@ -115,15 +173,27 @@ function lint(html, partials, file) {
     var n = count(html, open(name)), m = count(html, close(name));
     if (n !== 1 || m !== 1) problems.push(file + ': needs exactly one ' + open(name) + ' block (found ' + n + ' open, ' + m + ' close)');
   });
-  var rest = outsideBlocks(html, partials);
-  var lines = rest.split('\n');
-  FORBIDDEN.forEach(function (rule) {
-    for (var i = 0; i < lines.length; i++) {
-      if (rule[0].test(lines[i])) {
-        problems.push(file + ': ' + rule[1] + ' outside the generated blocks: ' + lines[i].trim().slice(0, 100));
-        break;
+  Object.keys(PAGE_PARTIALS).forEach(function (name) {
+    var want = PAGE_PARTIALS[name].indexOf(file) === -1 ? 0 : 1;
+    var n = count(html, open(name)), m = count(html, close(name));
+    if (n !== want || m !== want) problems.push(file + ': needs ' + (want ? 'exactly one ' : 'no ') + open(name) + ' block, by PAGE_PARTIALS (found ' + n + ' open, ' + m + ' close)');
+  });
+  function scan(text, where, rules) {
+    var lines = text.split('\n');
+    rules.forEach(function (rule) {
+      if (rule[2] && rule[2].exempt && rule[2].exempt[file]) return;
+      for (var i = 0; i < lines.length; i++) {
+        if (rule[0].test(lines[i])) {
+          problems.push(where + ': ' + rule[1] + ' outside the generated blocks: ' + lines[i].trim().slice(0, 100));
+          break;
+        }
       }
-    }
+    });
+  }
+  scan(outsideBlocks(html, partials), file, FORBIDDEN);
+  var scriptRules = FORBIDDEN.filter(function (rule) { return rule[2] && rule[2].scripts; });
+  loadedScripts(html, file).forEach(function (s) {
+    scan(fs.readFileSync(path.join(ROOT, s), 'utf8'), file + ' loads ' + s, scriptRules);
   });
   return problems;
 }
@@ -132,7 +202,10 @@ function main(argv) {
   var check = argv.indexOf('--check') !== -1;
   var partials = loadPartials();
   var stale = [], problems = [];
-  REQUIRED.forEach(function (name) { if (!(name in partials)) problems.push('missing partial: scripts/partials/' + name + '.html'); });
+  REQUIRED.concat(Object.keys(PAGE_PARTIALS)).forEach(function (name) { if (!(name in partials)) problems.push('missing partial: scripts/partials/' + name + '.html'); });
+  Object.keys(PAGE_PARTIALS).forEach(function (name) {
+    PAGE_PARTIALS[name].forEach(function (file) { if (!fs.existsSync(path.join(ROOT, file))) problems.push('PAGE_PARTIALS lists a page that does not exist: ' + file); });
+  });
   listPages().forEach(function (file) {
     var full = path.join(ROOT, file);
     var before = fs.readFileSync(full, 'utf8');
@@ -150,6 +223,6 @@ function main(argv) {
   return 0;
 }
 
-module.exports = { REQUIRED: REQUIRED, EXEMPT: EXEMPT, FORBIDDEN: FORBIDDEN, open: open, close: close, loadPartials: loadPartials, listPages: listPages, applyToHtml: applyToHtml, outsideBlocks: outsideBlocks, lint: lint };
+module.exports = { REQUIRED: REQUIRED, EXEMPT: EXEMPT, PAGE_PARTIALS: PAGE_PARTIALS, FORBIDDEN: FORBIDDEN, open: open, close: close, loadPartials: loadPartials, listPages: listPages, applyToHtml: applyToHtml, outsideBlocks: outsideBlocks, loadedScripts: loadedScripts, lint: lint };
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
