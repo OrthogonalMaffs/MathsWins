@@ -28,6 +28,7 @@
 <link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
 <!-- gen:analytics -->
 <script>
 /* Analytics: nothing is requested from Google until the visitor accepts.
@@ -253,26 +254,26 @@ function modWheel(c){
 <h3>The Mathematics of the Wheel</h3>
 <p>A European roulette wheel has 37 pockets: numbers 1-36 (red/black) plus one green zero. Every bet on the table has a house edge of exactly 2.70%. There are no exceptions.</p>
 
-<div class="mb">
-<strong>Bet types and their true probabilities:</strong><br><br>
-<span class="neg">Straight up (single number):</span> Pays 35:1. True odds: 36:1. P(win) = 1/37 = 2.70%<br>
-<span class="neg">Split (two numbers):</span> Pays 17:1. True odds: 17.5:1. P(win) = 2/37 = 5.41%<br>
-<span class="neg">Street (three numbers):</span> Pays 11:1. True odds: 11.33:1. P(win) = 3/37 = 8.11%<br>
-<span class="neg">Corner (four numbers):</span> Pays 8:1. True odds: 8.25:1. P(win) = 4/37 = 10.81%<br>
-<span class="neg">Six line (six numbers):</span> Pays 5:1. True odds: 5.17:1. P(win) = 6/37 = 16.22%<br>
-<span class="neg">Dozen/Column (12 numbers):</span> Pays 2:1. True odds: 2.08:1. P(win) = 12/37 = 32.43%<br>
-<span class="neg">Red/Black, Odd/Even, High/Low:</span> Pays 1:1. True odds: 1.06:1. P(win) = 18/37 = 48.65%
-</div>
+<div class="mb"><strong>Bet types and their true probabilities:</strong>
+
+<span class="neg">Straight up (single number):</span> Pays 35:1. True odds: 36:1. P(win) = 1/37 = 2.70%
+<span class="neg">Split (two numbers):</span> Pays 17:1. True odds: 17.5:1. P(win) = 2/37 = 5.41%
+<span class="neg">Street (three numbers):</span> Pays 11:1. True odds: 11.33:1. P(win) = 3/37 = 8.11%
+<span class="neg">Corner (four numbers):</span> Pays 8:1. True odds: 8.25:1. P(win) = 4/37 = 10.81%
+<span class="neg">Six line (six numbers):</span> Pays 5:1. True odds: 5.17:1. P(win) = 6/37 = 16.22%
+<span class="neg">Dozen/Column (12 numbers):</span> Pays 2:1. True odds: 2.08:1. P(win) = 12/37 = 32.43%
+<span class="neg">Red/Black, Odd/Even, High/Low:</span> Pays 1:1. True odds: 1.06:1. P(win) = 18/37 = 48.65%</div>
 
 <div class="pt">Notice: EVERY bet pays slightly less than the true odds. That gap — the difference between the payout and the true probability — is the house edge. It's always 2.70% on a European wheel.</div>
 
-<div class="mb">
-<strong>The house edge formula:</strong><br><br>
-EV per £1 bet = (P(win) × payout) + (P(lose) × −1)<br><br>
-Red/Black: (18/37 × 1) + (19/37 × −1) = 0.4865 − 0.5135 = <span class="neg">−0.027</span><br>
-Straight up: (1/37 × 35) + (36/37 × −1) = 0.9459 − 0.9730 = <span class="neg">−0.027</span><br><br>
-<strong>−0.027 = −2.70%. Every bet. Every time. No exceptions.</strong>
-</div>
+<div class="mb"><strong>The house edge formula:</strong>
+
+EV per £1 bet = (P(win) × payout) + (P(lose) × −1)
+
+Red/Black: (18/37 × 1) + (19/37 × −1) = 0.4865 − 0.5135 = <span class="neg">−0.027</span>
+Straight up: (1/37 × 35) + (36/37 × −1) = 0.9459 − 0.9730 = <span class="neg">−0.027</span>
+
+<strong>−0.027 = −2.70%. Every bet. Every time. No exceptions.</strong></div>
 
 <div class="pln">In plain English: for every £100 you bet on roulette, you will lose £2.70 on average. It doesn't matter if you bet red, black, a single number, a dozen, or any combination. The house edge is identical on every bet.</div>
 
@@ -281,11 +282,10 @@ Straight up: (1/37 × 35) + (36/37 × −1) = 0.9459 − 0.9730 = <span class="n
 <h3>Why Combinations Don't Help</h3>
 <p>"But what if I bet on both red AND the third column? That covers more numbers!"</p>
 
-<div class="mb">
-Covering more numbers increases your P(win) but reduces your payout proportionally.<br>
-The expected value per £1 wagered is ALWAYS <span class="neg">−2.70%</span>, regardless of which combination of bets you place.<br><br>
-Covering 35 out of 37 numbers? You'll win 35/37 = 94.6% of spins — but your net profit when you win is tiny, and the two spins you lose wipe out all gains plus 2.70% more.
-</div>
+<div class="mb">Covering more numbers increases your P(win) but reduces your payout proportionally.
+The expected value per £1 wagered is ALWAYS <span class="neg">−2.70%</span>, regardless of which combination of bets you place.
+
+Covering 35 out of 37 numbers? You'll win 35/37 = 94.6% of spins — but your net profit when you win is tiny, and the two spins you lose wipe out all gains plus 2.70% more.</div>
 
 <div class="pt">There is no combination of bets that changes the house edge. This is mathematically provable. The expected value of any combination of bets equals the sum of the expected values of each individual bet. Since every individual bet has EV = −2.70%, every combination also has EV = −2.70%.</div>
 </div>`;
@@ -298,28 +298,27 @@ function modMartingale(c){
 <h3>The Martingale System: Why It Fails</h3>
 <p>The Martingale is the most famous betting system: double your bet after every loss. When you eventually win, you recover all losses plus one unit of profit.</p>
 
-<div class="mb">
-<strong>Example sequence (£10 starting bet on red):</strong><br><br>
-Spin 1: Bet £10 → <span class="neg">Lose</span> → Down £10<br>
-Spin 2: Bet £20 → <span class="neg">Lose</span> → Down £30<br>
-Spin 3: Bet £40 → <span class="neg">Lose</span> → Down £70<br>
-Spin 4: Bet £80 → <span class="neg">Lose</span> → Down £150<br>
-Spin 5: Bet £160 → <span class="neg">Lose</span> → Down £310<br>
-Spin 6: Bet £320 → <span class="neg">Lose</span> → Down £630<br>
-Spin 7: Bet £640 → <span class="pos">Win!</span> → Down £630 + £640 = <span class="pos">+£10 profit</span>
-</div>
+<div class="mb"><strong>Example sequence (£10 starting bet on red):</strong>
+
+Spin 1: Bet £10 → <span class="neg">Lose</span> → Down £10
+Spin 2: Bet £20 → <span class="neg">Lose</span> → Down £30
+Spin 3: Bet £40 → <span class="neg">Lose</span> → Down £70
+Spin 4: Bet £80 → <span class="neg">Lose</span> → Down £150
+Spin 5: Bet £160 → <span class="neg">Lose</span> → Down £310
+Spin 6: Bet £320 → <span class="neg">Lose</span> → Down £630
+Spin 7: Bet £640 → <span class="pos">Win!</span> → Down £630 + £640 = <span class="pos">+£10 profit</span></div>
 
 <p>Looks clever. Seven spins of stress for £10 profit. But here's why it's catastrophic:</p>
 
 <div class="pt">After 7 consecutive losses, your next bet is £1,280. After 10 losses: £10,240. After 13: £81,920. The bet size grows exponentially while the profit stays at £10. You're risking £81,920 to win £10.</div>
 
-<div class="mb">
-<strong>P(losing 10 in a row on red):</strong><br>
-(19/37)^10 = <span class="neg">0.162%</span> ≈ 1 in 617 sequences<br><br>
-Sounds rare. But if you play 100 spins per session, 3 sessions per week:<br>
-You'll hit a 10-loss streak approximately <span class="neg">once every 2 weeks</span>.<br><br>
-When it happens, you lose <span class="neg">£10,230</span> (or hit the table maximum and can't recover).
-</div>
+<div class="mb"><strong>P(losing 10 in a row on red):</strong>
+(19/37)^10 = <span class="neg">0.162%</span> ≈ 1 in 617 sequences
+
+Sounds rare. But if you play 100 spins per session, 3 sessions per week:
+You'll hit a 10-loss streak approximately <span class="neg">once every 2 weeks</span>.
+
+When it happens, you lose <span class="neg">£10,230</span> (or hit the table maximum and can't recover).</div>
 
 <div class="pln">In plain English: the Martingale trades MANY small wins for RARE catastrophic losses. It FEELS like it works because you win most sessions. But the occasional wipeout more than erases all your winnings. Over enough time, you lose exactly 2.70% of total money wagered — same as any other strategy.</div>
 </div>
@@ -403,33 +402,29 @@ function modGraveyard(c){
 <div class="pt">This isn't an opinion. It's a theorem. The expected value of any sequence of bets is the sum of the expected values of each individual bet. Since every bet has EV = −2.70%, every sequence has total EV = −2.70% × total amount wagered.</div>
 
 <h3>Fibonacci System</h3>
-<div class="mb">
-Bet sequence follows Fibonacci: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55...<br>
-After a loss, move to next number. After a win, move back two.<br><br>
-<span class="neg">Why it fails:</span> Same as Martingale but slower escalation. Still hits table limits. Still loses 2.70% of total wagered. The Fibonacci sequence grows exponentially (just slower than doubling).
-</div>
+<div class="mb">Bet sequence follows Fibonacci: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55...
+After a loss, move to next number. After a win, move back two.
+
+<span class="neg">Why it fails:</span> Same as Martingale but slower escalation. Still hits table limits. Still loses 2.70% of total wagered. The Fibonacci sequence grows exponentially (just slower than doubling).</div>
 
 <h3>D'Alembert System</h3>
-<div class="mb">
-Increase bet by 1 unit after a loss, decrease by 1 after a win.<br>
-Example: Bet 10, lose → bet 11, lose → bet 12, win → bet 11...<br><br>
-<span class="neg">Why it fails:</span> Assumes wins and losses "balance out." They don't — the zero ensures more losses than wins on even-money bets (48.65% vs 51.35%). Slow bleed guaranteed.
-</div>
+<div class="mb">Increase bet by 1 unit after a loss, decrease by 1 after a win.
+Example: Bet 10, lose → bet 11, lose → bet 12, win → bet 11...
+
+<span class="neg">Why it fails:</span> Assumes wins and losses "balance out." They don't — the zero ensures more losses than wins on even-money bets (48.65% vs 51.35%). Slow bleed guaranteed.</div>
 
 <h3>Labouchère (Cancellation) System</h3>
-<div class="mb">
-Write a sequence of numbers: 1-2-3-4-5. Bet = first + last (6).<br>
-Win: cross off both ends (sequence becomes 2-3-4). Lose: add the bet to end (1-2-3-4-5-6).<br>
-Goal: cancel all numbers for a profit equal to their sum.<br><br>
-<span class="neg">Why it fails:</span> Losing streaks cause the sequence to grow faster than wins can shrink it. Bets escalate. Table limits or bankroll ruin end the sequence uncompleted.
-</div>
+<div class="mb">Write a sequence of numbers: 1-2-3-4-5. Bet = first + last (6).
+Win: cross off both ends (sequence becomes 2-3-4). Lose: add the bet to end (1-2-3-4-5-6).
+Goal: cancel all numbers for a profit equal to their sum.
+
+<span class="neg">Why it fails:</span> Losing streaks cause the sequence to grow faster than wins can shrink it. Bets escalate. Table limits or bankroll ruin end the sequence uncompleted.</div>
 
 <h3>Paroli (Reverse Martingale)</h3>
-<div class="mb">
-Double your bet after a WIN. Reset after 3 consecutive wins or any loss.<br>
-Chasing winning streaks instead of recovering losses.<br><br>
-<span class="neg">Why it fails:</span> You need 3 consecutive wins (probability: (18/37)³ = 11.5%). Most of the time you lose your initial bet. When you do win 3 in a row, you profit 7 units — but the 88.5% of sequences where you don't wipe out the gains.
-</div>
+<div class="mb">Double your bet after a WIN. Reset after 3 consecutive wins or any loss.
+Chasing winning streaks instead of recovering losses.
+
+<span class="neg">Why it fails:</span> You need 3 consecutive wins (probability: (18/37)³ = 11.5%). Most of the time you lose your initial bet. When you do win 3 in a row, you profit 7 units — but the 88.5% of sequences where you don't wipe out the gains.</div>
 
 <div class="pln">Every system ever published is either (a) a betting progression that escalates to ruin, or (b) a flat-bet strategy that loses 2.70% steadily. There are no exceptions. If someone claims to have a winning roulette system, they either haven't played enough spins or they're selling something.</div>
 
@@ -446,14 +441,14 @@ function modFallacy(c){
 
 <div class="pt">Red is not due. The wheel has no memory. The probability of red on the next spin is EXACTLY 18/37 = 48.65%, regardless of what happened on the previous 8, 80, or 800 spins.</div>
 
-<div class="mb">
-<strong>P(9th spin is red | 8 blacks in a row) = 18/37 = 48.65%</strong><br><br>
-The previous results do not affect the next spin.<br>
-The wheel doesn't know what it did last time.<br>
-Each spin is an independent event.<br><br>
-<strong>P(8 blacks in a row) = (19/37)^8 = 0.65% ≈ 1 in 154</strong><br>
-This feels rare — but in 1000 spins, you'll see it about 6-7 times. It's not supernatural. It's statistics.
-</div>
+<div class="mb"><strong>P(9th spin is red | 8 blacks in a row) = 18/37 = 48.65%</strong>
+
+The previous results do not affect the next spin.
+The wheel doesn't know what it did last time.
+Each spin is an independent event.
+
+<strong>P(8 blacks in a row) = (19/37)^8 = 0.65% ≈ 1 in 154</strong>
+This feels rare — but in 1000 spins, you'll see it about 6-7 times. It's not supernatural. It's statistics.</div>
 
 <div class="pln">In plain English: the ball doesn't know what colour came before. It doesn't "owe" you a red. Each spin is fresh. The casino LOVES the gambler's fallacy because it makes people bet bigger after streaks, chasing "corrections" that don't exist.</div>
 </div>
@@ -514,33 +509,31 @@ function modHonest(c){
 <div class="pt">Roulette is entertainment, not an investment. The price of entertainment is 2.70% of whatever you bet. Know your price before you sit down.</div>
 
 <h3>Rules for Damage Limitation</h3>
-<div class="mb">
-<strong>1. Play European (single zero), NEVER American (double zero)</strong><br>
-European: 2.70% edge. American: 5.26% edge. That's nearly double. Always check for the double zero.<br><br>
+<div class="mb"><strong>1. Play European (single zero), NEVER American (double zero)</strong>
+European: 2.70% edge. American: 5.26% edge. That's nearly double. Always check for the double zero.
 
-<strong>2. Play "En Prison" or "La Partage" if available</strong><br>
-Some European tables return half your even-money bet when zero hits. This cuts the house edge to <span style="color:var(--green-bright)">1.35%</span> — the best roulette bet in existence.<br><br>
+<strong>2. Play "En Prison" or "La Partage" if available</strong>
+Some European tables return half your even-money bet when zero hits. This cuts the house edge to <span style="color:var(--green-bright)">1.35%</span> — the best roulette bet in existence.
 
-<strong>3. Set a LOSS LIMIT before you sit down</strong><br>
-Decide: "I will lose a maximum of £X tonight." When you hit it, leave. No exceptions. No "one more spin." The maths doesn't negotiate.<br><br>
+<strong>3. Set a LOSS LIMIT before you sit down</strong>
+Decide: "I will lose a maximum of £X tonight." When you hit it, leave. No exceptions. No "one more spin." The maths doesn't negotiate.
 
-<strong>4. Set a WIN LIMIT too</strong><br>
-If you're up £Y, leave. Variance gave you a gift — take it. The longer you stay, the more the 2.70% reclaims.<br><br>
+<strong>4. Set a WIN LIMIT too</strong>
+If you're up £Y, leave. Variance gave you a gift — take it. The longer you stay, the more the 2.70% reclaims.
 
-<strong>5. Bet less, play longer</strong><br>
-If your entertainment budget is £100, betting £5 per spin gives you ~20 spins (expected loss: £2.70). Betting £1 per spin gives you ~100 spins (expected loss: £2.70). Same cost, five times the entertainment.<br><br>
+<strong>5. Bet less, play longer</strong>
+If your entertainment budget is £100, betting £5 per spin gives you ~20 spins (expected loss: £2.70). Betting £1 per spin gives you ~100 spins (expected loss: £2.70). Same cost, five times the entertainment.
 
-<strong>6. Never chase losses</strong><br>
-This is the #1 rule of all gambling. When you're losing, the WORST thing you can do is increase your bets. The maths hasn't changed. You're just losing faster.
-</div>
+<strong>6. Never chase losses</strong>
+This is the #1 rule of all gambling. When you're losing, the WORST thing you can do is increase your bets. The maths hasn't changed. You're just losing faster.</div>
 
-<div class="mb">
-<strong>Expected cost of a roulette session:</strong><br><br>
-£5/spin × 50 spins = £250 wagered × 2.70% = <span class="neg">£6.75 expected loss</span><br>
-£10/spin × 50 spins = £500 wagered × 2.70% = <span class="neg">£13.50 expected loss</span><br>
-£25/spin × 50 spins = £1250 wagered × 2.70% = <span class="neg">£33.75 expected loss</span><br><br>
-Think of it like cinema tickets: £6.75 for an hour of entertainment? Not unreasonable. But know the price BEFORE you sit down.
-</div>
+<div class="mb"><strong>Expected cost of a roulette session:</strong>
+
+£5/spin × 50 spins = £250 wagered × 2.70% = <span class="neg">£6.75 expected loss</span>
+£10/spin × 50 spins = £500 wagered × 2.70% = <span class="neg">£13.50 expected loss</span>
+£25/spin × 50 spins = £1250 wagered × 2.70% = <span class="neg">£33.75 expected loss</span>
+
+Think of it like cinema tickets: £6.75 for an hour of entertainment? Not unreasonable. But know the price BEFORE you sit down.</div>
 
 <div class="pln">The most expensive roulette player is the one who doesn't know the maths. They chase losses, believe in systems, play American tables, and never set limits. The cheapest roulette player knows exactly what it costs, treats it as entertainment, and walks away when the budget is spent.</div>
 

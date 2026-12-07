@@ -18,8 +18,7 @@ const CRYPTO_MODULE_8 = {
       </div>
 
       <h3>Correlation in Crypto — The Numbers</h3>
-      <div class="mb">
-Correlation coefficients (ρ) for major crypto pairs:
+      <div class="mb">Correlation coefficients (ρ) for major crypto pairs:
 
   BTC/ETH:   ρ ≈ 0.85 (normal), 0.92+ (crashes)
   BTC/SOL:   ρ ≈ 0.75 (normal), 0.88+ (crashes)
@@ -38,12 +37,10 @@ Cross-asset correlations:
 
 Key: crypto-to-crypto correlation is HIGH.
 Crypto-to-traditional-assets correlation is LOW to MODERATE.
-True diversification requires CROSSING asset classes.
-      </div>
+True diversification requires CROSSING asset classes.</div>
 
       <h3>Portfolio Variance with Correlated Assets</h3>
-      <div class="mb">
-For 2 assets: σ²_p = w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρσ₁σ₂
+      <div class="mb">For 2 assets: σ²_p = w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρσ₁σ₂
 
 50/50 BTC(σ=70%)/ETH(σ=90%), ρ=0.85:
   σ²_p = 0.25×0.49 + 0.25×0.81 + 2×0.25×0.85×0.70×0.90
@@ -64,12 +61,10 @@ Compare: 50/50 BTC(70%)/S&P 500(16%), ρ=0.40:
 Weighted average σ: 43%. Reduction: 9.5%.
 Still modest, but 2.5× the diversification benefit.
 And the max drawdown in a crypto crash is dramatically
-reduced by the S&P allocation holding relatively steady.
-      </div>
+reduced by the S&P allocation holding relatively steady.</div>
 
       <h3>Beta — How Alts Amplify BTC Moves</h3>
-      <div class="mb">
-β = how much an asset moves relative to BTC.
+      <div class="mb">β = how much an asset moves relative to BTC.
   β = 1.0: moves in line with BTC
   β = 1.5: moves 50% more than BTC (both up and down)
   β = 2.0: double BTC's moves
@@ -87,12 +82,10 @@ If BTC drops 20%:
   Meme coin drops ~60-80% (β=3-4)
 
 Your "diversified" 5-coin portfolio doesn't reduce risk.
-It AMPLIFIES it through high-beta exposure.
-      </div>
+It AMPLIFIES it through high-beta exposure.</div>
 
       <h3>The Mathematics of Rebalancing</h3>
-      <div class="mb">
-Rebalancing: returning portfolio to target weights periodically.
+      <div class="mb">Rebalancing: returning portfolio to target weights periodically.
 
 50/50 BTC/USDC portfolio, rebalanced monthly:
   BTC rises 20%: portfolio now 54.5/45.5
@@ -113,8 +106,7 @@ Rebalancing: returning portfolio to target weights periodically.
 
   The rebalancing bonus comes from harvesting volatility.
   The more volatile the asset, the more rebalancing adds value.
-  Crypto is extremely volatile → rebalancing is extremely valuable.
-      </div>
+  Crypto is extremely volatile → rebalancing is extremely valuable.</div>
 
       <div class="pln">
         Rebalancing doesn't require predicting the market. It requires discipline: sell what's gone up, buy what's gone down, maintain your target weights. The maths does the rest. In a high-volatility environment like crypto, the rebalancing bonus can add 5-15% annualised return compared to a static allocation.

@@ -28,6 +28,7 @@
 <link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
 <!-- gen:analytics -->
 <script>
 /* Analytics: nothing is requested from Google until the visitor accepts.
@@ -519,64 +520,58 @@ TUTORIALS.p1 = `
 <div class="pln"><strong>Pre-flop</strong> means before any community cards are dealt — you've only seen your two hole cards.</div>
 
 <h3>Hand Rankings (Best to Worst)</h3>
-<div class="mb">
-1. <span class="pos">Royal Flush</span> — A K Q J 10 same suit (1 in 649,740)<br>
-2. <span class="pos">Straight Flush</span> — Five consecutive, same suit (1 in 72,193)<br>
-3. <span class="pos">Four of a Kind</span> — Four cards same rank (1 in 4,165)<br>
-4. <span class="pos">Full House</span> — Three of a kind + pair (1 in 694)<br>
-5. <span class="pos">Flush</span> — Five cards same suit (1 in 509)<br>
-6. <span class="pos">Straight</span> — Five consecutive cards (1 in 255)<br>
-7. Three of a Kind — Three same rank (1 in 47)<br>
-8. Two Pair — Two different pairs (1 in 21)<br>
-9. One Pair — One pair (1 in 2.4)<br>
-10. <span class="neg">High Card</span> — Nothing (1 in 2)
-</div>
+<div class="mb">1. <span class="pos">Royal Flush</span> — A K Q J 10 same suit (1 in 649,740)
+2. <span class="pos">Straight Flush</span> — Five consecutive, same suit (1 in 72,193)
+3. <span class="pos">Four of a Kind</span> — Four cards same rank (1 in 4,165)
+4. <span class="pos">Full House</span> — Three of a kind + pair (1 in 694)
+5. <span class="pos">Flush</span> — Five cards same suit (1 in 509)
+6. <span class="pos">Straight</span> — Five consecutive cards (1 in 255)
+7. Three of a Kind — Three same rank (1 in 47)
+8. Two Pair — Two different pairs (1 in 21)
+9. One Pair — One pair (1 in 2.4)
+10. <span class="neg">High Card</span> — Nothing (1 in 2)</div>
 
 <div class="pln">You'll make a pair or better about 50% of the time with five cards. But you'll make two pair or better only about 24% of the time. A flush? About 0.2% with five random cards. Don't chase flushes without pot odds (Module 2).</div>
 
 <h3>Suited vs Offsuit — Why It Matters</h3>
-<div class="mb">
-<strong>A♠K♠ (suited) vs A♣K♦ (offsuit):</strong><br><br>
-AKs wins ~67% vs a random hand<br>
-AKo wins ~65% vs a random hand<br><br>
-That 2% difference seems small. But over 10,000 hands, suited connectors make flushes and flush draws that offsuit hands simply cannot. <span class="pos">Suited adds approximately 3-4% equity</span> to any hand.
-</div>
+<div class="mb"><strong>A♠K♠ (suited) vs A♣K♦ (offsuit):</strong>
+
+AKs wins ~67% vs a random hand
+AKo wins ~65% vs a random hand
+
+That 2% difference seems small. But over 10,000 hands, suited connectors make flushes and flush draws that offsuit hands simply cannot. <span class="pos">Suited adds approximately 3-4% equity</span> to any hand.</div>
 
 <div class="pln">A <strong>pocket pair</strong> means your two hole cards are the same rank — two kings, two sevens, etc. Also called "a pair in the hole."</div>
 
 <h3>The 13×13 Range Grid</h3>
 <p>Every possible starting hand fits on a 13×13 grid. Pairs run down the diagonal. Suited hands are above the diagonal. Offsuit hands are below. Learning to "see" this grid is essential.</p>
 
-<div class="mb">
-<strong>Reading the grid:</strong><br>
-• <span style="color:var(--blue)">Blue diagonal = pairs</span> (AA, KK, QQ...)<br>
-• <span style="color:var(--green-bright)">Green above = suited</span> (AKs, AQs, KJs...)<br>
-• <span style="color:var(--gold)">Gold below = offsuit</span> (AKo, AQo, KJo...)<br>
-• Bordered = playable from any position (the tightest range)<br>
-• Unbordered = fold from most positions
-</div>
+<div class="mb"><strong>Reading the grid:</strong>
+• <span style="color:var(--blue)">Blue diagonal = pairs</span> (AA, KK, QQ...)
+• <span style="color:var(--green-bright)">Green above = suited</span> (AKs, AQs, KJs...)
+• <span style="color:var(--gold)">Gold below = offsuit</span> (AKo, AQo, KJo...)
+• Bordered = playable from any position (the tightest range)
+• Unbordered = fold from most positions</div>
 
 <h3>Starting Hand Tiers</h3>
 <div class="pln"><strong>Premium hands</strong> are the strongest starting cards — hands so strong you'll almost always raise with them regardless of position.</div>
-<div class="mb">
-<strong>Tier 1 — Premium (always raise):</strong><br>
-<span class="pos">AA, KK, QQ, JJ, AKs, AKo</span><br>
-About 3% of hands. Raise from any position, every time.<br><br>
+<div class="mb"><strong>Tier 1 — Premium (always raise):</strong>
+<span class="pos">AA, KK, QQ, JJ, AKs, AKo</span>
+About 3% of hands. Raise from any position, every time.
 
-<strong>Tier 2 — Strong (raise from most positions):</strong><br>
-<span class="pos">TT, 99, AQs, AQo, AJs, KQs</span><br>
-About 5% of hands. Raise from middle position onward.<br><br>
+<strong>Tier 2 — Strong (raise from most positions):</strong>
+<span class="pos">TT, 99, AQs, AQo, AJs, KQs</span>
+About 5% of hands. Raise from middle position onward.
 
-<strong>Tier 3 — Playable (raise from late position):</strong><br>
-88, 77, ATs, AJo, KJs, QJs, JTs, KQo<br>
-About 7% of hands. Play from hijack, cutoff, button only.<br><br>
+<strong>Tier 3 — Playable (raise from late position):</strong>
+88, 77, ATs, AJo, KJs, QJs, JTs, KQo
+About 7% of hands. Play from hijack, cutoff, button only.
 
-<strong>Tier 4 — Speculative (button/blinds only):</strong><br>
-66, 55, 44, 33, 22, suited connectors (T9s-54s), suited Aces (A9s-A2s)<br>
-About 8% of hands. Only with position and the right price.<br><br>
+<strong>Tier 4 — Speculative (button/blinds only):</strong>
+66, 55, 44, 33, 22, suited connectors (T9s-54s), suited Aces (A9s-A2s)
+About 8% of hands. Only with position and the right price.
 
-<strong>Everything else: FOLD.</strong>
-</div>
+<strong>Everything else: FOLD.</strong></div>
 
 <div class="pln">Your <strong>kicker</strong> is your unpaired side card that breaks ties. If you and your opponent both have a pair of aces, whoever has the higher kicker wins.</div>
 
@@ -646,67 +641,64 @@ TUTORIALS.p2 = `
 
 <div class="pln"><strong>Drawing</strong> means you need one or more community cards to complete a strong hand. If you have four hearts and need one more for a flush, you're "on a flush draw."</div>
 
-<div class="mb">
-<strong>Common draws and their outs:</strong><br><br>
-Flush draw (4 to a flush): <span class="pos">9 outs</span> (13 of each suit, minus the 4 you can see)<br>
-Open-ended straight draw (e.g. 6789): <span class="pos">8 outs</span> (4 fives + 4 tens)<br>
-Gutshot straight draw (e.g. 679T): <span class="neg">4 outs</span> (4 eights only)<br>
-Two overcards (e.g. AK on a low board): <span class="pos">6 outs</span> (3 Aces + 3 Kings)<br>
-One pair → two pair or trips: <span class="neg">5 outs</span> (2 for trips + 3 for two pair)<br>
-Flush draw + overcards: <span class="pos">15 outs</span> (9 flush + 6 overcards)<br>
-Flush draw + open-ended straight: <span class="pos">15 outs</span> (9 flush + 8 straight, minus 2 overlap)
-</div>
+<div class="mb"><strong>Common draws and their outs:</strong>
+
+Flush draw (4 to a flush): <span class="pos">9 outs</span> (13 of each suit, minus the 4 you can see)
+Open-ended straight draw (e.g. 6789): <span class="pos">8 outs</span> (4 fives + 4 tens)
+Gutshot straight draw (e.g. 679T): <span class="neg">4 outs</span> (4 eights only)
+Two overcards (e.g. AK on a low board): <span class="pos">6 outs</span> (3 Aces + 3 Kings)
+One pair → two pair or trips: <span class="neg">5 outs</span> (2 for trips + 3 for two pair)
+Flush draw + overcards: <span class="pos">15 outs</span> (9 flush + 6 overcards)
+Flush draw + open-ended straight: <span class="pos">15 outs</span> (9 flush + 8 straight, minus 2 overlap)</div>
 
 <h3>The Rule of 2 and 4</h3>
 <p>The quick way to convert outs to equity (probability of completing your hand):</p>
 
-<div class="mb">
-<strong>On the flop (two cards to come):</strong><br>
-Equity ≈ Outs × 4<br><br>
-<strong>On the turn (one card to come):</strong><br>
-Equity ≈ Outs × 2<br><br>
-<strong>Examples:</strong><br>
-Flush draw on the flop: 9 × 4 = <span class="pos">~36%</span> (actual: 35%)<br>
-Flush draw on the turn: 9 × 2 = <span class="pos">~18%</span> (actual: 19.6%)<br>
-Open-ended straight on flop: 8 × 4 = <span class="pos">~32%</span> (actual: 31.5%)<br>
-Gutshot on turn: 4 × 2 = <span class="neg">~8%</span> (actual: 8.7%)
-</div>
+<div class="mb"><strong>On the flop (two cards to come):</strong>
+Equity ≈ Outs × 4
+
+<strong>On the turn (one card to come):</strong>
+Equity ≈ Outs × 2
+
+<strong>Examples:</strong>
+Flush draw on the flop: 9 × 4 = <span class="pos">~36%</span> (actual: 35%)
+Flush draw on the turn: 9 × 2 = <span class="pos">~18%</span> (actual: 19.6%)
+Open-ended straight on flop: 8 × 4 = <span class="pos">~32%</span> (actual: 31.5%)
+Gutshot on turn: 4 × 2 = <span class="neg">~8%</span> (actual: 8.7%)</div>
 
 <div class="pln">In plain English: if you have a flush draw on the flop, you'll complete it roughly 1 in 3 times by the river. That's not a guess — it's probability. The question is whether the pot is offering you the right price to chase it.</div>
 
 <h3>Pot Odds</h3>
 <p>Pot odds are the ratio of the current pot to the cost of calling.</p>
 
-<div class="mb">
-<strong>Formula:</strong><br>
-Pot odds (%) = Bet to call ÷ (Pot + Bet to call) × 100<br><br>
+<div class="mb"><strong>Formula:</strong>
+Pot odds (%) = Bet to call ÷ (Pot + Bet to call) × 100
 
-<strong>Example:</strong><br>
-Pot = 100. Opponent bets 50. You must call 50 to continue.<br>
-Pot odds = 50 ÷ (100 + 50) = 50/150 = <span class="pos">33%</span><br><br>
+<strong>Example:</strong>
+Pot = 100. Opponent bets 50. You must call 50 to continue.
+Pot odds = 50 ÷ (100 + 50) = 50/150 = <span class="pos">33%</span>
 
-This means you need at least 33% equity (chance of winning) to call profitably.<br><br>
+This means you need at least 33% equity (chance of winning) to call profitably.
 
-<strong>As a ratio:</strong><br>
-Pot odds = (Pot + Bet) : Bet = 150:50 = <span class="pos">3:1</span><br>
-You're risking 50 to win 150. You need to win 1 in 4 times (25%) just to break even.
-</div>
+<strong>As a ratio:</strong>
+Pot odds = (Pot + Bet) : Bet = 150:50 = <span class="pos">3:1</span>
+You're risking 50 to win 150. You need to win 1 in 4 times (25%) just to break even.</div>
 
 <div class="pt">THE KEY RULE: If your equity (from outs) is GREATER than the pot odds requirement, CALL. If your equity is LESS, FOLD. That's the entire decision.</div>
 
 <h3>Putting It Together</h3>
 
-<div class="mb">
-<strong>Scenario:</strong><br>
-You have 8♠7♠. Board: 6♦9♣K♠2♠<br>
-You have: flush draw (9 outs) + open-ended straight draw (8 outs, minus 2 overlap with flush = 6 extra outs)<br>
-Total outs: <span class="pos">15</span><br>
-Turn to river equity: 15 × 2 = <span class="pos">~30%</span><br><br>
-Pot is 200. Opponent bets 100. You must call 100.<br>
-Pot odds: 100 / (200+100) = <span class="pos">33%</span><br><br>
-You need 33% equity. You have ~30%. <span class="neg">FOLD.</span><br>
-Close — but the maths says fold. If the bet were 75 instead (pot odds = 27%), you'd call.
-</div>
+<div class="mb"><strong>Scenario:</strong>
+You have 8♠7♠. Board: 6♦9♣K♠2♠
+You have: flush draw (9 outs) + open-ended straight draw (8 outs, minus 2 overlap with flush = 6 extra outs)
+Total outs: <span class="pos">15</span>
+Turn to river equity: 15 × 2 = <span class="pos">~30%</span>
+
+Pot is 200. Opponent bets 100. You must call 100.
+Pot odds: 100 / (200+100) = <span class="pos">33%</span>
+
+You need 33% equity. You have ~30%. <span class="neg">FOLD.</span>
+Close — but the maths says fold. If the bet were 75 instead (pot odds = 27%), you'd call.</div>
 
 <div class="pln">This is the discipline that separates winners from losers. The recreational player thinks "but I might hit my flush!" The mathematical player thinks "I need 33% equity, I have 30%, that's a losing call over 1000 hands." The recreational player is right occasionally and loses slowly. The mathematical player is right systematically and wins consistently.</div>
 
@@ -848,15 +840,14 @@ TUTORIALS.p3 = `
 <div class="pln">Being <strong>in position</strong> means you act after your opponent — you see their decision before making yours. <strong>Out of position</strong> means you act first. Position is a mathematical advantage because more information = better decisions.</div>
 
 <h3>The Positions (6-max table)</h3>
-<div class="mb">
-<strong>Earliest to latest:</strong><br><br>
-<span class="neg">UTG (Under the Gun)</span> — First to act. Worst position. Play tight.<br>
-<span class="neg">HJ (Hijack)</span> — Second. Still early. Slightly wider range.<br>
-CO (Cutoff) — Third. Getting better. Open wider.<br>
-<span class="pos">BTN (Button)</span> — Best seat. Last to act post-flop. Play WIDEST here.<br>
-<span class="neg">SB (Small Blind)</span> — Worst post-flop position. Already invested half a blind.<br>
-BB (Big Blind) — Already invested 1 blind. Get a discount on calls.
-</div>
+<div class="mb"><strong>Earliest to latest:</strong>
+
+<span class="neg">UTG (Under the Gun)</span> — First to act. Worst position. Play tight.
+<span class="neg">HJ (Hijack)</span> — Second. Still early. Slightly wider range.
+CO (Cutoff) — Third. Getting better. Open wider.
+<span class="pos">BTN (Button)</span> — Best seat. Last to act post-flop. Play WIDEST here.
+<span class="neg">SB (Small Blind)</span> — Worst post-flop position. Already invested half a blind.
+BB (Big Blind) — Already invested 1 blind. Get a discount on calls.</div>
 
 <div class="pln"><strong>Tight</strong> means playing few hands — only entering pots with strong cards. <strong>Loose</strong> means playing many hands with a wide range of cards.</div>
 
@@ -865,61 +856,59 @@ BB (Big Blind) — Already invested 1 blind. Get a discount on calls.
 <div class="pln">In plain English: the Button is the best seat because you ALWAYS act last after the flop. You see everyone else's decisions before making yours. It's like taking an exam with the answer key.</div>
 
 <h3>Why Position Matters — Mathematically</h3>
-<div class="mb">
-<strong>Win rates by position (typical winning player, per 100 hands):</strong><br><br>
-UTG: <span class="neg">−2 BB/100</span><br>
-HJ: <span class="neg">−0.5 BB/100</span><br>
-CO: <span class="pos">+3 BB/100</span><br>
-BTN: <span class="pos">+8 BB/100</span><br>
-SB: <span class="neg">−6 BB/100</span><br>
-BB: <span class="neg">−3 BB/100</span><br><br>
-Even winning players LOSE money from early position and the blinds. All their profit comes from the Cutoff and Button.
-</div>
+<div class="mb"><strong>Win rates by position (typical winning player, per 100 hands):</strong>
+
+UTG: <span class="neg">−2 BB/100</span>
+HJ: <span class="neg">−0.5 BB/100</span>
+CO: <span class="pos">+3 BB/100</span>
+BTN: <span class="pos">+8 BB/100</span>
+SB: <span class="neg">−6 BB/100</span>
+BB: <span class="neg">−3 BB/100</span>
+
+Even winning players LOSE money from early position and the blinds. All their profit comes from the Cutoff and Button.</div>
 
 <div class="pt">A winning player makes roughly +8 BB per 100 hands on the Button and loses roughly −6 BB from the Small Blind. That's a 14 BB/100 swing — purely from position. No other factor in poker has this much impact.</div>
 
 <h3>Opening Ranges by Position</h3>
-<div class="mb">
-<strong>UTG (play ~13% of hands):</strong><br>
-Pairs: 77+<br>
-Suited: ATs+, KQs<br>
-Offsuit: AQo+<br><br>
+<div class="mb"><strong>UTG (play ~13% of hands):</strong>
+Pairs: 77+
+Suited: ATs+, KQs
+Offsuit: AQo+
 
-<strong>HJ (play ~17% of hands):</strong><br>
-Pairs: 66+<br>
-Suited: A9s+, KJs+, QJs, JTs<br>
-Offsuit: AJo+, KQo<br><br>
+<strong>HJ (play ~17% of hands):</strong>
+Pairs: 66+
+Suited: A9s+, KJs+, QJs, JTs
+Offsuit: AJo+, KQo
 
-<strong>CO (play ~24% of hands):</strong><br>
-Pairs: 55+<br>
-Suited: A2s+, K9s+, Q9s+, J9s+, T9s, 98s<br>
-Offsuit: ATo+, KJo+, QJo<br><br>
+<strong>CO (play ~24% of hands):</strong>
+Pairs: 55+
+Suited: A2s+, K9s+, Q9s+, J9s+, T9s, 98s
+Offsuit: ATo+, KJo+, QJo
 
-<strong>BTN (play ~35% of hands):</strong><br>
-Pairs: 22+<br>
-Suited: A2s+, K5s+, Q7s+, J8s+, T8s+, 97s+, 87s, 76s, 65s<br>
-Offsuit: A8o+, K9o+, QTo+, JTo<br><br>
+<strong>BTN (play ~35% of hands):</strong>
+Pairs: 22+
+Suited: A2s+, K5s+, Q7s+, J8s+, T8s+, 97s+, 87s, 76s, 65s
+Offsuit: A8o+, K9o+, QTo+, JTo
 
-<strong>SB (play ~30% of hands, but 3-bet or fold — don't limp):</strong><br>
-Similar to CO range but more aggressive sizing (you'll be out of position post-flop)
-</div>
+<strong>SB (play ~30% of hands, but 3-bet or fold — don't limp):</strong>
+Similar to CO range but more aggressive sizing (you'll be out of position post-flop)</div>
 
 <div class="pln">Notice how the Button plays 35% of hands while UTG plays only 13%. That's not recklessness — it's mathematics. From the Button, you have position AND fewer opponents left to act.</div>
 
 <div class="dg">The #1 leak for recreational players: they play the SAME hands from every position. If you're playing K♠J♦ from UTG, you're lighting money on fire. Save it for the Cutoff or Button.</div>
 
 <h3>The 3-Bet (Re-Raise)</h3>
-<div class="mb">
-<strong>When someone raises before you, you have three choices:</strong><br><br>
-Fold — the default for most hands<br>
-Call — when you have a playable hand but don't want to inflate the pot<br>
-3-bet (re-raise) — for your best hands AND some bluffs<br><br>
+<div class="mb"><strong>When someone raises before you, you have three choices:</strong>
 
-<strong>3-bet range (vs a typical open):</strong><br>
-Value: QQ+, AKs, AKo (hands that want to build the pot)<br>
-Bluffs: A5s, A4s, K9s, Q9s (hands with blockers and playability)<br><br>
-A balanced 3-bet range is roughly 8-10% of hands from most positions.
-</div>
+Fold — the default for most hands
+Call — when you have a playable hand but don't want to inflate the pot
+3-bet (re-raise) — for your best hands AND some bluffs
+
+<strong>3-bet range (vs a typical open):</strong>
+Value: QQ+, AKs, AKo (hands that want to build the pot)
+Bluffs: A5s, A4s, K9s, Q9s (hands with blockers and playability)
+
+A balanced 3-bet range is roughly 8-10% of hands from most positions.</div>
 
 <div class="pt">The bluffs in your 3-bet range aren't random — they're selected because they "block" your opponent's strong hands (having an Ace means they're less likely to have AA or AK) and they have decent post-flop playability if called.</div>
 </div>
@@ -1016,50 +1005,45 @@ TUTORIALS.p4 = `
 
 <h3>Board Texture</h3>
 <div class="pln"><strong>Board texture</strong> describes how connected and coordinated the community cards are — whether they create lots of possible draws (a "wet" board) or very few (a "dry" board).</div>
-<div class="mb">
-<strong>Dry board:</strong> K♦7♣2♠<br>
-Few draws possible. Top pair is usually good. Bet small for value.<br><br>
+<div class="mb"><strong>Dry board:</strong> K♦7♣2♠
+Few draws possible. Top pair is usually good. Bet small for value.
 
-<strong>Wet board:</strong> J♥T♠9♥<br>
-Straight draws, flush draws everywhere. Top pair is vulnerable. Bet big to charge draws or check to control pot size.<br><br>
+<strong>Wet board:</strong> J♥T♠9♥
+Straight draws, flush draws everywhere. Top pair is vulnerable. Bet big to charge draws or check to control pot size.
 
-<strong>Paired board:</strong> K♦K♠5♣<br>
-Anyone with a King has trips. Unlikely you both have a King. Often checks through.
-</div>
+<strong>Paired board:</strong> K♦K♠5♣
+Anyone with a King has trips. Unlikely you both have a King. Often checks through.</div>
 
 <h3>Continuation Betting (C-Bet)</h3>
 <div class="pln">A <strong>continuation bet</strong> (c-bet) is when you raised before the flop and then bet again on the flop, continuing your aggression regardless of whether you hit.</div>
 <p>A c-bet is when the pre-flop raiser bets again on the flop. This is powerful because:</p>
 
-<div class="mb">
-1. You showed strength pre-flop — opponents respect that<br>
-2. You often have the best hand (you raised with strong cards)<br>
-3. Your opponent missed the flop ~66% of the time<br>
-4. Even when you miss, the bet wins the pot often enough<br><br>
+<div class="mb">1. You showed strength pre-flop — opponents respect that
+2. You often have the best hand (you raised with strong cards)
+3. Your opponent missed the flop ~66% of the time
+4. Even when you miss, the bet wins the pot often enough
 
-<strong>C-bet sizing:</strong><br>
-Dry board (K72 rainbow): Bet <span class="pos">25-33% of pot</span> — small bet works because there are few draws to charge<br>
-Wet board (JT9 two-tone): Bet <span class="pos">50-75% of pot</span> — big bet to charge draws and protect your hand<br>
-Very wet board (QJT two-tone): Consider <span class="neg">checking</span> — this board hits your opponent's calling range hard
-</div>
+<strong>C-bet sizing:</strong>
+Dry board (K72 rainbow): Bet <span class="pos">25-33% of pot</span> — small bet works because there are few draws to charge
+Wet board (JT9 two-tone): Bet <span class="pos">50-75% of pot</span> — big bet to charge draws and protect your hand
+Very wet board (QJT two-tone): Consider <span class="neg">checking</span> — this board hits your opponent's calling range hard</div>
 
 <div class="pln">The key principle: bet when you have a reason to bet (value or bluff), check when you don't. "I always c-bet" is a leak. "I c-bet on dry boards and check wet boards that hit my opponent" is a strategy.</div>
 
 <h3>When Top Pair Isn't Enough</h3>
-<div class="mb">
-<strong>Signs your top pair is in trouble:</strong><br><br>
-• Board is very wet (lots of straights/flushes possible)<br>
-• Opponent raises your bet (they almost never bluff-raise beginners)<br>
-• Multiple opponents are still in the hand<br>
-• The turn or river completes an obvious draw<br>
-• A tight player suddenly wakes up with aggression<br><br>
+<div class="mb"><strong>Signs your top pair is in trouble:</strong>
 
-<strong>The discipline test:</strong><br>
-You raised with A♠K♣. Board: K♥8♦5♣. You bet. Opponent calls.<br>
-Turn: 7♠. You bet. Opponent raises.<br>
-You have top pair top kicker. It feels strong. But what hands does a typical player raise with here? KK (unlikely), 88, 55, 77, 96 (straight), maybe K8 for two pair.<br>
-<span class="neg">Almost all of those beat you.</span> Folding top pair is painful but often correct.
-</div>
+• Board is very wet (lots of straights/flushes possible)
+• Opponent raises your bet (they almost never bluff-raise beginners)
+• Multiple opponents are still in the hand
+• The turn or river completes an obvious draw
+• A tight player suddenly wakes up with aggression
+
+<strong>The discipline test:</strong>
+You raised with A♠K♣. Board: K♥8♦5♣. You bet. Opponent calls.
+Turn: 7♠. You bet. Opponent raises.
+You have top pair top kicker. It feels strong. But what hands does a typical player raise with here? KK (unlikely), 88, 55, 77, 96 (straight), maybe K8 for two pair.
+<span class="neg">Almost all of those beat you.</span> Folding top pair is painful but often correct.</div>
 
 <div class="pln">An <strong>overcard</strong> is a card in your hand higher than any card on the board. If the flop is 7-5-2 and you hold AK, both your cards are overcards.</div>
 
@@ -1076,14 +1060,13 @@ You have top pair top kicker. It feels strong. But what hands does a typical pla
 <div class="pln"><strong>Implied odds</strong> extend pot odds by accounting for money you expect to win on future streets if you hit your draw. Bad pot odds now can still be a good call if you expect a big payoff later.</div>
 
 <h3>Pot Control</h3>
-<div class="mb">
-<strong>Not every hand needs to build a big pot.</strong><br><br>
-With a monster (set, flush, full house): Bet for value on every street<br>
-With a strong hand (top pair good kicker): Bet flop, reassess turn<br>
-With a medium hand (second pair, weak top pair): Check at least one street<br>
-With a draw: Bet as a semi-bluff OR call if pot odds are right<br>
-With nothing: Give up or bluff (but pick your spots)
-</div>
+<div class="mb"><strong>Not every hand needs to build a big pot.</strong>
+
+With a monster (set, flush, full house): Bet for value on every street
+With a strong hand (top pair good kicker): Bet flop, reassess turn
+With a medium hand (second pair, weak top pair): Check at least one street
+With a draw: Bet as a semi-bluff OR call if pot odds are right
+With nothing: Give up or bluff (but pick your spots)</div>
 
 <div class="pt">Pot control means keeping the pot small with medium-strength hands and building it with strong hands. If you bet every street with top pair weak kicker, you're building a pot you'll often lose.</div>
 </div>
@@ -1206,51 +1189,49 @@ TUTORIALS.p5 = `
 <div class="pt">A range is the set of all hands your opponent could have based on their actions. Every bet, call, raise, and check narrows their range. Your job is to figure out that range and calculate your equity against it.</div>
 
 <h3>Building a Range</h3>
-<div class="mb">
-<strong>Example: UTG opens, you're on the Button.</strong><br><br>
-UTG's range (approximately 13% of hands):<br>
-Pairs: 77+<br>
-Suited: ATs+, KQs<br>
-Offsuit: AQo+<br><br>
+<div class="mb"><strong>Example: UTG opens, you're on the Button.</strong>
 
-Now UTG raises and a <em>tight</em> player in the Cutoff 3-bets.<br>
-Cutoff's 3-bet range (approximately 4-5% of hands):<br>
-QQ+, AKs, AKo — maybe JJ<br><br>
+UTG's range (approximately 13% of hands):
+Pairs: 77+
+Suited: ATs+, KQs
+Offsuit: AQo+
 
-See how the range <em>narrows</em> with each aggressive action?
-</div>
+Now UTG raises and a <em>tight</em> player in the Cutoff 3-bets.
+Cutoff's 3-bet range (approximately 4-5% of hands):
+QQ+, AKs, AKo — maybe JJ
+
+See how the range <em>narrows</em> with each aggressive action?</div>
 
 <h3>Equity Against a Range</h3>
-<div class="mb">
-<strong>Your hand: JJ. Your opponent's range: {QQ+, AKs, AKo}</strong><br><br>
-vs QQ: you lose ~81% of the time<br>
-vs KK: you lose ~81%<br>
-vs AA: you lose ~81%<br>
-vs AKs: you win ~54%<br>
-vs AKo: you win ~57%<br><br>
+<div class="mb"><strong>Your hand: JJ. Your opponent's range: {QQ+, AKs, AKo}</strong>
 
-Weighted equity (considering how often each hand appears):<br>
-QQ+ = 18 combos. AK = 16 combos. Total = 34 combos.<br>
-JJ wins vs AK (47% of range) ~55% and loses vs QQ+ (53%) ~19%.<br>
-<strong>Total equity ≈ 47% × 55% + 53% × 19% ≈ 36%</strong><br><br>
-JJ has only 36% equity against this 3-bet range. That's why JJ is often a fold facing a 4-bet.
-</div>
+vs QQ: you lose ~81% of the time
+vs KK: you lose ~81%
+vs AA: you lose ~81%
+vs AKs: you win ~54%
+vs AKo: you win ~57%
+
+Weighted equity (considering how often each hand appears):
+QQ+ = 18 combos. AK = 16 combos. Total = 34 combos.
+JJ wins vs AK (47% of range) ~55% and loses vs QQ+ (53%) ~19%.
+<strong>Total equity ≈ 47% × 55% + 53% × 19% ≈ 36%</strong>
+
+JJ has only 36% equity against this 3-bet range. That's why JJ is often a fold facing a 4-bet.</div>
 
 <div class="pln">In plain English: instead of wondering "does he have Aces?", you think "given his actions, he could have these 34 hand combinations. Against those 34 combos, I win 36% of the time. Is the pot giving me better than 36%?"</div>
 
 <h3>Combinatorics — Counting Combos</h3>
-<div class="mb">
-<strong>How many ways can each hand be dealt?</strong><br><br>
-Pocket pair (e.g. AA): <span class="pos">6 combos</span> (4 choose 2)<br>
-Suited hand (e.g. AKs): <span class="pos">4 combos</span> (one per suit)<br>
-Offsuit hand (e.g. AKo): <span class="pos">12 combos</span> (4×4 minus 4 suited)<br><br>
+<div class="mb"><strong>How many ways can each hand be dealt?</strong>
 
-<strong>Card removal ("blockers"):</strong><br>
-If you hold A♠K♣, there are only 3 remaining Aces and 3 remaining Kings.<br>
-Combos of AA drop from 6 to 3 (your Ace blocks half).<br>
-Combos of AK drop from 16 to 6.<br>
-<span class="pos">This matters enormously</span> when calculating range equity.
-</div>
+Pocket pair (e.g. AA): <span class="pos">6 combos</span> (4 choose 2)
+Suited hand (e.g. AKs): <span class="pos">4 combos</span> (one per suit)
+Offsuit hand (e.g. AKo): <span class="pos">12 combos</span> (4×4 minus 4 suited)
+
+<strong>Card removal ("blockers"):</strong>
+If you hold A♠K♣, there are only 3 remaining Aces and 3 remaining Kings.
+Combos of AA drop from 6 to 3 (your Ace blocks half).
+Combos of AK drop from 16 to 6.
+<span class="pos">This matters enormously</span> when calculating range equity.</div>
 
 <div class="pt">Blockers are why suited Aces (A5s, A4s) are good 3-bet bluff candidates — holding an Ace reduces the chance your opponent has AA or AK by ~50%.</div>
 </div>
@@ -1264,39 +1245,37 @@ TUTORIALS.p6 = `
 <div class="pt">Implied odds = money you'll win on later streets when you complete your draw. Reverse implied odds = money you'll LOSE on later streets when you complete your draw but your opponent has you beat.</div>
 
 <h3>When Implied Odds Matter</h3>
-<div class="mb">
-<strong>Scenario: Set mining with 44</strong><br><br>
-You call a raise with pocket 4s. You'll flop a set ~12% of the time.<br>
-If the raise is 10 into a pot of 15, you need to call 10 to win 25.<br>
-Pot odds: 10/35 = 29%. Your equity of hitting a set: 12%.<br>
-Pot odds alone say FOLD.<br><br>
-But when you hit a set, you often win your opponent's entire stack.<br>
-If stacks are 100 big blinds deep, you stand to win ~200 total.<br>
-Implied odds: 10 to win potentially 200 = 5% breakeven.<br>
-12% > 5%. <span class="pos">CALL</span> — implied odds make it profitable.
-</div>
+<div class="mb"><strong>Scenario: Set mining with 44</strong>
+
+You call a raise with pocket 4s. You'll flop a set ~12% of the time.
+If the raise is 10 into a pot of 15, you need to call 10 to win 25.
+Pot odds: 10/35 = 29%. Your equity of hitting a set: 12%.
+Pot odds alone say FOLD.
+
+But when you hit a set, you often win your opponent's entire stack.
+If stacks are 100 big blinds deep, you stand to win ~200 total.
+Implied odds: 10 to win potentially 200 = 5% breakeven.
+12% > 5%. <span class="pos">CALL</span> — implied odds make it profitable.</div>
 
 <h3>Reverse Implied Odds — The Trap</h3>
-<div class="mb">
-<strong>Scenario: You have K♠Q♠ on A♠5♣2♦</strong><br><br>
-You have a gutshot (need a J) and a backdoor flush draw.<br>
-If a Jack comes, you make a straight — but your opponent with AJ makes two pair or a better straight with KT.<br>
-If a spade runner-runner comes, great — but it's very unlikely.<br><br>
-The problem: when you "hit," you often lose to a better hand.<br>
-<span class="neg">These are reverse implied odds</span> — the future money flows AWAY from you.
-</div>
+<div class="mb"><strong>Scenario: You have K♠Q♠ on A♠5♣2♦</strong>
 
-<div class="mb">
-<strong>Hands with GOOD implied odds:</strong><br>
-<span class="pos">Sets</span> — hidden, opponents pay off big<br>
-<span class="pos">Nut flush draws</span> — when you hit, you have the best flush<br>
-<span class="pos">Open-ended straight draws on rainbow boards</span> — obvious when you hit, but opponents still call<br><br>
+You have a gutshot (need a J) and a backdoor flush draw.
+If a Jack comes, you make a straight — but your opponent with AJ makes two pair or a better straight with KT.
+If a spade runner-runner comes, great — but it's very unlikely.
 
-<strong>Hands with BAD (reverse) implied odds:</strong><br>
-<span class="neg">Non-nut flush draws</span> — you make a flush, they have a bigger one<br>
-<span class="neg">Bottom end of a straight</span> — you have 56 on a 789 board; if a T comes, anyone with J has a higher straight<br>
-<span class="neg">Dominated hands</span> — KJ vs AK; when you hit a King, you lose to a better kicker
-</div>
+The problem: when you "hit," you often lose to a better hand.
+<span class="neg">These are reverse implied odds</span> — the future money flows AWAY from you.</div>
+
+<div class="mb"><strong>Hands with GOOD implied odds:</strong>
+<span class="pos">Sets</span> — hidden, opponents pay off big
+<span class="pos">Nut flush draws</span> — when you hit, you have the best flush
+<span class="pos">Open-ended straight draws on rainbow boards</span> — obvious when you hit, but opponents still call
+
+<strong>Hands with BAD (reverse) implied odds:</strong>
+<span class="neg">Non-nut flush draws</span> — you make a flush, they have a bigger one
+<span class="neg">Bottom end of a straight</span> — you have 56 on a 789 board; if a T comes, anyone with J has a higher straight
+<span class="neg">Dominated hands</span> — KJ vs AK; when you hit a King, you lose to a better kicker</div>
 
 <div class="pln">In plain English: implied odds are about whether you get PAID when you hit. Nut draws get paid. Non-nut draws get stacked. Always ask: "If I hit, am I drawing to the BEST hand, or could I be drawing to the SECOND-best hand?" Second-best hands are the most expensive hands in poker.</div>
 </div>
@@ -1310,40 +1289,36 @@ TUTORIALS.p7 = `
 <div class="pt">Your bet size should be determined by what you're trying to achieve, not by habit. Different goals require different sizes.</div>
 
 <h3>The Three Reasons to Bet</h3>
-<div class="mb">
-1. <span class="pos">Value</span> — you have the best hand and want worse hands to call<br>
-2. <span class="pos">Bluff</span> — you have a weak hand and want better hands to fold<br>
-3. <span class="neg">Protection</span> — you have a vulnerable hand and want to charge draws<br><br>
-There is NO fourth reason. "I want to see where I'm at" is not a valid reason to bet — that's called a "feeler bet" and it's a leak.
-</div>
+<div class="mb">1. <span class="pos">Value</span> — you have the best hand and want worse hands to call
+2. <span class="pos">Bluff</span> — you have a weak hand and want better hands to fold
+3. <span class="neg">Protection</span> — you have a vulnerable hand and want to charge draws
+
+There is NO fourth reason. "I want to see where I'm at" is not a valid reason to bet — that's called a "feeler bet" and it's a leak.</div>
 
 <h3>Common Bet Sizes and Their Purpose</h3>
-<div class="mb">
-<strong>25-33% pot (small):</strong><br>
-Used on dry boards (K72 rainbow). Gets folds from nothing and calls from worse. Efficient — risks little.<br><br>
+<div class="mb"><strong>25-33% pot (small):</strong>
+Used on dry boards (K72 rainbow). Gets folds from nothing and calls from worse. Efficient — risks little.
 
-<strong>50-66% pot (standard):</strong><br>
-The default on most boards. Charges draws correctly. Builds the pot at a reasonable rate.<br><br>
+<strong>50-66% pot (standard):</strong>
+The default on most boards. Charges draws correctly. Builds the pot at a reasonable rate.
 
-<strong>75-100% pot (large):</strong><br>
-Used on wet boards to charge flush/straight draws. Also used for polarised ranges (very strong hands OR bluffs).<br><br>
+<strong>75-100% pot (large):</strong>
+Used on wet boards to charge flush/straight draws. Also used for polarised ranges (very strong hands OR bluffs).
 
-<strong>125%+ pot (overbet):</strong><br>
-Polarised — either the nuts or air. Used when your range has more strong hands than your opponent's range can contain. Advanced concept.
-</div>
+<strong>125%+ pot (overbet):</strong>
+Polarised — either the nuts or air. Used when your range has more strong hands than your opponent's range can contain. Advanced concept.</div>
 
 <h3>The Maths of Bet Sizing</h3>
-<div class="mb">
-<strong>When you bet, you set the price for your opponent:</strong><br><br>
-You bet ⅓ pot: they need <span class="pos">25%</span> equity to call<br>
-You bet ½ pot: they need <span class="pos">33%</span> equity to call<br>
-You bet ⅔ pot: they need <span class="pos">40%</span> equity to call<br>
-You bet pot: they need <span class="pos">50%</span> equity to call<br>
-You bet 2× pot: they need <span class="pos">67%</span> equity to call<br><br>
+<div class="mb"><strong>When you bet, you set the price for your opponent:</strong>
 
-<strong>For your BLUFFS, you want to bet the minimum that achieves the desired fold frequency.</strong><br>
-<strong>For your VALUE bets, you want to bet the maximum your opponent will call with worse.</strong>
-</div>
+You bet ⅓ pot: they need <span class="pos">25%</span> equity to call
+You bet ½ pot: they need <span class="pos">33%</span> equity to call
+You bet ⅔ pot: they need <span class="pos">40%</span> equity to call
+You bet pot: they need <span class="pos">50%</span> equity to call
+You bet 2× pot: they need <span class="pos">67%</span> equity to call
+
+<strong>For your BLUFFS, you want to bet the minimum that achieves the desired fold frequency.</strong>
+<strong>For your VALUE bets, you want to bet the maximum your opponent will call with worse.</strong></div>
 
 <div class="pln">In plain English: if you have a monster, bet as big as your opponent will pay. If you're bluffing, bet as small as you need to make them fold. The art is making both sizes look identical — that's what "balanced" means.</div>
 
@@ -1359,39 +1334,35 @@ TUTORIALS.p8 = `
 <div class="pt">Against good players, play GTO. Against bad players, play exploitatively — identify their mistakes and punish them.</div>
 
 <h3>The Four Player Types</h3>
-<div class="mb">
-<strong>1. TAG (Tight-Aggressive) — "The Rock"</strong><br>
-Plays few hands, bets aggressively. Solid, predictable. When they bet big, respect it — they have it.<br>
-<span class="pos">Exploit: fold more to their big bets. Steal their blinds more. They fold too much pre-flop.</span><br><br>
+<div class="mb"><strong>1. TAG (Tight-Aggressive) — "The Rock"</strong>
+Plays few hands, bets aggressively. Solid, predictable. When they bet big, respect it — they have it.
+<span class="pos">Exploit: fold more to their big bets. Steal their blinds more. They fold too much pre-flop.</span>
 
-<strong>2. LAG (Loose-Aggressive) — "The Maniac"</strong><br>
-Plays many hands, bets aggressively. Unpredictable, creates big pots. Can be brilliant or suicidal.<br>
-<span class="pos">Exploit: tighten up and let them bluff into your strong hands. Don't try to outbluff a LAG.</span><br><br>
+<strong>2. LAG (Loose-Aggressive) — "The Maniac"</strong>
+Plays many hands, bets aggressively. Unpredictable, creates big pots. Can be brilliant or suicidal.
+<span class="pos">Exploit: tighten up and let them bluff into your strong hands. Don't try to outbluff a LAG.</span>
 
-<strong>3. Calling Station — "The ATM"</strong><br>
-Calls too much, rarely raises or folds. Hates folding. Will call bets with bottom pair, gutshots, Ace-high.<br>
-<span class="pos">Exploit: NEVER bluff. Value bet relentlessly — they'll call with worse. Bet your medium hands that you'd normally check.</span><br><br>
+<strong>3. Calling Station — "The ATM"</strong>
+Calls too much, rarely raises or folds. Hates folding. Will call bets with bottom pair, gutshots, Ace-high.
+<span class="pos">Exploit: NEVER bluff. Value bet relentlessly — they'll call with worse. Bet your medium hands that you'd normally check.</span>
 
-<strong>4. Nit — "The Statue"</strong><br>
-Plays extremely few hands (8-10%). Only enters pots with premiums. Extremely predictable.<br>
-<span class="pos">Exploit: steal their blinds constantly. When they 3-bet, fold everything but your best hands. They literally only have AA-QQ and AK.</span>
-</div>
+<strong>4. Nit — "The Statue"</strong>
+Plays extremely few hands (8-10%). Only enters pots with premiums. Extremely predictable.
+<span class="pos">Exploit: steal their blinds constantly. When they 3-bet, fold everything but your best hands. They literally only have AA-QQ and AK.</span></div>
 
 <div class="pln">In plain English: watch how your opponents play for 20-30 minutes. Count how many hands they play. Do they bet or call? Do they fold to raises? Within 30 minutes, you should be able to classify every player at the table into one of these four types.</div>
 
 <h3>Key Stats to Track</h3>
-<div class="mb">
-<strong>VPIP (Voluntarily Put $ In Pot):</strong><br>
-How many hands they play. TAG: 15-22%. LAG: 28-35%. Station: 35-50%. Nit: 8-12%.<br><br>
+<div class="mb"><strong>VPIP (Voluntarily Put $ In Pot):</strong>
+How many hands they play. TAG: 15-22%. LAG: 28-35%. Station: 35-50%. Nit: 8-12%.
 
-<strong>PFR (Pre-Flop Raise):</strong><br>
-How often they raise vs limp. TAG: PFR close to VPIP. Station: VPIP >> PFR (they call but don't raise).<br><br>
+<strong>PFR (Pre-Flop Raise):</strong>
+How often they raise vs limp. TAG: PFR close to VPIP. Station: VPIP >> PFR (they call but don't raise).
 
-<strong>AF (Aggression Factor):</strong><br>
-Bets+Raises / Calls. TAG: 2-3. LAG: 3-5. Station: 0.5-1. Nit: 2-4.<br><br>
+<strong>AF (Aggression Factor):</strong>
+Bets+Raises / Calls. TAG: 2-3. LAG: 3-5. Station: 0.5-1. Nit: 2-4.
 
-<strong>The exploitable player has a gap between VPIP and PFR.</strong> A player with VPIP 40 and PFR 8 is calling WAY too much. They're a calling station. Extract maximum value.
-</div>
+<strong>The exploitable player has a gap between VPIP and PFR.</strong> A player with VPIP 40 and PFR 8 is calling WAY too much. They're a calling station. Extract maximum value.</div>
 
 <div class="dg">The #1 mistake at low stakes: trying to bluff calling stations. They don't fold. Stop bluffing them. Just bet your good hands and let them pay you off. It's boring. It's incredibly profitable.</div>
 </div>
@@ -1406,61 +1377,59 @@ TUTORIALS.p9 = `
 <div class="pt">GTO doesn't maximise profit against bad players — exploitative play does that. GTO is your baseline: the strategy you default to against unknowns and strong opponents. Against weak opponents, deviate from GTO to exploit their specific leaks.</div>
 
 <h3>The Core Concept: Indifference</h3>
-<div class="mb">
-<strong>When you play GTO, your opponent is mathematically indifferent between calling and folding.</strong><br><br>
-If you bet pot on the river:<br>
-Your opponent needs 33% equity to call (pot odds).<br>
-GTO says: bluff exactly 33% of the time, value bet 67%.<br>
-If you bluff 33%, your opponent wins 33% when calling (from your bluffs) — exactly what they need.<br><br>
-<span class="pos">If you bluff MORE than 33%: your opponent profits by always calling.</span><br>
-<span class="pos">If you bluff LESS than 33%: your opponent profits by always folding.</span><br>
-<span class="pos">At exactly 33%: it doesn't matter what they do. You've made them indifferent.</span>
-</div>
+<div class="mb"><strong>When you play GTO, your opponent is mathematically indifferent between calling and folding.</strong>
+
+If you bet pot on the river:
+Your opponent needs 33% equity to call (pot odds).
+GTO says: bluff exactly 33% of the time, value bet 67%.
+If you bluff 33%, your opponent wins 33% when calling (from your bluffs) — exactly what they need.
+
+<span class="pos">If you bluff MORE than 33%: your opponent profits by always calling.</span>
+<span class="pos">If you bluff LESS than 33%: your opponent profits by always folding.</span>
+<span class="pos">At exactly 33%: it doesn't matter what they do. You've made them indifferent.</span></div>
 
 <div class="pln">In plain English: GTO balances your bluffs and value bets so that your opponent can't figure out whether you're strong or weak. If they call too much, your value bets profit. If they fold too much, your bluffs profit. Either way, you win.</div>
 
 <h3>Balanced Ranges</h3>
-<div class="mb">
-<strong>A balanced range contains the right ratio of value hands to bluffs.</strong><br><br>
-On the river, if you bet pot (giving opponent 2:1):<br>
-Value:Bluff ratio = 2:1<br>
-For every 2 value combos, include 1 bluff combo.<br><br>
+<div class="mb"><strong>A balanced range contains the right ratio of value hands to bluffs.</strong>
 
-If you bet ⅔ pot (giving opponent ~2.5:1):<br>
-Value:Bluff ratio = 2.5:1<br>
-For every 5 value combos, include 2 bluff combos.<br><br>
+On the river, if you bet pot (giving opponent 2:1):
+Value:Bluff ratio = 2:1
+For every 2 value combos, include 1 bluff combo.
 
-<strong>This is pure mathematics.</strong> The ratio comes directly from the pot odds you're offering.
-</div>
+If you bet ⅔ pot (giving opponent ~2.5:1):
+Value:Bluff ratio = 2.5:1
+For every 5 value combos, include 2 bluff combos.
+
+<strong>This is pure mathematics.</strong> The ratio comes directly from the pot odds you're offering.</div>
 
 <h3>Minimum Defence Frequency (MDF)</h3>
-<div class="mb">
-<strong>When facing a bet, GTO tells you the minimum % of your range you must continue with:</strong><br><br>
-MDF = Pot / (Pot + Bet)<br><br>
-vs ⅓ pot bet: MDF = 75% (fold at most 25%)<br>
-vs ½ pot bet: MDF = 67% (fold at most 33%)<br>
-vs ⅔ pot bet: MDF = 60% (fold at most 40%)<br>
-vs pot bet: MDF = 50% (fold at most 50%)<br>
-vs 2× pot bet: MDF = 33% (fold at most 67%)<br><br>
-If you fold MORE than MDF allows, your opponent can profitably bluff you.
-</div>
+<div class="mb"><strong>When facing a bet, GTO tells you the minimum % of your range you must continue with:</strong>
+
+MDF = Pot / (Pot + Bet)
+
+vs ⅓ pot bet: MDF = 75% (fold at most 25%)
+vs ½ pot bet: MDF = 67% (fold at most 33%)
+vs ⅔ pot bet: MDF = 60% (fold at most 40%)
+vs pot bet: MDF = 50% (fold at most 50%)
+vs 2× pot bet: MDF = 33% (fold at most 67%)
+
+If you fold MORE than MDF allows, your opponent can profitably bluff you.</div>
 
 <div class="dg">MDF is a ceiling, not a target. Against opponents who never bluff, fold more. Against maniacs, fold less. MDF only applies against balanced opponents — which is rare at low stakes.</div>
 
 <h3>When to Play GTO vs Exploitative</h3>
-<div class="mb">
-<strong>Play GTO when:</strong><br>
-• You don't know your opponent<br>
-• Your opponent is skilled and observant<br>
-• You're in a tough spot and unsure what to do<br>
-• Tournament play against competent regulars<br><br>
+<div class="mb"><strong>Play GTO when:</strong>
+• You don't know your opponent
+• Your opponent is skilled and observant
+• You're in a tough spot and unsure what to do
+• Tournament play against competent regulars
 
-<strong>Play exploitatively when:</strong><br>
-• You've identified a clear leak (calling station, nit, maniac)<br>
-• You're at a soft table with recreational players<br>
-• The opponent has a massive imbalance you can target<br>
-• Low-stakes cash games where most players are unbalanced
-</div>
+<strong>Play exploitatively when:</strong>
+• You've identified a clear leak (calling station, nit, maniac)
+• You're at a soft table with recreational players
+• The opponent has a massive imbalance you can target
+• Low-stakes cash games where most players are unbalanced</div>
 
 <div class="pt">The practical reality: at low and mid stakes, most opponents are wildly unbalanced. Pure GTO leaves money on the table. Use GTO as your framework, but deviate aggressively when you spot a leak.</div>
 </div>
@@ -1474,71 +1443,65 @@ TUTORIALS.p10 = `
 <div class="pt">The single most important concept in tournament poker: your chips are worth LESS than face value because doubling your stack does NOT double your equity in the prize pool. This is the Independent Chip Model (ICM).</div>
 
 <h3>ICM — The Independent Chip Model</h3>
-<div class="mb">
-<strong>Example: 3 players left, prize pool £1000</strong><br>
-1st: £500 | 2nd: £300 | 3rd: £200<br><br>
+<div class="mb"><strong>Example: 3 players left, prize pool £1000</strong>
+1st: £500 | 2nd: £300 | 3rd: £200
 
-Starting stacks: A = 5000, B = 3000, C = 2000 (10000 total)<br><br>
+Starting stacks: A = 5000, B = 3000, C = 2000 (10000 total)
 
-<strong>Chip equity (cEV):</strong><br>
-A: 5000/10000 = 50% of chips → £500<br>
-B: 3000/10000 = 30% → £300<br>
-C: 2000/10000 = 20% → £200<br><br>
+<strong>Chip equity (cEV):</strong>
+A: 5000/10000 = 50% of chips → £500
+B: 3000/10000 = 30% → £300
+C: 2000/10000 = 20% → £200
 
-<strong>ICM equity (actual $EV):</strong><br>
-A: <span class="pos">£433</span> (NOT £500 — chips at the top are worth less)<br>
-B: <span class="pos">£317</span><br>
-C: <span class="pos">£250</span> (worth MORE than chip equity — survival has value)<br><br>
+<strong>ICM equity (actual $EV):</strong>
+A: <span class="pos">£433</span> (NOT £500 — chips at the top are worth less)
+B: <span class="pos">£317</span>
+C: <span class="pos">£250</span> (worth MORE than chip equity — survival has value)
 
-<strong>Notice: A has 50% of chips but only 43% of the prize pool. C has 20% of chips but 25% of the money.</strong>
-</div>
+<strong>Notice: A has 50% of chips but only 43% of the prize pool. C has 20% of chips but 25% of the money.</strong></div>
 
 <div class="pln">In plain English: in a tournament, your first chip is worth more than your last chip. Going from 2000 to 4000 chips doesn't double your prize equity — because the difference between 2nd and 3rd place money matters more than the difference between 1st and 2nd. This means survival has intrinsic value.</div>
 
 <h3>Bubble Dynamics</h3>
-<div class="mb">
-<strong>The bubble is the most ICM-intensive phase of any tournament.</strong><br><br>
-10 players left, 9 get paid. The difference between 10th (£0) and 9th (£min cash) is massive.<br><br>
+<div class="mb"><strong>The bubble is the most ICM-intensive phase of any tournament.</strong>
 
-<strong>On the bubble:</strong><br>
-• Short stacks should play EXTREMELY tight — survival = money<br>
-• Big stacks should play EXTREMELY aggressive — they can't be eliminated and can bully<br>
-• Medium stacks are in the worst spot — too much to lose, not enough to dominate<br><br>
+10 players left, 9 get paid. The difference between 10th (£0) and 9th (£min cash) is massive.
 
-<strong>The big stack's edge:</strong><br>
-The big stack can shove on every hand because eliminating a short stack earns EVERYONE else a pay jump. Medium stacks can't call without a premium because busting costs them more than winning gains.
-</div>
+<strong>On the bubble:</strong>
+• Short stacks should play EXTREMELY tight — survival = money
+• Big stacks should play EXTREMELY aggressive — they can't be eliminated and can bully
+• Medium stacks are in the worst spot — too much to lose, not enough to dominate
+
+<strong>The big stack's edge:</strong>
+The big stack can shove on every hand because eliminating a short stack earns EVERYONE else a pay jump. Medium stacks can't call without a premium because busting costs them more than winning gains.</div>
 
 <h3>Push/Fold Strategy</h3>
-<div class="mb">
-<strong>When your stack drops below 10 big blinds, you have two options:</strong><br>
-All-in or fold. No calling, no limping, no small raises.<br><br>
+<div class="mb"><strong>When your stack drops below 10 big blinds, you have two options:</strong>
+All-in or fold. No calling, no limping, no small raises.
 
-<strong>Push ranges depend on:</strong><br>
-• Your stack size (in big blinds)<br>
-• Your position (later = wider)<br>
-• Number of players still to act<br>
-• ICM pressure (are you near the money?)<br><br>
+<strong>Push ranges depend on:</strong>
+• Your stack size (in big blinds)
+• Your position (later = wider)
+• Number of players still to act
+• ICM pressure (are you near the money?)
 
-<strong>Approximate push ranges (no ICM, 10BB stack):</strong><br>
-UTG (6-max): ~15% — 66+, ATs+, AJo+, KQs<br>
-Cutoff: ~30% — 22+, A2s+, A8o+, K9s+, KTo+, suited connectors<br>
-Button: ~45% — almost any two with an Ace, King, pair, or connector<br>
-Small Blind: ~55% — very wide; only one player to beat
-</div>
+<strong>Approximate push ranges (no ICM, 10BB stack):</strong>
+UTG (6-max): ~15% — 66+, ATs+, AJo+, KQs
+Cutoff: ~30% — 22+, A2s+, A8o+, K9s+, KTo+, suited connectors
+Button: ~45% — almost any two with an Ace, King, pair, or connector
+Small Blind: ~55% — very wide; only one player to beat</div>
 
 <div class="pt">At 10BB or less, every hand is a mathematical formula: "Does this hand have enough equity against the calling range, given the pot odds and ICM considerations?" There's a correct answer for every spot. This is pure applied mathematics — no "feel" required.</div>
 
 <h3>Final Table Adjustments</h3>
-<div class="mb">
-<strong>At the final table, every elimination means a pay jump for everyone else.</strong><br><br>
-This creates bizarre incentives:<br>
-• You should fold AK in some spots because busting out costs more than winning gains<br>
-• The shortest stack at the table has massive "fold equity" because everyone wants someone ELSE to bust<br>
-• Chip leaders can exploit this by raising relentlessly — no one wants to play a big pot and risk their tournament life<br><br>
+<div class="mb"><strong>At the final table, every elimination means a pay jump for everyone else.</strong>
 
-<strong>ICM calculators are essential tools</strong> for final table preparation. They show you the exact equity of every possible outcome and help you make mathematically correct decisions in spots where intuition fails.
-</div>
+This creates bizarre incentives:
+• You should fold AK in some spots because busting out costs more than winning gains
+• The shortest stack at the table has massive "fold equity" because everyone wants someone ELSE to bust
+• Chip leaders can exploit this by raising relentlessly — no one wants to play a big pot and risk their tournament life
+
+<strong>ICM calculators are essential tools</strong> for final table preparation. They show you the exact equity of every possible outcome and help you make mathematically correct decisions in spots where intuition fails.</div>
 
 <div class="dg">The biggest tournament mistake: playing for 1st when you should be playing for survival. Yes, 1st place pays the most. But the EV of surviving one more pay jump often exceeds the EV of gambling for a bigger stack. Do the maths, not the ego.</div>
 </div>
@@ -1564,8 +1527,7 @@ TUTORIALS.p11 = `
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;margin-top:1rem;">
         Those 169 hand types break down into three categories:
       </p>
-      <div class="mb">
-Pocket pairs:   13 types (AA through 22)
+      <div class="mb">Pocket pairs:   13 types (AA through 22)
 Suited hands:   78 types (AKs through 32s)
 Offsuit hands:  78 types (AKo through 32o)
 
@@ -1575,8 +1537,7 @@ Check: 13 + 78 + 78 = 169 ✓</div>
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         This is the core knowledge of combinatorics. Every poker player needs these three numbers:
       </p>
-      <div class="mb">
-Pocket pairs:  C(4, 2) = 6 combos each
+      <div class="mb">Pocket pairs:  C(4, 2) = 6 combos each
   Example — AA: A♠A♥, A♠A♦, A♠A♣, A♥A♦, A♥A♣, A♦A♣
 
 Suited hands:  4 combos each
@@ -1596,8 +1557,7 @@ Offsuit hands: 12 combos each
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         When cards appear on the board, they can no longer be in anyone's hand. This removes combos from ranges — sometimes dramatically.
       </p>
-      <div class="mb">
-Board: K♠ 7♦ 2♣
+      <div class="mb">Board: K♠ 7♦ 2♣
 
 Before the flop:
   KK = 6 combos
@@ -1612,8 +1572,7 @@ That's half the original combos, eliminated by one board card.</div>
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;margin-top:1rem;">
         The effect is even more dramatic for non-pair hands:
       </p>
-      <div class="mb">
-Board: K♠ 7♦ 2♣
+      <div class="mb">Board: K♠ 7♦ 2♣
 
 Before the flop:
   K7s = 4 combos (K♠7♠, K♥7♥, K♦7♦, K♣7♣)
@@ -1637,8 +1596,7 @@ After this flop:
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         Your own hole cards also remove combos from your opponent's range. This is the mathematical basis for blockers.
       </p>
-      <div class="mb">
-You hold: A♥ K♥
+      <div class="mb">You hold: A♥ K♥
 Board: Q♠ J♦ 3♣
 
 How many combos of AK does your OPPONENT have?
@@ -1660,8 +1618,7 @@ Reduction: 9/16 = 56.25% remain → 43.75% eliminated</div>
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         The real power of combinatorics is turning a vague read into a precise calculation. When your opponent bets the river, you can count the exact number of value combos versus bluff combos in their range.
       </p>
-      <div class="mb">
-Opponent bets pot on the river. You need 33% equity to call.
+      <div class="mb">Opponent bets pot on the river. You need 33% equity to call.
 
 Their possible hands on this board:
   Sets (33, 77, 22):     3 + 3 + 3 = 9 combos (value)
@@ -1684,8 +1641,7 @@ You win 42.6% of the time when you call.
       </div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);margin-top:2rem;">QUICK REFERENCE — COMBO REMOVAL TABLE</h3>
-      <div class="mb">
-Board cards matching a hand type:
+      <div class="mb">Board cards matching a hand type:
 
 Pocket pair (normally 6 combos):
   0 cards on board: 6 combos
@@ -2146,8 +2102,7 @@ TUTORIALS.p12 = `
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         With a short stack, you don't have enough chips to play poker after the flop. Consider the alternative:
       </p>
-      <div class="mb">
-You have 10 BB on the button. Blinds are 500/1,000.
+      <div class="mb">You have 10 BB on the button. Blinds are 500/1,000.
 Your stack: 10,000.
 
 Option A: Min-raise to 2,000
@@ -2169,8 +2124,7 @@ Option B: Push all-in for 10,000
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         A Nash equilibrium in push/fold poker is a pair of strategies — a pushing range and a calling range — where neither player can improve their expected value by changing their strategy alone.
       </p>
-      <div class="mb">
-Nash Equilibrium Push/Fold — Button vs Big Blind (10 BB):
+      <div class="mb">Nash Equilibrium Push/Fold — Button vs Big Blind (10 BB):
 
 Button's Nash pushing range: ~35% of hands
 Big Blind's optimal calling range: ~22% of hands
@@ -2192,8 +2146,7 @@ At equilibrium, neither player can profitably deviate.</div>
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         Fold equity is the mathematical value of aggression. When you shove, you can win in two ways: your opponent folds (you win the blinds), or they call and you win at showdown. The EV formula combines both:
       </p>
-      <div class="mb">
-EV of an all-in shove:
+      <div class="mb">EV of an all-in shove:
 
 EV = (P_fold × Pot) + (P_call × [(Equity × TotalPot) − YourBet])
 
@@ -2222,8 +2175,7 @@ EV = (0.82 × 1.5) + (0.18 × [(0.38 × 16.5) − 8])
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         Your pushing range depends on two main factors: how many chips you have, and how many players are left to act behind you.
       </p>
-      <div class="mb">
-Approximate Nash pushing ranges (% of hands, 9-max, no ante):
+      <div class="mb">Approximate Nash pushing ranges (% of hands, 9-max, no ante):
 
 Stack    UTG    MP    CO    BTN    SB
 5 BB     25%   30%   45%   60%   75%
@@ -2242,8 +2194,7 @@ Key patterns:
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         Antes dramatically change the push/fold calculations because they add dead money to the pot.
       </p>
-      <div class="mb">
-Without antes:
+      <div class="mb">Without antes:
   Pot before action = 1.5 BB (0.5 SB + 1.0 BB)
   Shoving 8 BB to win 1.5 BB
   Need to succeed: 8 / (8 + 1.5) = 84.2% of the time
@@ -2261,8 +2212,7 @@ Result: significantly wider pushing ranges with antes.</div>
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         When facing a shove, your calling decision uses the same maths in reverse.
       </p>
-      <div class="mb">
-BB facing a button shove of 10 BB:
+      <div class="mb">BB facing a button shove of 10 BB:
 
 Pot: 0.5 (SB) + 1.0 (your BB) + 10 (their shove) = 11.5 BB
 You must call 9 more BB to win 11.5 BB.
@@ -2285,8 +2235,7 @@ If their range is top 35% of hands (Nash BTN push at 10 BB):
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         In tournaments, chip EV and dollar EV diverge. Near the bubble or at a final table, ICM tightens your pushing ranges because busting out costs more in real money than the chips you'd gain by winning.
       </p>
-      <div class="mb">
-Cash game (chip EV): Push any +EV hand
+      <div class="mb">Cash game (chip EV): Push any +EV hand
 
 Tournament near bubble:
   Your bubble factor = 1.8
@@ -2873,8 +2822,7 @@ TUTORIALS.p13 = `
         When players agree to split the remaining prize pool, there are two main methods. They produce different results — and the difference can be hundreds or thousands of pounds.
       </p>
 
-      <div class="mb">
-3 players remain. Prize pool: £10,000
+      <div class="mb">3 players remain. Prize pool: £10,000
 Payouts: 1st = £5,000 | 2nd = £3,000 | 3rd = £2,000
 
 Chip stacks:
@@ -2906,8 +2854,7 @@ Difference:
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         ICM calculates each player's share of the prize pool by estimating the probability of finishing in each position. The model assumes your chance of finishing 1st is proportional to your chip stack, then recursively calculates 2nd, 3rd, etc.
       </p>
-      <div class="mb">
-ICM probability calculation (3 players):
+      <div class="mb">ICM probability calculation (3 players):
 
 P(A finishes 1st) = 150,000 / 300,000 = 50.0%
 P(B finishes 1st) = 100,000 / 300,000 = 33.3%
@@ -2935,8 +2882,7 @@ A's ICM equity:
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         A satellite is a tournament where multiple players win the same prize — typically a seat in a bigger event. This creates a binary payout structure that fundamentally changes optimal strategy.
       </p>
-      <div class="mb">
-Satellite: 10 players, top 5 win a £500 seat.
+      <div class="mb">Satellite: 10 players, top 5 win a £500 seat.
 6th–10th win nothing.
 
 In a normal tournament:
@@ -2972,8 +2918,7 @@ With 6 players left and equal stacks:
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         In PKO tournaments, part of each player's buy-in goes on their head as a bounty. This fundamentally changes calling ranges because knocking someone out has immediate cash value.
       </p>
-      <div class="mb">
-PKO structure: £10 buy-in = £5 to prize pool + £5 on your head
+      <div class="mb">PKO structure: £10 buy-in = £5 to prize pool + £5 on your head
 
 When you knock someone out:
   You receive 50% of their bounty (cash immediately)
@@ -3469,8 +3414,7 @@ TUTORIALS.p14 = `
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         The bubble factor is the single most important concept in tournament ICM. It measures the asymmetry between what you lose by busting and what you gain by doubling up.
       </p>
-      <div class="mb">
-Bubble Factor = |$EV lost when busting| ÷ |$EV gained when doubling up|
+      <div class="mb">Bubble Factor = |$EV lost when busting| ÷ |$EV gained when doubling up|
 
 4 players left. Payouts: 1st £5k, 2nd £3k, 3rd £2k, 4th £0.
 Stacks: A=200k, B=100k, C=60k, D=40k. Total: 400k.
@@ -3499,8 +3443,7 @@ The short stack's is 1.8 — losing hurts 80% more than winning helps.</div>
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         The chip leader can put other players to decisions for their tournament lives without risking their own. This asymmetry is the mathematical basis for chip leader aggression.
       </p>
-      <div class="mb">
-4 players. Chip leader (200k) raises from the button.
+      <div class="mb">4 players. Chip leader (200k) raises from the button.
 Medium stack (80k) in the BB with K♠ Q♥.
 
 Medium stack's dilemma:
@@ -3525,8 +3468,7 @@ Without ICM, KQo is a clear call. ICM makes it a clear fold.</div>
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         The medium stack faces the worst dynamic in tournament poker. Mathematically, they should play tighter than anyone else at the table — tighter even than the short stacks in many spots.
       </p>
-      <div class="mb">
-Bubble factors by stack size (typical 9-player final table):
+      <div class="mb">Bubble factors by stack size (typical 9-player final table):
 
 Chip leader (~30% of chips):  BF ≈ 1.0 – 1.2
 2nd in chips:                 BF ≈ 1.2 – 1.4
@@ -3551,8 +3493,7 @@ The medium stacks (5th–6th) are squeezed:
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         How often should the chip leader raise? It depends on the bubble factors of the opponents in the blinds.
       </p>
-      <div class="mb">
-Chip leader on the button. Who is in the blinds?
+      <div class="mb">Chip leader on the button. Who is in the blinds?
 
 Scenario A: Short stack (BF 2.5) in the BB
   Short stack folds ~85% of hands to a raise
@@ -3575,8 +3516,7 @@ KEY: Adjust based on who is in the blinds, not a fixed strategy.</div>
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         Each elimination at a final table increases everyone else's guaranteed minimum payout. This is pay jump equity — and it's free money for surviving.
       </p>
-      <div class="mb">
-9-player final table. Prize structure:
+      <div class="mb">9-player final table. Prize structure:
   9th: £100 | 8th: £150 | 7th: £200 | 6th: £300
   5th: £500 | 4th: £750 | 3rd: £1,200
   2nd: £2,000 | 1st: £4,000
@@ -3924,8 +3864,7 @@ TUTORIALS.p15 = `
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         Alpha (α) is the minimum frequency your opponent must fold for your bluff to show an immediate profit, regardless of what you hold.
       </p>
-      <div class="mb">
-You bet B into a pot of P.
+      <div class="mb">You bet B into a pot of P.
 
 Your bluff costs you B when called, and wins P when they fold.
 
@@ -3951,8 +3890,7 @@ Examples:
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         MDF is the flip side of alpha. It tells you the minimum percentage of your range you must continue with to prevent your opponent from profitably bluffing any two cards.
       </p>
-      <div class="mb">
-MDF = 1 − α = P / (B + P)
+      <div class="mb">MDF = 1 − α = P / (B + P)
 
 If opponent bets pot:    MDF = P / 2P = 50%
 If opponent bets ½ pot:  MDF = P / 1.5P = 66.7%
@@ -3972,8 +3910,7 @@ can bluff with any two cards and profit.</div>
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         For a given bet size, there's a specific ratio of value bets to bluffs that makes your range unexploitable. This is the mathematical foundation of GTO betting.
       </p>
-      <div class="mb">
-Your opponent's pot odds determine the balanced bluff ratio.
+      <div class="mb">Your opponent's pot odds determine the balanced bluff ratio.
 
 Pot-sized bet:
   Opponent's pot odds: B / (P + 2B) = P / (P + 2P) = 1/3 = 33.3%
@@ -4002,8 +3939,7 @@ GENERAL FORMULA:
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         When your range is perfectly balanced, your opponent is <em>indifferent</em> between calling and folding. Both options produce the same expected value for them. This is the mathematical definition of an unexploitable strategy.
       </p>
-      <div class="mb">
-You bet pot (£100 into £100) with a balanced range:
+      <div class="mb">You bet pot (£100 into £100) with a balanced range:
   2/3 value hands, 1/3 bluffs
 
 Opponent's EV of calling:
@@ -4024,8 +3960,7 @@ This is what "balanced" means in practice.</div>
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         On the flop, many "bluffs" are semi-bluffs — draws that might improve. By the river, all bluffs are pure bluffs. The range polarises naturally as streets pass, and the bluff ratio adjusts.
       </p>
-      <div class="mb">
-Flop (3 streets to go):
+      <div class="mb">Flop (3 streets to go):
   Many semi-bluffs (flush draws, straight draws, overcards)
   Can bluff more aggressively — draws have equity if called
   Bluff-to-value ratio can be wider
@@ -4197,8 +4132,7 @@ TUTORIALS.p16 = `
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         Geometric sizing means betting the same fraction of the pot on every remaining street so you end up exactly all-in on the river. This is the most efficient way to build a pot with a strong hand.
       </p>
-      <div class="mb">
-Pot is P₀. Stack behind is S. N streets remain.
+      <div class="mb">Pot is P₀. Stack behind is S. N streets remain.
 Bet fraction f of the pot each street.
 
 After N streets of betting and being called:
@@ -4221,8 +4155,7 @@ River: 30.2 into 49.4 → all-in</div>
       <div class="pln">For a typical 100 BB deep game, geometric sizing across three streets is about 60% pot each time. Each call commits your opponent further. By the river they've invested so much that folding feels wasteful — which is exactly the dynamic you want when you have a strong hand.</div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);margin-top:2rem;">THREE SIZING CATEGORIES</h3>
-      <div class="mb">
-Small bets (25–33% pot):
+      <div class="mb">Small bets (25–33% pot):
   MDF: 75–80%  |  Bluff ratio: ~1:4
   Use with: merged ranges, dry boards, wanting wide calls
   Example: top pair on K♠ 7♦ 2♣ — bet 1/3, get called by worse
@@ -4242,8 +4175,7 @@ Large bets / overbets (100%+ pot):
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         Different hands benefit from different sizes. Solvers mix to maximise EV across the whole range:
       </p>
-      <div class="mb">
-Strong hands (sets, straights): prefer large sizes
+      <div class="mb">Strong hands (sets, straights): prefer large sizes
   → Bigger pot when called = more money won
 
 Medium hands (top pair, overpairs): prefer small sizes
@@ -4260,8 +4192,7 @@ large size with polarised ranges.</div>
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         GTO sometimes checks strong hands. Why? To protect the checking range.
       </p>
-      <div class="mb">
-If you ALWAYS bet strong, ALWAYS check weak:
+      <div class="mb">If you ALWAYS bet strong, ALWAYS check weak:
   Betting range = 100% value → opponent folds every time
   Checking range = 100% weak → opponent attacks every time
   You NEVER get paid and ALWAYS get bluffed.
@@ -4275,8 +4206,7 @@ How many? If opponent bets pot into your checks:
       <div class="pln">Checking a set on the flop feels wrong, but the maths supports it in certain spots. By checking strong hands sometimes, you make your opponent afraid to bluff when you check. The balance between betting and checking is what makes a range unexploitable.</div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);margin-top:2rem;">STACK-TO-POT RATIO (SPR)</h3>
-      <div class="mb">
-SPR = Effective Stack / Pot
+      <div class="mb">SPR = Effective Stack / Pot
 
 SPR > 10: Deep. Post-flop play matters enormously.
           Only commit with the nuts or near-nuts.
@@ -4386,8 +4316,7 @@ TUTORIALS.p17 = `
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         Bayesian updating means revising probability estimates as new evidence arrives. Each action your opponent takes is evidence about their hand.
       </p>
-      <div class="mb">
-Bayes' Theorem:
+      <div class="mb">Bayes' Theorem:
 P(bluff | bets) = P(bets | bluff) × P(bluff) / P(bets)
 
 Practical example:
@@ -4405,8 +4334,7 @@ Practical example:
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);margin-top:2rem;">EXPLOITING PLAYER TYPES</h3>
 
-      <div class="mb">
-CALLING STATION (VPIP 40%+, PFR &lt; 15%)
+      <div class="mb">CALLING STATION (VPIP 40%+, PFR &lt; 15%)
   Error: calls too much (violates MDF upward)
   Adjustment:
     Bluffs: REDUCE to near 0%
@@ -4438,8 +4366,7 @@ TIGHT-AGGRESSIVE (VPIP 22%, PFR 18%)
       <div class="pln">The adjustment is always the opposite of their error. They call too much? Stop bluffing, value bet thinner. They fold too much? Bluff relentlessly. They bet too much? Call wider and trap. It's mathematically simple — the hard part is correctly identifying the error.</div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);margin-top:2rem;">COUNTER-EXPLOITATION AND RISK</h3>
-      <div class="mb">
-Risk of exploitation = Deviation size × Opponent's adjustment speed
+      <div class="mb">Risk of exploitation = Deviation size × Opponent's adjustment speed
 
 Against weak players (don't adjust): exploit heavily
 Against strong players (adjust quickly): stay near GTO
@@ -4461,8 +4388,7 @@ Example of counter-exploitation:
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         At any stake level, the average player has predictable leaks you can exploit without individual reads:
       </p>
-      <div class="mb">
-Common low-stakes population tendencies:
+      <div class="mb">Common low-stakes population tendencies:
 
 1. Fold too much to 3-bets (~75% vs optimal ~60%)
    → 3-bet wider, add bluffs to your 3-bet range
@@ -4482,8 +4408,7 @@ Common low-stakes population tendencies:
 Each of these is worth +2 to +5 BB/hr at low stakes.</div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);margin-top:2rem;">QUANTIFYING EXPLOITATIVE EV</h3>
-      <div class="mb">
-How much is each exploit worth?
+      <div class="mb">How much is each exploit worth?
 
 Opponent folds 10% more than MDF to your pot-sized bets:
   Each bluff gains: 10% × pot = 0.1P extra
@@ -4628,8 +4553,7 @@ TUTORIALS.p18 = `
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         Common rules of thumb — "20 buy-ins for cash games, 100 for tournaments" — exist for a reason. But they're approximations. Kelly provides the exact answer, derived from first principles.
       </p>
-      <div class="mb">
-The problem:
+      <div class="mb">The problem:
   You're a winning poker player. Your edge is small but real.
   How much of your bankroll should you risk per session?
 
@@ -4640,8 +4564,7 @@ The problem:
   long-run growth while minimising risk of ruin.</div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);margin-top:2rem;">THE KELLY CRITERION DERIVED</h3>
-      <div class="mb">
-For a simple bet with probability p of winning, payoff b to 1:
+      <div class="mb">For a simple bet with probability p of winning, payoff b to 1:
 
   f* = (bp − q) / b
 
@@ -4676,8 +4599,7 @@ Poker approximation: WR = 5 BB/100, SD = 80 BB/100:
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         Full Kelly maximises long-run growth but has brutal drawdowns. Most professionals use fractional Kelly for a smoother ride.
       </p>
-      <div class="mb">
-Full Kelly (f*):
+      <div class="mb">Full Kelly (f*):
   Maximum growth rate
   1/3 chance of halving bankroll before doubling
   Aggressive, stomach-churning swings
@@ -4703,8 +4625,7 @@ it's close to the mathematical optimum for most players.</div>
       <div class="pln">Half-Kelly gives 75% of the growth of full Kelly with dramatically less risk. The "30 buy-in" rule for cash games is approximately half-Kelly for a standard winning player. It's not superstition — it's close to mathematically optimal.</div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);margin-top:2rem;">RISK OF RUIN</h3>
-      <div class="mb">
-Risk of ruin ≈ e^(−2 × WR × BR / SD²)
+      <div class="mb">Risk of ruin ≈ e^(−2 × WR × BR / SD²)
 
   WR = win rate (BB/100)
   SD = standard deviation (BB/100)
@@ -4730,8 +4651,7 @@ Interpretation:
       </div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);margin-top:2rem;">MOVING UP AND MOVING DOWN</h3>
-      <div class="mb">
-When to move up:
+      <div class="mb">When to move up:
   You have 30+ buy-ins for the NEXT level
   Your win rate at the current level is established (50k+ hands)
   You're emotionally comfortable with the higher stakes
@@ -4755,8 +4675,7 @@ Example:
   MOVE DOWN to £0.50/£1 (buy-in £100, 30 buy-ins).</div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);margin-top:2rem;">TOURNAMENT BANKROLL</h3>
-      <div class="mb">
-Tournaments have MUCH higher variance than cash games:
+      <div class="mb">Tournaments have MUCH higher variance than cash games:
   Cash SD: ~80 BB/100
   MTT SD: ~300-500% ROI per tournament
 
@@ -4914,8 +4833,7 @@ TUTORIALS.p19 = `
       </p>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);margin-top:2rem;">STANDARD DEVIATION IN POKER</h3>
-      <div class="mb">
-Typical standard deviations (BB/100 hands):
+      <div class="mb">Typical standard deviations (BB/100 hands):
 
   Full ring NL cash:     60–90 BB/100
   6-max NL cash:         75–110 BB/100
@@ -4937,8 +4855,7 @@ What this means over 100 hands:
       <div class="pln">Your win rate of +5 BB per 100 hands is a quiet whisper. Your standard deviation of 80 BB is a roaring hurricane drowning it out. In the short run, variance completely overwhelms skill. It takes thousands of hands before the signal emerges from the noise.</div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);margin-top:2rem;">HOW MANY HANDS TO KNOW YOUR WIN RATE?</h3>
-      <div class="mb">
-95% confidence interval:
+      <div class="mb">95% confidence interval:
   CI = WR ± 1.96 × SD / √(N/100)
 
 After 10,000 hands (WR = 5, SD = 80):
@@ -4965,8 +4882,7 @@ Required hands for ±2 BB/100 precision:
       </div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);margin-top:2rem;">THE MATHEMATICS OF LOSING STREAKS</h3>
-      <div class="mb">
-Downswing probabilities for a 5 BB/100 winner (SD = 80):
+      <div class="mb">Downswing probabilities for a 5 BB/100 winner (SD = 80):
 
 P(experiencing a 10 buy-in downswing at some point): ~60%
 P(20 buy-in downswing): ~15%
@@ -4987,8 +4903,7 @@ losing players run well and think they're winning.</div>
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         The law of large numbers guarantees that your observed win rate converges to your true win rate — but only given enough hands. "Enough" is the key word.
       </p>
-      <div class="mb">
-Convergence of observed win rate:
+      <div class="mb">Convergence of observed win rate:
 
 After 1,000 hands: could be anywhere (±50 BB/100 range)
 After 10,000 hands: starting to settle (±15 BB/100)
@@ -5001,8 +4916,7 @@ It does NOT say the path will be smooth.
 It does NOT say short-term results mean anything.</div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);margin-top:2rem;">TOURNAMENT VARIANCE — A DIFFERENT BEAST</h3>
-      <div class="mb">
-Cash games: roughly normal distribution of results.
+      <div class="mb">Cash games: roughly normal distribution of results.
   Win or lose 1-3 buy-ins per session, fairly symmetrically.
 
 Tournaments: extremely skewed distribution.
@@ -5214,8 +5128,7 @@ TUTORIALS.p20 = `
       </p>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);margin-top:2rem;">QUANTIFYING THE EV COST OF TILT</h3>
-      <div class="mb">
-Your A-game win rate: +8 BB/100
+      <div class="mb">Your A-game win rate: +8 BB/100
 Your C-game (tilt) win rate: −15 BB/100
 You play 70% of hands on A-game, 30% on tilt.
 
@@ -5239,8 +5152,7 @@ No strategy improvement comes close to this value.</div>
       </div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);margin-top:2rem;">THE SUNK COST FALLACY — MATHEMATICALLY PROVEN</h3>
-      <div class="mb">
-"I'm down 5 buy-ins. I need to win it back."
+      <div class="mb">"I'm down 5 buy-ins. I need to win it back."
 
 Mathematically, previous results have ZERO effect
 on future expected value.
@@ -5264,8 +5176,7 @@ But psychologically, being "stuck" triggers tilt:
       <div class="pln">Your past losses don't create a mathematical obligation to keep playing. The chips you've already lost are gone — they don't affect the probability of future hands. But the emotional impact of being stuck DOES affect your decision-making, which DOES affect your future EV. When you feel stuck, the smartest move is often to leave.</div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);margin-top:2rem;">OPTIMAL SESSION LENGTH</h3>
-      <div class="mb">
-Win rate degrades with fatigue:
+      <div class="mb">Win rate degrades with fatigue:
 
 Hours 1–3:  +8 BB/100 (A-game, fresh)
 Hours 3–5:  +5 BB/100 (slightly tired)
@@ -5288,8 +5199,7 @@ Cumulative EV by session length:
       <p style="font-family:'Crimson Pro',serif;color:var(--text);line-height:1.7;">
         The single largest factor in a poker player's win rate isn't their skill — it's which games they choose to play in.
       </p>
-      <div class="mb">
-Two available tables at £1/£2:
+      <div class="mb">Two available tables at £1/£2:
 
 Table A: Tough regulars. Your estimated edge: +2 BB/100.
 Table B: One recreational player, rest average. Edge: +8 BB/100.
@@ -5309,8 +5219,7 @@ When the fish leaves, your win rate drops immediately.</div>
       <div class="pln">If you play 50,000 hands per year, the difference between a good table and a bad table can be £6,000 or more. That's not a strategy edge — that's a selection edge. The best players in the world choose their tables as carefully as they choose their hands.</div>
 
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);margin-top:2rem;">COGNITIVE BIASES QUANTIFIED</h3>
-      <div class="mb">
-Loss aversion:
+      <div class="mb">Loss aversion:
   Losses feel ~2.25× worse than equivalent gains feel good.
   Losing £100 hurts 2.25× more than winning £100 feels rewarding.
   Result: you play scared after losing, missing +EV opportunities.

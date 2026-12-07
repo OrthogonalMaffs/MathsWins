@@ -18,8 +18,7 @@ const CRYPTO_MODULE_9 = {
       </div>
 
       <h3>APR vs APY — The Compounding Illusion</h3>
-      <div class="mb">
-APR (Annual Percentage Rate): simple interest.
+      <div class="mb">APR (Annual Percentage Rate): simple interest.
   £10,000 at 100% APR = £10,000 interest after 1 year.
 
 APY (Annual Percentage Yield): compound interest.
@@ -41,12 +40,10 @@ APY (Annual Percentage Yield): compound interest.
   At high rates, the difference is enormous.
   At 500% APR daily: APY = (1+5/365)^365 - 1 = 14,641%
   Yes, that's not a typo. 500% APR = 14,641% APY.
-  The headline number is meaningless without knowing which.
-      </div>
+  The headline number is meaningless without knowing which.</div>
 
       <h3>Token-Denominated vs USD-Denominated Yield</h3>
-      <div class="mb">
-You stake Token X and earn 80% APY in Token X.
+      <div class="mb">You stake Token X and earn 80% APY in Token X.
 Sounds great. But Token X drops 70% over the year.
 
 Start: 1,000 tokens × $1.00 = $1,000
@@ -70,12 +67,10 @@ For 500% APY: break-even at -83.3%.
 For 1000% APY: break-even at -90.9%.
 
 High APY doesn't protect you from token price collapse.
-It shifts the break-even, not the outcome.
-      </div>
+It shifts the break-even, not the outcome.</div>
 
       <h3>Real Yield — The Only Number That Matters</h3>
-      <div class="mb">
-Real Yield = Protocol Revenue - Token Emissions
+      <div class="mb">Real Yield = Protocol Revenue - Token Emissions
 
 Most DeFi "yield" comes from printing new tokens, not from
 genuine economic activity. This is inflation dressed as yield.
@@ -105,12 +100,10 @@ The Ponzi test:
   New deposits fund old depositors' "yield."
   When deposits slow, yield collapses, price collapses,
   depositors flee. Anchor Protocol (20% on UST) was
-  exactly this — funded by reserves that ran out.
-      </div>
+  exactly this — funded by reserves that ran out.</div>
 
       <h3>The Full LP Return Calculation</h3>
-      <div class="mb">
-True LP return = Fees - IL - Gas - SC Risk Premium - Opportunity Cost
+      <div class="mb">True LP return = Fees - IL - Gas - SC Risk Premium - Opportunity Cost
 
 Example: ETH/USDC pool, $20,000 deposit, 1 year
   Gross fees: 25% APR (from volume)
@@ -129,12 +122,10 @@ Example: ETH/USDC pool, $20,000 deposit, 1 year
 
   For a farm with 200% APY but high token emission:
   Real yield might be 5-10%. Rest is inflation.
-  After IL, gas, risk, and opportunity cost: possibly negative.
-      </div>
+  After IL, gas, risk, and opportunity cost: possibly negative.</div>
 
       <h3>Auto-Compounding — When Does It Help?</h3>
-      <div class="mb">
-Auto-compounders (Yearn, Beefy) claim rewards and reinvest
+      <div class="mb">Auto-compounders (Yearn, Beefy) claim rewards and reinvest
 automatically. The benefit: compound interest. The cost: gas.
 
 Optimal compounding frequency:
@@ -157,8 +148,7 @@ Optimal compounding frequency:
     At 100% APR on $10,000: optimal ≈ daily
 
   Auto-compounders on L1 are only valuable for large positions
-  at high APR. On L2, they're beneficial for most positions.
-      </div>
+  at high APR. On L2, they're beneficial for most positions.</div>
 
       <div class="dg" style="margin-top:1.5rem;">
         <strong>FCA risk warning:</strong> DeFi yields involve risk of impermanent loss, smart contract exploit, and token devaluation. Advertised APY figures are not guaranteed. Capital at risk. This is mathematical education, not financial advice.

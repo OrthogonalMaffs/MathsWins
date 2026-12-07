@@ -19,8 +19,7 @@ const CRYPTO_MODULE_6 = {
 
       <h3>Market Cap vs FDV — The Number That Matters</h3>
 
-      <div class="mb">
-Market Cap = Price × Circulating Supply
+      <div class="mb">Market Cap = Price × Circulating Supply
 FDV (Fully Diluted Valuation) = Price × Maximum Supply
 
 Example: Token XYZ
@@ -45,13 +44,11 @@ FDV/MC ratios across crypto:
   Worst offenders: 50-100× (95%+ of tokens still locked)
 
 Rule of thumb: FDV/MC > 5× means significant dilution ahead.
-The higher the ratio, the more selling pressure is coming.
-      </div>
+The higher the ratio, the more selling pressure is coming.</div>
 
       <h3>Token Unlock Mathematics</h3>
 
-      <div class="mb">
-Most tokens have a vesting schedule:
+      <div class="mb">Most tokens have a vesting schedule:
   Team tokens: 12-48 month vesting, 6-12 month cliff
   VC tokens: 12-36 month vesting, 6 month cliff
   Community/ecosystem: varies
@@ -79,13 +76,11 @@ Sell pressure estimation:
 
   This is a PREDICTABLE, CALCULABLE event.
   The date is public. The quantity is public.
-  The likely sell pressure can be estimated.
-      </div>
+  The likely sell pressure can be estimated.</div>
 
       <h3>Inflation & Deflation</h3>
 
-      <div class="mb">
-Token inflation = new tokens created / existing supply
+      <div class="mb">Token inflation = new tokens created / existing supply
 
 BTC inflation rate:
   Block reward: 3.125 BTC per block (post-2024 halving)
@@ -113,13 +108,11 @@ Inflationary tokens (many DeFi governance tokens):
   Some emit 50-100% new supply per year as "rewards."
   If demand doesn't grow at the same rate: price drops.
   50% inflation + flat demand = ~33% price decline
-  (simple: $100 market cap / 1.5× supply = $66.67 per token)
-      </div>
+  (simple: $100 market cap / 1.5× supply = $66.67 per token)</div>
 
       <h3>On-Chain Analytics — What The Data Says (And Doesn't)</h3>
 
-      <div class="mb">
-All blockchain transactions are public. This creates
+      <div class="mb">All blockchain transactions are public. This creates
 unprecedented transparency — but transparent ≠ useful.
 
 Exchange flow analysis:
@@ -155,8 +148,7 @@ Metcalfe's Law: V ∝ n²
   Network value should scale with (active users)².
   Empirically: crypto shows V ∝ n^1.5 to n^2.0
   The relationship holds approximately but breaks during
-  speculative bubbles (price disconnects from fundamentals).
-      </div>
+  speculative bubbles (price disconnects from fundamentals).</div>
 
       <div class="dg">
         With thousands of on-chain metrics and only 3-4 market cycles, almost any metric can be made to look predictive in hindsight. MVRV "predicting" cycle tops has a sample size of 3. A coin flip has a 12.5% chance of getting heads 3 times in a row. On-chain analytics provide useful data points, not crystal balls. Always ask: what's the sample size, what's the base rate, and what's the correlation coefficient?
@@ -164,8 +156,7 @@ Metcalfe's Law: V ∝ n²
 
       <h3>The Overfitting Problem</h3>
 
-      <div class="mb">
-If you test 100 indicators against 4 market cycles,
+      <div class="mb">If you test 100 indicators against 4 market cycles,
 expect ~5 to appear "significant" at p<0.05 purely by chance.
 
 This is the multiple comparisons problem.
@@ -181,8 +172,7 @@ The honest conclusion: on-chain data provides weak-to-moderate
 signals with significant noise. It's most useful as a
 CONFIRMING indicator, not a primary signal. Use it to
 validate a thesis formed from other analysis — not to
-generate the thesis in the first place.
-      </div>
+generate the thesis in the first place.</div>
 
       <div class="dg" style="margin-top:1.5rem;">
         <strong>FCA risk warning:</strong> Cryptoassets are not regulated in the UK. Token supply analysis and on-chain analytics do not predict future prices. Capital at risk. This is mathematical education, not financial advice.

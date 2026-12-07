@@ -22,8 +22,7 @@ const CRYPTO_MODULE_1 = {
 
       <p>Strip away the hype and a blockchain is a data structure. Specifically, it's a linked list of blocks where each block contains a cryptographic hash of the previous block, a timestamp, and a set of transactions. The "crypto" in cryptocurrency refers to the cryptography that secures this chain — not to the assets themselves.</p>
 
-      <div class="mb">
-A block contains:
+      <div class="mb">A block contains:
   Block number (height)
   Hash of previous block (32-byte SHA-256 or equivalent)
   Timestamp
@@ -51,8 +50,7 @@ Proof-of-stake cost to attack Ethereum:
   Must control 33% of staked ETH for disruption
   33% of ~30 million ETH = ~10 million ETH ≈ $30 billion
   Plus: your own stake gets slashed if caught.
-  The attack destroys your capital. Game-theoretically irrational.
-      </div>
+  The attack destroys your capital. Game-theoretically irrational.</div>
 
       <div class="pln">
         A blockchain is a spreadsheet that nobody can secretly edit because every row contains a mathematical fingerprint of the row before it. Change one entry and every fingerprint breaks. The security comes from the cost of rewriting history — either the electricity bill (proof-of-work) or the capital at risk (proof-of-stake). It's not magic. It's economics backed by cryptography.
@@ -62,8 +60,7 @@ Proof-of-stake cost to attack Ethereum:
 
       <p>Not all blockchains are the same. They make different trade-offs, and understanding those trade-offs matters when you're deciding where to hold assets and execute trades.</p>
 
-      <div class="mb">
-The Blockchain Trilemma (Buterin, 2017):
+      <div class="mb">The Blockchain Trilemma (Buterin, 2017):
 
 You can optimise for two of three properties:
   1. Decentralisation — many independent validators
@@ -91,8 +88,7 @@ Trading implication:
   Slow chain (Bitcoin, Ethereum L1): higher security guarantees
     but expensive and slow for frequent trading.
   Layer 2 (Arbitrum, Polygon): fast and cheap
-    with L1 security guarantees, but bridging adds delay.
-      </div>
+    with L1 security guarantees, but bridging adds delay.</div>
 
       <div class="pln">
         Every blockchain makes trade-offs. Bitcoin chose maximum security and decentralisation at the cost of speed — you can't day-trade on Bitcoin's base layer. Solana chose speed at the cost of some decentralisation — fewer validators means faster consensus but a smaller set of entities securing the network. Layer 2 chains like Arbitrum try to get the best of both worlds by doing the work off Ethereum and posting summaries back. There is no "best" chain. There are trade-offs, and the mathematics of those trade-offs matter for your trading.
@@ -102,8 +98,7 @@ Trading implication:
 
       <p>A Layer 1 (L1) is a base blockchain: Bitcoin, Ethereum, Solana. A Layer 2 (L2) is a system built on top of an L1 that processes transactions off the main chain and periodically settles back to it.</p>
 
-      <div class="mb">
-Two L2 approaches:
+      <div class="mb">Two L2 approaches:
 
 Optimistic Rollups (Arbitrum, Optimism, Base):
   Execute transactions off-chain → post data to L1
@@ -129,8 +124,7 @@ Cost comparison for a token swap:
 
 For a $200 trade, $50 in Ethereum gas is 25% of your trade.
 On L2, the same swap costs under $1 — a 50× difference.
-Choosing the right chain isn't preference. It's mathematics.
-      </div>
+Choosing the right chain isn't preference. It's mathematics.</div>
 
       <div class="pln">
         Layer 2 chains are like branch offices that do the work locally and send a summary to head office. Optimistic rollups send the summary and say "challenge me if I'm wrong — you've got 7 days." ZK-rollups send a mathematical proof that the summary is definitely correct. Both make transactions cheaper by 10-100× while inheriting the security of Ethereum.
@@ -138,8 +132,7 @@ Choosing the right chain isn't preference. It's mathematics.
 
       <h3>4. Tokens — What They Actually Are</h3>
 
-      <div class="mb">
-A token is a balance entry in a smart contract. Nothing more.
+      <div class="mb">A token is a balance entry in a smart contract. Nothing more.
 
 ERC-20 (fungible token — the standard):
   contract MyToken {
@@ -164,8 +157,7 @@ Key numbers:
   Total across all chains: 2,000,000+
   Tokens with >$1M market cap: ~3,000
   Tokens with >$1B market cap: ~50
-  Tokens that reach zero within 12 months of launch: ~95%
-      </div>
+  Tokens that reach zero within 12 months of launch: ~95%</div>
 
       <div class="pln">
         Understanding that a token is just a number in a database is the first step to not getting rugged. If someone tells you their new token is "the next Bitcoin," remember: they created it in 10 minutes for $20. The question isn't "does it exist?" — everything exists. The question is "does the mathematics of its supply, demand, and utility justify the price?" That's what the rest of this course teaches you to evaluate.
@@ -177,8 +169,7 @@ Key numbers:
 
       <h4>Model 1: Fiat-Collateralised (USDC, USDT)</h4>
 
-      <div class="mb">
-Mechanism: 1 token is backed by $1 held in reserve.
+      <div class="mb">Mechanism: 1 token is backed by $1 held in reserve.
   Reserves: bank deposits, US Treasury bills, commercial paper.
 
 Peg maintenance via arbitrage:
@@ -200,13 +191,11 @@ Risk: counterparty.
   Peg restored within 72 hours after FDIC guarantee.
 
 Mathematical model: fixed exchange rate with arbitrage bounds.
-Peg stability = f(reserve quality, redemption speed, trust)
-      </div>
+Peg stability = f(reserve quality, redemption speed, trust)</div>
 
       <h4>Model 2: Crypto-Collateralised (DAI, LUSD)</h4>
 
-      <div class="mb">
-Mechanism: overcollateralised lending.
+      <div class="mb">Mechanism: overcollateralised lending.
   To mint 100 DAI ($100), deposit ≥$150 of ETH as collateral.
   Minimum collateral ratio: 150%.
 
@@ -229,13 +218,11 @@ Cascade risk:
   Mass liquidations → selling pressure → more price drops
   → more liquidations. DAI briefly hit $1.10 as demand surged
   (people needed DAI to repay loans and avoid liquidation).
-  The cascade is a positive feedback loop with real consequences.
-      </div>
+  The cascade is a positive feedback loop with real consequences.</div>
 
       <h4>Model 3: Algorithmic (UST/LUNA — collapsed May 2022)</h4>
 
-      <div class="mb">
-Mechanism: mint/burn arbitrage between paired tokens.
+      <div class="mb">Mechanism: mint/burn arbitrage between paired tokens.
   1 UST could always be burned for $1 of LUNA (and vice versa).
 
 The death spiral — derived mathematically:
@@ -268,8 +255,7 @@ The death spiral — derived mathematically:
   The mathematics were published BEFORE the collapse.
   Multiple researchers identified the death spiral risk.
   It happened anyway because incentives (20% yield on Anchor
-  protocol) attracted capital faster than risk was priced.
-      </div>
+  protocol) attracted capital faster than risk was priced.</div>
 
       <div class="dg">
         The UST/LUNA collapse was the single largest destruction of value in DeFi history. The mathematical vulnerability — a reflexive feedback loop — was known and published before it happened. If someone proposes a new algorithmic stablecoin, ask for the mathematical proof of stability under stress. If they can't provide one, you have your answer. $40 billion of other people's money already proved the point.
@@ -281,8 +267,7 @@ The death spiral — derived mathematically:
 
       <h3>6. Liquidity Pools & Automated Market Makers</h3>
 
-      <div class="mb">
-Traditional order book:
+      <div class="mb">Traditional order book:
   Bid: "I'll buy 1 ETH at $2,990"
   Ask: "I'll sell 1 ETH at $3,010"
   Spread: $20 (0.67%)
@@ -319,8 +304,7 @@ Buying 50 ETH:
 
 Price impact scales super-linearly with trade size.
 This is a mathematical property of x × y = k.
-Unavoidable. Predictable. Calculable.
-      </div>
+Unavoidable. Predictable. Calculable.</div>
 
       <div class="pln">
         A liquidity pool is a pot of two tokens managed by a formula. When you trade, you're buying from the formula, not from a person. The formula always gives you a price, but the price gets worse the more you buy relative to the pool's size. A $100 trade in a $1M pool barely moves the price. A $100,000 trade in the same pool moves it catastrophically. This is price impact — pure mathematics, and the reason why trade size relative to pool depth is the most important number in DeFi trading.
@@ -328,8 +312,7 @@ Unavoidable. Predictable. Calculable.
 
       <h3>7. Liquidity Providers — Who Fills the Pool</h3>
 
-      <div class="mb">
-Anyone can deposit tokens into a liquidity pool.
+      <div class="mb">Anyone can deposit tokens into a liquidity pool.
 Deposit both tokens in equal dollar value → receive LP tokens
 representing your share of the pool.
 
@@ -369,8 +352,7 @@ Revenue: trading fees.
     Net:                      ~132.4%
 
   Still attractive — but 48 percentage points below headline.
-  On smaller deposits, gas alone destroys the return.
-      </div>
+  On smaller deposits, gas alone destroys the return.</div>
 
       <div class="pln">
         Liquidity providers earn real trading fees. But the headline APR hides three costs: impermanent loss (the mathematical penalty for providing liquidity to a volatile pair), gas (the fixed cost of every transaction), and smart contract risk (the non-zero chance the protocol gets exploited). We'll derive impermanent loss from first principles in Module 4. For now, know this: if someone advertises a 200% APR pool, ask what the APR looks like after IL, gas, and risk. The answer is always lower — sometimes dramatically.
@@ -378,8 +360,7 @@ Revenue: trading fees.
 
       <h3>8. Gas, Slippage & MEV — The Hidden Costs</h3>
 
-      <div class="mb">
-GAS — cost of on-chain computation:
+      <div class="mb">GAS — cost of on-chain computation:
 
   Ethereum examples at 30 gwei, ETH = $3,000:
     ETH transfer:        21,000 gas = $1.89
@@ -412,8 +393,7 @@ MEV — the invisible tax:
   MEV extracted from Ethereum: ~$200-685 million per year.
 
   Protection: MEV-protection services (Flashbots Protect,
-  MEV Blocker) hide your transaction from the public mempool.
-      </div>
+  MEV Blocker) hide your transaction from the public mempool.</div>
 
       <div class="pln">
         Every on-chain trade has three costs beyond the exchange fee: gas (fixed per transaction — destroys small trades), slippage (the price moving during execution), and MEV (bots front-running you for profit). Choosing the right chain for your trade size isn't a preference — it's a mathematical necessity. A $200 swap on Ethereum L1 during congestion can lose over 80% to gas alone. The same swap on Arbitrum costs pennies.
@@ -421,8 +401,7 @@ MEV — the invisible tax:
 
       <h3>9. Bridges — Moving Between Chains</h3>
 
-      <div class="mb">
-A bridge moves tokens between blockchains.
+      <div class="mb">A bridge moves tokens between blockchains.
 
 Mechanism:
   1. Lock tokens on source chain (bridge contract)
@@ -442,8 +421,7 @@ Bridge risk — the highest-value targets in DeFi:
   Total bridge exploits 2022:  ~$1.4 billion
 
   Bridges hold massive pools of locked assets.
-  A single smart contract vulnerability can drain everything.
-      </div>
+  A single smart contract vulnerability can drain everything.</div>
 
       <div class="dg">
         Bridges are the weak point of multi-chain DeFi. Over $1.4 billion was stolen from bridges in 2022. When you bridge assets, you're trusting a smart contract to hold your tokens. Minimise bridge exposure: don't leave assets in bridges longer than necessary, use established bridges, and never bridge more than you can afford to lose.
@@ -451,8 +429,7 @@ Bridge risk — the highest-value targets in DeFi:
 
       <h3>10. CEX vs DEX — The Cost Comparison</h3>
 
-      <div class="mb">
-Centralised Exchange (CEX): Binance, Coinbase, Kraken
+      <div class="mb">Centralised Exchange (CEX): Binance, Coinbase, Kraken
   - Order book (bid/ask matching)
   - Exchange holds your tokens (custodial)
   - KYC required
@@ -491,8 +468,7 @@ Cost comparison — buying $10,000 of ETH:
 
 CEX is ~10× cheaper for $10,000 trades.
 DEX advantage: self-custody, no KYC, no counterparty risk.
-The trade-off: lower cost vs custody of your own assets.
-      </div>
+The trade-off: lower cost vs custody of your own assets.</div>
 
       <div class="pln">
         CEXs are cheaper for trading. DEXs are safer for custody. The question is which risk you'd rather take: the risk that the exchange loses your money (as FTX did with $8 billion of customer funds), or the cost of higher trading fees and smart contract risk on a DEX. Neither is risk-free. The maths helps you quantify both sides.
@@ -500,8 +476,7 @@ The trade-off: lower cost vs custody of your own assets.
 
       <h3>11. The Vocabulary Reference</h3>
 
-      <div class="mb">
-AMM — Automated Market Maker. Formula-based pricing. (M1, M4)
+      <div class="mb">AMM — Automated Market Maker. Formula-based pricing. (M1, M4)
 APR — Annual Percentage Rate. Simple interest. (M9)
 APY — Annual Percentage Yield. Compound: (1+r/n)^n - 1. (M9)
 Arbitrage — Exploiting price gaps for profit. (M1, M5)
@@ -527,13 +502,11 @@ Slippage — Expected vs executed price gap. (M1)
 TVL — Total Value Locked. Protocol size measure. (M9)
 Volatility — σ of log returns. Crypto: 60-200% annual. (M2)
 Wrapped Token — Cross-chain representation. (M1)
-Yield Farming — Depositing tokens for rewards. (M9)
-      </div>
+Yield Farming — Depositing tokens for rewards. (M9)</div>
 
       <h3>12. What This Course Covers</h3>
 
-      <div class="mb">
-Module 1:  The Crypto Landscape (this module)          [Free]
+      <div class="mb">Module 1:  The Crypto Landscape (this module)          [Free]
 Module 2:  Volatility Mathematics                       [Basic]
 Module 3:  Leverage & Liquidation                       [Basic]
 Module 4:  AMM & Impermanent Loss                       [Basic]
@@ -542,8 +515,7 @@ Module 6:  Token Supply & On-Chain Analytics             [Advanced]
 Module 7:  Predatory Market Mechanics                    [Advanced]
 Module 8:  Correlation & Portfolio Mathematics           [Master]
 Module 9:  Stablecoin & Yield Mathematics                [Master]
-Module 10: Risk Management for Fat-Tailed Markets        [Master]
-      </div>
+Module 10: Risk Management for Fat-Tailed Markets        [Master]</div>
 
       <div class="pt" style="border-left-color:#f97316; background:rgba(249,115,22,0.08);">
         Every module includes interactive scenarios and a built-in calculator. The mathematics is real — not simplified, not approximated. If you can follow the calculations in this module, you can follow the entire course. The question isn't whether the maths is hard. It's whether you'd rather learn it now or pay for not knowing it later.

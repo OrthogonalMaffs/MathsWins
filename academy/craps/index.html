@@ -26,6 +26,7 @@
 <link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
 <!-- gen:analytics -->
 <script>
 /* Analytics: nothing is requested from Google until the visitor accepts.
@@ -220,20 +221,19 @@ function modDice(c){c.innerHTML=`
 <h3>Two Dice: 36 Outcomes</h3>
 <p>Everything in craps derives from the probability of two six-sided dice. There are exactly 36 equally likely outcomes.</p>
 
-<div class="mb">
-<strong>Total — Ways to make it — Probability:</strong><br><br>
- 2: 1 way  (1+1) → <span class="neg">2.78%</span><br>
- 3: 2 ways (1+2, 2+1) → 5.56%<br>
- 4: 3 ways → 8.33%<br>
- 5: 4 ways → 11.11%<br>
- 6: 5 ways → 13.89%<br>
- 7: 6 ways → <span class="pos">16.67%</span> ← THE MOST COMMON TOTAL<br>
- 8: 5 ways → 13.89%<br>
- 9: 4 ways → 11.11%<br>
-10: 3 ways → 8.33%<br>
-11: 2 ways → 5.56%<br>
-12: 1 way  (6+6) → <span class="neg">2.78%</span>
-</div>
+<div class="mb"><strong>Total — Ways to make it — Probability:</strong>
+
+ 2: 1 way  (1+1) → <span class="neg">2.78%</span>
+ 3: 2 ways (1+2, 2+1) → 5.56%
+ 4: 3 ways → 8.33%
+ 5: 4 ways → 11.11%
+ 6: 5 ways → 13.89%
+ 7: 6 ways → <span class="pos">16.67%</span> ← THE MOST COMMON TOTAL
+ 8: 5 ways → 13.89%
+ 9: 4 ways → 11.11%
+10: 3 ways → 8.33%
+11: 2 ways → 5.56%
+12: 1 way  (6+6) → <span class="neg">2.78%</span></div>
 
 <div class="pt">Seven is the most likely total — it comes up 1 in 6 rolls (16.67%). This is the single most important fact in craps. The entire game is built around the tension between seven and your point number.</div>
 
@@ -246,35 +246,32 @@ function modPass(c){c.innerHTML=`
 <p>The pass line is the fundamental bet. Most players start here. Understanding it is understanding the game.</p>
 
 <h3>Phase 1: The Come-Out Roll</h3>
-<div class="mb">
-Roll 7 or 11: <span class="pos">Pass line WINS</span> (7: 16.67%, 11: 5.56% → total 22.22%)<br>
-Roll 2, 3, or 12: <span class="neg">Pass line LOSES ("craps")</span> (2: 2.78%, 3: 5.56%, 12: 2.78% → total 11.11%)<br>
-Roll 4, 5, 6, 8, 9, or 10: That number becomes "the point"<br><br>
-<strong>Come-out: you win 22.22% and lose 11.11%. So far, so good.</strong>
-</div>
+<div class="mb">Roll 7 or 11: <span class="pos">Pass line WINS</span> (7: 16.67%, 11: 5.56% → total 22.22%)
+Roll 2, 3, or 12: <span class="neg">Pass line LOSES ("craps")</span> (2: 2.78%, 3: 5.56%, 12: 2.78% → total 11.11%)
+Roll 4, 5, 6, 8, 9, or 10: That number becomes "the point"
+
+<strong>Come-out: you win 22.22% and lose 11.11%. So far, so good.</strong></div>
 
 <h3>Phase 2: The Point</h3>
-<div class="mb">
-Once a point is established, the shooter keeps rolling until:<br>
-• <span class="pos">The point is rolled again → Pass line WINS</span><br>
-• <span class="neg">7 is rolled → Pass line LOSES ("seven out")</span><br><br>
+<div class="mb">Once a point is established, the shooter keeps rolling until:
+• <span class="pos">The point is rolled again → Pass line WINS</span>
+• <span class="neg">7 is rolled → Pass line LOSES ("seven out")</span>
 
-<strong>Probability of making each point (before rolling 7):</strong><br>
-Point 4 or 10: 3 ways vs 6 ways for 7 → P(win) = 3/9 = <span class="neg">33.3%</span><br>
-Point 5 or 9: 4 ways vs 6 ways for 7 → P(win) = 4/10 = <span class="neg">40.0%</span><br>
-Point 6 or 8: 5 ways vs 6 ways for 7 → P(win) = 5/11 = <span class="neg">45.5%</span>
-</div>
+<strong>Probability of making each point (before rolling 7):</strong>
+Point 4 or 10: 3 ways vs 6 ways for 7 → P(win) = 3/9 = <span class="neg">33.3%</span>
+Point 5 or 9: 4 ways vs 6 ways for 7 → P(win) = 4/10 = <span class="neg">40.0%</span>
+Point 6 or 8: 5 ways vs 6 ways for 7 → P(win) = 5/11 = <span class="neg">45.5%</span></div>
 
 <div class="pln">The come-out roll favours you (22% vs 11%). The point phase is against you (7 is always more likely than your point). Combined, the house edge on the pass line is 1.41% — one of the lowest in the casino.</div>
 
-<div class="mb">
-<strong>Overall pass line probability:</strong><br><br>
-P(win on come-out) = 8/36 = 22.22%<br>
-P(win via point) = various weighted combinations<br>
-<strong>Total P(win) = 244/495 = 49.29%</strong><br>
-<strong>Total P(lose) = 251/495 = 50.71%</strong><br><br>
-House edge = 50.71% − 49.29% = <span class="neg">1.41%</span>
-</div>
+<div class="mb"><strong>Overall pass line probability:</strong>
+
+P(win on come-out) = 8/36 = 22.22%
+P(win via point) = various weighted combinations
+<strong>Total P(win) = 244/495 = 49.29%</strong>
+<strong>Total P(lose) = 251/495 = 50.71%</strong>
+
+House edge = 50.71% − 49.29% = <span class="neg">1.41%</span></div>
 
 <div class="pt">1.41% is excellent. For comparison: roulette is 2.70%, slots are 5-15%, and most table game side bets are 5-20%. The pass line is one of the best bets in the building.</div>
 </div>`}
@@ -286,31 +283,30 @@ function modOdds(c){c.innerHTML=`
 
 <div class="dg">The odds bet is the ONLY bet in any casino game with a 0% house edge. It pays exactly what the true probability dictates. No margin. No overround. Fair odds.</div>
 
-<div class="mb">
-<strong>Odds bet payouts (true odds):</strong><br><br>
-Point 4 or 10: Pays <span class="pos">2:1</span> (true odds: 6 ways to roll 7 vs 3 ways to roll point = 2:1)<br>
-Point 5 or 9: Pays <span class="pos">3:2</span> (6 vs 4 = 3:2)<br>
-Point 6 or 8: Pays <span class="pos">6:5</span> (6 vs 5 = 6:5)<br><br>
-<strong>These are the exact mathematical odds. No house edge whatsoever.</strong>
-</div>
+<div class="mb"><strong>Odds bet payouts (true odds):</strong>
+
+Point 4 or 10: Pays <span class="pos">2:1</span> (true odds: 6 ways to roll 7 vs 3 ways to roll point = 2:1)
+Point 5 or 9: Pays <span class="pos">3:2</span> (6 vs 4 = 3:2)
+Point 6 or 8: Pays <span class="pos">6:5</span> (6 vs 5 = 6:5)
+
+<strong>These are the exact mathematical odds. No house edge whatsoever.</strong></div>
 
 <div class="pln">In plain English: if the point is 4, there are 3 ways to roll it and 6 ways to roll a 7. The true odds are 2:1 against. The odds bet pays exactly 2:1. The casino makes zero profit on this bet. It exists because it keeps players at the table — they make their money from the pass line (1.41%), not the odds.</div>
 
 <h3>Why Casinos Limit the Odds Bet</h3>
-<div class="mb">
-Casinos typically offer 1×, 2×, 3×, or (rarely) 10× or 100× odds.<br>
-"3× odds" means you can bet up to 3 times your pass line bet on the odds.<br><br>
+<div class="mb">Casinos typically offer 1×, 2×, 3×, or (rarely) 10× or 100× odds.
+"3× odds" means you can bet up to 3 times your pass line bet on the odds.
 
-<strong>Combined house edge (pass + odds):</strong><br>
-Pass line only: <span class="neg">1.41%</span><br>
-Pass + 1× odds: <span class="neg">0.85%</span><br>
-Pass + 2× odds: <span class="neg">0.61%</span><br>
-Pass + 3× odds: <span class="neg">0.47%</span><br>
-Pass + 5× odds: <span class="neg">0.33%</span><br>
-Pass + 10× odds: <span class="neg">0.18%</span><br>
-Pass + 100× odds: <span class="neg">0.02%</span><br><br>
-<strong>The more you bet on odds (at 0% edge) relative to the pass line (at 1.41% edge), the lower your overall house edge.</strong>
-</div>
+<strong>Combined house edge (pass + odds):</strong>
+Pass line only: <span class="neg">1.41%</span>
+Pass + 1× odds: <span class="neg">0.85%</span>
+Pass + 2× odds: <span class="neg">0.61%</span>
+Pass + 3× odds: <span class="neg">0.47%</span>
+Pass + 5× odds: <span class="neg">0.33%</span>
+Pass + 10× odds: <span class="neg">0.18%</span>
+Pass + 100× odds: <span class="neg">0.02%</span>
+
+<strong>The more you bet on odds (at 0% edge) relative to the pass line (at 1.41% edge), the lower your overall house edge.</strong></div>
 
 <div class="pt">This is the optimal strategy in craps: minimum pass line bet, maximum odds bet. You're minimising the amount exposed to the 1.41% edge and maximising the amount at 0% edge.</div>
 </div>`}
@@ -320,32 +316,29 @@ function modAllBets(c){c.innerHTML=`
 <h3>Every Craps Bet, Ranked by House Edge</h3>
 <p>The craps table is covered in bets. Most of them are terrible. Here's every major bet ranked from best to worst.</p>
 
-<div class="mb">
-<strong>THE GOOD (house edge under 2%):</strong><br><br>
-<span class="pos">Odds bet: 0%</span> — The only fair bet in the casino<br>
-<span class="pos">Don't Pass / Don't Come: 1.36%</span> — Slightly better than pass line, but you're betting against the table (socially unpopular)<br>
-<span class="pos">Pass line / Come: 1.41%</span> — The standard bet. Excellent value.<br>
-<span class="pos">Place 6 or 8: 1.52%</span> — Nearly as good as the pass line<br>
-</div>
+<div class="mb"><strong>THE GOOD (house edge under 2%):</strong>
 
-<div class="mb">
-<strong>THE BAD (house edge 2-7%):</strong><br><br>
-<span class="neg">Place 5 or 9: 4.00%</span><br>
-<span class="neg">Field bet: 5.56%</span> (2.78% if 12 pays triple)<br>
-<span class="neg">Place 4 or 10: 6.67%</span><br>
-</div>
+<span class="pos">Odds bet: 0%</span> — The only fair bet in the casino
+<span class="pos">Don't Pass / Don't Come: 1.36%</span> — Slightly better than pass line, but you're betting against the table (socially unpopular)
+<span class="pos">Pass line / Come: 1.41%</span> — The standard bet. Excellent value.
+<span class="pos">Place 6 or 8: 1.52%</span> — Nearly as good as the pass line</div>
 
-<div class="mb">
-<strong>THE UGLY (house edge 7%+):</strong><br><br>
-<span class="neg">Hard 6 or 8: 9.09%</span><br>
-<span class="neg">Hard 4 or 10: 11.11%</span><br>
-<span class="neg">Any craps: 11.11%</span><br>
-<span class="neg">Yo (11): 11.11%</span><br>
-<span class="neg">Hi-Lo (2 or 12): 11.11%</span><br>
-<span class="neg">Horn bet: 12.50%</span><br>
-<span class="neg">Any 7: 16.67%</span> — THE WORST BET ON THE TABLE<br>
-<span class="neg">Big 6 / Big 8: 9.09%</span> — literally a worse version of Place 6/8 (1.52%)<br>
-</div>
+<div class="mb"><strong>THE BAD (house edge 2-7%):</strong>
+
+<span class="neg">Place 5 or 9: 4.00%</span>
+<span class="neg">Field bet: 5.56%</span> (2.78% if 12 pays triple)
+<span class="neg">Place 4 or 10: 6.67%</span></div>
+
+<div class="mb"><strong>THE UGLY (house edge 7%+):</strong>
+
+<span class="neg">Hard 6 or 8: 9.09%</span>
+<span class="neg">Hard 4 or 10: 11.11%</span>
+<span class="neg">Any craps: 11.11%</span>
+<span class="neg">Yo (11): 11.11%</span>
+<span class="neg">Hi-Lo (2 or 12): 11.11%</span>
+<span class="neg">Horn bet: 12.50%</span>
+<span class="neg">Any 7: 16.67%</span> — THE WORST BET ON THE TABLE
+<span class="neg">Big 6 / Big 8: 9.09%</span> — literally a worse version of Place 6/8 (1.52%)</div>
 
 <div class="pt">"Any 7" has a 16.67% house edge — six times worse than the pass line. Big 6/Big 8 pays even money when Place 6/8 pays 7:6 for the same outcome. The table layout is designed to put the worst bets in the most visible positions.</div>
 
@@ -363,37 +356,36 @@ function modOptimal(c){c.innerHTML=`
 <strong>Step 3:</strong> Make no other bets. None. Ever.
 </div>
 
-<div class="mb">
-<strong>Why this works:</strong><br><br>
-Your pass line bet: exposed to 1.41% house edge<br>
-Your odds bet: exposed to 0% house edge<br><br>
+<div class="mb"><strong>Why this works:</strong>
 
-If the table minimum is £5 and allows 3× odds:<br>
-Pass line: £5 at 1.41% → expected loss of £0.07 per roll cycle<br>
-Odds: £15 at 0% → expected loss of £0.00<br>
-Total: £20 at risk, expected loss of £0.07 → effective edge of <span class="pos">0.35%</span><br><br>
+Your pass line bet: exposed to 1.41% house edge
+Your odds bet: exposed to 0% house edge
 
-Compare to betting £20 on the pass line alone: expected loss of £0.28 per cycle. The odds bet cuts your effective edge by 75%.
-</div>
+If the table minimum is £5 and allows 3× odds:
+Pass line: £5 at 1.41% → expected loss of £0.07 per roll cycle
+Odds: £15 at 0% → expected loss of £0.00
+Total: £20 at risk, expected loss of £0.07 → effective edge of <span class="pos">0.35%</span>
+
+Compare to betting £20 on the pass line alone: expected loss of £0.28 per cycle. The odds bet cuts your effective edge by 75%.</div>
 
 <h3>What About Don't Pass?</h3>
-<div class="mb">
-Don't Pass has a slightly lower house edge (1.36% vs 1.41%) because you're betting WITH the 7 after a point is established.<br><br>
-Mathematically, Don't Pass + max odds is 0.01% better than Pass + max odds. The difference is negligible.<br><br>
-<span class="neg">The social cost:</span> Don't Pass bettors bet against the shooter. When the table is celebrating, you're losing. When they're groaning, you're winning. Some people don't care. Others find it ruins the experience. Your call.
-</div>
+<div class="mb">Don't Pass has a slightly lower house edge (1.36% vs 1.41%) because you're betting WITH the 7 after a point is established.
+
+Mathematically, Don't Pass + max odds is 0.01% better than Pass + max odds. The difference is negligible.
+
+<span class="neg">The social cost:</span> Don't Pass bettors bet against the shooter. When the table is celebrating, you're losing. When they're groaning, you're winning. Some people don't care. Others find it ruins the experience. Your call.</div>
 
 <h3>The Honest Truth About Craps</h3>
 <div class="pt">Even with optimal play (pass + max odds), the house still has an edge. You will lose in the long run. The difference is HOW FAST you lose. With optimal play, craps is one of the cheapest games in the casino per hour — comparable to blackjack basic strategy. With bad play (proposition bets, hardways, field bets), it's one of the most expensive.</div>
 
-<div class="mb">
-<strong>Cost per hour (60 rolls/hour, £5 minimum):</strong><br><br>
-Optimal (pass + 3× odds): ~£0.35/hr expected loss → <span class="pos">incredibly cheap entertainment</span><br>
-Pass line only: ~£1.40/hr<br>
-Pass + proposition bets: ~£8-15/hr<br>
-Full layout betting: ~£20-40/hr<br><br>
-<strong>The same game, the same table, the same dice — 100× difference in cost depending on which bets you make.</strong>
-</div>
+<div class="mb"><strong>Cost per hour (60 rolls/hour, £5 minimum):</strong>
+
+Optimal (pass + 3× odds): ~£0.35/hr expected loss → <span class="pos">incredibly cheap entertainment</span>
+Pass line only: ~£1.40/hr
+Pass + proposition bets: ~£8-15/hr
+Full layout betting: ~£20-40/hr
+
+<strong>The same game, the same table, the same dice — 100× difference in cost depending on which bets you make.</strong></div>
 
 <div class="pln">That is the entire message of Craps Decoded: the game has the best and worst bets in the casino, inches apart on the same table. Knowing the difference between a 0% edge bet and a 16.67% edge bet is the difference between cheap entertainment and expensive stupidity. Now you know.</div>
 </div>`}

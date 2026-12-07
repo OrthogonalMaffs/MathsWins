@@ -21,8 +21,7 @@ const CRYPTO_MODULE_7 = {
 
       <p>On a decentralised exchange, your stop-loss order exists on the blockchain. It is visible to everyone. On centralised exchanges, your stop orders are on the exchange's order book — visible to the exchange and, through API access, to sophisticated market makers.</p>
 
-      <div class="mb">
-How stop-loss hunting works:
+      <div class="mb">How stop-loss hunting works:
 
 1. Liquidation data is public. Sites like Coinglass show
    exactly where liquidation clusters sit:
@@ -60,8 +59,7 @@ The mathematics:
 On DEXs it's worse:
   Your pending stop-loss transaction is in the mempool.
   MEV bots can see it and front-run it — executing their
-  sell BEFORE your stop triggers, then buying back after.
-      </div>
+  sell BEFORE your stop triggers, then buying back after.</div>
 
       <div class="pln">
         Your stop-loss isn't protection — it's a target. On-chain, it's literally visible to anyone who looks. On a CEX, the exchange knows exactly where the stops are clustered. The mathematics of stop-loss hunting is simple: if the cost of pushing price through a stop cluster is less than the profit from buying the resulting dip, someone will do it. And in crypto, someone always does.
@@ -69,8 +67,7 @@ On DEXs it's worse:
 
       <h3>2. Liquidation Cascades — The Mathematics of Forced Selling</h3>
 
-      <div class="mb">
-A liquidation cascade is a positive feedback loop:
+      <div class="mb">A liquidation cascade is a positive feedback loop:
 
 Price drops → leveraged longs liquidated →
 liquidation = forced selling at market →
@@ -112,8 +109,7 @@ The maths of cascades:
   = catastrophic cascade potential.
 
   This is measurable in real-time from public data.
-  When you see all four conditions present: reduce exposure.
-      </div>
+  When you see all four conditions present: reduce exposure.</div>
 
       <div class="dg">
         Liquidation cascades turn small moves into crashes. The leverage in the system is the amplifier. When open interest is high and leverage is concentrated at similar levels, the cascade mathematics guarantee that a moderate initial move will be amplified into a severe one. This is not a "black swan" — it's a predictable consequence of the leverage distribution.
@@ -121,8 +117,7 @@ The maths of cascades:
 
       <h3>3. Rug Pulls — The Mathematical Red Flags</h3>
 
-      <div class="mb">
-A rug pull: the token deployer drains liquidity and disappears.
+      <div class="mb">A rug pull: the token deployer drains liquidity and disappears.
 
 Mechanism (standard DEX rug):
   1. Deploy token (cost: $20, time: 10 minutes)
@@ -177,8 +172,7 @@ Mathematical red flags — QUANTIFIABLE:
    The contract has a hidden condition that blocks sells
    (or taxes them at 90%+). You buy in, price "rises,"
    but you can never take profit.
-   Detectable: tools like honeypot.is check sell functionality.
-      </div>
+   Detectable: tools like honeypot.is check sell functionality.</div>
 
       <div class="pln">
         95% of new tokens launched on DEXs go to zero within 12 months. A significant portion are intentional rug pulls. The mathematical red flags are measurable: unlocked liquidity, concentrated holders, extreme MC/liquidity ratios, and unverified contracts. If you can't check all four before buying, you're gambling. Not investing. Not trading. Gambling — with the odds rigged against you by the deployer.
@@ -186,8 +180,7 @@ Mathematical red flags — QUANTIFIABLE:
 
       <h3>4. Oracle Manipulation — Breaking the Price Feed</h3>
 
-      <div class="mb">
-DeFi protocols need real-world price data from oracles.
+      <div class="mb">DeFi protocols need real-world price data from oracles.
 If the oracle can be manipulated — even briefly — the
 protocol can be drained.
 
@@ -227,13 +220,11 @@ Protection (for YOU):
   Don't deposit in protocols with thin oracle markets
   Check: does the protocol use Chainlink or similar
   aggregated oracle? If it uses its own DEX pool as oracle,
-  your funds are at risk.
-      </div>
+  your funds are at risk.</div>
 
       <h3>5. Sandwich Attacks — The Invisible Tax</h3>
 
-      <div class="mb">
-You submit a swap on Uniswap. What happens:
+      <div class="mb">You submit a swap on Uniswap. What happens:
 
 1. Your transaction enters the mempool (publicly visible)
 2. MEV bot sees: "User buying 10 ETH at max slippage 1%"
@@ -268,13 +259,11 @@ Protection:
   2. Set tighter slippage (0.1-0.3%) — but risk failed txs
   3. Use DEX aggregators with built-in MEV protection (CoW Swap)
   4. Trade on L2s with sequencers (harder to sandwich)
-  5. Break large swaps into smaller pieces (less profitable target)
-      </div>
+  5. Break large swaps into smaller pieces (less profitable target)</div>
 
       <h3>6. Flash Loan Attacks — Borrowing to Destroy</h3>
 
-      <div class="mb">
-A flash loan: borrow ANY amount with ZERO collateral,
+      <div class="mb">A flash loan: borrow ANY amount with ZERO collateral,
 as long as you repay within the SAME transaction.
 
 If repayment fails → entire transaction reverts → no risk.
@@ -305,13 +294,11 @@ attacks trivial. An attacker no longer needs $50M of capital
 to execute a $50M attack. They need $50 of gas.
 
 This is unique to DeFi. No equivalent exists in traditional
-finance. The attack surface is mathematically novel.
-      </div>
+finance. The attack surface is mathematically novel.</div>
 
       <h3>7. Protecting Yourself — The Mathematical Checklist</h3>
 
-      <div class="mb">
-Before EVERY trade, check:
+      <div class="mb">Before EVERY trade, check:
 
 □ Is my stop-loss visible on-chain?
   → If DEX: yes. Consider using limit orders or manual exits
@@ -346,8 +333,7 @@ Before EVERY trade, check:
   → >5× = major dilution ahead (Module 6).
 
 □ Can I afford to lose 100% of this position?
-  → If no, the position is too large. Full stop.
-      </div>
+  → If no, the position is too large. Full stop.</div>
 
       <div class="pt" style="border-left-color:#ef5350; background:rgba(239,83,80,0.08);">
         The maths in this module isn't about making money. It's about not losing it. Every mechanism described here is a transfer of wealth from uninformed participants to informed ones. The participants who lose money aren't stupid — they're unaware. The purpose of this module is to make you aware, quantitatively, of every way the market structure works against retail traders. Knowledge doesn't eliminate risk. But ignorance guarantees it.
