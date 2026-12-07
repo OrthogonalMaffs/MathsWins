@@ -74,7 +74,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 <style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--gold:#d4a847;--gold-dim:rgba(212,168,71,0.08);--green:#2dd4a0;--green-dim:rgba(45,212,160,0.08);--red:#ef5350;--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568}
+:root{--blue:#2563eb;--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--gold:#d4a847;--gold-dim:rgba(212,168,71,0.08);--green:#2dd4a0;--green-dim:rgba(45,212,160,0.08);--red:#ef5350;--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
 .container{max-width:700px;margin:0 auto;padding:0 1.5rem}
@@ -139,6 +139,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 </head>
 <body>
+<script src="/assets/pricing.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="container">
 
@@ -161,41 +162,26 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 
 <script>
 (function(){
-  // Course catalogue — all academy courses
-  var courses = [
-    { slug:'blackjack',       name:'Blackjack Academy',      accent:'#d4a847', tiered:true,  price:'from £6.99' },
-    { slug:'poker',           name:'Poker School',           accent:'#2dd4a0', tiered:true,  price:'from £6.99' },
-    { slug:'sports-betting',  name:'Sports Betting Maths',   accent:'#2563eb', tiered:true,  price:'from £6.99' },
-    { slug:'trading',         name:'Trading Maths',          accent:'#10b981', tiered:true,  price:'from £6.99' },
-    { slug:'roulette',        name:'Roulette Reality Check',  accent:'#ef5350', tiered:false, price:'£3.99' },
-    { slug:'craps',           name:'Craps Decoded',          accent:'#d4a847', tiered:false, price:'£3.99' },
-    { slug:'slots',           name:'Slots: The Ugly Truth',  accent:'#e040fb', tiered:false, price:'£1.99' },
-    { slug:'lottery',         name:'Lottery Maths',          accent:'#facc15', tiered:false, price:'£1.99' },
-    { slug:'baccarat',        name:'Baccarat Breakdown',     accent:'#b8860b', tiered:false, price:'£1.99' },
-    { slug:'options',         name:'Options Maths',          accent:'#06b6d4', tiered:true,  price:'from £9.99', standalone:true },
-    { slug:'crypto-trading',  name:'Crypto Trading Maths',   accent:'#7c3aed', tiered:true,  price:'from £9.99', standalone:true },
-  ];
+  // Course catalogue: every academy course in /assets/pricing.js.
+  function titleCase(t) {
+    return t.toLowerCase().replace(/(^|[\s:])([a-z])/g, function(m, pre, ch) { return pre + ch.toUpperCase(); });
+  }
+  var MP = window.MW_PRICES;
+  var courses = (MP ? MP.courses : []).map(function(c) {
+    return { slug:c.slug, name:titleCase(c.name), accent:c.accent, price:MP.label(c.slug) };
+  });
 
-  var tierLabels = { basic:'Basic', advanced:'Advanced', master:'Master', pro:'Pro' };
+  var tierLabels = { premium:'Premium', full:'Full Access', basic:'Basic', advanced:'Advanced', master:'Master', pro:'Pro' };
 
+  // What the user holds for a course, asked through mwAuth (which applies the
+  // signed-in and valid-tier rules). This page reads no purchase flags itself.
   function getAccess(slug) {
-    try {
-      var premium = localStorage.getItem('mw_premium');
-      var allAccess = localStorage.getItem('mw_access_all');
-      var specific = localStorage.getItem('mw_access_' + slug);
-      if (premium) return { owned:true, tier:'Premium' };
-      if (allAccess && !isCourseStandalone(slug)) return { owned:true, tier:'All Access' };
-      if (specific && specific !== 'true') return { owned:true, tier:tierLabels[specific] || specific };
-      if (specific) return { owned:true, tier:'Full Access' };
-      return { owned:false };
-    } catch(e) { return { owned:false }; }
+    var tier = window.mwAuth ? mwAuth.getTier(slug) : null;
+    return tier ? { owned:true, tier:tierLabels[tier] || tier } : { owned:false };
   }
 
-  function isCourseStandalone(slug) {
-    for (var i=0;i<courses.length;i++) {
-      if (courses[i].slug === slug) return !!courses[i].standalone;
-    }
-    return false;
+  function hasPremium() {
+    return !!window.mwAuth && courses.length > 0 && mwAuth.getTier(courses[0].slug) === 'premium';
   }
 
   function escapeHtml(str) {
@@ -234,13 +220,10 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
       ? '<img src="' + user.picture + '" class="profile-pic" referrerpolicy="no-referrer" alt="">'
       : '<div class="profile-pic-placeholder">' + initial + '</div>';
 
-    var isPremium = !!localStorage.getItem('mw_premium');
-    var hasAllAccess = !!localStorage.getItem('mw_access_all');
+    var isPremium = hasPremium();
     var badgeHtml = '';
     if (isPremium) {
       badgeHtml = '<div class="profile-badge badge-premium">PREMIUM</div>';
-    } else if (hasAllAccess) {
-      badgeHtml = '<div class="profile-badge badge-premium">ALL ACCESS</div>';
     } else {
       // Check if they own anything
       var ownsAnything = false;
@@ -276,7 +259,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
               '<div class="course-name">' + escapeHtml(c.name) + '</div>' +
               (access.owned
                 ? '<div class="course-tier">' + escapeHtml(access.tier) + '</div>'
-                : '<div class="course-tier">Module 1 free · ' + c.price + '</div>') +
+                : '<div class="course-tier">Module 1 free · ' + escapeHtml(c.price) + '</div>') +
             '</div>' +
             (access.owned
               ? '<div class="course-status status-owned">Owned</div>'
@@ -302,7 +285,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
     }
 
     // Upgrade banner — placeholder that gets populated by API call
-    if (!isPremium && !hasAllAccess) {
+    if (!isPremium) {
       html += '<div id="upgrade-banner-slot"></div>';
     }
 

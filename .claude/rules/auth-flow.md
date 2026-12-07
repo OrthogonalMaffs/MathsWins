@@ -22,8 +22,9 @@
 - **Flag reconciliation:** every non-stale `/auth/session`, sign-in, refresh or `/verify` response clears all purchase flags and applies the Worker's list; a `stale: true` response leaves them; sign-out clears them
 - **Purchase gating:** both `#mw-buy-section` (course pages) and `#mw-premium-section` (academy hub) gated behind login
 - **Promo code injection:** when signed in, calls `/auth/upgrade-credit` and injects promo codes + effective prices into all Premium Stripe links on the page
+- **No page reads purchase flags itself.** Only `mw-auth.js` touches `mw_access_*` / `mw_premium` in localStorage; pages ask `canOpen`, `hasAccess` or `getTier`
 - Session auto-restored on page load from cached user data
-- Public API: `mwAuth.getUser()`, `mwAuth.isSignedIn()`, `mwAuth.canOpen(slug, n)`, `mwAuth.hasAccess(slug)` (full access = can open the last module), `mwAuth.signOut()`, `mwAuth.setSessionFromResponse(data)`, `mwAuth.refreshPurchases()`
+- Public API: `mwAuth.getUser()`, `mwAuth.isSignedIn()`, `mwAuth.canOpen(slug, n)`, `mwAuth.hasAccess(slug)` (full access = can open the last module), `mwAuth.getTier(slug)` (`premium`, a tier name, `full` for a single-tier course, or null; what the hub banner and account page display), `mwAuth.signOut()`, `mwAuth.setSessionFromResponse(data)`, `mwAuth.refreshPurchases()`
 
 ### Account Page — `/account/`
 - Profile card with Google avatar, name, email, membership badge

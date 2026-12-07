@@ -147,6 +147,18 @@
     return tier !== null && n <= unlocksFor(slug)[tier];
   }
 
+  // What the signed-in user holds for a course, for display: 'premium', the
+  // tier name (basic/advanced/master/pro), 'full' for a single-tier course,
+  // or null. Same rules as canOpen: nothing when signed out, and only a
+  // value in the course's ladder counts.
+  function getTier(slug) {
+    if (!hasSession()) return null;
+    if (getFlag('mw_premium') === 'true') return 'premium';
+    var tier = ownedTier(slug);
+    if (tier === null) return null;
+    return tier === 'true' ? 'full' : tier;
+  }
+
   // Full access: the user can open the course's last module.
   function hasAccess(slug) {
     var MP = window.MW_PRICES;
@@ -193,6 +205,7 @@
     if (isAuthFailure(err)) {
       clearSession();
       currentUser = null;
+      notifyListeners();
       updateUI();
       return true;
     }
@@ -719,6 +732,7 @@
     getUser: function () { return currentUser; },
     isSignedIn: function () { return !!currentUser; },
     canOpen: canOpen,
+    getTier: getTier,
     hasAccess: hasAccess,
     signOut: signOut,
     setSessionFromResponse: setSessionFromResponse,
