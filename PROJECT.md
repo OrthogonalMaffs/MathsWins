@@ -1,6 +1,6 @@
 # MathsWins — Project Document (v10)
 
-**Last updated:** 6 December 2026
+**Last updated:** 7 December 2026
 **Status:** Standalone, Stripe-only. QF Network failed; all QF work (dApp, contracts, backend, specs) is archived at git tag `archive/qf-final` in OrthogonalMaffs/MathsWins. Nothing QF-related is planned.
 
 This is the single source of truth for facts and decisions (process lives in the project instructions). The repo's `PROJECT.md` should be an exact copy of this file. `CLAUDE.md` holds deployed state for Code Claude and must not contradict this document. If it's not in here, it hasn't been decided.
@@ -158,7 +158,7 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 
 ## Open Items
 
-1. **Tier enforcement (decided: enforce; committed to a customer "this week", 6 Dec 2026).** Any tier currently unlocks the whole course because pages check that an `mw_access_<slug>` flag exists, not its tier (the Worker returns the correct tier). Tier ranges move into `pricing.js` and drive both copy and unlocking via a shared `mwAuth.hasAccess(slug, module)`; flags are reconciled with the Worker's list on every load (stale values such as `"granted"` from the old `?session_id=` handler count as no access). **Pending: ladder (cumulative) vs slices** — PC recommends ladder. The one Sports Betting Basic buyer was emailed a free Master upgrade (single-use 100%-off code) on 6 Dec. Paid content also ships in public HTML in a public repo; browser-side gating only stops casual sharing (accepted for now).
+1. **Tier enforcement (decided: enforce; committed to a customer "this week", 6 Dec 2026).** Any tier currently unlocks the whole course because pages check that an `mw_access_<slug>` flag exists, not its tier (the Worker returns the correct tier). Tier ranges move into `pricing.js` and drive both copy and unlocking via a shared `mwAuth.hasAccess(slug, module)`; flags are reconciled with the Worker's list on every load (stale values such as `"granted"` from the old `?session_id=` handler count as no access). **Decided 7 Dec 2026: ladder** — each tier opens every module up to its top module (Module 1 always free); the `unlocks` table lives in `pricing.js`. Purchase flags count only for a signed-in user. Later: "pay the difference" upgrades between tiers. The one Sports Betting Basic buyer was emailed a free Master upgrade (single-use 100%-off code) on 6 Dec. Paid content also ships in public HTML in a public repo; browser-side gating only stops casual sharing (accepted for now).
 2. **Annual Premium never expires.** It's a yearly subscription, but the Worker treats any Premium purchase as permanent; cancellation or non-renewal isn't checked. No Annual buyers yet.
 3. **Refunds don't revoke access.** The webhook clears the cache on `charge.refunded`, but `lookupPurchases` still grants the course. Decision for Jon: should a refund remove access?
 4. **Analytics claim contradicts reality.** The homepage says "Cookieless analytics", but the site runs a consent banner and GA4 sets cookies once accepted. Either drop the claim or return to cookieless (`storage: 'none'`, no banner). Decision for Jon.
