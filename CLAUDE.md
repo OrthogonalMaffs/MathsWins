@@ -12,7 +12,8 @@ Platform: Academy (11 courses), Tools (28), Games (7), Everyday Maths (6), Learn
 - `docs/stripe-payments.md` — Stripe Payment Links, access keys, upgrade credit, pricing.js rule
 
 ## Tech Stack
-- Single-file HTML (no build step, no framework), KaTeX CDN for maths rendering
+- Single-file HTML (no runtime build, no framework), KaTeX CDN for maths rendering
+- Course cards on `index.html` and `academy/index.html` are generated from `assets/pricing.js`: after editing course data run `node scripts/build-course-cards.js` and commit the result (the `Course cards` GitHub Action fails a PR otherwise). Never edit between the `COURSE-CARDS` markers by hand
 - GitHub Pages hosting, Stripe Payment Links + localStorage (Phase 1 live)
 - Cloudflare Workers + KV for auth (`api.mathswins.co.uk`)
 - Google Identity Services for sign-in, GA4 consent mode (`G-7GTLYCZMXN`)

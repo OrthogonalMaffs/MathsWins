@@ -60,7 +60,7 @@ GA4 (`G-7GTLYCZMXN`) with **cookie consent banner** on all pages — **separate 
 - **maffsgames.co.uk** — sister site, schools-only. No content shared with MaffsGames; only link is the About credibility line. Different repo, different branding, different audience. Zero crossover in branding or contact details.
 
 ## Tech Stack
-- Single-file HTML games and courses (no build step, no framework)
+- Single-file HTML games and courses (no runtime build, no framework); course cards generated from `pricing.js` by `scripts/build-course-cards.js`
 - KaTeX CDN for math rendering where needed
 - GitHub Pages for hosting
 - Stripe for card payments (Phase 1 live — Payment Links + localStorage)

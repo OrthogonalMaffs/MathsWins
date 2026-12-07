@@ -142,4 +142,9 @@ tools/                              # 28 free calculators (see Tools section bel
   crypto-liquidation/index.html
 assets/
   og-image.png                      # 1200x630 OG image for social sharing
+  pricing.js                        # Single source for prices and course data
+scripts/
+  build-course-cards.js             # Generates the course cards in index.html and academy/index.html from pricing.js (--check for CI)
+  test-course-cards.js              # Proves a pricing.js change reaches both pages
+.github/workflows/course-cards.yml  # Fails a PR whose committed cards differ from the generator's output
 ```

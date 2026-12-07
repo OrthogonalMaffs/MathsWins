@@ -3,7 +3,9 @@
  * - Any element with data-price="<key>" gets its text filled from this table.
  *   Keys: annual, lifetime, course-min, <slug> (card label: "From £x" or "£x"),
  *   or <slug>.<tier> (one tier's price, e.g. "poker.pro").
- * - The homepage Academy grid is built from `courses` (see index.html).
+ * - The course cards on index.html and academy/index.html are generated from
+ *   `courses` by scripts/build-course-cards.js. After changing a course here,
+ *   run that script and commit the pages (a GitHub Action checks they match).
  * - auth/mw-auth.js reads annual/lifetime from window.MW_PRICES.
  * - `unlocks` is the access ladder for a tiered course: tier -> the highest
  *   module that tier opens (it opens every module from 1 up to that number).
@@ -35,15 +37,15 @@
       slug: 'poker', name: "POKER SCHOOL", accent: 'var(--green)', modules: 20,
       tiers: { basic: 6.99, advanced: 12.99, master: 17.99, pro: 24.99 },
       unlocks: { basic: 7, advanced: 14, master: 17, pro: 20 },
-      desc: "Pot odds, equity vs range, GTO fundamentals, ICM tournament theory. The only casino game where the house doesn't have an edge — your opponents do.",
-      stats: [{ num: "75+", label: "Scenarios" }, { num: "+5 BB/hr", label: "Winning rate", color: "var(--green)" }, { num: "10", label: "Tutorials" }]
+      desc: "Pot odds, equity vs range, GTO, ICM, Nash push/fold, bankroll and Kelly. 20 modules, 10 interactive tools. The only casino game where the house has no edge — your opponents do.",
+      stats: [{ num: "105", label: "Scenarios" }, { num: "20", label: "Tutorials" }, { num: "10", label: "Interactive tools", color: "var(--green)" }]
     },
     {
       slug: 'sports-betting', name: "SPORTS BETTING MATHS", accent: 'var(--blue)', modules: 16,
       tiers: { basic: 6.99, advanced: 12.99, master: 17.99 },
       unlocks: { basic: 5, advanced: 11, master: 16 },
-      desc: "How odds work, implied probability, overround calculation, value betting, why accumulators are terrible, bankroll management. The maths every bettor should know.",
-      stats: [{ num: "95%", label: "Of bettors lose" }, { num: "5-20%", label: "Bookie margin", color: "var(--blue)" }, { num: "2", label: "Live calculators" }]
+      desc: "Implied probability, overround, value betting, Asian handicaps, Poisson models, free bets, exchange and in-play maths. Why most bettors lose — and the arithmetic behind it.",
+      stats: [{ num: "95%", label: "Of bettors lose" }, { num: "5-20%", label: "Bookie margin", color: "var(--blue)" }, { num: "7", label: "Live calculators" }]
     },
     {
       slug: 'roulette', name: "ROULETTE REALITY CHECK", accent: 'var(--red)', modules: 5,
