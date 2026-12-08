@@ -335,6 +335,8 @@ module.exports = {
     }
   ],
 
+  tool: { name: 'deal', intro: 'Type the stacks and the prizes still to pay; it shows the chip chop, the chop with the last prize paid first, and the ICM chop side by side.' },
+
   practice: [
     { q: 'Stacks {{A|count}}, {{B|count}} and {{C|count}}; prizes {{p1|gbp}}, {{p2|gbp}}, {{p3|gbp}}. Under a chip chop, what does the {{C|count}} stack receive?', answer: 'cChop', explain: '{{cShare}} × {{pool}} = {{cChop}}.' },
     { q: 'Same table. Under a chip chop, what does the {{A|count}} stack receive?', answer: 'aChop', explain: '{{aShare}} × {{pool}} = {{aChop}}.' },

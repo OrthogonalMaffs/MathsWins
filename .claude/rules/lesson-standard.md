@@ -50,6 +50,15 @@ Rules:
 - A number is right when the true value, rounded to the decimal places the learner typed, is what they typed (33.3% accepts 33.3 and 33, not 30), and the sign matches. The whole rule is in `practice-check.js`, with its tests in `test-lessons.js`; no lesson marks an answer itself.
 - Each answer sits in a "Show the answer" block, which works without JavaScript. `lesson.js` adds the input or the buttons, and the tally. Nothing is stored.
 
+## Tool
+A lesson may end with a calculator: `tool: { name, intro }`. It is built after the practice set, inside `.paid`, headed "Tool: <title>", with `intro` (one line on what it works out) and an empty `.tool-ui` that `/assets/lesson-tools.js` fills. Without JavaScript it says so.
+
+- The tools are listed once in `build-lessons.js` (`TOOLS`: name, title, the scripts it needs) and built in `lesson-tools.js`; the test fails if the two lists differ.
+- A tool does no sums of its own: the arithmetic is in a shared, tested file (for poker, `/assets/poker-engine.js`, checked by `scripts/test-poker-engine.js` against independent counts).
+- It shows its working in maths boxes with a plain-English line, like the lesson, and states its assumptions above the inputs. A simulated figure says how far out it can be.
+- Everything the learner types is shown with `textContent`, never as HTML. Nothing is stored or sent.
+- Poker tools: `combos` (Module 11), `shove` (Module 12), `deal` (Module 13).
+
 ## Rules added to the pilot
 - **Every simplifying assumption is stated where it is made**, in the sentence that relies on it ("Assume one opponent is left…", "In this lesson we assume…"). A test cannot find an unstated assumption; this one is checked by the reviewer.
 - **You might be wondering** (`wonder`). When the learner is likely to be asking a question the lesson has not answered, answer it there, in this box. Its title is the question, ending in a question mark. It has its own colour in `lesson.css` (`--c-wonder`).

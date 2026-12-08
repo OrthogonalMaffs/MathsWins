@@ -298,6 +298,33 @@ function practice(items, nums, r) {
 }
 
 // ---------------------------------------------------------------------------
+// Tool
+// ---------------------------------------------------------------------------
+
+// The calculators a lesson may end with. /assets/lesson-tools.js builds each
+// one in the browser; `scripts` are what it needs, loaded before it.
+var TOOLS = {
+  combos: { title: 'Combination counter', scripts: ['/assets/poker-engine.js'] },
+  shove: { title: 'Shove or fold', scripts: ['/assets/poker-engine.js'] },
+  deal: { title: 'Deal calculator', scripts: ['/assets/poker-engine.js'] }
+};
+
+// The empty tool, with its heading and a line on what it does. Without
+// JavaScript it says so; everything it works out is taught above it.
+function tool(spec, r) {
+  if (!spec || typeof spec !== 'object') throw new Error('tool must be { name, intro }');
+  Object.keys(spec).forEach(function (k) { if (['name', 'intro'].indexOf(k) === -1) throw new Error('tool: unknown field "' + k + '"'); });
+  if (!TOOLS[spec.name]) throw new Error('unknown tool "' + spec.name + '"; the tools are ' + Object.keys(TOOLS).join(', '));
+  if (!spec.intro) throw new Error('tool needs an intro: one line on what it works out');
+  return '<section class="tool" data-tool="' + spec.name + '">\n' +
+    '<h2>Tool: ' + TOOLS[spec.name].title + '</h2>\n' +
+    '<p>' + r.fill(spec.intro) + '</p>\n' +
+    '<div class="tool-ui"></div>\n' +
+    '<noscript><p>This tool needs JavaScript. Everything it works out is taught in the lesson above.</p></noscript>\n' +
+    '</section>';
+}
+
+// ---------------------------------------------------------------------------
 // The page
 // ---------------------------------------------------------------------------
 
@@ -392,6 +419,7 @@ function render(lesson, entry, ctx) {
     r.block({ why: lesson.why }) + '\n\n' +
     sections + '\n\n' +
     (lesson.practice ? practice(lesson.practice, nums, r) + '\n\n' : '') +
+    (lesson.tool ? tool(lesson.tool, r) + '\n\n' : '') +
     '<p class="next">' + r.fill(lesson.next) + '</p>\n' +
     '</div>\n</main>\n' +
     notices.map(marker).join('') +
@@ -400,6 +428,7 @@ function render(lesson, entry, ctx) {
     '<script src="/auth/mw-auth.js"></script>\n' +
     (lesson.practice ? '<script src="/assets/practice-check.js"></script>\n' : '') +
     '<script src="/assets/lesson.js"></script>\n' +
+    (lesson.tool ? TOOLS[lesson.tool.name].scripts.concat(['/assets/lesson-tools.js']).map(function (src) { return '<script src="' + src + '"></script>\n'; }).join('') : '') +
     '</body>\n</html>\n';
 
   return partialsGen.applyToHtml(head + body, ctx.partials, entry.page);
@@ -446,6 +475,6 @@ function main(argv) {
   return 0;
 }
 
-module.exports = { render: render, compute: compute, evaluate: evaluate, fill: fill, card: card, context: context, load: load, tierLinks: tierLinks, titleCase: titleCase, FORMATS: FORMATS, TOKEN: TOKEN, TAGS: TAGS };
+module.exports = { render: render, compute: compute, evaluate: evaluate, fill: fill, card: card, context: context, load: load, tierLinks: tierLinks, titleCase: titleCase, FORMATS: FORMATS, TOKEN: TOKEN, TAGS: TAGS, TOOLS: TOOLS };
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));

@@ -265,6 +265,8 @@ module.exports = {
     }
   ],
 
+  tool: { name: 'combos', intro: 'Type a hand or a range and the cards you can see; it counts the combinations left, with the working.' },
+
   practice: [
     { q: 'How many combinations of pocket aces are there before the flop?', answer: 'pair', explain: 'Four aces, choose two: 4 × 3 ÷ 2 = {{pair}}.' },
     { q: 'How many combinations of ace-king are there before the flop, suited and offsuit together?', answer: 'unpaired', explain: 'Four aces times four kings: {{unpaired}} ({{suited}} suited, {{offsuit}} offsuit).' },

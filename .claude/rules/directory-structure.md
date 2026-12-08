@@ -117,6 +117,9 @@ assets/
   maths-box.css                     # The one rule for how maths boxes (.mb) break lines
   lesson.css                        # Every style of a lesson page: boxes, colours, locked view
   lesson.js                         # Shows a lesson or its locked view, by asking mwAuth.canOpen
+  practice-check.js                 # Marks a practice answer: the one rule, shared with the tests
+  lesson-tools.js                   # The calculator a lesson may end with (combos, shove, deal)
+  poker-engine.js                   # Poker hands, ranges, equity, short-stack sums, ICM and deals; tested by scripts/test-poker-engine.js
   cards.css                         # How a playing card looks; the four-colour deck
   cards.js                          # The same card markup for scripts
   fonts/                            # Self-hosted woff2 files, fonts.css and licences
