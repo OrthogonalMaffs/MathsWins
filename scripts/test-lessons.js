@@ -208,7 +208,11 @@ var SHOW = {
   gbpAbs: function (v) { return money(v, 2); },
   gbpSigned: function (v) { return (v < 0 ? '−' : '+') + money(v, 2); },
   callFold: function (v) { return v === true ? 'CALL' : 'FOLD'; },
-  cmp: function (v) { return v === true ? '&gt;' : '&lt;'; }
+  cmp: function (v) { return v === true ? '&gt;' : '&lt;'; },
+  count: function (v) { assert.ok(Number.isInteger(Math.round(v * 1e6) / 1e6), 'count from a whole number'); return money(Math.round(v), 0).slice(1); },
+  pct2: function (v) { return (Math.round(v * 10000) / 100).toFixed(2) + '%'; },
+  pp1: function (v) { var p = (Math.round(v * 1000) / 10).toFixed(1); return p + (p === '1.0' ? ' point' : ' points'); },
+  oneIn: function (v) { var n = 1 / v; return '1 in ' + (n < 10 ? (Math.round(n * 10) / 10).toFixed(1) : money(Math.round(n), 0).slice(1)); }
 };
 function show(text, nums) {
   return text.replace(/\{\{\s*(\w+)\s*(?:\|\s*(\w+)\s*)?\}\}/g, function (m, name, fmt) {

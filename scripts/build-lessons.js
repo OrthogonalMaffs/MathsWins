@@ -119,7 +119,11 @@ var FORMATS = {
   gbpAbs: function (v) { return pounds(v, 2); },
   gbpSigned: function (v) { return (v < 0 ? '−' : '+') + pounds(v, 2); },
   callFold: function (v) { return v ? 'CALL' : 'FOLD'; },
-  cmp: function (v) { return v ? '&gt;' : '&lt;'; }
+  cmp: function (v) { return v ? '&gt;' : '&lt;'; },
+  count: function (v) { return grouped(String(whole(v, 'count'))); },
+  pct2: function (v) { return (v * 100).toFixed(2) + '%'; },
+  pp1: function (v) { var p = (v * 100).toFixed(1); return p + (p === '1.0' ? ' point' : ' points'); },
+  oneIn: function (v) { var n = 1 / v; return '1 in ' + (n < 10 ? n.toFixed(1) : grouped(String(Math.round(n)))); }
 };
 
 // { values: name -> number or true/false, formats: name -> default format }

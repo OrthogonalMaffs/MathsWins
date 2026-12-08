@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hand Rankings: Poker School Module 1 | MathsWins</title>
+<meta name="description" content="Poker hand rankings and why rarer hands win, best five of seven, kickers and split pots, and how often you are dealt each starting hand.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/poker/module-1/">
+<meta property="og:title" content="Hand Rankings: Poker School Module 1">
+<meta property="og:description" content="Poker hand rankings and why rarer hands win, best five of seven, kickers and split pots, and how often you are dealt each starting hand.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/poker/module-1/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Hand Rankings","description":"Poker hand rankings and why rarer hands win, best five of seven, kickers and split pots, and how often you are dealt each starting hand.","url":"https://mathswins.co.uk/academy/poker/module-1/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Poker School","url":"https://mathswins.co.uk/academy/poker/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/poker/01.js. Do not edit by hand. -->
+<main class="lesson" data-course="poker" data-module="1">
+
+<div class="kicker"><a href="/academy/poker/">Poker School</a> · Module 1</div>
+<h1>Hand Rankings</h1>
+<p class="sub">Which hand beats which, why, and what your two cards are really worth.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You're dealt the best two cards that don't make a pair. Your opponent has the worst pair there is.</p>
+<div class="felt">
+  <div class="row"><span class="pc-label">You</span><span class="pc pc-lg pc-s">A<i>♠</i></span><span class="pc pc-lg pc-s">K<i>♠</i></span></div>
+  <div class="row"><span class="pc-label">Your opponent</span><span class="pc pc-lg pc-c">2<i>♣</i></span><span class="pc pc-lg pc-d">2<i>♦</i></span></div>
+</div>
+<p>You're both all-in before any shared cards are dealt, so there's nothing more to decide: the five cards in the middle will simply be dealt, and the best hand wins.</p>
+<p>Who's ahead, and what are your chances? Most players say "ace-king, easily". By the end of this lesson you'll know the exact answer, and why. (It's in section 5.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Rarer hands beat commoner ones; your hand is the best five of seven cards; and before the flop, even a great start is only a chance.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The cards and the table</div>
+<div><b>2</b>Which hand beats which, and why</div>
+<div><b>3</b>Best five of seven, and ties</div>
+<div><b>4</b>Starting hands: what you're dealt</div>
+<div><b>5</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Name the nine kinds of hand in order, and explain the order by counting.</li>
+<li>Find the best five cards out of seven, and settle a tie with kickers.</li>
+<li>Count starting hands: how many there are, and how often you're dealt a pair, aces or ace-king.</li>
+<li>Say how much a starting hand is worth before the flop, and why suits matter a little but never decide a tie.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Every later module assumes you can tell at a glance who has won. And the counting you learn here is the same counting that turns into pot odds, equity and every decision after.</div>
+
+<h2><span class="num">1</span>The cards and the table</h2>
+<p>Texas Hold'em, the game this course teaches, uses an ordinary pack of 52 playing cards.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Rank, suit.</dfn> Every card has a <strong>rank</strong> (2, 3, … 10, jack, queen, king, ace: 13 in all, ace highest) and a <strong>suit</strong> (spades, hearts, diamonds, clubs: 4 in all). On this site the suits have four colours: <span class="pc pc-s">A♠</span> <span class="pc pc-h">A♥</span> <span class="pc pc-d">A♦</span> <span class="pc pc-c">A♣</span>. Suits are never better or worse than each other.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Hole cards</dfn>: the two cards dealt face down to you. Only you see them.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The board</dfn>: the five shared cards dealt face up in the middle, which every player uses. They come in three stages: the <strong>flop</strong> (three cards at once), the <strong>turn</strong> (a fourth) and the <strong>river</strong> (a fifth), with a round of betting after each.</p>
+<div class="felt">
+  <div class="row"><span class="pc-label">Flop</span><span class="pc pc-lg pc-h">K<i>♥</i></span><span class="pc pc-lg pc-h">7<i>♥</i></span><span class="pc pc-lg pc-c">2<i>♣</i></span><span class="pc-label">Turn</span><span class="pc pc-lg pc-s">4<i>♠</i></span><span class="pc-label">River</span><span class="pc pc-lg pc-d">9<i>♦</i></span></div>
+</div></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Your hand</dfn>: the best five cards you can make from your two hole cards plus the five on the board. You may use both of your cards, one of them, or neither.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Showdown</dfn>: the end of a hand, when the players still in turn their cards over and the best hand takes the money in the middle.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>52 cards: 13 ranks × 4 suits. No suit beats another.</li>
+<li>You get two hole cards; five board cards are shared.</li>
+<li>Your hand is the best five of those seven.</li></ol></div>
+
+<h2><span class="num">2</span>Which hand beats which, and why</h2>
+<p>There are nine kinds of hand. The order isn't tradition: it's arithmetic. <strong>The rarer a kind of hand, the higher it ranks.</strong></p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A combination</dfn>: one particular set of cards, ignoring the order they arrive in. <span class="pc pc-h">A♥</span><span class="pc pc-d">K♦</span> and <span class="pc pc-d">K♦</span><span class="pc pc-h">A♥</span> are the same combination.</p></div>
+<p>How many different five-card hands are there? There are 52 choices for the first card, 51 for the second, and so on. Each set of five arrives in 120 different orders, so divide those out:</p>
+<div class="mb">Five-card hands:
+  = 52 × 51 × 50 × 49 × 48 ÷ 120
+  = <span class="hl">2,598,960</span></div>
+<p class="pln">There are about two and a half million different five-card hands. Every kind of hand is some share of them.</p>
+<div class="box example"><span class="tag">Worked example: counting two kinds of hand</span>
+<p>Four of a kind: pick the rank (13 ways), take all 4 of it, then any fifth card from the 48 left.</p>
+<div class="mb">Four of a kind:  13 × 48 = <span class="hl">624</span></div>
+<p class="pln">Only 624 of the 2,598,960 hands are four of a kind: 1 in 4,165.</p>
+<p>A full house: pick the rank of the three (13 ways) and which three of its four suits (4 ways), then the rank of the pair (12 left) and which two of its four suits (6 ways).</p>
+<div class="mb">Full house:  13 × 4 × 12 × 6 = <span class="hl">3,744</span></div>
+<p class="pln">About six times as many full houses as four of a kinds, so four of a kind ranks higher.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"How many ways can this happen? Pick the ranks, pick the suits, multiply. Fewer ways means rarer, and rarer means it ranks higher."</p></div>
+<p>Count every kind the same way and you get the whole ranking, best first:</p>
+<div class="tw"><table><thead><tr><th>Hand</th><th>What it is</th><th class="n">Five-card hands</th><th class="n">How rare</th></tr></thead>
+<tbody><tr><td>Straight flush</td><td>Five in a row, all one suit. The best of all, ace-high, is a <strong>royal flush</strong>.</td><td class="n">40</td><td class="n">1 in 64,974</td></tr><tr><td>Four of a kind</td><td>Four cards of one rank.</td><td class="n">624</td><td class="n">1 in 4,165</td></tr><tr><td>Full house</td><td>Three of one rank and two of another.</td><td class="n">3,744</td><td class="n">1 in 694</td></tr><tr><td>Flush</td><td>Five of one suit, not in a row.</td><td class="n">5,108</td><td class="n">1 in 509</td></tr><tr><td>Straight</td><td>Five in a row, not all one suit.</td><td class="n">10,200</td><td class="n">1 in 255</td></tr><tr><td>Three of a kind</td><td>Three of one rank.</td><td class="n">54,912</td><td class="n">1 in 47</td></tr><tr><td>Two pair</td><td>Two of one rank and two of another.</td><td class="n">123,552</td><td class="n">1 in 21</td></tr><tr><td>One pair</td><td>Two of one rank.</td><td class="n">1,098,240</td><td class="n">1 in 2.4</td></tr><tr><td>High card</td><td>None of the above: your highest card counts.</td><td class="n">1,302,540</td><td class="n">1 in 2.0</td></tr></tbody></table></div>
+<div class="mb">All nine together:  2,598,960</div>
+<p class="pln">The nine counts add up to exactly 2,598,960: every five-card hand is one kind, and only one.</p>
+<div class="box trap"><span class="tag">Trap question: flush or straight?</span>
+<p>A flush is just "five of one suit", which sounds easy. A straight needs five ranks in a row. Surely the straight is harder to make, so it should rank higher?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: a flush beats a straight.</strong> Count them: there are 10,200 straights but only 5,108 flushes. Five ranks in a row can come in any mix of suits, which gives a straight about twice as many ways to happen. Feeling hard isn't the test. Counting is.</p>
+</details></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">In Hold'em I see seven cards, not five. Does the order still hold?</p>
+<p>The order is fixed by five-card hands and never changes. With seven cards to choose from, everything gets more common, and a few kinds swap places in how often they turn up. Across all 133,784,560 seven-card deals:</p>
+<div class="tw"><table><thead><tr><th>Best hand from seven cards</th><th class="n">How often</th></tr></thead>
+<tbody><tr><td>Straight flush</td><td class="n">0.03%</td></tr><tr><td>Four of a kind</td><td class="n">0.17%</td></tr><tr><td>Full house</td><td class="n">2.60%</td></tr><tr><td>Flush</td><td class="n">3.03%</td></tr><tr><td>Straight</td><td class="n">4.62%</td></tr><tr><td>Three of a kind</td><td class="n">4.83%</td></tr><tr><td>Two pair</td><td class="n">23.50%</td></tr><tr><td>One pair</td><td class="n">43.82%</td></tr><tr><td>High card</td><td class="n">17.41%</td></tr></tbody></table></div>
+<p>With seven cards you'll end up with one pair far more often than nothing at all. The ranking doesn't move to match: a pair still beats high card, because the ranking is about which five-card hand is rarer.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Nine kinds of hand. Rarer ranks higher.</li>
+<li>Count a kind of hand by picking ranks and suits and multiplying.</li>
+<li>A flush beats a straight; a full house beats a flush; four of a kind beats a full house.</li></ol></div>
+
+<h2><span class="num">3</span>Best five of seven, and ties</h2>
+<p>Two players with the same kind of hand don't split the money straight away. They compare their five cards, highest first.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A kicker</dfn>: a card in your five that isn't part of the pair, two pair or three of a kind, but still counts when two hands are otherwise level.</p></div>
+<div class="box example"><span class="tag">Worked example: the kicker decides</span>
+<div class="felt">
+  <div class="row"><span class="pc-label">You</span><span class="pc pc-lg pc-c">A<i>♣</i></span><span class="pc pc-lg pc-h">7<i>♥</i></span><span class="pc-label">Opponent</span><span class="pc pc-lg pc-c">Q<i>♣</i></span><span class="pc pc-lg pc-d">J<i>♦</i></span></div>
+  <div class="row"><span class="pc-label">The board</span><span class="pc pc-lg pc-s">K<i>♠</i></span><span class="pc pc-lg pc-d">K<i>♦</i></span><span class="pc pc-lg pc-c">9<i>♣</i></span><span class="pc pc-lg pc-h">5<i>♥</i></span><span class="pc pc-lg pc-s">2<i>♠</i></span></div>
+</div>
+<p>You both have a pair of kings from the board. So line up each best five, highest first, and compare card by card:</p>
+<div class="felt">
+  <div class="row"><span class="pc-label">Your five</span><span class="pc pc-lg pc-s">K<i>♠</i></span><span class="pc pc-lg pc-d">K<i>♦</i></span><span class="pc pc-lg pc-c">A<i>♣</i></span><span class="pc pc-lg pc-c">9<i>♣</i></span><span class="pc pc-lg pc-h">7<i>♥</i></span></div>
+  <div class="row"><span class="pc-label">Their five</span><span class="pc pc-lg pc-s">K<i>♠</i></span><span class="pc pc-lg pc-d">K<i>♦</i></span><span class="pc pc-lg pc-c">Q<i>♣</i></span><span class="pc pc-lg pc-d">J<i>♦</i></span><span class="pc pc-lg pc-c">9<i>♣</i></span></div>
+</div>
+<p>The kings tie. The next card decides it: your ace beats their queen. <strong>You win</strong>, with an ace kicker. The rest of the cards never get looked at.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A split pot</dfn>: when the best five cards are exactly equal, the money in the middle is shared equally. Suits never break a tie.</p></div>
+<div class="box trap"><span class="tag">Trap question: does the bigger card always help?</span>
+<div class="felt">
+  <div class="row"><span class="pc-label">You</span><span class="pc pc-lg pc-c">Q<i>♣</i></span><span class="pc pc-lg pc-h">J<i>♥</i></span><span class="pc-label">Opponent</span><span class="pc pc-lg pc-d">3<i>♦</i></span><span class="pc pc-lg pc-c">2<i>♣</i></span></div>
+  <div class="row"><span class="pc-label">The board</span><span class="pc pc-lg pc-s">9<i>♠</i></span><span class="pc pc-lg pc-h">9<i>♥</i></span><span class="pc pc-lg pc-d">6<i>♦</i></span><span class="pc pc-lg pc-c">6<i>♣</i></span><span class="pc pc-lg pc-s">K<i>♠</i></span></div>
+</div>
+<p>You hold a queen and a jack; they hold a three and a two. Surely you win?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: it's a split pot.</strong> The best five cards for both of you are on the board: two nines, two sixes and the king. Your queen would only count if it beat the king, and it doesn't. When neither player can improve on the board, the board plays, and the money is shared.</p>
+</details></div>
+<div class="box rule"><span class="tag">The rule: settling a showdown</span>
+<p>First compare the kind of hand. If it's the same kind, compare the cards that make it (the pair, the three, the higher pair first), then the kickers, one at a time, highest first. If all five match, split. Suits never count.</p></div>
+<div class="why"><span class="tag">Why it matters</span>misreading a showdown costs real money, and the kicker is where most misreads happen.</div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Your hand is the best five of seven; the board may play for everyone.</li>
+<li>Same kind of hand: compare card by card, highest first. The first difference wins.</li>
+<li>Exactly equal five cards: split pot. Suits never break ties.</li></ol></div>
+
+<h2><span class="num">4</span>Starting hands: what you're dealt</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A pocket pair</dfn>: hole cards of the same rank, such as <span class="pc pc-s">7♠</span><span class="pc pc-d">7♦</span>.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Suited, offsuit.</dfn> Two hole cards of the same suit are <strong>suited</strong> (<span class="pc pc-s">A♠</span><span class="pc pc-s">K♠</span>, written AKs); of different suits, <strong>offsuit</strong> (<span class="pc pc-s">A♠</span><span class="pc pc-h">K♥</span>, written AKo).</p></div>
+<p>How many different pairs of hole cards can you be dealt?</p>
+<div class="mb">Starting hands:  52 × 51 ÷ 2 = <span class="hl">1,326</span></div>
+<p class="pln">1,326 different deals. Many are the same for playing purposes (<span class="pc pc-s">A♠</span><span class="pc pc-s">K♠</span> plays exactly like <span class="pc pc-h">A♥</span><span class="pc pc-h">K♥</span>), so players group them into 169 types.</p>
+<div class="tw"><table><thead><tr><th>Type</th><th class="n">Types</th><th class="n">Deals of each</th><th class="n">Deals in all</th></tr></thead>
+<tbody><tr><td>Pocket pair (AA, 77)</td><td class="n">13</td><td class="n">6</td><td class="n">78</td></tr><tr><td>Suited (AKs)</td><td class="n">78</td><td class="n">4</td><td class="n">312</td></tr><tr><td>Offsuit (AKo)</td><td class="n">78</td><td class="n">12</td><td class="n">936</td></tr><tr><td>All</td><td class="n">169</td><td class="n"></td><td class="n">1,326</td></tr></tbody></table></div>
+<div class="mb">Any pocket pair:  78 ÷ 1,326 = <span class="hl">5.9%</span>
+Pocket aces:      6 ÷ 1,326
+Ace-king, any suits:  (4 + 12) ÷ 1,326</div>
+<p class="pln">You're dealt a pocket pair about one hand in seventeen, aces 1 in 221, and ace-king 1 in 83. That's why folding is most of poker.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Equity</dfn>: your share of the money in the middle, on average, if the hand is played to the end with no more betting: your chance of winning, plus half your chance of a tie.</p></div>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>A head start in a race. The runner who starts ahead usually wins, but not always, and how often depends on how big the lead is. A starting hand is a head start, not a result.</p></div>
+<p>Against one opponent holding two random cards, with all five board cards to come:</p>
+<div class="tw"><table><thead><tr><th>Your hand</th><th class="n">Equity v a random hand</th></tr></thead>
+<tbody><tr><td><span class="pc pc-s">A♠</span><span class="pc pc-h">A♥</span> pocket aces</td><td class="n">85.3%</td></tr><tr><td><span class="pc pc-s">A♠</span><span class="pc pc-s">K♠</span> ace-king suited</td><td class="n">67.1%</td></tr><tr><td><span class="pc pc-s">A♠</span><span class="pc pc-h">K♥</span> ace-king offsuit</td><td class="n">65.4%</td></tr><tr><td><span class="pc pc-c">2♣</span><span class="pc pc-d">2♦</span> pocket twos</td><td class="n">50.3%</td></tr><tr><td><span class="pc pc-s">7♠</span><span class="pc pc-s">6♠</span> seven-six suited</td><td class="n">45.4%</td></tr><tr><td><span class="pc pc-s">7♠</span><span class="pc pc-h">6♥</span> seven-six offsuit</td><td class="n">42.4%</td></tr><tr><td><span class="pc pc-c">7♣</span><span class="pc pc-d">2♦</span> seven-two offsuit</td><td class="n">34.5%</td></tr></tbody></table></div>
+<p class="pln">Even the best start loses about 15% of the time against one random hand. Being suited adds only a little: 1.7 points for ace-king, 3.0 points for seven-six, because it only helps when a flush comes. (These figures come from simulating 1.5 million deals each, so they are good to about a tenth of a point.)</p>
+<div class="why"><span class="tag">Why it matters</span>which of these hands to play, and from which seat, is Module 3. It starts from these numbers.</div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>1,326 deals, 169 types: 13 pairs, 78 suited, 78 offsuit.</li>
+<li>A pair has 6 deals, a suited hand 4, an offsuit hand 12.</li>
+<li>Before the flop, a hand is a share of the pot, not a result.</li></ol></div>
+
+<h2><span class="num">5</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="felt">
+  <div class="row"><span class="pc-label">You</span><span class="pc pc-lg pc-s">A<i>♠</i></span><span class="pc pc-lg pc-s">K<i>♠</i></span></div>
+  <div class="row"><span class="pc-label">Your opponent</span><span class="pc pc-lg pc-c">2<i>♣</i></span><span class="pc pc-lg pc-d">2<i>♦</i></span></div>
+</div>
+<p>Right now your opponent is ahead: a pair of twos beats ace-high. You need help from the board: an ace or a king (6 of them left) to make a bigger pair, or a straight or a flush. They need the board to give you nothing.</p>
+<p>There are 1,712,304 possible boards. Dealing out every one of them exactly:</p>
+<div class="mb">Your equity:   (852,207 + 10,775 ÷ 2) ÷ 1,712,304 = <span class="hl">50.1%</span>
+Their equity:  (849,322 + 10,775 ÷ 2) ÷ 1,712,304 = <span class="hl">49.9%</span></div>
+<p class="pln">It's a coin toss: you're ahead by the width of a hair. "Ace-king, easily" is wrong, but so is "a pair is always ahead".</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"They have a pair; I have two big cards. They're ahead now, but I have five cards to catch up. Big unpaired cards against a small pair: that's a coin toss, give or take."</p></div>
+<p>Change one thing, the suits, and the answer moves:</p>
+<div class="box example"><span class="tag">Worked example: ace-king offsuit</span>
+<div class="felt">
+  <div class="row"><span class="pc-label">You</span><span class="pc pc-lg pc-s">A<i>♠</i></span><span class="pc pc-lg pc-h">K<i>♥</i></span></div>
+  <div class="row"><span class="pc-label">Your opponent</span><span class="pc pc-lg pc-c">2<i>♣</i></span><span class="pc pc-lg pc-d">2<i>♦</i></span></div>
+</div>
+<div class="mb">Your equity:   (799,119 + 9,946 ÷ 2) ÷ 1,712,304 = <span class="hl">47.0%</span>
+Their equity:  (903,239 + 9,946 ÷ 2) ÷ 1,712,304 = <span class="hl">53.0%</span></div>
+<p class="pln">Without the flush chances, ace-king falls a few points behind. Suits never break a tie, but they do change how often you get there.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> The board is <span class="pc pc-h">A♥</span><span class="pc pc-c">J♣</span><span class="pc pc-d">8♦</span><span class="pc pc-s">5♠</span><span class="pc pc-h">3♥</span>. You hold <span class="pc pc-c">A♣</span><span class="pc pc-d">9♦</span>; your opponent holds <span class="pc pc-d">A♦</span><span class="pc pc-c">K♣</span>. Who wins?</p>
+<p><strong>Q2.</strong> The board is <span class="pc pc-s">8♠</span><span class="pc pc-h">8♥</span><span class="pc pc-d">8♦</span><span class="pc pc-c">Q♣</span><span class="pc pc-s">Q♠</span>. You hold <span class="pc pc-h">A♥</span><span class="pc pc-h">K♥</span>; your opponent holds <span class="pc pc-c">3♣</span><span class="pc pc-d">2♦</span>. Who wins?</p>
+<p><strong>Q3.</strong> How many different deals give you ace-king, and how often does it come?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. Your opponent.</strong> You both have a pair of aces. Your five: A A J 9 8. Theirs: A A K J 8. After the aces, their king beats your jack.<br>
+<em>Think: "Same pair, so it's kickers. Their best side card is a king; mine is the jack on the board. They win."</em></p>
+<p><strong>Q2. Split pot.</strong> The board is already a full house, eights full of queens, and neither of you can beat it: your ace and king can't be part of a better full house. The board plays for both of you.<br>
+<em>Think: "Full house on the board. Can either of us make a bigger one? No. Board plays: split."</em></p>
+<p><strong>Q3. 16 deals, 1 in 83.</strong> 4 suited (one for each suit) plus 12 offsuit (4 × 4 − 4): 16 out of 1,326.<br>
+<em>Think: "Four aces times four kings is sixteen. Out of thirteen hundred or so, that's about one in eighty."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> "my spades beat your hearts." <span class="right">Right:</span> suits never rank. Equal five cards split the pot.</li>
+<li><span class="wrong">Wrong:</span> a straight beats a flush because it's harder to make. <span class="right">Right:</span> count them: 10,200 straights, 5,108 flushes. The rarer flush ranks higher.</li>
+<li><span class="wrong">Wrong:</span> "my hand is my two cards." <span class="right">Right:</span> your hand is the best five of seven. You may use both hole cards, one, or neither.</li>
+<li><span class="wrong">Wrong:</span> "aces can't lose." <span class="right">Right:</span> against one random hand they lose about 15% of the time. A starting hand is a chance, not a result.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Ranking, best first:
+  straight flush, four of a kind,
+  full house, flush, straight,
+  three of a kind, two pair,
+  one pair, high card
+Rule:  rarer ranks higher
+Ties:  compare card by card, highest first;
+       suits never count; equal → split
+Five-card hands:   2,598,960
+Starting hands:    1,326 deals, 169 types
+Deals of each:     pair 6, suited 4, offsuit 12
+Equity = win% + half of tie%</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Rarer hands rank higher; count them by choosing ranks and suits.</li>
+<li>Your hand is the best five of seven; settle ties card by card, never by suit.</li>
+<li>The opening problem was a coin toss: 50.1% to 49.9%. A starting hand is a head start, not a result.</li></ol></div>
+
+<p class="next">Next: Module 2, where you work out whether a call is worth its price.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
+<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>

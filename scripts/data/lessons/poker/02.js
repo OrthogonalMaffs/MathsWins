@@ -39,6 +39,8 @@ var results = {
   missRiver:  { is: 'unseenTurn - flushOuts', as: 'int' },
   missBoth:   { is: '(missTurn / unseenFlop) * (missRiver / unseenTurn)', as: 'dec3' },
   hitTwo:     { is: 'whole - missBoth', as: 'pct1' },
+  missBothNum: { is: 'missTurn * missRiver', as: 'count' },
+  missBothDen: { is: 'unseenFlop * unseenTurn', as: 'count' },
   // The price of a call
   inMiddle:   { is: 'pot + bet', as: 'gbp' },
   finalPot:   { is: 'pot + bet + bet', as: 'gbp' },
@@ -199,8 +201,9 @@ module.exports = {
           'Miss on the turn:   {{missTurn}} ÷ {{unseenFlop}}',
           'Miss on the river:  {{missRiver}} ÷ {{unseenTurn}}',
           '  (one card fewer, one blank fewer)',
-          'Miss both:  ({{missTurn}} ÷ {{unseenFlop}}) × ({{missRiver}} ÷ {{unseenTurn}}) = {{missBoth}}',
-          'Hit once or more:   {{whole}} − {{missBoth}} = <span class="hl">{{hitTwo}}</span>'
+          'Miss both:  ({{missTurn}} × {{missRiver}}) ÷ ({{unseenFlop}} × {{unseenTurn}})',
+          '         = {{missBothNum}} ÷ {{missBothDen}}',
+          'Hit once or more:   {{whole}} − {{missBothNum}} ÷ {{missBothDen}} = <span class="hl">{{hitTwo}}</span>'
         ] },
         { pln: 'From the flop, a flush draw gets there about one time in three, but only if you get to see both cards. Hold on to that "if".' },
         { h3: 'The shortcut: the Rule of 2 and 4' },
