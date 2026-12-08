@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Position and Pre-flop: Poker School Module 3 | MathsWins</title>
+<meta name="description" content="Poker position explained with numbers: what the blinds cost, why more players behind you means more danger, and how to count a range.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/poker/module-3/">
+<meta property="og:title" content="Position and Pre-flop: Poker School Module 3">
+<meta property="og:description" content="Poker position explained with numbers: what the blinds cost, why more players behind you means more danger, and how to count a range.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/poker/module-3/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Position and Pre-flop","description":"Poker position explained with numbers: what the blinds cost, why more players behind you means more danger, and how to count a range.","url":"https://mathswins.co.uk/academy/poker/module-3/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Poker School","url":"https://mathswins.co.uk/academy/poker/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/poker/03.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="poker" data-module="3">
+
+<div class="kicker"><a href="/academy/poker/">Poker School</a> · Module 3</div>
+<h1>Position and Pre-flop</h1>
+<p class="sub">Why the same two cards are worth less in some seats than others.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Six players at the table. You look down at king-jack.</p>
+<div class="felt">
+  <div class="row"><span class="pc-label">You</span><span class="pc pc-lg pc-s">K<i>♠</i></span><span class="pc pc-lg pc-d">J<i>♦</i></span></div>
+</div>
+<p>In one hand you're the first to act, with five players still to come after you. In another you're the last to act before the blinds, with two still to come. Nobody has bet yet either time.</p>
+<p>Same cards. Should it matter where you sit? Most players say no: "king-jack is king-jack". By the end of this lesson you'll put a number on how much it matters. (It's in section 5.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Every player still to act after you is another chance that someone holds a better hand, and the players who act last see the most before they decide.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The seats at the table</div>
+<div><b>2</b>What the blinds cost</div>
+<div><b>3</b>Players still to act</div>
+<div><b>4</b>Information and ranges</div>
+<div><b>5</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Name the six seats at the table and say who acts when.</li>
+<li>Work out what the blinds cost you over a hundred hands.</li>
+<li>Explain, with a number, why a hand is weaker with more players still to act behind you.</li>
+<li>Read a range written in shorthand and count what share of all hands it is.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this lesson</h3>
+<p>This lesson is part of Poker School. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="poker.basic"></span></div><div class="range"><span data-tier-range="poker.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq00c7775lBbR9eHfcwg0o" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="poker.advanced"></span></div><div class="range"><span data-tier-range="poker.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228k0IJ01h7AT7eNcwg0q" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="poker.master"></span></div><div class="range"><span data-tier-range="poker.master"></span></div><a class="buy" href="https://buy.stripe.com/8x2cMYcrr3dt9J156Fcwg0r" target="_blank" rel="noopener">Get Master</a></div>
+<div class="tier" data-tier="pro"><div class="name">Pro</div><div class="price"><span data-price="poker.pro"></span></div><div class="range"><span data-tier-range="poker.pro"></span></div><a class="buy" href="https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p" target="_blank" rel="noopener">Get Pro</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/poker/">See everything in Poker School</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Where you sit changes which hands are worth playing. Players who ignore it play the same cards everywhere, and pay for it in the worst seats.</div>
+
+<h2><span class="num">1</span>The seats at the table</h2>
+<p>Six players sit round the table. A marker moves one place to the left after every hand, so everyone takes every seat in turn.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The blinds</dfn>: two forced bets made before any cards are dealt, so there's always something to play for. The <strong>small blind</strong> (SB) puts in half a big blind; the <strong>big blind</strong> (BB) puts in one. In this lesson the big blind is £2 and the small blind £1.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The button</dfn> (BTN): the seat with the marker, just to the right of the small blind. After the flop, the button acts last.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Position</dfn>: where you sit relative to the others, and so when you act. Acting after an opponent is being <strong>in position</strong> on them; acting before them is being <strong>out of position</strong>.</p></div>
+<p>Before the flop, the first to act is the player to the left of the big blind, then round to the left. The seats have names:</p>
+<div class="tw"><table><thead><tr><th>Seat</th><th>Short name</th><th>Before the flop, acts</th><th class="n">Still to act behind it</th></tr></thead>
+<tbody><tr><td>Under the gun</td><td>UTG</td><td>1st</td><td class="n">5</td></tr><tr><td>Hijack</td><td>HJ</td><td>2nd</td><td class="n">4</td></tr><tr><td>Cutoff</td><td>CO</td><td>3rd</td><td class="n">3</td></tr><tr><td>Button</td><td>BTN</td><td>4th</td><td class="n">2</td></tr><tr><td>Small blind</td><td>SB</td><td>5th</td><td class="n">1</td></tr><tr><td>Big blind</td><td>BB</td><td>6th</td><td class="n">0</td></tr></tbody></table></div>
+<p class="pln">After the flop the order changes: the small blind acts first and the button last, in every round of betting that's left.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Six seats: UTG, HJ, CO, BTN, SB, BB. Everyone takes each in turn.</li>
+<li>Before the flop, UTG acts first; after it, the button acts last.</li>
+<li>Acting after someone is being in position on them.</li></ol></div>
+
+<h2><span class="num">2</span>What the blinds cost</h2>
+<p>The blinds are paid whatever cards you're dealt. Every six hands you pay each blind once.</p>
+<div class="mb">Every six hands:    £1 + £2 = £3
+Per hundred hands:  100 × £3 ÷ 6 = <span class="hl">£50</span></div>
+<p class="pln">Over a hundred hands you put in about £50, 25 big blinds, before you've looked at a single card.</p>
+<div class="box trap"><span class="tag">Trap question: is the big blind a good seat?</span>
+<p>Your big blind is already in. When everyone folds to you, you win the small blind. Doesn't that make the big blind a good seat?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> You win the small blind when everyone folds, but you pay a full big blind every orbit whatever happens, and when someone does play, you act before them after the flop. Even strong players lose money from the blinds over time. The aim there is to lose less, by defending sensibly, not to make a profit.</p>
+</details></div>
+<div class="why"><span class="tag">Why it matters</span>the blinds are the reason there's anything to win before the flop. They're also a steady cost you can't avoid, so the seats where you play most hands have to make up for it.</div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>You pay £3 every six hands at £1/£2 blinds: 25 big blinds per hundred hands.</li>
+<li>The blinds are forced: you pay them with any cards.</li>
+<li>The blinds also act first after the flop, which makes them the hardest seats to play.</li></ol></div>
+
+<h2><span class="num">3</span>Players still to act</h2>
+<p>When you open the betting, everyone still to act after you gets to look at their cards and decide. Each of them is another chance that someone holds something better.</p>
+<div class="box example"><span class="tag">Worked example: who has king-jack beaten?</span>
+<p>Say the hands that leave K♠J♦ in bad shape are AA, KK, QQ, JJ, AK, AJ and KQ: against each of them, king-jack wins less than a third of the time. Your own king and jack mean there are fewer of some of them:</p>
+<div class="mb">AA KK QQ JJ: 6 + 3 + 6 + 3 = 18
+AK AJ KQ:    12 + 12 + 12 = 36
+Total:       18 + 36 = 54
+Their deals:  50 × 49 ÷ 2 = 1,225
+One player:  54 ÷ 1,225 = <span class="hl">4.4%</span></div>
+<p class="pln">Any one opponent has one of those hands about one time in twenty-three. Small, until you remember there may be several of them.</p></div>
+<p>More players means more chances. Dealing a million hands for each case:</p>
+<div class="tw"><table><thead><tr><th class="n">Players still to act</th><th class="n">Chance at least one holds AA, KK, QQ, JJ, AK, AJ or KQ</th></tr></thead>
+<tbody><tr><td class="n">2 (you're on the button)</td><td class="n">8.7%</td></tr><tr><td class="n">3 (cutoff)</td><td class="n">12.7%</td></tr><tr><td class="n">5 (under the gun)</td><td class="n">20.6%</td></tr></tbody></table></div>
+<p class="pln">With five players behind you, someone has you in bad shape about one time in five; with two, it's less than one in eleven. That's more than twice the risk with exactly the same cards.</p>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Why not just multiply 4.4% by five?</p>
+<p>Because two players can both hold one. Adding the chances counts those deals twice. The right question is "how often does nobody have one?", which is why the table comes from dealing the hands out. For small chances, multiplying is close, but it always overstates.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Who's still to act? Five players. Each one is a small chance of a big hand, and five small chances add up. King-jack isn't strong enough to take that on. On the button, with two left, it is."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Each player still to act is another chance someone has you beaten.</li>
+<li>For K♠J♦: about 21% with five behind, 9% with two.</li>
+<li>So the same hand is worth playing in some seats and not in others.</li></ol></div>
+
+<h2><span class="num">4</span>Information and ranges</h2>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>A sealed-bid auction where you bid last and can see every other bid first. You never overpay, and you know when you can win cheaply. Acting last after the flop is that advantage, every round. Where the analogy stops: your opponents can still bluff, so what you see isn't always the truth.</p></div>
+<p>Because you can't see your opponents' cards, you think about the whole set of hands they might have.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A range</dfn>: all the hands a player might hold, given what they've done. Players write ranges in shorthand: <strong>77+</strong> means sevens or any higher pair; <strong>ATs+</strong> means ace-ten suited or a better ace suited (AJs, AQs, AKs); <strong>AQo+</strong> means AQ or AK offsuit.</p></div>
+<div class="box example"><span class="tag">Worked example: how big is a range?</span>
+<p>Assume a careful player opens only these hands when first to act from under the gun: <strong>77+, ATs+, KQs, AQo+</strong>. Count the deals, using 6 for each pair, 4 for each suited hand and 12 for each offsuit hand:</p>
+<div class="mb">Pairs 77 to AA:     8 × 6 = 48
+ATs+ and KQs:       5 × 4 = 20
+AQo and AKo:        2 × 12 = 24
+In all:  48 + 20 + 24 = 92
+Share:   92 ÷ 1,326 = <span class="hl">6.9%</span></div>
+<p class="pln">That range is 92 of the 1,326 possible deals: under one hand in fourteen.</p></div>
+<div class="box trap"><span class="tag">Trap question: what share is "77+, ATs+, KQs, AQo+"?</span>
+<p>Some charts call a range like this "about 13% of hands". Is that right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: it's 6.9%.</strong> Count it and there are 92 deals out of 1,326. A chart's percentage is only as good as its counting. Count it yourself before you trust it.</p>
+</details></div>
+<div class="why"><span class="tag">Why it matters</span>every later module talks in ranges. Counting one is the first skill: a range's size tells you how tight or loose a player is.</div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Acting last means seeing what everyone else does first.</li>
+<li>A range is every hand a player might hold; read 77+, ATs+, AQo+ as shorthand.</li>
+<li>Size of a range: pairs × 6, suited × 4, offsuit × 12, out of 1,326.</li></ol></div>
+
+<h2><span class="num">5</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="felt">
+  <div class="row"><span class="pc-label">You</span><span class="pc pc-lg pc-s">K<i>♠</i></span><span class="pc pc-lg pc-d">J<i>♦</i></span></div>
+</div>
+<div class="mb">One opponent:        4.4%
+Five still to act:   20.6%
+Two still to act:    8.7%</div>
+<p class="pln">Under the gun, someone behind you holds a hand that has king-jack in bad shape about one time in five. With two still to act it's less than one time in eleven. That's more than twice the risk for the same cards, before you count what it costs to act first after the flop.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Count the players behind me. Each one is a chance of a big hand. The more of them, the better my hand has to be. Late in the order I can play more hands, because fewer players can wake up with something, and I'll act last after the flop."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> At £1/£2 blinds, how much do the blinds cost you over a hundred hands at a six-player table?</p>
+<p><strong>Q2.</strong> How many deals is the range <strong>TT+, AKs, AKo</strong>, and what share of all hands is it?</p>
+<p><strong>Q3.</strong> You hold K♠J♦ in the cutoff. Roughly how often does one of the three players behind you hold AA, KK, QQ, JJ, AK, AJ or KQ?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £50.</strong> You pay £3 every six hands: 100 × £3 ÷ 6 = £50, which is 25 big blinds.<br>
+<em>Think: "Three pounds a lap, a lap is six hands, about sixteen and a bit laps in a hundred hands: fifty pounds."</em></p>
+<p><strong>Q2. 46 deals, 3.5%.</strong> Pairs TT to AA: 5 × 6 = 30. AKs: 4. AKo: 12. In all 46, out of 1,326.<br>
+<em>Think: "Five pairs at six each is thirty, plus sixteen ace-kings: forty-six. Out of thirteen hundred and something, about three and a half per cent."</em></p>
+<p><strong>Q3. About 13%.</strong> One player: 4.4%. Three players: 12.7%, from the table. Between the button's 8.7% and under the gun's 20.6%.<br>
+<em>Think: "One in twenty-three each, three of them: about one in eight."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> playing the same hands from every seat. <span class="right">Right:</span> more players behind you means more chances someone is ahead: play fewer hands early, more late.</li>
+<li><span class="wrong">Wrong:</span> "the big blind is already in, so it's a good seat." <span class="right">Right:</span> it costs a big blind every orbit and you act early after the flop. The aim there is to lose less.</li>
+<li><span class="wrong">Wrong:</span> multiplying one player's chance by five. <span class="right">Right:</span> deal it out, or ask how often nobody has one. Adding counts some deals twice.</li>
+<li><span class="wrong">Wrong:</span> trusting a chart's "13% of hands". <span class="right">Right:</span> count the deals: pairs × 6, suited × 4, offsuit × 12, out of 1,326.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Seats, first to act before the flop:
+  UTG, HJ, CO, BTN, SB, BB
+After the flop: SB first, BTN last
+Blinds per hundred hands (six seats):
+  hundred × (SB + BB) ÷ six
+Deals: pair 6, suited 4, offsuit 12
+Share of a range = deals ÷ 1,326
+More players behind → play fewer hands</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The blinds cost 25 big blinds every hundred hands, whatever your cards.</li>
+<li>Each player behind you is another chance of a better hand: K♠J♦ faces about 21% risk under the gun, 9% on the button.</li>
+<li>Count a range's deals before you trust its percentage.</li></ol></div>
+
+<p class="next">Next: Module 4, where the flop arrives and you learn what it usually gives you.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
+<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>

@@ -416,6 +416,32 @@ assert.strictEqual(W(['19.6% &gt; 25.0%  →  CALL']).problems.length, 1, 'a fal
 assert.deepStrictEqual(W(['  =  eq × (pot + bet) − (1 − eq) × call', 'Two cards to come: 1 − miss × miss', '                   (≈ outs × 2)', 'Decide:      your % &gt; break-even → call', 'EV = +£5.43']), { problems: [], checked: 0 }, 'formulas in words are not working');
 
 // ---------------------------------------------------------------------------
+// 4b. Maths-box lines fit a 320px phone
+// ---------------------------------------------------------------------------
+
+// A maths box keeps its lines (white-space: pre-wrap), so a line too long for
+// the screen breaks mid-sum. Measured on the built pages with DM Mono at 320px
+// (lesson.css, max-width:400px): a box holds 38 characters, and 35 inside a
+// "Show the answer" block. Carry a longer sum on to a line starting with "=".
+var MB_MAX = 38, MB_MAX_IN_ANSWER = 35;
+function lineLengthProblems(html) {
+  var out = [], re = /<div class="mb">([\s\S]*?)<\/div>/g, m;
+  while ((m = re.exec(html))) {
+    var before = html.slice(0, m.index);
+    var inAnswer = (before.match(/<details>/g) || []).length > (before.match(/<\/details>/g) || []).length;
+    var max = inAnswer ? MB_MAX_IN_ANSWER : MB_MAX;
+    m[1].replace(/<[^>]+>/g, '').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').split('\n').forEach(function (line) {
+      var n = Array.from(line.replace(/\s+$/, '')).length;
+      if (n > max) out.push('a maths-box line is ' + n + ' characters' + (inAnswer ? ' inside an answer' : '') + ' (most ' + max + '), so it breaks on a 320px phone: "' + line.trim() + '"');
+    });
+  }
+  return out;
+}
+assert.strictEqual(lineLengthProblems('<div class="mb">' + 'x'.repeat(MB_MAX) + '</div>').length, 0, 'a line at the limit passes');
+assert.strictEqual(lineLengthProblems('<div class="mb">' + 'x'.repeat(MB_MAX + 1) + '</div>').length, 1, 'a long line is caught');
+assert.strictEqual(lineLengthProblems('<details><div class="mb">' + 'x'.repeat(MB_MAX_IN_ANSWER + 1) + '</div></details>').length, 1, 'a long line in an answer is caught');
+
+// ---------------------------------------------------------------------------
 // Every lesson
 // ---------------------------------------------------------------------------
 
@@ -438,6 +464,7 @@ lessons.forEach(function (entry) {
   structureProblems(lesson, html).forEach(fail);
   termProblems(html, lesson.termWaivers).forEach(fail);
   mathsProblems(lesson, html).forEach(fail);
+  lineLengthProblems(html).forEach(fail);
   styleProblems(html, partials).forEach(fail);
   pageProblems(html, entry, partials, sitemap).forEach(fail);
   (html.match(/<div class="box ([\w-]+)">/g) || []).forEach(function (b) { boxesSeen[/box ([\w-]+)/.exec(b)[1]] = true; });

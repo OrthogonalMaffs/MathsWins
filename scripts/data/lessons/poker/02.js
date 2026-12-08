@@ -152,7 +152,7 @@ module.exports = {
           { mb: [
             'Hearts in a deck:            {{suit}}',
             'Hearts you can see:           {{suitSeen}}',
-            'Hearts still to come:   {{suit}} − {{suitSeen}} = <span class="hl">{{flushOuts}} outs</span>'
+            'Hearts to come:   {{suit}} − {{suitSeen}} = <span class="hl">{{flushOuts}} outs</span>'
           ] },
           { pln: 'There are nine hearts you haven\'t seen. Any one of them gives you a flush.' }
         ] },
@@ -162,9 +162,9 @@ module.exports = {
           { details: { summary: 'Show the answer', body: [
             '<strong>No: {{comboOuts}}.</strong> The [[5s]] and the [[Ts]] are spades <em>and</em> they finish the straight, so they\'ve been counted in both lists. Count each card once:',
             { mb: [
-              'Spades left:              {{flushOuts}}',
-              '5s and 10s, not spades:   {{offSuit}} + {{offSuit}} = {{sideOuts}}',
-              'Total outs:               {{flushOuts}} + {{sideOuts}} = <span class="hl">{{comboOuts}}</span>'
+              'Spades left:            {{flushOuts}}',
+              '5s and 10s, not spades: {{offSuit}} + {{offSuit}} = {{sideOuts}}',
+              'Total outs:             {{flushOuts}} + {{sideOuts}} = <span class="hl">{{comboOuts}}</span>'
             ] },
             { pln: 'When two draws share cards, add them, then take away the cards you counted twice.' }
           ] } }
@@ -186,7 +186,7 @@ module.exports = {
         { mb: [
           'Chance = outs ÷ unseen cards',
           '',
-          'Flush draw on the turn:   {{flushOuts}} ÷ {{unseenTurn}} = <span class="hl">{{hit}}</span>'
+          'Flush draw, turn:  {{flushOuts}} ÷ {{unseenTurn}} = <span class="hl">{{hit}}</span>'
         ] },
         { pln: 'About one time in five the river is a heart. The other four times it isn\'t.' },
         { wonder: {
@@ -203,7 +203,9 @@ module.exports = {
           '  (one card fewer, one blank fewer)',
           'Miss both:  ({{missTurn}} × {{missRiver}}) ÷ ({{unseenFlop}} × {{unseenTurn}})',
           '         = {{missBothNum}} ÷ {{missBothDen}}',
-          'Hit once or more:   {{whole}} − {{missBothNum}} ÷ {{missBothDen}} = <span class="hl">{{hitTwo}}</span>'
+          'Hit once or more:',
+          '  = {{whole}} − {{missBothNum}} ÷ {{missBothDen}}',
+          '  = <span class="hl">{{hitTwo}}</span>'
         ] },
         { pln: 'From the flop, a flush draw gets there about one time in three, but only if you get to see both cards. Hold on to that "if".' },
         { h3: 'The shortcut: the Rule of 2 and 4' },
@@ -255,7 +257,8 @@ module.exports = {
           'EV of calling',
           '  =  chance you win  × what you win',
           '   − chance you lose × what you lose',
-          '  =  eq × (pot + bet) − (' + '{{whole}}' + ' − eq) × call'
+          '  =  eq × (pot + bet)',
+          '   − ({{whole}} − eq) × call'
         ] },
         { pln: 'When you win you collect the pot and their bet; when you lose you lose your call. Set EV to zero and you get the break-even formula above.' },
         { box: 'trap', tag: 'Trap question', body: [
@@ -351,12 +354,12 @@ module.exports = {
             'Outs: cards that make you the winner,',
             '      each counted once',
             'One card to come:  outs ÷ unseen',
-            '                   (≈ outs × {{ruleOne}})',
+            '    ≈ outs × {{ruleOne}}',
             'Two cards to come: {{whole}} − miss × miss',
-            '                   (≈ outs × {{ruleTwo}}, all-in)',
+            '    ≈ outs × {{ruleTwo}}, if all-in',
             'Break-even:  call ÷ (pot + bet + call)',
-            'Decide:      your % &gt; break-even → call',
-            '             otherwise → fold',
+            'Decide:  your % &gt; break-even → call',
+            '         otherwise → fold',
             'EV of call:  eq × (pot + bet)',
             '             − ({{whole}} − eq) × call',
             '',

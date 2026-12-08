@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post-flop Fundamentals: Poker School Module 4 | MathsWins</title>
+<meta name="description" content="What the poker flop usually gives you, counted exactly: pairs, sets and flush draws, wet and dry boards, and how often a bluff must work.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/poker/module-4/">
+<meta property="og:title" content="Post-flop Fundamentals: Poker School Module 4">
+<meta property="og:description" content="What the poker flop usually gives you, counted exactly: pairs, sets and flush draws, wet and dry boards, and how often a bluff must work.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/poker/module-4/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Post-flop Fundamentals","description":"What the poker flop usually gives you, counted exactly: pairs, sets and flush draws, wet and dry boards, and how often a bluff must work.","url":"https://mathswins.co.uk/academy/poker/module-4/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Poker School","url":"https://mathswins.co.uk/academy/poker/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/poker/04.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="poker" data-module="4">
+
+<div class="kicker"><a href="/academy/poker/">Poker School</a> · Module 4</div>
+<h1>Post-flop Fundamentals</h1>
+<p class="sub">What the flop usually gives you, and the price of a bluff.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You raised before the flop with ace-king and one player called. The flop misses you completely.</p>
+<div class="felt">
+  <div class="row"><span class="pc-label">Your cards</span><span class="pc pc-lg pc-s">A<i>♠</i></span><span class="pc pc-lg pc-c">K<i>♣</i></span></div>
+  <div class="row"><span class="pc-label">The board</span><span class="pc pc-lg pc-h">8<i>♥</i></span><span class="pc pc-lg pc-d">7<i>♦</i></span><span class="pc pc-lg pc-c">2<i>♣</i></span></div>
+</div>
+<p>Your opponent checks to you. Should you bet £6 into the £10 pot, with nothing?</p>
+<p>Assume your opponent has two cards that don't make a pair, and will fold whenever the flop has missed both of them and call otherwise; and that when they call, you lose your bet.</p>
+<p>Most players either always bet here or never do. By the end of this lesson you'll work out whether this bet makes money, and how much. (It's in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Most flops miss most hands, so a bet often wins the pot on its own, and the bet only has to work often enough to pay for itself.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>What the flop usually gives you</div>
+<div><b>2</b>Dry boards and wet boards</div>
+<div><b>3</b>The price of a bluff</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out how often the flop gives you a pair, a set or a flush draw.</li>
+<li>Tell a dry board from a wet one, and count how many hands a wet board helps.</li>
+<li>Work out how often a bet must make an opponent fold to break even.</li>
+<li>Decide whether a bet with nothing is worth it, and say what it wins or loses on average.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this lesson</h3>
+<p>This lesson is part of Poker School. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="poker.basic"></span></div><div class="range"><span data-tier-range="poker.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq00c7775lBbR9eHfcwg0o" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="poker.advanced"></span></div><div class="range"><span data-tier-range="poker.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228k0IJ01h7AT7eNcwg0q" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="poker.master"></span></div><div class="range"><span data-tier-range="poker.master"></span></div><a class="buy" href="https://buy.stripe.com/8x2cMYcrr3dt9J156Fcwg0r" target="_blank" rel="noopener">Get Master</a></div>
+<div class="tier" data-tier="pro"><div class="name">Pro</div><div class="price"><span data-price="poker.pro"></span></div><div class="range"><span data-tier-range="poker.pro"></span></div><a class="buy" href="https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p" target="_blank" rel="noopener">Get Pro</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/poker/">See everything in Poker School</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Most of the money in poker changes hands after the flop. These counts tell you what your opponent probably has, and what your bets have to achieve.</div>
+
+<h2><span class="num">1</span>What the flop usually gives you</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The flop</dfn>: the first three shared cards, dealt face up together after the first round of betting.</p></div>
+<p>You hold two cards, so 50 are unseen. The flop is three of them, in any order:</p>
+<div class="mb">Flops:  50 × 49 × 48 ÷ 6 = <span class="hl">19,600</span></div>
+<p class="pln">Nearly twenty thousand flops are possible. Count the ones that help you, and you know how often you'll be helped.</p>
+<div class="box example"><span class="tag">Worked example: two cards that don't pair</span>
+<div class="felt">
+  <div class="row"><span class="pc-label">You</span><span class="pc pc-lg pc-s">A<i>♠</i></span><span class="pc pc-lg pc-c">K<i>♣</i></span></div>
+</div>
+<p>Any of the 3 other aces or 3 other kings would give you a pair. The other 44 cards miss. Count the flops that are all misses:</p>
+<div class="mb">Miss:   44 × 43 × 42 ÷ 6 = 13,244
+Share:  13,244 ÷ 19,600 = <span class="hl">67.6%</span></div>
+<p class="pln">Ace-king misses the flop about two times in three. So does any other pair of unpaired cards: the count only depends on there being 6 cards that pair you.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A set</dfn>: three of a kind made with a pair in your hand and one matching card on the board.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A flush draw</dfn>: four cards of one suit between your hand and the board. One more of that suit makes a flush.</p></div>
+<div class="mb">A pocket pair:
+No set:  48 × 47 × 46 ÷ 6 = 17,296
+Set or better:
+  = 1 − 17,296 ÷ 19,600
+  = <span class="hl">11.8%</span>
+
+Two suited cards:
+Flush:       165 ÷ 19,600 = 0.84%
+Flush draw:  2,145 ÷ 19,600 = 10.9%</div>
+<p class="pln">A pocket pair flops a set 1 in 8.5. Two suited cards flop a flush less than once in a hundred, and four to a flush about one time in nine.</p>
+<div class="box trap"><span class="tag">Trap question: does a strong hand usually hit?</span>
+<p>Ace-king is one of the best starting hands. Surely it usually hits the flop?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: it misses 67.6% of the time.</strong> Strength before the flop is about which cards you hold, not how often they connect. Every two unpaired cards, ace-king included, pair the flop only 32.4% of the time.</p>
+</details></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Is it the same for my opponent?</p>
+<p>Yes. If they hold two cards that don't make a pair, the flop misses both of them about two times in three as well. Most of the time, neither of you has much. That's why betting matters so much after the flop.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>There are 19,600 possible flops for your two cards.</li>
+<li>Two unpaired cards miss the flop 67.6% of the time; a pocket pair flops a set 11.8%.</li>
+<li>Two suited cards flop a flush 0.84%, four to a flush 10.9%.</li></ol></div>
+
+<h2><span class="num">2</span>Dry boards and wet boards</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Dry, wet.</dfn> A <strong>dry</strong> board has cards that don't work together: different suits, far apart in rank. A <strong>wet</strong> board has cards close in rank or of one suit, so many hands already make something strong or are one card away.</p></div>
+<div class="box example"><span class="tag">Worked example: how many hands does a wet board help?</span>
+<div class="felt">
+  <div class="row"><span class="pc-label">Your cards</span><span class="pc pc-lg pc-d">A<i>♦</i></span><span class="pc pc-lg pc-c">A<i>♣</i></span></div>
+  <div class="row"><span class="pc-label">The board</span><span class="pc pc-lg pc-h">J<i>♥</i></span><span class="pc pc-lg pc-s">10<i>♠</i></span><span class="pc pc-lg pc-h">9<i>♥</i></span></div>
+</div>
+<p>You hold two aces. The board is jack, ten, nine, two of them hearts. Your opponent can hold any two of the 47 cards you can't see: 47 × 46 ÷ 2 = 1,081 deals. How many of them already have a straight, or hold two hearts and need one more for a flush?</p>
+<div class="mb">Straights (KQ, Q8, 87): 3 × 16 = 48
+Two hearts:  11 × 10 ÷ 2 = 55
+Counted twice:  3
+Together:  48 + 55 − 3 = 100
+Share:  100 ÷ 1,081 = <span class="hl">9.3%</span></div>
+<p class="pln">About one opponent hand in eleven already beats your aces or is one heart from a flush, before you count all the other straight draws. On a dry board like king, seven, two of three suits, none does.</p></div>
+<div class="felt">
+  <div class="row"><span class="pc-label">Your cards</span><span class="pc pc-lg pc-d">A<i>♦</i></span><span class="pc pc-lg pc-c">A<i>♣</i></span></div>
+  <div class="row"><span class="pc-label">The board</span><span class="pc pc-lg pc-d">K<i>♦</i></span><span class="pc pc-lg pc-c">7<i>♣</i></span><span class="pc pc-lg pc-s">2<i>♠</i></span></div>
+</div>
+<p class="pln">Dry: no straight is possible with two cards, and no flush draw. A pair of aces here is very rarely behind.</p>
+<div class="why"><span class="tag">Why it matters</span>a bet with nothing works when your opponent has nothing too. That happens far more often on a dry board than a wet one.</div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Dry boards: cards that don't connect. Few hands improve.</li>
+<li>Wet boards: close ranks, two of a suit. Many hands are strong or drawing.</li>
+<li>Count the hands a board helps, and remove the ones counted twice.</li></ol></div>
+
+<h2><span class="num">3</span>The price of a bluff</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A bluff</dfn>: a bet made with a hand that will probably lose if called, to make a better hand fold.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A continuation bet</dfn>: a bet on the flop by the player who raised before it, carrying on as if the flop helped, whether it did or not.</p></div>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>A shop that sells £6 umbrellas and makes £10 on every sale it makes. It doesn't need everyone to buy; it needs enough of them to cover the umbrellas that don't sell. A bluff is the same: it costs the bet when it fails and wins the pot when it works. Where the analogy stops: a poker opponent can see you coming, and adjusts.</p></div>
+<p>A bluff that's called loses your bet. One that works wins the pot that's already there. So it breaks even when:</p>
+<div class="mb">Folds needed = bet ÷ (pot + bet)
+
+£6 into £10:  £6 ÷ (£10 + £6) = <span class="hl">37.5%</span></div>
+<p class="pln">You risk £6 to win £10, so the bluff pays if they fold more than 37.5% of the time.</p>
+<p>The smaller the bet, the less often it needs to work. With a £12 pot:</p>
+<div class="tw"><table><thead><tr><th>Bet</th><th class="n">Size</th><th class="n">Folds needed</th></tr></thead>
+<tbody><tr><td>A quarter of the pot</td><td class="n">£3</td><td class="n">20.0%</td></tr><tr><td>A third of the pot</td><td class="n">£4</td><td class="n">25.0%</td></tr><tr><td>Half the pot</td><td class="n">£6</td><td class="n">33.3%</td></tr><tr><td>Three-quarters of the pot</td><td class="n">£9</td><td class="n">42.9%</td></tr><tr><td>The whole pot</td><td class="n">£12</td><td class="n">50.0%</td></tr></tbody></table></div>
+<div class="box trap"><span class="tag">Trap question: a third of the pot, a third of the time?</span>
+<p>You bet a third of the pot. Your friend says it has to work a third of the time. Right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: a quarter.</strong> You risk £4 to win the £12 already there, so it pays when £4 ÷ (£12 + £4) = 25.0% of opponents fold. Divide by the pot plus your bet, not by the pot.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A bluff needs folds more often than bet ÷ (pot + bet).</li>
+<li>Half-pot needs 33.3%; a pot-sized bet needs 50.0%.</li>
+<li>Smaller bets need to work less often, which suits dry boards where they usually will.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="felt">
+  <div class="row"><span class="pc-label">Your cards</span><span class="pc pc-lg pc-s">A<i>♠</i></span><span class="pc pc-lg pc-c">K<i>♣</i></span></div>
+  <div class="row"><span class="pc-label">The board</span><span class="pc pc-lg pc-h">8<i>♥</i></span><span class="pc pc-lg pc-d">7<i>♦</i></span><span class="pc pc-lg pc-c">2<i>♣</i></span></div>
+  <div class="money"><span>Pot <b>£10</b></span><span>Opponent bets <b>£6</b></span><span>To call <b>£6</b></span></div>
+</div>
+<p>Under the assumption, they fold whenever the flop missed both their cards, which a flop does 67.6% of the time. Your bet needs 37.5%.</p>
+<div class="mb">Folds:   13,244 ÷ 19,600 = 67.6%
+Needed:  £6 ÷ (£10 + £6) = 37.5%
+67.6% &gt; 37.5%  →  <span class="hl">BET</span>
+
+Folds win:   13,244 × £10 = £132,440
+Calls lose:  6,356 × £6 = £38,136
+EV:  (£132,440 − £38,136) ÷ 19,600
+  = <span class="hl">+£4.81</span></div>
+<p class="pln">They fold about two times in three; you need a bit over one in three. On average the bet makes about £4.81 each time, even though you hold nothing.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Most flops miss most hands. They need to fold more than six out of sixteen; they'll miss about two times in three. Bet, and keep it small on a dry board like this."</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Won't a real opponent sometimes call with nothing, or fold a pair?</p>
+<p>Yes. The assumption makes the arithmetic clear, but real players don't follow it exactly. The method doesn't change: estimate how often they'll fold, compare it with bet ÷ (pot + bet), and bet only when the first is bigger. How to estimate that for a particular player is Module 8.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> You bet £5 into a £10 pot with nothing. How often must your opponent fold for it to break even?</p>
+<p><strong>Q2.</strong> You hold a pocket pair. How often does the flop give you a set or better?</p>
+<p><strong>Q3.</strong> You bet £4 into an £8 pot with nothing, and you expect a fold 60% of the time. What does the bet make on average?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 33.3%.</strong> £5 ÷ (£10 + £5) = 33.3%.<br>
+<em>Think: "Half the pot. I risk one to win two: I need one fold in three."</em></p>
+<p><strong>Q2. 11.8%, 1 in 8.5.</strong> No set: 48 × 47 × 46 ÷ 6 = 17,296 of 19,600 flops. So a set or better 11.8%.<br>
+<em>Think: "Two cards left of my rank, three chances: about two times three, just under twelve per cent. One in eight or so."</em></p>
+<p><strong>Q3. +£3.20.</strong> Folds win 60% × £8 = £4.80; calls lose (1 − 0.600) × £4 = £1.60. £4.80 − £1.60 = +£3.20.<br>
+<em>Think: "Six times in ten I win eight, four times in ten I lose four. Forty-eight minus sixteen over ten: three pounds twenty."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> "I have ace-king, I'll usually hit." <span class="right">Right:</span> it misses the flop 67.6% of the time, like any two unpaired cards.</li>
+<li><span class="wrong">Wrong:</span> a bluff of a third of the pot needs a third of folds. <span class="right">Right:</span> bet ÷ (pot + bet): 25.0%.</li>
+<li><span class="wrong">Wrong:</span> bluffing a wet board as often as a dry one. <span class="right">Right:</span> count the hands it helps: on J♥T♠9♥ about one in eleven already beat aces or draw to a flush.</li>
+<li><span class="wrong">Wrong:</span> counting a hand twice when it's both a straight and a flush draw. <span class="right">Right:</span> add the counts, then take away the overlap.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Flops (two cards held):  19,600
+Two unpaired cards miss:  67.6%
+Pocket pair flops a set:  11.8%
+Suited: flush 0.84%, draw 10.9%
+Folds needed = bet ÷ (pot + bet)
+EV of a bluff = folds × pot
+              − (1 − folds) × bet</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Most flops miss most hands: 67.6% for any two unpaired cards.</li>
+<li>A bluff needs folds more often than bet ÷ (pot + bet).</li>
+<li>The opening bet makes about £4.81 on average under the assumption: bet.</li></ol></div>
+
+<p class="next">Next: Module 5, where you stop guessing one hand and work out your chances against everything an opponent might hold.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
+<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>

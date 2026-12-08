@@ -168,7 +168,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <p>You can see four hearts: two in your hand (<span class="pc pc-h">A♥</span><span class="pc pc-h">8♥</span>) and two on the board (<span class="pc pc-h">K♥</span><span class="pc pc-h">7♥</span>).</p>
 <div class="mb">Hearts in a deck:            13
 Hearts you can see:           4
-Hearts still to come:   13 − 4 = <span class="hl">9 outs</span></div>
+Hearts to come:   13 − 4 = <span class="hl">9 outs</span></div>
 <p class="pln">There are nine hearts you haven't seen. Any one of them gives you a flush.</p></div>
 <div class="box term"><span class="tag">Term</span>
 <p><dfn>A straight</dfn>: five cards in a row, such as 5-6-7-8-9. An <strong>open-ended straight draw</strong> has four in a row and can be finished at either end (6-7-8-9 needs a 5 or a 10: 4 + 4 = 8 outs). A <strong>gutshot</strong> is missing a card in the middle (6-7-9-10 needs an 8: 4 outs).</p></div>
@@ -176,9 +176,9 @@ Hearts still to come:   13 − 4 = <span class="hl">9 outs</span></div>
 <p>You hold <span class="pc pc-s">8♠</span><span class="pc pc-s">7♠</span>. The board is <span class="pc pc-d">6♦</span><span class="pc pc-c">9♣</span><span class="pc pc-s">K♠</span><span class="pc pc-s">2♠</span>. You have a flush draw (9 spades) <em>and</em> an open-ended straight draw (four 5s and four 10s). Is that 9 + 8 = 17 outs?</p>
 <details><summary>Show the answer</summary>
 <p><strong>No: 15.</strong> The <span class="pc pc-s">5♠</span> and the <span class="pc pc-s">10♠</span> are spades <em>and</em> they finish the straight, so they've been counted in both lists. Count each card once:</p>
-<div class="mb">Spades left:              9
-5s and 10s, not spades:   3 + 3 = 6
-Total outs:               9 + 6 = <span class="hl">15</span></div>
+<div class="mb">Spades left:            9
+5s and 10s, not spades: 3 + 3 = 6
+Total outs:             9 + 6 = <span class="hl">15</span></div>
 <p class="pln">When two draws share cards, add them, then take away the cards you counted twice.</p>
 </details></div>
 <div class="why"><span class="tag">Why it matters</span>every percentage in the next section starts from this count. Get the outs wrong and everything after it is wrong.</div>
@@ -195,7 +195,7 @@ Total outs:               9 + 6 = <span class="hl">15</span></div>
 <h3>One card to come</h3>
 <div class="mb">Chance = outs ÷ unseen cards
 
-Flush draw on the turn:   9 ÷ 46 = <span class="hl">19.6%</span></div>
+Flush draw, turn:  9 ÷ 46 = <span class="hl">19.6%</span></div>
 <p class="pln">About one time in five the river is a heart. The other four times it isn't.</p>
 <div class="box wonder"><span class="tag">You might be wondering</span>
 <p class="q">Does it matter how many players are in?</p>
@@ -207,7 +207,9 @@ Miss on the river:  37 ÷ 46
   (one card fewer, one blank fewer)
 Miss both:  (38 × 37) ÷ (47 × 46)
          = 1,406 ÷ 2,162
-Hit once or more:   1 − 1,406 ÷ 2,162 = <span class="hl">35.0%</span></div>
+Hit once or more:
+  = 1 − 1,406 ÷ 2,162
+  = <span class="hl">35.0%</span></div>
 <p class="pln">From the flop, a flush draw gets there about one time in three, but only if you get to see both cards. Hold on to that "if".</p>
 <h3>The shortcut: the Rule of 2 and 4</h3>
 <p>At the table there's no time for fractions. Multiply your outs by <strong>2</strong> for one card to come, or by <strong>4</strong> for two. Here's how close the shortcut gets:</p>
@@ -245,7 +247,8 @@ Result:                         £0</div>
 <div class="mb">EV of calling
   =  chance you win  × what you win
    − chance you lose × what you lose
-  =  eq × (pot + bet) − (1 − eq) × call</div>
+  =  eq × (pot + bet)
+   − (1 − eq) × call</div>
 <p class="pln">When you win you collect the pot and their bet; when you lose you lose your call. Set EV to zero and you get the break-even formula above.</p>
 <div class="box trap"><span class="tag">Trap question</span>
 <p>A friend says: "Pot £100, they bet £50. I'm paying £50 to win £100, so I need to win a third of the time." Right?</p>
@@ -324,12 +327,12 @@ EV = <span class="hl">+£15.22</span></div>
 <div class="mb">Outs: cards that make you the winner,
       each counted once
 One card to come:  outs ÷ unseen
-                   (≈ outs × 2)
+    ≈ outs × 2
 Two cards to come: 1 − miss × miss
-                   (≈ outs × 4, all-in)
+    ≈ outs × 4, if all-in
 Break-even:  call ÷ (pot + bet + call)
-Decide:      your % &gt; break-even → call
-             otherwise → fold
+Decide:  your % &gt; break-even → call
+         otherwise → fold
 EV of call:  eq × (pot + bet)
              − (1 − eq) × call
 
