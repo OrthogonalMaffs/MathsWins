@@ -36,7 +36,7 @@ academy/                            # Courses (see academy-courses.md)
   blackjack/
   poker/
     module-1/                       # A lesson page: built by scripts/build-lessons.js, never edited by hand (see lesson-standard.md)
-    module-2/ … module-5/           # Lesson pages, as module-1/
+    module-2/ … module-8/           # Lesson pages, as module-1/
   sports-betting/
   roulette/
   craps/

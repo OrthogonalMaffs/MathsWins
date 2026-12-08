@@ -428,7 +428,7 @@ function lineLengthProblems(html) {
   var out = [], re = /<div class="mb">([\s\S]*?)<\/div>/g, m;
   while ((m = re.exec(html))) {
     var before = html.slice(0, m.index);
-    var inAnswer = (before.match(/<details>/g) || []).length > (before.match(/<\/details>/g) || []).length;
+    var inAnswer = (before.match(/<details\b[^>]*>/g) || []).length > (before.match(/<\/details>/g) || []).length;
     var max = inAnswer ? MB_MAX_IN_ANSWER : MB_MAX;
     m[1].replace(/<[^>]+>/g, '').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').split('\n').forEach(function (line) {
       var n = Array.from(line.replace(/\s+$/, '')).length;
@@ -440,6 +440,7 @@ function lineLengthProblems(html) {
 assert.strictEqual(lineLengthProblems('<div class="mb">' + 'x'.repeat(MB_MAX) + '</div>').length, 0, 'a line at the limit passes');
 assert.strictEqual(lineLengthProblems('<div class="mb">' + 'x'.repeat(MB_MAX + 1) + '</div>').length, 1, 'a long line is caught');
 assert.strictEqual(lineLengthProblems('<details><div class="mb">' + 'x'.repeat(MB_MAX_IN_ANSWER + 1) + '</div></details>').length, 1, 'a long line in an answer is caught');
+assert.strictEqual(lineLengthProblems('<details open class="x"><div class="mb">' + 'x'.repeat(MB_MAX_IN_ANSWER + 1) + '</div></details>').length, 1, 'an answer block with attributes is still an answer');
 
 // ---------------------------------------------------------------------------
 // Every lesson
