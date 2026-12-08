@@ -1,0 +1,94 @@
+/* MathsWins lesson styles: one set of building blocks for every lesson, so each course
+ * looks and teaches the same way. Dark, but low glare: no pure black, no pure white,
+ * one colour per kind of box, monospace only for maths.
+ *
+ * Blocks (all inside <main class="lesson">):
+ *   .problem    the opening problem          .term       a new word, defined before use
+ *   .met        "you've already met this"    .rule       a formula or rule
+ *   .one        the one-sentence version     .why        why it matters
+ *   .example    a worked example             .think      how to think it through
+ *   .turn       your turn (questions)        .trap       a trap question
+ *   .mistakes   common mistakes              .recap      section recap
+ *   .card-sheet formula card                 .mb/.pln    maths box + plain English
+ */
+.lesson-page{
+  --bg:#151920; --surface:#1c212a; --surface2:#232a35; --border:#303846;
+  --text:#d9dee5; --muted:#9aa4b1; --head:#eef1f5;
+  --accent:#4fbf98;                       /* the course colour: Poker */
+  --c-term:#7fa6d9; --c-rule:#a0a9b6; --c-one:#d9a54a; --c-why:#d9a54a;
+  --c-ex:#6fbf8e; --c-think:#ab96d8; --c-turn:#5fb4b4; --c-trap:#d98585; --c-met:#7fb0c9;
+  background:var(--bg); color:var(--text);
+}
+.lesson-page body, body.lesson-page{margin:0;background:var(--bg);color:var(--text)}
+.lesson{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem;
+  font-family:'Inter',system-ui,sans-serif;font-size:1.0625rem;line-height:1.7}
+.lesson p{margin:.75rem 0}
+.lesson strong{color:var(--head);font-weight:600}
+.lesson h1{font-family:'Outfit',sans-serif;font-weight:600;font-size:2rem;line-height:1.2;color:var(--head);margin:.5rem 0 .25rem}
+.lesson .kicker{font-family:'Outfit',sans-serif;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:1rem}
+.lesson .sub{color:var(--muted);margin:.25rem 0 1.5rem}
+.lesson h2{font-family:'Outfit',sans-serif;font-weight:600;font-size:1.45rem;color:var(--head);margin:3rem 0 .5rem;
+  padding-top:1.25rem;border-top:1px solid var(--border)}
+.lesson h2 .num{display:inline-block;min-width:1.8rem;height:1.8rem;line-height:1.8rem;text-align:center;border-radius:50%;
+  background:var(--surface2);color:var(--accent);font-size:1rem;margin-right:.6rem;vertical-align:.1rem}
+.lesson h3{font-family:'Outfit',sans-serif;font-weight:600;font-size:1.12rem;color:var(--head);margin:1.75rem 0 .4rem}
+.lesson ul,.lesson ol{padding-left:1.3rem}
+.lesson li{margin:.3rem 0}
+
+/* Every box shares one shape; the left edge colour says what kind of box it is. */
+.lesson .box{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--c-rule);
+  border-radius:8px;padding:.85rem 1.1rem;margin:1.1rem 0}
+.lesson .box > :first-child{margin-top:0}.lesson .box > :last-child{margin-bottom:0}
+.lesson .tag{display:block;font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;margin-bottom:.35rem;color:var(--c-rule)}
+.lesson .problem{border-left-color:var(--accent)}         .lesson .problem .tag{color:var(--accent)}
+.lesson .term{border-left-color:var(--c-term)}            .lesson .term .tag{color:var(--c-term)}
+.lesson .term dfn{font-style:normal;font-weight:600;color:var(--head)}
+.lesson .met{border-left-color:var(--c-met)}              .lesson .met .tag{color:var(--c-met)}
+.lesson .rule{border-left-color:var(--c-rule)}
+.lesson .one{background:#1d2638;border-left-color:var(--c-one)} .lesson .one .tag{color:var(--c-one)}
+.lesson .one p{color:var(--head);font-weight:500}
+.lesson .why{background:transparent;border:none;border-left:3px solid var(--c-why);border-radius:0;padding:.2rem 0 .2rem .9rem;color:var(--muted)}
+.lesson .why .tag{display:inline;color:var(--c-why);margin-right:.5rem}
+.lesson .example{border-left-color:var(--c-ex)}           .lesson .example .tag{color:var(--c-ex)}
+.lesson .think{border-left-color:var(--c-think)}          .lesson .think .tag{color:var(--c-think)}
+.lesson .think p{font-style:italic}
+.lesson .turn{border-left-color:var(--c-turn)}            .lesson .turn .tag{color:var(--c-turn)}
+.lesson .trap{border-left-color:var(--c-trap)}            .lesson .trap .tag{color:var(--c-trap)}
+.lesson .recap{border-left-color:var(--accent)}           .lesson .recap .tag{color:var(--accent)}
+.lesson .recap ol{margin:.25rem 0}
+.lesson .mistakes .wrong{color:var(--c-trap)} .lesson .mistakes .right{color:var(--c-ex)}
+.lesson .mistakes li{margin:.6rem 0}
+
+/* Maths: monospace, set apart, always followed by a plain-English line. */
+.lesson .mb{font-family:'DM Mono',monospace;font-size:.95rem;line-height:1.75;background:var(--surface2);
+  border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;margin:1rem 0 .4rem;color:var(--head);overflow-x:auto}
+.lesson .mb .hl{color:var(--c-one)}
+.lesson .pln{color:var(--muted);font-size:.98rem;margin:.2rem 0 1rem;padding-left:.9rem;border-left:2px solid var(--border)}
+
+/* Tables: wide ones scroll inside their own box, never the page */
+.lesson .tw{overflow-x:auto;margin:1rem 0}
+.lesson .tw table{margin:0}
+.lesson table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.97rem}
+.lesson th,.lesson td{border-bottom:1px solid var(--border);padding:.45rem .6rem;text-align:left}
+.lesson th{font-family:'Outfit',sans-serif;font-weight:600;color:var(--muted);font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+.lesson td.n,.lesson th.n{text-align:right;font-family:'DM Mono',monospace}
+
+/* The poker table: who holds what */
+.lesson .felt{background:#173a2c;border:1px solid #24553f;border-radius:10px;padding:.9rem 1rem;margin:1rem 0}
+.lesson .felt .row{display:flex;align-items:center;flex-wrap:wrap;margin:.25rem 0}
+.lesson .felt .money{display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:.5rem;font-family:'DM Mono',monospace;font-size:.92rem;color:#e6efe9}
+.lesson .felt .money span b{color:#f3d58a;font-weight:500}
+
+/* Questions with answers you reveal yourself */
+.lesson details{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:.5rem .85rem;margin:.6rem 0}
+.lesson summary{cursor:pointer;color:var(--c-turn);font-weight:500}
+.lesson details[open] summary{margin-bottom:.4rem}
+
+.lesson .outcomes li::marker{color:var(--accent)}
+.lesson .roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem;margin:1rem 0}
+.lesson .roadmap div{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.6rem .75rem;font-size:.92rem}
+.lesson .roadmap b{display:block;color:var(--accent);font-family:'Outfit',sans-serif;font-size:.8rem}
+.lesson .card-sheet{border-left-color:var(--c-one)} .lesson .card-sheet .tag{color:var(--c-one)}
+.lesson .next{margin-top:2.5rem;color:var(--muted)}
+@media (max-width:600px){.lesson{font-size:1rem;padding:1rem .9rem 3rem}.lesson h1{font-size:1.6rem}.lesson .mb{font-size:.68rem;padding:.7rem .7rem}.lesson table{font-size:.85rem}.lesson th,.lesson td{padding:.4rem .35rem}}

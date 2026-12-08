@@ -179,6 +179,8 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 9. **Search Console:** request removal of the deleted `/parents/` and game URLs.
 10. **Undecided / unknown:** FPL Maths (planned for Aug 2026; not in repo); Card Counter Tool (originally depended on QF NFTs; would need a Stripe-based design).
 11. **Known issues, Poker School:** Poker Modules 5–10 have no practice questions while their cards claim 15–20 each. The scenario answer checker accepts any 2+ character substring of the answer.
+12. Pilot lesson at /lab/gtv59rp7jh/ (noindex, unlinked): Poker Module 2 rewritten to Jon's teaching structure; shared cards.css and lesson.css. Not yet adopted.
+13. Poker Module 2 and the scenario engine (academy/poker/index.html, about line 484) compute pot odds as call ÷ (pot + call), omitting the opponent's bet; correct is call ÷ (pot + bet + call). To be fixed in the rewrite.
 
 ---
 
