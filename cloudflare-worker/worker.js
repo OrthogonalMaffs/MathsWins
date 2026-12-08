@@ -9,10 +9,22 @@
  *   GET  /auth/session — verify a session JWT, return user info + products
  *   POST /auth/refresh-purchases — force Stripe re-lookup after new purchase
  *   GET  /auth/upgrade-credit — calculate upgrade credit, generate Stripe coupon
- *   POST /stripe/webhook — Stripe events; clears cached purchases for the buyer
+ *   POST /stripe/webhook — Stripe events (checkout.session.completed, charge.refunded,
+ *                          charge.dispute.closed, customer.subscription.updated,
+ *                          customer.subscription.deleted); clears cached purchases for the buyer
  *
  * Environment bindings
- *   STRIPE_SECRET_KEY   — Stripe secret key (restricted to read-only customers/charges)
+ *   STRIPE_SECRET_KEY   — Stripe restricted key "mathswins-worker". Permissions the code
+ *                         needs, named as in the Stripe dashboard:
+ *                           Checkout Sessions: Read    (list by email / customer; line items)
+ *                           Customers: Read            (list by email; webhook email lookup)
+ *                           Payment Intents: Read      (the charge behind a payment)
+ *                           Charges and Refunds: Read  (refund and dispute state; webhook email lookup)
+ *                           Payment Disputes: Read     (whether a dispute was lost)
+ *                           Subscriptions: Read        (Annual Premium status and period)
+ *                           Invoices: Read             (Annual Premium paid periods and their payments)
+ *                           Coupons: Write             (upgrade credit)
+ *                           Promotion Codes: Write     (upgrade credit)
  *   RESEND_API_KEY      — Resend API key
  *   HMAC_SECRET         — 256-bit hex secret for HMAC-SHA256 token signing
  *   GOOGLE_CLIENT_ID    — Google OAuth 2.0 Client ID (for Sign In with Google)
@@ -247,15 +259,25 @@ function jsonResponse(body, status, request) {
 // Stripe helpers
 // ---------------------------------------------------------------------------
 
+// Every Stripe call is pinned to this API version. Field shapes used in this
+// file were checked against it; re-check them before changing it.
+const STRIPE_API_VERSION = '2026-02-25.clover';
+
+function stripeHeaders(apiKey, extra = {}) {
+  return {
+    Authorization: `Bearer ${apiKey}`,
+    'Stripe-Version': STRIPE_API_VERSION,
+    ...extra,
+  };
+}
+
 async function stripeGet(path, params, apiKey) {
   const url = new URL(`https://api.stripe.com/v1/${path}`);
   for (const [k, v] of Object.entries(params)) {
     url.searchParams.set(k, v);
   }
   const resp = await fetch(url.toString(), {
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-    },
+    headers: stripeHeaders(apiKey),
   });
   if (!resp.ok) {
     const text = await resp.text();
@@ -271,11 +293,7 @@ async function stripePost(path, params, apiKey) {
   }
   const resp = await fetch(`https://api.stripe.com/v1/${path}`, {
     method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/x-www-form-urlencoded',
-      'Stripe-Version': '2024-12-18.acacia',
-    },
+    headers: stripeHeaders(apiKey, { 'Content-Type': 'application/x-www-form-urlencoded' }),
     body: body.toString(),
   });
   if (!resp.ok) {
@@ -285,39 +303,219 @@ async function stripePost(path, params, apiKey) {
   return resp.json();
 }
 
+// ---------------------------------------------------------------------------
+// Purchase validity — which checkout sessions still grant access
+// ---------------------------------------------------------------------------
+
+// The legacy one-off Premium at 99.99: valid for 365 days from purchase.
+const LEGACY_PREMIUM_365_DAY_PRICE = 'price_1TBLlx5tIQAZCUbiUlacboBR';
+const LEGACY_PREMIUM_VALID_S = 365 * 86400;
+
+function isPaidSession(session) {
+  // 'no_payment_required' = a 100%-off checkout; it grants access like a paid one.
+  return !!session && (session.payment_status === 'paid' || session.payment_status === 'no_payment_required');
+}
+
+function isKnownPrice(item) {
+  const priceId = item && item.price && item.price.id;
+  return !!priceId && Object.prototype.hasOwnProperty.call(PRICE_MAP, priceId);
+}
+
+function stripeId(ref) {
+  return ref && typeof ref === 'object' ? ref.id : ref;
+}
+
 /**
- * Look up every paid product for a given email address.
- * Returns an array of { key, value } localStorage entries.
+ * What happened to a payment after it was taken. charges are Charge objects,
+ * disputes are Dispute objects for those charges. A dispute closed as lost, or
+ * a full refund, voids the payment. A partial refund does not, nor does a
+ * dispute that is still open or closed as won or warning_closed (an inquiry
+ * that never became a chargeback).
  */
-async function lookupPurchases(email, stripeKey) {
+function paymentOutcome(charges, disputes) {
+  const list = (charges || []).filter(Boolean);
+  const refundedPence = list.reduce((sum, c) => sum + (c.amount_refunded || 0), 0);
+  if ((disputes || []).some((d) => d && d.status === 'lost')) return { voided: 'dispute_lost', refundedPence };
+  // Charge.refunded is true only for a full refund.
+  if (list.length > 0 && list.every((c) => c.refunded === true)) return { voided: 'refunded', refundedPence };
+  return { voided: null, refundedPence };
+}
+
+/**
+ * The paid invoice whose subscription line covers the latest service period.
+ * The period is the line item's (invoice.period_end is the previous period).
+ * Returns { invoice, periodEnd } or null if no period was ever paid.
+ */
+function lastPaidPeriod(invoices) {
+  let best = null;
+  for (const invoice of invoices || []) {
+    if (!invoice || invoice.status !== 'paid') continue;
+    let periodEnd = null;
+    for (const line of (invoice.lines && invoice.lines.data) || []) {
+      if (!line || !line.parent || line.parent.type !== 'subscription_item_details') continue;
+      const end = line.period && line.period.end;
+      if (typeof end === 'number' && (periodEnd === null || end > periodEnd)) periodEnd = end;
+    }
+    if (periodEnd === null) continue;
+    if (!best || periodEnd > best.periodEnd) best = { invoice, periodEnd };
+  }
+  return best;
+}
+
+/**
+ * The moment (unix seconds) a subscription's paid-for access ends, or null if
+ * nothing was paid. Active or trialing: the end of the current period (period
+ * dates live on the subscription's items). Any other status (canceled,
+ * past_due, unpaid, incomplete, incomplete_expired, paused): the end of the
+ * last period an invoice was paid for.
+ */
+function subscriptionPaidUntil(subscription, paidInvoices) {
+  const status = subscription && subscription.status;
+  if (status === 'active' || status === 'trialing') {
+    let end = null;
+    for (const item of (subscription.items && subscription.items.data) || []) {
+      const e = item && item.current_period_end;
+      if (typeof e === 'number' && (end === null || e > end)) end = e;
+    }
+    return end;
+  }
+  const last = lastPaidPeriod(paidInvoices);
+  return last ? last.periodEnd : null;
+}
+
+/**
+ * The one decision on what a checkout session grants now. Pure: no I/O.
+ *
+ * facts (fetched by fetchSessionFacts):
+ *   lineItems    — the session's line items
+ *   charges      — the Charge(s) that paid for it: the session's own for a
+ *                  one-off payment; the last paid period's for a subscription
+ *   disputes     — Dispute objects for any disputed charge above
+ *   subscription — the Subscription (subscription sessions only)
+ *   paidInvoices — that subscription's paid invoices
+ *
+ * Returns { grants: [{ key, value, premium? }], spendPence, reason }.
+ * spendPence is what counts toward upgrade credit: nothing for a session that
+ * includes Premium, otherwise the amount paid net of refunds.
+ */
+function entitlementFor(session, facts, nowSec) {
+  const none = (reason) => ({ grants: [], spendPence: 0, reason });
+  if (!isPaidSession(session)) return none('not_paid');
+
+  const f = facts || {};
+  const items = [];
+  for (const item of f.lineItems || []) {
+    const mapped = mapPrice(item);
+    if (mapped) items.push({ mapped, priceId: item.price.id });
+  }
+  if (items.length === 0) return none('no_recognised_price');
+
+  const outcome = paymentOutcome(f.charges, f.disputes);
+  if (outcome.voided) return none(outcome.voided);
+
+  let granted;
+  let reason;
+  if (session.mode === 'subscription') {
+    const paidUntil = subscriptionPaidUntil(f.subscription, f.paidInvoices);
+    if (paidUntil === null) return none('subscription_no_paid_period');
+    if (!(nowSec < paidUntil)) return none('subscription_period_ended');
+    granted = items;
+    reason = 'subscription_paid_up';
+  } else {
+    granted = items.filter(
+      (i) => i.priceId !== LEGACY_PREMIUM_365_DAY_PRICE || nowSec < session.created + LEGACY_PREMIUM_VALID_S,
+    );
+    if (granted.length === 0) return none('legacy_premium_expired');
+    reason = session.payment_status === 'no_payment_required' ? 'no_payment_required' : 'paid';
+  }
+
+  // Don't credit a Premium purchase toward Premium; a free checkout is no spend.
+  const hasPremium = items.some((i) => i.mapped.premium);
+  const spendPence = hasPremium || session.payment_status === 'no_payment_required'
+    ? 0
+    : Math.max(0, (session.amount_total || 0) - outcome.refundedPence);
+
+  return { grants: granted.map((i) => i.mapped), spendPence, reason };
+}
+
+/**
+ * Fetch from Stripe everything entitlementFor() needs for one paid session.
+ * Any Stripe error throws: a failed check must never read as "not refunded".
+ */
+async function fetchSessionFacts(session, stripeKey) {
+  const lineItems = await stripeGet(
+    `checkout/sessions/${session.id}/line_items`,
+    { limit: '100' },
+    stripeKey,
+  );
+  const facts = { lineItems: lineItems.data || [], charges: [], disputes: [] };
+  if (!facts.lineItems.some(isKnownPrice)) return facts;
+
+  const paymentIntentIds = [];
+  const chargeIds = [];
+  if (session.mode === 'subscription') {
+    const subscriptionId = stripeId(session.subscription);
+    if (subscriptionId) {
+      facts.subscription = await stripeGet(`subscriptions/${subscriptionId}`, {}, stripeKey);
+      // Newest first; payments is included only when expanded.
+      const invoices = await stripeGet(
+        'invoices',
+        { subscription: subscriptionId, status: 'paid', limit: '100', 'expand[0]': 'data.payments' },
+        stripeKey,
+      );
+      facts.paidInvoices = invoices.data || [];
+      const last = lastPaidPeriod(facts.paidInvoices);
+      const payments = (last && last.invoice.payments && last.invoice.payments.data) || [];
+      for (const p of payments) {
+        if (!p || p.status !== 'paid' || !p.payment) continue;
+        if (p.payment.type === 'payment_intent' && p.payment.payment_intent) {
+          paymentIntentIds.push(stripeId(p.payment.payment_intent));
+        } else if (p.payment.type === 'charge' && p.payment.charge) {
+          chargeIds.push(stripeId(p.payment.charge));
+        }
+      }
+    }
+  } else if (session.payment_intent) {
+    paymentIntentIds.push(stripeId(session.payment_intent));
+  }
+
+  for (const id of paymentIntentIds) {
+    const pi = await stripeGet(`payment_intents/${id}`, { 'expand[0]': 'latest_charge' }, stripeKey);
+    if (pi.latest_charge && typeof pi.latest_charge === 'object') facts.charges.push(pi.latest_charge);
+  }
+  for (const id of chargeIds) {
+    facts.charges.push(await stripeGet(`charges/${id}`, {}, stripeKey));
+  }
+  for (const charge of facts.charges) {
+    if (!charge.disputed) continue;
+    const disputes = await stripeGet('disputes', { charge: charge.id, limit: '100' }, stripeKey);
+    facts.disputes.push(...(disputes.data || []));
+  }
+  return facts;
+}
+
+/**
+ * Look up everything an email address is entitled to now.
+ * Returns { products: Map(key → value), isPremium, totalSpendPence }.
+ */
+async function lookupPurchases(email, stripeKey, nowSec = Math.floor(Date.now() / 1000)) {
   const products = new Map(); // key → value (higher tier wins)
   let isPremium = false;
   let totalSpendPence = 0; // Track total spend for upgrade credit
   const tierRank = { basic: 1, advanced: 2, master: 3, pro: 4 };
+  const seenSessions = new Set(); // both searches can return the same session
 
-  // Helper to process a checkout session's line items
   async function processSession(session) {
-    // 'no_payment_required' = a 100%-off checkout; it grants access like a paid one.
-    if (session.payment_status !== 'paid' && session.payment_status !== 'no_payment_required') return;
+    if (seenSessions.has(session.id)) return;
+    seenSessions.add(session.id);
+    if (!isPaidSession(session)) return;
 
-    const lineItems = await stripeGet(
-      `checkout/sessions/${session.id}/line_items`,
-      { limit: '100' },
-      stripeKey,
-    );
+    const facts = await fetchSessionFacts(session, stripeKey);
+    const entitlement = entitlementFor(session, facts, nowSec);
 
-    let hasRecognizedProduct = false;
-    let hasPremiumInSession = false;
-
-    for (const item of lineItems.data) {
-      const mapped = mapPrice(item);
-      if (!mapped) continue;
-
-      hasRecognizedProduct = true;
-
+    for (const mapped of entitlement.grants) {
       if (mapped.premium) {
         isPremium = true;
-        hasPremiumInSession = true;
         continue;
       }
 
@@ -333,36 +531,7 @@ async function lookupPurchases(email, stripeKey) {
       }
     }
 
-    // Track spend for non-premium sessions (don't credit a Premium purchase toward Premium)
-    // Check for refunds via the payment intent
-    if (hasRecognizedProduct && !hasPremiumInSession && session.amount_total) {
-      let netAmount = session.amount_total;
-      if (session.payment_intent) {
-        try {
-          const pi = await stripeGet(
-            `payment_intents/${session.payment_intent}`,
-            {},
-            stripeKey,
-          );
-          let refundedPence = 0;
-          if (pi.charges && pi.charges.data) {
-            for (const charge of pi.charges.data) {
-              if (charge.refunded) {
-                refundedPence += charge.amount || 0;
-              } else {
-                refundedPence += charge.amount_refunded || 0;
-              }
-            }
-          }
-          netAmount = Math.max(0, session.amount_total - refundedPence);
-        } catch (e) {
-          // If we can't check refund status, use full amount
-        }
-      }
-      if (netAmount > 0) {
-        totalSpendPence += netAmount;
-      }
-    }
+    totalSpendPence += entitlement.spendPence;
   }
 
   // Strategy 1: Search checkout sessions by customer email (covers guest checkouts)
@@ -457,7 +626,8 @@ function buildProductList(purchaseResult) {
  * The one answer to "what has this email bought?". Every handler that needs a
  * buyer's product list calls this; nothing else reads or writes purchases:<email>.
  * Cache-aside: KV first (unless force), else Stripe, then cache for 1 hour.
- * A Stripe webhook deletes the entry when a payment completes or is refunded.
+ * A Stripe webhook deletes the entry when a payment completes or is refunded,
+ * a dispute closes, or a subscription changes or ends.
  *
  * Returns { products, upstreamError }. If Stripe fails, products is null and
  * upstreamError is true; nothing is cached, and the caller decides the
@@ -556,7 +726,10 @@ async function verifyStripeSignature(rawBody, header, secret, nowSec = Math.floo
 
 /**
  * POST /stripe/webhook: clears the cached purchases for the buyer's email so
- * their next page load sees what they just bought (or had refunded).
+ * their next page load sees what they just bought, had refunded, lost to a
+ * dispute, or what their subscription now covers. Subscription and dispute
+ * events carry no email, so it is read from Stripe (the subscription's
+ * customer, the dispute's charge); a failed read is logged and still gets 200.
  */
 async function handleStripeWebhook(request, env) {
   const rawBody = await request.text();
@@ -583,6 +756,28 @@ async function handleStripeWebhook(request, env) {
     email = obj.customer_details && obj.customer_details.email;
   } else if (event.type === 'charge.refunded') {
     email = (obj.billing_details && obj.billing_details.email) || obj.receipt_email;
+  } else if (
+    event.type === 'customer.subscription.updated' ||
+    event.type === 'customer.subscription.deleted' ||
+    event.type === 'charge.dispute.closed'
+  ) {
+    const bySubscription = event.type !== 'charge.dispute.closed';
+    const ref = bySubscription ? obj.customer : obj.charge;
+    const id = ref && typeof ref === 'object' ? ref.id : ref;
+    if (id) {
+      try {
+        if (bySubscription) {
+          const customer = await stripeGet(`customers/${id}`, {}, env.STRIPE_SECRET_KEY);
+          email = customer.email;
+        } else {
+          const charge = await stripeGet(`charges/${id}`, {}, env.STRIPE_SECRET_KEY);
+          email = (charge.billing_details && charge.billing_details.email) || charge.receipt_email;
+        }
+      } catch (err) {
+        console.error(`stripe webhook: email lookup failed for ${event.type} ${event.id}:`, err && err.message);
+        return new Response('OK', { status: 200 });
+      }
+    }
   } else {
     return new Response('Ignored', { status: 200 });
   }
@@ -1042,9 +1237,11 @@ async function createUpgradeCoupon(spendPence, email, stripeKey) {
   const hash = await sha256(email + ':' + Date.now());
   const codeStr = 'MW-' + hash.substring(0, 8).toUpperCase();
 
-  // Create promotion code from coupon
+  // Create promotion code from coupon (at the pinned API version the coupon
+  // is given as promotion[type]=coupon + promotion[coupon], not a top-level coupon)
   const promoCode = await stripePost('promotion_codes', {
-    coupon: coupon.id,
+    'promotion[type]': 'coupon',
+    'promotion[coupon]': coupon.id,
     code: codeStr,
     max_redemptions: 1,
   }, stripeKey);
@@ -1200,7 +1397,7 @@ export default {
       return handleUpgradeCredit(request, env);
     }
 
-    // Stripe webhook — clears cached purchases when a payment completes or is refunded
+    // Stripe webhook — clears cached purchases when a payment, dispute or subscription changes
     if (url.pathname === '/stripe/webhook' && request.method === 'POST') {
       return handleStripeWebhook(request, env);
     }
