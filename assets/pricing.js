@@ -37,8 +37,8 @@
       slug: 'poker', name: "POKER SCHOOL", accent: 'var(--green)', modules: 21,
       tiers: { basic: 6.99, advanced: 12.99, master: 17.99, pro: 24.99 },
       unlocks: { basic: 7, advanced: 14, master: 17, pro: 21 },
-      desc: "Pot odds, equity vs range, GTO, ICM, Nash push/fold, bankroll and Kelly. 21 modules, 11 interactive tools. The only casino game where the house has no edge — your opponents do.",
-      stats: [{ num: "280+", label: "Scenarios" }, { num: "21", label: "Tutorials" }, { num: "11", label: "Interactive tools", color: "var(--green)" }]
+      desc: "Pot odds, equity vs range, GTO, ICM, Nash push/fold, bankroll and Kelly. 21 modules. The house doesn't play against you: it takes a fee, and your edge comes from your opponents' mistakes.",
+      stats: [{ num: "21", label: "Modules" }, { num: "Free", label: "Module 1", color: "var(--green)" }, { num: "4", label: "Tiers" }]
     },
     {
       slug: 'sports-betting', name: "SPORTS BETTING MATHS", accent: 'var(--blue)', modules: 16,

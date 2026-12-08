@@ -51,6 +51,9 @@ var results = {
   beats:      { is: 'hit > need', as: 'cmp' },
   verdict:    { is: 'hit > need', as: 'callFold' },
   ev:         { is: 'hit * inMiddle - miss * bet', as: 'gbpSigned' },
+  // The same sum as fractions over the unseen cards: (evWin - evLose) / unseenTurn
+  evWin:      { is: 'flushOuts * inMiddle', as: 'gbp' },
+  evLose:     { is: 'missRiver * bet', as: 'gbp' },
   // A smaller bet
   smallFinal: { is: 'pot + smallBet + smallBet', as: 'gbp' },
   smallNeed:  { is: 'smallBet / smallFinal', as: 'pct1' },
@@ -100,12 +103,6 @@ module.exports = {
     combo: { hole: ['8s', '7s'], board: ['6d', '9c', 'Ks', '2s'] }
   },
 
-  // A defined word that appears in the teaching text before its Term box.
-  // Each entry is a known breach of the standard, kept until the wording is changed.
-  termWaivers: [
-    { word: 'bet', why: 'The pot is defined as "all the money bet so far", one box before Bet, call, fold. Pilot wording, approved 8 Dec 2026; Jon to decide whether to reword or reorder.' }
-  ],
-
   problem: [
     'You\'re one card away from a flush. Your opponent bets. Every instinct says <em>"I might hit it — call."</em>',
     { felt: { hand: 'flush', money: MONEY } },
@@ -126,7 +123,7 @@ module.exports = {
       title: 'The words on the table',
       body: [
         'Poker has a lot of jargon. Here are the only words this lesson needs. Each one is defined before it\'s used, and none is used without being defined.',
-        { term: '<dfn>The pot</dfn>: all the money bet so far in this hand. Whoever wins the hand takes the whole pot.' },
+        { term: '<dfn>The pot</dfn>: all the money put in so far this hand. Whoever wins the hand takes the whole pot.' },
         { term: '<dfn>Bet, call, fold.</dfn> To <strong>bet</strong> is to put money in and challenge the others. Facing a bet, you can <strong>call</strong> (put in the same amount and stay in) or <strong>fold</strong> (give up the hand and lose nothing more than you\'ve already put in).' },
         {
           term: '<dfn>The board</dfn>: the shared cards dealt face up in the middle, which everyone uses. They come in three stages: the <strong>flop</strong> (three cards at once), the <strong>turn</strong> (a fourth card) and the <strong>river</strong> (a fifth). There\'s a round of betting after each.',
@@ -283,7 +280,8 @@ module.exports = {
             '{{hit}} {{beats}} {{need}}  →  <span class="hl">{{verdict}}</span>',
             '',
             'EV of calling',
-            '  = {{hit|dec3}} × {{inMiddle}} − {{miss}} × {{bet|gbp}}',
+            '  = {{flushOuts}}/{{unseenTurn}} × {{inMiddle}} − {{missRiver}}/{{unseenTurn}} × {{bet|gbp}}',
+            '  = ({{evWin}} − {{evLose}}) ÷ {{unseenTurn}}',
             '  = <span class="hl">{{ev}}</span>'
           ] },
           { pln: 'You hit about one time in five, but you need one time in four. Each time you make this call, you lose about {{ev|gbpAbs}} on average.' }

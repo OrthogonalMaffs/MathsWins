@@ -45,6 +45,7 @@ A lesson has exactly one Your turn, one Common mistakes and one Formula card; at
 - **No number is typed in a maths box.** The content file gives `inputs` (the facts of the examples) and `results` (each a formula over inputs and earlier results, with a format). The text prints them with `{{name}}` or `{{name|format}}`. The only digits allowed in a maths box line are in its label, before the first colon ("5s and 10s, not spades:").
 - Results quoted in prose and tables use the same `{{ }}` names, so they follow a changed input. Numbers that are wording ("one time in five") are typed.
 - The test works every result out a second time, with its own code, and compares it with the page.
+- **Displayed working must reproduce the displayed answer:** never multiply rounded figures to get an exact result; show fractions or carry enough digits. The test works each line of working out again from the numbers it shows, not from the values behind them, and fails if that does not round to the result shown, at the result's own precision. It also checks a shown comparison (`19.6% < 25.0%`). For the test to see it, keep a piece of working on one line, and start a line that carries the sum on with `=`. A line with words in the sum (`eq × (pot + bet)`) is a formula, not working, and is not checked.
 - Maths box source conventions (plain lines, no `<br>`): CLAUDE.md, Building pages.
 
 ## Design
