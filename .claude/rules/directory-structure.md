@@ -35,7 +35,8 @@ academy/                            # Courses (see academy-courses.md)
   index.html                        # Academy hub; course cards generated from assets/pricing.js
   blackjack/
   poker/
-    module-2/                       # A lesson page: built by scripts/build-lessons.js, never edited by hand (see lesson-standard.md)
+    module-1/                       # A lesson page: built by scripts/build-lessons.js, never edited by hand (see lesson-standard.md)
+    module-2/                       # A lesson page, as module-1/
   sports-betting/
   roulette/
   craps/

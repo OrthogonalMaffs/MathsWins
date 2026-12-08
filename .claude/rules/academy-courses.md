@@ -10,8 +10,12 @@ Which courses exist, their module counts, tiers, prices and accent colours: PROJ
 ## What every course page must have
 `test-access-ladder.mjs` checks each of these on the real pages.
 - `/assets/pricing.js` loaded before `/auth/mw-auth.js`.
-- One card per module, in order: `<div class="mc" data-module="1" onclick="loadMod(...)">` for the first, and `class="mc locked"` with `data-module="N"` for the rest. The number of cards equals the course's `modules` in `pricing.js`.
-- A module with a lesson page has a link card instead: `<a class="mc locked" data-module="N" href="/academy/<slug>/module-<N>/">`, with no `onclick`. It is a link exactly when a lesson content file exists for it, and the course page then holds no `TUTORIALS`, `SCENARIOS` or `TOOLS` entry for that module. The link stays clickable when locked, because the lesson page has its own locked view.
+- One card per module, in order, each with `data-module="N"`. The number of cards equals the course's `modules` in `pricing.js`. The first module's card has `class="mc"` (it is free); every other card has `class="mc locked"`. A card is one of three kinds:
+  - **In-page card**, for a module whose content is in the course page: `<div class="mc" data-module="1" onclick="loadMod(...)">`, or `<div class="mc locked" data-module="N" onclick="loadMod(...)">`.
+  - **Locked lesson link card**, for a module after the first that has a lesson page: `<a class="mc locked" data-module="N" href="/academy/<slug>/module-<N>/">`, with no `onclick`. The link stays clickable when locked, because the lesson page has its own locked view.
+  - **Free lesson link card**, for a first module that has a lesson page: `<a class="mc" data-module="1" href="/academy/<slug>/module-1/">`, with no `locked` and no `onclick`.
+- A card is a link exactly when a lesson content file exists for its module, and the course page then holds no `TUTORIALS`, `SCENARIOS` or `TOOLS` entry for that module.
+- The test runs `loadMod`'s guard only for in-page cards. Who sees a lesson page is tested on the lesson page itself.
 - No typed count of what a module holds. Where a card shows one (Poker's "Tutorial + N + Tool"), the page counts it from its data.
 - One `loadMod` function, whose first statement is the access guard for this course: `if(window.mwAuth&&!mwAuth.canOpen('<slug>',<module number>))return;`.
 - No access check of its own, and no read of a purchase flag. `mw-auth.js` locks and unlocks the cards (`applyModuleLocks()`).

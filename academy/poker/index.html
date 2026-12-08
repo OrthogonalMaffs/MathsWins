@@ -156,6 +156,8 @@ a.mc.locked{pointer-events:auto}
 .cta{padding:.55rem 1.3rem;border-radius:8px;font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;border:2px solid var(--border);transition:all .15s}
 .cta-p{background:var(--green-bright);color:#000;border-color:var(--green-bright)}
 .cta-g{background:transparent;color:var(--green-bright);border-color:var(--green-bright)}
+/* A call to action that is a link looks the same as one that is a button. */
+a.cta,a.cta:hover{text-decoration:none}
 
 .disc{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:1rem;margin:1rem 0}
 .disc h2{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--text-bright);margin-bottom:.4rem}
@@ -306,7 +308,7 @@ a.mc.locked{pointer-events:auto}
 
 <div class="tier-group">
 <div class="tier-hdr"><span class="tb tb-b">Basic</span><span class="tp"><span data-price="poker.basic"></span> · <span data-tier-range="poker.basic"></span></span></div>
-<div class="mc" data-module="1" onclick="loadMod('p1')"><div><div class="mn">1. Hand Rankings & Starting Hands</div><div class="md">Which hands to play. The 13×13 range grid. Why A♠K♠ ≠ A♣K♦</div></div><div class="mq" data-count="p1"></div></div>
+<a class="mc" data-module="1" href="/academy/poker/module-1/"><div><div class="mn">1. Hand Rankings & Starting Hands</div><div class="md">Why the ranking is what it is, kickers and split pots, and what your two cards are worth.</div></div><div class="mq">Lesson</div></a>
 
 <div id="mw-buy-section" style="margin:1.5rem 0;">
 <h4 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:#e8ecf4;letter-spacing:.03em;margin-bottom:1rem;text-align:center;">CHOOSE YOUR ACCESS</h4>
@@ -385,7 +387,7 @@ a.mc.locked{pointer-events:auto}
 </div>
 
 <div class="cta-row">
-<button class="cta cta-p" onclick="loadMod('p1')">Try Module 1 Free</button>
+<a class="cta cta-p" href="/academy/poker/module-1/">Try Module 1 Free</a>
 </div>
 
 <div style="max-width:700px;margin:2rem auto;padding:1.5rem;border-top:1px solid #161c28">
@@ -489,136 +491,13 @@ function outsToEquity(outs,street){
 //  SCENARIO/TUTORIAL DATA — MERGED FROM CHUNKS
 // ════════════════════════════════════════
 const SCENARIOS={
-  p1:[],p3:[],p4:[],p5:[],p6:[],p7:[],p8:[],p9:[],p10:[],p11:[],p12:[],p13:[],p14:[],p15:[],p16:[],p17:[],p18:[],p19:[],p20:[],p21:[]
+  p3:[],p4:[],p5:[],p6:[],p7:[],p8:[],p9:[],p10:[],p11:[],p12:[],p13:[],p14:[],p15:[],p16:[],p17:[],p18:[],p19:[],p20:[],p21:[]
 };
 const TUTORIALS={
-  p1:null,p3:null,p4:null,p5:null,p6:null,p7:null,p8:null,p9:null,p10:null,p11:null,p12:null,p13:null,p14:null,p15:null,p16:null,p17:null,p18:null,p19:null,p20:null,p21:null
+  p3:null,p4:null,p5:null,p6:null,p7:null,p8:null,p9:null,p10:null,p11:null,p12:null,p13:null,p14:null,p15:null,p16:null,p17:null,p18:null,p19:null,p20:null,p21:null
 };
 const TOOLS={};
 
-
-// ═══ CHUNK 02 ═══
-TUTORIALS.p1 = `
-<div class="tut">
-<h3>Starting Hands: The Foundation of Winning Poker</h3>
-<p>The single biggest mistake recreational players make is playing too many hands. A winning player plays 18-22% of hands dealt to them. A losing player plays 35-50%. That gap — the hands you DON'T play — is where most of your profit comes from.</p>
-
-<div class="pt">Poker is a game of folding. You fold most hands. The hands you choose to play must have a mathematical reason to be played.</div>
-
-<div class="pln">New to poker? Here's how a hand works: you're dealt two private cards (your <strong>hole cards</strong>). Five shared cards (the <strong>community cards</strong>) are dealt face-up on the table — three at once (the <strong>flop</strong>), then one more (the <strong>turn</strong>), then one more (the <strong>river</strong>). You make the best five-card hand from any combination of your two cards and the five on the table. Between each deal, there's a round of betting where you can <strong>fold</strong> (give up), <strong>check</strong> (pass without betting), <strong>call</strong> (match the current bet), or <strong>raise</strong> (increase the bet). Go <strong>all-in</strong> to bet everything you have.</div>
-
-<div class="pln"><strong>Blinds</strong> are forced bets placed before any cards are dealt. The <strong>small blind</strong> (SB) sits left of the dealer, the <strong>big blind</strong> (BB) sits two left. They exist to create something worth fighting for. The big blind is also used as a unit — "I won 5 BB" means 5 times the big blind amount. <strong>BB/hr</strong> (big blinds per hour) is how poker players measure their win rate.</div>
-
-<div class="pln">The <strong>pot</strong> is all the money bet so far in the current hand. The winner takes the pot.</div>
-
-<div class="pln"><strong>Pre-flop</strong> means before any community cards are dealt — you've only seen your two hole cards.</div>
-
-<h3>Hand Rankings (Best to Worst)</h3>
-<div class="mb">1. <span class="pos">Royal Flush</span> — A K Q J 10 same suit (1 in 649,740)
-2. <span class="pos">Straight Flush</span> — Five consecutive, same suit (1 in 72,193)
-3. <span class="pos">Four of a Kind</span> — Four cards same rank (1 in 4,165)
-4. <span class="pos">Full House</span> — Three of a kind + pair (1 in 694)
-5. <span class="pos">Flush</span> — Five cards same suit (1 in 509)
-6. <span class="pos">Straight</span> — Five consecutive cards (1 in 255)
-7. Three of a Kind — Three same rank (1 in 47)
-8. Two Pair — Two different pairs (1 in 21)
-9. One Pair — One pair (1 in 2.4)
-10. <span class="neg">High Card</span> — Nothing (1 in 2)</div>
-
-<div class="pln">You'll make a pair or better about 50% of the time with five cards. But you'll make two pair or better only about 24% of the time. A flush? About 0.2% with five random cards. Don't chase flushes without pot odds (Module 2).</div>
-
-<h3>Suited vs Offsuit — Why It Matters</h3>
-<div class="mb"><strong>A♠K♠ (suited) vs A♣K♦ (offsuit):</strong>
-
-AKs wins ~67% vs a random hand
-AKo wins ~65% vs a random hand
-
-That 2% difference seems small. But over 10,000 hands, suited connectors make flushes and flush draws that offsuit hands simply cannot. <span class="pos">Suited adds approximately 3-4% equity</span> to any hand.</div>
-
-<div class="pln">A <strong>pocket pair</strong> means your two hole cards are the same rank — two kings, two sevens, etc. Also called "a pair in the hole."</div>
-
-<h3>The 13×13 Range Grid</h3>
-<p>Every possible starting hand fits on a 13×13 grid. Pairs run down the diagonal. Suited hands are above the diagonal. Offsuit hands are below. Learning to "see" this grid is essential.</p>
-
-<div class="mb"><strong>Reading the grid:</strong>
-• <span style="color:var(--blue)">Blue diagonal = pairs</span> (AA, KK, QQ...)
-• <span style="color:var(--green-bright)">Green above = suited</span> (AKs, AQs, KJs...)
-• <span style="color:var(--gold)">Gold below = offsuit</span> (AKo, AQo, KJo...)
-• Bordered = playable from any position (the tightest range)
-• Unbordered = fold from most positions</div>
-
-<h3>Starting Hand Tiers</h3>
-<div class="pln"><strong>Premium hands</strong> are the strongest starting cards — hands so strong you'll almost always raise with them regardless of position.</div>
-<div class="mb"><strong>Tier 1 — Premium (always raise):</strong>
-<span class="pos">AA, KK, QQ, JJ, AKs, AKo</span>
-About 3% of hands. Raise from any position, every time.
-
-<strong>Tier 2 — Strong (raise from most positions):</strong>
-<span class="pos">TT, 99, AQs, AQo, AJs, KQs</span>
-About 5% of hands. Raise from middle position onward.
-
-<strong>Tier 3 — Playable (raise from late position):</strong>
-88, 77, ATs, AJo, KJs, QJs, JTs, KQo
-About 7% of hands. Play from hijack, cutoff, button only.
-
-<strong>Tier 4 — Speculative (button/blinds only):</strong>
-66, 55, 44, 33, 22, suited connectors (T9s-54s), suited Aces (A9s-A2s)
-About 8% of hands. Only with position and the right price.
-
-<strong>Everything else: FOLD.</strong></div>
-
-<div class="pln">Your <strong>kicker</strong> is your unpaired side card that breaks ties. If you and your opponent both have a pair of aces, whoever has the higher kicker wins.</div>
-
-<div class="pt">The top 20% of hands win roughly 80% of the money at a full table. Playing outside that top 20% without a specific mathematical reason is donating chips.</div>
-
-<div class="pln">The hardest part isn't knowing WHAT to play — it's having the discipline to fold everything else. You'll be dealt rubbish 80% of the time. Folding is boring. Folding is profitable. Get comfortable with boredom.</div>
-</div>
-`;
-
-// SCENARIOS — 20 pre-flop decisions
-// Format: {hole, board, street, pot, bet, options, correct, why, plain, equity, potOddsNeeded, setup}
-
-SCENARIOS.p1 = [
-  {hole:[mk('A','♠'),mk('A','♥')],street:'preflop',pot:15,bet:0,options:['Fold','Call','Raise'],correct:'raise',setup:'You\'re dealt A♠A♥ in middle position. No one has raised yet.',why:'AA is the best starting hand in poker. You raise 100% of the time from every position. Limping (just calling) wastes the value of the best hand dealt.',plain:'You have pocket Aces — the absolute best hand. Raise to build the pot and thin the field. Never just call with Aces.'},
-
-  {hole:[mk('7','♦'),mk('2','♣')],street:'preflop',pot:15,bet:10,options:['Fold','Call','Raise'],correct:'fold',setup:'You\'re dealt 7♦2♣ under the gun. Someone has raised to 10.',why:'72o is the worst hand in poker. No straight potential, no flush potential, two low unconnected cards. Fold 100% of the time from every position.',plain:'This is the worst possible hand. Fold immediately. No question.'},
-
-  {hole:[mk('A','♠'),mk('K','♠')],street:'preflop',pot:15,bet:10,options:['Fold','Call','Raise'],correct:'raise',setup:'You hold A♠K♠ on the button. One player has raised to 10.',why:'AKs is a premium hand — the best non-pair starting hand. It has ~67% equity vs a random hand and ~46% vs a typical raising range. 3-bet (re-raise) for value.',plain:'Ace-King suited is a monster. Re-raise to build the pot and take control.'},
-
-  {hole:[mk('J','♥'),mk('10','♥')],street:'preflop',pot:15,bet:0,options:['Fold','Call','Raise'],correct:'raise',setup:'You have J♥10♥ on the cutoff (one before the button). Everyone has folded to you.',why:'JTs is a strong suited connector in late position. With everyone folding to you, raise to steal the blinds or play in position if called.',plain:'Jack-Ten suited is a great hand when you have position. Raise — you might win the blinds outright, and if called, you have a hand that makes lots of straights and flushes.'},
-
-  {hole:[mk('K','♦'),mk('9','♣')],street:'preflop',pot:15,bet:10,options:['Fold','Call','Raise'],correct:'fold',setup:'K♦9♣ in early position. A tight player has raised.',why:'K9o is a trap hand. It looks decent but plays poorly against a raising range. The K is often dominated by AK, KQ, KJ. Fold.',plain:'King-Nine offsuit looks tempting but it\'s a losing hand against a raise. Your King is usually outmatched. Fold and wait for something better.'},
-
-  {hole:[mk('Q','♠'),mk('Q','♥')],street:'preflop',pot:15,bet:10,options:['Fold','Call','Raise'],correct:'raise',setup:'You hold Q♠Q♥ in the hijack. A loose player has raised to 10.',why:'QQ is a premium hand — the third-best starting hand. 3-bet for value. Against a loose raiser, QQ has ~57% equity vs their range.',plain:'Pocket Queens are strong. Re-raise. You\'re ahead of almost everything a loose player raises with.'},
-
-  {hole:[mk('A','♣'),mk('5','♣')],street:'preflop',pot:15,bet:0,options:['Fold','Call','Raise'],correct:'raise',setup:'A♣5♣ on the button. Folded to you.',why:'A5s on the button with folds to you — raise. The Ace gives you high card strength, the suited 5 gives flush potential, and you have position.',plain:'Suited Ace on the button with everyone folding? Raise to steal the blinds. If called, you can make the nut flush.'},
-
-  {hole:[mk('8','♠'),mk('8','♦')],street:'preflop',pot:15,bet:30,options:['Fold','Call','Raise'],correct:'fold',setup:'8♠8♦ under the gun. A tight player has raised to 10 and another tight player has re-raised to 30.',why:'88 is a decent pair but against TWO raises from tight players, you\'re likely against QQ+ and AK. Your equity is only about 18% against that range. Fold and save your money.',plain:'Pocket 8s are fine normally, but two tight players raising and re-raising screams big hands. You\'re probably crushed. Fold.'},
-
-  {hole:[mk('A','♥'),mk('J','♥')],street:'preflop',pot:15,bet:10,options:['Fold','Call','Raise'],correct:'raise',setup:'A♥J♥ in the cutoff. One player has raised to 10.',why:'AJs is a strong hand in position. You have nut flush potential, top pair potential, and position. 3-bet or call are both reasonable; 3-bet is slightly better for value and initiative.',plain:'Ace-Jack suited with position is strong. Re-raise to take control of the hand.'},
-
-  {hole:[mk('9','♠'),mk('8','♠')],street:'preflop',pot:15,bet:0,options:['Fold','Call','Raise'],correct:'raise',setup:'9♠8♠ on the button. Two limpers.',why:'98s on the button with limpers — raise. Suited connectors play well in position, and your raise may thin the field or win it outright. Limping behind gives up initiative.',plain:'Suited connectors with position are gold. Raise to take control. If you hit a straight or flush draw, you\'ll have position to play it perfectly.'},
-
-  {hole:[mk('K','♠'),mk('Q','♠')],street:'preflop',pot:15,bet:10,options:['Fold','Call','Raise'],correct:'raise',setup:'K♠Q♠ in the hijack. A player has raised to 10.',why:'KQs has strong equity (~48%) against a typical opening range. In position, this is a 3-bet for value. You can make top pair, straights, and flushes.',plain:'King-Queen suited is a premium hand. Re-raise and play aggressively.'},
-
-  {hole:[mk('10','♦'),mk('3','♥')],street:'preflop',pot:15,bet:0,options:['Fold','Call','Raise'],correct:'fold',setup:'T♦3♥ in early position. No one has acted.',why:'T3o is unplayable from any position. Unconnected, unsuited, low card drags down the high card. Fold.',plain:'Ten-Three offsuit has no redeeming features. Fold without a second thought.'},
-
-  {hole:[mk('A','♦'),mk('K','♦')],street:'preflop',pot:15,bet:30,options:['Fold','Call','Raise'],correct:'raise',setup:'A♦K♦ in the big blind. A player raised to 10, another re-raised to 30.',why:'AKs is a premium hand even against 3-bet ranges. You have ~40% equity against QQ and ~46% against JJ. 4-bet (re-re-raise) or call are both correct; 4-betting is higher EV.',plain:'Ace-King suited stands up even against strong re-raises. Go to war with this hand.'},
-
-  {hole:[mk('6','♠'),mk('6','♣')],street:'preflop',pot:15,bet:10,options:['Fold','Call','Raise'],correct:'call',setup:'6♠6♣ on the button. One player raised to 10. The pot is 25 (including blinds).',why:'Small pairs are "set mining" hands. You call hoping to hit a set (three of a kind) on the flop — which happens about 12% of the time. You need implied odds of roughly 8:1 to profit. If the raiser has a deep stack (80+ big blinds), calling is profitable.',plain:'Small pairs are about one thing: hitting three-of-a-kind on the flop. That happens about 1 in 8 times. If you can win a big pot when you hit, calling is worth it. If stacks are short, fold.'},
-
-  {hole:[mk('J','♣'),mk('8','♦')],street:'preflop',pot:15,bet:10,options:['Fold','Call','Raise'],correct:'fold',setup:'J♣8♦ under the gun. A player has raised.',why:'J8o is a weak hand. Unconnected enough to miss most straights, offsuit so no flush potential, and easily dominated by AJ, KJ, QJ. Fold.',plain:'Jack-Eight offsuit is a losing hand against a raise. You\'ll be outmatched too often. Fold.'},
-
-  {hole:[mk('5','♥'),mk('4','♥')],street:'preflop',pot:15,bet:10,options:['Fold','Call','Raise'],correct:'fold',setup:'5♥4♥ in middle position. A tight player raised.',why:'54s is a speculative hand that needs specific conditions: deep stacks, multiway pot, position. Against a single tight raiser from middle position, you have none of these. Fold.',plain:'Small suited connectors can be great in the right spot — this isn\'t it. No position, one raiser, probably against big cards. Fold.'},
-
-  {hole:[mk('A','♣'),mk('A','♦')],street:'preflop',pot:15,bet:30,options:['Fold','Call','Raise'],correct:'raise',setup:'A♣A♦ in the small blind. A player raised to 10, another re-raised to 30.',why:'AA is always a raise. Against a raise and a re-raise, you\'re almost certainly ahead. 4-bet and try to get all the money in pre-flop. AA has ~82% equity against any single hand.',plain:'You have the nuts pre-flop. Raise as much as you can. You want all the money in the middle.'},
-
-  {hole:[mk('K','♥'),mk('J','♦')],street:'preflop',pot:15,bet:0,options:['Fold','Call','Raise'],correct:'raise',setup:'K♥J♦ on the cutoff. Folded to you.',why:'KJo on the cutoff with folds to you is a clear raise. You have position, a decent hand, and only the button and blinds left to act.',plain:'King-Jack with position and folds to you — raise. You might take the blinds, and if called you have a reasonable hand to continue.'},
-
-  {hole:[mk('10','♠'),mk('10','♥')],street:'preflop',pot:15,bet:10,options:['Fold','Call','Raise'],correct:'raise',setup:'T♠T♥ in middle position. A player raised to 10.',why:'TT is a strong hand — the 5th best starting hand. Against a single raise, you should 3-bet. You\'re ahead of most of their range (AJs, ATs, 99, 88, KQs etc.) and only behind AA, KK, QQ, JJ, AKs.',plain:'Pocket Tens are strong. Re-raise. You\'re ahead of most hands that would raise.'},
-
-  {hole:[mk('Q','♣'),mk('7','♠')],street:'preflop',pot:15,bet:10,options:['Fold','Call','Raise'],correct:'fold',setup:'Q♣7♠ in the big blind. A player raised to 10 from early position.',why:'Q7o vs an early position raise is a clear fold. Even though you\'re getting a discount in the big blind, Q7o has terrible equity against an EP range (maybe 32%). The pot odds are ~3:1 requiring 25% equity — close, but Q7o plays so badly post-flop that it\'s not worth it.',plain:'Queen-Seven offsuit is junk against an early position raiser. Their range is strong, your hand is weak. Fold and save your blind.'},
-];
 
 // ═══ CHUNK 04 ═══
 TUTORIALS.p3 = `
@@ -5372,7 +5251,7 @@ document.querySelectorAll('.mq[data-count]').forEach(function(el){el.textContent
 //  MODULE LOADER
 // ════════════════════════════════════════
 let curMod,scIdx,optP,totD,strk,scList;
-const MOD_NAMES={p1:'1: Hand Rankings',p3:'3: Position & Pre-flop',p4:'4: Post-flop Fundamentals',p5:'5: Equity vs Range',p6:'6: Implied Odds',p7:'7: Bet Sizing',p8:'8: Opponent Profiling',p9:'9: GTO Fundamentals',p10:'10: Tournaments & ICM',p11:'11: Combinatorics',p12:'12: Short Stack Maths',p13:'13: Deal Mathematics',p14:'14: Chip Leader & Bubble',p15:'15: Bluffing Frequency',p16:'16: Bet Sizing (Adv)',p17:'17: Exploitative Maths',p18:'18: Bankroll & Kelly',p19:'19: Variance & Downswings',p20:'20: Tilt & Discipline',p21:'21: Bluffing in Practice'};
+const MOD_NAMES={p3:'3: Position & Pre-flop',p4:'4: Post-flop Fundamentals',p5:'5: Equity vs Range',p6:'6: Implied Odds',p7:'7: Bet Sizing',p8:'8: Opponent Profiling',p9:'9: GTO Fundamentals',p10:'10: Tournaments & ICM',p11:'11: Combinatorics',p12:'12: Short Stack Maths',p13:'13: Deal Mathematics',p14:'14: Chip Leader & Bubble',p15:'15: Bluffing Frequency',p16:'16: Bet Sizing (Adv)',p17:'17: Exploitative Maths',p18:'18: Bankroll & Kelly',p19:'19: Variance & Downswings',p20:'20: Tilt & Discipline',p21:'21: Bluffing in Practice'};
 
 function loadMod(id){
   if(window.mwAuth&&!mwAuth.canOpen('poker',parseInt(String(id).replace(/\D/g,''),10)))return;
