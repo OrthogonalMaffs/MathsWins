@@ -51,8 +51,20 @@
 
   // --- Numbers ---------------------------------------------------------------
   function grouped(n) { return String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-  function whole(n) { return (n < 0 ? '−' : '') + grouped(n); }
-  function signed(n) { return (Math.round(n) < 0 ? '−' : '+') + grouped(n); }
+  function whole(n) { return (n < 0 ? '\u2212' : '') + grouped(n); }
+  function signed(n) { return (Math.round(n) < 0 ? '\u2212' : '+') + grouped(n); }
+  // A number to a given number of decimal places, thousands grouped: 1234.5 -> "1,234.50".
+  function fixed(n, dp) {
+    var p = Math.abs(n).toFixed(dp).split('.');
+    return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (p[1] ? '.' + p[1] : '');
+  }
+  function places(unit) { return unit >= 1 ? 0 : unit >= 0.1 ? 1 : 2; }
+  // Chips in the step a sum is shown in, with a sign: +221, \u22120.50.
+  function chips(n, unit) { var dp = places(unit); return (Number(n.toFixed(dp)) < 0 ? '\u2212' : '+') + fixed(n, dp); }
+  // A number as the learner typed it: 10,000 or 0.5.
+  function asTyped(n) { return fixed(n, n === Math.round(n) ? 0 : Math.min(2, (String(n).split('.')[1] || '').length)); }
+  // The equity is simulated: about 0.3 of a percentage point either way.
+  var MARGIN = 0.003;
   function pct(x) { return (x * 100).toFixed(1) + '%'; }
   function wholePounds(n) { return (Math.round(n) < 0 ? '\u2212' : '') + '\u00a3' + grouped(n); }
   function pounds(n) {
@@ -206,44 +218,49 @@
         var eqLine = 'Equity:  ' + pct(eq) + ' (' + grouped(SIMS) + ' deals)';
         if (seat === 'shove') {
           var foldRate = (all - opp.length) / all;
-          var res = P.shove({ stack: st, sb: s, bb: b, foldRate: foldRate, equity: eq }), w = res.shown;
+          var res = P.shove({ stack: st, sb: s, bb: b, foldRate: foldRate, equity: eq }), w = res.shown, u = w.unit;
+          // Too close to call when the simulation's margin could change the answer.
+          var close = Math.abs(res.ev - res.fold) < (1 - foldRate) * (st + st) * MARGIN;
           var need = res.breakEven === 0
-            ? 'it beats folding even if they never fold: being called is worth ' + signed(w.called) + ', more than folding.'
+            ? 'it beats folding even if they never fold: being called is worth ' + chips(w.called, u) + ', more than folding.'
             : 'the shove needs them to fold at least ' + pct(res.breakEven) + '.';
           show(out, [
             mathsBox([
               'Callers:  ' + grouped(opp.length) + ' of ' + grouped(all),
               'Fold rate:  ' + grouped(all - opp.length) + ' ÷ ' + grouped(all) + ' = ' + pct(foldRate),
               eqLine,
-              'Called:  ' + pct(eq) + ' × ' + grouped(st + st),
-              '  − ' + grouped(st) + ' = ' + signed(w.called),
-              'Folds:  ' + grouped(all - opp.length) + ' ÷ ' + grouped(all) + ' × ' + signed(b),
-              '  = ' + signed(w.foldPart),
-              'Calls:  ' + grouped(opp.length) + ' ÷ ' + grouped(all) + ' × ' + signed(w.called),
-              '  = ' + signed(w.callPart),
-              'Shove:  ' + signed(w.foldPart) + ' + (' + signed(w.callPart) + ')',
-              '  = ' + signed(w.ev),
-              'Fold:  ' + signed(res.fold),
+              'Called:  ' + pct(eq) + ' × ' + asTyped(st + st),
+              '  − ' + asTyped(st) + ' = ' + chips(w.called, u),
+              'Folds:  ' + grouped(all - opp.length) + ' ÷ ' + grouped(all) + ' × ' + chips(b, u),
+              '  = ' + chips(w.foldPart, u),
+              'Calls:  ' + grouped(opp.length) + ' ÷ ' + grouped(all) + ' × ' + chips(w.called, u),
+              '  = ' + chips(w.callPart, u),
+              'Shove:  ' + chips(w.foldPart, u) + ' + (' + chips(w.callPart, u) + ')',
+              '  = ' + chips(w.ev, u),
+              'Fold:  ' + chips(w.fold, u),
               'Break-even fold rate:  ' + (res.breakEven === 0 ? 'any' : pct(res.breakEven))
             ]),
-            plain((w.better ? 'Shove. ' : 'Fold. ') + 'Against these calling hands a shove is worth about ' + signed(w.ev) + ' chips a time, and folding ' + signed(res.fold) + '. ' +
+            plain((close ? 'Too close to call. ' : res.better ? 'Shove. ' : 'Fold. ') +
+              'Against these calling hands a shove is worth about ' + chips(w.ev, u) + ' a time, and folding ' + chips(w.fold, u) + '. ' +
               'The big blind folds ' + pct(foldRate) + ' of the time; ' + need +
-              ' The equity is simulated, so it can be out by about 0.3 of a percentage point.')
+              ' The equity is simulated, so it can be out by about 0.3 of a percentage point' +
+              (close ? ', and here that is enough to change the answer.' : '.'))
           ]);
         } else {
-          var c = P.callShove({ stack: st, bb: b, equity: eq });
+          var c = P.callShove({ stack: st, bb: b, equity: eq }), cu = P.chipUnit(s);
+          var near = Math.abs(eq - c.need) < MARGIN;
           show(out, [
             mathsBox([
               'Their hands:  ' + grouped(opp.length) + ' combinations',
-              'To call:  ' + grouped(st) + ' − ' + grouped(b) + ' = ' + grouped(c.toCall),
-              'Need:  ' + grouped(c.toCall) + ' ÷ ' + grouped(c.pot) + ' = ' + pct(c.need),
+              'To call:  ' + asTyped(st) + ' − ' + asTyped(b) + ' = ' + asTyped(c.toCall),
+              'Need:  ' + asTyped(c.toCall) + ' ÷ ' + asTyped(c.pot) + ' = ' + pct(c.need),
               eqLine,
-              'Call:  ' + pct(eq) + ' × ' + grouped(c.pot),
-              '  − ' + grouped(c.toCall) + ' = ' + signed(c.ev)
+              'Call:  ' + pct(eq) + ' × ' + asTyped(c.pot),
+              '  − ' + asTyped(c.toCall) + ' = ' + chips(c.ev, cu)
             ]),
-            plain((c.better ? 'Call. ' : 'Fold. ') + 'Your hand wins ' + pct(eq) + ' of the pot against these shoves, and the call needs ' + pct(c.need) + '. ' +
-              'Calling is worth about ' + signed(c.ev) + ' chips a time; folding loses nothing more than the blind you\'ve posted.' +
-              (Math.abs(eq - c.need) < 0.005 ? ' It\'s close enough that the simulation\'s margin, about 0.3 of a percentage point, could change the answer.' : ''))
+            plain((near ? 'Too close to call. ' : c.better ? 'Call. ' : 'Fold. ') + 'Your hand wins ' + pct(eq) + ' of the pot against these shoves, and the call needs ' + pct(c.need) + '. ' +
+              'Calling is worth about ' + chips(c.ev, cu) + ' a time; folding loses nothing more than the blind you\'ve posted.' +
+              (near ? ' The simulation can be out by about 0.3 of a percentage point, enough to change the answer here.' : ''))
           ]);
         }
       });

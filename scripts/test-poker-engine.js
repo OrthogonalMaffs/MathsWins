@@ -134,16 +134,22 @@ check(Math.round(s72.ev) === -325 && s72.better, 'Module 12: shoving 7-2 is wort
 // A hand that wins more when called than when they fold: any fold rate will do.
 var aa = P.shove({ stack: 10000, sb: 500, bb: 1000, foldRate: fold, equity: 0.85 });
 check(aa.breakEven === 0 && aa.better, 'aces shove at any fold rate: ' + aa.breakEven);
-// The working shown in whole chips adds up, over many inputs.
-var r2 = P.generator(11), sweepBad = 0;
-for (var t2 = 0; t2 < 2000; t2++) {
-  var o = { stack: 1000 + Math.floor(r2() * 50000), sb: 100 + Math.floor(r2() * 400), foldRate: r2(), equity: Math.round(r2() * 1000) / 1000 };
-  o.bb = o.sb * 2;
-  var sh = P.shove(o).shown;
-  if (sh.called !== Math.round(o.equity * 2 * o.stack - o.stack) || sh.foldPart !== Math.round(o.foldRate * o.bb) ||
-      sh.callPart !== Math.round((1 - o.foldRate) * sh.called) || sh.ev !== sh.foldPart + sh.callPart || Math.abs(sh.ev - P.shove(o).ev) > 1.5) sweepBad++;
-}
-check(sweepBad === 0, 'the shown shove working adds up in every case: ' + sweepBad + ' failed');
+// The working shown adds up at every blind size, from 0.5/1 (stacks in big
+// blinds) to 500/1,000, and the verdict always comes from the exact figures.
+var r2 = P.generator(11), sweepBad = [];
+[[0.5, 1], [1, 2], [5, 10], [25, 50], [500, 1000]].forEach(function (bl) {
+  for (var t2 = 0; t2 < 3000; t2++) {
+    var o = { sb: bl[0], bb: bl[1], stack: bl[1] * (1 + Math.floor(r2() * 40)), foldRate: r2(), equity: Math.round(r2() * 1000) / 1000 };
+    var res = P.shove(o), sh = res.shown, u = sh.unit, eq = function (x, y) { return Math.abs(x - y) < u / 1000; };
+    var ok = eq(sh.called, P.roundTo(o.equity * 2 * o.stack - o.stack, u)) && eq(sh.foldPart, P.roundTo(o.foldRate * o.bb, u)) &&
+      eq(sh.callPart, P.roundTo((1 - o.foldRate) * sh.called, u)) && eq(sh.ev, P.roundTo(sh.foldPart + sh.callPart, u)) &&
+      eq(sh.fold, -o.sb) && Math.abs(sh.ev - res.ev) <= 1.5 * u && res.better === (res.ev > -o.sb);
+    if (!ok) sweepBad.push(bl.join('/') + ' ' + JSON.stringify(o));
+  }
+});
+check(!sweepBad.length, 'the shown shove working adds up and the verdict is exact: ' + sweepBad.length + ' failed, e.g. ' + sweepBad[0]);
+check(P.shove({ stack: 10, sb: 0.5, bb: 1, foldRate: fold, equity: 0.393 }).shown.fold === -0.5, 'in big blinds, folding is -0.5');
+check(P.chipUnit(0.5) === 0.01 && P.chipUnit(25) === 0.1 && P.chipUnit(500) === 1, 'the step shown follows the blinds');
 var k4 = P.callShove({ stack: 10000, bb: 1000, equity: 0.524 });
 check(k4.need === 0.45 && Math.round(k4.ev) === 1480 && k4.better, 'Module 12: K-4 calls for +1,480');
 

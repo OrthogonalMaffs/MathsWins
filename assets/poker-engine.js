@@ -191,9 +191,15 @@
   // ---------------------------------------------------------------------------
   // Short stacks: small blind against big blind, no antes, chips only
   // ---------------------------------------------------------------------------
+  // The step a short-stack sum is shown in: whole chips for tournament-sized
+  // blinds, tenths or hundredths when the blinds are small (0.5 and 1 big blinds).
+  function chipUnit(sb) { return sb >= 100 ? 1 : sb >= 10 ? 0.1 : 0.01; }
+  function roundTo(x, unit) { return Math.round(x / unit) * unit; }
+
   // All amounts in chips; stack is the smaller of the two stacks before the blinds.
-  // `shown` is the same working in whole chips, each step from the one shown
-  // before it, so a learner adding up the lines on screen gets the total shown.
+  // The verdict (`better`) is from the exact figures. `shown` is the same working
+  // rounded to `unit`, each step from the one shown before it, so a learner adding
+  // up the lines on screen gets the total shown; it never decides anything.
   function shove(o) {
     var called = o.equity * (o.stack + o.stack) - o.stack;
     var ev = o.foldRate * o.bb + (1 - o.foldRate) * called;
@@ -201,10 +207,11 @@
     // The fold rate at which shoving and folding are worth the same. If being
     // called is worth at least as much as folding, any fold rate will do (0).
     var breakEven = called >= fold ? 0 : (fold - called) / (o.bb - called);
-    var c = Math.round(called), fp = Math.round(o.foldRate * o.bb), cp = Math.round((1 - o.foldRate) * c);
+    var unit = o.unit || chipUnit(o.sb);
+    var c = roundTo(called, unit), fp = roundTo(o.foldRate * o.bb, unit), cp = roundTo((1 - o.foldRate) * c, unit);
     return {
       called: called, ev: ev, fold: fold, breakEven: breakEven, better: ev > fold,
-      shown: { called: c, foldPart: fp, callPart: cp, ev: fp + cp, better: fp + cp > fold }
+      shown: { unit: unit, called: c, foldPart: fp, callPart: cp, ev: roundTo(fp + cp, unit), fold: roundTo(fold, unit) }
     };
   }
   function callShove(o) {
@@ -262,7 +269,7 @@
     evaluate: evaluate, category: category,
     range: range, kindName: kindName, combosOfKind: combosOfKind, combos: combos,
     generator: generator, equity: equity,
-    shove: shove, callShove: callShove,
+    shove: shove, callShove: callShove, chipUnit: chipUnit, roundTo: roundTo,
     chipChop: chipChop, floorChop: floorChop, icm: icm, roundToTotal: roundToTotal
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
