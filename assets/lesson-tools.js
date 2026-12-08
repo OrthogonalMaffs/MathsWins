@@ -85,12 +85,13 @@
       words: none ? 'neither makes nor loses money' : (x > 0 ? 'makes ' : 'loses ') + (tiny ? size : 'about ' + size) };
   }
   // "10,000" or "10000" -> 10000; NaN if it isn't a number. A comma is read only as a thousands comma.
-  function number(text) {
+  // `most` is the field's own ceiling (a win rate is not a million); without one, a million million.
+  function number(text, most) {
     var t = String(text).replace(/[\s\u00a3]/g, '');
     if (!/^(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$/.test(t)) return NaN;
     // Nothing a learner means is over a million million, or longer than 20 characters.
     var n = Number(t.replace(/,/g, ''));
-    return t.length <= 20 && n <= 1e12 ? n : NaN;
+    return t.length <= 20 && n <= (most || 1e12) ? n : NaN;
   }
   function choose2(n) { return n * (n - 1) / 2; }
 
@@ -217,8 +218,8 @@
       go.disabled = false;
       var h = readCards(mine.value, 2, 'your cards');
       if (h.error) return show(out, [problem(h.error)]);
-      var st = number(stack.value), s = number(sb.value), b = number(bb.value);
-      if (!(s > 0 && b > s && st >= b)) return show(out, [problem('The small blind must be more than 0, the big blind more than the small blind, and each stack at least the big blind.')]);
+      var st = number(stack.value, 1e9), s = number(sb.value, 1e9), b = number(bb.value, 1e9);
+      if (!(s > 0 && b > s && st >= b)) return show(out, [problem('The small blind must be more than 0, the big blind more than the small blind, and each stack at least the big blind and no more than 1,000,000,000.')]);
       var r = readRange(range.value, mode === 'shove' ? 'the calling hands' : 'the shoving hands');
       if (r.error) return show(out, [problem(r.error)]);
       var opp = P.combos(r.kinds, h.cards), all = choose2(50), seat = mode;
@@ -384,7 +385,7 @@
   // A plain amount (pounds, chips or big blinds): whole if it is, otherwise two decimals.
   function plainAmount(n) { return fixed(n, Math.abs(n - Math.round(n)) < 0.005 ? 0 : 2); }
   // An amount typed with at most two decimal places; NaN otherwise.
-  function amount(text) { var n = number(text); return /\.\d{3,}\s*$/.test(String(text)) ? NaN : n; }
+  function amount(text, most) { var n = number(text, most); return /\.\d{3,}\s*$/.test(String(text)) ? NaN : n; }
   function ordinal(n) { return PLACES[n - 1] || n + 'th'; }
 
   // --- Module 14: bubble factor ------------------------------------------------
@@ -455,10 +456,10 @@
     ui.appendChild(form); ui.appendChild(out);
 
     function run() {
-      var p = amount(pot.value), b = amount(bet.value);
-      if (!(p > 0 && b > 0)) return show(out, [problem('The pot and the bet must each be an amount above 0, with no more than two decimal places.')]);
-      var hasValue = value.value.trim() !== '', v = hasValue ? number(value.value) : 0;
-      if (hasValue && !(v >= 0 && v === Math.round(v))) return show(out, [problem('Value combinations must be a whole number, or left empty.')]);
+      var p = amount(pot.value, 1e9), b = amount(bet.value, 1e9);
+      if (!(p > 0 && b > 0)) return show(out, [problem('The pot and the bet must each be an amount above 0 and no more than 1,000,000,000, with no more than two decimal places.')]);
+      var hasValue = value.value.trim() !== '', v = hasValue ? number(value.value, 1e6) : 0;
+      if (hasValue && !(v >= 0 && v === Math.round(v))) return show(out, [problem('Value combinations must be a whole number of no more than 1,000,000, or left empty.')]);
       var hasFold = folds.value.trim() !== '', f = hasFold ? amount(folds.value.replace('%', '')) : 0;
       if (hasFold && !(f >= 0 && f <= 100)) return show(out, [problem('How often they fold must be a percentage from 0 to 100 with no more than two decimal places, or left empty.')]);
       var r = P.bet(p, b), m = function (x) { return '£' + plainAmount(x); };
@@ -499,15 +500,15 @@
     ui.appendChild(form); ui.appendChild(out);
 
     function run() {
-      var p = amount(pot.value), s = amount(stack.value), n = Number(streets.value);
-      if (!(p > 0 && s > 0)) return show(out, [problem('The pot and the stack must each be an amount above 0, with no more than two decimal places.')]);
+      var p = amount(pot.value, 1e9), s = amount(stack.value, 1e9), n = Number(streets.value);
+      if (!(p > 0 && s > 0)) return show(out, [problem('The pot and the stack must each be an amount above 0 and no more than 1,000,000,000, with no more than two decimal places.')]);
       var g = P.geometric(p, s, n), a = plainAmount;
       // Bets to the penny that still add up to the stack; each pot follows from the bets shown.
       var bets = P.roundToTotal(g.streets.map(function (x) { return x.bet; }), s, 0.01), running = p;
       if (bets.some(function (b) { return !(b > 0); })) return show(out, [problem('These amounts are too small to split into bets to the nearest 0.01. Use a bigger unit, such as chips in place of big blinds.')]);
       // The fraction exactly as the engine shows it (it follows from the multiplier shown), thousands grouped.
       var share = fixed(Number(g.shown.fraction.slice(0, -1)), 1) + '%';
-      var growth = fixed(Number(g.shown.growth), g.shown.growth.split('.')[1].length);
+      var growth = groupedText(g.shown.growth);
       var lines = sumLines('Final pot:', a(p) + ' + ' + a(s) + ' + ' + a(s), a(p + s + s))
         .concat(sumLines('Growth:', a(p + s + s) + ' ÷ ' + a(p), fixed((p + s + s) / p, 2) + ' times'))
         .concat(['Each street multiplies the pot', '  by ' + growth, 'Fraction:  (' + growth + ' \u2212 1) \u00f7 2', '  = ' + share + ' of the pot']);
@@ -529,8 +530,8 @@
   // A whole percentage from 0 to 100, typed as "30" or "30%"; NaN otherwise.
   function wholePercent(text) { var t = String(text).trim().replace(/%$/, '').trim(); return /^\d{1,3}$/.test(t) && Number(t) <= 100 ? Number(t) : NaN; }
   // An amount that may be negative, with at most two decimal places; NaN otherwise.
-  function signedAmount(text) {
-    var t = String(text).trim(), neg = /^[-−]/.test(t), n = amount(t.replace(/^[-−+]/, ''));
+  function signedAmount(text, most) {
+    var t = String(text).trim(), neg = /^[-−]/.test(t), n = amount(t.replace(/^[-−+]/, ''), most);
     return neg ? -n : n;
   }
   // A figure with a sign: +500, -0.68 shown as "−0.68".
@@ -541,10 +542,11 @@
   // 26.6%, 0.04%, "less than 0.01%", 99.96%, "more than 99.99%".
   function share(x) {
     // A chance read off the normal curve is never exactly nought or certain.
-    if (x > 0.99) { var rest = x < 1 ? chance(1 - x) : 'less than 0.01%'; return rest === 'less than 0.01%' ? 'more than 99.99%' : fixed(100 - Number(rest.slice(0, -1)), rest.split('.')[1].length - 1) + '%'; }
+    if (x > 0.99) { var rest = x < 1 ? chance(1 - x) : 'less than 0.01%'; return rest === 'less than 0.01%' ? 'more than 99.99%' : fixed(100 - Number(rest.slice(0, -1)), placesOf(rest.slice(0, -1))) + '%'; }
     return x > 0 ? chance(x) : 'less than 0.01%';
   }
   // A figure already written out as text ("-1234.5"), with its thousands grouped; and with a sign.
+  function placesOf(t) { return (String(t).split('.')[1] || '').length; }
   function groupedText(t) { var p = t.replace('-', '').split('.'); return (t.charAt(0) === '-' && Number(t) !== 0 ? '−' : '') + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (p[1] ? '.' + p[1] : ''); }
   function signedText(t) { var g = groupedText(t); return g.charAt(0) === '−' ? g : '+' + g; }
   // A small chance, so that it never shows as nought: 21.0%, 0.04%, "less than 0.01%".
@@ -570,8 +572,8 @@
     function run() {
       var s = wholePercent(strong.value), bs = wholePercent(betStrong.value), bw = wholePercent(betWeak.value);
       if (isNaN(s) || isNaN(bs) || isNaN(bw)) return show(out, [problem('Each of the three percentages must be a whole number from 0 to 100.')]);
-      var p = amount(pot.value), b = amount(bet.value);
-      if (!(p > 0 && b > 0)) return show(out, [problem('The pot and the bet must each be an amount above 0, with no more than two decimal places.')]);
+      var p = amount(pot.value, 1e9), b = amount(bet.value, 1e9);
+      if (!(p > 0 && b > 0)) return show(out, [problem('The pot and the bet must each be an amount above 0 and no more than 1,000,000,000, with no more than two decimal places.')]);
       var c = P.betCount(COUNTED, s / 100, bs / 100, bw / 100), n = function (x) { return grouped(Math.round(x)); }, m = function (x) { return '£' + plainAmount(x); };
       var counts = mathsBox([
         'In ' + grouped(COUNTED) + ' hands:',
@@ -610,10 +612,10 @@
     ui.appendChild(form); ui.appendChild(out);
 
     function run() {
-      var w = signedAmount(wr.value), s = amount(sd.value), n = amount(buyIns.value), per = number(size.value);
-      if (isNaN(w)) return show(out, [problem('The win rate must be a number with no more than two decimal places, such as 5 or 2.5.')]);
-      if (!(s > 0)) return show(out, [problem('The standard deviation must be a number above 0, such as 80.')]);
-      if (!(n > 0) || !(per > 0 && per === Math.round(per))) return show(out, [problem('The bankroll must be above 0 buy-ins, and a buy-in a whole number of big blinds.')]);
+      var w = signedAmount(wr.value, 1e5), s = amount(sd.value, 1e5), n = amount(buyIns.value, 1e6), per = number(size.value, 1e6);
+      if (isNaN(w)) return show(out, [problem('The win rate must be a number between −100,000 and 100,000 with no more than two decimal places, such as 5 or 2.5.')]);
+      if (!(s > 0)) return show(out, [problem('The standard deviation must be a number above 0 and no more than 100,000, with no more than two decimal places, such as 80.')]);
+      if (!(n > 0) || !(per > 0 && per === Math.round(per))) return show(out, [problem('The bankroll must be above 0 and no more than 1,000,000 buy-ins, and a buy-in a whole number of big blinds, no more than 1,000,000.')]);
       var roll = n * per, sq = s * s;
       var first = sumLines('Bankroll:', tidy(n, 2) + ' × ' + grouped(per), tidy(roll, 2) + ' big blinds')
         .concat(sumLines('Swing squared:', tidy(s, 2) + ' × ' + tidy(s, 2), tidy(sq, 4)));
@@ -622,9 +624,9 @@
       // The power, with enough decimal places that e to minus the figure shown gives the risk shown.
       var powerShown = P.shownSoThat(power, 2, function (x) { return chance(Math.exp(-x)) === chance(risk); });
       var kelly = P.kellyBankroll(w, s) / per, half = fixed(kelly * 2, 1);
-      var kellyShown = P.shownSoThat(kelly, 1, function (x) { return fixed(x * 2, 1) === half; }), kellyText = fixed(Number(kellyShown), kellyShown.split('.')[1].length), kellyAsShown = Number(kellyShown);
+      var kellyShown = P.shownSoThat(kelly, 1, function (x) { return fixed(x * 2, 1) === half; }), kellyText = groupedText(kellyShown), kellyAsShown = Number(kellyShown);
       show(out, [
-        mathsBox(first.concat(['Power:  2 × win rate × bankroll', '  ÷ swing squared = ' + fixed(Number(powerShown), powerShown.split('.')[1].length), 'Risk of ruin:  e to the power −' + powerShown, '  = ' + chance(risk)])),
+        mathsBox(first.concat(['Power:  2 × win rate × bankroll', '  ÷ swing squared = ' + groupedText(powerShown), 'Risk of ruin:  e to the power ' + (Number(powerShown) === 0 ? '' : '−') + groupedText(powerShown), '  = ' + chance(risk)])),
         mathsBox(['Kelly bankroll:  swing squared', '  ÷ win rate, in buy-ins = ' + kellyText, 'Half Kelly:  2 × ' + kellyText + ' = ' + half, 'For a 5% risk:  ' + fixed(P.bankrollFor(w, s, 0.05) / per, 1) + ' buy-ins', 'For a 1% risk:  ' + fixed(P.bankrollFor(w, s, 0.01) / per, 1) + ' buy-ins']),
         plain('With ' + tidy(n, 2) + ' buy-in' + (n === 1 ? '' : 's') + ', the chance of losing the whole bankroll at some point is ' + chance(risk) + '. ' +
           (n < kellyAsShown ? 'That is less than the Kelly bankroll of ' + kellyText + ' buy-ins, so this game is too big for the bankroll.' :
@@ -651,23 +653,23 @@
     ui.appendChild(form); ui.appendChild(out);
 
     function run() {
-      var w = signedAmount(wr.value), s = amount(sd.value), n = number(hands.value);
-      if (isNaN(w)) return show(out, [problem('The true win rate must be a number with no more than two decimal places, such as 5 or −2.5.')]);
-      if (!(s > 0)) return show(out, [problem('The standard deviation must be a number above 0, such as 80.')]);
-      if (!(n >= 1 && n === Math.round(n))) return show(out, [problem('Hands played must be a whole number of at least 1.')]);
-      var hasSeen = seen.value.trim() !== '', o = hasSeen ? signedAmount(seen.value) : 0;
-      if (hasSeen && isNaN(o)) return show(out, [problem('The win rate seen must be a number with no more than two decimal places, or left empty.')]);
+      var w = signedAmount(wr.value, 1e5), s = amount(sd.value, 1e5), n = number(hands.value, 1e9);
+      if (isNaN(w)) return show(out, [problem('The true win rate must be a number between −100,000 and 100,000 with no more than two decimal places, such as 5 or −2.5.')]);
+      if (!(s > 0)) return show(out, [problem('The standard deviation must be a number above 0 and no more than 100,000, with no more than two decimal places, such as 80.')]);
+      if (!(n >= 1 && n === Math.round(n))) return show(out, [problem('Hands played must be a whole number of at least 1 and no more than 1,000,000,000.')]);
+      var hasSeen = seen.value.trim() !== '', o = hasSeen ? signedAmount(seen.value, 1e5) : 0;
+      if (hasSeen && isNaN(o)) return show(out, [problem('The win rate seen must be a number between −100,000 and 100,000 with no more than two decimal places, or left empty.')]);
       var r = P.resultsAfter(w, s, n);
       // Each figure is shown with enough decimal places that the next line follows
       // from it as shown: the chance from the ratio, the ratio from the average and the swing.
       var lossText = share(r.lossChance);
       var ratioShown = P.shownSoThat(r.ratio, 3, function (x) { return share(P.normalBelow(-x)) === lossText; });
-      var ratioPlaces = ratioShown.split('.')[1].length;
+      var ratioPlaces = placesOf(ratioShown);
       // The average is exact: a win rate to two places times hundreds of hands to two places.
       var average = Math.round(w * 100) * n / 10000, averageText = P.decimals(average, 4).replace(/\.?0+$/, '');
       var swingPlaces = Math.abs(r.swing) >= 100 ? 0 : 1;
       var swingShown = P.shownSoThat(r.swing, swingPlaces, function (x) { return P.decimals(Number(averageText) / x, ratioPlaces) === ratioShown; });
-      var avgOut = signedText(averageText), swingOut = groupedText(swingShown), ratioOut = Number(ratioShown) === 0 ? ratioShown.replace('-', '') : ratioShown.replace('-', '−');
+      var avgOut = signedText(averageText), swingOut = groupedText(swingShown), ratioOut = groupedText(ratioShown);
       var bbs = function (x) { return withSign(x, swingPlaces); };
       var nodes = [mathsBox(sumLines('Hundreds of hands (H):', grouped(n) + ' ÷ 100', tidy(r.hundreds, 2))
         .concat(['Average:  win rate × H', '  = ' + avgOut + ' big blinds', 'Swing:  SD × square root of H', '  = ' + swingOut + ' big blinds'])
@@ -678,7 +680,7 @@
         var margin = P.winRateMargin(s, n), low = withSign(o - margin, 1), high = withSign(o + margin, 1);
         // The margin, with enough decimal places that the range follows from the figure shown.
         var marginShown = P.shownSoThat(margin, 2, function (x) { return withSign(o - x, 1) === low && withSign(o + x, 1) === high; });
-        var mText = fixed(Number(marginShown), marginShown.split('.')[1].length), oText = withSign(o, o === Math.round(o) ? 0 : 2);
+        var mText = groupedText(marginShown), oText = withSign(o, o === Math.round(o) ? 0 : 2);
         nodes.push(mathsBox(['Margin:  1.96 × SD ÷ square root of H', '  = ' + mText]
           .concat(sumLines('Low:', oText + ' − ' + mText, low)).concat(sumLines('High:', oText + ' + ' + mText, high))));
         text += ' Results of ' + oText + ' per 100 over these hands put the true win rate between ' + low + ' and ' + high + ', 95 times in 100' +

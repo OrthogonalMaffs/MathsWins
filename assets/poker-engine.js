@@ -200,6 +200,9 @@
   function nearest(x) { return (x < 0 ? -1 : 1) * Math.round(Math.abs(x) + 1e-6); }
   // x to `places` decimal places, as text: decimals(31.65, 1) is "31.7".
   function decimals(x, places) {
+    // Past a thousand million million million, toFixed turns to "1e+21": write the digits out instead.
+    if (!isFinite(x)) return String(x);   // nothing to round; callers never show it
+    if (Math.abs(x) >= 1e21) return (x < 0 ? '-' : '') + BigInt(Math.abs(x)).toString() + (places ? '.' + new Array(places + 1).join('0') : '');
     var scale = Math.pow(10, places), n = nearest(x * scale) / scale;
     return (n === 0 ? 0 : n).toFixed(places);
   }

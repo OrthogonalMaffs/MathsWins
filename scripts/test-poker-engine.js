@@ -193,6 +193,9 @@ for (var gp2 = 1; gp2 <= 100; gp2++) for (var gs2 = 1; gs2 <= 150; gs2++) for (v
 });
 check(P.decimals(31.65, 1) === '31.7' && P.decimals(194.95, 1) === '195.0' && P.decimals(1.25, 1) === '1.3' && P.decimals(0.125, 2) === '0.13', 'halves round up, as a person rounds');
 check(P.decimals(-0.04, 1) === '0.0' && P.decimals(-2.25, 1) === '-2.3' && P.decimals(2.449999, 1) === '2.4' && P.decimals(1234.5, 0) === '1235', 'rounding: signs, near-halves and whole numbers');
+check(P.decimals(1e22, 1) === '10000000000000000000000.0' && P.decimals(-4e21, 0) === '-4000000000000000000000' && P.decimals(1e20, 2) === '100000000000000000000.00', 'huge figures are written out in digits, never as 1e+22');
+check(P.shownSoThat(1e22, 1, function () { return true; }) === '10000000000000000000000.0', 'a huge figure can still be shown');
+check(P.decimals(Infinity, 2) === 'Infinity' && P.decimals(NaN, 1) === 'NaN' && P.shownSoThat(0.001, 1, function (x) { return P.decimals(1000 / x, 0) === '1000000'; }) === '0.001', 'a figure with no value does not stop the search for enough decimal places');
 check(P.roundTo(-530.5, 1) === -531 && P.roundTo(0.125, 0.01).toFixed(2) === '0.13', 'roundTo rounds halves away from zero');
 check(!shownBad.length, 'sizing: the shown fraction follows from the shown multiplier: ' + shownBad.length + ' failed, e.g. ' + shownBad[0]);
 check(P.geometric(20, 60, 3).shown.fraction === '45.6%', 'pot 20, stack 60, three streets: 45.6%, shown multiplier ' + P.geometric(20, 60, 3).shown.growth);
