@@ -17,6 +17,8 @@
  *   7. a practice question has no explanation, or an answer that is neither a
  *      value in the content file nor one of its options; or the page shows or
  *      records a different answer from the one worked out again here;
+ *   7b. a sum written out in a practice explanation or a Your-turn answer does
+ *      not give the answer it states;
  *   8. a tool on the page differs from its content file: missing, out of place,
  *      outside .paid, unknown to /assets/lesson-tools.js, or without its scripts;
  * and, once, if the shared layer itself drifts: a box type without a colour in
@@ -230,6 +232,7 @@ var SHOW = {
   pct1: function (v) { return (Math.round(v * 1000) / 10).toFixed(1) + '%'; },
   dec1: function (v) { return (Math.round(v * 10) / 10).toFixed(1); },
   dec2: function (v) { return (Math.round(v * 100) / 100).toFixed(2); },
+  signed2: function (v) { var n = Math.round(Math.abs(v) * 100) / 100; return (v < 0 && n !== 0 ? '−' : '+') + money(n, 2).slice(1); },
   signed1: function (v) { var n = Math.round(Math.abs(v) * 10) / 10; return (v < 0 && n !== 0 ? '−' : '+') + money(n, 1).slice(1); },
   countRound: function (v) { return money(Math.round(v), 0).slice(1); },
   dec3: function (v) { return (Math.round(v * 1000) / 1000).toFixed(3); },
@@ -575,6 +578,29 @@ function toolProblems(lesson, html) {
   return out;
 }
 
+// Sums written out in prose must reproduce their answers too: the explanation of
+// a practice question and the worked answer of a Your-turn question. Each
+// sentence or clause holding an "=" is read as a line of working, as shown.
+function proseWorkingProblems(lesson) {
+  var nums = recompute(lesson), texts = [], out = [], checked = 0;
+  (lesson.practice || []).forEach(function (p, i) { if (typeof p.explain === 'string') texts.push(['practice question ' + (i + 1), p.explain]); });
+  (function walk(x) {
+    if (Array.isArray(x)) return x.forEach(walk);
+    if (!x || typeof x !== 'object') return;
+    if (x.turn) x.turn.questions.forEach(function (q, i) { texts.push(['Your turn Q' + (i + 1), q.a]); });
+    Object.keys(x).forEach(function (k) { walk(x[k]); });
+  })(lesson.sections);
+  texts.forEach(function (t) {
+    show(t[1], nums).replace(/<[^>]+>/g, '').split(/(?<=[.;:])\s+|,\s+(?=[a-z])/).forEach(function (part) {
+      if (part.indexOf('=') === -1) return;
+      var r = workingProblems([part.replace(/[.;:]$/, '')]);
+      checked += r.checked;
+      r.problems.forEach(function (p) { out.push(t[0] + ': ' + p.replace('the box shows', 'the text says')); });
+    });
+  });
+  return { problems: out, checked: checked };
+}
+
 // Marking a practice answer (assets/practice-check.js).
 var marks = function (answer, right, wrong) {
   right.forEach(function (typed) { assert.strictEqual(check(typed, answer), true, '"' + typed + '" is right for ' + JSON.stringify(answer)); });
@@ -595,6 +621,7 @@ marks({ value: 0.285, format: 'pct1' }, ['28.5', '29'], ['28']);
 marks({ value: 2.905, format: 'dec1' }, ['2.9', '3', '2.91'], ['2.8', '2', '29']);
 marks({ value: 15.68, format: 'dec2' }, ['15.68', '15.7', '16'], ['15.6', '15']);
 marks({ value: -10.68, format: 'signed1' }, ['-10.7', '\u221210.7', '-11'], ['10.7', '-10.6']);
+marks({ value: -0.0837, format: 'signed2' }, ['-0.08', '\u22120.08', '-0.1'], ['0.08', '-0.09']);
 marks({ value: 614656, format: 'countRound' }, ['614656', '614,656'], ['614,000', '614657']);
 marks({ value: 0.488, format: 'dec3' }, ['0.488', '.488', '0.49'], ['48.8', '0.4']);
 marks({ value: 0, format: 'gbp' }, ['0', '£0', '-0', '0.00'], ['1', '-1']);
@@ -627,6 +654,10 @@ var fixture = builder.load(index.list().filter(function (e) { return e.course ==
   assert.ok(practiceProblems(lesson, html.replace('<p class="pq-answer"><strong>9<', '<p class="pq-answer"><strong>8<')).length >= 1, 'a wrong answer on the page is caught');
   assert.ok(practiceProblems(lesson, html.replace('data-format="int" data-answer="9"', 'data-format="int" data-answer="8"')).length >= 1, 'a wrong answer behind the page is caught');
   assert.ok(practiceProblems(withPractice(undefined), html).length >= 1, 'a practice set the content file does not have is caught');
+  // A sum in an explanation that does not give its answer.
+  var wrongSum = JSON.parse(JSON.stringify(GOOD)); wrongSum[0].explain = 'Nine outs: {{flushOuts}} + {{flushOuts}} = {{flushOuts}}.';
+  assert.strictEqual(proseWorkingProblems(withPractice(wrongSum)).problems.length, 1, 'a sum in an explanation that does not give its answer is caught');
+  assert.strictEqual(proseWorkingProblems(lesson).problems.length, 0, 'a good explanation passes');
   // A tool, built here and then broken.
   var withTool = function (t) { var l = JSON.parse(JSON.stringify(lesson)); l.tool = t; return l; };
   var tooled = withTool({ name: 'combos', intro: 'Count {{flushOuts}} things.' }), toolHtml = builder.render(tooled, entry, ctx);
@@ -669,6 +700,9 @@ lessons.forEach(function (entry) {
   lineLengthProblems(html).forEach(fail);
   practiceProblems(lesson, html).forEach(fail);
   practiceQuestions += (lesson.practice || []).length;
+  var prose = proseWorkingProblems(lesson);
+  prose.problems.forEach(fail);
+  workingChecked += prose.checked;
   toolProblems(lesson, html).forEach(fail);
   if (lesson.tool) toolsBuilt.push(lesson.tool.name);
   styleProblems(html, partials).forEach(fail);

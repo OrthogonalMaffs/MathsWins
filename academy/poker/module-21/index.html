@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bluffing in Practice: Poker School Module 21 | MathsWins</title>
+<meta name="description" content="Bluffing in practice: the semi-bluff worked out, why bluffs fail against several players, the price of calling an all-in bully, and Three Card Brag odds.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/poker/module-21/">
+<meta property="og:title" content="Bluffing in Practice: Poker School Module 21">
+<meta property="og:description" content="Bluffing in practice: the semi-bluff worked out, why bluffs fail against several players, the price of calling an all-in bully, and Three Card Brag odds.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/poker/module-21/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Bluffing in Practice","description":"Bluffing in practice: the semi-bluff worked out, why bluffs fail against several players, the price of calling an all-in bully, and Three Card Brag odds.","url":"https://mathswins.co.uk/academy/poker/module-21/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Poker School","url":"https://mathswins.co.uk/academy/poker/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/poker/21.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="poker" data-module="21">
+
+<div class="kicker"><a href="/academy/poker/">Poker School</a> · Module 21</div>
+<h1>Bluffing in Practice</h1>
+<p class="sub">Bluffs that can still win when called, why crowds kill bluffs, and how to stand up to the player who shoves every hand.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A cash game, 50 big blinds each. One player has gone all-in before the flop on almost every hand tonight, and everyone keeps folding to him.</p>
+<p>He does it again from the button. The small blind folds. You are in the big blind, with one big blind already posted.</p>
+<div class="felt">
+  <div class="row"><span class="pc-label">Your cards</span><span class="pc pc-lg pc-c">A<i>♣</i></span><span class="pc pc-lg pc-d">9<i>♦</i></span></div>
+  <div class="row"><span class="pc-label">The board</span></div>
+</div>
+<p>Ace-nine offsuit is not a hand you'd normally risk 50 big blinds with. Fold and wait for aces? Assume he is shoving the best 40% of his hands. (It's worked out in section 3.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A bluff is a bet priced like any other: add what you win when they fold to what you win or lose when they don't, and the same sum tells you when to call someone else's.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The semi-bluff</div>
+<div><b>2</b>More players, fewer folds</div>
+<div><b>3</b>The all-in bully</div>
+<div><b>4</b>Beyond poker: Three Card Brag</div>
+<div><b>5</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the value of a semi-bluff, and the fold rate it needs.</li>
+<li>Work out how the chance of a bluff working falls with each extra player.</li>
+<li>Work out the price of calling an all-in, and which hands meet it.</li>
+<li>Work out what an all-in bully makes against players who fold too much.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this lesson</h3>
+<p>This lesson is part of Poker School. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="poker.basic"></span></div><div class="range"><span data-tier-range="poker.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq00c7775lBbR9eHfcwg0o" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="poker.advanced"></span></div><div class="range"><span data-tier-range="poker.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228k0IJ01h7AT7eNcwg0q" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="poker.master"></span></div><div class="range"><span data-tier-range="poker.master"></span></div><a class="buy" href="https://buy.stripe.com/8x2cMYcrr3dt9J156Fcwg0r" target="_blank" rel="noopener">Get Master</a></div>
+<div class="tier" data-tier="pro"><div class="name">Pro</div><div class="price"><span data-price="poker.pro"></span></div><div class="range"><span data-tier-range="poker.pro"></span></div><a class="buy" href="https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p" target="_blank" rel="noopener">Get Pro</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/poker/">See everything in Poker School</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Module 15 gave the theory of how often to bluff. This is the practice: which bluffs to make, which to skip, and what to do when you are the one being bluffed.</div>
+
+<h2><span class="num">1</span>The semi-bluff</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Fold equity</dfn>: the share of the time your bet makes the other player fold.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Semi-bluff</dfn>: a bet with a hand that is behind now but can still become the best hand. It wins when they fold, and some of the time when they call.</p></div>
+<div class="box example"><span class="tag">Worked example: a flush draw against top pair</span>
+<div class="felt">
+  <div class="row"><span class="pc-label">Your cards</span><span class="pc pc-lg pc-s">9<i>♠</i></span><span class="pc pc-lg pc-s">8<i>♠</i></span></div>
+  <div class="row"><span class="pc-label">The board</span><span class="pc pc-lg pc-s">K<i>♠</i></span><span class="pc pc-lg pc-s">7<i>♠</i></span><span class="pc pc-lg pc-d">2<i>♦</i></span></div>
+</div>
+<p>Your opponent holds <span class="pc pc-d">K♦</span><span class="pc pc-c">Q♣</span>, a pair of kings. The pot is £100 and you bet £75. Two cards are still to come, which can fall 990 ways, and your flush draw ends up best in 394 of them.</p>
+<div class="mb">Equity:  394 ÷ 990 = 39.8%
+If called, the pot is £250:
+  394 ÷ 990 × £250 − £75
+  = +£24.49</div>
+<p class="pln">Even when called, the bet makes money: you win 39.8% of a £250 pot for £75. In this example we assume all the betting is done once the bet is called.</p>
+<p>Now add the folds. Assume they fold 30% of the time:</p>
+<div class="mb">Folds:  30% × £100 = £30.00
+Calls:
+  = 70% × (394 ÷ 990 × £250 − £75)
+  = £17.15
+Bet:  £30.00 + £17.15 = +£47.15
+Check:  394 ÷ 990 × £100 = +£39.80</div>
+<p class="pln">Betting is worth +£47.15; checking, and seeing both cards for nothing, is worth +£39.80. The bet adds £7.35.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"What do I win when they fold? What is my share of the bigger pot when they call, less my bet? Weight the two. Then compare with just checking."</p></div>
+<p>The same sums with nothing at all, <span class="pc pc-c">4♣</span><span class="pc pc-d">3♦</span>, which wins only 47 of the 990:</p>
+<div class="tw"><table><thead><tr><th>Your hand</th><th class="n">Equity</th><th class="n">Folds needed for a bet to beat a check</th></tr></thead>
+<tbody><tr><td>9♠ 8♠ (flush draw)</td><td class="n">39.8%</td><td class="n">20.3%</td></tr><tr><td>A♠ 5♠ (best flush draw)</td><td class="n">45.9%</td><td class="n">10.3%</td></tr><tr><td>4♣ 3♦ (nothing)</td><td class="n">4.7%</td><td class="n">41.6%</td></tr></tbody></table></div>
+<p class="pln">With a draw, one fold in five is enough to make betting better than checking. With nothing you need more than two in five.</p>
+<div class="box trap"><span class="tag">Trap question: bluff with your worst hand?</span>
+<p>You want to bluff. Isn't the hand with no chance the natural one to do it with, since it can't win any other way?</p>
+<details><summary>Show the answer</summary>
+<p><strong>Not while cards are still to come.</strong> At a 30% fold rate the draw's bet gains £7.35 over checking, and the four-three's bet loses £18.94. The draw has a second way to win. (On the last card there are no draws left, and Module 15's rules take over.)</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Bet value = folds × pot + calls × (equity × pot if called − bet).</li>
+<li>A flush draw here: bet +£47.15, check +£39.80.</li>
+<li>The more equity a bluff has, the fewer folds it needs.</li></ol></div>
+
+<h2><span class="num">2</span>More players, fewer folds</h2>
+<p>A bluff only works if everyone folds. Assume each opponent folds 60% of the time, and that they decide separately:</p>
+<div class="mb">One player:    60.0%
+Two players:   60% × 60% = 36.0%
+Three players: 60% × 60% × 60%
+  = 21.6%</div>
+<p class="pln">A pot-sized bluff needs folds 50% of the time (Module 15). Against one such player it gets them; against two it doesn't, and against three it is far short.</p>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Do players really decide separately?</p>
+<p>Not quite, and it makes things worse. Once one player has called, the next is getting a better price and tends to call more, not less. Treat the figures above as the best case.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Everyone must fold: multiply the fold rates.</li>
+<li>60% each: 60.0%, 36.0%, 21.6%.</li>
+<li>Bluff one opponent; against several, bet your good hands.</li></ol></div>
+
+<h2><span class="num">3</span>The all-in bully</h2>
+<p>Now the opening problem. First see it from his side. A shove with a hand that can't win risks 50 big blinds to win the blinds:</p>
+<div class="mb">Blinds:  0.5 + 1 = 1.5
+Folds he needs:
+  = 50 ÷ (50 + 1.5) = 97.1%</div>
+<p class="pln">As a pure bluff, his shove needs you to fold 97.1% of the time. It only works because people do.</p>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="felt">
+  <div class="row"><span class="pc-label">Your cards</span><span class="pc pc-lg pc-c">A<i>♣</i></span><span class="pc pc-lg pc-d">9<i>♦</i></span></div>
+  <div class="row"><span class="pc-label">The board</span></div>
+</div>
+<p>You have 1 big blind in already. If you call and win, you take his 50, your own 50 and the small blind.</p>
+<div class="mb">To call:  50 − 1 = 49
+Pot:  50 + 50 + 0.5 = 100.5
+Need:  49 ÷ 100.5 = 48.8%</div>
+<p class="pln">You need a hand that wins 48.8% of the time against the hands he shoves.</p>
+<p>Against the best 40% of hands, by simulation:</p>
+<div class="mb">A9:  55.1% &gt; 48.8%  →  <span class="hl">CALL</span>
+KJ:  51.5% &gt; 48.8%  →  CALL
+55:  52.7% &gt; 48.8%  →  CALL
+QT suited:  46.8% &lt; 48.8%  →  FOLD</div>
+<p class="pln">Ace-nine is a clear call, worth about +6.38 big blinds a time. So are king-jack and a pair of fives. You don't need aces; you need a hand that beats his average one.</p></div>
+<p>Whether his shoving pays depends on who is behind him. Compare a player who only calls with queens or better and ace-king, with one who calls with the best 20% of hands (by simulation):</p>
+<div class="tw"><table><thead><tr><th>Caller</th><th class="n">Folds</th><th class="n">His equity when called</th><th class="n">His result per shove</th></tr></thead>
+<tbody><tr><td>Waits for big hands</td><td class="n">97.7%</td><td class="n">27.2%</td><td class="n">+0.94</td></tr><tr><td>Calls with the best 20%</td><td class="n">80.2%</td><td class="n">43.3%</td><td class="n">−0.08</td></tr></tbody></table></div>
+<div class="mb">Against the waiter:
+  folds:  97.7% × 1.5
+  calls:  2.3% × (−22.66)
+  total:  +0.94 big blinds
+Against the caller:
+  folds:  80.2% × 1.5
+  calls:  19.8% × (−6.48)
+  total:  −0.08 big blinds</div>
+<p class="pln">Against players who wait for big hands he makes nearly a big blind every shove. Against a player who calls properly he loses. His profit comes from your folds, not from his cards.</p>
+<div class="box trap"><span class="tag">Trap question: is shoving always a mistake?</span>
+<p>So is going all-in before the flop always bad play?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> With a short stack it is correct (Module 12): the blinds are a big prize next to what you risk. The bully's mistake is doing it with 50 big blinds, risking 50 to win 1.5.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>His bluff needs 97.1% folds; your call needs 48.8% equity.</li>
+<li>Against the best 40% of hands, A9, KJ and 55 all call.</li>
+<li>He makes +0.94 a shove from players who wait, −0.08 from those who call.</li></ol></div>
+
+<h2><span class="num">4</span>Beyond poker: Three Card Brag</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Three Card Brag</dfn>: a British card game of three cards each, where you bet or fold and bluffing is most of the game. Its hands, best first: a prial (three of a kind), a running flush, a run, a flush, a pair, a high card.</p></div>
+<p>With three cards the counts change, and so does what is rare:</p>
+<div class="mb">All hands:  52 × 51 × 50 ÷ 6
+  = 22,100
+Prial:  13 × 4 = 52
+Running flush:  12 × 4 = 48</div>
+<p class="pln">There are 22,100 three-card hands. Only 52 are prials and only 48 are running flushes.</p>
+<div class="tw"><table><thead><tr><th>Hand</th><th class="n">How many</th><th class="n">How often</th></tr></thead>
+<tbody><tr><td>Prial</td><td class="n">52</td><td class="n">1 in 425</td></tr><tr><td>Running flush</td><td class="n">48</td><td class="n">1 in 460</td></tr><tr><td>Run</td><td class="n">720</td><td class="n">1 in 31</td></tr><tr><td>Flush</td><td class="n">1,096</td><td class="n">1 in 20</td></tr><tr><td>Pair</td><td class="n">3,744</td><td class="n">16.9%</td></tr><tr><td>High card</td><td class="n">16,440</td><td class="n">74.4%</td></tr></tbody></table></div>
+<p class="pln">A running flush is slightly rarer than a prial, yet ranks below it: the order is tradition, not arithmetic. A run beats a flush, the reverse of poker, and here the counts agree.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>22,100 three-card hands; 74.4% of them are just a high card.</li>
+<li>Any pair is already a strong hand: only 16.9% of hands are pairs.</li>
+<li>With so few made hands, most bets are bluffs or near it.</li></ol></div>
+
+<h2><span class="num">5</span>Putting it together</h2>
+<p>Every decision in this lesson is the same sum from a different seat: what you win when they fold, plus what you win or lose when they don't.</p>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> The flush draw from section 1, but they fold 40% of the time. What is the £75 bet worth?</p>
+<p><strong>Q2.</strong> Two opponents each fold 60% of the time. How often do both fold?</p>
+<p><strong>Q3.</strong> The same all-in from the button, but with 20 big blinds each. What equity do you need to call from the big blind?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. +£54.70.</strong> 40% × £100 + 60% × (394 ÷ 990 × £250 − £75) = +£54.70.<br>
+<em>Think: "More folds, more of the pot won outright."</em></p>
+<p><strong>Q2. 36.0%.</strong> 60% × 60% = 36.0%.<br>
+<em>Think: "Both must fold, so multiply."</em></p>
+<p><strong>Q3. 46.9%.</strong> (20 − 1) ÷ (20 + 20 + 0.5) = 19 ÷ 40.5 = 46.9%.<br>
+<em>Think: "Shorter stacks: my posted blind is a bigger part of the pot, so the price drops."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> bluffing with the hand that has no chance, while cards are still to come. <span class="right">Right:</span> bluff with a draw: it can still win when called.</li>
+<li><span class="wrong">Wrong:</span> bluffing into three players. <span class="right">Right:</span> multiply the fold rates first: 21.6% is not enough.</li>
+<li><span class="wrong">Wrong:</span> folding everything but aces to a player who shoves every hand. <span class="right">Right:</span> call with hands that beat 48.8% against his range.</li>
+<li><span class="wrong">Wrong:</span> copying the bully with a deep stack. <span class="right">Right:</span> risking 50 to win 1.5 needs 97.1% folds.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Bet = folds × pot
+  + calls × (equity × pot if
+  called − bet)
+All fold = each fold rate multiplied
+Call an all-in when equity
+  > to call ÷ final pot
+Pure bluff shove needs folds of
+  stack ÷ (stack + blinds)</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A bluff is priced like any bet: folds, plus what happens when called.</li>
+<li>The opening problem: ace-nine needs 48.8%, has 55.1%, and calls.</li>
+<li>The best bluffs can still win; the worst are into a crowd.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 16 correct</p>
+<div class="box pq" data-format="pct1" data-answer="0.397979797979798">
+<p class="pq-q"><strong>1.</strong> A flush draw wins 394 of the 990 ways the last two cards can fall. What is its equity?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>39.8%</strong></p>
+<p>394 ÷ 990 = 39.8%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="250">
+<p class="pq-q"><strong>2.</strong> You bet £75 into £100 and are called. How big is the pot, in pounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£250</strong></p>
+<p>£100 + £75 + £75 = £250.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpSigned" data-answer="24.494949494949495">
+<p class="pq-q"><strong>3.</strong> With the flush draw, what is the bet worth when it is called, in pounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>+£24.49</strong></p>
+<p>394 ÷ 990 × £250 − £75 = +£24.49.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpSigned" data-answer="47.14646464646464">
+<p class="pq-q"><strong>4.</strong> They fold 30% of the time. What is the bet with the flush draw worth overall, in pounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>+£47.15</strong></p>
+<p>30% × £100 + 70% × (394 ÷ 990 × £250 − £75) = +£47.15.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpSigned" data-answer="39.7979797979798">
+<p class="pq-q"><strong>5.</strong> What is checking the flush draw worth, in pounds, if both cards come for nothing?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>+£39.80</strong></p>
+<p>394 ÷ 990 × £100 = +£39.80.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.20267558528428095">
+<p class="pq-q"><strong>6.</strong> What fold rate does the flush draw need for betting to beat checking?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>20.3%</strong></p>
+<p>Set the bet equal to the check and solve for the fold rate: 20.3%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;The flush draw&quot;,&quot;Four-three with nothing&quot;]" data-answer="The flush draw">
+<p class="pq-q"><strong>7.</strong> At a 30% fold rate, which is the better bluff with two cards to come?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The flush draw</strong></p>
+<p>Its bet gains £7.35 over checking; the four-three's loses £18.94.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.36">
+<p class="pq-q"><strong>8.</strong> Each of two opponents folds 60% of the time, separately. How often do both fold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>36.0%</strong></p>
+<p>60% × 60% = 36.0%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.216">
+<p class="pq-q"><strong>9.</strong> And each of three?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>21.6%</strong></p>
+<p>60% × 60% × 60% = 21.6%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Yes&quot;,&quot;No&quot;]" data-answer="No">
+<p class="pq-q"><strong>10.</strong> A pot-sized bluff needs 50% folds. Against three such players, does it pay?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>No</strong></p>
+<p>All three fold only 21.6% of the time.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.970873786407767">
+<p class="pq-q"><strong>11.</strong> With 50 big blinds each, what share of the time must a pure-bluff shove from the button get folds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>97.1%</strong></p>
+<p>50 ÷ (50 + 1.5) = 97.1%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.48756218905472637">
+<p class="pq-q"><strong>12.</strong> In the big blind, facing that shove, what equity do you need to call?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>48.8%</strong></p>
+<p>49 ÷ 100.5 = 48.8%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Call&quot;,&quot;Fold&quot;]" data-answer="Call">
+<p class="pq-q"><strong>13.</strong> King-jack offsuit has 51.5% against the best 40% of hands. Call or fold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Call</strong></p>
+<p>51.5% is above the 48.8% needed.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Call&quot;,&quot;Fold&quot;]" data-answer="Fold">
+<p class="pq-q"><strong>14.</strong> Queen-ten suited has 46.8%. Call or fold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Fold</strong></p>
+<p>46.8% is below the 48.8% needed.</p>
+</details>
+</div>
+<div class="box pq" data-format="count" data-answer="22100">
+<p class="pq-q"><strong>15.</strong> How many three-card hands are there in Three Card Brag?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>22,100</strong></p>
+<p>52 × 51 × 50 ÷ 6 = 22,100.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;A prial (three of a kind)&quot;,&quot;A running flush&quot;]" data-answer="A running flush">
+<p class="pq-q"><strong>16.</strong> In Brag, which is rarer?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>A running flush</strong></p>
+<p>48 running flushes against 52 prials, though the prial ranks higher.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="bully">
+<h2>Tool: All-in call calculator</h2>
+<p>Type your hand, the stacks and the range the other player shoves; it works out the equity you need and the equity you have, as in section 3.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the lesson above.</p></noscript>
+</section>
+
+<p class="next">That is the end of Poker School. The tools in Modules 11 to 21 are there to use with your own hands and numbers.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
+<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/poker-engine.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+</body>
+</html>

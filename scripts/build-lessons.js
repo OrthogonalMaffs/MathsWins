@@ -137,6 +137,7 @@ var FORMATS = {
   pct1: function (v) { return (v * 100).toFixed(1) + '%'; },
   dec1: function (v) { return v.toFixed(1); },
   dec2: function (v) { return v.toFixed(2); },
+  signed2: function (v) { var t = Math.abs(v).toFixed(2); return (v < 0 && Number(t) !== 0 ? '−' : '+') + grouped(t.split('.')[0]) + '.' + t.split('.')[1]; },
   signed1: function (v) { var t = Math.abs(v).toFixed(1); return (v < 0 && Number(t) !== 0 ? '−' : '+') + grouped(t.split('.')[0]) + '.' + t.split('.')[1]; },
   countRound: function (v) { return grouped(String(Math.round(v))); },
   dec3: function (v) { return v.toFixed(3); },
@@ -338,7 +339,9 @@ var TOOLS = {
   sizing: { title: 'Bet sizing planner', scripts: ['/assets/poker-engine.js'] },
   reads: { title: 'Bluff share calculator', scripts: ['/assets/poker-engine.js'] },
   bankroll: { title: 'Bankroll calculator', scripts: ['/assets/poker-engine.js'] },
-  swings: { title: 'Swings calculator', scripts: ['/assets/poker-engine.js'] }
+  swings: { title: 'Swings calculator', scripts: ['/assets/poker-engine.js'] },
+  tilt: { title: 'Tilt cost calculator', scripts: ['/assets/poker-engine.js'] },
+  bully: { title: 'All-in call calculator', scripts: ['/assets/poker-engine.js'] }
 };
 
 // The empty tool, with its heading and a line on what it does. Without
