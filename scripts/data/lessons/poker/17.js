@@ -221,7 +221,7 @@ module.exports = {
         { wonder: {
           title: 'How many hands before I can trust a read?',
           body: [
-            'More than most players think. A few folds in a row is what a balanced player does by chance quite often. Module 19 shows how to put a number on it. Until you have one, lean a little, not all the way: bluff somewhat more against the suspected folder, not every time.'
+            'More than most players think. A player who folds half the time, as a balanced player does against a pot-sized bet, folds three times running one time in eight by chance alone. Until you have seen far more than a handful, lean a little, not all the way: bluff somewhat more against the suspected folder, not every time.'
           ]
         } },
         { box: 'trap', tag: 'Trap question: is the read all that matters?', body: [

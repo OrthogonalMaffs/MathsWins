@@ -345,7 +345,9 @@
   // ---------------------------------------------------------------------------
   // The share of a normal curve below x standard deviations (a series).
   function normalBelow(x) {
-    if (x < -8) return 0;
+    // Far out, the tail by its standard expansion: tiny, but never nought
+    // (the series below loses its accuracy there, as a small difference of large numbers).
+    if (x < -6) return Math.exp(-x * x / 2) / (-x * Math.sqrt(2 * Math.PI)) * (1 - 1 / (x * x) + 3 / (x * x * x * x));
     if (x > 8) return 1;
     var term = x, total = x;
     for (var k = 1; k < 400 && Math.abs(term) > 1e-17 * Math.abs(total); k++) { term = term * x * x / (2 * k + 1); total += term; }

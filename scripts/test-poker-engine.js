@@ -214,6 +214,7 @@ function areaBelow(x) {
 [-6, -3, -1.96, -0.625, -0.1, 0, 0.3, 1, 1.976, 2.5, 5].forEach(function (x) { near(P.normalBelow(x), areaBelow(x), 1e-12, 'normal curve below ' + x); });
 near(P.normalBelow(1.959964), 0.975, 1e-6, 'normal table: 1.96'); near(P.normalBelow(-1), 0.158655254, 1e-8, 'normal table: -1');
 check(P.normalBelow(-50) === 0 && P.normalBelow(50) === 1, 'far tails');
+check(P.normalBelow(-9) > 1e-19 && P.normalBelow(-9) < 1.3e-19 && Math.abs(P.normalBelow(-6.0001) / P.normalBelow(-5.9999) - 1) < 0.01, 'the far tail is tiny but not nought, and joins the series smoothly');
 near(P.fallChance(5, 80, 1000), 0.2096, 0.0001, 'Module 18: 10 buy-ins, 21.0%');
 near(P.fallChance(5, 80, 3000), 0.0092, 0.0001, 'Module 18: 30 buy-ins, 0.9%');
 check(P.fallChance(0, 80, 1000) === 1 && P.fallChance(-2, 80, 1000) === 1, 'without an edge, ruin is certain');

@@ -46,7 +46,9 @@
     var value = SHOWN[answer.format](answer.value);
     // Halves round away from zero; the tiny extra undoes binary error (0.285 * 100).
     var digits = Math.round(Math.abs(value) * Math.pow(10, typed.places) + 1e-9);
-    return digits === typed.digits && (digits === 0 || typed.negative === (value < 0));
+    // Nought is right only when the answer is nought: 0.2% does not accept "0".
+    if (typed.digits === 0) return Math.abs(value) < 1e-9;
+    return digits === typed.digits && typed.negative === (value < 0);
   }
 
   check.FORMATS = Object.keys(SHOWN);

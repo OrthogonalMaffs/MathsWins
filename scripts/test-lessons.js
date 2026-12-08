@@ -597,7 +597,9 @@ marks({ value: 15.68, format: 'dec2' }, ['15.68', '15.7', '16'], ['15.6', '15'])
 marks({ value: -10.68, format: 'signed1' }, ['-10.7', '\u221210.7', '-11'], ['10.7', '-10.6']);
 marks({ value: 614656, format: 'countRound' }, ['614656', '614,656'], ['614,000', '614657']);
 marks({ value: 0.488, format: 'dec3' }, ['0.488', '.488', '0.49'], ['48.8', '0.4']);
-marks({ value: 0, format: 'gbp' }, ['0', '£0'], ['1', '-1']);
+marks({ value: 0, format: 'gbp' }, ['0', '£0', '-0', '0.00'], ['1', '-1']);
+marks({ value: 0.0019, format: 'pct1' }, ['0.2', '0.19'], ['0', '0.0', '-0.2', '1']);
+marks({ value: -0.04, format: 'signed1' }, ['-0.04'], ['0', '-0', '0.0', '0.04']);
 marks({ option: 'Fold' }, ['Fold'], ['Call', 'fold', 'FOLD', 'Fol', '']);
 
 // Practice questions: one lesson built here, then broken one way at a time.
