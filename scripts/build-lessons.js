@@ -21,6 +21,7 @@ var path = require('path');
 var vm = require('vm');
 var index = require('./lessons-index.js');
 var partialsGen = require('./build-partials.js');
+var practiceCheck = require('../assets/practice-check.js');
 
 var ROOT = index.ROOT;
 var SITE = 'https://mathswins.co.uk';
@@ -260,6 +261,42 @@ function renderer(lesson, nums) {
 }
 
 // ---------------------------------------------------------------------------
+// Practice
+// ---------------------------------------------------------------------------
+
+// The practice set. Each question shows its answer with no script; the data
+// attributes are what /assets/lesson.js needs to let the learner answer it and
+// /assets/practice-check.js to mark it.
+function practice(items, nums, r) {
+  if (!Array.isArray(items) || !items.length) throw new Error('practice must be a list of questions');
+  return '<div class="practice">\n<h2>Practice</h2>\n' +
+    '<p class="tally">0 of ' + items.length + ' correct</p>\n' +
+    items.map(function (item, i) {
+      var where = 'practice question ' + (i + 1);
+      Object.keys(item).forEach(function (k) { if (['q', 'options', 'answer', 'explain'].indexOf(k) === -1) throw new Error(where + ': unknown field "' + k + '"'); });
+      if (!item.q || !item.answer || !item.explain || !item.explain.length) throw new Error(where + ' needs a question, an answer and an explanation');
+      var attrs, shown;
+      if (item.options) {
+        if (item.options.length < 2 || item.options.some(function (o, at) { return typeof o !== 'string' || !o || /\{\{|\[\[/.test(o) || item.options.indexOf(o) !== at; })) throw new Error(where + ' needs at least two different options, in plain text');
+        if (item.options.indexOf(item.answer) === -1) throw new Error(where + ': the answer "' + item.answer + '" is not one of its options');
+        attrs = ' data-options="' + esc(JSON.stringify(item.options)) + '" data-answer="' + esc(item.answer) + '"';
+        shown = esc(item.answer);
+      } else {
+        if (!Object.prototype.hasOwnProperty.call(nums.values, item.answer)) throw new Error(where + ': no input or result is named "' + item.answer + '"');
+        var format = nums.formats[item.answer];
+        if (practiceCheck.FORMATS.indexOf(format) === -1) throw new Error(where + ': an answer shown as "' + format + '" cannot be typed; ask for a number, or make it a choice');
+        attrs = ' data-format="' + format + '" data-answer="' + nums.values[item.answer] + '"';
+        shown = FORMATS[format](nums.values[item.answer]);
+      }
+      return '<div class="box pq"' + attrs + '>\n' +
+        '<p class="pq-q"><strong>' + (i + 1) + '.</strong> ' + r.fill(item.q) + '</p>\n' +
+        '<details><summary>Show the answer</summary>\n' +
+        '<p class="pq-answer"><strong>' + shown + '</strong></p>\n' +
+        r.blocks([].concat(item.explain)) + '\n</details>\n</div>';
+    }).join('\n') + '\n</div>';
+}
+
+// ---------------------------------------------------------------------------
 // The page
 // ---------------------------------------------------------------------------
 
@@ -353,12 +390,14 @@ function render(lesson, entry, ctx) {
     '<div class="paid">\n' +
     r.block({ why: lesson.why }) + '\n\n' +
     sections + '\n\n' +
+    (lesson.practice ? practice(lesson.practice, nums, r) + '\n\n' : '') +
     '<p class="next">' + r.fill(lesson.next) + '</p>\n' +
     '</div>\n</main>\n' +
     notices.map(marker).join('') +
     marker('cookie-banner') +
     '<script src="/assets/pricing.js"></script>\n' +
     '<script src="/auth/mw-auth.js"></script>\n' +
+    (lesson.practice ? '<script src="/assets/practice-check.js"></script>\n' : '') +
     '<script src="/assets/lesson.js"></script>\n' +
     '</body>\n</html>\n';
 

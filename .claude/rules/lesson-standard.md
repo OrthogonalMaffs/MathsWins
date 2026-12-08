@@ -8,7 +8,7 @@ The standard is the Poker pot-odds pilot Jon approved, as it stood, plus the two
 - `scripts/data/lessons/<course>/<NN>.js` — one lesson's words and the inputs of its examples. The only file an author edits.
 - `scripts/build-lessons.js` — builds `academy/<course>/module-<N>/index.html` from it. Supplies the head, the shared stylesheets, the partials, the course's notices, the buy panel and every worked-out number. Never edit a built page by hand.
 - `scripts/lessons-index.js` — finds the lessons from their content files. Nothing else lists them: no partials list, notice list or sitemap entry is edited when a lesson is added.
-- `/assets/lesson.css` — every box, colour and layout rule of a lesson. `/assets/cards.css` — how a playing card looks. `/assets/lesson.js` — shows the lesson or its locked view.
+- `/assets/lesson.css` — every box, colour and layout rule of a lesson. `/assets/cards.css` — how a playing card looks. `/assets/lesson.js` — shows the lesson or its locked view, and runs its practice set. `/assets/practice-check.js` — the one place a practice answer is marked.
 - `scripts/test-lessons.js` — the standard, as a test. Access is tested in `cloudflare-worker/test-access-ladder.mjs`.
 
 ## The order of a lesson
@@ -35,6 +35,20 @@ The last section also holds, in this order:
 3. **Formula card** (`card-sheet`). One maths box to keep.
 
 A lesson has exactly one Your turn, one Common mistakes and one Formula card; at least one worked example, one How to think through it and one trap question.
+
+## Practice
+A lesson may have a practice set: `practice`, a list of questions after `sections`. It is built as its own part, headed "Practice", after the last section and inside `.paid`, so it is locked when the lesson is.
+
+A question is one of two kinds:
+- **Number:** `{ q, answer, explain }`. `answer` is the name of an input or a result, and is shown in that value's own format. A value shown as words or a ratio (`callFold`, `cmp`, `oneIn`) cannot be typed as a number: ask it as a choice.
+- **Choice:** `{ q, options, answer, explain }`. `options` are plain text, and `answer` is one of them.
+
+Rules:
+- **No free-text answers.** They cannot be marked reliably.
+- **Every answer is computed or a fixed option.** None is typed as a number.
+- **Every question has an explanation that shows the working** and the reason. `explain` is text with `{{ }}`, or a list of blocks if it needs a maths box; the 35-character limit for an answer applies.
+- A number is right when the true value, rounded to the decimal places the learner typed, is what they typed (33.3% accepts 33.3 and 33, not 30), and the sign matches. The whole rule is in `practice-check.js`, with its tests in `test-lessons.js`; no lesson marks an answer itself.
+- Each answer sits in a "Show the answer" block, which works without JavaScript. `lesson.js` adds the input or the buttons, and the tally. Nothing is stored.
 
 ## Rules added to the pilot
 - **Every simplifying assumption is stated where it is made**, in the sentence that relies on it ("Assume one opponent is left…", "In this lesson we assume…"). A test cannot find an unstated assumption; this one is checked by the reviewer.

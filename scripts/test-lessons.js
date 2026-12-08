@@ -14,6 +14,9 @@
  *      a CSS variable of its own, or a stylesheet other than the shared ones;
  *   6. it lacks a page partial, a notice its course page carries, or part of
  *      the head every page needs; or is missing from the sitemap;
+ *   7. a practice question has no explanation, or an answer that is neither a
+ *      value in the content file nor one of its options; or the page shows or
+ *      records a different answer from the one worked out again here;
  * and, once, if the shared layer itself drifts: a box type without a colour in
  * lesson.css, a changed suit colour in cards.css, or a link to the old /lab/.
  * Access (who sees the lesson) is tested in cloudflare-worker/test-access-ladder.mjs.
@@ -27,6 +30,7 @@ var assert = require('assert');
 var index = require('./lessons-index.js');
 var builder = require('./build-lessons.js');
 var partialsGen = require('./build-partials.js');
+var check = require('../assets/practice-check.js');
 
 var ROOT = index.ROOT;
 var read = function (rel) { return fs.readFileSync(path.join(ROOT, rel), 'utf8'); };
@@ -54,6 +58,7 @@ function walk(list, fn, parent) {
 function allBlocks(lesson, fn) {
   walk(lesson.problem, fn, 'problem');
   lesson.sections.forEach(function (s) { walk(s.body, fn, null); });
+  (lesson.practice || []).forEach(function (p) { walk([].concat(p.explain || []), fn, null); });
 }
 function kindOf(b) {
   if (typeof b === 'string') return 'p';
@@ -383,6 +388,59 @@ function pageProblems(html, entry, partials, sitemap) {
 }
 
 // ---------------------------------------------------------------------------
+// 7. Practice
+// ---------------------------------------------------------------------------
+
+function practiceProblems(lesson, html) {
+  var out = [];
+  var need = function (ok, msg) { if (!ok) out.push(msg); };
+  var unesc = function (s) { return s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'); };
+  var loads = html.indexOf('<script src="/assets/practice-check.js"></script>');
+  var set = html.indexOf('<div class="practice">');
+  if (!lesson.practice) {
+    need(set === -1 && loads === -1, 'the page has a practice set its content file does not');
+    return out;
+  }
+  need(Array.isArray(lesson.practice) && lesson.practice.length > 0, 'practice has no questions');
+  // After the last section, before the "next" line, inside the last .paid part.
+  need(set > html.lastIndexOf('<h2><span class="num">') && set < html.indexOf('<p class="next">'), 'practice must come after the last section');
+  need(set > html.lastIndexOf('<div class="paid">') && html.lastIndexOf('<div class="paid">') > html.indexOf('<main'), 'practice must be inside the .paid part');
+  need(html.indexOf('<h2>Practice</h2>\n<p class="tally">0 of ' + lesson.practice.length + ' correct</p>') !== -1, 'practice needs its heading and tally');
+  need(loads !== -1 && loads < html.indexOf('<script src="/assets/lesson.js"></script>'), 'a page with practice loads practice-check.js before lesson.js');
+
+  var nums = recompute(lesson);
+  var built = html.slice(set).split('<div class="box pq"').slice(1);
+  need(built.length === lesson.practice.length, 'the page has ' + built.length + ' practice questions; the content file has ' + lesson.practice.length);
+  lesson.practice.forEach(function (p, i) {
+    var where = 'practice question ' + (i + 1);
+    need(p.q, where + ' has no question');
+    need(p.explain && p.explain.length, where + ' has no explanation');
+    need(Object.keys(p).every(function (k) { return ['q', 'options', 'answer', 'explain'].indexOf(k) !== -1; }), where + ' has a field that is not q, options, answer or explain');
+    var attrs = unesc(String(built[i]).split('>\n')[0]);
+    var shown, answer;
+    if (p.options) {
+      if (p.options.indexOf(p.answer) === -1) { out.push(where + ': the answer is not one of its options'); return; }
+      shown = p.answer;
+      answer = { option: p.answer };
+      need(attrs === ' data-options="' + JSON.stringify(p.options) + '" data-answer="' + p.answer + '"', where + ': the page does not record its options and answer');
+    } else {
+      if (!Object.prototype.hasOwnProperty.call(nums.values, p.answer)) { out.push(where + ': the answer "' + p.answer + '" is not a value in the content file'); return; }
+      var format = nums.formats[p.answer], value = nums.values[p.answer];
+      if (check.FORMATS.indexOf(format) === -1) { out.push(where + ': an answer shown as "' + format + '" cannot be typed'); return; }
+      shown = SHOW[format](value);
+      answer = { value: value, format: format };
+      var got = /^ data-format="(\w+)" data-answer="([^"]+)"$/.exec(attrs);
+      need(got && got[1] === format && Math.abs(Number(got[2]) - value) <= 1e-9 * Math.max(1, Math.abs(value)), where + ': the page does not record the answer worked out again here');
+    }
+    var page = /<details><summary>Show the answer<\/summary>\n<p class="pq-answer"><strong>([^\n]*)<\/strong><\/p>\n/.exec(String(built[i]));
+    need(page && unesc(page[1]) === shown, where + ': the page must show the answer as ' + shown);
+    // The answer the page shows must be marked right when it is typed back ("1.7 points" is typed "1.7").
+    need(check(p.options ? shown : shown.replace(/ points?$/, ''), answer), where + ': the answer shown, ' + shown + ', would be marked wrong');
+  });
+  return out;
+}
+
+// ---------------------------------------------------------------------------
 // The checks must catch what they are for
 // ---------------------------------------------------------------------------
 
@@ -442,6 +500,55 @@ assert.strictEqual(lineLengthProblems('<div class="mb">' + 'x'.repeat(MB_MAX + 1
 assert.strictEqual(lineLengthProblems('<details><div class="mb">' + 'x'.repeat(MB_MAX_IN_ANSWER + 1) + '</div></details>').length, 1, 'a long line in an answer is caught');
 assert.strictEqual(lineLengthProblems('<details open class="x"><div class="mb">' + 'x'.repeat(MB_MAX_IN_ANSWER + 1) + '</div></details>').length, 1, 'an answer block with attributes is still an answer');
 
+// Marking a practice answer (assets/practice-check.js).
+var marks = function (answer, right, wrong) {
+  right.forEach(function (typed) { assert.strictEqual(check(typed, answer), true, '"' + typed + '" is right for ' + JSON.stringify(answer)); });
+  wrong.forEach(function (typed) { assert.strictEqual(check(typed, answer), false, '"' + typed + '" is wrong for ' + JSON.stringify(answer)); });
+};
+marks({ value: 0.488, format: 'pct1' }, ['48.8', '49', '48.8%', ' 48.8 % ', '+48.8', '48.80'], ['8%', '8', '48', '4', '48.9', '-48.8', '0.488', '', ' ', '%', 'x', '48.8x', '4.88e1', '48.8.0', '--48.8']);
+marks({ value: 1 / 3, format: 'pct1' }, ['33.3', '33', '33.3%', '33.33'], ['30', '3', '34', '33.4']);
+marks({ value: -500 / 46, format: 'gbpSigned' }, ['\u221210.87', '-10.87', '-11', '-£10.87', '\u2212£10.87', '£-10.87', '-10.9'], ['10.87', '+10.87', '11', '-10', '-10.86']);
+marks({ value: 500 / 92, format: 'gbpSigned' }, ['+£5.43', '5.43', '5'], ['-5.43', '6']);
+marks({ value: -500 / 46, format: 'gbpAbs' }, ['10.87', '£10.87'], ['-10.87']);
+marks({ value: 15, format: 'int' }, ['15', '15.0'], ['14', '16', '1', '-15', '15.4']);
+marks({ value: 14, format: 'int' }, ['14'], ['15.0']);
+marks({ value: 2598960, format: 'count' }, ['2,598,960', '2598960', '2 598 960'], ['2,598,961', '2,598', '2.6']);
+marks({ value: 0.625, format: 'pct1' }, ['62.5', '63'], ['62']);
+marks({ value: 0.285, format: 'pct1' }, ['28.5', '29'], ['28']);
+marks({ value: 0.488, format: 'dec3' }, ['0.488', '.488', '0.49'], ['48.8', '0.4']);
+marks({ value: 0, format: 'gbp' }, ['0', '£0'], ['1', '-1']);
+marks({ option: 'Fold' }, ['Fold'], ['Call', 'fold', 'FOLD', 'Fol', '']);
+
+// Practice questions: one lesson built here, then broken one way at a time.
+var fixture = builder.load(index.list().filter(function (e) { return e.course === 'poker' && e.module === 2; })[0]);
+(function () {
+  var entry = index.list().filter(function (e) { return e.course === 'poker' && e.module === 2; })[0];
+  var ctx = builder.context();
+  var withPractice = function (items) { var l = JSON.parse(JSON.stringify(fixture)); l.practice = items; return l; };
+  var GOOD = [
+    { q: 'How many?', answer: 'flushOuts', explain: 'Because {{flushOuts}}.' },
+    { q: 'Which?', options: ['Call', 'Raise "big"'], answer: 'Raise "big"', explain: [{ mb: ['{{flushOuts}} ÷ {{unseenTurn}} = {{hit}}'] }, { pln: 'Nine in forty-six.' }] }
+  ];
+  var lesson = withPractice(GOOD), html = builder.render(lesson, entry, ctx);
+  assert.deepStrictEqual(practiceProblems(lesson, html).concat(lineLengthProblems(html)), [], 'a good practice set passes');
+  var refused = function (change, why) {
+    var items = JSON.parse(JSON.stringify(GOOD)); change(items);
+    assert.throws(function () { builder.render(withPractice(items), entry, ctx); }, why + ': the builder refuses it');
+    assert.ok(practiceProblems(withPractice(items), html).length >= 1, why + ': the test catches it');
+  };
+  refused(function (p) { p[0].answer = 'nothing'; }, 'an answer that names no value');
+  refused(function (p) { p[0].answer = 'verdict'; }, 'an answer that is not a number');
+  refused(function (p) { p[1].answer = 'Fold'; }, 'an answer that is not an option');
+  refused(function (p) { p[0].explain = ''; }, 'a question with no explanation');
+  refused(function (p) { p[0].accept = ['nine']; }, 'a field outside the format');
+  assert.ok(practiceProblems(lesson, html.replace('<p class="pq-answer"><strong>9<', '<p class="pq-answer"><strong>8<')).length >= 1, 'a wrong answer on the page is caught');
+  assert.ok(practiceProblems(lesson, html.replace('data-format="int" data-answer="9"', 'data-format="int" data-answer="8"')).length >= 1, 'a wrong answer behind the page is caught');
+  assert.ok(practiceProblems(withPractice(undefined), html).length >= 1, 'a practice set the content file does not have is caught');
+  var long = JSON.parse(JSON.stringify(GOOD));
+  long[1].explain[0].mb = ['x'.repeat(MB_MAX_IN_ANSWER + 1)];
+  assert.strictEqual(lineLengthProblems(builder.render(withPractice(long), entry, ctx)).length, 1, 'a long maths-box line in a practice explanation is caught');
+})();
+
 // ---------------------------------------------------------------------------
 // Every lesson
 // ---------------------------------------------------------------------------
@@ -454,6 +561,7 @@ var sitemap = read('sitemap.xml');
 var failures = [];
 var boxesSeen = {};
 var workingChecked = 0;
+var practiceQuestions = 0;
 
 lessons.forEach(function (entry) {
   var lesson = builder.load(entry);
@@ -466,6 +574,8 @@ lessons.forEach(function (entry) {
   termProblems(html, lesson.termWaivers).forEach(fail);
   mathsProblems(lesson, html).forEach(fail);
   lineLengthProblems(html).forEach(fail);
+  practiceProblems(lesson, html).forEach(fail);
+  practiceQuestions += (lesson.practice || []).length;
   styleProblems(html, partials).forEach(fail);
   pageProblems(html, entry, partials, sitemap).forEach(fail);
   (html.match(/<div class="box ([\w-]+)">/g) || []).forEach(function (b) { boxesSeen[/box ([\w-]+)/.exec(b)[1]] = true; });
@@ -514,4 +624,4 @@ if (failures.length) {
   console.error('Lessons: built from content files to the lesson standard (.claude/rules/lesson-standard.md).\n  ' + failures.join('\n  '));
   process.exit(1);
 }
-console.log('lessons: ' + lessons.length + ' lesson page(s) match their content, the standard\'s order, Term-before-use, recomputed maths, shared styles and partials; ' + workingChecked + ' line(s) of working reproduce the result shown');
+console.log('lessons: ' + lessons.length + ' lesson page(s) match their content, the standard\'s order, Term-before-use, recomputed maths, shared styles and partials; ' + workingChecked + ' line(s) of working reproduce the result shown; ' + practiceQuestions + ' practice question(s) show and mark the answer worked out again');
