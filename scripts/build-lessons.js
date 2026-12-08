@@ -114,6 +114,7 @@ var FORMATS = {
   int: function (v) { return String(whole(v, 'int')); },
   pct0: function (v) { return Math.round(v * 100) + '%'; },
   pct1: function (v) { return (v * 100).toFixed(1) + '%'; },
+  dec1: function (v) { return v.toFixed(1); },
   dec3: function (v) { return v.toFixed(3); },
   gbp: function (v) { var n = whole(v, 'gbp'); return (n < 0 ? '−' : '') + pounds(n, 0); },
   gbpRound: function (v) { return pounds(Math.round(v), 0); },
@@ -306,7 +307,10 @@ function practice(items, nums, r) {
 var TOOLS = {
   combos: { title: 'Combination counter', scripts: ['/assets/poker-engine.js'] },
   shove: { title: 'Shove or fold', scripts: ['/assets/poker-engine.js'] },
-  deal: { title: 'Deal calculator', scripts: ['/assets/poker-engine.js'] }
+  deal: { title: 'Deal calculator', scripts: ['/assets/poker-engine.js'] },
+  bubble: { title: 'Bubble factor calculator', scripts: ['/assets/poker-engine.js'] },
+  bluff: { title: 'Bluff calculator', scripts: ['/assets/poker-engine.js'] },
+  sizing: { title: 'Bet sizing planner', scripts: ['/assets/poker-engine.js'] }
 };
 
 // The empty tool, with its heading and a line on what it does. Without

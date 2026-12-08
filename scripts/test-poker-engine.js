@@ -124,6 +124,52 @@ near(P.icm([200000, 200000, 200000], m13p)[0], 10000 / 3, 1e-6, 'equal stacks sh
 check(P.roundToTotal(P.chipChop(m13, m13p), 10000, 1).join() === '5000,3333,1667', 'Module 13 chip chop in whole pounds: ' + P.roundToTotal(P.chipChop(m13, m13p), 10000, 1));
 check(P.roundToTotal([3.335, 3.335, 3.33], 10, 0.01).reduce(function (x, y) { return x + y; }, 0).toFixed(2) === '10.00', 'pence rounding adds up');
 
+// 5b. All-ins near the money (Modules 10 and 14), bluffs (15) and bet sizes (16).
+var m14 = P.allIn([200000, 100000, 60000, 40000], [5000, 3000, 2000], 1, 0);
+near(m14.now, 2773.34, 0.01, 'Module 14: B now');
+near(m14.win, 3728.00, 0.01, 'Module 14: B after doubling');
+check(m14.lose === 0, 'Module 14: B out in fourth gets nothing');
+near(m14.need, 0.7439, 0.0001, 'Module 14: B must win 74.4%');
+near(P.allIn([200000, 100000, 60000, 40000], [5000, 3000, 2000], 0, 1).need, 0.5640, 0.0005, 'Module 14: A must win 56.4%');
+near(P.allIn([5000, 3000, 2000], [500, 300, 200], 1, 0).need, 0.6071, 0.0001, 'Module 10: B must win 60.7%');
+check(P.allIn([5000, 3000, 2000], [500, 300, 200], 1, 0).lose === 200, 'a player knocked out third of three takes third prize');
+near(P.allIn([5000, 3000, 2000], [1000], 1, 0).need, 0.5, 1e-12, 'one prize: chips are money, half is enough');
+var flat = P.allIn([5000, 3000], [100, 100], 1, 0);
+check(flat.need === null && flat.factor === null, 'equal prizes already won: nothing at stake');
+// A knockout's prizes: the values always add up to the pool, whoever is out.
+var r3 = P.generator(21);
+for (var t3 = 0; t3 < 300; t3++) {
+  var n3 = 2 + Math.floor(r3() * 5), st3 = [], pz3 = [];
+  for (var i3 = 0; i3 < n3; i3++) { st3.push(r3() < 0.25 && i3 ? 0 : 1 + Math.floor(r3() * 90000)); pz3.push(Math.floor(r3() * 5000)); }
+  pz3.sort(function (x, y) { return y - x; });
+  if (r3() < 0.4) pz3.length = 1 + Math.floor(r3() * n3);
+  var tot3 = pz3.reduce(function (x, y) { return x + y; }, 0);
+  near(P.icmWithBusts(st3, pz3).reduce(function (x, y) { return x + y; }, 0), tot3, 1e-6, 'values with knockouts add up to the pool, trial ' + t3);
+  var me3 = Math.floor(r3() * n3), th3 = (me3 + 1 + Math.floor(r3() * (n3 - 1))) % n3;
+  if (st3[me3] > 0 && st3[th3] > 0) {
+    var ai = P.allIn(st3, pz3, me3, th3);
+    check(ai.win >= ai.now - 1e-9 && ai.now >= ai.lose - 1e-9, 'winning chips never loses prize money, trial ' + t3);
+    check(ai.need === null || (ai.need >= 0 && ai.need <= 1), 'the win rate needed is a share, trial ' + t3);
+    check(Math.abs(ai.shown.loss - (ai.shown.now - ai.shown.lose)) < 1e-9 && Math.abs(ai.shown.gain - (ai.shown.win - ai.shown.now)) < 1e-9, 'shown all-in sums add up');
+  }
+}
+var potBet = P.bet(100, 100), halfBet = P.bet(100, 50), overBet = P.bet(100, 200);
+check(potBet.alpha === 0.5 && potBet.defend === 0.5 && Math.abs(potBet.bluffShare - 1 / 3) < 1e-12, 'pot-sized bet: 50%, 50%, one in three');
+near(halfBet.alpha, 1 / 3, 1e-12, 'half pot needs a third'); near(overBet.bluffShare, 0.4, 1e-12, 'double pot: 40% bluffs');
+check(12 * halfBet.bluffsPerValue === 4 && 12 * potBet.bluffsPerValue === 6 && 12 * overBet.bluffsPerValue === 8, 'Module 15: 4, 6 and 8 bluffs for 12 value hands');
+near(P.bluffValue(100, 100, 0.7), 40, 1e-9, 'Module 15: +40'); near(P.bluffValue(100, 100, 0.25), -50, 1e-9, 'Module 15: -50');
+near(P.bluffValue(80, 40, P.bet(80, 40).alpha), 0, 1e-9, 'a bluff at the break-even fold rate is worth nothing');
+var g3 = P.geometric(20, 70, 3), g2 = P.geometric(20, 80, 2);
+check(g3.fraction === 0.5 && g3.streets.map(function (s) { return s.bet; }).join() === '10,20,40', 'Module 16: half pot three times, 10, 20, 40');
+check(g2.fraction === 1 && g2.streets.map(function (s) { return s.bet; }).join() === '20,60', 'Module 16: pot twice, 20 and 60');
+near(P.geometric(10, 50, 3).fraction, 0.612, 0.0005, 'pot 10, stack 50, three streets: 61.2%');
+var r4 = P.generator(31);
+for (var t4 = 0; t4 < 500; t4++) {
+  var gp = 1 + r4() * 500, gs = 0.5 + r4() * 5000, gn = 1 + Math.floor(r4() * 3), gg = P.geometric(gp, gs, gn), put = 0, pot4 = gp;
+  gg.streets.forEach(function (s) { near(s.pot, pot4, 1e-6 * pot4, 'pot before a street'); near(s.bet / s.pot, gg.fraction, 1e-6, 'same fraction each street'); put += s.bet; pot4 += 2 * s.bet; });
+  near(put, gs, 1e-9 * gs, 'the bets add up to the stack'); near(pot4, gp + 2 * gs, 1e-6 * pot4, 'final pot is pot plus both stacks');
+}
+
 // 6. Short stacks: Module 12's figures.
 var fold = 921 / 1225;
 var s76 = P.shove({ stack: 10000, sb: 500, bb: 1000, foldRate: fold, equity: 0.393 });

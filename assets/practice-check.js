@@ -24,7 +24,7 @@
   // Each number format a practice answer may have (FORMATS in
   // scripts/build-lessons.js), and the number it shows for a value.
   var SHOWN = {
-    int: same, count: same, dec3: same,
+    int: same, count: same, dec1: same, dec3: same,
     pct0: percent, pct1: percent, pct2: percent, pp1: percent,
     gbp: same, gbpSigned: same, chipsSigned: same,
     gbpRound: Math.abs, gbpAbs: Math.abs

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Bet Sizing: Poker School Module 16 | MathsWins</title>
+<meta name="description" content="Bet sizing across streets: stack-to-pot ratio, how a called bet grows the pot, and the geometric bet size that gets a whole stack in by the river.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/poker/module-16/">
+<meta property="og:title" content="Advanced Bet Sizing: Poker School Module 16">
+<meta property="og:description" content="Bet sizing across streets: stack-to-pot ratio, how a called bet grows the pot, and the geometric bet size that gets a whole stack in by the river.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/poker/module-16/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Advanced Bet Sizing","description":"Bet sizing across streets: stack-to-pot ratio, how a called bet grows the pot, and the geometric bet size that gets a whole stack in by the river.","url":"https://mathswins.co.uk/academy/poker/module-16/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Poker School","url":"https://mathswins.co.uk/academy/poker/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/poker/16.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="poker" data-module="16">
+
+<div class="kicker"><a href="/academy/poker/">Poker School</a> · Module 16</div>
+<h1>Advanced Bet Sizing</h1>
+<p class="sub">Planning bets across the flop, turn and river so the money goes in when you want it to.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You hold a pair of nines and the flop gives you three of a kind. There is £20 in the middle, and you and your one opponent each have £70 left.</p>
+<div class="felt">
+  <div class="row"><span class="pc-label">Your cards</span><span class="pc pc-lg pc-s">9<i>♠</i></span><span class="pc pc-lg pc-h">9<i>♥</i></span></div>
+  <div class="row"><span class="pc-label">The board</span><span class="pc pc-lg pc-d">9<i>♦</i></span><span class="pc pc-lg pc-c">6<i>♣</i></span><span class="pc pc-lg pc-s">2<i>♠</i></span></div>
+</div>
+<p>You want all £70 in by the last card. There are three rounds of betting left: now, after the fourth card, and after the fifth. Assume your opponent calls each bet.</p>
+<p>You'd like to bet the same fraction of the pot each time, so no single bet looks unusual. What fraction? Most players guess, and find themselves with chips left over on the last card. (It's worked out in section 3.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Every called bet multiplies the pot, so the size you choose now decides how much can go in later; one fraction, repeated, puts in exactly the whole stack.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Stack-to-pot ratio</div>
+<div><b>2</b>How a called bet grows the pot</div>
+<div><b>3</b>Geometric sizing</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out a stack-to-pot ratio.</li>
+<li>Work out how much a called bet grows the pot.</li>
+<li>Find the equal bet fraction that gets a stack in over two or three streets.</li>
+<li>Compare what different bet sizes earn from a value hand.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this lesson</h3>
+<p>This lesson is part of Poker School. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="poker.basic"></span></div><div class="range"><span data-tier-range="poker.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq00c7775lBbR9eHfcwg0o" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="poker.advanced"></span></div><div class="range"><span data-tier-range="poker.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228k0IJ01h7AT7eNcwg0q" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="poker.master"></span></div><div class="range"><span data-tier-range="poker.master"></span></div><a class="buy" href="https://buy.stripe.com/8x2cMYcrr3dt9J156Fcwg0r" target="_blank" rel="noopener">Get Master</a></div>
+<div class="tier" data-tier="pro"><div class="name">Pro</div><div class="price"><span data-price="poker.pro"></span></div><div class="range"><span data-tier-range="poker.pro"></span></div><a class="buy" href="https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p" target="_blank" rel="noopener">Get Pro</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/poker/">See everything in Poker School</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>A strong hand that wins a small pot is a wasted hand. Planning the sizes from the flop is how the whole stack gets in.</div>
+
+<h2><span class="num">1</span>Stack-to-pot ratio</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A street</dfn>: one round of betting. After the flop there are three: the flop, the turn (fourth card) and the river (fifth card).</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Stack-to-pot ratio</dfn> (SPR): the smaller of the two stacks divided by the pot. It tells you how many pot-sized chunks are left to bet.</p></div>
+<div class="mb">SPR = stack ÷ pot
+  = £70 ÷ £20 = 3.5</div>
+<p class="pln">There is three and a half times the pot left to bet. A low SPR means the stacks go in easily; a high one means it takes big bets or several streets.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A street is one round of betting; three are left after the flop.</li>
+<li>SPR = the smaller stack ÷ the pot.</li>
+<li>Here it's 3.5.</li></ol></div>
+
+<h2><span class="num">2</span>How a called bet grows the pot</h2>
+<p>A bet that is called adds two bets to the pot: yours and theirs. Betting a fraction of the pot therefore multiplies it:</p>
+<div class="mb">New pot = pot × (1 + 2 × fraction)
+Half pot:  £20 + £10 + £10 = £40
+Pot:       £20 + £20 + £20 = £60</div>
+<p class="pln">A called half-pot bet doubles the pot. A called pot-sized bet triples it.</p>
+<div class="tw"><table><thead><tr><th>Bet</th><th class="n">Pot is multiplied by</th></tr></thead>
+<tbody><tr><td>A quarter of the pot</td><td class="n">1.5</td></tr><tr><td>Half the pot</td><td class="n">2.0</td></tr><tr><td>The pot</td><td class="n">3.0</td></tr></tbody></table></div>
+<p class="pln">Small differences compound. Over three streets, half-pot bets multiply the pot by 8; pot-sized bets by far more.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A called bet adds twice the bet to the pot.</li>
+<li>Betting a fraction multiplies the pot by 1 + 2 × fraction.</li>
+<li>Half pot doubles it; a pot-sized bet triples it.</li></ol></div>
+
+<h2><span class="num">3</span>Geometric sizing</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Geometric sizing</dfn>: betting the same fraction of the pot on every street left, chosen so that the last bet is exactly all-in.</p></div>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<p>If all £70 goes in from each player, the final pot is the pot now plus both stacks. Find how many times bigger that is, then what each street must multiply by:</p>
+<div class="mb">Final pot:  £20 + £70 + £70 = £160
+Growth:  £160 ÷ £20 = 8 times
+Per street:  2 × 2 × 2 = 8
+So each street doubles the pot:
+  fraction = <span class="hl">50%</span> of the pot</div>
+<p class="pln">The pot must grow 8 times over three streets. Doubling three times does that, and a half-pot bet doubles the pot. Bet half the pot each time.</p>
+<div class="mb">Flop:   £10 into £20
+Turn:   £20 into £40
+River:  £40 into £80
+Total:  £10 + £20 + £40 = £70</div>
+<p class="pln">Bets of £10, £20 and £40 add up to exactly your £70.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Final pot is the pot plus both stacks. How many times the pot is that? What number, multiplied by itself once per street, gives it? That number is one plus twice my fraction."</p></div>
+<div class="box example"><span class="tag">Worked example: two streets left</span>
+<p>On the turn, the pot is £20 and you each have £80. Two streets are left.</p>
+<div class="mb">Final pot:  £20 + £80 + £80 = £180
+Growth:  £180 ÷ £20 = 9 times
+Per street:  3 × 3 = 9
+Turn:   £20 into £20
+River:  £60 into £60
+Total:  £20 + £60 = £80</div>
+<p class="pln">The pot must grow 9 times in two streets, so each street triples it: bet the pot twice, £20 and then £60.</p></div>
+<div class="box trap"><span class="tag">Trap question: is half pot always enough?</span>
+<p>The pot is £20 and you each have £100. You bet half the pot on all three streets and are called each time. Are you all-in?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> The three bets are £10, £20 and £40: £70 in all. You have £30 left over. With deeper stacks the fraction has to be bigger from the start.</p>
+</details></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">What if the numbers don't come out so neatly?</p>
+<p>Usually they don't: the growth won't be a tidy number like 8 or 9, and finding what multiplies by itself to give it needs a root. The method is the same, and the tool at the end of this lesson does that step for any pot and stack.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Final pot = pot + both stacks; divide by the pot for the growth.</li>
+<li>Each street multiplies the pot by the same number: 1 + 2 × fraction.</li>
+<li>Here: half pot three times, £10, £20, £40.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<p>Getting stacks in is one reason to choose a size. The other is how often each size gets called. On the last card with the best hand, a bet earns its size whenever it's called:</p>
+<div class="box example"><span class="tag">Worked example: three sizes on the river</span>
+<p>The pot is £60. Assume your opponent calls a £20 bet 80% of the time, a £60 bet 50%, and a £120 bet 20%.</p>
+<div class="mb">Small:   80% × £20 = £16.00
+Pot:     50% × £60 = £30.00
+Twice:   20% × £120 = £24.00</div>
+<p class="pln">With these call rates the pot-sized bet earns most: £30.00 a time. The double-pot bet would need to be called 25% of the time to match it.</p></div>
+<div class="box trap"><span class="tag">Trap question: is bigger always better with the best hand?</span>
+<p>You have the best possible hand. Should you always make the biggest bet?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> A bet earns its size times how often it's called. Here the double-pot bet earns £24.00, less than the pot-sized bet's £30.00, because it is called so rarely. The answer depends on the call rates, and those are a judgement about your opponent.</p>
+</details></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> The pot is £30 and you each have £45. What is the stack-to-pot ratio?</p>
+<p><strong>Q2.</strong> Same pot and stacks, two streets left. How many times must the pot grow for the stacks to go in?</p>
+<p><strong>Q3.</strong> So what do you bet on each of the two streets?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 1.5.</strong> £45 ÷ £30 = 1.5.<br>
+<em>Think: "One and a half pots left to bet."</em></p>
+<p><strong>Q2. 4 times.</strong> (£30 + £45 + £45) ÷ £30 = £120 ÷ £30 = 4.<br>
+<em>Think: "Pot plus both stacks, over the pot."</em></p>
+<p><strong>Q3. £15, then £30.</strong> Growing 4 times in two streets means doubling twice: half the pot each time. £15 into £30, then £30 into £60.<br>
+<em>Think: "Two times two is four, and half pot doubles."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> choosing a flop bet without looking at the stacks. <span class="right">Right:</span> work out the growth needed first, then the fraction.</li>
+<li><span class="wrong">Wrong:</span> "half pot each street gets it all in." <span class="right">Right:</span> only when the pot needs to grow 8 times; with £100 behind you'd have £30 left.</li>
+<li><span class="wrong">Wrong:</span> forgetting the call adds to the pot too. <span class="right">Right:</span> a called bet adds twice the bet.</li>
+<li><span class="wrong">Wrong:</span> always betting biggest with the best hand. <span class="right">Right:</span> compare size × how often it's called.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">SPR = smaller stack ÷ pot
+New pot = pot × (1 + 2 × fraction)
+Growth = (pot + both stacks) ÷ pot
+Per street: the number that,
+  multiplied once per street,
+  gives the growth
+Fraction = (per street − 1) ÷ 2
+Value bet earns size × call rate</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A called bet multiplies the pot by 1 + 2 × fraction.</li>
+<li>The opening problem: half the pot on each street, £10, £20, £40.</li>
+<li>Between sizes, compare the bet times how often it's called.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 15 correct</p>
+<div class="box pq" data-format="dec1" data-answer="3.5">
+<p class="pq-q"><strong>1.</strong> The pot is £20 and you each have £70. What is the stack-to-pot ratio?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>3.5</strong></p>
+<p>£70 ÷ £20 = 3.5.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="40">
+<p class="pq-q"><strong>2.</strong> You bet half of a £20 pot and are called. How big is the pot now, in pounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£40</strong></p>
+<p>£20 + £10 + £10 = £40.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="60">
+<p class="pq-q"><strong>3.</strong> You bet the whole of a £20 pot and are called. How big is the pot now, in pounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£60</strong></p>
+<p>£20 + £20 + £20 = £60.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="3">
+<p class="pq-q"><strong>4.</strong> A called pot-sized bet multiplies the pot by what?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>3</strong></p>
+<p>1 + 2 × 1 = 3.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="160">
+<p class="pq-q"><strong>5.</strong> Pot £20, stacks £70. If both stacks go in, how big is the final pot, in pounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£160</strong></p>
+<p>£20 + £70 + £70 = £160.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="8">
+<p class="pq-q"><strong>6.</strong> How many times bigger than £20 is that final pot?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>8</strong></p>
+<p>£160 ÷ £20 = 8.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;A quarter of the pot&quot;,&quot;Half the pot&quot;,&quot;The pot&quot;]" data-answer="Half the pot">
+<p class="pq-q"><strong>7.</strong> Over three streets, which equal bet makes the pot grow 8 times?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Half the pot</strong></p>
+<p>Half pot doubles the pot each street: 2 × 2 × 2 = 8.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="40">
+<p class="pq-q"><strong>8.</strong> Betting half the pot each street from a £20 pot, how much is the bet on the river, in pounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£40</strong></p>
+<p>The pot is £80 by the river; half of it is £40.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="9">
+<p class="pq-q"><strong>9.</strong> Pot £20, stacks £80, two streets left. How many times must the pot grow?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>9</strong></p>
+<p>£180 ÷ £20 = 9.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Half the pot&quot;,&quot;The pot&quot;,&quot;Twice the pot&quot;]" data-answer="The pot">
+<p class="pq-q"><strong>10.</strong> For that, which equal bet on both streets?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The pot</strong></p>
+<p>A pot-sized bet triples the pot: 3 × 3 = 9.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="30">
+<p class="pq-q"><strong>11.</strong> Pot £20, stacks £100. You bet half the pot on three streets and are called each time. How much do you have left, in pounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£30</strong></p>
+<p>You bet £10 + £20 + £40 = £70, leaving £30.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="30">
+<p class="pq-q"><strong>12.</strong> On the river a £60 bet is called 50% of the time. With the best hand, what does it earn on average, in pounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£30.00</strong></p>
+<p>50% × £60 = £30.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="24">
+<p class="pq-q"><strong>13.</strong> A £120 bet is called 20% of the time. What does it earn on average, in pounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£24.00</strong></p>
+<p>20% × £120 = £24.00.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;The pot-sized bet&quot;,&quot;The double-pot bet&quot;]" data-answer="The pot-sized bet">
+<p class="pq-q"><strong>14.</strong> With those call rates, which bet earns more with the best hand?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The pot-sized bet</strong></p>
+<p>£30.00 beats £24.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="15">
+<p class="pq-q"><strong>15.</strong> Pot £30, stacks £45, two streets left. What is the first bet with geometric sizing, in pounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£15</strong></p>
+<p>The pot must grow 4 times: half pot twice. Half of £30 is £15.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="sizing">
+<h2>Tool: Bet sizing planner</h2>
+<p>Type the pot, the smaller stack and the streets left; it finds the equal bet fraction that puts the stack in, and each street's bet.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the lesson above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 17, leaving balanced play to exploit the mistakes a particular opponent makes.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
+<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/poker-engine.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+</body>
+</html>

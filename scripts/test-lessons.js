@@ -209,6 +209,7 @@ var SHOW = {
   int: function (v) { assert.ok(Number.isInteger(Math.round(v * 1e6) / 1e6), 'int from a whole number'); return String(Math.round(v)); },
   pct0: function (v) { return Math.round(v * 100) + '%'; },
   pct1: function (v) { return (Math.round(v * 1000) / 10).toFixed(1) + '%'; },
+  dec1: function (v) { return (Math.round(v * 10) / 10).toFixed(1); },
   dec3: function (v) { return (Math.round(v * 1000) / 1000).toFixed(3); },
   gbp: function (v) { assert.ok(Number.isInteger(Math.round(v * 1e6) / 1e6), 'gbp from whole pounds'); return (v < 0 ? '−' : '') + money(v, 0); },
   gbpRound: function (v) { return money(v, 0); },
@@ -552,6 +553,7 @@ marks({ value: 14, format: 'int' }, ['14'], ['15.0']);
 marks({ value: 2598960, format: 'count' }, ['2,598,960', '2598960', '2 598 960'], ['2,598,961', '2,598', '2.6']);
 marks({ value: 0.625, format: 'pct1' }, ['62.5', '63'], ['62']);
 marks({ value: 0.285, format: 'pct1' }, ['28.5', '29'], ['28']);
+marks({ value: 2.905, format: 'dec1' }, ['2.9', '3', '2.91'], ['2.8', '2', '29']);
 marks({ value: 0.488, format: 'dec3' }, ['0.488', '.488', '0.49'], ['48.8', '0.4']);
 marks({ value: 0, format: 'gbp' }, ['0', '£0'], ['1', '-1']);
 marks({ option: 'Fold' }, ['Fold'], ['Call', 'fold', 'FOLD', 'Fol', '']);

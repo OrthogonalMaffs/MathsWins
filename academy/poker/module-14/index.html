@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bubble Pressure: Poker School Module 14 | MathsWins</title>
+<meta name="description" content="Bubble factor worked out with ICM: what an all-in risks and gains for each stack near the money, and why the second stack folds strong hands.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/poker/module-14/">
+<meta property="og:title" content="Bubble Pressure: Poker School Module 14">
+<meta property="og:description" content="Bubble factor worked out with ICM: what an all-in risks and gains for each stack near the money, and why the second stack folds strong hands.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/poker/module-14/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Bubble Pressure","description":"Bubble factor worked out with ICM: what an all-in risks and gains for each stack near the money, and why the second stack folds strong hands.","url":"https://mathswins.co.uk/academy/poker/module-14/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Poker School","url":"https://mathswins.co.uk/academy/poker/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/poker/14.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="poker" data-module="14">
+
+<div class="kicker"><a href="/academy/poker/">Poker School</a> · Module 14</div>
+<h1>Bubble Pressure</h1>
+<p class="sub">Near the prizes, the same all-in costs each player a different amount. The bubble factor measures it.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Four players are left in a tournament and only three are paid: £5,000, £3,000 and £2,000. Fourth gets nothing.</p>
+<div class="tw"><table><thead><tr><th>Player</th><th class="n">Chips</th></tr></thead>
+<tbody><tr><td>A</td><td class="n">200,000</td></tr><tr><td>B (you)</td><td class="n">100,000</td></tr><tr><td>C</td><td class="n">60,000</td></tr><tr><td>D</td><td class="n">40,000</td></tr></tbody></table></div>
+<p>A, the chip leader, goes all-in. Everyone else folds to you. Suppose your hand wins 65% of the time against the hands A does this with. Assume there are no blinds or antes, so folding costs nothing.</p>
+<p>Winning two times in three sounds like an easy call. Is it? (It's worked out in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Near the prizes, losing your chips costs more than winning the same chips gains, and the ratio of the two (the bubble factor) sets how often you must win to call.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The bubble</div>
+<div><b>2</b>The bubble factor</div>
+<div><b>3</b>The leader's edge</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out what each stack is worth before and after an all-in.</li>
+<li>Work out a bubble factor, and the win rate a call needs from it.</li>
+<li>Compare the pressure on the leader, the middle stacks and the short stack.</li>
+<li>Explain why another player's knockout pays you.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this lesson</h3>
+<p>This lesson is part of Poker School. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="poker.basic"></span></div><div class="range"><span data-tier-range="poker.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq00c7775lBbR9eHfcwg0o" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="poker.advanced"></span></div><div class="range"><span data-tier-range="poker.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228k0IJ01h7AT7eNcwg0q" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="poker.master"></span></div><div class="range"><span data-tier-range="poker.master"></span></div><a class="buy" href="https://buy.stripe.com/8x2cMYcrr3dt9J156Fcwg0r" target="_blank" rel="noopener">Get Master</a></div>
+<div class="tier" data-tier="pro"><div class="name">Pro</div><div class="price"><span data-price="poker.pro"></span></div><div class="range"><span data-tier-range="poker.pro"></span></div><a class="buy" href="https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p" target="_blank" rel="noopener">Get Pro</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/poker/">See everything in Poker School</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>This is where tournament money is won and lost. Players who call here as they would in a cash game give their prize money to the players who fold.</div>
+
+<h2><span class="num">1</span>The bubble</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The bubble</dfn>: the point in a tournament where the next player knocked out gets nothing and everyone left gets paid.</p></div>
+<p>Module 10 turned chips into prize money with ICM. The same sums for four players and three prizes:</p>
+<div class="mb">Prizes: £5,000 + £3,000 + £2,000
+  = £10,000</div>
+<p class="pln">There is £10,000 to share between four players, and one of them will get none of it.</p>
+<div class="tw"><table><thead><tr><th>Player</th><th class="n">Chips</th><th class="n">Share of chips</th><th class="n">Worth (ICM)</th></tr></thead>
+<tbody><tr><td>A</td><td class="n">200,000</td><td class="n">50.0%</td><td class="n">£3,728</td></tr><tr><td>B (you)</td><td class="n">100,000</td><td class="n">25.0%</td><td class="n">£2,773</td></tr><tr><td>C</td><td class="n">60,000</td><td class="n">15.0%</td><td class="n">£2,045</td></tr><tr><td>D</td><td class="n">40,000</td><td class="n">10.0%</td><td class="n">£1,454</td></tr></tbody></table></div>
+<p class="pln">A has half the chips but is worth well under half the money. D has a tenth of the chips and is worth far more than a tenth. The four values add up to the £10,000.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>On the bubble, the next player out gets nothing.</li>
+<li>ICM gives each stack its worth in prize money.</li>
+<li>Here: A £3,728, B £2,773, C £2,045, D £1,454.</li></ol></div>
+
+<h2><span class="num">2</span>The bubble factor</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Bubble factor</dfn>: what you lose in prize money if you lose an all-in, divided by what you gain if you win it. In a cash game it is exactly 1.</p></div>
+<div class="box example"><span class="tag">Worked example: you call A and win, or lose</span>
+<p>If you win, you have 200,000 chips and A has 100,000. If you lose, you are out in fourth with nothing.</p>
+<div class="mb">Now:   £2,773
+Win:   £3,728
+Lose:  £0
+Loss:  £2,773 − £0 = £2,773
+Gain:  £3,728 − £2,773 = £955
+Factor:  £2,773 ÷ £955 = 2.9</div>
+<p class="pln">Losing costs you £2,773; winning gains only £955. Losing hurts about 2.9 times as much as winning helps.</p>
+<div class="mb">Need = loss ÷ (loss + gain)
+  = £2,773 ÷ (£2,773 + £955)
+  = <span class="hl">74.4%</span></div>
+<p class="pln">To call, your hand must win 74.4% of the time. In a cash game the same call needs 50.0%.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"What am I worth now? What am I worth if I win, and if I lose? The loss over the loss plus the gain is how often I have to win."</p></div>
+<p>The same sums for C and for D, each calling an all-in from A:</p>
+<div class="tw"><table><thead><tr><th>Caller</th><th class="n">Now</th><th class="n">If they win</th><th class="n">Factor</th><th class="n">Must win</th></tr></thead>
+<tbody><tr><td>B (you)</td><td class="n">£2,773</td><td class="n">£3,728</td><td class="n">2.9</td><td class="n">74.4%</td></tr><tr><td>C</td><td class="n">£2,045</td><td class="n">£2,919</td><td class="n">2.3</td><td class="n">70.1%</td></tr><tr><td>D</td><td class="n">£1,454</td><td class="n">£2,263</td><td class="n">1.8</td><td class="n">64.2%</td></tr></tbody></table></div>
+<p class="pln">All three lose everything if they lose. The more a player is worth now, the more there is to lose, so the pressure is greatest on you, the second stack.</p>
+<div class="box trap"><span class="tag">Trap question: who is under the most pressure?</span>
+<p>D has the fewest chips. Is D the one who should be most afraid of calling A?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> D has the least to lose (£1,454) and needs 64.2%. You have the most to lose (£2,773) and need 74.4%. Against the leader, the bigger of the stacks at risk feels the bubble most.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Bubble factor = loss ÷ gain, in prize money.</li>
+<li>A call must win loss ÷ (loss + gain) of the time.</li>
+<li>Calling A: you need 74.4%, C 70.1%, D 64.2%.</li></ol></div>
+
+<h2><span class="num">3</span>The leader's edge</h2>
+<p>Now sit in A's seat for the same all-in against you. If A wins, you are out and three players are left, all paid. If A loses, A still has 100,000 chips.</p>
+<div class="mb">A now:   £3,728
+A wins:  £4,466
+A loses: £2,773
+Loss:  £3,728 − £2,773 = £955
+Gain:  £4,466 − £3,728 = £738
+Need:  £955 ÷ (£955 + £738)
+  = 56.4%</div>
+<p class="pln">A needs to win 56.4% of the time; you need 74.4%. The same pot, the same chips, and a gap of 18.0 points between what each player needs.</p>
+<div class="why"><span class="tag">Why it matters</span>that gap is the leader's edge. A can go all-in with hands you can't call, because being wrong costs A a little and costs you everything.</div>
+<div class="box example"><span class="tag">Worked example: someone else's knockout</span>
+<p>Suppose A knocks out D while you and C watch. Three are left, all paid.</p>
+<div class="tw"><table><thead><tr><th>Player</th><th class="n">Before</th><th class="n">After D is out</th><th class="n">Change</th></tr></thead>
+<tbody><tr><td>B (you)</td><td class="n">£2,773</td><td class="n">£3,169</td><td class="n">£396</td></tr><tr><td>C</td><td class="n">£2,045</td><td class="n">£2,725</td><td class="n">£680</td></tr></tbody></table></div>
+<div class="mb">You:  £3,169 − £2,773 = £396
+C:    £2,725 − £2,045 = £680</div>
+<p class="pln">You gain £396 and C gains £680 without playing a hand, because third prize is now certain.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">So should the leader go all-in every hand?</p>
+<p>No. A still loses prize money every time a call beats A, and players who see A doing it every hand will call with more hands. The sums here say who can afford to be called, not how often to shove; that depends on how often they fold, as in Module 12.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The leader risks part of a stack; the caller risks all of theirs.</li>
+<li>Here A needs 56.4% and you need 74.4%.</li>
+<li>A knockout you take no part in still pays you: £396 here.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Need:  £2,773 ÷ (£2,773 + £955)
+  = 74.4%
+65.0% &lt; 74.4%  →  <span class="hl">FOLD</span>
+Fold:  £2,773
+Call:  65% × £3,728 = £2,423</div>
+<p class="pln">Fold. Folding keeps £2,773; calling is worth £2,423 on average, £350 less, even though you win two times in three.</p></div>
+<div class="box trap"><span class="tag">Trap question: when does this stop?</span>
+<p>The same four stacks, but the whole £10,000 goes to first place. What share must you win to call A?</p>
+<details><summary>Show the answer</summary>
+<p><strong>50.0%.</strong> With one prize, your worth is your share of the chips times the prize, so doubling gains exactly what busting loses. The bubble factor is 1 and the pressure is gone.</p>
+</details></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> C calls an all-in from A. C is worth £2,045 now and £2,919 after winning. What is C's bubble factor?</p>
+<p><strong>Q2.</strong> What share of the time must D win to call an all-in from A?</p>
+<p><strong>Q3.</strong> A knocks out D. How much prize money does C gain without playing?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 2.3.</strong> Loss £2,045; gain £2,919 − £2,045 = £874; £2,045 ÷ £874 = 2.3.<br>
+<em>Think: "Lose it all, or gain the difference: loss over gain."</em></p>
+<p><strong>Q2. 64.2%.</strong> Loss £1,454; gain £809; £1,454 ÷ (£1,454 + £809) = 64.2%.<br>
+<em>Think: "The short stack has least to lose, so it needs the least."</em></p>
+<p><strong>Q3. £680.</strong> £2,725 − £2,045 = £680.<br>
+<em>Think: "Three left, three paid: third prize is now certain."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> calling an all-in on the bubble with anything that wins over half the time. <span class="right">Right:</span> work out loss ÷ (loss + gain): here you need 74.4%.</li>
+<li><span class="wrong">Wrong:</span> "the short stack is under the most pressure." <span class="right">Right:</span> against the leader, the bigger stack at risk has more to lose.</li>
+<li><span class="wrong">Wrong:</span> multiplying a cash-game win rate by the bubble factor. <span class="right">Right:</span> the win rate needed is loss ÷ (loss + gain).</li>
+<li><span class="wrong">Wrong:</span> gambling with a middle stack while a shorter stack is about to go out. <span class="right">Right:</span> their knockout pays you for nothing.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Worth = prize money by ICM
+Loss = worth now − worth if you lose
+Gain = worth if you win − worth now
+Bubble factor = loss ÷ gain
+Need = loss ÷ (loss + gain)
+One prize only: factor is 1</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Near the prizes, a loss costs more than a win gains.</li>
+<li>The opening call needs 74.4%; a 65% hand folds.</li>
+<li>The pressure falls hardest on stacks with the most to lose, and least on the leader.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 14 correct</p>
+<div class="box pq" data-format="gbp" data-answer="10000">
+<p class="pq-q"><strong>1.</strong> Prizes of £5,000, £3,000 and £2,000. How much prize money is there in all?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£10,000</strong></p>
+<p>£5,000 + £3,000 + £2,000 = £10,000.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.5">
+<p class="pq-q"><strong>2.</strong> A has 200,000 of the 400,000 chips. What is A's share of the chips?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>50.0%</strong></p>
+<p>200,000 ÷ 400,000 = 50.0%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;More&quot;,&quot;Less&quot;,&quot;Exactly half&quot;]" data-answer="Less">
+<p class="pq-q"><strong>3.</strong> Is A worth more or less than half the prize money?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Less</strong></p>
+<p>A is worth £3,728 of the £10,000: first prize is capped at £5,000 and A can still finish lower.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpRound" data-answer="954.6613517201754">
+<p class="pq-q"><strong>4.</strong> You (B) are worth £2,773 now and £3,728 if you double through A. How much does winning gain you?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£955</strong></p>
+<p>£3,728 − £2,773 = £955.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec1" data-answer="2.905053886809487">
+<p class="pq-q"><strong>5.</strong> If you lose that all-in you get nothing. What is your bubble factor, to one decimal place?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>2.9</strong></p>
+<p>£2,773 ÷ £955 = 2.9.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.7439215875156536">
+<p class="pq-q"><strong>6.</strong> What share of the time must you win to call A's all-in?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>74.4%</strong></p>
+<p>£2,773 ÷ (£2,773 + £955) = 74.4%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Call&quot;,&quot;Fold&quot;]" data-answer="Fold">
+<p class="pq-q"><strong>7.</strong> Your hand wins 65% of the time against A's all-in. Call or fold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Fold</strong></p>
+<p>65% is below the 74.4% needed.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec1" data-answer="2.3390214638048255">
+<p class="pq-q"><strong>8.</strong> C is worth £2,045 now and £2,919 after doubling through A. What is C's bubble factor, to one decimal place?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>2.3</strong></p>
+<p>£2,045 ÷ £874 = 2.3.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.7005110596502435">
+<p class="pq-q"><strong>9.</strong> What share of the time must C win to call A's all-in?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>70.1%</strong></p>
+<p>£2,045 ÷ (£2,045 + £874) = 70.1%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.64237973430151">
+<p class="pq-q"><strong>10.</strong> What share of the time must D win to call A's all-in?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>64.2%</strong></p>
+<p>£1,454 ÷ (£1,454 + £809) = 64.2%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;B, the second stack&quot;,&quot;C&quot;,&quot;D, the short stack&quot;]" data-answer="B, the second stack">
+<p class="pq-q"><strong>11.</strong> Calling an all-in from A, who needs the highest win rate?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>B, the second stack</strong></p>
+<p>B needs 74.4%, C 70.1%, D 64.2%: B has the most to lose.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.5641061007957561">
+<p class="pq-q"><strong>12.</strong> A is all-in against you. A is worth £3,728 now, £4,466 after winning and £2,773 after losing. What share of the time must A win?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>56.4%</strong></p>
+<p>£955 ÷ (£955 + £738) = 56.4%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpRound" data-answer="395.77497665732926">
+<p class="pq-q"><strong>13.</strong> A knocks out D. You were worth £2,773; now you are worth £3,169. How much did you gain?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£396</strong></p>
+<p>£3,169 − £2,773 = £396, without playing a hand.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.5">
+<p class="pq-q"><strong>14.</strong> If first place took the whole prize pool, what share must you win to call A's all-in?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>50.0%</strong></p>
+<p>With one prize, chips are money: the bubble factor is 1 and you need 50.0%.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="bubble">
+<h2>Tool: Bubble factor calculator</h2>
+<p>Type the stacks and the prizes, then choose two players; it works out what an all-in between them risks and gains for each, as in sections 2 and 3.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the lesson above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 15, how often to bluff: the fold rate a bluff needs, and how many bluffs a bet size allows.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
+<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/poker-engine.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+</body>
+</html>

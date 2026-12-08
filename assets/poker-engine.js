@@ -251,6 +251,69 @@
     return value.slice(0, n);
   }
 
+  // Prize money by ICM when some players may have no chips: they have finished
+  // in the lowest places and share those prizes; the rest play for the others.
+  function icmWithBusts(stacks, prizes) {
+    var live = [], out = stacks.map(function () { return 0; });
+    stacks.forEach(function (s, i) { if (s > 0) live.push(i); });
+    var v = icm(live.map(function (i) { return stacks[i]; }), prizes.slice(0, live.length));
+    live.forEach(function (i, k) { out[i] = v[k]; });
+    var bust = stacks.length - live.length, left = sum(prizes.slice(live.length, stacks.length));
+    stacks.forEach(function (s, i) { if (!(s > 0)) out[i] = left / bust; });
+    return out;
+  }
+
+  // Player `me` is all-in against player `them` for the smaller of their stacks,
+  // with nothing else in the pot. What `me` is worth now, after winning and after
+  // losing; the bubble factor (loss / gain); and the share of the time `me` must
+  // win for the all-in to pay: loss / (loss + gain).
+  function allIn(stacks, prizes, me, them, unit) {
+    var m = Math.min(stacks[me], stacks[them]);
+    var w = stacks.slice(), l = stacks.slice();
+    w[me] += m; w[them] -= m; l[me] -= m; l[them] += m;
+    var now = icmWithBusts(stacks, prizes)[me], win = icmWithBusts(w, prizes)[me], lose = icmWithBusts(l, prizes)[me];
+    // `shown` is the same sum from the figures as displayed (rounded to `unit`,
+    // 0.01 unless given), so the working on screen gives the answer on screen.
+    function sums(n, w, lo) {
+      var loss = n - lo, gain = w - n;
+      return {
+        now: n, win: w, lose: lo, loss: loss, gain: gain,
+        // Nothing to gain: no win rate is enough (Infinity, 1). Nothing at stake either way: null.
+        factor: gain > 0 ? loss / gain : (loss > 0 ? Infinity : null),
+        need: loss + gain > 0 ? loss / (loss + gain) : null
+      };
+    }
+    var u = unit || 0.01, out = sums(now, win, lose);
+    out.shown = sums(roundTo(now, u), roundTo(win, u), roundTo(lose, u));
+    return out;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Betting
+  // ---------------------------------------------------------------------------
+  // A bet into a pot on the last card. alpha: how often they must fold for a
+  // bluff to break even. defend: the least they must continue with (1 - alpha).
+  // bluffShare: the share of your bets that can be bluffs in balance.
+  // bluffsPerValue: balanced bluffs for each value combination.
+  function bet(pot, size) {
+    return { alpha: size / (pot + size), defend: pot / (pot + size), bluffShare: size / (pot + size + size), bluffsPerValue: size / (pot + size) };
+  }
+  // What a bluff with no chance of winning at showdown is worth, if they fold `foldRate` of the time.
+  function bluffValue(pot, size, foldRate) { return foldRate * pot - (1 - foldRate) * size; }
+
+  // The same fraction of the pot on each remaining street, called each time,
+  // that puts the whole stack in by the last one. { fraction, growth, streets: [{ pot, bet }] }.
+  function geometric(pot, stack, streets) {
+    var growth = Math.pow((pot + stack + stack) / pot, 1 / streets), fraction = (growth - 1) / 2;
+    var out = [], p = pot, left = stack;
+    for (var i = 0; i < streets; i++) {
+      var b = i === streets - 1 ? left : fraction * p;
+      out.push({ pot: p, bet: b });
+      left -= b; p += b + b;
+    }
+    return { fraction: fraction, growth: growth, streets: out };
+  }
+
   // Rounds each share to a whole `unit` (1 for pounds, 0.01 for pence) so that
   // the rounded shares still add up to `total`: the largest remainders get the
   // spare units. This is how a deal is paid out.
@@ -270,7 +333,9 @@
     range: range, kindName: kindName, combosOfKind: combosOfKind, combos: combos,
     generator: generator, equity: equity,
     shove: shove, callShove: callShove, chipUnit: chipUnit, roundTo: roundTo,
-    chipChop: chipChop, floorChop: floorChop, icm: icm, roundToTotal: roundToTotal
+    chipChop: chipChop, floorChop: floorChop, icm: icm, roundToTotal: roundToTotal,
+    icmWithBusts: icmWithBusts, allIn: allIn,
+    bet: bet, bluffValue: bluffValue, geometric: geometric
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwPoker = api;
