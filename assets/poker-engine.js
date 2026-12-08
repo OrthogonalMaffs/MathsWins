@@ -194,7 +194,16 @@
   // The step a short-stack sum is shown in: whole chips for tournament-sized
   // blinds, tenths or hundredths when the blinds are small (0.5 and 1 big blinds).
   function chipUnit(sb) { return sb >= 100 ? 1 : sb >= 10 ? 0.1 : 0.01; }
-  function roundTo(x, unit) { return Math.round(x / unit) * unit; }
+  // Rounding for display, done one way everywhere: halves go away from zero, as
+  // a person rounds, and the tiny extra undoes binary error (31.65 is stored as
+  // 31.649999...). toFixed alone would give 31.6 where the working gives 31.7.
+  function nearest(x) { return (x < 0 ? -1 : 1) * Math.round(Math.abs(x) + 1e-6); }
+  // x to `places` decimal places, as text: decimals(31.65, 1) is "31.7".
+  function decimals(x, places) {
+    var scale = Math.pow(10, places), n = nearest(x * scale) / scale;
+    return (n === 0 ? 0 : n).toFixed(places);
+  }
+  function roundTo(x, unit) { return nearest(x / unit) * unit; }
 
   // All amounts in chips; stack is the smaller of the two stacks before the blinds.
   // The verdict (`better`) is from the exact figures. `shown` is the same working
@@ -313,9 +322,9 @@
     // `shown`: the multiplier with enough decimal places (four or more) that
     // (multiplier - 1) / 2, worked out from the figure shown, gives the
     // fraction shown (a percentage to one decimal place).
-    var places = 4, tenths = function (x) { return (x * 100).toFixed(1); };
-    while (places < 12 && tenths((Number(growth.toFixed(places)) - 1) / 2) !== tenths(fraction)) places++;
-    return { fraction: fraction, growth: growth, streets: out, shown: { growth: growth.toFixed(places), fraction: tenths(fraction) + '%' } };
+    var places = 4, tenths = function (x) { return decimals(x * 100, 1); };
+    while (places < 12 && tenths((Number(decimals(growth, places)) - 1) / 2) !== tenths(fraction)) places++;
+    return { fraction: fraction, growth: growth, streets: out, shown: { growth: decimals(growth, places), fraction: tenths(fraction) + '%' } };
   }
 
   // Rounds each share to a whole `unit` (1 for pounds, 0.01 for pence) so that
@@ -336,7 +345,7 @@
     evaluate: evaluate, category: category,
     range: range, kindName: kindName, combosOfKind: combosOfKind, combos: combos,
     generator: generator, equity: equity,
-    shove: shove, callShove: callShove, chipUnit: chipUnit, roundTo: roundTo,
+    shove: shove, callShove: callShove, chipUnit: chipUnit, roundTo: roundTo, decimals: decimals,
     chipChop: chipChop, floorChop: floorChop, icm: icm, roundToTotal: roundToTotal,
     icmWithBusts: icmWithBusts, allIn: allIn,
     bet: bet, bluffValue: bluffValue, geometric: geometric

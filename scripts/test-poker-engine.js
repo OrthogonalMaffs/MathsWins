@@ -173,12 +173,27 @@ for (var t4 = 0; t4 < 500; t4++) {
   gg.streets.forEach(function (s) { near(s.pot, pot4, 1e-6 * pot4, 'pot before a street'); near(s.bet / s.pot, gg.fraction, 1e-6, 'same fraction each street'); put += s.bet; pot4 += 2 * s.bet; });
   near(put, gs, 1e-9 * gs, 'the bets add up to the stack'); near(pot4, gp + 2 * gs, 1e-6 * pot4, 'final pot is pot plus both stacks');
 }
-// The fraction shown follows from the multiplier shown, for every pot and stack (found in review: 23% did not).
-var shownBad = [];
-for (var gp2 = 1; gp2 <= 60; gp2++) for (var gs2 = 1; gs2 <= 120; gs2++) for (var gn2 = 1; gn2 <= 3; gn2++) {
-  var sh2 = P.geometric(gp2, gs2, gn2).shown;
-  if (((Number(sh2.growth) - 1) / 2 * 100).toFixed(1) + '%' !== sh2.fraction || !/^\d+\.\d{4,}$/.test(sh2.growth)) shownBad.push([gp2, gs2, gn2].join('/'));
+// The fraction shown follows from the multiplier shown, for every pot and stack
+// (found in review: 23% did not, then 0.8% on exact halves). Checked in whole
+// numbers, halves rounding up as a person rounds, with no floating point:
+// tenths of a percent = round((G - 10^p) * 1000 / (2 * 10^p)), G the multiplier's digits.
+function tenthsFromShown(growthText) {
+  var p = growthText.split('.')[1].length, scale = 10n ** BigInt(p), G = BigInt(growthText.replace('.', ''));
+  var a = (G - scale) * 1000n, b = 2n * scale;
+  return (2n * a + b) / (2n * b);
 }
+var shownBad = [];
+for (var gp2 = 1; gp2 <= 100; gp2++) for (var gs2 = 1; gs2 <= 150; gs2++) for (var gn2 = 1; gn2 <= 3; gn2++) {
+  var sh2 = P.geometric(gp2, gs2, gn2).shown;
+  if (!/^\d+\.\d{4,}$/.test(sh2.growth) || !/^\d+\.\d%$/.test(sh2.fraction) || tenthsFromShown(sh2.growth) !== BigInt(sh2.fraction.replace(/[.%]/g, ''))) shownBad.push([gp2, gs2, gn2].join('/'));
+}
+[[12, 10, 2], [10, 115, 2], [80, 1, 1]].forEach(function (c) {
+  var sh = P.geometric(c[0], c[1], c[2]).shown;
+  check(tenthsFromShown(sh.growth) === BigInt(sh.fraction.replace(/[.%]/g, '')), 'sizing tie ' + c.join('/') + ': ' + sh.growth + ' gives ' + sh.fraction);
+});
+check(P.decimals(31.65, 1) === '31.7' && P.decimals(194.95, 1) === '195.0' && P.decimals(1.25, 1) === '1.3' && P.decimals(0.125, 2) === '0.13', 'halves round up, as a person rounds');
+check(P.decimals(-0.04, 1) === '0.0' && P.decimals(-2.25, 1) === '-2.3' && P.decimals(2.449999, 1) === '2.4' && P.decimals(1234.5, 0) === '1235', 'rounding: signs, near-halves and whole numbers');
+check(P.roundTo(-530.5, 1) === -531 && P.roundTo(0.125, 0.01).toFixed(2) === '0.13', 'roundTo rounds halves away from zero');
 check(!shownBad.length, 'sizing: the shown fraction follows from the shown multiplier: ' + shownBad.length + ' failed, e.g. ' + shownBad[0]);
 check(P.geometric(20, 60, 3).shown.fraction === '45.6%', 'pot 20, stack 60, three streets: 45.6%, shown multiplier ' + P.geometric(20, 60, 3).shown.growth);
 

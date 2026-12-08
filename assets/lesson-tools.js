@@ -56,20 +56,21 @@
   function signed(n) { return (Math.round(n) < 0 ? '\u2212' : '+') + grouped(n); }
   // A number to a given number of decimal places, thousands grouped: 1234.5 -> "1,234.50".
   function fixed(n, dp) {
-    var p = Math.abs(n).toFixed(dp).split('.');
+    var p = P.decimals(Math.abs(n), dp).split('.');
     return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (p[1] ? '.' + p[1] : '');
   }
   function places(unit) { return unit >= 1 ? 0 : unit >= 0.1 ? 1 : 2; }
   // Chips in the step a sum is shown in, with a sign: +221, \u22120.50.
-  function chips(n, unit) { var dp = places(unit); return (Number(n.toFixed(dp)) < 0 ? '\u2212' : '+') + fixed(n, dp); }
+  function chips(n, unit) { var dp = places(unit); return (Number(P.decimals(n, dp)) < 0 ? '\u2212' : '+') + fixed(n, dp); }
   // A number as the learner typed it: 10,000 or 0.5.
   function asTyped(n) { return fixed(n, n === Math.round(n) ? 0 : Math.min(2, (String(n).split('.')[1] || '').length)); }
   // The equity is simulated: about 0.3 of a percentage point either way.
   var MARGIN = 0.003;
-  function pct(x) { return (x * 100).toFixed(1) + '%'; }
+  // Every figure a tool shows is rounded by the engine's one rule (P.decimals).
+  function pct(x) { return fixed(x * 100, 1) + '%'; }
   function wholePounds(n) { return (Math.round(n) < 0 ? '\u2212' : '') + '\u00a3' + grouped(n); }
   function pounds(n) {
-    var p = Math.abs(n).toFixed(2).split('.');
+    var p = P.decimals(Math.abs(n), 2).split('.');
     return (n < -0.005 ? '−' : '') + '£' + grouped(Number(p[0])) + '.' + p[1];
   }
   // "10,000" or "10000" -> 10000; NaN if it isn't a number. A comma is read only as a thousands comma.
@@ -409,7 +410,7 @@
           .concat(sumLines('Gain:', m(w.win) + ' \u2212 ' + m(w.now), m(w.gain)));
         if (r.need === null) lines.push('Nothing at stake');
         else {
-          if (r.factor !== Infinity) lines.push('Bubble factor:  loss \u00f7 gain', '  = ' + r.factor.toFixed(1));
+          if (r.factor !== Infinity) lines.push('Bubble factor:  loss \u00f7 gain', '  = ' + fixed(r.factor, 1));
           lines.push('Must win:  loss \u00f7 (loss + gain)', '  = ' + pct(r.need));
         }
         return { r: r, box: mathsBox(lines) };
@@ -453,7 +454,7 @@
         .concat(sumLines('Bluff share:', m(b) + ' ÷ ' + m(p + b + b), pct(r.bluffShare)));
       var text = 'A bluff of ' + m(b) + ' into ' + m(p) + ' breaks even if they fold ' + pct(r.alpha) + ' of the time. In balance, ' + pct(r.bluffShare) + ' of your bets of this size can be bluffs.';
       if (hasValue) {
-        var n = v * r.bluffsPerValue, shown = n.toFixed(1);
+        var n = v * r.bluffsPerValue, shown = fixed(n, 1);
         lines = lines.concat(sumLines('Bluffs:', grouped(v) + ' × ' + m(b) + ' ÷ ' + m(p + b), shown));
         text += ' With ' + grouped(v) + ' value combination' + (v === 1 ? '' : 's') + ', that is ' + (Math.abs(n - Math.round(n)) < 0.05 ? grouped(Math.round(n)) : 'about ' + shown) + ' bluff combination' + (Math.abs(n - 1) < 0.05 ? '' : 's') + '.';
       }
@@ -491,7 +492,8 @@
       // Bets to the penny that still add up to the stack; each pot follows from the bets shown.
       var bets = P.roundToTotal(g.streets.map(function (x) { return x.bet; }), s, 0.01), running = p;
       if (bets.some(function (b) { return !(b > 0); })) return show(out, [problem('These amounts are too small to split into bets to the nearest 0.01. Use a bigger unit, such as chips in place of big blinds.')]);
-      var share = fixed(g.fraction * 100, 1) + '%';
+      // The fraction exactly as the engine shows it (it follows from the multiplier shown), thousands grouped.
+      var share = fixed(Number(g.shown.fraction.slice(0, -1)), 1) + '%';
       var growth = fixed(Number(g.shown.growth), g.shown.growth.split('.')[1].length);
       var lines = sumLines('Final pot:', a(p) + ' + ' + a(s) + ' + ' + a(s), a(p + s + s))
         .concat(sumLines('Growth:', a(p + s + s) + ' ÷ ' + a(p), fixed((p + s + s) / p, 2) + ' times'))
