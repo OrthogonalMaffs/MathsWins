@@ -16,8 +16,8 @@ Which courses exist, their module counts, tiers, prices and accent colours: PROJ
   - **Free lesson link card**, for a first module that has a lesson page: `<a class="mc" data-module="1" href="/academy/<slug>/module-1/">`, with no `locked` and no `onclick`.
 - A card is a link exactly when a lesson content file exists for its module, and the course page then holds no `TUTORIALS`, `SCENARIOS` or `TOOLS` entry for that module.
 - The test runs `loadMod`'s guard only for in-page cards. Who sees a lesson page is tested on the lesson page itself.
-- No typed count of what a module holds. Where a card shows one (Poker's "Tutorial + N + Tool"), the page counts it from its data.
-- One `loadMod` function, whose first statement is the access guard for this course: `if(window.mwAuth&&!mwAuth.canOpen('<slug>',<module number>))return;`.
+- No typed count of what a module holds. Where the card of an in-page module shows one ("Tutorial + N + Tool"), the page counts it from its data.
+- If any card opens in the page: one `loadMod` function, whose first statement is the access guard for this course: `if(window.mwAuth&&!mwAuth.canOpen('<slug>',<module number>))return;`. If every module has a lesson page (Poker): no `loadMod`, no `TUTORIALS`, `SCENARIOS` or `TOOLS`, no in-page answer checker and no button that calls them; the page keeps its landing screen only.
 - No access check of its own, and no read of a purchase flag. `mw-auth.js` locks and unlocks the cards (`applyModuleLocks()`).
 - Exactly one buy section with `id="mw-buy-section"`. On a tiered course it holds one box per tier, marked `data-tier="<tier>"`.
 - No hand-written prices or tier ranges. Use `data-price="<slug>.<tier>"` (or `data-price="<slug>"` for the card label) and `data-tier-range="<slug>.<tier>"`; `pricing.js` fills them in.
