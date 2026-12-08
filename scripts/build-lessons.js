@@ -63,7 +63,20 @@ function tierLinks(courseHtml, course) {
 // Numbers: inputs, formulas, formats
 // ---------------------------------------------------------------------------
 
-// A formula is + - * / ( ) > < over numbers and names already worked out.
+// The functions a formula may call, each of one number: sqrt(x), exp(x), ln(x)
+// and phi(x), the share of a normal curve below x standard deviations.
+// phi is summed as a series here; the test works it out a different way.
+function phi(x) {
+  if (x < -8) return 0;
+  if (x > 8) return 1;
+  var term = x, total = x;
+  for (var k = 1; k < 400 && Math.abs(term) > 1e-17 * Math.abs(total); k++) { term = term * x * x / (2 * k + 1); total += term; }
+  return 0.5 + total * Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI);
+}
+var FUNCTIONS = { sqrt: Math.sqrt, exp: Math.exp, ln: Math.log, phi: phi };
+
+// A formula is + - * / ( ) > < over numbers, names already worked out, and
+// the functions above.
 function evaluate(src, scope) {
   var tokens = src.match(/\s*(\d+(?:\.\d+)?|[A-Za-z_]\w*|[-+*\/()<>])/g);
   if (!tokens || tokens.join('').replace(/\s/g, '') !== src.replace(/\s/g, '')) throw new Error('cannot read formula: ' + src);
@@ -78,6 +91,14 @@ function evaluate(src, scope) {
     if (t === '-') return -atom();
     if (/^\d/.test(t)) return Number(t);
     if (/^[A-Za-z_]/.test(t)) {
+      if (Object.prototype.hasOwnProperty.call(FUNCTIONS, t)) {
+        if (take() !== '(') throw new Error(t + ' needs brackets in: ' + src);
+        var arg = compare();
+        if (take() !== ')') throw new Error('missing ) after ' + t + '( in: ' + src);
+        var y = FUNCTIONS[t](arg);
+        if (typeof y !== 'number' || !isFinite(y)) throw new Error(t + '(' + arg + ') is not a number in: ' + src);
+        return y;
+      }
       if (!Object.prototype.hasOwnProperty.call(scope, t)) throw new Error('unknown name "' + t + '" in formula: ' + src);
       return scope[t];
     }
@@ -115,6 +136,9 @@ var FORMATS = {
   pct0: function (v) { return Math.round(v * 100) + '%'; },
   pct1: function (v) { return (v * 100).toFixed(1) + '%'; },
   dec1: function (v) { return v.toFixed(1); },
+  dec2: function (v) { return v.toFixed(2); },
+  signed1: function (v) { var t = Math.abs(v).toFixed(1); return (v < 0 && Number(t) !== 0 ? '−' : '+') + grouped(t.split('.')[0]) + '.' + t.split('.')[1]; },
+  countRound: function (v) { return grouped(String(Math.round(v))); },
   dec3: function (v) { return v.toFixed(3); },
   gbp: function (v) { var n = whole(v, 'gbp'); return (n < 0 ? '−' : '') + pounds(n, 0); },
   gbpRound: function (v) { return pounds(Math.round(v), 0); },
@@ -134,6 +158,7 @@ function compute(lesson) {
   var values = {}, formats = {};
   Object.keys(lesson.inputs || {}).forEach(function (k) {
     if (typeof lesson.inputs[k] !== 'number') throw new Error('input "' + k + '" must be a number');
+    if (Object.prototype.hasOwnProperty.call(FUNCTIONS, k)) throw new Error('"' + k + '" is a function; give the input another name');
     values[k] = lesson.inputs[k]; formats[k] = 'int';
   });
   Object.keys(lesson.results || {}).forEach(function (k) {
@@ -310,7 +335,10 @@ var TOOLS = {
   deal: { title: 'Deal calculator', scripts: ['/assets/poker-engine.js'] },
   bubble: { title: 'Bubble factor calculator', scripts: ['/assets/poker-engine.js'] },
   bluff: { title: 'Bluff calculator', scripts: ['/assets/poker-engine.js'] },
-  sizing: { title: 'Bet sizing planner', scripts: ['/assets/poker-engine.js'] }
+  sizing: { title: 'Bet sizing planner', scripts: ['/assets/poker-engine.js'] },
+  reads: { title: 'Bluff share calculator', scripts: ['/assets/poker-engine.js'] },
+  bankroll: { title: 'Bankroll calculator', scripts: ['/assets/poker-engine.js'] },
+  swings: { title: 'Swings calculator', scripts: ['/assets/poker-engine.js'] }
 };
 
 // The empty tool, with its heading and a line on what it does. Without
@@ -479,6 +507,6 @@ function main(argv) {
   return 0;
 }
 
-module.exports = { render: render, compute: compute, evaluate: evaluate, fill: fill, card: card, context: context, load: load, tierLinks: tierLinks, titleCase: titleCase, FORMATS: FORMATS, TOKEN: TOKEN, TAGS: TAGS, TOOLS: TOOLS };
+module.exports = { render: render, compute: compute, evaluate: evaluate, fill: fill, card: card, context: context, load: load, tierLinks: tierLinks, titleCase: titleCase, FORMATS: FORMATS, FUNCTIONS: FUNCTIONS, TOKEN: TOKEN, TAGS: TAGS, TOOLS: TOOLS };
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));

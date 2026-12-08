@@ -24,7 +24,7 @@
   // Each number format a practice answer may have (FORMATS in
   // scripts/build-lessons.js), and the number it shows for a value.
   var SHOWN = {
-    int: same, count: same, dec1: same, dec3: same,
+    int: same, count: same, countRound: same, dec1: same, dec2: same, dec3: same, signed1: same,
     pct0: percent, pct1: percent, pct2: percent, pp1: percent,
     gbp: same, gbpSigned: same, chipsSigned: same,
     gbpRound: Math.abs, gbpAbs: Math.abs
@@ -46,7 +46,9 @@
     var value = SHOWN[answer.format](answer.value);
     // Halves round away from zero; the tiny extra undoes binary error (0.285 * 100).
     var digits = Math.round(Math.abs(value) * Math.pow(10, typed.places) + 1e-9);
-    return digits === typed.digits && (digits === 0 || typed.negative === (value < 0));
+    // Nought is right only when the answer is nought: 0.2% does not accept "0".
+    if (typed.digits === 0) return Math.abs(value) < 1e-9;
+    return digits === typed.digits && typed.negative === (value < 0);
   }
 
   check.FORMATS = Object.keys(SHOWN);

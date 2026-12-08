@@ -186,8 +186,27 @@ function termProblems(html, waivers) {
 
 // A second, separate way to work the numbers out, so a fault in the builder's
 // own arithmetic or formatting cannot agree with itself.
+// The formula functions, worked out here without the builder's code. phi, the
+// share of a normal curve below x, is added up as an area (Simpson's rule).
+function phiByArea(x) {
+  if (x < -8) return 0;
+  if (x > 8) return 1;
+  var n = 4000, h = x / n, area = 0, f = function (t) { return Math.exp(-t * t / 2); };
+  for (var i = 0; i <= n; i++) area += f(i * h) * (i === 0 || i === n ? 1 : i % 2 ? 4 : 2);
+  return 0.5 + area * h / 3 / Math.sqrt(2 * Math.PI);
+}
+var FORMULA_FUNCTIONS = { sqrt: function (x) { return Math.pow(x, 0.5); }, exp: function (x) { return Math.pow(Math.E, x); }, ln: function (x) { return Math.log2(x) * Math.LN2; }, phi: phiByArea };
+assert.deepStrictEqual(Object.keys(FORMULA_FUNCTIONS).sort(), Object.keys(builder.FUNCTIONS).sort(), 'the test knows every function a formula may call');
+[-3, -1.96, -0.625, 0, 0.5, 1, 1.976, 2.5, 4].forEach(function (x) {
+  assert.ok(Math.abs(phiByArea(x) - builder.FUNCTIONS.phi(x)) < 1e-12, 'phi(' + x + ') agrees between the builder and the test');
+});
+assert.ok(Math.abs(phiByArea(1.959964) - 0.975) < 1e-6 && Math.abs(phiByArea(-1) - 0.158655254) < 1e-8, 'phi matches the normal table');
+assert.strictEqual(builder.evaluate('sqrt(a * a) + exp(ln(b)) - phi(0)', { a: 3, b: 2 }), 4.5, 'functions in a formula');
+assert.throws(function () { builder.evaluate('sqrt(0 - 1)', {}); }, 'the root of a negative number is refused');
+assert.throws(function () { builder.evaluate('sqrt + 1', {}); }, 'a function needs brackets');
+
 function recompute(lesson) {
-  var names = [], vals = [], formats = {};
+  var names = Object.keys(FORMULA_FUNCTIONS), vals = names.map(function (n) { return FORMULA_FUNCTIONS[n]; }), formats = {};
   Object.keys(lesson.inputs).forEach(function (k) { names.push(k); vals.push(lesson.inputs[k]); formats[k] = 'int'; });
   Object.keys(lesson.results).forEach(function (k) {
     var r = lesson.results[k];
@@ -210,6 +229,9 @@ var SHOW = {
   pct0: function (v) { return Math.round(v * 100) + '%'; },
   pct1: function (v) { return (Math.round(v * 1000) / 10).toFixed(1) + '%'; },
   dec1: function (v) { return (Math.round(v * 10) / 10).toFixed(1); },
+  dec2: function (v) { return (Math.round(v * 100) / 100).toFixed(2); },
+  signed1: function (v) { var n = Math.round(Math.abs(v) * 10) / 10; return (v < 0 && n !== 0 ? '−' : '+') + money(n, 1).slice(1); },
+  countRound: function (v) { return money(Math.round(v), 0).slice(1); },
   dec3: function (v) { return (Math.round(v * 1000) / 1000).toFixed(3); },
   gbp: function (v) { assert.ok(Number.isInteger(Math.round(v * 1e6) / 1e6), 'gbp from whole pounds'); return (v < 0 ? '−' : '') + money(v, 0); },
   gbpRound: function (v) { return money(v, 0); },
@@ -571,8 +593,13 @@ marks({ value: 2598960, format: 'count' }, ['2,598,960', '2598960', '2 598 960']
 marks({ value: 0.625, format: 'pct1' }, ['62.5', '63'], ['62']);
 marks({ value: 0.285, format: 'pct1' }, ['28.5', '29'], ['28']);
 marks({ value: 2.905, format: 'dec1' }, ['2.9', '3', '2.91'], ['2.8', '2', '29']);
+marks({ value: 15.68, format: 'dec2' }, ['15.68', '15.7', '16'], ['15.6', '15']);
+marks({ value: -10.68, format: 'signed1' }, ['-10.7', '\u221210.7', '-11'], ['10.7', '-10.6']);
+marks({ value: 614656, format: 'countRound' }, ['614656', '614,656'], ['614,000', '614657']);
 marks({ value: 0.488, format: 'dec3' }, ['0.488', '.488', '0.49'], ['48.8', '0.4']);
-marks({ value: 0, format: 'gbp' }, ['0', '£0'], ['1', '-1']);
+marks({ value: 0, format: 'gbp' }, ['0', '£0', '-0', '0.00'], ['1', '-1']);
+marks({ value: 0.0019, format: 'pct1' }, ['0.2', '0.19'], ['0', '0.0', '-0.2', '1']);
+marks({ value: -0.04, format: 'signed1' }, ['-0.04'], ['0', '-0', '0.0', '0.04']);
 marks({ option: 'Fold' }, ['Fold'], ['Call', 'fold', 'FOLD', 'Fol', '']);
 
 // Practice questions: one lesson built here, then broken one way at a time.

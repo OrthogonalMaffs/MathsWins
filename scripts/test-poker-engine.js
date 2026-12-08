@@ -193,9 +193,62 @@ for (var gp2 = 1; gp2 <= 100; gp2++) for (var gs2 = 1; gs2 <= 150; gs2++) for (v
 });
 check(P.decimals(31.65, 1) === '31.7' && P.decimals(194.95, 1) === '195.0' && P.decimals(1.25, 1) === '1.3' && P.decimals(0.125, 2) === '0.13', 'halves round up, as a person rounds');
 check(P.decimals(-0.04, 1) === '0.0' && P.decimals(-2.25, 1) === '-2.3' && P.decimals(2.449999, 1) === '2.4' && P.decimals(1234.5, 0) === '1235', 'rounding: signs, near-halves and whole numbers');
+check(P.decimals(1e22, 1) === '10000000000000000000000.0' && P.decimals(-4e21, 0) === '-4000000000000000000000' && P.decimals(1e20, 2) === '100000000000000000000.00', 'huge figures are written out in digits, never as 1e+22');
+check(P.shownSoThat(1e22, 1, function () { return true; }) === '10000000000000000000000.0', 'a huge figure can still be shown');
+check(P.decimals(Infinity, 2) === 'Infinity' && P.decimals(NaN, 1) === 'NaN' && P.shownSoThat(0.001, 1, function (x) { return P.decimals(1000 / x, 0) === '1000000'; }) === '0.001', 'a figure with no value does not stop the search for enough decimal places');
 check(P.roundTo(-530.5, 1) === -531 && P.roundTo(0.125, 0.01).toFixed(2) === '0.13', 'roundTo rounds halves away from zero');
 check(!shownBad.length, 'sizing: the shown fraction follows from the shown multiplier: ' + shownBad.length + ' failed, e.g. ' + shownBad[0]);
 check(P.geometric(20, 60, 3).shown.fraction === '45.6%', 'pot 20, stack 60, three streets: 45.6%, shown multiplier ' + P.geometric(20, 60, 3).shown.growth);
+
+// 5c. Reads (Module 17), bankroll (18) and swings (19).
+var bc = P.betCount(1000, 0.3, 0.85, 0.2);
+check(Math.round(bc.value) === 255 && Math.round(bc.bluffs) === 140 && Math.round(bc.bets) === 395, 'Module 17: 255 value bets and 140 bluffs');
+near(bc.share, 140 / 395, 1e-12, 'Module 17: 35.4% of bets are bluffs');
+near(P.callValue(100, 100, bc.share), (140 * 200 - 255 * 100) / 395, 1e-9, 'Module 17: calling is worth +6.33');
+near(P.callValue(100, 100, P.betCount(1000, 0.3, 0.85, 0.1).share), -35.38, 0.005, 'Module 17: -35.38 against the tight player');
+near(P.callValue(100, 100, 1 / 3), 0, 1e-9, 'a call at the balanced bluff share is worth nothing');
+check(P.betCount(1000, 0.3, 0, 0).share === null, 'a player who never bets has no bluff share');
+// The normal curve, against an area added up here (Simpson's rule) and table values.
+function areaBelow(x) {
+  var n = 4000, h = x / n, a = 0;
+  for (var i = 0; i <= n; i++) a += Math.exp(-(i * h) * (i * h) / 2) * (i === 0 || i === n ? 1 : i % 2 ? 4 : 2);
+  return 0.5 + a * h / 3 / Math.sqrt(2 * Math.PI);
+}
+[-6, -3, -1.96, -0.625, -0.1, 0, 0.3, 1, 1.976, 2.5, 5].forEach(function (x) { near(P.normalBelow(x), areaBelow(x), 1e-12, 'normal curve below ' + x); });
+near(P.normalBelow(1.959964), 0.975, 1e-6, 'normal table: 1.96'); near(P.normalBelow(-1), 0.158655254, 1e-8, 'normal table: -1');
+check(P.normalBelow(-50) === 0 && P.normalBelow(50) === 1, 'far tails');
+check(P.normalBelow(-9) > 1e-19 && P.normalBelow(-9) < 1.3e-19 && Math.abs(P.normalBelow(-6.0001) / P.normalBelow(-5.9999) - 1) < 0.01, 'the far tail is tiny but not nought, and joins the series smoothly');
+near(P.fallChance(5, 80, 1000), 0.2096, 0.0001, 'Module 18: 10 buy-ins, 21.0%');
+near(P.fallChance(5, 80, 3000), 0.0092, 0.0001, 'Module 18: 30 buy-ins, 0.9%');
+check(P.fallChance(0, 80, 1000) === 1 && P.fallChance(-2, 80, 1000) === 1, 'without an edge, ruin is certain');
+check(P.kellyBankroll(5, 80) === 1280, 'Module 18: Kelly bankroll 1,280 big blinds');
+near(P.fallChance(5, 80, P.kellyBankroll(5, 80)), Math.exp(-2), 1e-12, 'at the Kelly bankroll the risk is e to the -2');
+near(P.fallChance(5, 80, P.bankrollFor(5, 80, 0.01)), 0.01, 1e-12, 'the bankroll for a 1% risk has a 1% risk');
+near(P.kellyShare(0.55, 1), 0.10, 1e-12, 'Module 18: Kelly share 10%'); near(P.kellyShare(0.5, 1), 0, 1e-12, 'no edge, no stake');
+// The risk-of-ruin formula against a simulated bankroll: steps of 25 hands,
+// 4,000 players, 400,000 hands each. Checking only every 25 hands misses some
+// dips below zero, so the simulation should come out a little under 21.0%.
+(function () {
+  var rnd = P.generator(99), broke = 0, players = 4000, steps = 16000, drift = 5 / 4, spread = 80 / 2;
+  for (var pl = 0; pl < players; pl++) {
+    var roll = 1000;
+    for (var st = 0; st < steps; st += 2) {
+      var u = Math.sqrt(-2 * Math.log(1 - rnd())), v = 2 * Math.PI * rnd();
+      roll += drift + spread * u * Math.cos(v); if (roll <= 0) { broke++; break; }
+      roll += drift + spread * u * Math.sin(v); if (roll <= 0) { broke++; break; }
+      if (roll > 12000) break; // from here the chance of ruin is under one in a hundred million
+    }
+  }
+  var share = broke / players;
+  check(share > 0.17 && share < 0.225, 'simulated risk of ruin with 10 buy-ins is close to 21.0%: ' + share);
+})();
+var ra = P.resultsAfter(5, 80, 10000);
+check(ra.average === 500 && ra.swing === 800 && ra.ratio === 0.625, 'Module 19: +500, give or take 800');
+near(ra.lossChance, 0.2660, 0.0001, 'Module 19: 26.6% behind after 10,000 hands');
+near(P.resultsAfter(5, 80, 100000).lossChance, 0.0241, 0.0001, 'Module 19: 2.4% behind after 100,000 hands');
+near(P.winRateMargin(80, 10000), 15.68, 1e-9, 'Module 19: margin 15.68'); near(P.handsForMargin(80, 2), 614656, 1e-6, 'Module 19: 614,656 hands');
+near(P.winRateMargin(80, P.handsForMargin(80, 2)), 2, 1e-9, 'the hands for a margin give that margin');
+check(P.shownSoThat(1.63299316, 4, function (g) { return P.decimals((g - 1) / 2 * 100, 1) === '31.6'; }) === '1.63299', 'a figure is shown with enough places for its working');
 
 // 6. Short stacks: Module 12's figures.
 var fold = 921 / 1225;

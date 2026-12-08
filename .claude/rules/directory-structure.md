@@ -36,7 +36,7 @@ academy/                            # Courses (see academy-courses.md)
   blackjack/
   poker/
     module-1/                       # A lesson page: built by scripts/build-lessons.js, never edited by hand (see lesson-standard.md)
-    module-2/ … module-16/          # Lesson pages, as module-1/
+    module-2/ … module-19/          # Lesson pages, as module-1/
   sports-betting/
   roulette/
   craps/
@@ -118,8 +118,8 @@ assets/
   lesson.css                        # Every style of a lesson page: boxes, colours, locked view
   lesson.js                         # Shows a lesson or its locked view, by asking mwAuth.canOpen
   practice-check.js                 # Marks a practice answer: the one rule, shared with the tests
-  lesson-tools.js                   # The calculator a lesson may end with (combos, shove, deal, bubble, bluff, sizing)
-  poker-engine.js                   # Poker hands, ranges, equity, short-stack sums, ICM, deals, all-in pressure, bluffs and bet sizes; tested by scripts/test-poker-engine.js
+  lesson-tools.js                   # The calculator a lesson may end with (combos, shove, deal, bubble, bluff, sizing, reads, bankroll, swings)
+  poker-engine.js                   # Poker hands, ranges, equity, short-stack sums, ICM, deals, all-in pressure, bluffs, bet sizes, reads, bankroll and swings; tested by scripts/test-poker-engine.js
   cards.css                         # How a playing card looks; the four-colour deck
   cards.js                          # The same card markup for scripts
   fonts/                            # Self-hosted woff2 files, fonts.css and licences
@@ -144,5 +144,6 @@ scripts/
   test-maths-boxes.js               # Maths boxes use the shared rule and the one source convention
   test-course-screens.js            # On every course page the screens are siblings and <div> tags balance
   test-lessons.js                   # Every lesson page matches its content file and the lesson standard
+  test-poker-engine.js              # /assets/poker-engine.js against independent counts, a separate evaluator, a simulation and the lessons' own figures
   test-publish-scope.js             # _config.yml excludes every internal file and nothing the site loads or the sitemap lists
 ```

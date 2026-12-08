@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Variance and Downswings: Poker School Module 19 | MathsWins</title>
+<meta name="description" content="Poker variance worked out: the chance a winning player is behind after any number of hands, how well results show a win rate, and how deep downswings go.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/poker/module-19/">
+<meta property="og:title" content="Variance and Downswings: Poker School Module 19">
+<meta property="og:description" content="Poker variance worked out: the chance a winning player is behind after any number of hands, how well results show a win rate, and how deep downswings go.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/poker/module-19/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Variance and Downswings","description":"Poker variance worked out: the chance a winning player is behind after any number of hands, how well results show a win rate, and how deep downswings go.","url":"https://mathswins.co.uk/academy/poker/module-19/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Poker School","url":"https://mathswins.co.uk/academy/poker/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/poker/19.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="poker" data-module="19">
+
+<div class="kicker"><a href="/academy/poker/">Poker School</a> · Module 19</div>
+<h1>Variance and Downswings</h1>
+<p class="sub">How long luck can hide a real edge, and how far a winning player's results can fall.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You are a winning cash-game player. Assume your true win rate is 5 big blinds per 100 hands, with a standard deviation of 80 (both as in Module 18).</p>
+<p>You play 10,000 hands, which is several months for most people who play in their spare time.</p>
+<p>What is the chance that after those 10,000 hands you have lost money? You're a winner over a decent stretch, so most people say "very small". (It's worked out in section 2.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Your edge grows with the number of hands, but luck grows with its square root, so it takes a very long time for skill to show through.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Edge against luck</div>
+<div><b>2</b>The chance of being behind</div>
+<div><b>3</b>How well do you know your win rate?</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the average result and the typical swing over any number of hands.</li>
+<li>Work out the chance a winning player is behind.</li>
+<li>Work out how well a set of results pins down a win rate.</li>
+<li>Work out the chance of a downswing of a given size.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this lesson</h3>
+<p>This lesson is part of Poker School. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="poker.basic"></span></div><div class="range"><span data-tier-range="poker.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq00c7775lBbR9eHfcwg0o" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="poker.advanced"></span></div><div class="range"><span data-tier-range="poker.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228k0IJ01h7AT7eNcwg0q" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="poker.master"></span></div><div class="range"><span data-tier-range="poker.master"></span></div><a class="buy" href="https://buy.stripe.com/8x2cMYcrr3dt9J156Fcwg0r" target="_blank" rel="noopener">Get Master</a></div>
+<div class="tier" data-tier="pro"><div class="name">Pro</div><div class="price"><span data-price="poker.pro"></span></div><div class="range"><span data-tier-range="poker.pro"></span></div><a class="buy" href="https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p" target="_blank" rel="noopener">Get Pro</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/poker/">See everything in Poker School</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Players quit, move up or change their game on the strength of results that are mostly luck. Knowing how much is luck stops you doing the same.</div>
+
+<h2><span class="num">1</span>Edge against luck</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Variance</dfn>: the luck in your results; how far they spread around their average. The standard deviation of Module 18 measures it.</p></div>
+<p>Over more hands, the average result grows in step with the number of hands. The typical swing grows too, but only with the square root of it:</p>
+<div class="mb">Average = win rate × hundreds of hands
+Swing = standard deviation
+  × square root of hundreds of hands
+Over 100 hands:  +5, give or take 80</div>
+<p class="pln">Play four times as many hands and you expect four times the profit, but the swing only doubles. That is how skill eventually beats luck, and why it takes so long.</p>
+<div class="box example"><span class="tag">Worked example: 10,000 hands</span>
+<div class="mb">Hundreds of hands:  10,000 ÷ 100 = 100
+Average:  5 × 100 = 500
+Square root of 100:  10
+Swing:  80 × 10 = 800</div>
+<p class="pln">After 10,000 hands you expect to be 500 big blinds up, give or take 800. The swing is still bigger than the profit.</p></div>
+<div class="tw"><table><thead><tr><th class="n">Hands</th><th class="n">Average result</th><th class="n">Typical swing</th></tr></thead>
+<tbody><tr><td class="n">1,000</td><td class="n">+50</td><td class="n">253</td></tr><tr><td class="n">10,000</td><td class="n">+500</td><td class="n">800</td></tr><tr><td class="n">50,000</td><td class="n">+2,500</td><td class="n">1,789</td></tr><tr><td class="n">100,000</td><td class="n">+5,000</td><td class="n">2,530</td></tr></tbody></table></div>
+<p class="pln">In big blinds. The average result only becomes bigger than the swing after about 25,600 hands.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Average result = win rate × hundreds of hands.</li>
+<li>Swing = standard deviation × the square root of hundreds of hands.</li>
+<li>At 10,000 hands: +500, give or take 800.</li></ol></div>
+
+<h2><span class="num">2</span>The chance of being behind</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The normal curve</dfn>: the bell-shaped pattern that totals of many small, separate results follow. Once you know the average and the swing, it gives the chance of landing above or below any figure.</p></div>
+<p>In this lesson we assume your results over thousands of hands follow the normal curve. That is a good fit for cash games. It is a poor one for tournaments, where a few large prizes carry the profit.</p>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<p>Divide the average by the swing to see how many swings above zero you expect to be. The normal curve turns that into a chance:</p>
+<div class="mb">Average ÷ swing:  500 ÷ 800 = 0.625
+Chance of finishing below zero
+  (normal curve) = <span class="hl">26.6%</span></div>
+<p class="pln">You expect to be only 0.625 of a swing above zero, so a loss is not rare: it happens 26.6% of the time. More than one winning player in four is behind after 10,000 hands.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"How many big blinds should I be up? How big is the swing over this many hands? If the profit is less than one swing, losing is an ordinary result."</p></div>
+<div class="tw"><table><thead><tr><th class="n">Hands</th><th class="n">Chance a 5-per-100 winner is behind</th></tr></thead>
+<tbody><tr><td class="n">1,000</td><td class="n">42.2%</td></tr><tr><td class="n">10,000</td><td class="n">26.6%</td></tr><tr><td class="n">50,000</td><td class="n">8.1%</td></tr><tr><td class="n">100,000</td><td class="n">2.4%</td></tr></tbody></table></div>
+<p class="pln">After 1,000 hands a real winner is behind nearly as often as ahead. It takes 100,000 hands for a loss to become unusual.</p>
+<div class="box trap"><span class="tag">Trap question: a losing month</span>
+<p>You've lost over your last 10,000 hands. Does that show you're a losing player?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> A player who truly wins 5 per 100 loses over 10,000 hands 26.6% of the time. A losing stretch that long is what a winner should expect about once in four tries. It is weak evidence either way.</p>
+</details></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">How does the normal curve give 26.6%?</p>
+<p>It is a fixed table: 0.625 swings below the average always cuts off the same share of the curve, 26.6%. There is no neat formula for it, so people look it up. The tool at the end of this lesson does that step.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Average ÷ swing says how far above zero you expect to be.</li>
+<li>The normal curve turns that into the chance of a loss.</li>
+<li>10,000 hands: 26.6%. 100,000 hands: 2.4%.</li></ol></div>
+
+<h2><span class="num">3</span>How well do you know your win rate?</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A 95% range</dfn>: a range worked out from your results so that, 95 times in 100, it contains your true win rate.</p></div>
+<p>Turn the question round. You don't know your true win rate; you only have results. The range is what you saw, give or take 1.96 swings of the win rate:</p>
+<div class="mb">Margin = 1.96 × standard deviation
+  ÷ square root of hundreds of hands</div>
+<p class="pln">The more hands, the bigger the square root and the tighter the range.</p>
+<div class="box example"><span class="tag">Worked example: a friend's 10,000 hands</span>
+<p>A friend has won 15 big blinds per 100 hands over 10,000 hands and says they're crushing the game. Assume the same standard deviation, 80.</p>
+<div class="mb">Square root of 100:  10
+Margin:  1.96 × 80 ÷ 10 = 15.68
+Low:   15 − 15.68 = −0.7
+High:  15 + 15.68 = +30.7</div>
+<p class="pln">Their true win rate could be anywhere from −0.7 to +30.7. They may be a big winner. On this evidence they may also be breaking even.</p></div>
+<div class="tw"><table><thead><tr><th class="n">Hands</th><th class="n">Margin either side</th></tr></thead>
+<tbody><tr><td class="n">1,000</td><td class="n">±49.6</td></tr><tr><td class="n">10,000</td><td class="n">±15.7</td></tr><tr><td class="n">50,000</td><td class="n">±7.0</td></tr><tr><td class="n">100,000</td><td class="n">±5.0</td></tr></tbody></table></div>
+<p class="pln">In big blinds per 100 hands. To know a win rate to within 2 either side takes about 614,656 hands.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Margin = 1.96 × standard deviation ÷ the square root of hundreds of hands.</li>
+<li>10,000 hands pins a win rate down only to ±15.7.</li>
+<li>Within ±2 takes about 614,656 hands.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A downswing</dfn>: a fall from a high point in your results to a later low.</p></div>
+<p>How deep can one go? Module 18's risk-of-ruin formula answers it, with the size of the fall in place of the bankroll: it gives the chance that, from where you are now, you will at some point be that far below.</p>
+<div class="box example"><span class="tag">Worked example: ten buy-ins down</span>
+<p>A fall of 10 buy-ins of 100 big blinds is 1,000 big blinds.</p>
+<div class="mb">Swing squared:  80 × 80 = 6,400
+Power:  2 × 5 × 1,000 ÷ 6,400 = 1.56
+e to the power −1.56:
+  = 21.0%</div>
+<p class="pln">From any point, a 5-per-100 winner has a 21.0% chance of later being 10 buy-ins below it. Play long enough and it will happen to you more than once.</p></div>
+<div class="tw"><table><thead><tr><th>Fall</th><th class="n">Chance of it, from any point</th></tr></thead>
+<tbody><tr><td>5 buy-ins</td><td class="n">45.8%</td></tr><tr><td>10 buy-ins</td><td class="n">21.0%</td></tr><tr><td>20 buy-ins</td><td class="n">4.4%</td></tr></tbody></table></div>
+<p class="pln">A five buy-in fall is close to an even chance. Even a twenty buy-in fall, which feels like proof that something is wrong, comes to a real winner about one time in twenty-three.</p>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> Same win rate and standard deviation. Over 40,000 hands, what is the average result and the typical swing, in big blinds?</p>
+<p><strong>Q2.</strong> You have won 8 big blinds per 100 over those 40,000 hands. What is the 95% range for your true win rate?</p>
+<p><strong>Q3.</strong> From today, what is the chance a 5-per-100 winner will at some point be 20 buy-ins below where they are now?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. +2,000, give or take 1,600.</strong> 400 hundreds of hands: 5 × 400 = 2,000. Square root of 400 is 20: 80 × 20 = 1,600.<br>
+<em>Think: "Four hundred hundreds; the root is twenty."</em></p>
+<p><strong>Q2. +0.2 to +15.8.</strong> Margin: 1.96 × 80 ÷ 20 = 7.84. 8 − 7.84 and 8 + 7.84.<br>
+<em>Think: "The margin is nearly as big as what I saw."</em></p>
+<p><strong>Q3. 4.4%.</strong> Twice the power for 10 buy-ins; e to that negative power is 4.4%.<br>
+<em>Think: "Twice the fall squares the chance: a fifth of a fifth."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> "I lost this month, so I'm playing badly." <span class="right">Right:</span> a winner loses over 10,000 hands 26.6% of the time.</li>
+<li><span class="wrong">Wrong:</span> "I'm up 15 per 100 over 10,000 hands, so that's my win rate." <span class="right">Right:</span> the range is −0.7 to +30.7.</li>
+<li><span class="wrong">Wrong:</span> using these sums for tournaments. <span class="right">Right:</span> tournament results don't follow the normal curve; they swing far more.</li>
+<li><span class="wrong">Wrong:</span> treating a ten buy-in fall as a sign something has changed. <span class="right">Right:</span> from any point, a winner faces a 21.0% chance of one.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">H = hands ÷ 100
+Average = win rate × H
+Swing = SD × square root of H
+Loss chance: normal curve at
+  average ÷ swing below zero
+Margin = 1.96 × SD ÷ root of H
+Fall of D big blinds: e to the
+  −(2 × win rate × D ÷ SD squared)</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The edge grows with the hands; luck with their square root.</li>
+<li>The opening problem: a 26.6% chance of a loss over 10,000 hands.</li>
+<li>Judge your play by your decisions; results need tens of thousands of hands to mean much.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 15 correct</p>
+<div class="box pq" data-format="count" data-answer="500">
+<p class="pq-q"><strong>1.</strong> Win rate 5 big blinds per 100 hands. What is the average result over 10,000 hands, in big blinds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>500</strong></p>
+<p>5 × 100 = 500.</p>
+</details>
+</div>
+<div class="box pq" data-format="countRound" data-answer="800">
+<p class="pq-q"><strong>2.</strong> Standard deviation 80 per 100 hands. What is the typical swing over 10,000 hands, in big blinds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>800</strong></p>
+<p>Square root of 100 is 10: 80 × 10 = 800.</p>
+</details>
+</div>
+<div class="box pq" data-format="countRound" data-answer="2529.8221281347032">
+<p class="pq-q"><strong>3.</strong> What is the typical swing over 100,000 hands, to the nearest big blind?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>2,530</strong></p>
+<p>80 × the square root of 1,000 = 2,530.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec3" data-answer="0.625">
+<p class="pq-q"><strong>4.</strong> Over 10,000 hands, what is the average result divided by the swing?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.625</strong></p>
+<p>500 ÷ 800 = 0.625.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;About 3%&quot;,&quot;About 27%&quot;,&quot;About 50%&quot;]" data-answer="About 27%">
+<p class="pq-q"><strong>5.</strong> What is the chance a 5-per-100 winner has lost money after 10,000 hands?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>About 27%</strong></p>
+<p>0.625 of a swing above zero: the normal curve gives 26.6%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;About 2%&quot;,&quot;About 12%&quot;,&quot;About 27%&quot;]" data-answer="About 2%">
+<p class="pq-q"><strong>6.</strong> And after 100,000 hands?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>About 2%</strong></p>
+<p>The average is now nearly two swings above zero: 2.4%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;It stays the same&quot;,&quot;It doubles&quot;,&quot;It goes up four times&quot;]" data-answer="It doubles">
+<p class="pq-q"><strong>7.</strong> You play four times as many hands. What happens to the typical swing?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>It doubles</strong></p>
+<p>The swing grows with the square root of the hands, and the root of four is two.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec2" data-answer="15.680000000000001">
+<p class="pq-q"><strong>8.</strong> Standard deviation 80, 10,000 hands. What is the 95% margin on the win rate, to two decimal places?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>15.68</strong></p>
+<p>1.96 × 80 ÷ 10 = 15.68.</p>
+</details>
+</div>
+<div class="box pq" data-format="signed1" data-answer="-0.6800000000000015">
+<p class="pq-q"><strong>9.</strong> A player has won 15 per 100 over 10,000 hands. What is the bottom of the 95% range for their true win rate?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>−0.7</strong></p>
+<p>15 − 15.68 = −0.7.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Yes&quot;,&quot;No&quot;]" data-answer="Yes">
+<p class="pq-q"><strong>10.</strong> Could that player be a break-even player who has run well?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Yes</strong></p>
+<p>The range runs from −0.7 to +30.7, which includes nought.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;About 60,000&quot;,&quot;About 600,000&quot;,&quot;About 6,000&quot;]" data-answer="About 600,000">
+<p class="pq-q"><strong>11.</strong> About how many hands does it take to know a win rate to within 2 either side?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>About 600,000</strong></p>
+<p>(1.96 × 80 ÷ 2) squared, times 100: 614,656.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.20961138715109784">
+<p class="pq-q"><strong>12.</strong> From any point, what is the chance a 5-per-100 winner later falls 10 buy-ins below it?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>21.0%</strong></p>
+<p>Power 1.56; e to the power −1.56 = 21.0%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.45783336177161427">
+<p class="pq-q"><strong>13.</strong> And the chance of a 5 buy-in fall?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>45.8%</strong></p>
+<p>Half the power: e to the power −(half of 1.56) = 45.8%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Yes&quot;,&quot;No&quot;]" data-answer="No">
+<p class="pq-q"><strong>14.</strong> Do these sums apply to tournament results?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>No</strong></p>
+<p>Tournament results are a few large prizes and many losses; they don't follow the normal curve.</p>
+</details>
+</div>
+<div class="box pq" data-format="count" data-answer="2000">
+<p class="pq-q"><strong>15.</strong> Over 40,000 hands, what is the average result for a 5-per-100 winner, in big blinds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>2,000</strong></p>
+<p>5 × 400 = 2,000.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="swings">
+<h2>Tool: Swings calculator</h2>
+<p>Type a win rate, a standard deviation and a number of hands; it works out the average result, the swing, the chance of a loss and the 95% range, as in sections 1 to 3.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the lesson above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 20, tilt and discipline: what losing does to decisions, and what it costs.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
+<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/poker-engine.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+</body>
+</html>
