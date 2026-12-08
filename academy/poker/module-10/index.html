@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tournaments and ICM: Poker School Module 10 | MathsWins</title>
+<meta name="description" content="The Independent Chip Model worked out: what tournament chips are really worth in prize money, and how much extra equity an all-in call needs.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/poker/module-10/">
+<meta property="og:title" content="Tournaments and ICM: Poker School Module 10">
+<meta property="og:description" content="The Independent Chip Model worked out: what tournament chips are really worth in prize money, and how much extra equity an all-in call needs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/poker/module-10/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Tournaments and ICM","description":"The Independent Chip Model worked out: what tournament chips are really worth in prize money, and how much extra equity an all-in call needs.","url":"https://mathswins.co.uk/academy/poker/module-10/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Poker School","url":"https://mathswins.co.uk/academy/poker/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/poker/10.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="poker" data-module="10">
+
+<div class="kicker"><a href="/academy/poker/">Poker School</a> · Module 10</div>
+<h1>Tournaments and ICM</h1>
+<p class="sub">Why tournament chips aren't worth their face value, and what that does to an all-in call.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Three players are left in a tournament. The prizes are £500 for first, £300 for second and £200 for third. The chips:</p>
+<div class="tw"><table><thead><tr><th>Player</th><th class="n">Chips</th></tr></thead>
+<tbody><tr><td>A</td><td class="n">5,000</td></tr><tr><td>B (you)</td><td class="n">3,000</td></tr><tr><td>C</td><td class="n">2,000</td></tr></tbody></table></div>
+<p>A goes all-in. You can call with all your chips or fold. Assume C has folded, and there are no blinds or antes, so folding costs nothing.</p>
+<p>In a cash game you'd call with any hand that wins more than half the time. Here? Most players say the same. By the end of this lesson you'll work out the share you really need. (It's in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>In a tournament your chips buy a share of the prize money, not money itself, and losing all of them costs more than doubling them gains.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Chips aren't money</div>
+<div><b>2</b>The Independent Chip Model</div>
+<div><b>3</b>Calling an all-in</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Explain why a tournament chip isn't worth a fixed amount of money.</li>
+<li>Work out a player's share of the prize money from the chip counts, with ICM.</li>
+<li>Work out the equity you need to call an all-in when your tournament life is at stake.</li>
+<li>Say when tournament pressure disappears.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this lesson</h3>
+<p>This lesson is part of Poker School. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="poker.basic"></span></div><div class="range"><span data-tier-range="poker.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq00c7775lBbR9eHfcwg0o" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="poker.advanced"></span></div><div class="range"><span data-tier-range="poker.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228k0IJ01h7AT7eNcwg0q" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="poker.master"></span></div><div class="range"><span data-tier-range="poker.master"></span></div><a class="buy" href="https://buy.stripe.com/8x2cMYcrr3dt9J156Fcwg0r" target="_blank" rel="noopener">Get Master</a></div>
+<div class="tier" data-tier="pro"><div class="name">Pro</div><div class="price"><span data-price="poker.pro"></span></div><div class="range"><span data-tier-range="poker.pro"></span></div><a class="buy" href="https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p" target="_blank" rel="noopener">Get Pro</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/poker/">See everything in Poker School</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Tournament players lose money by playing chips as if they were cash. ICM is the arithmetic that stops it.</div>
+
+<h2><span class="num">1</span>Chips aren't money</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The payout structure</dfn>: how the prize money is split between finishing places.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Chip value</dfn>: your share of all the chips, times the prize money. It treats every chip as worth the same.</p></div>
+<div class="mb">All chips:
+  = 5,000 + 3,000 + 2,000
+  = 10,000
+A:  50.0% × £1,000 = £500.00</div>
+<p class="pln">On chip value, A's half of the chips is worth half the prize money. But nobody can win more than £500, and A can still finish third.</p>
+<div class="box trap"><span class="tag">Trap question: are chips worth the same to everyone?</span>
+<p>A has 50.0% of the chips. Is A's share of the prize money 50.0%?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> First place pays only £500, half the pool, and A wins it only half the time. The rest of the time A finishes second or third. Section 2 works out A's real share: 38.4%.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Chip value assumes every chip is worth the same money.</li>
+<li>It overstates big stacks and understates small ones.</li>
+<li>Prize money depends on where you finish, not how many chips you hold.</li></ol></div>
+
+<h2><span class="num">2</span>The Independent Chip Model</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>ICM</dfn> (Independent Chip Model): a way to turn chip counts into prize money. Each player's chance of finishing first is their share of the chips; given who finishes first, each other player's chance of second is their share of the chips that are left, and so on.</p></div>
+<div class="box example"><span class="tag">Worked example: what B is really worth</span>
+<p>B finishes first in proportion to B's chips. B finishes second if A wins and B beats C, or if C wins and B beats A:</p>
+<div class="mb">B first:  3,000 ÷ 10,000 = 30.0%
+B second:
+  = 50.0% × 60.0% + 20.0% × 37.5%
+  = 37.5%
+B third:  1 − 30.0% − 37.5% = 32.5%</div>
+<p class="pln">B wins about one time in three, comes second a bit more often, and third the rest.</p>
+<div class="mb">First:   £500 × 30.0% = £150.00
+Second:  £300 × 37.5% = £112.50
+Third:   £200 × 32.5% = £65.00
+B is worth:
+  = £150.00 + £112.50 + £65.00
+  = <span class="hl">£327.50</span></div>
+<p class="pln">B's 30.0% of the chips is worth £327.50, more than the £300.00 chip value says.</p></div>
+<p>The same sums for every player:</p>
+<div class="tw"><table><thead><tr><th>Player</th><th class="n">Chips</th><th class="n">Chip value</th><th class="n">ICM value</th></tr></thead>
+<tbody><tr><td>A</td><td class="n">50.0%</td><td class="n">£500.00</td><td class="n">£383.93</td></tr><tr><td>B</td><td class="n">30.0%</td><td class="n">£300.00</td><td class="n">£327.50</td></tr><tr><td>C</td><td class="n">20.0%</td><td class="n">£200.00</td><td class="n">£288.57</td></tr></tbody></table></div>
+<p class="pln">The big stack is worth less than its chips; the small stacks are worth more. The three ICM values add up to the whole £1,000.</p>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">A guide gives the big stack £433 here. Who's right?</p>
+<p>Work it out and you get £383.93. Check any ICM figure by adding up all the players' values: they must make the prize pool exactly. Trust the working, not the number.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>ICM: first place in proportion to chips; then second from the chips left.</li>
+<li>Here A is worth £383.93, B £327.50, C £288.57.</li>
+<li>Big stacks are worth less than their chips; small stacks more.</li></ol></div>
+
+<h2><span class="num">3</span>Calling an all-in</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Risk premium</dfn>: the extra equity, above what chips alone would need, that a tournament call needs because losing your chips costs more than doubling them gains.</p></div>
+<div class="box example"><span class="tag">Worked example: the three outcomes</span>
+<p>If you fold, you keep your ICM value. If you call and win, you have 6,000 chips and A has 2,000. If you call and lose, you're out in third.</p>
+<div class="mb">Fold:  £327.50
+Call and win:
+  first 60.0%, second 30.0%,
+  third 10.0%
+  = £410.00
+Call and lose:  £200.00</div>
+<p class="pln">Winning gains you £82.50; losing costs you £127.50. The loss is bigger, so you need to win more than half the time.</p></div>
+<div class="mb">Loss if you lose:  £127.50
+Gain if you win:   £82.50
+Need = loss ÷ (loss + gain)
+  = £127.50 ÷ (£127.50 + £82.50)
+  = <span class="hl">60.7%</span></div>
+<p class="pln">You need to win often enough that the gains pay for the bigger losses: about three times in five.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Compare three ICM values: fold, call and win, call and lose.</li>
+<li>Busting costs more than doubling up gains.</li>
+<li>So a tournament call needs more equity than chips alone suggest.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Fold:          £327.50
+Win:           £410.00
+Lose:          £200.00
+Need:  60.7%</div>
+<p class="pln">You need a hand that wins about 60.7% of the time, not half. The extra 10.7 points is the price of risking your place in the prizes.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Folding keeps three hundred and twenty-odd. Winning takes me to four-ten; losing drops me to two hundred. I gain about eighty, I could lose about one-twenty-five. I need to win about three times in five."</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">When does the pressure disappear?</p>
+<p>When the money only goes to first place. Then prize money is just chip share times the pool, and a call needs exactly half, as in a cash game. The closer second prize is to first, compared with third, the more a bust costs next to what winning gains, and the tighter you should call.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is C's chance of finishing first?</p>
+<p><strong>Q2.</strong> What is C worth on chip value, and on ICM?</p>
+<p><strong>Q3.</strong> Same stacks, but first place takes the whole £1,000. What equity does B need to call A's all-in?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 20.0%.</strong> 2,000 ÷ 10,000 = 20.0%.<br>
+<em>Think: "Two thousand of ten thousand: a fifth."</em></p>
+<p><strong>Q2. £200.00 on chips; £288.57 on ICM.</strong> Chip value: 20.0% × £1,000 = £200.00. ICM adds up C's chances of each place; see the table in section 2.<br>
+<em>Think: "The short stack is worth more than its chips: survival pays."</em></p>
+<p><strong>Q3. 50.0%.</strong> Fold: £300.00. Win: £600.00. Lose: nothing. £300.00 ÷ £600.00 = 50.0%.<br>
+<em>Think: "Winner takes all: chips are money again. Half."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> treating tournament chips as cash. <span class="right">Right:</span> convert them with ICM: big stacks are worth less, small stacks more.</li>
+<li><span class="wrong">Wrong:</span> calling an all-in with just over half the equity. <span class="right">Right:</span> compare fold, win and lose: here you need 60.7%.</li>
+<li><span class="wrong">Wrong:</span> trusting a quoted ICM figure. <span class="right">Right:</span> add up all players' values: they must make the prize pool.</li>
+<li><span class="wrong">Wrong:</span> playing a winner-takes-all like a spread payout. <span class="right">Right:</span> with one prize, chips are money and the risk premium vanishes.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">First = your chips ÷ all chips
+Second = sum over each winner:
+  their first × your share
+  of the chips left
+ICM value = sum of
+  prize × chance of that place
+Call needs:
+  (fold − lose) ÷ (win − lose)</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Chips buy a share of the prizes, not money.</li>
+<li>ICM turns chips into prize money, place by place.</li>
+<li>The opening call needs 60.7%, not half: a risk premium of 10.7 points.</li></ol></div>
+
+<p class="next">Next: Module 11, counting the combinations left once cards are on the board.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
+<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTO Fundamentals: Poker School Module 9 | MathsWins</title>
+<meta name="description" content="Game theory optimal poker explained with arithmetic: balanced bluffing, minimum defence frequency, and when to leave balance to exploit.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/poker/module-9/">
+<meta property="og:title" content="GTO Fundamentals: Poker School Module 9">
+<meta property="og:description" content="Game theory optimal poker explained with arithmetic: balanced bluffing, minimum defence frequency, and when to leave balance to exploit.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/poker/module-9/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"GTO Fundamentals","description":"Game theory optimal poker explained with arithmetic: balanced bluffing, minimum defence frequency, and when to leave balance to exploit.","url":"https://mathswins.co.uk/academy/poker/module-9/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Poker School","url":"https://mathswins.co.uk/academy/poker/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/poker/09.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="poker" data-module="9">
+
+<div class="kicker"><a href="/academy/poker/">Poker School</a> · Module 9</div>
+<h1>GTO Fundamentals</h1>
+<p class="sub">The balanced strategy no opponent can beat, and why it's only a starting point.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Last card dealt, £60 in the middle. You bet the pot, £60, whenever you hold the best hand.</p>
+<p>Your opponent is strong and watches everything you do. If you only ever bet good hands, they'll fold every time you bet. If you bluff a lot, they'll call every time.</p>
+<p>Assume your bets are either the best hand or a bluff, nothing in between. How often should you bluff so they can't gain whatever they do? Most players say "now and then" or "about half". By the end of this lesson you'll have the exact share, and see what it costs a caller who guesses wrong. (It's in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A balanced strategy mixes bluffs and value bets, and calls and folds, in exactly the proportions the bet size sets, so no opponent can profit by adjusting to it.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>A strategy that can't be beaten</div>
+<div><b>2</b>Balanced bluffing</div>
+<div><b>3</b>Defending against bets</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Explain what "unexploitable" means, and what it doesn't promise.</li>
+<li>Work out the balanced share of bluffs for any bet size, and check it leaves a caller nothing to gain.</li>
+<li>Work out how often you must defend against a bet so that bluffing you can't pay.</li>
+<li>Say when to leave the balanced strategy to exploit an opponent.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this lesson</h3>
+<p>This lesson is part of Poker School. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="poker.basic"></span></div><div class="range"><span data-tier-range="poker.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq00c7775lBbR9eHfcwg0o" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="poker.advanced"></span></div><div class="range"><span data-tier-range="poker.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228k0IJ01h7AT7eNcwg0q" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="poker.master"></span></div><div class="range"><span data-tier-range="poker.master"></span></div><a class="buy" href="https://buy.stripe.com/8x2cMYcrr3dt9J156Fcwg0r" target="_blank" rel="noopener">Get Master</a></div>
+<div class="tier" data-tier="pro"><div class="name">Pro</div><div class="price"><span data-price="poker.pro"></span></div><div class="range"><span data-tier-range="poker.pro"></span></div><a class="buy" href="https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p" target="_blank" rel="noopener">Get Pro</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/poker/">See everything in Poker School</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Against a player you can't read yet, balance is the strategy that can't be punished. Knowing exactly where balance lies also tells you how far an opponent has strayed from it.</div>
+
+<h2><span class="num">1</span>A strategy that can't be beaten</h2>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>Rock, paper, scissors. Pick each one a third of the time, at random, and no opponent can beat you on average, whatever they do. But you can't beat them either: against someone who always plays rock, the random third still only breaks even. Where the analogy stops: in poker, unlike this game, balance can still win against opponents who make other mistakes.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Exploit</dfn>: to change your play to profit from an opponent's predictable mistake.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>GTO</dfn> (game theory optimal): a strategy that can't be exploited. Whatever the opponent does, they can't do better than break even against its choices.</p></div>
+<div class="box trap"><span class="tag">Trap question: does GTO win the most?</span>
+<p>If GTO is the "optimal" strategy, surely it makes the most money?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> It's optimal against an opponent who also plays perfectly: it protects you from being exploited. Against a player with clear mistakes, exploiting them earns more. "Optimal" means unbeatable, not most profitable.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>GTO can't be exploited: no counter-strategy beats it.</li>
+<li>It doesn't maximise profit against weak opponents.</li>
+<li>Exploiting means leaving balance to punish a mistake.</li></ol></div>
+
+<h2><span class="num">2</span>Balanced bluffing</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Indifferent</dfn>: when two choices have the same expected value, so a player can't gain by picking one over the other.</p></div>
+<p>You bet the pot, £60 into £60. A caller holding a hand that only beats bluffs risks £60 to win £120. So they need to win 33.3% of the time. Make exactly that share of your bets bluffs:</p>
+<div class="box example"><span class="tag">Worked example: checking the balance</span>
+<p>Say you bet with 2 strong hands for every 1 bluff. A caller wins £120 against the bluff and loses £60 to each strong hand:</p>
+<div class="mb">Bluffs:  1 of 3
+Calling, per bet you make:
+  = (£120 − £120) ÷ 3
+  = <span class="hl">£0</span></div>
+<p class="pln">Calling earns nothing and folding earns nothing: the caller is indifferent. Whatever they do, they can't gain.</p></div>
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Balanced bluffs = bet ÷ (pot + 2 × bet): the same share the caller needs to win.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Bluffs should be bet ÷ (pot + 2 × bet) of your bets.</li>
+<li>For a pot-sized bet that's 33.3%: one bluff for every two strong hands.</li>
+<li>Then calling and folding are worth the same to your opponent.</li></ol></div>
+
+<h2><span class="num">3</span>Defending against bets</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Minimum defence frequency</dfn> (MDF): the share of hands you must call or raise with, facing a bet, so that a bluff with any two cards can't make money.</p></div>
+<p>A bluff pays when you fold more often than bet ÷ (pot + bet). So you must keep going with at least the rest:</p>
+<div class="mb">MDF = pot ÷ (pot + bet)
+Pot bet:  £60 ÷ £120 = 50.0%</div>
+<p class="pln">Facing a pot-sized bet, continue with at least half your hands, or any bluff they make shows a profit.</p>
+<div class="tw"><table><thead><tr><th>Bet faced</th><th class="n">Size</th><th class="n">Continue with at least</th></tr></thead>
+<tbody><tr><td>A third of the pot</td><td class="n">£20</td><td class="n">75.0%</td></tr><tr><td>Half the pot</td><td class="n">£30</td><td class="n">66.7%</td></tr><tr><td>Two-thirds</td><td class="n">£40</td><td class="n">60.0%</td></tr><tr><td>The pot</td><td class="n">£60</td><td class="n">50.0%</td></tr><tr><td>Twice the pot</td><td class="n">£120</td><td class="n">33.3%</td></tr></tbody></table></div>
+<div class="box trap"><span class="tag">Trap question: must I call that often with any hand?</span>
+<p>Facing a pot-sized bet, MDF is 50.0%. Does that mean you should call half the time, whatever you hold?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> MDF is about your whole range: keep going with your best 50.0% of hands and fold the rest. And it only protects you against an opponent who might be bluffing in balance. Against a player who never bluffs, fold more; against one who bluffs too much, call more.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>MDF = pot ÷ (pot + bet): the least you can continue with.</li>
+<li>Fold more than that and any bluff profits.</li>
+<li>It's about your range, and it assumes the bettor could be balanced.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Caller risks:  £60
+To win:        £120
+Bluffs:  £60 ÷ £180
+  = <span class="hl">33.3%</span></div>
+<p class="pln">Bluff with one bet in three. Then your opponent gains nothing by calling more or folding more.</p></div>
+<p>Now see what balance gives up. Assume one opponent bluffs half their pot-sized bets and another a tenth, and you hold a hand that only beats bluffs:</p>
+<div class="box example"><span class="tag">Worked example: leaving balance to exploit</span>
+<div class="mb">Bluffs 50%: call
+  0.500 × £120 − 0.500 × £60
+  = +£30.00
+Bluffs 10%: call
+  0.100 × £120 − 0.900 × £60
+  = −£42.00</div>
+<p class="pln">Against the over-bluffer, calling wins £30.00 a time; against the under-bluffer it loses £42.00. A balanced player would call or fold at random here. Knowing their mistake, you always call one and always fold against the other.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Do I know how this player bluffs? If not, play balanced and I can't be hurt. If I've seen enough to trust a lean, move away from balance, towards calling the bluffers and folding to the honest ones."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> You bet £50 into £100 on the last card. What share of these bets should be bluffs to be balanced?</p>
+<p><strong>Q2.</strong> Facing £50 into £100, what's the least you must continue with?</p>
+<p><strong>Q3.</strong> Facing £30 into £90, what's the least you must continue with?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 25.0%.</strong> £50 ÷ (£100 + £50 + £50) = £50 ÷ £200 = 25.0%: three strong hands per bluff.<br>
+<em>Think: "Half pot: the caller pays one to win three, so one bet in four can be a bluff."</em></p>
+<p><strong>Q2. 66.7%.</strong> £100 ÷ (£100 + £50) = £100 ÷ £150 = 66.7%.<br>
+<em>Think: "Pot over pot plus bet: a hundred over a hundred and fifty, two-thirds."</em></p>
+<p><strong>Q3. 75.0%.</strong> £90 ÷ £120 = 75.0%.<br>
+<em>Think: "A third-pot bet: continue with three-quarters."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> "GTO wins the most against everyone." <span class="right">Right:</span> it can't be beaten; exploiting a weak player wins more.</li>
+<li><span class="wrong">Wrong:</span> bluffing half your pot-sized bets. <span class="right">Right:</span> balanced is one in three: bet ÷ (pot + 2 × bet).</li>
+<li><span class="wrong">Wrong:</span> calling MDF's share with any hand. <span class="right">Right:</span> continue with your best 50.0% of hands against a pot bet; fold the rest.</li>
+<li><span class="wrong">Wrong:</span> defending by MDF against a player who never bluffs. <span class="right">Right:</span> MDF guards against balance; against honest bettors, fold more.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Balanced bluffs:
+  bet ÷ (pot + bet + bet)
+Minimum defence:
+  pot ÷ (pot + bet)
+Pot bet: bluff 33.3%,
+  defend 50.0%
+Unknown opponent: balance
+Known mistake: exploit it</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>GTO can't be beaten, but it doesn't punish mistakes.</li>
+<li>Balanced pot-sized betting bluffs 33.3%; defending needs at least 50.0%.</li>
+<li>Leave balance only for a mistake you trust.</li></ol></div>
+
+<p class="next">Next: Module 10, where tournament prizes make chips worth something other than their face value.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
+<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>

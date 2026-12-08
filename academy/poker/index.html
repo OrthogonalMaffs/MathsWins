@@ -363,8 +363,8 @@ a.cta,a.cta:hover{text-decoration:none}
 <div class="tier-group">
 <div class="tier-hdr"><span class="tb tb-a">Advanced</span><span class="tp"><span data-price="poker.advanced"></span> · <span data-tier-range="poker.advanced"></span></span></div>
 <a class="mc locked" data-module="8" href="/academy/poker/module-8/"><div><div class="mn">8. Opponent Profiling</div><div class="md">VPIP, PFR and aggression, how many hands a stat needs, and exploiting what you measure.</div></div><div class="mq">Lesson</div></a>
-<div class="mc locked" data-module="9" onclick="loadMod('p9')"><div><div class="mn">9. GTO Fundamentals</div><div class="md">Game Theory Optimal play. Balanced ranges. Nash equilibrium</div></div><div class="mq" data-count="p9"></div></div>
-<div class="mc locked" data-module="10" onclick="loadMod('p10')"><div><div class="mn">10. Tournament Strategy & ICM</div><div class="md">Chip EV ≠ money EV. Bubble dynamics. Final table theory</div></div><div class="mq" data-count="p10"></div></div>
+<a class="mc locked" data-module="9" href="/academy/poker/module-9/"><div><div class="mn">9. GTO Fundamentals</div><div class="md">The balanced strategy no opponent can beat: balanced bluffing, minimum defence, and when to leave balance to exploit.</div></div><div class="mq">Lesson</div></a>
+<a class="mc locked" data-module="10" href="/academy/poker/module-10/"><div><div class="mn">10. Tournament Strategy & ICM</div><div class="md">Why tournament chips aren't money: ICM worked place by place, and the extra equity an all-in call needs.</div></div><div class="mq">Lesson</div></a>
 <div class="mc locked" data-module="11" onclick="loadMod('p11')"><div><div class="mn">11. Combinatorics & Hand Counting</div><div class="md">1,326 starting hands, suited vs offsuit combos, board texture removal, blockers</div></div><div class="mq" data-count="p11"></div></div>
 <div class="mc locked" data-module="12" onclick="loadMod('p12')"><div><div class="mn">12. Short Stack Mathematics</div><div class="md">Push/fold ranges derived mathematically, fold equity, ICM-adjusted shoving</div></div><div class="mq" data-count="p12"></div></div>
 <div class="mc locked" data-module="13" onclick="loadMod('p13')"><div><div class="mn">13. Tournament Deal Mathematics</div><div class="md">Chip chop vs ICM chop, satellite strategy, PKO bounty EV</div></div><div class="mq" data-count="p13"></div></div>
@@ -464,167 +464,15 @@ function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.re
 function back(){show('landing')}
 
 // ════════════════════════════════════════
-//  CARD ENGINE
-// ════════════════════════════════════════
-const ST=['♠','♥','♦','♣'],RK=['A','K','Q','J','10','9','8','7','6','5','4','3','2'];
-
-function rc(c,down){
-  if(down)return '<div class="c fd" style="position:relative"><span class="r"></span><span class="s"></span></div>';
-  const red=c.suit==='♥'||c.suit==='♦';
-  return `<div class="c ${red?'rd':'bk'}"><span class="r">${c.rank}</span><span class="s">${c.suit}</span></div>`;
-}
-
-// ════════════════════════════════════════
 //  SCENARIO/TUTORIAL DATA — MERGED FROM CHUNKS
 // ════════════════════════════════════════
 const SCENARIOS={
-  p9:[],p10:[],p11:[],p12:[],p13:[],p14:[],p15:[],p16:[],p17:[],p18:[],p19:[],p20:[],p21:[]
+  p11:[],p12:[],p13:[],p14:[],p15:[],p16:[],p17:[],p18:[],p19:[],p20:[],p21:[]
 };
 const TUTORIALS={
-  p9:null,p10:null,p11:null,p12:null,p13:null,p14:null,p15:null,p16:null,p17:null,p18:null,p19:null,p20:null,p21:null
+  p11:null,p12:null,p13:null,p14:null,p15:null,p16:null,p17:null,p18:null,p19:null,p20:null,p21:null
 };
 const TOOLS={};
-
-
-// ═══ CHUNK 07 ═══
-TUTORIALS.p9 = `
-<div class="tut">
-<h3>Module 9: GTO Fundamentals — Game Theory Optimal Play</h3>
-<p>GTO is a strategy that cannot be exploited. If you play GTO perfectly, no opponent can find a counter-strategy that profits against you in the long run. It's the Nash equilibrium of poker.</p>
-
-<div class="pt">GTO doesn't maximise profit against bad players — exploitative play does that. GTO is your baseline: the strategy you default to against unknowns and strong opponents. Against weak opponents, deviate from GTO to exploit their specific leaks.</div>
-
-<h3>The Core Concept: Indifference</h3>
-<div class="mb"><strong>When you play GTO, your opponent is mathematically indifferent between calling and folding.</strong>
-
-If you bet pot on the river:
-Your opponent needs 33% equity to call (pot odds).
-GTO says: bluff exactly 33% of the time, value bet 67%.
-If you bluff 33%, your opponent wins 33% when calling (from your bluffs) — exactly what they need.
-
-<span class="pos">If you bluff MORE than 33%: your opponent profits by always calling.</span>
-<span class="pos">If you bluff LESS than 33%: your opponent profits by always folding.</span>
-<span class="pos">At exactly 33%: it doesn't matter what they do. You've made them indifferent.</span></div>
-
-<div class="pln">In plain English: GTO balances your bluffs and value bets so that your opponent can't figure out whether you're strong or weak. If they call too much, your value bets profit. If they fold too much, your bluffs profit. Either way, you win.</div>
-
-<h3>Balanced Ranges</h3>
-<div class="mb"><strong>A balanced range contains the right ratio of value hands to bluffs.</strong>
-
-On the river, if you bet pot (giving opponent 2:1):
-Value:Bluff ratio = 2:1
-For every 2 value combos, include 1 bluff combo.
-
-If you bet ⅔ pot (giving opponent ~2.5:1):
-Value:Bluff ratio = 2.5:1
-For every 5 value combos, include 2 bluff combos.
-
-<strong>This is pure mathematics.</strong> The ratio comes directly from the pot odds you're offering.</div>
-
-<h3>Minimum Defence Frequency (MDF)</h3>
-<div class="mb"><strong>When facing a bet, GTO tells you the minimum % of your range you must continue with:</strong>
-
-MDF = Pot / (Pot + Bet)
-
-vs ⅓ pot bet: MDF = 75% (fold at most 25%)
-vs ½ pot bet: MDF = 67% (fold at most 33%)
-vs ⅔ pot bet: MDF = 60% (fold at most 40%)
-vs pot bet: MDF = 50% (fold at most 50%)
-vs 2× pot bet: MDF = 33% (fold at most 67%)
-
-If you fold MORE than MDF allows, your opponent can profitably bluff you.</div>
-
-<div class="dg">MDF is a ceiling, not a target. Against opponents who never bluff, fold more. Against maniacs, fold less. MDF only applies against balanced opponents — which is rare at low stakes.</div>
-
-<h3>When to Play GTO vs Exploitative</h3>
-<div class="mb"><strong>Play GTO when:</strong>
-• You don't know your opponent
-• Your opponent is skilled and observant
-• You're in a tough spot and unsure what to do
-• Tournament play against competent regulars
-
-<strong>Play exploitatively when:</strong>
-• You've identified a clear leak (calling station, nit, maniac)
-• You're at a soft table with recreational players
-• The opponent has a massive imbalance you can target
-• Low-stakes cash games where most players are unbalanced</div>
-
-<div class="pt">The practical reality: at low and mid stakes, most opponents are wildly unbalanced. Pure GTO leaves money on the table. Use GTO as your framework, but deviate aggressively when you spot a leak.</div>
-</div>
-`;
-
-TUTORIALS.p10 = `
-<div class="tut">
-<h3>Module 10: Tournament Strategy & ICM</h3>
-<p>Tournaments are fundamentally different from cash games. In a cash game, chips have a fixed monetary value. In a tournament, chip value is non-linear — and understanding this changes every decision.</p>
-
-<div class="pt">The single most important concept in tournament poker: your chips are worth LESS than face value because doubling your stack does NOT double your equity in the prize pool. This is the Independent Chip Model (ICM).</div>
-
-<h3>ICM — The Independent Chip Model</h3>
-<div class="mb"><strong>Example: 3 players left, prize pool £1000</strong>
-1st: £500 | 2nd: £300 | 3rd: £200
-
-Starting stacks: A = 5000, B = 3000, C = 2000 (10000 total)
-
-<strong>Chip equity (cEV):</strong>
-A: 5000/10000 = 50% of chips → £500
-B: 3000/10000 = 30% → £300
-C: 2000/10000 = 20% → £200
-
-<strong>ICM equity (actual $EV):</strong>
-A: <span class="pos">£433</span> (NOT £500 — chips at the top are worth less)
-B: <span class="pos">£317</span>
-C: <span class="pos">£250</span> (worth MORE than chip equity — survival has value)
-
-<strong>Notice: A has 50% of chips but only 43% of the prize pool. C has 20% of chips but 25% of the money.</strong></div>
-
-<div class="pln">In plain English: in a tournament, your first chip is worth more than your last chip. Going from 2000 to 4000 chips doesn't double your prize equity — because the difference between 2nd and 3rd place money matters more than the difference between 1st and 2nd. This means survival has intrinsic value.</div>
-
-<h3>Bubble Dynamics</h3>
-<div class="mb"><strong>The bubble is the most ICM-intensive phase of any tournament.</strong>
-
-10 players left, 9 get paid. The difference between 10th (£0) and 9th (£min cash) is massive.
-
-<strong>On the bubble:</strong>
-• Short stacks should play EXTREMELY tight — survival = money
-• Big stacks should play EXTREMELY aggressive — they can't be eliminated and can bully
-• Medium stacks are in the worst spot — too much to lose, not enough to dominate
-
-<strong>The big stack's edge:</strong>
-The big stack can shove on every hand because eliminating a short stack earns EVERYONE else a pay jump. Medium stacks can't call without a premium because busting costs them more than winning gains.</div>
-
-<h3>Push/Fold Strategy</h3>
-<div class="mb"><strong>When your stack drops below 10 big blinds, you have two options:</strong>
-All-in or fold. No calling, no limping, no small raises.
-
-<strong>Push ranges depend on:</strong>
-• Your stack size (in big blinds)
-• Your position (later = wider)
-• Number of players still to act
-• ICM pressure (are you near the money?)
-
-<strong>Approximate push ranges (no ICM, 10BB stack):</strong>
-UTG (6-max): ~15% — 66+, ATs+, AJo+, KQs
-Cutoff: ~30% — 22+, A2s+, A8o+, K9s+, KTo+, suited connectors
-Button: ~45% — almost any two with an Ace, King, pair, or connector
-Small Blind: ~55% — very wide; only one player to beat</div>
-
-<div class="pt">At 10BB or less, every hand is a mathematical formula: "Does this hand have enough equity against the calling range, given the pot odds and ICM considerations?" There's a correct answer for every spot. This is pure applied mathematics — no "feel" required.</div>
-
-<h3>Final Table Adjustments</h3>
-<div class="mb"><strong>At the final table, every elimination means a pay jump for everyone else.</strong>
-
-This creates bizarre incentives:
-• You should fold AK in some spots because busting out costs more than winning gains
-• The shortest stack at the table has massive "fold equity" because everyone wants someone ELSE to bust
-• Chip leaders can exploit this by raising relentlessly — no one wants to play a big pot and risk their tournament life
-
-<strong>ICM calculators are essential tools</strong> for final table preparation. They show you the exact equity of every possible outcome and help you make mathematically correct decisions in spots where intuition fails.</div>
-
-<div class="dg">The biggest tournament mistake: playing for 1st when you should be playing for survival. Yes, 1st place pays the most. But the EV of surviving one more pay jump often exceeds the EV of gambling for a bigger stack. Do the maths, not the ego.</div>
-</div>
-`;
-
 
 
 // ═══ MODULE 11 ═══
@@ -4699,7 +4547,7 @@ document.querySelectorAll('.mq[data-count]').forEach(function(el){el.textContent
 //  MODULE LOADER
 // ════════════════════════════════════════
 let curMod,scIdx,optP,totD,strk,scList;
-const MOD_NAMES={p9:'9: GTO Fundamentals',p10:'10: Tournaments & ICM',p11:'11: Combinatorics',p12:'12: Short Stack Maths',p13:'13: Deal Mathematics',p14:'14: Chip Leader & Bubble',p15:'15: Bluffing Frequency',p16:'16: Bet Sizing (Adv)',p17:'17: Exploitative Maths',p18:'18: Bankroll & Kelly',p19:'19: Variance & Downswings',p20:'20: Tilt & Discipline',p21:'21: Bluffing in Practice'};
+const MOD_NAMES={p11:'11: Combinatorics',p12:'12: Short Stack Maths',p13:'13: Deal Mathematics',p14:'14: Chip Leader & Bubble',p15:'15: Bluffing Frequency',p16:'16: Bet Sizing (Adv)',p17:'17: Exploitative Maths',p18:'18: Bankroll & Kelly',p19:'19: Variance & Downswings',p20:'20: Tilt & Discipline',p21:'21: Bluffing in Practice'};
 
 function loadMod(id){
   if(window.mwAuth&&!mwAuth.canOpen('poker',parseInt(String(id).replace(/\D/g,''),10)))return;
