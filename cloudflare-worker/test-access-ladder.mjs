@@ -439,15 +439,23 @@ for (const [slug, modules] of Object.entries(ALL)) {
   const guard = new Function('window', 'mwAuth', lm[1], `${lm[2].match(/^if\([^;]*\)return;/)[0].replace('return;', 'return "blocked";')} return "opened";`);
   const page = await load(slug, {});
   const idFor = (k) => { const a = cards[k - 1][2].match(/loadMod\(([^)]*)\)/)[1]; return /^\d+$/.test(a) ? Number(a) : a.replace(/'/g, ''); };
+  // These checks run loadMod's guard, so they use only cards that open in the
+  // page (<div> cards). A module whose card is a link has no loadMod: who sees
+  // its lesson page is checked in the lesson-page section below. A course with
+  // no <div> card left has no in-page guard to check here.
   const firstLocked = cards.findIndex((c, i) => i > 0 && c.tag === 'div') + 1;
-  assert.ok(firstLocked > 1, `${slug}: a locked module that opens in the page`);
-  assert.equal(guard(page.sandbox, page.mwAuth, idFor(1)), 'opened', `${slug}: Module 1 opens`);
-  assert.equal(guard(page.sandbox, page.mwAuth, idFor(firstLocked)), 'blocked', `${slug}: loadMod(locked) does nothing`);
-  assert.equal(guard(page.sandbox, page.mwAuth, idFor(modules)), 'blocked');
-  assert.equal(guard(page.sandbox, page.mwAuth, 'nonsense'), 'blocked');
-  // An owner of the whole course gets through the same guard to the last module.
-  const owner = await load(slug, { [`mw_access_${slug}`]: LADDER[slug] ? top(slug) : 'true' });
-  assert.equal(guard(owner.sandbox, owner.mwAuth, idFor(modules)), 'opened', `${slug}: owner opens the last module`);
+  const lastInPage = cards.map((c) => c.tag).lastIndexOf('div') + 1;
+  if (lastInPage > 0) {
+    if (cards[0].tag === 'div') assert.equal(guard(page.sandbox, page.mwAuth, idFor(1)), 'opened', `${slug}: Module 1 opens`);
+    if (firstLocked > 1) {
+      assert.equal(guard(page.sandbox, page.mwAuth, idFor(firstLocked)), 'blocked', `${slug}: loadMod(locked) does nothing`);
+      assert.equal(guard(page.sandbox, page.mwAuth, idFor(lastInPage)), 'blocked');
+      // An owner of the whole course gets through the same guard to the last module that opens in the page.
+      const owner = await load(slug, { [`mw_access_${slug}`]: LADDER[slug] ? top(slug) : 'true' });
+      assert.equal(guard(owner.sandbox, owner.mwAuth, idFor(lastInPage)), 'opened', `${slug}: owner opens the last module`);
+    }
+    assert.equal(guard(page.sandbox, page.mwAuth, 'nonsense'), 'blocked');
+  }
 
   // No hand-written tier ranges outside module content: none in the landing
   // markup (everything before the first <script> that follows the cards).
