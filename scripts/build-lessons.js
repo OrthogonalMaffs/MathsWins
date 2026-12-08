@@ -119,6 +119,7 @@ var FORMATS = {
   gbpRound: function (v) { return pounds(Math.round(v), 0); },
   gbpAbs: function (v) { return pounds(v, 2); },
   gbpSigned: function (v) { return (v < 0 ? '−' : '+') + pounds(v, 2); },
+  chipsSigned: function (v) { var n = Math.round(v); return (n < 0 ? '−' : '+') + grouped(String(Math.abs(n))); },
   callFold: function (v) { return v ? 'CALL' : 'FOLD'; },
   cmp: function (v) { return v ? '&gt;' : '&lt;'; },
   count: function (v) { return grouped(String(whole(v, 'count'))); },
