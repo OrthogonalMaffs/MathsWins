@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bankroll and Kelly: Poker School Module 18 | MathsWins</title>
+<meta name="description" content="Poker bankroll maths: risk of ruin for a winning player worked out for any bankroll, the Kelly criterion, and why half Kelly is the usual choice.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/poker/module-18/">
+<meta property="og:title" content="Bankroll and Kelly: Poker School Module 18">
+<meta property="og:description" content="Poker bankroll maths: risk of ruin for a winning player worked out for any bankroll, the Kelly criterion, and why half Kelly is the usual choice.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/poker/module-18/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Bankroll and Kelly","description":"Poker bankroll maths: risk of ruin for a winning player worked out for any bankroll, the Kelly criterion, and why half Kelly is the usual choice.","url":"https://mathswins.co.uk/academy/poker/module-18/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Poker School","url":"https://mathswins.co.uk/academy/poker/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/poker/18.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="poker" data-module="18">
+
+<div class="kicker"><a href="/academy/poker/">Poker School</a> · Module 18</div>
+<h1>Bankroll and Kelly</h1>
+<p class="sub">How much money a winning player needs behind them, and how to size it.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You play a cash game with a £2 big blind, buying in for 100 big blinds: £200 a time. You are a good player. Assume you really do win 5 big blinds per 100 hands on average, and always will.</p>
+<p>You have £2,000 set aside for poker: 10 buy-ins. You'll keep playing this game, never moving down and never adding money.</p>
+<p>What is the chance you lose the whole £2,000 at some point? You're a winning player, so most people say "almost none". (It's worked out in section 2.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Winning on average is not enough: the swings are so much bigger than the edge that a small bankroll can be wiped out first, and one formula says how likely that is.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>A winner can still go broke</div>
+<div><b>2</b>Risk of ruin</div>
+<div><b>3</b>The Kelly criterion</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Explain why a winning player can still go broke.</li>
+<li>Work out the risk of ruin for a bankroll.</li>
+<li>Work out the Kelly stake for a simple bet.</li>
+<li>Work out the Kelly bankroll for a poker game, and say why most players hold more.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this lesson</h3>
+<p>This lesson is part of Poker School. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="poker.basic"></span></div><div class="range"><span data-tier-range="poker.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq00c7775lBbR9eHfcwg0o" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="poker.advanced"></span></div><div class="range"><span data-tier-range="poker.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228k0IJ01h7AT7eNcwg0q" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="poker.master"></span></div><div class="range"><span data-tier-range="poker.master"></span></div><a class="buy" href="https://buy.stripe.com/8x2cMYcrr3dt9J156Fcwg0r" target="_blank" rel="noopener">Get Master</a></div>
+<div class="tier" data-tier="pro"><div class="name">Pro</div><div class="price"><span data-price="poker.pro"></span></div><div class="range"><span data-tier-range="poker.pro"></span></div><a class="buy" href="https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p" target="_blank" rel="noopener">Get Pro</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/poker/">See everything in Poker School</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Players who beat their game go broke anyway by playing too high for their bankroll. The sums take a minute and tell you which stakes you can afford.</div>
+
+<h2><span class="num">1</span>A winner can still go broke</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Bankroll</dfn>: money set aside only for poker.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Buy-in</dfn>: what you sit down with. In this lesson, 100 big blinds.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Win rate</dfn>: your average result, in big blinds per 100 hands.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Standard deviation</dfn>: the typical size of the swing around that average, over the same 100 hands. About two results in three land within one standard deviation of the average.</p></div>
+<p>In this lesson we assume a win rate of 5 and a standard deviation of 80 big blinds per 100 hands. Check the size of each:</p>
+<div class="mb">Average per 100 hands:  +5
+Typical swing:  80
+Swing squared:  80 × 80 = 6,400</div>
+<p class="pln">Over 100 hands you expect to win 5 big blinds, give or take 80. The swing is sixteen times the edge. Squared, it is 6,400: the number the next two sections use.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A bankroll is poker money only; a buy-in here is 100 big blinds.</li>
+<li>Win rate 5, standard deviation 80, per 100 hands (assumed).</li>
+<li>The swings are far bigger than the edge.</li></ol></div>
+
+<h2><span class="num">2</span>Risk of ruin</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Risk of ruin</dfn>: the chance of ever losing the whole bankroll, if you keep playing the same game and never move down or add money.</p></div>
+<p>For a player with a steady win rate, the chance is e (about 2.718) to a negative power:</p>
+<div class="mb">Power = 2 × win rate × bankroll
+  ÷ swing squared
+Risk of ruin = e to the power −(that)</div>
+<p class="pln">A bigger win rate or a bigger bankroll makes the power larger and the risk smaller. Bigger swings do the opposite. The bankroll is in big blinds.</p>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<p>Your £2,000 is 10 buy-ins, or 1,000 big blinds.</p>
+<div class="mb">Power:  2 × 5 × 1,000 ÷ 6,400 = 1.56
+e to the power −1.56:
+  = <span class="hl">21.0%</span></div>
+<p class="pln">About one time in five, a player who wins 5 big blinds per 100 hands loses all 10 buy-ins before the edge pulls them clear.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Twice my win rate times my bankroll in big blinds, over the swing squared. Is that power big? At one and a half it isn't: about a fifth of the time I go broke."</p></div>
+<p>The same sum for bigger bankrolls:</p>
+<div class="tw"><table><thead><tr><th>Bankroll</th><th class="n">Big blinds</th><th class="n">Risk of ruin</th></tr></thead>
+<tbody><tr><td>10 buy-ins</td><td class="n">1,000</td><td class="n">21.0%</td></tr><tr><td>20 buy-ins</td><td class="n">2,000</td><td class="n">4.4%</td></tr><tr><td>30 buy-ins</td><td class="n">3,000</td><td class="n">0.9%</td></tr><tr><td>50 buy-ins</td><td class="n">5,000</td><td class="n">0.04%</td></tr></tbody></table></div>
+<p class="pln">Each extra 10 buy-ins cuts the risk to about a fifth of what it was. At 30 buy-ins (£6,000 in this game) it is under one in a hundred.</p>
+<div class="box trap"><span class="tag">Trap question: does skill make it safe?</span>
+<p>"Risk of ruin is for losing players. I win, so I can't go broke." True?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> Every figure in the table is for a winning player. With 10 buy-ins the risk is 21.0%. A losing player who never stops is certain to go broke; a winning player with a small bankroll still does it one time in five.</p>
+</details></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">How do I know my win rate and my swings?</p>
+<p>From your own results, and only roughly: Module 19 shows how many hands it takes. The 5 and 80 here are assumptions. If your true win rate is lower than you think, the real risk is higher than the formula says, which is one more reason to hold a bigger bankroll.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Risk of ruin = e to the power −(2 × win rate × bankroll ÷ swing squared).</li>
+<li>10 buy-ins: 21.0%. 30 buy-ins: 0.9%.</li>
+<li>It assumes a true, steady win rate and never moving down.</li></ol></div>
+
+<h2><span class="num">3</span>The Kelly criterion</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Kelly criterion</dfn>: the share of your bankroll to risk on a bet in your favour so that the bankroll grows fastest in the long run.</p></div>
+<div class="box example"><span class="tag">Worked example: a simple bet</span>
+<p>A bet pays even money and you win it 55% of the time. Kelly says to stake your edge divided by the odds:</p>
+<div class="mb">Edge:  55% − 45% = 10%
+Kelly share:  10% ÷ 1 = 10%
+Of £1,000:  £100</div>
+<p class="pln">With £1,000, stake £100. As the bankroll grows or shrinks, the stake moves with it.</p></div>
+<div class="box trap"><span class="tag">Trap question: is more better?</span>
+<p>The bet is in your favour. Wouldn't staking twice the Kelly share grow the bankroll faster?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> Above the Kelly share the losses hurt more than the wins help, and growth slows. At about twice Kelly the long-run growth falls to nothing; beyond that the bankroll shrinks, even though every bet is in your favour.</p>
+</details></div>
+<p>For a poker game, the same idea gives a bankroll: the one at which your game is exactly the Kelly-sized bet.</p>
+<div class="mb">Kelly bankroll
+  = swing squared ÷ win rate
+  = 6,400 ÷ 5 = 1,280 big blinds
+In buy-ins:  1,280 ÷ 100 = 12.8
+In pounds:  1,280 × £2 = £2,560</div>
+<p class="pln">With about 12.8 buy-ins, this game is a full-Kelly bet. With fewer, you are over-betting your edge.</p>
+<div class="tw"><table><thead><tr><th>Plan</th><th class="n">Buy-ins</th><th class="n">Share of fastest growth</th><th class="n">Risk of ruin</th></tr></thead>
+<tbody><tr><td>Full Kelly</td><td class="n">12.8</td><td class="n">100%</td><td class="n">13.5%</td></tr><tr><td>Half Kelly</td><td class="n">25.6</td><td class="n">75%</td><td class="n">1.8%</td></tr><tr><td>Quarter Kelly</td><td class="n">51.2</td><td class="n">44%</td><td class="n">0.03%</td></tr></tbody></table></div>
+<p class="pln">Half Kelly means holding twice the Kelly bankroll. It keeps 75% of the growth and cuts the risk of ruin from 13.5% to 1.8%. That trade is why most careful players choose it, or go further. The risk column assumes you never move down.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Kelly share for a simple bet = edge ÷ odds.</li>
+<li>Kelly bankroll for a game = swing squared ÷ win rate: 12.8 buy-ins here.</li>
+<li>Half Kelly (25.6 buy-ins) gives 75% of the growth for far less risk.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<p>The risk-of-ruin figures assume you never move down. In practice you can: if the bankroll falls, play a smaller game, and the same bankroll becomes more buy-ins. That is Kelly's own advice, since the stake follows the bankroll.</p>
+<div class="box example"><span class="tag">Worked example: moving down</span>
+<p>You have £2,000 and play the £2 big blind game: 10 buy-ins, risk 21.0%. Play a game half the size, with the same win rate and swings in big blinds, and the same money is 20 buy-ins:</p>
+<div class="mb">This game:   10 buy-ins  →  21.0%
+Half size:   20 buy-ins  →  4.4%</div>
+<p class="pln">Halving the stakes cuts the risk from 21.0% to 4.4%. You win half as much per hand, and you are far more likely to still be playing next year.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> Same win rate and swings. You have 40 buy-ins (4,000 big blinds). What is the power in the risk-of-ruin formula?</p>
+<p><strong>Q2.</strong> So what is the risk of ruin with 40 buy-ins?</p>
+<p><strong>Q3.</strong> A bet pays even money and you win 60% of the time. What share of your bankroll does Kelly say to stake?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 6.25.</strong> 2 × 5 × 4,000 ÷ 6,400 = 6.25.<br>
+<em>Think: "Ten times four thousand, over sixty-four hundred."</em></p>
+<p><strong>Q2. 0.2%.</strong> e to the power −6.25 = 0.2%.<br>
+<em>Think: "A power above six: well under one percent."</em></p>
+<p><strong>Q3. 20%.</strong> Edge: 60% − 40% = 20%; divided by odds of 1: 20%.<br>
+<em>Think: "Win share minus lose share, over the odds."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> "I'm a winning player, so I can't go broke." <span class="right">Right:</span> with 10 buy-ins a winner goes broke 21.0% of the time.</li>
+<li><span class="wrong">Wrong:</span> staking more than Kelly to grow faster. <span class="right">Right:</span> above Kelly, growth falls; at about twice Kelly it is nothing.</li>
+<li><span class="wrong">Wrong:</span> using a win rate from a few thousand hands. <span class="right">Right:</span> it is a guess (Module 19); hold more than the formula says.</li>
+<li><span class="wrong">Wrong:</span> refusing to move down after losses. <span class="right">Right:</span> a smaller game turns the same money into more buy-ins.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Power = 2 × win rate × bankroll
+  ÷ swing squared
+Risk of ruin = e to the −power
+Kelly share = edge ÷ odds
+Kelly bankroll
+  = swing squared ÷ win rate
+Win rate, swing: per 100 hands
+Bankroll: in big blinds</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A winning player with a small bankroll often goes broke.</li>
+<li>The opening problem: 10 buy-ins, risk of ruin 21.0%.</li>
+<li>Kelly bankroll here is 12.8 buy-ins; half Kelly, 25.6, is the usual choice.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 15 correct</p>
+<div class="box pq" data-format="count" data-answer="6400">
+<p class="pq-q"><strong>1.</strong> The standard deviation is 80 big blinds per 100 hands. What is it squared?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>6,400</strong></p>
+<p>80 × 80 = 6,400.</p>
+</details>
+</div>
+<div class="box pq" data-format="count" data-answer="1000">
+<p class="pq-q"><strong>2.</strong> A bankroll of 10 buy-ins of 100 big blinds is how many big blinds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>1,000</strong></p>
+<p>10 × 100 = 1,000.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec2" data-answer="1.5625">
+<p class="pq-q"><strong>3.</strong> Win rate 5, swing squared 6,400, bankroll 1,000 big blinds. What is the power in the risk-of-ruin formula, to two decimal places?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>1.56</strong></p>
+<p>2 × 5 × 1,000 ÷ 6,400 = 1.56.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.20961138715109784">
+<p class="pq-q"><strong>4.</strong> What is the risk of ruin with 10 buy-ins?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>21.0%</strong></p>
+<p>e to the power −1.56 = 21.0%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.04393693362340742">
+<p class="pq-q"><strong>5.</strong> What is the risk of ruin with 20 buy-ins?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>4.4%</strong></p>
+<p>The power doubles; e to the power −(twice 1.56) = 4.4%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.00920968160396814">
+<p class="pq-q"><strong>6.</strong> What is the risk of ruin with 30 buy-ins?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.9%</strong></p>
+<p>e to the power −(three times 1.56) = 0.9%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Impossible&quot;,&quot;About one time in five&quot;,&quot;More likely than not&quot;]" data-answer="About one time in five">
+<p class="pq-q"><strong>7.</strong> A winning player with 10 buy-ins who never moves down: likely, unlikely or impossible to go broke?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>About one time in five</strong></p>
+<p>The risk of ruin is 21.0%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="0.10000000000000009">
+<p class="pq-q"><strong>8.</strong> A bet pays even money and you win 55% of the time. What share of the bankroll does Kelly say to stake?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>10%</strong></p>
+<p>(55% − 45%) ÷ 1 = 10%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="100.00000000000009">
+<p class="pq-q"><strong>9.</strong> With a £1,000 bankroll, how many pounds is that stake?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£100</strong></p>
+<p>10% of £1,000 = £100.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;It doubles&quot;,&quot;It stays the same&quot;,&quot;It falls to nothing&quot;]" data-answer="It falls to nothing">
+<p class="pq-q"><strong>10.</strong> What happens to long-run growth if you stake twice the Kelly share?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>It falls to nothing</strong></p>
+<p>Above Kelly, growth falls; at about twice Kelly it reaches zero.</p>
+</details>
+</div>
+<div class="box pq" data-format="count" data-answer="1280">
+<p class="pq-q"><strong>11.</strong> Win rate 5, swing squared 6,400. What is the Kelly bankroll, in big blinds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>1,280</strong></p>
+<p>6,400 ÷ 5 = 1,280.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec1" data-answer="12.8">
+<p class="pq-q"><strong>12.</strong> How many 100-big-blind buy-ins is that, to one decimal place?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>12.8</strong></p>
+<p>1,280 ÷ 100 = 12.8.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec1" data-answer="25.6">
+<p class="pq-q"><strong>13.</strong> How many buy-ins is half Kelly, to one decimal place?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>25.6</strong></p>
+<p>Twice the Kelly bankroll: 25.6.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="0.75">
+<p class="pq-q"><strong>14.</strong> What share of the fastest possible growth does half Kelly keep?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>75%</strong></p>
+<p>2 × 0.5 − 0.5 × 0.5 = 75%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.0019304541362277093">
+<p class="pq-q"><strong>15.</strong> With 40 buy-ins, what is the risk of ruin?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.2%</strong></p>
+<p>Power 6.25; e to the power −6.25 = 0.2%.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="bankroll">
+<h2>Tool: Bankroll calculator</h2>
+<p>Type your win rate, your swings and your bankroll; it works out the risk of ruin and the Kelly bankroll, as in sections 2 and 3.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the lesson above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 19, how long results take to show your real win rate, and how deep a downswing can go.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
+<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/poker-engine.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+</body>
+</html>

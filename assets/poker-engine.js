@@ -327,6 +327,59 @@
     return { fraction: fraction, growth: growth, streets: out, shown: { growth: decimals(growth, places), fraction: tenths(fraction) + '%' } };
   }
 
+  // ---------------------------------------------------------------------------
+  // Reading an opponent (Bayes' rule, by counting)
+  // ---------------------------------------------------------------------------
+  // Out of `hands` times an opponent reaches the last card: how many bets are
+  // strong hands and how many are bluffs. Shares are 0 to 1. share is null if
+  // they never bet.
+  function betCount(hands, strongShare, betStrong, betWeak) {
+    var strong = hands * strongShare, weak = hands - strong, value = strong * betStrong, bluffs = weak * betWeak;
+    return { strong: strong, weak: weak, value: value, bluffs: bluffs, bets: value + bluffs, share: value + bluffs > 0 ? bluffs / (value + bluffs) : null };
+  }
+  // What calling a bet is worth with a hand that beats only a bluff.
+  function callValue(pot, size, bluffShare) { return bluffShare * (pot + size) - (1 - bluffShare) * size; }
+
+  // ---------------------------------------------------------------------------
+  // Results over time: win rate and standard deviation per 100 hands, in big blinds
+  // ---------------------------------------------------------------------------
+  // The share of a normal curve below x standard deviations (a series).
+  function normalBelow(x) {
+    if (x < -8) return 0;
+    if (x > 8) return 1;
+    var term = x, total = x;
+    for (var k = 1; k < 400 && Math.abs(term) > 1e-17 * Math.abs(total); k++) { term = term * x * x / (2 * k + 1); total += term; }
+    return 0.5 + total * Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI);
+  }
+  var Z95 = 1.96;
+  // The chance of ever falling `drop` big blinds below where you are now. With
+  // the bankroll as the drop, it is the risk of ruin. Certain without an edge.
+  function fallChance(winRate, sd, drop) { return winRate > 0 ? Math.exp(-2 * winRate * drop / (sd * sd)) : 1; }
+  function fallPower(winRate, sd, drop) { return 2 * winRate * drop / (sd * sd); }
+  // The bankroll at which the game is a full-Kelly bet, and the one for a chosen risk of ruin.
+  function kellyBankroll(winRate, sd) { return sd * sd / winRate; }
+  function bankrollFor(winRate, sd, risk) { return -Math.log(risk) * sd * sd / (2 * winRate); }
+  // Kelly share of a bankroll for a bet won `p` of the time at `odds` to 1.
+  function kellyShare(p, odds) { return (odds * p - (1 - p)) / odds; }
+  // Results after a number of hands: the average, the typical swing, the chance
+  // of a loss, and the range 95 results in 100 fall in.
+  function resultsAfter(winRate, sd, hands) {
+    var h = hands / 100, average = winRate * h, swing = sd * Math.sqrt(h);
+    return { hundreds: h, average: average, swing: swing, ratio: average / swing, lossChance: normalBelow(-average / swing), low: average - Z95 * swing, high: average + Z95 * swing };
+  }
+  // How closely results pin down a win rate: the 95% margin either side.
+  function winRateMargin(sd, hands) { return Z95 * sd / Math.sqrt(hands / 100); }
+  function handsForMargin(sd, margin) { return Math.pow(Z95 * sd / margin, 2) * 100; }
+
+  // A figure shown with enough decimal places (at least `least`) that working
+  // done from the figure as shown still gives the answer shown: `same` is given
+  // the shown figure as a number and says whether it does.
+  function shownSoThat(value, least, same) {
+    var places = least;
+    while (places < 12 && !same(Number(decimals(value, places)))) places++;
+    return decimals(value, places);
+  }
+
   // Rounds each share to a whole `unit` (1 for pounds, 0.01 for pence) so that
   // the rounded shares still add up to `total`: the largest remainders get the
   // spare units. This is how a deal is paid out.
@@ -348,7 +401,12 @@
     shove: shove, callShove: callShove, chipUnit: chipUnit, roundTo: roundTo, decimals: decimals,
     chipChop: chipChop, floorChop: floorChop, icm: icm, roundToTotal: roundToTotal,
     icmWithBusts: icmWithBusts, allIn: allIn,
-    bet: bet, bluffValue: bluffValue, geometric: geometric
+    bet: bet, bluffValue: bluffValue, geometric: geometric,
+    betCount: betCount, callValue: callValue,
+    normalBelow: normalBelow, Z95: Z95, fallChance: fallChance, fallPower: fallPower,
+    kellyBankroll: kellyBankroll, bankrollFor: bankrollFor, kellyShare: kellyShare,
+    resultsAfter: resultsAfter, winRateMargin: winRateMargin, handsForMargin: handsForMargin,
+    shownSoThat: shownSoThat
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwPoker = api;
