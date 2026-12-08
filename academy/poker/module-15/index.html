@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bluffing Frequency: Poker School Module 15 | MathsWins</title>
+<meta name="description" content="Bluffing worked out: the fold rate a bluff needs for any bet size, how many bluffs balance your value bets, and choosing bluffs by the cards they block.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/poker/module-15/">
+<meta property="og:title" content="Bluffing Frequency: Poker School Module 15">
+<meta property="og:description" content="Bluffing worked out: the fold rate a bluff needs for any bet size, how many bluffs balance your value bets, and choosing bluffs by the cards they block.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/poker/module-15/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Bluffing Frequency","description":"Bluffing worked out: the fold rate a bluff needs for any bet size, how many bluffs balance your value bets, and choosing bluffs by the cards they block.","url":"https://mathswins.co.uk/academy/poker/module-15/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Poker School","url":"https://mathswins.co.uk/academy/poker/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/poker/15.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="poker" data-module="15">
+
+<div class="kicker"><a href="/academy/poker/">Poker School</a> · Module 15</div>
+<h1>Bluffing Frequency</h1>
+<p class="sub">How often a bluff must work, how many bluffs a bet size allows, and which hands to bluff with.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Last card dealt, £100 in the middle, and it's your turn to bet. Looking at every hand you could hold here, 12 combinations are strong enough to bet for value, and 9 are draws that missed and can only win by bluffing.</p>
+<p>You're going to bet the pot. Your opponent is a good player you have no read on, so you want a mix of bets they can't take advantage of.</p>
+<p>Do you bluff with all 9 missed draws, none of them, or some? If some, how many? (It's worked out in section 2.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>The bet size fixes two numbers: how often a bluff must work to pay, and how many bluffs you can add to your value bets before calling you becomes profitable.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>When a bluff pays</div>
+<div><b>2</b>How many bluffs</div>
+<div><b>3</b>Which hands to bluff with</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the fold rate a bluff needs for any bet size.</li>
+<li>Work out what a bluff is worth against a given fold rate.</li>
+<li>Turn a count of value hands into a count of bluffs.</li>
+<li>Choose which hands to bluff with by the cards they block.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this lesson</h3>
+<p>This lesson is part of Poker School. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="poker.basic"></span></div><div class="range"><span data-tier-range="poker.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq00c7775lBbR9eHfcwg0o" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="poker.advanced"></span></div><div class="range"><span data-tier-range="poker.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228k0IJ01h7AT7eNcwg0q" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="poker.master"></span></div><div class="range"><span data-tier-range="poker.master"></span></div><a class="buy" href="https://buy.stripe.com/8x2cMYcrr3dt9J156Fcwg0r" target="_blank" rel="noopener">Get Master</a></div>
+<div class="tier" data-tier="pro"><div class="name">Pro</div><div class="price"><span data-price="poker.pro"></span></div><div class="range"><span data-tier-range="poker.pro"></span></div><a class="buy" href="https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p" target="_blank" rel="noopener">Get Pro</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/poker/">See everything in Poker School</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>"Bluff more" and "bluff less" are both useless advice. The numbers tell you how many, with which hands, and when not to bother.</div>
+
+<h2><span class="num">1</span>When a bluff pays</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A pure bluff</dfn>: a bet with a hand that can't win if it's called. On the last card, every bluff is a pure bluff.</p></div>
+<p>A bluff risks the bet to win the pot. It breaks even when the folds pay for the calls:</p>
+<div class="mb">Break-even fold rate
+  = bet ÷ (pot + bet)
+Half pot:   £50 ÷ £150 = 33.3%
+Pot:        £100 ÷ £200 = 50.0%
+Twice pot:  £200 ÷ £300 = 66.7%</div>
+<p class="pln">A pot-sized bluff must work half the time to break even. A half-pot bluff only needs one fold in three; a double-pot bluff needs two in three.</p>
+<div class="box example"><span class="tag">Worked example: two opponents</span>
+<p>Assume one opponent folds 70% of the time to a pot-sized bet on the last card, and another only 25%. You bluff £100 into £100:</p>
+<div class="mb">Folds 70%:
+  70% × £100 − 30% × £100
+  = +£40.00
+Folds 25%:
+  25% × £100 − 75% × £100
+  = −£50.00</div>
+<p class="pln">The same bluff makes £40.00 a time against the first player and loses £50.00 a time against the second. Against a player who rarely folds, the right number of bluffs is none.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A bluff breaks even when they fold bet ÷ (pot + bet) of the time.</li>
+<li>Bigger bets need more folds: 33.3%, 50.0%, 66.7%.</li>
+<li>If you know their fold rate, work out the bluff's value and follow it.</li></ol></div>
+
+<h2><span class="num">2</span>How many bluffs</h2>
+<p>When you don't know their fold rate, use the balanced share from Module 9: bluffs should be bet ÷ (pot + bet + bet) of your bets, so a caller gains nothing. For a count of value hands, that works out as:</p>
+<div class="mb">Bluffs = value hands
+  × bet ÷ (pot + bet)
+Pot bet:  12 × £100 ÷ £200
+  = 6</div>
+<p class="pln">With 12 value combinations and a pot-sized bet, bluff with 6 combinations: one bluff for every two value bets.</p>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Value bets:  12
+Bluffs:      6
+All bets:    12 + 6 = 18
+Check:  6 ÷ 18 = 33.3%
+Missed draws given up:
+  = 9 − 6 = <span class="hl">3</span></div>
+<p class="pln">Bluff with 6 of your 9 missed draws and give up with the other 3. Then 33.3% of your bets are bluffs, exactly what a pot-sized bet allows.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"How many value hands do I have? What does my bet size allow per value hand? That many bluffs, no more. The rest of my missed draws check and lose."</p></div>
+<p>The bet size changes the answer:</p>
+<div class="tw"><table><thead><tr><th>Bet</th><th class="n">Bluff share</th><th class="n">Bluffs for 12 value hands</th></tr></thead>
+<tbody><tr><td>Half pot (£50)</td><td class="n">25.0%</td><td class="n">4</td></tr><tr><td>Pot (£100)</td><td class="n">33.3%</td><td class="n">6</td></tr><tr><td>Twice pot (£200)</td><td class="n">40.0%</td><td class="n">8</td></tr></tbody></table></div>
+<p class="pln">The bigger the bet, the more bluffs it carries. A double-pot bet would use 8 of your 9 missed draws; a half-pot bet only 4.</p>
+<div class="box trap"><span class="tag">Trap question: bluff them all?</span>
+<p>You have 9 missed draws and none can win by checking. Why not bluff with all 9?</p>
+<details><summary>Show the answer</summary>
+<p><strong>Because a good opponent then profits by always calling.</strong> With 9 bluffs to 12 value hands, far more than 33.3% of your pot-sized bets would be bluffs, and a caller needs only 33.3%. The extra bluffs lose more than giving up does.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Balanced bluffs = value hands × bet ÷ (pot + bet).</li>
+<li>Pot-sized bet, 12 value hands: 6 bluffs.</li>
+<li>Bigger bets carry more bluffs; any left over should give up.</li></ol></div>
+
+<h2><span class="num">3</span>Which hands to bluff with</h2>
+<p>If you bluff with 6 missed draws out of 9, which 6? Module 11 has the answer: the ones holding a blocker, a card your opponent's calling hands need.</p>
+<div class="box example"><span class="tag">Worked example: holding the ace of spades</span>
+<div class="felt">
+  <div class="row"><span class="pc-label">Board</span><span class="pc pc-lg pc-s">K<i>♠</i></span><span class="pc pc-lg pc-s">9<i>♠</i></span><span class="pc pc-lg pc-s">4<i>♠</i></span><span class="pc pc-lg pc-d">7<i>♦</i></span><span class="pc pc-lg pc-c">2<i>♣</i></span></div>
+</div>
+<p>Three spades are on the board, so any two spades make a flush. Count your opponent's possible flushes, first if you hold no spade, then if you hold <span class="pc pc-s">A♠</span>:</p>
+<div class="mb">Spades left:  13 − 3 = 10
+Flushes:  10 × (10 − 1) ÷ 2 = 45
+Holding one spade:  9 left
+Flushes:  9 × (9 − 1) ÷ 2 = 36
+Removed:  45 − 36 = 9</div>
+<p class="pln">Holding one spade removes 9 of their 45 flushes, 20% of them. Holding the ace removes the best ones: every ace-high flush, the hands that never fold.</p></div>
+<div class="why"><span class="tag">Why it matters</span>a bluff works when they fold. A blocker takes calling hands out of their range, so they fold more often to exactly the same bet.</div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Shouldn't I bluff with my worst hands?</p>
+<p>On the last card every missed draw is equally worthless at showdown, so "worst" doesn't help you choose. What differs is what each hand tells you about theirs. Bluff with the hands that block their calls, and give up with the hands that block their folds.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Choose bluffs that hold cards their calling hands need.</li>
+<li>One spade in your hand removes 9 of 45 possible flushes.</li>
+<li>Give up with the bluffs that block nothing.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<p>Two different questions have come up, and they have different answers:</p>
+<div class="tw"><table><thead><tr><th>What you know</th><th>How many bluffs</th></tr></thead>
+<tbody><tr><td>Nothing about this opponent</td><td>The balanced number: 6 for 12 value hands at a pot-sized bet</td></tr><tr><td>They fold more than 50.0% to a pot bet</td><td>More: every bluff makes money</td></tr><tr><td>They fold less than 50.0% to a pot bet</td><td>Fewer, down to none</td></tr></tbody></table></div>
+<p class="pln">Balance is the answer when you have no read. With a read you trust, the fold rate decides.</p>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> You bluff £40 into £80. How often must they fold for it to break even?</p>
+<p><strong>Q2.</strong> You have 15 value combinations and bet £40 into £80. How many bluffs balance them?</p>
+<p><strong>Q3.</strong> They fold 50% of the time to that bet. What is each bluff worth?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 33.3%.</strong> £40 ÷ (£80 + £40) = £40 ÷ £120 = 33.3%.<br>
+<em>Think: "Half pot: I risk one to win two, so one fold in three."</em></p>
+<p><strong>Q2. 5.</strong> 15 × £40 ÷ £120 = 5.<br>
+<em>Think: "Half pot allows one bluff for every three value hands."</em></p>
+<p><strong>Q3. +£20.00.</strong> 50% × £80 − 50% × £40 = +£20.00.<br>
+<em>Think: "They fold more than a third, so it should be a profit."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> bluffing with every missed draw. <span class="right">Right:</span> the bet size sets how many: value hands × bet ÷ (pot + bet).</li>
+<li><span class="wrong">Wrong:</span> bluffing a player who rarely folds "to stay balanced". <span class="right">Right:</span> balance is for unknown opponents; against this one, don't bluff.</li>
+<li><span class="wrong">Wrong:</span> thinking a small bluff is safer. <span class="right">Right:</span> it needs fewer folds, but gets fewer too: compare fold rates.</li>
+<li><span class="wrong">Wrong:</span> choosing bluffs at random. <span class="right">Right:</span> pick the hands that block their calling hands.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Break-even folds = bet ÷ (pot + bet)
+Bluff value = folds × pot
+  − calls × bet
+Balanced bluff share
+  = bet ÷ (pot + bet + bet)
+Bluffs = value hands
+  × bet ÷ (pot + bet)
+Bluff with blockers; give up the rest</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A bluff needs bet ÷ (pot + bet) folds to break even.</li>
+<li>The opening problem: bluff 6 of the 9, give up 3.</li>
+<li>No read: balance. A trusted read: follow the fold rate.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 15 correct</p>
+<div class="box pq" data-format="pct1" data-answer="0.5">
+<p class="pq-q"><strong>1.</strong> You bluff £100 into £100. How often must they fold for the bluff to break even?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>50.0%</strong></p>
+<p>£100 ÷ £200 = 50.0%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.3333333333333333">
+<p class="pq-q"><strong>2.</strong> You bluff £50 into £100. How often must they fold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>33.3%</strong></p>
+<p>£50 ÷ £150 = 33.3%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.6666666666666666">
+<p class="pq-q"><strong>3.</strong> You bluff £200 into £100. How often must they fold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>66.7%</strong></p>
+<p>£200 ÷ £300 = 66.7%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpSigned" data-answer="40">
+<p class="pq-q"><strong>4.</strong> They fold 70% of the time to a £100 bluff into £100. What is each bluff worth, in pounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>+£40.00</strong></p>
+<p>70% × £100 − 30% × £100 = +£40.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpSigned" data-answer="-50">
+<p class="pq-q"><strong>5.</strong> They fold only 25% of the time to the same bluff. What is each bluff worth, in pounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>−£50.00</strong></p>
+<p>25% × £100 − 75% × £100 = −£50.00.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;All of them&quot;,&quot;The balanced number&quot;,&quot;None&quot;]" data-answer="None">
+<p class="pq-q"><strong>6.</strong> Against the player who folds 25%, how many of your missed draws should you bluff with?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>None</strong></p>
+<p>Each bluff loses £50.00 on average. Balance is for opponents you can't read.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.3333333333333333">
+<p class="pq-q"><strong>7.</strong> For a pot-sized bet, what share of your bets should be bluffs to be balanced?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>33.3%</strong></p>
+<p>£100 ÷ (£100 + £100 + £100) = 33.3%.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="6">
+<p class="pq-q"><strong>8.</strong> You have 12 value combinations and bet the pot. How many bluff combinations balance them?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>6</strong></p>
+<p>12 × £100 ÷ £200 = 6.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="4">
+<p class="pq-q"><strong>9.</strong> The same 12 value combinations, betting half the pot (£50 into £100). How many bluffs?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>4</strong></p>
+<p>12 × £50 ÷ £150 = 4.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="8">
+<p class="pq-q"><strong>10.</strong> The same 12 value combinations, betting twice the pot. How many bluffs?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>8</strong></p>
+<p>12 × £200 ÷ £300 = 8.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Half pot&quot;,&quot;Pot&quot;,&quot;Twice pot&quot;]" data-answer="Twice pot">
+<p class="pq-q"><strong>11.</strong> Which bet size lets you bluff with the most hands while staying balanced?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Twice pot</strong></p>
+<p>Bluff share grows with the bet: 25.0%, 33.3%, 40.0%.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="45">
+<p class="pq-q"><strong>12.</strong> Three spades are on the board. With no spade in your hand, how many flush combinations can your opponent hold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>45</strong></p>
+<p>10 spades left: 10 × (10 − 1) ÷ 2 = 45.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="36">
+<p class="pq-q"><strong>13.</strong> You hold one spade. How many flush combinations can they hold now?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>36</strong></p>
+<p>9 spades left: 9 × (9 − 1) ÷ 2 = 36.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;A♠ 5♦&quot;,&quot;8♦ 6♦&quot;]" data-answer="A♠ 5♦">
+<p class="pq-q"><strong>14.</strong> The board is K♠ 9♠ 4♠ 7♦ 2♣. You can bluff with one of two hands. Which is the better bluff?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>A♠ 5♦</strong></p>
+<p>The ace of spades removes every ace-high flush from their hands, so they fold more often.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="5">
+<p class="pq-q"><strong>15.</strong> You have 15 value combinations and bet £40 into £80. How many bluffs balance them?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>5</strong></p>
+<p>15 × £40 ÷ £120 = 5.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="bluff">
+<h2>Tool: Bluff calculator</h2>
+<p>Type the pot and your bet; it shows the fold rate a bluff needs and how many bluffs balance your value bets, as in sections 1 and 2.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the lesson above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 16, planning bet sizes across the flop, turn and river.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
+<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/poker-engine.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+</body>
+</html>

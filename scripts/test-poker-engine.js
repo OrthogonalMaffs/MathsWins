@@ -124,6 +124,79 @@ near(P.icm([200000, 200000, 200000], m13p)[0], 10000 / 3, 1e-6, 'equal stacks sh
 check(P.roundToTotal(P.chipChop(m13, m13p), 10000, 1).join() === '5000,3333,1667', 'Module 13 chip chop in whole pounds: ' + P.roundToTotal(P.chipChop(m13, m13p), 10000, 1));
 check(P.roundToTotal([3.335, 3.335, 3.33], 10, 0.01).reduce(function (x, y) { return x + y; }, 0).toFixed(2) === '10.00', 'pence rounding adds up');
 
+// 5b. All-ins near the money (Modules 10 and 14), bluffs (15) and bet sizes (16).
+var m14 = P.allIn([200000, 100000, 60000, 40000], [5000, 3000, 2000], 1, 0);
+near(m14.now, 2773.34, 0.01, 'Module 14: B now');
+near(m14.win, 3728.00, 0.01, 'Module 14: B after doubling');
+check(m14.lose === 0, 'Module 14: B out in fourth gets nothing');
+near(m14.need, 0.7439, 0.0001, 'Module 14: B must win 74.4%');
+near(P.allIn([200000, 100000, 60000, 40000], [5000, 3000, 2000], 0, 1).need, 0.5640, 0.0005, 'Module 14: A must win 56.4%');
+near(P.allIn([5000, 3000, 2000], [500, 300, 200], 1, 0).need, 0.6071, 0.0001, 'Module 10: B must win 60.7%');
+check(P.allIn([5000, 3000, 2000], [500, 300, 200], 1, 0).lose === 200, 'a player knocked out third of three takes third prize');
+near(P.allIn([5000, 3000, 2000], [1000], 1, 0).need, 0.5, 1e-12, 'one prize: chips are money, half is enough');
+// Rounded money must never move the answer (found in review: whole pounds gave 52.4% and 100%).
+near(P.allIn([200000, 100000, 60000, 10000], [500, 300, 200], 0, 3).need, 0.505, 0.0005, 'leader against a tiny stack: 50.5%');
+near(P.allIn([234000, 1000, 173000], [499, 309, 192], 0, 1).need, 0.500, 0.0005, 'leader against 1,000 chips: 50.0%');
+var flat = P.allIn([5000, 3000], [100, 100], 1, 0);
+check(flat.need === null && flat.factor === null, 'equal prizes already won: nothing at stake');
+// A knockout's prizes: the values always add up to the pool, whoever is out.
+var r3 = P.generator(21);
+for (var t3 = 0; t3 < 300; t3++) {
+  var n3 = 2 + Math.floor(r3() * 5), st3 = [], pz3 = [];
+  for (var i3 = 0; i3 < n3; i3++) { st3.push(r3() < 0.25 && i3 ? 0 : 1 + Math.floor(r3() * 90000)); pz3.push(Math.floor(r3() * 5000)); }
+  pz3.sort(function (x, y) { return y - x; });
+  if (r3() < 0.4) pz3.length = 1 + Math.floor(r3() * n3);
+  var tot3 = pz3.reduce(function (x, y) { return x + y; }, 0);
+  near(P.icmWithBusts(st3, pz3).reduce(function (x, y) { return x + y; }, 0), tot3, 1e-6, 'values with knockouts add up to the pool, trial ' + t3);
+  var me3 = Math.floor(r3() * n3), th3 = (me3 + 1 + Math.floor(r3() * (n3 - 1))) % n3;
+  if (st3[me3] > 0 && st3[th3] > 0) {
+    var ai = P.allIn(st3, pz3, me3, th3);
+    check(ai.win >= ai.now - 1e-9 && ai.now >= ai.lose - 1e-9, 'winning chips never loses prize money, trial ' + t3);
+    check(ai.need === null || (ai.need >= 0 && ai.need <= 1), 'the win rate needed is a share, trial ' + t3);
+    check(Math.abs(ai.shown.loss - (ai.shown.now - ai.shown.lose)) < 0.001 && Math.abs(ai.shown.gain - (ai.shown.win - ai.shown.now)) < 0.001, 'shown all-in sums add up');
+    check(ai.need === null ? (ai.loss < 0.005 && ai.gain < 0.005) : Math.abs(ai.need - ai.loss / (ai.loss + ai.gain)) < 1e-12, 'the win rate needed is from the exact figures, trial ' + t3);
+  }
+}
+var potBet = P.bet(100, 100), halfBet = P.bet(100, 50), overBet = P.bet(100, 200);
+check(potBet.alpha === 0.5 && potBet.defend === 0.5 && Math.abs(potBet.bluffShare - 1 / 3) < 1e-12, 'pot-sized bet: 50%, 50%, one in three');
+near(halfBet.alpha, 1 / 3, 1e-12, 'half pot needs a third'); near(overBet.bluffShare, 0.4, 1e-12, 'double pot: 40% bluffs');
+check(12 * halfBet.bluffsPerValue === 4 && 12 * potBet.bluffsPerValue === 6 && 12 * overBet.bluffsPerValue === 8, 'Module 15: 4, 6 and 8 bluffs for 12 value hands');
+near(P.bluffValue(100, 100, 0.7), 40, 1e-9, 'Module 15: +40'); near(P.bluffValue(100, 100, 0.25), -50, 1e-9, 'Module 15: -50');
+near(P.bluffValue(80, 40, P.bet(80, 40).alpha), 0, 1e-9, 'a bluff at the break-even fold rate is worth nothing');
+var g3 = P.geometric(20, 70, 3), g2 = P.geometric(20, 80, 2);
+check(g3.fraction === 0.5 && g3.streets.map(function (s) { return s.bet; }).join() === '10,20,40', 'Module 16: half pot three times, 10, 20, 40');
+check(g2.fraction === 1 && g2.streets.map(function (s) { return s.bet; }).join() === '20,60', 'Module 16: pot twice, 20 and 60');
+near(P.geometric(10, 50, 3).fraction, 0.612, 0.0005, 'pot 10, stack 50, three streets: 61.2%');
+var r4 = P.generator(31);
+for (var t4 = 0; t4 < 500; t4++) {
+  var gp = 1 + r4() * 500, gs = 0.5 + r4() * 5000, gn = 1 + Math.floor(r4() * 3), gg = P.geometric(gp, gs, gn), put = 0, pot4 = gp;
+  gg.streets.forEach(function (s) { near(s.pot, pot4, 1e-6 * pot4, 'pot before a street'); near(s.bet / s.pot, gg.fraction, 1e-6, 'same fraction each street'); put += s.bet; pot4 += 2 * s.bet; });
+  near(put, gs, 1e-9 * gs, 'the bets add up to the stack'); near(pot4, gp + 2 * gs, 1e-6 * pot4, 'final pot is pot plus both stacks');
+}
+// The fraction shown follows from the multiplier shown, for every pot and stack
+// (found in review: 23% did not, then 0.8% on exact halves). Checked in whole
+// numbers, halves rounding up as a person rounds, with no floating point:
+// tenths of a percent = round((G - 10^p) * 1000 / (2 * 10^p)), G the multiplier's digits.
+function tenthsFromShown(growthText) {
+  var p = growthText.split('.')[1].length, scale = 10n ** BigInt(p), G = BigInt(growthText.replace('.', ''));
+  var a = (G - scale) * 1000n, b = 2n * scale;
+  return (2n * a + b) / (2n * b);
+}
+var shownBad = [];
+for (var gp2 = 1; gp2 <= 100; gp2++) for (var gs2 = 1; gs2 <= 150; gs2++) for (var gn2 = 1; gn2 <= 3; gn2++) {
+  var sh2 = P.geometric(gp2, gs2, gn2).shown;
+  if (!/^\d+\.\d{4,}$/.test(sh2.growth) || !/^\d+\.\d%$/.test(sh2.fraction) || tenthsFromShown(sh2.growth) !== BigInt(sh2.fraction.replace(/[.%]/g, ''))) shownBad.push([gp2, gs2, gn2].join('/'));
+}
+[[12, 10, 2], [10, 115, 2], [80, 1, 1]].forEach(function (c) {
+  var sh = P.geometric(c[0], c[1], c[2]).shown;
+  check(tenthsFromShown(sh.growth) === BigInt(sh.fraction.replace(/[.%]/g, '')), 'sizing tie ' + c.join('/') + ': ' + sh.growth + ' gives ' + sh.fraction);
+});
+check(P.decimals(31.65, 1) === '31.7' && P.decimals(194.95, 1) === '195.0' && P.decimals(1.25, 1) === '1.3' && P.decimals(0.125, 2) === '0.13', 'halves round up, as a person rounds');
+check(P.decimals(-0.04, 1) === '0.0' && P.decimals(-2.25, 1) === '-2.3' && P.decimals(2.449999, 1) === '2.4' && P.decimals(1234.5, 0) === '1235', 'rounding: signs, near-halves and whole numbers');
+check(P.roundTo(-530.5, 1) === -531 && P.roundTo(0.125, 0.01).toFixed(2) === '0.13', 'roundTo rounds halves away from zero');
+check(!shownBad.length, 'sizing: the shown fraction follows from the shown multiplier: ' + shownBad.length + ' failed, e.g. ' + shownBad[0]);
+check(P.geometric(20, 60, 3).shown.fraction === '45.6%', 'pot 20, stack 60, three streets: 45.6%, shown multiplier ' + P.geometric(20, 60, 3).shown.growth);
+
 // 6. Short stacks: Module 12's figures.
 var fold = 921 / 1225;
 var s76 = P.shove({ stack: 10000, sb: 500, bb: 1000, foldRate: fold, equity: 0.393 });
