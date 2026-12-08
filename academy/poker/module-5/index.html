@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equity vs Range: Poker School Module 5 | MathsWins</title>
+<meta name="description" content="Poker equity against a range, counted exactly: combinations, blockers, and why your chance against a range is a weighted average.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/poker/module-5/">
+<meta property="og:title" content="Equity vs Range: Poker School Module 5">
+<meta property="og:description" content="Poker equity against a range, counted exactly: combinations, blockers, and why your chance against a range is a weighted average.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/poker/module-5/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Equity vs Range","description":"Poker equity against a range, counted exactly: combinations, blockers, and why your chance against a range is a weighted average.","url":"https://mathswins.co.uk/academy/poker/module-5/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Poker School","url":"https://mathswins.co.uk/academy/poker/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/poker/05.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="poker" data-module="5">
+
+<div class="kicker"><a href="/academy/poker/">Poker School</a> · Module 5</div>
+<h1>Equity vs Range</h1>
+<p class="sub">Stop guessing their one hand. Work out your chances against all of them.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You hold a pair of jacks. A careful player moves all their chips in before the flop.</p>
+<div class="felt">
+  <div class="row"><span class="pc-label">You</span><span class="pc pc-lg pc-s">J<i>♠</i></span><span class="pc pc-lg pc-h">J<i>♥</i></span></div>
+</div>
+<p>You decide, from how they play, that they hold one of these: <strong>queens, kings, aces or ace-king</strong>, and nothing else. Calling costs £40, and the pot will then be £100, so you need to win 40.0% of the time.</p>
+<p>Call or fold? Many players say "it's probably ace-king, call", or "I'm behind three of the four hands, fold". By the end of this lesson you'll work out your exact chance. (It's in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Count how many ways each hand in their range can be dealt, then average your chances against them, weighting each hand by its count.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Ranges and combinations</div>
+<div><b>2</b>Blockers: your cards change theirs</div>
+<div><b>3</b>Equity against a range</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Count the combinations of any hand, and of a whole range.</li>
+<li>Take away the combinations your own cards make impossible.</li>
+<li>Work out your equity against a range as a weighted average.</li>
+<li>Decide whether to call by comparing that equity with the price.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this lesson</h3>
+<p>This lesson is part of Poker School. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="poker.basic"></span></div><div class="range"><span data-tier-range="poker.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq00c7775lBbR9eHfcwg0o" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="poker.advanced"></span></div><div class="range"><span data-tier-range="poker.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228k0IJ01h7AT7eNcwg0q" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="poker.master"></span></div><div class="range"><span data-tier-range="poker.master"></span></div><a class="buy" href="https://buy.stripe.com/8x2cMYcrr3dt9J156Fcwg0r" target="_blank" rel="noopener">Get Master</a></div>
+<div class="tier" data-tier="pro"><div class="name">Pro</div><div class="price"><span data-price="poker.pro"></span></div><div class="range"><span data-tier-range="poker.pro"></span></div><a class="buy" href="https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p" target="_blank" rel="noopener">Get Pro</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/poker/">See everything in Poker School</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>You almost never know an opponent's exact hand. You can nearly always narrow it to a set of hands, and this is how you turn that into a number.</div>
+
+<h2><span class="num">1</span>Ranges and combinations</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A range</dfn>: all the hands a player might hold, given what they've done. <strong>QQ+</strong> means queens or a better pair; <strong>AK</strong> means ace-king of any suits.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A combination</dfn> (combo): one particular pair of cards. <span class="pc pc-s">A♠</span><span class="pc pc-h">A♥</span> and <span class="pc pc-d">A♦</span><span class="pc pc-c">A♣</span> are two combinations of the same hand, aces.</p></div>
+<p>Each kind of hand comes in a fixed number of combinations:</p>
+<div class="mb">A pair, e.g. AA:        4 × (4 − 1) ÷ 2 = 6
+Suited, e.g. AKs:       4
+Offsuit, e.g. AKo:      4 × 4 − 4 = 12
+AK, any suits:          4 + 12 = 16</div>
+<p class="pln">A pair can be dealt 6 ways; ace-king 16 ways. So in a range, ace-king counts for more than any one pair.</p>
+<div class="box example"><span class="tag">Worked example: the opening range</span>
+<p>Their range is QQ, KK, AA and AK. Your jacks don't use a queen, king or ace, so nothing is removed:</p>
+<div class="mb">QQ, KK, AA:   3 × 6 = 18
+AK:           16
+Range:        18 + 16 = <span class="hl">34</span></div>
+<p class="pln">34 combinations in all, and 16 of them are ace-king: almost half the range, though it's only one hand of the four.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A range is a set of hands; each hand is several combinations.</li>
+<li>Pair 6, suited 4, offsuit 12, any-suit unpaired hand 16.</li>
+<li>QQ+ and AK: 18 + 16 = 34 combinations.</li></ol></div>
+
+<h2><span class="num">2</span>Blockers: your cards change theirs</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A blocker</dfn>: a card in your hand that an opponent's hand would need. Holding it means fewer combinations of that hand are possible.</p></div>
+<div class="box example"><span class="tag">Worked example: holding ace-king</span>
+<div class="felt">
+  <div class="row"><span class="pc-label">You</span><span class="pc pc-lg pc-s">A<i>♠</i></span><span class="pc pc-lg pc-c">K<i>♣</i></span></div>
+</div>
+<p>Three aces and three kings are left for your opponent:</p>
+<div class="mb">AA left:  (4 − 1) × (4 − 2) ÷ 2 = 3
+KK left:  3
+AK left:  (4 − 1) × (4 − 1) = 9</div>
+<p class="pln">Your ace and king cut their aces and their kings from 6 combinations to 3 each, and their ace-king from 16 to 9.</p></div>
+<div class="box trap"><span class="tag">Trap question: how much does one ace and one king block?</span>
+<p>A common claim is that holding A♠K♣ cuts the combinations of ace-king from 16 to 6. Is that right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: to 9.</strong> Three aces are left and three kings are left, and any ace goes with any king: 9 combinations. Blockers matter, but count them rather than remember them.</p>
+</details></div>
+<div class="why"><span class="tag">Why it matters</span>blockers change the shape of a range, so they change your chances against it. They're also why some hands make better bluffs than others, which comes in later modules.</div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Your own cards remove combinations from your opponent's range.</li>
+<li>Holding A♠K♣: AA 3, KK 3, AK 9.</li>
+<li>Count blocked combinations; don't guess them.</li></ol></div>
+
+<h2><span class="num">3</span>Equity against a range</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Equity</dfn>: your share of the pot, on average, if the hand is played to the end with no more betting: your chance of winning plus half your chance of a tie.</p></div>
+<p>Against each hand in the range your jacks have a different chance. Dealing out every possible board for every combination:</p>
+<div class="tw"><table><thead><tr><th>They hold</th><th class="n">Combinations</th><th class="n">Your equity</th></tr></thead>
+<tbody><tr><td>AA</td><td class="n">6</td><td class="n">18.9%</td></tr><tr><td>KK</td><td class="n">6</td><td class="n">18.5%</td></tr><tr><td>QQ</td><td class="n">6</td><td class="n">18.0%</td></tr><tr><td>AK</td><td class="n">16</td><td class="n">56.1%</td></tr></tbody></table></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Why so bad against pairs and so good against ace-king?</p>
+<p>Against a bigger pair you need one of the two jacks left, or something unusual: you're a big underdog. Against ace-king you're already ahead, and it needs an ace or a king to pass you: a slight favourite. It's Module 1's coin-toss race, with you holding the pair.</p></div>
+<div class="box example"><span class="tag">Worked example: weighting by combinations</span>
+<p>Your equity against the range is the average over all 34 combinations, so each hand counts as many times as it can be dealt:</p>
+<div class="mb">QQ, KK, AA:  18 combinations, you have 18.45%
+AK:          16 combinations, you have 56.15%
+Range:  (18 × 18.45% + 16 × 56.15%) ÷ 34 = <span class="hl">36.2%</span></div>
+<p class="pln">You're a big underdog to 18 of the combinations and a small favourite against 16. Together that's 36.2%: a bit better than one time in three.</p></div>
+<div class="box trap"><span class="tag">Trap question: just average the four hands?</span>
+<p>There are four hands in the range. Why not add your four equities and divide by four?</p>
+<details><summary>Show the answer</summary>
+<p><strong>Because ace-king is 47% of the range, not a quarter of it.</strong> Averaging the four hands gives (18.9% + 18.5% + 18.0% + 56.1%) ÷ 4 = 27.9%, far too low. Weight each hand by its combinations: 36.2%.</p>
+</details></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Three pairs at six each is eighteen; ace-king is sixteen. So it's about half and half. I'm about one in five against the pairs and a bit over half against ace-king: call it about 36%."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Equity against a range = the average over every combination.</li>
+<li>Weight each hand by its combinations, never by one each.</li>
+<li>J♠J♥ against QQ+ and AK: 36.2%.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="felt">
+  <div class="row"><span class="pc-label">You</span><span class="pc pc-lg pc-s">J<i>♠</i></span><span class="pc pc-lg pc-h">J<i>♥</i></span></div>
+</div>
+<div class="mb">You have:   36.2%
+You need:   £40 ÷ £100 = 40.0%
+36.2% &lt; 40.0%  →  <span class="hl">FOLD</span>
+EV of calling:  36.19% × £100 − £40 = −£3.81</div>
+<p class="pln">Against that range your jacks win a bit more than one time in three, and the price needs two in five. Calling would lose about £3.81 each time.</p></div>
+<p>Change one thing, the price, and the answer changes:</p>
+<div class="box example"><span class="tag">Worked example: a cheaper call</span>
+<div class="mb">You need:   £30 ÷ £100 = 30.0%
+36.2% &gt; 30.0%  →  <span class="hl">CALL</span>
+EV of calling:  36.19% × £100 − £30 = +£6.19</div>
+<p class="pln">Same cards, same range. At this price the call makes money.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> How many combinations are there in the range <strong>TT+</strong> (tens or any higher pair), when you hold no ten, jack, queen, king or ace?</p>
+<p><strong>Q2.</strong> You hold <span class="pc pc-h">A♥</span><span class="pc pc-c">7♣</span>. How many combinations of AA and of AK can your opponent hold?</p>
+<p><strong>Q3.</strong> A range has 6 combinations you beat 80% of the time and 12 combinations you beat 30% of the time. What's your equity?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 30.</strong> Five pairs, 6 combinations each: 5 × 6 = 30.<br>
+<em>Think: "Five pairs times six."</em></p>
+<p><strong>Q2. AA 3, AK 12.</strong> Three aces left: AA is three choose two, 3. AK: three aces times four kings, 12.<br>
+<em>Think: "One ace gone: aces halve to three; ace-king drops from sixteen to twelve."</em></p>
+<p><strong>Q3. 46.7%.</strong> (6 × 80% + 12 × 30%) ÷ 18 = 46.7%.<br>
+<em>Think: "Twice as many of the bad ones, so it's a third of the way from thirty up to eighty: just under half."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> guessing one hand: "it's probably ace-king". <span class="right">Right:</span> list everything they might hold, and count it.</li>
+<li><span class="wrong">Wrong:</span> averaging the hands: (18.9% + 18.5% + 18.0% + 56.1%) ÷ 4. <span class="right">Right:</span> weight by combinations: 36.2%.</li>
+<li><span class="wrong">Wrong:</span> forgetting your own cards. <span class="right">Right:</span> holding A♠K♣ leaves AA 3, KK 3, AK 9.</li>
+<li><span class="wrong">Wrong:</span> calling because your equity is "close". <span class="right">Right:</span> compare it with the price: call only when equity beats call ÷ pot after the call.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Combinations: pair 6, suited 4, offsuit 12
+Blocked pair, one card held:  3
+Range equity = sum of (combinations × equity)
+               ÷ total combinations
+Call when equity > call ÷ pot after the call</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Count the combinations of every hand in the range, after your blockers.</li>
+<li>Weight your equity by those counts.</li>
+<li>The opening jacks have 36.2% against QQ+ and AK, less than the 40.0% needed: fold.</li></ol></div>
+
+<p class="next">Next: Module 6, where money you might win later changes what a call is worth now.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
+<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>

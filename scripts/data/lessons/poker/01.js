@@ -324,8 +324,8 @@ module.exports = {
           'Right now your opponent is ahead: a pair of twos beats ace-high. You need help from the board: an ace or a king ({{akOuts}} of them left) to make a bigger pair, or a straight or a flush. They need the board to give you nothing.',
           'There are {{boards}} possible boards. Dealing out every one of them exactly:',
           { mb: [
-            'Your equity:   ({{akWins|count}} + {{raceTies|count}} ÷ {{half}}) ÷ {{boards}} = <span class="hl">{{akEq}}</span>',
-            'Their equity:  ({{twosWins|count}} + {{raceTies|count}} ÷ {{half}}) ÷ {{boards}} = <span class="hl">{{twosEq}}</span>'
+            'You:   ({{akWins|count}} + {{raceTies|count}} ÷ {{half}}) ÷ {{boards}} = <span class="hl">{{akEq}}</span>',
+            'Them:  ({{twosWins|count}} + {{raceTies|count}} ÷ {{half}}) ÷ {{boards}} = <span class="hl">{{twosEq}}</span>'
           ] },
           { pln: 'It\'s a coin toss: you\'re ahead by the width of a hair. "Ace-king, easily" is wrong, but so is "a pair is always ahead".' }
         ] },
@@ -339,8 +339,8 @@ module.exports = {
             [{ label: 'Your opponent', cards: ['2c', '2d'] }]
           ] } },
           { mb: [
-            'Your equity:   ({{offAkWins|count}} + {{offTies|count}} ÷ {{half}}) ÷ {{boards}} = <span class="hl">{{offAkEq}}</span>',
-            'Their equity:  ({{offTwosWins|count}} + {{offTies|count}} ÷ {{half}}) ÷ {{boards}} = <span class="hl">{{offTwosEq}}</span>'
+            'You:   ({{offAkWins|count}} + {{offTies|count}} ÷ {{half}}) ÷ {{boards}} = <span class="hl">{{offAkEq}}</span>',
+            'Them:  ({{offTwosWins|count}} + {{offTies|count}} ÷ {{half}}) ÷ {{boards}} = <span class="hl">{{offTwosEq}}</span>'
           ] },
           { pln: 'Without the flush chances, ace-king falls a few points behind. Suits never break a tie, but they do change how often you get there.' }
         ] },
