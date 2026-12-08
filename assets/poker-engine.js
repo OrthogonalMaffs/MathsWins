@@ -1,0 +1,249 @@
+/* MathsWins poker engine: the one place poker hands are read, ranked and counted.
+ *
+ * Used by the lesson tools (/assets/lesson-tools.js) in the browser, and by
+ * scripts/test-poker-engine.js in Node, which checks it against independent
+ * counts. No DOM, no storage, no network.
+ *
+ * Cards are numbers 0..51: rank = c >> 2 (0 is a two, 12 an ace), suit = c & 3
+ * (spades, hearts, diamonds, clubs).
+ */
+(function (root) {
+  'use strict';
+
+  var RANKS = '23456789TJQKA', SUITS = 'shdc';
+  var SUIT_SIGNS = { '♠': 's', '♥': 'h', '♦': 'd', '♣': 'c' };
+
+  // 'Ah' -> 50; -1 if it isn't a card. Takes "10" for a ten and suit symbols.
+  function card(text) {
+    var t = String(text).trim().replace(/^10/, 'T');
+    if (t.length !== 2) return -1;
+    var r = RANKS.indexOf(t[0].toUpperCase());
+    var s = SUITS.indexOf(SUIT_SIGNS[t[1]] || t[1].toLowerCase());
+    return r < 0 || s < 0 ? -1 : r * 4 + s;
+  }
+  function cardName(c) { return RANKS[c >> 2] + SUITS[c & 3]; }
+
+  // "Ah Kd", "AhKd" or "A♥ K♦" -> { cards: [50, 47], bad: [], repeated: [] }.
+  function cards(text) {
+    var out = { cards: [], bad: [], repeated: [] };
+    var tokens = String(text).replace(/10/g, 'T').match(/[^\s,]{2}/g) || [];
+    if (String(text).replace(/[\s,]/g, '').length % 2) out.bad.push(String(text).trim());
+    tokens.forEach(function (tok) {
+      var c = card(tok);
+      if (c < 0) out.bad.push(tok);
+      else if (out.cards.indexOf(c) !== -1) out.repeated.push(tok);
+      else out.cards.push(c);
+    });
+    return out;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Ranking a hand
+  // ---------------------------------------------------------------------------
+  function straightHigh(mask) {
+    for (var hi = 12; hi >= 4; hi--) { var m = 31 << (hi - 4); if ((mask & m) === m) return hi; }
+    if ((mask & 0x100F) === 0x100F) return 3; // ace-two-three-four-five
+    return -1;
+  }
+  function topBits(mask, n) { var out = []; for (var r = 12; r >= 0 && out.length < n; r--) if (mask & (1 << r)) out.push(r); return out; }
+  function pack(cat, ks) { var v = cat; for (var i = 0; i < 5; i++) v = v * 16 + (ks[i] === undefined ? 0 : ks[i]); return v; }
+
+  // The best five-card hand among 5, 6 or 7 cards, as a number: higher is better.
+  function evaluate(cs) {
+    var rc = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], sm = [0, 0, 0, 0], sc = [0, 0, 0, 0], rm = 0, i, r;
+    for (i = 0; i < cs.length; i++) { var c = cs[i]; r = c >> 2; var s = c & 3; rc[r]++; sm[s] |= 1 << r; sc[s]++; rm |= 1 << r; }
+    var flushMask = 0;
+    for (i = 0; i < 4; i++) if (sc[i] >= 5) flushMask = sm[i];
+    if (flushMask) { var sf = straightHigh(flushMask); if (sf >= 0) return pack(8, [sf]); }
+    var quads = -1, trips = [], pairs = [];
+    for (r = 12; r >= 0; r--) { if (rc[r] === 4) quads = r; else if (rc[r] === 3) trips.push(r); else if (rc[r] === 2) pairs.push(r); }
+    if (quads >= 0) return pack(7, [quads, topBits(rm & ~(1 << quads), 1)[0]]);
+    if (trips.length && (trips.length > 1 || pairs.length)) {
+      var pr = trips.length > 1 ? trips[1] : -1; if (pairs.length && pairs[0] > pr) pr = pairs[0];
+      return pack(6, [trips[0], pr]);
+    }
+    if (flushMask) return pack(5, topBits(flushMask, 5));
+    var st = straightHigh(rm); if (st >= 0) return pack(4, [st]);
+    if (trips.length) return pack(3, [trips[0]].concat(topBits(rm & ~(1 << trips[0]), 2)));
+    if (pairs.length >= 2) return pack(2, [pairs[0], pairs[1]].concat(topBits(rm & ~(1 << pairs[0]) & ~(1 << pairs[1]), 1)));
+    if (pairs.length) return pack(1, [pairs[0]].concat(topBits(rm & ~(1 << pairs[0]), 3)));
+    return pack(0, topBits(rm, 5));
+  }
+  var CATEGORIES = ['High card', 'One pair', 'Two pair', 'Three of a kind', 'Straight', 'Flush', 'Full house', 'Four of a kind', 'Straight flush'];
+  function category(v) { return Math.floor(v / 1048576); }
+
+  // ---------------------------------------------------------------------------
+  // Ranges: the 169 kinds of starting hand
+  // ---------------------------------------------------------------------------
+  // A kind is { hi, lo, type }: ranks 0..12, type 'pair', 's' (suited) or 'o' (offsuit).
+  function kindName(k) { return RANKS[k.hi] + RANKS[k.lo] + (k.type === 'pair' ? '' : k.type); }
+
+  // "QQ+, AK, A2s-A5s, 77-55, KTo+, any" -> { kinds: [...], bad: [...] }, each kind once.
+  function range(text) {
+    var seen = {}, kinds = [], bad = [];
+    function add(hi, lo, type) {
+      if (hi === lo) type = 'pair';
+      if (hi < lo) { var x = hi; hi = lo; lo = x; }
+      var types = type === '' ? ['s', 'o'] : [type];
+      types.forEach(function (t) {
+        var k = { hi: hi, lo: lo, type: t }, name = kindName(k);
+        if (!seen[name]) { seen[name] = true; kinds.push(k); }
+      });
+    }
+    function rk(ch) { return RANKS.indexOf(ch.toUpperCase()); }
+    String(text).replace(/10/g, 'T').split(/[\s,]+/).filter(Boolean).forEach(function (t) {
+      var m, i, j;
+      if (/^(any|all|random)$/i.test(t)) { for (i = 0; i < 13; i++) for (j = 0; j <= i; j++) add(i, j, i === j ? 'pair' : ''); return; }
+      if ((m = /^([2-9TJQKA])\1(\+)?$/i.exec(t))) { for (i = rk(m[1]); i <= (m[2] ? 12 : rk(m[1])); i++) add(i, i, 'pair'); return; }
+      if ((m = /^([2-9TJQKA])\1-([2-9TJQKA])\2$/i.exec(t))) {
+        var a = rk(m[1]), b = rk(m[2]);
+        for (i = Math.min(a, b); i <= Math.max(a, b); i++) add(i, i, 'pair');
+        return;
+      }
+      if ((m = /^([2-9TJQKA])([2-9TJQKA])([so]?)(\+)?$/i.exec(t)) && rk(m[1]) !== rk(m[2])) {
+        var hi = Math.max(rk(m[1]), rk(m[2])), lo = Math.min(rk(m[1]), rk(m[2]));
+        for (j = lo; j <= (m[4] ? hi - 1 : lo); j++) add(hi, j, m[3].toLowerCase());
+        return;
+      }
+      if ((m = /^([2-9TJQKA])([2-9TJQKA])([so]?)-([2-9TJQKA])([2-9TJQKA])\3$/i.exec(t)) && rk(m[1]) === rk(m[4])) {
+        var h = rk(m[1]), l1 = rk(m[2]), l2 = rk(m[5]);
+        if (l1 < h && l2 < h) { for (j = Math.min(l1, l2); j <= Math.max(l1, l2); j++) add(h, j, m[3].toLowerCase()); return; }
+      }
+      bad.push(t);
+    });
+    return { kinds: kinds, bad: bad };
+  }
+
+  // Every two-card combination of one kind that uses no dead card.
+  function combosOfKind(k, dead) {
+    var out = [], isDead = {};
+    (dead || []).forEach(function (c) { isDead[c] = true; });
+    for (var s1 = 0; s1 < 4; s1++) for (var s2 = 0; s2 < 4; s2++) {
+      if (k.type === 'pair' && s2 <= s1) continue;
+      if (k.type === 's' && s1 !== s2) continue;
+      if (k.type === 'o' && s1 === s2) continue;
+      var a = k.hi * 4 + s1, b = k.lo * 4 + s2;
+      if (!isDead[a] && !isDead[b]) out.push([a, b]);
+    }
+    return out;
+  }
+  function combos(kinds, dead) {
+    var out = [];
+    kinds.forEach(function (k) { out.push.apply(out, combosOfKind(k, dead)); });
+    return out;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Equity: one known hand against one opponent's range
+  // ---------------------------------------------------------------------------
+  // A small, fast generator with a seed (sfc32), so a test can repeat a run.
+  function generator(seed) {
+    var a = 0x9E3779B9, b = 0x243F6A88, c = 0xB7E15162, d = seed >>> 0;
+    function next() {
+      a >>>= 0; b >>>= 0; c >>>= 0; d >>>= 0;
+      var t = (a + b) | 0; a = b ^ (b >>> 9); b = (c + (c << 3)) | 0;
+      c = (c << 21) | (c >>> 11); d = (d + 1) | 0; t = (t + d) | 0; c = (c + t) | 0;
+      return (t >>> 0) / 4294967296;
+    }
+    for (var i = 0; i < 15; i++) next();
+    return next;
+  }
+
+  // { win, tie, n, exact }: shares of deals won and tied. Equity = win + tie / 2.
+  // Exact (every remaining board) when two cards or fewer are to come; otherwise
+  // `sims` random deals, each opponent combination equally likely.
+  function equity(hero, board, opp, sims, rand) {
+    var w = 0, t = 0, n = 0, need = 5 - board.length, used = {};
+    hero.concat(board).forEach(function (c) { used[c] = true; });
+    var live = opp.filter(function (v) { return !used[v[0]] && !used[v[1]]; });
+    if (!live.length) return null;
+    function score(b, v) {
+      var x = evaluate(hero.concat(b)), y = evaluate([v[0], v[1]].concat(b));
+      if (x > y) w++; else if (x === y) t++;
+      n++;
+    }
+    if (need <= 2) {
+      live.forEach(function (v) {
+        var deck = [];
+        for (var c = 0; c < 52; c++) if (!used[c] && c !== v[0] && c !== v[1]) deck.push(c);
+        if (need === 0) score(board, v);
+        else if (need === 1) deck.forEach(function (x) { score(board.concat([x]), v); });
+        else for (var i = 0; i < deck.length; i++) for (var j = i + 1; j < deck.length; j++) score(board.concat([deck[i], deck[j]]), v);
+      });
+      return { win: w / n, tie: t / n, n: n, exact: true };
+    }
+    rand = rand || Math.random;
+    for (var k = 0; k < sims; k++) {
+      var v = live[Math.floor(rand() * live.length)], b = board.slice(), taken = {};
+      taken[v[0]] = taken[v[1]] = true;
+      while (b.length < 5) {
+        var c2 = Math.floor(rand() * 52);
+        if (used[c2] || taken[c2]) continue;
+        taken[c2] = true; b.push(c2);
+      }
+      score(b, v);
+    }
+    return { win: w / n, tie: t / n, n: n, exact: false };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Short stacks: small blind against big blind, no antes, chips only
+  // ---------------------------------------------------------------------------
+  // All amounts in chips; stack is the smaller of the two stacks before the blinds.
+  function shove(o) {
+    var called = o.equity * (o.stack + o.stack) - o.stack;
+    var ev = o.foldRate * o.bb + (1 - o.foldRate) * called;
+    var fold = -o.sb;
+    // The fold rate at which shoving and folding are worth the same.
+    var breakEven = (-o.sb - called) / (o.bb - called);
+    return { called: called, ev: ev, fold: fold, breakEven: breakEven, better: ev > fold };
+  }
+  function callShove(o) {
+    var toCall = o.stack - o.bb, pot = o.stack + o.stack;
+    return { toCall: toCall, pot: pot, need: toCall / pot, ev: o.equity * pot - toCall, better: o.equity * pot - toCall > 0 };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Deals
+  // ---------------------------------------------------------------------------
+  function sum(list) { return list.reduce(function (a, b) { return a + b; }, 0); }
+
+  // Each player's chip share of the prize pool.
+  function chipChop(stacks, prizes) {
+    var chips = sum(stacks), pool = sum(prizes);
+    return stacks.map(function (s) { return s / chips * pool; });
+  }
+  // Everyone first takes the smallest prize still to come; the rest is chip
+  // chopped. With fewer prizes than players, some players are guaranteed nothing.
+  function floorChop(stacks, prizes) {
+    var floor = prizes[stacks.length - 1] || 0, rest = sum(prizes) - floor * stacks.length, chips = sum(stacks);
+    return stacks.map(function (s) { return floor + s / chips * rest; });
+  }
+  // The Independent Chip Model (Malmuth-Harville): chance of first in proportion
+  // to chips; then the next place among the players left, the same way.
+  function icm(stacks, prizes) {
+    var n = stacks.length, value = stacks.map(function () { return 0; });
+    function place(left, total, chance, p) {
+      if (p >= prizes.length || !left.length) return;
+      left.forEach(function (i) {
+        var c = chance * stacks[i] / total;
+        value[i] += c * prizes[p];
+        place(left.filter(function (j) { return j !== i; }), total - stacks[i], c, p + 1);
+      });
+    }
+    place(stacks.map(function (s, i) { return i; }), sum(stacks), 1, 0);
+    return value.slice(0, n);
+  }
+
+  var api = {
+    RANKS: RANKS, SUITS: SUITS, CATEGORIES: CATEGORIES,
+    card: card, cardName: cardName, cards: cards,
+    evaluate: evaluate, category: category,
+    range: range, kindName: kindName, combosOfKind: combosOfKind, combos: combos,
+    generator: generator, equity: equity,
+    shove: shove, callShove: callShove,
+    chipChop: chipChop, floorChop: floorChop, icm: icm
+  };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.mwPoker = api;
+})(this);

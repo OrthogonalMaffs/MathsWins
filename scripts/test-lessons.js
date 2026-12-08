@@ -17,6 +17,8 @@
  *   7. a practice question has no explanation, or an answer that is neither a
  *      value in the content file nor one of its options; or the page shows or
  *      records a different answer from the one worked out again here;
+ *   8. a tool on the page differs from its content file: missing, out of place,
+ *      outside .paid, unknown to /assets/lesson-tools.js, or without its scripts;
  * and, once, if the shared layer itself drifts: a box type without a colour in
  * lesson.css, a changed suit colour in cards.css, or a link to the old /lab/.
  * Access (who sees the lesson) is tested in cloudflare-worker/test-access-ladder.mjs.
@@ -501,6 +503,38 @@ assert.strictEqual(lineLengthProblems('<div class="mb">' + 'x'.repeat(MB_MAX + 1
 assert.strictEqual(lineLengthProblems('<details><div class="mb">' + 'x'.repeat(MB_MAX_IN_ANSWER + 1) + '</div></details>').length, 1, 'a long line in an answer is caught');
 assert.strictEqual(lineLengthProblems('<details open class="x"><div class="mb">' + 'x'.repeat(MB_MAX_IN_ANSWER + 1) + '</div></details>').length, 1, 'an answer block with attributes is still an answer');
 
+// The tool at the end of a lesson: built by build-lessons.js, run by
+// /assets/lesson-tools.js. The two must name the same tools.
+var toolsScript = read('assets/lesson-tools.js');
+var TOOL_NAMES = (/var TOOLS = \{([^}]*)\}/.exec(toolsScript) || [, ''])[1].split(',').map(function (p) { return p.split(':')[0].trim(); }).filter(Boolean);
+assert.deepStrictEqual(TOOL_NAMES.slice().sort(), Object.keys(builder.TOOLS).sort(), 'lesson-tools.js and build-lessons.js name the same tools');
+function toolProblems(lesson, html) {
+  var out = [];
+  var need = function (ok, msg) { if (!ok) out.push(msg); };
+  var at = html.indexOf('<section class="tool"');
+  var runs = html.indexOf('<script src="/assets/lesson-tools.js"></script>');
+  if (!lesson.tool) {
+    need(at === -1 && runs === -1, 'the page has a tool its content file does not');
+    return out;
+  }
+  var name = lesson.tool.name;
+  need(TOOL_NAMES.indexOf(name) !== -1, 'the tool "' + name + '" is not one /assets/lesson-tools.js builds');
+  need(html.split('<section class="tool"').length === 2, 'a lesson has at most one tool');
+  need(html.indexOf('<section class="tool" data-tool="' + name + '">') === at && at !== -1, 'the page does not have the "' + name + '" tool');
+  need(at > html.lastIndexOf('<h2><span class="num">') && at > html.indexOf('<div class="practice">') && at < html.indexOf('<p class="next">'), 'the tool must come after the last section and the practice set');
+  need(at > html.lastIndexOf('<div class="paid">') && html.lastIndexOf('<div class="paid">') > html.indexOf('<main'), 'the tool must be inside the .paid part');
+  need(html.indexOf('<div class="tool-ui"></div>', at) !== -1 && html.indexOf('<noscript>', at) !== -1, 'the tool needs its empty .tool-ui and a line for no JavaScript');
+  var scripts = ((builder.TOOLS[name] || {}).scripts || []).concat(['/assets/lesson-tools.js']);
+  var last = html.indexOf('<script src="/assets/lesson.js"></script>');
+  scripts.forEach(function (src) {
+    var i = html.indexOf('<script src="' + src + '"></script>');
+    need(i > last, 'the tool needs ' + src + ', loaded after the one before it');
+    need(fs.existsSync(path.join(ROOT, src)), src + ' does not exist');
+    last = i;
+  });
+  return out;
+}
+
 // Marking a practice answer (assets/practice-check.js).
 var marks = function (answer, right, wrong) {
   right.forEach(function (typed) { assert.strictEqual(check(typed, answer), true, '"' + typed + '" is right for ' + JSON.stringify(answer)); });
@@ -547,6 +581,15 @@ var fixture = builder.load(index.list().filter(function (e) { return e.course ==
   assert.ok(practiceProblems(lesson, html.replace('<p class="pq-answer"><strong>9<', '<p class="pq-answer"><strong>8<')).length >= 1, 'a wrong answer on the page is caught');
   assert.ok(practiceProblems(lesson, html.replace('data-format="int" data-answer="9"', 'data-format="int" data-answer="8"')).length >= 1, 'a wrong answer behind the page is caught');
   assert.ok(practiceProblems(withPractice(undefined), html).length >= 1, 'a practice set the content file does not have is caught');
+  // A tool, built here and then broken.
+  var withTool = function (t) { var l = JSON.parse(JSON.stringify(lesson)); l.tool = t; return l; };
+  var tooled = withTool({ name: 'combos', intro: 'Count {{flushOuts}} things.' }), toolHtml = builder.render(tooled, entry, ctx);
+  assert.deepStrictEqual(toolProblems(tooled, toolHtml), [], 'a good tool passes');
+  assert.throws(function () { builder.render(withTool({ name: 'nothing', intro: 'x' }), entry, ctx); }, 'an unknown tool is refused');
+  assert.throws(function () { builder.render(withTool({ name: 'deal' }), entry, ctx); }, 'a tool without an intro is refused');
+  assert.ok(toolProblems(tooled, toolHtml.replace('<script src="/assets/poker-engine.js"></script>\n', '')).length >= 1, 'a missing tool script is caught');
+  assert.ok(toolProblems(tooled, toolHtml.replace(/<section class="tool"[\s\S]*?<\/section>/, '')).length >= 1, 'a missing tool is caught');
+  assert.ok(toolProblems(lesson, toolHtml).length >= 1, 'a tool the content file does not have is caught');
   var long = JSON.parse(JSON.stringify(GOOD));
   long[1].explain[0].mb = ['x'.repeat(MB_MAX_IN_ANSWER + 1)];
   assert.strictEqual(lineLengthProblems(builder.render(withPractice(long), entry, ctx)).length, 1, 'a long maths-box line in a practice explanation is caught');
@@ -565,6 +608,7 @@ var failures = [];
 var boxesSeen = {};
 var workingChecked = 0;
 var practiceQuestions = 0;
+var toolsBuilt = [];
 
 lessons.forEach(function (entry) {
   var lesson = builder.load(entry);
@@ -579,6 +623,8 @@ lessons.forEach(function (entry) {
   lineLengthProblems(html).forEach(fail);
   practiceProblems(lesson, html).forEach(fail);
   practiceQuestions += (lesson.practice || []).length;
+  toolProblems(lesson, html).forEach(fail);
+  if (lesson.tool) toolsBuilt.push(lesson.tool.name);
   styleProblems(html, partials).forEach(fail);
   pageProblems(html, entry, partials, sitemap).forEach(fail);
   (html.match(/<div class="box ([\w-]+)">/g) || []).forEach(function (b) { boxesSeen[/box ([\w-]+)/.exec(b)[1]] = true; });
@@ -627,4 +673,4 @@ if (failures.length) {
   console.error('Lessons: built from content files to the lesson standard (.claude/rules/lesson-standard.md).\n  ' + failures.join('\n  '));
   process.exit(1);
 }
-console.log('lessons: ' + lessons.length + ' lesson page(s) match their content, the standard\'s order, Term-before-use, recomputed maths, shared styles and partials; ' + workingChecked + ' line(s) of working reproduce the result shown; ' + practiceQuestions + ' practice question(s) show and mark the answer worked out again');
+console.log('lessons: ' + lessons.length + ' lesson page(s) match their content, the standard\'s order, Term-before-use, recomputed maths, shared styles and partials; ' + workingChecked + ' line(s) of working reproduce the result shown; ' + practiceQuestions + ' practice question(s) show and mark the answer worked out again; ' + toolsBuilt.length + ' tool(s) in place with their scripts');

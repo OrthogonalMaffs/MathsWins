@@ -263,6 +263,8 @@ module.exports = {
     }
   ],
 
+  tool: { name: 'shove', intro: 'Choose your seat, your cards, the stacks and the other player\'s range; it works out the shove or the call, as in sections 2 and 4.' },
+
   practice: [
     { q: 'Blinds {{sb|count}} and {{bb|count}}, no antes. How many chips are in the middle before anyone acts?', answer: 'dead', explain: '{{sb|count}} + {{bb|count}} = {{dead|count}}.' },
     { q: 'You hold seven-six suited. How many combinations of any pair can the big blind hold?', answer: 'pairsC', explain: '{{ranks}} pairs × {{pairWays}}, minus three each for sevens and sixes: {{pairsC}}.' },

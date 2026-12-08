@@ -12,6 +12,7 @@
  *   .card-sheet formula card                 .mb/.pln    maths box + plain English
  *   .wonder     "you might be wondering": the question a learner is already asking
  *   .practice   the practice set             .pq         one practice question
+ *   .tool       the calculator a lesson may end with (/assets/lesson-tools.js)
  *
  * A lesson page defines no colours of its own: every colour is a variable here
  * or in cards.css. The page is built by scripts/build-lessons.js; the teaching
@@ -114,6 +115,22 @@
 .lesson .pq-input:focus-visible,.lesson .pq-option:focus-visible,.lesson .pq-check:focus-visible{outline:2px solid var(--c-turn);outline-offset:2px}
 .lesson .pq-result{font-weight:600}
 .lesson .pq-result:empty{display:none}
+
+/* Tool: a calculator at the end of a lesson; lesson-tools.js fills .tool-ui */
+.lesson .tool{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:.25rem 1.1rem 1rem;margin:2.5rem 0}
+.lesson .tool h2{border-top:none;margin-top:.75rem;padding-top:0}
+.lesson .tool-form{display:flex;flex-direction:column;gap:.75rem;margin:1rem 0}
+.lesson .tool-field label{display:block;font-family:'Outfit',sans-serif;font-weight:600;color:var(--head)}
+.lesson .tool-help{font-size:.9rem;color:var(--muted);margin:.15rem 0 .35rem}
+.lesson .tool-input{width:100%;box-sizing:border-box;font-family:'DM Mono',monospace;font-size:1rem;padding:.5rem .75rem;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--head)}
+.lesson .tool-modes{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.lesson .tool-mode,.lesson .tool-go{font-family:'Outfit',sans-serif;font-weight:600;font-size:1rem;padding:.5rem .9rem;border-radius:6px;border:1px solid var(--border);cursor:pointer}
+.lesson .tool-mode{background:var(--surface2);color:var(--head);text-align:left}
+.lesson .tool-mode[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.lesson .tool-go{align-self:flex-start;background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.lesson .tool-go:disabled{opacity:.6;cursor:wait}
+.lesson .tool-input:focus-visible,.lesson .tool-mode:focus-visible,.lesson .tool-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lesson .tool-error{color:var(--c-trap);font-weight:600}
 
 .lesson .outcomes li::marker{color:var(--accent)}
 .lesson .roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem;margin:1rem 0}
