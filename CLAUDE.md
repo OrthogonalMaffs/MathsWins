@@ -48,7 +48,7 @@ If it is a class, the fix goes in the shared layer. A flag or patch in one calle
 - **Safety:** no wallet connection code without explicit approval. No crossover with MaffsGames in content, branding or contact details (see PROJECT.md §Separation From MaffsGames).
 
 ## Build and test
-- `node scripts/build.js` — runs every generator. Run it after editing `assets/pricing.js` or anything in `scripts/partials/`, and commit the result.
+- `node scripts/build.js` — runs every generator. Run it after editing `assets/pricing.js`, `scripts/data/tools.js` or anything in `scripts/partials/`, and commit the result.
 - `node scripts/build.js --check` — what CI runs: fails if a page differs from the generators' output.
 - Tests: every `test-*` file in `cloudflare-worker/` and `scripts/`. Run them all from the repo root:
   ```bash
