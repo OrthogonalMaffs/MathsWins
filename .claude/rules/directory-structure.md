@@ -15,6 +15,7 @@ CLAUDE.md                           # How to work in this repo
 
 docs/                               # Not part of the site; not published
   specs/                            # Planning documents (course specs)
+  audits/                           # Audit reports (e.g. poker-pot-odds.md)
   archive/sports-betting-modules/   # Longer drafts of the later Sports Betting modules, kept for the Sports Betting rewrite; not published
 
 auth/
@@ -23,7 +24,7 @@ account/index.html                  # My Account: profile, owned and available c
 restore/index.html                  # Restore access: Google sign-in or emailed magic link
 cloudflare-worker/
   worker.js                         # The Worker: sign-in, purchases, upgrade credit, Stripe webhook. Deployed by Jon via the dashboard
-  test-access-ladder.mjs            # Tier ladder, canOpen, reconciliation, and each course page's structure
+  test-access-ladder.mjs            # Tier ladder, canOpen, reconciliation, each course page's structure, and who sees each lesson page
   test-page-access.mjs              # Academy hub banner and account page ask mwAuth; no page reads flags
   test-mw-auth.mjs                  # Only a 401 signs out; checkout-return handling
   test-price-map.mjs                # PRICE_MAP against the hand-kept Stripe price list and pricing.js
@@ -34,6 +35,7 @@ academy/                            # Courses (see academy-courses.md)
   index.html                        # Academy hub; course cards generated from assets/pricing.js
   blackjack/
   poker/
+    module-2/                       # A lesson page: built by scripts/build-lessons.js, never edited by hand (see lesson-standard.md)
   sports-betting/
   roulette/
   craps/
@@ -112,11 +114,18 @@ assets/
   pricing.js                        # Single source for prices, course data and the access ladder
   og-image.png                      # Social sharing image
   maths-box.css                     # The one rule for how maths boxes (.mb) break lines
+  lesson.css                        # Every style of a lesson page: boxes, colours, locked view
+  lesson.js                         # Shows a lesson or its locked view, by asking mwAuth.canOpen
+  cards.css                         # How a playing card looks; the four-colour deck
+  cards.js                          # The same card markup for scripts
   fonts/                            # Self-hosted woff2 files, fonts.css and licences
   katex/0.16.9/                     # Self-hosted KaTeX
 
 scripts/
   build.js                          # Runs every generator (--check for CI)
+  build-lessons.js                  # Lesson pages (academy/<course>/module-N/) from data/lessons/
+  lessons-index.js                  # Finds the lessons from their content files; the only list of them
+  data/lessons/<course>/<NN>.js     # One lesson's content and example inputs. Build-time only
   build-course-cards.js             # Course cards on index.html and academy/index.html, from pricing.js
   build-tool-cards.js               # Tools hub cards and every tool count on tools/index.html, from data/tools.js
   data/tools.js                     # The one list of tools: slug, section, card text. Build-time only
@@ -130,5 +139,6 @@ scripts/
   test-ground-truth.js              # CLAUDE.md and the rules hold no module counts, prices or Payment Link counts
   test-maths-boxes.js               # Maths boxes use the shared rule and the one source convention
   test-course-screens.js            # On every course page the screens are siblings and <div> tags balance
+  test-lessons.js                   # Every lesson page matches its content file and the lesson standard
   test-publish-scope.js             # _config.yml excludes every internal file and nothing the site loads or the sitemap lists
 ```

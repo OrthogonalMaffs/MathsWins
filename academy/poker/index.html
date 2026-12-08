@@ -140,6 +140,9 @@ a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
 .mc:hover{border-color:var(--green-bright);transform:translateX(3px)}
 .mc .mn{font-size:.82rem;font-weight:600}.mc .md{font-size:.65rem;color:var(--muted)}.mc .mq{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--muted)}
 .mc.locked{opacity:.5;pointer-events:none;position:relative}
+/* A module with its own lesson page is a link. It stays clickable when locked: the lesson page shows what the module covers and how to unlock it. */
+a.mc{color:inherit;text-decoration:none}
+a.mc.locked{pointer-events:auto}
 .mc.locked::after{content:'\1F512';position:absolute;right:.8rem;top:50%;transform:translateY(-50%);font-size:.9rem}
 .mc.locked:hover{border-color:var(--border);transform:none}
 .unlock-banner{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:1rem;margin:.8rem 0;text-align:center}
@@ -303,7 +306,7 @@ a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
 
 <div class="tier-group">
 <div class="tier-hdr"><span class="tb tb-b">Basic</span><span class="tp"><span data-price="poker.basic"></span> · <span data-tier-range="poker.basic"></span></span></div>
-<div class="mc" data-module="1" onclick="loadMod('p1')"><div><div class="mn">1. Hand Rankings & Starting Hands</div><div class="md">Which hands to play. The 13×13 range grid. Why A♠K♠ ≠ A♣K♦</div></div><div class="mq">Tutorial + 20</div></div>
+<div class="mc" data-module="1" onclick="loadMod('p1')"><div><div class="mn">1. Hand Rankings & Starting Hands</div><div class="md">Which hands to play. The 13×13 range grid. Why A♠K♠ ≠ A♣K♦</div></div><div class="mq" data-count="p1"></div></div>
 
 <div id="mw-buy-section" style="margin:1.5rem 0;">
 <h4 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:#e8ecf4;letter-spacing:.03em;margin-bottom:1rem;text-align:center;">CHOOSE YOUR ACCESS</h4>
@@ -347,38 +350,38 @@ a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
 <a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.8rem;color:#d4a847;text-decoration:none;">MathsWins Premium →</a>
 </div>
 
-<div class="mc locked" data-module="2" onclick="loadMod('p2')"><div><div class="mn">2. Pot Odds & Outs</div><div class="md">Counting outs, calculating pot odds, the Rule of 2 and 4</div></div><div class="mq">Tutorial + 20</div></div>
-<div class="mc locked" data-module="3" onclick="loadMod('p3')"><div><div class="mn">3. Position & Pre-flop Strategy</div><div class="md">UTG through Button. Why position is worth two extra cards</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" data-module="4" onclick="loadMod('p4')"><div><div class="mn">4. Post-flop Fundamentals</div><div class="md">Board texture, continuation betting, when top pair isn't enough</div></div><div class="mq">Tutorial + 20</div></div>
-<div class="mc locked" data-module="5" onclick="loadMod('p5')"><div><div class="mn">5. Equity vs Range</div><div class="md">Stop thinking about single hands. Think about ranges.</div></div><div class="mq">Tutorial + 20</div></div>
-<div class="mc locked" data-module="6" onclick="loadMod('p6')"><div><div class="mn">6. Implied Odds & Reverse Implied</div><div class="md">When pot odds say fold but you should call — and vice versa</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" data-module="7" onclick="loadMod('p7')"><div><div class="mn">7. Bet Sizing Theory</div><div class="md">Why you bet ⅔ pot. Polarised vs merged. Value vs bluff ratios</div></div><div class="mq">Tutorial + 15</div></div>
+<a class="mc locked" data-module="2" href="/academy/poker/module-2/"><div><div class="mn">2. Pot Odds & Outs</div><div class="md">Counting outs, calculating pot odds, the Rule of 2 and 4</div></div><div class="mq">Lesson</div></a>
+<div class="mc locked" data-module="3" onclick="loadMod('p3')"><div><div class="mn">3. Position & Pre-flop Strategy</div><div class="md">UTG through Button. Why position is worth two extra cards</div></div><div class="mq" data-count="p3"></div></div>
+<div class="mc locked" data-module="4" onclick="loadMod('p4')"><div><div class="mn">4. Post-flop Fundamentals</div><div class="md">Board texture, continuation betting, when top pair isn't enough</div></div><div class="mq" data-count="p4"></div></div>
+<div class="mc locked" data-module="5" onclick="loadMod('p5')"><div><div class="mn">5. Equity vs Range</div><div class="md">Stop thinking about single hands. Think about ranges.</div></div><div class="mq" data-count="p5"></div></div>
+<div class="mc locked" data-module="6" onclick="loadMod('p6')"><div><div class="mn">6. Implied Odds & Reverse Implied</div><div class="md">When pot odds say fold but you should call — and vice versa</div></div><div class="mq" data-count="p6"></div></div>
+<div class="mc locked" data-module="7" onclick="loadMod('p7')"><div><div class="mn">7. Bet Sizing Theory</div><div class="md">Why you bet ⅔ pot. Polarised vs merged. Value vs bluff ratios</div></div><div class="mq" data-count="p7"></div></div>
 </div>
 
 <div class="tier-group">
 <div class="tier-hdr"><span class="tb tb-a">Advanced</span><span class="tp"><span data-price="poker.advanced"></span> · <span data-tier-range="poker.advanced"></span></span></div>
-<div class="mc locked" data-module="8" onclick="loadMod('p8')"><div><div class="mn">8. Opponent Profiling</div><div class="md">TAG, LAG, calling station, nit. How to exploit each type</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" data-module="9" onclick="loadMod('p9')"><div><div class="mn">9. GTO Fundamentals</div><div class="md">Game Theory Optimal play. Balanced ranges. Nash equilibrium</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" data-module="10" onclick="loadMod('p10')"><div><div class="mn">10. Tournament Strategy & ICM</div><div class="md">Chip EV ≠ money EV. Bubble dynamics. Final table theory</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" data-module="11" onclick="loadMod('p11')"><div><div class="mn">11. Combinatorics & Hand Counting</div><div class="md">1,326 starting hands, suited vs offsuit combos, board texture removal, blockers</div></div><div class="mq">Tutorial + 25 + Tool</div></div>
-<div class="mc locked" data-module="12" onclick="loadMod('p12')"><div><div class="mn">12. Short Stack Mathematics</div><div class="md">Push/fold ranges derived mathematically, fold equity, ICM-adjusted shoving</div></div><div class="mq">Tutorial + 25 + Tool</div></div>
-<div class="mc locked" data-module="13" onclick="loadMod('p13')"><div><div class="mn">13. Tournament Deal Mathematics</div><div class="md">Chip chop vs ICM chop, satellite strategy, PKO bounty EV</div></div><div class="mq">Tutorial + 20 + Tool</div></div>
-<div class="mc locked" data-module="14" onclick="loadMod('p14')"><div><div class="mn">14. Chip Leader & Bubble Strategy</div><div class="md">Leverage maths, optimal pressure frequency, medium stack theory</div></div><div class="mq">Tutorial + 20 + Tool</div></div>
+<div class="mc locked" data-module="8" onclick="loadMod('p8')"><div><div class="mn">8. Opponent Profiling</div><div class="md">TAG, LAG, calling station, nit. How to exploit each type</div></div><div class="mq" data-count="p8"></div></div>
+<div class="mc locked" data-module="9" onclick="loadMod('p9')"><div><div class="mn">9. GTO Fundamentals</div><div class="md">Game Theory Optimal play. Balanced ranges. Nash equilibrium</div></div><div class="mq" data-count="p9"></div></div>
+<div class="mc locked" data-module="10" onclick="loadMod('p10')"><div><div class="mn">10. Tournament Strategy & ICM</div><div class="md">Chip EV ≠ money EV. Bubble dynamics. Final table theory</div></div><div class="mq" data-count="p10"></div></div>
+<div class="mc locked" data-module="11" onclick="loadMod('p11')"><div><div class="mn">11. Combinatorics & Hand Counting</div><div class="md">1,326 starting hands, suited vs offsuit combos, board texture removal, blockers</div></div><div class="mq" data-count="p11"></div></div>
+<div class="mc locked" data-module="12" onclick="loadMod('p12')"><div><div class="mn">12. Short Stack Mathematics</div><div class="md">Push/fold ranges derived mathematically, fold equity, ICM-adjusted shoving</div></div><div class="mq" data-count="p12"></div></div>
+<div class="mc locked" data-module="13" onclick="loadMod('p13')"><div><div class="mn">13. Tournament Deal Mathematics</div><div class="md">Chip chop vs ICM chop, satellite strategy, PKO bounty EV</div></div><div class="mq" data-count="p13"></div></div>
+<div class="mc locked" data-module="14" onclick="loadMod('p14')"><div><div class="mn">14. Chip Leader & Bubble Strategy</div><div class="md">Leverage maths, optimal pressure frequency, medium stack theory</div></div><div class="mq" data-count="p14"></div></div>
 </div>
 
 <div class="tier-group">
 <div class="tier-hdr"><span class="tb tb-m">Master</span><span class="tp"><span data-price="poker.master"></span> · <span data-tier-range="poker.master"></span></span></div>
-<div class="mc locked" data-module="15" onclick="loadMod('p15')"><div><div class="mn">15. Optimal Bluffing Frequency</div><div class="md">Alpha formula (MDF), polarised vs merged ranges, bluff-to-value by bet size</div></div><div class="mq">Tutorial + 20 + Tool</div></div>
-<div class="mc locked" data-module="16" onclick="loadMod('p16')"><div><div class="mn">16. Bet Sizing Theory (Advanced)</div><div class="md">Geometric sizing across streets, overbetting maths, pot manipulation</div></div><div class="mq">Tutorial + 20 + Tool</div></div>
-<div class="mc locked" data-module="17" onclick="loadMod('p17')"><div><div class="mn">17. Exploitative Mathematics</div><div class="md">Bayesian updating, VPIP/PFR exploitation, when to deviate from GTO</div></div><div class="mq">Tutorial + 20 + Tool</div></div>
+<div class="mc locked" data-module="15" onclick="loadMod('p15')"><div><div class="mn">15. Optimal Bluffing Frequency</div><div class="md">Alpha formula (MDF), polarised vs merged ranges, bluff-to-value by bet size</div></div><div class="mq" data-count="p15"></div></div>
+<div class="mc locked" data-module="16" onclick="loadMod('p16')"><div><div class="mn">16. Bet Sizing Theory (Advanced)</div><div class="md">Geometric sizing across streets, overbetting maths, pot manipulation</div></div><div class="mq" data-count="p16"></div></div>
+<div class="mc locked" data-module="17" onclick="loadMod('p17')"><div><div class="mn">17. Exploitative Mathematics</div><div class="md">Bayesian updating, VPIP/PFR exploitation, when to deviate from GTO</div></div><div class="mq" data-count="p17"></div></div>
 </div>
 
 <div class="tier-group">
 <div class="tier-hdr"><span class="tb tb-p">Pro</span><span class="tp"><span data-price="poker.pro"></span> · <span data-tier-range="poker.pro"></span> + 11 tools</span></div>
-<div class="mc locked" data-module="18" onclick="loadMod('p18')"><div><div class="mn">18. Bankroll Management & Kelly Criterion</div><div class="md">Kelly derived from first principles, half-Kelly, fractional Kelly, risk of ruin</div></div><div class="mq">Tutorial + 15 + Tool</div></div>
-<div class="mc locked" data-module="19" onclick="loadMod('p19')"><div><div class="mn">19. Variance & Downswing Mathematics</div><div class="md">Standard deviation, confidence intervals, how many hands needed</div></div><div class="mq">Tutorial + 15 + Tool</div></div>
-<div class="mc locked" data-module="20" onclick="loadMod('p20')"><div><div class="mn">20. Tilt, Psychology & EV of Discipline</div><div class="md">Quantifying tilt cost, session length optimisation, when to quit mathematically</div></div><div class="mq">Tutorial + 15 + Tool</div></div>
-<div class="mc locked" data-module="21" onclick="loadMod('p21')"><div><div class="mn">21. Bluffing in Practice</div><div class="md">Semi-bluffs, choosing bluffs, multiway pots, beating the all-in bully, Three Card Brag</div></div><div class="mq">Tutorial + 15 + Tool</div></div>
+<div class="mc locked" data-module="18" onclick="loadMod('p18')"><div><div class="mn">18. Bankroll Management & Kelly Criterion</div><div class="md">Kelly derived from first principles, half-Kelly, fractional Kelly, risk of ruin</div></div><div class="mq" data-count="p18"></div></div>
+<div class="mc locked" data-module="19" onclick="loadMod('p19')"><div><div class="mn">19. Variance & Downswing Mathematics</div><div class="md">Standard deviation, confidence intervals, how many hands needed</div></div><div class="mq" data-count="p19"></div></div>
+<div class="mc locked" data-module="20" onclick="loadMod('p20')"><div><div class="mn">20. Tilt, Psychology & EV of Discipline</div><div class="md">Quantifying tilt cost, session length optimisation, when to quit mathematically</div></div><div class="mq" data-count="p20"></div></div>
+<div class="mc locked" data-module="21" onclick="loadMod('p21')"><div><div class="mn">21. Bluffing in Practice</div><div class="md">Semi-bluffs, choosing bluffs, multiway pots, beating the all-in bully, Three Card Brag</div></div><div class="mq" data-count="p21"></div></div>
 </div>
 
 <div class="cta-row">
@@ -626,209 +629,6 @@ SCENARIOS.p1 = [
   {hole:[mk('10','♠'),mk('10','♥')],street:'preflop',pot:15,bet:10,options:['Fold','Call','Raise'],correct:'raise',setup:'T♠T♥ in middle position. A player raised to 10.',why:'TT is a strong hand — the 5th best starting hand. Against a single raise, you should 3-bet. You\'re ahead of most of their range (AJs, ATs, 99, 88, KQs etc.) and only behind AA, KK, QQ, JJ, AKs.',plain:'Pocket Tens are strong. Re-raise. You\'re ahead of most hands that would raise.'},
 
   {hole:[mk('Q','♣'),mk('7','♠')],street:'preflop',pot:15,bet:10,options:['Fold','Call','Raise'],correct:'fold',setup:'Q♣7♠ in the big blind. A player raised to 10 from early position.',why:'Q7o vs an early position raise is a clear fold. Even though you\'re getting a discount in the big blind, Q7o has terrible equity against an EP range (maybe 32%). The pot odds are ~3:1 requiring 25% equity — close, but Q7o plays so badly post-flop that it\'s not worth it.',plain:'Queen-Seven offsuit is junk against an early position raiser. Their range is strong, your hand is weak. Fold and save your blind.'},
-];
-
-// ═══ CHUNK 03 ═══
-TUTORIALS.p2 = `
-<div class="tut">
-<h3>Pot Odds & Outs: The Mathematical Core of Poker</h3>
-<p>This is the single most important concept in poker. If you learn nothing else from this course, learn this. Pot odds determine whether calling a bet is mathematically profitable — regardless of whether you win <em>this particular hand</em>.</p>
-
-<div class="pt">The question is never "will I win?" — it's "am I getting the right price to call?" If the pot odds are better than your probability of winning, you call. If not, you fold. It's arithmetic, not intuition.</div>
-
-<div class="pln"><strong>EV</strong> stands for Expected Value — the average amount a decision wins or loses over many repetitions. A <strong>+EV</strong> call makes money in the long run. A <strong>−EV</strong> call loses money over time. Every poker decision has an EV.</div>
-
-<h3>What Are Outs?</h3>
-<p>An "out" is any unseen card that will complete your hand. The more outs you have, the more likely you are to win.</p>
-
-<div class="pln"><strong>Drawing</strong> means you need one or more community cards to complete a strong hand. If you have four hearts and need one more for a flush, you're "on a flush draw."</div>
-
-<div class="mb"><strong>Common draws and their outs:</strong>
-
-Flush draw (4 to a flush): <span class="pos">9 outs</span> (13 of each suit, minus the 4 you can see)
-Open-ended straight draw (e.g. 6789): <span class="pos">8 outs</span> (4 fives + 4 tens)
-Gutshot straight draw (e.g. 679T): <span class="neg">4 outs</span> (4 eights only)
-Two overcards (e.g. AK on a low board): <span class="pos">6 outs</span> (3 Aces + 3 Kings)
-One pair → two pair or trips: <span class="neg">5 outs</span> (2 for trips + 3 for two pair)
-Flush draw + overcards: <span class="pos">15 outs</span> (9 flush + 6 overcards)
-Flush draw + open-ended straight: <span class="pos">15 outs</span> (9 flush + 8 straight, minus 2 overlap)</div>
-
-<h3>The Rule of 2 and 4</h3>
-<p>The quick way to convert outs to equity (probability of completing your hand):</p>
-
-<div class="mb"><strong>On the flop (two cards to come):</strong>
-Equity ≈ Outs × 4
-
-<strong>On the turn (one card to come):</strong>
-Equity ≈ Outs × 2
-
-<strong>Examples:</strong>
-Flush draw on the flop: 9 × 4 = <span class="pos">~36%</span> (actual: 35%)
-Flush draw on the turn: 9 × 2 = <span class="pos">~18%</span> (actual: 19.6%)
-Open-ended straight on flop: 8 × 4 = <span class="pos">~32%</span> (actual: 31.5%)
-Gutshot on turn: 4 × 2 = <span class="neg">~8%</span> (actual: 8.7%)</div>
-
-<div class="pln">In plain English: if you have a flush draw on the flop, you'll complete it roughly 1 in 3 times by the river. That's not a guess — it's probability. The question is whether the pot is offering you the right price to chase it.</div>
-
-<h3>Pot Odds</h3>
-<p>Pot odds are the ratio of the current pot to the cost of calling.</p>
-
-<div class="mb"><strong>Formula:</strong>
-Pot odds (%) = Bet to call ÷ (Pot + Bet to call) × 100
-
-<strong>Example:</strong>
-Pot = 100. Opponent bets 50. You must call 50 to continue.
-Pot odds = 50 ÷ (100 + 50) = 50/150 = <span class="pos">33%</span>
-
-This means you need at least 33% equity (chance of winning) to call profitably.
-
-<strong>As a ratio:</strong>
-Pot odds = (Pot + Bet) : Bet = 150:50 = <span class="pos">3:1</span>
-You're risking 50 to win 150. You need to win 1 in 4 times (25%) just to break even.</div>
-
-<div class="pt">THE KEY RULE: If your equity (from outs) is GREATER than the pot odds requirement, CALL. If your equity is LESS, FOLD. That's the entire decision.</div>
-
-<h3>Putting It Together</h3>
-
-<div class="mb"><strong>Scenario:</strong>
-You have 8♠7♠. Board: 6♦9♣K♠2♠
-You have: flush draw (9 outs) + open-ended straight draw (8 outs, minus 2 overlap with flush = 6 extra outs)
-Total outs: <span class="pos">15</span>
-Turn to river equity: 15 × 2 = <span class="pos">~30%</span>
-
-Pot is 200. Opponent bets 100. You must call 100.
-Pot odds: 100 / (200+100) = <span class="pos">33%</span>
-
-You need 33% equity. You have ~30%. <span class="neg">FOLD.</span>
-Close — but the maths says fold. If the bet were 75 instead (pot odds = 27%), you'd call.</div>
-
-<div class="pln">This is the discipline that separates winners from losers. The recreational player thinks "but I might hit my flush!" The mathematical player thinks "I need 33% equity, I have 30%, that's a losing call over 1000 hands." The recreational player is right occasionally and loses slowly. The mathematical player is right systematically and wins consistently.</div>
-
-<div class="dg">Never chase a draw without checking the pot odds first. A flush draw is NOT an automatic call. A gutshot is almost NEVER a call. The maths tells you when to chase and when to fold. Listen to it.</div>
-</div>
-`;
-
-SCENARIOS.p2 = [
-  // FLUSH DRAWS
-  {hole:[mk('A','♠'),mk('8','♠')],board:[mk('K','♠'),mk('5','♠'),mk('J','♦')],street:'flop',pot:120,bet:60,options:['Fold','Call','Raise'],correct:'call',
-    outs:'9 flush outs',outsEquity:'36',equity:36,potOddsNeeded:33,
-    setup:'You have A♠8♠. Board: K♠5♠J♦. Flush draw with the nut flush (Ace high). Pot is 120, opponent bets 60.',
-    why:'9 outs × 4 = 36% equity on the flop. Pot odds: 60/(120+60) = 33%. Your equity (36%) exceeds the pot odds needed (33%). Call.',
-    plain:'You\'ll hit your flush about 1 in 3 times by the river. The pot is giving you better than 3:1, so calling makes money long-term.'},
-
-  {hole:[mk('Q','♥'),mk('J','♥')],board:[mk('9','♥'),mk('3','♥'),mk('A','♣')],street:'flop',pot:80,bet:80,options:['Fold','Call','Raise'],correct:'call',
-    outs:'9 flush outs',outsEquity:'36',equity:36,potOddsNeeded:50,
-    setup:'Q♥J♥ on 9♥3♥A♣. Flush draw. Pot is 80, opponent bets 80 (pot-sized bet).',
-    why:'Wait — pot odds: 80/(80+80) = 50%. You only have 36% equity. The maths says FOLD... but this is the nut flush draw with two overcards. Adding overcard outs (Q and J, ~3 more clean outs) brings equity to ~46%. Still below 50%. Technically a fold — but raise might be better as a semi-bluff.',
-    plain:'A pot-sized bet needs 50% equity to call. Your flush draw alone isn\'t enough. But this is close enough with overcards that some players call or raise as a semi-bluff.',
-    correct:'fold'},
-
-  {hole:[mk('7','♣'),mk('6','♣')],board:[mk('9','♣'),mk('2','♣'),mk('K','♠')],street:'turn',pot:200,bet:100,options:['Fold','Call','Raise'],correct:'call',
-    outs:'9 flush outs',outsEquity:'18',equity:18,potOddsNeeded:33,
-    setup:'7♣6♣ on 9♣2♣K♠ — turn card is a blank. Flush draw. Pot 200, bet 100. ONE card to come.',
-    why:'On the turn, only 1 card to come. 9 × 2 = 18% equity. Pot odds: 100/300 = 33%. 18% < 33%. FOLD. This is the critical difference between flop and turn decisions — on the turn you only multiply by 2, not 4.',
-    plain:'On the turn, you only have one shot at your flush. 9 outs × 2 = 18%. You need 33%. That\'s not close. Fold.',
-    correct:'fold'},
-
-  // STRAIGHT DRAWS
-  {hole:[mk('8','♦'),mk('7','♠')],board:[mk('9','♣'),mk('6','♥'),mk('K','♦')],street:'flop',pot:100,bet:50,options:['Fold','Call','Raise'],correct:'call',
-    outs:'8 straight outs (any 5 or T)',outsEquity:'32',equity:32,potOddsNeeded:33,
-    setup:'8♦7♠ on 9♣6♥K♦. Open-ended straight draw. Pot 100, bet 50.',
-    why:'8 outs × 4 = 32%. Pot odds: 50/150 = 33%. 32% ≈ 33%. This is borderline — just about a fold, but very close. In practice, implied odds (money you\'ll win when you hit) make this a call.',
-    plain:'Open-ended straight draws are strong — 8 outs, about 32% to complete. This call is right on the edge. Implied odds (winning more when you hit) tip it to a call.'},
-
-  {hole:[mk('J','♠'),mk('10','♠')],board:[mk('Q','♥'),mk('8','♣'),mk('3','♦')],street:'flop',pot:100,bet:25,options:['Fold','Call','Raise'],correct:'call',
-    outs:'4 gutshot outs (any 9) + 6 overcard outs',outsEquity:'40',equity:40,potOddsNeeded:20,
-    setup:'J♠T♠ on Q♥8♣3♦. Gutshot straight draw (need a 9) plus two overcards. Pot 100, small bet of 25.',
-    why:'4 gutshot outs + 6 overcard outs = 10 outs. 10 × 4 = 40%. Pot odds: 25/125 = 20%. 40% >> 20%. Easy call.',
-    plain:'A small bet into a big pot means you need very little equity to call. You have plenty. Snap call.'},
-
-  {hole:[mk('5','♥'),mk('4','♣')],board:[mk('6','♠'),mk('7','♦'),mk('K','♣')],street:'turn',pot:150,bet:100,options:['Fold','Call','Raise'],correct:'fold',
-    outs:'4 gutshot outs (any 3 or 8... wait, open-ended: any 3 or 8)',outsEquity:'16',equity:16,potOddsNeeded:40,
-    setup:'5♥4♣ on 6♠7♦K♣ — turn blank. Open-ended straight draw. Pot 150, bet 100.',
-    why:'Actually this is open-ended (any 3 or 8 = 8 outs). 8 × 2 = 16% on the turn. Pot odds: 100/250 = 40%. 16% << 40%. Clear fold.',
-    plain:'On the turn, 8 outs gives you only 16%. You need 40%. Not remotely close. Fold.',
-    outs:'8 open-ended outs',outsEquity:'16'},
-
-  // OVERCARDS
-  {hole:[mk('A','♦'),mk('K','♣')],board:[mk('8','♥'),mk('5','♠'),mk('3','♣')],street:'flop',pot:60,bet:30,options:['Fold','Call','Raise'],correct:'raise',
-    outs:'6 overcard outs (3 Aces + 3 Kings)',outsEquity:'24',equity:24,potOddsNeeded:33,
-    setup:'A♦K♣ on 8♥5♠3♣. You missed the flop completely. Pot 60, opponent bets 30.',
-    why:'6 outs × 4 = 24%. Pot odds: 30/90 = 33%. Your pure equity (24%) is below the 33% needed... but AK on a low board has fold equity if you raise. A raise as a semi-bluff is often correct here — you might win immediately, and if called you still have 6 outs.',
-    plain:'You missed the flop with AK — this happens a lot (you only pair the flop about 1 in 3 times). But raising can win the pot immediately if your opponent folds, and you still have outs if called.'},
-
-  // COMBO DRAWS
-  {hole:[mk('J','♥'),mk('10','♥')],board:[mk('Q','♥'),mk('9','♣'),mk('3','♥')],street:'flop',pot:100,bet:50,options:['Fold','Call','Raise'],correct:'raise',
-    outs:'9 flush + 6 straight (minus 2 overlap) = 13 outs',outsEquity:'52',equity:52,potOddsNeeded:33,
-    setup:'J♥T♥ on Q♥9♣3♥. Flush draw + open-ended straight draw. Massive combo draw. Pot 100, bet 50.',
-    why:'13+ outs × 4 = ~52% equity. You\'re actually a FAVOURITE to win this hand! With >50% equity, raising is mandatory — you\'re not drawing, you\'re the favourite.',
-    plain:'A flush draw plus a straight draw is a monster. You actually have BETTER than even odds of winning. Raise aggressively — you\'re not chasing, you\'re the favourite.'},
-
-  // POT-SIZED BETS
-  {hole:[mk('9','♠'),mk('8','♠')],board:[mk('7','♣'),mk('6','♦'),mk('A','♠')],street:'flop',pot:200,bet:200,options:['Fold','Call','Raise'],correct:'fold',
-    outs:'8 straight outs',outsEquity:'32',equity:32,potOddsNeeded:50,
-    setup:'9♠8♠ on 7♣6♦A♠. Open-ended straight draw. Pot 200, opponent bets 200 (full pot).',
-    why:'8 outs × 4 = 32%. Pot-sized bet requires 50% equity. 32% << 50%. Fold. A pot-sized bet makes draws unprofitable unless you have a monster combo draw.',
-    plain:'A pot-sized bet is designed to make draws fold. And it works — you need 50% equity and only have 32%. Fold and respect the bet sizing.'},
-
-  // SMALL BETS
-  {hole:[mk('4','♦'),mk('3','♦')],board:[mk('5','♣'),mk('6','♥'),mk('K','♠')],street:'flop',pot:100,bet:15,options:['Fold','Call','Raise'],correct:'call',
-    outs:'8 open-ended (any 2 or 7)',outsEquity:'32',equity:32,potOddsNeeded:13,
-    setup:'4♦3♦ on 5♣6♥K♠. Open-ended straight draw. Tiny bet of 15 into pot of 100.',
-    why:'8 × 4 = 32%. Pot odds: 15/115 = 13%. 32% >> 13%. Trivial call. Small bets make almost every draw profitable.',
-    plain:'The bet is tiny compared to the pot. You only need 13% equity and you have 32%. Easy call.'},
-
-  {hole:[mk('K','♠'),mk('Q','♠')],board:[mk('J','♦'),mk('10','♣'),mk('2','♥')],street:'flop',pot:80,bet:40,options:['Fold','Call','Raise'],correct:'raise',
-    outs:'8 straight outs + 6 overcards = 14',outsEquity:'56',equity:48,potOddsNeeded:33,
-    setup:'K♠Q♠ on J♦T♣2♥. Open-ended straight draw (any 9 or A) plus two overcards (K or Q could be good). Pot 80, bet 40.',
-    why:'14 outs × 4 = ~56% (adjusted down to ~48% for overcard uncertainty). Pot odds: 33%. You crush the pot odds. Raise for value — this is a semi-bluff with massive equity.',
-    plain:'You have a straight draw, overcards, and probably the best hand a lot of the time. Raise — you\'re in great shape.'},
-
-  // TURN DECISIONS
-  {hole:[mk('A','♥'),mk('5','♥')],board:[mk('K','♥'),mk('8','♥'),mk('3','♣'),mk('J','♠')],street:'turn',pot:180,bet:90,options:['Fold','Call','Raise'],correct:'call',
-    outs:'9 flush outs',outsEquity:'18',equity:18,potOddsNeeded:33,
-    setup:'A♥5♥ on K♥8♥3♣J♠ — turn blank. Nut flush draw. Pot 180, bet 90.',
-    why:'Turn: 9 × 2 = 18%. Pot odds: 90/270 = 33%. 18% < 33%. The maths says fold... but this is the NUT flush draw. When you hit, you have the best possible flush. Implied odds (extra money you win on the river when you hit) justify a call here.',
-    plain:'Normally you\'d fold — 18% vs 33% needed. But the nut flush draw has huge implied odds. When you hit, your opponent will often pay you off. Call.'},
-
-  // MADE HANDS — knowing when you DON'T need to draw
-  {hole:[mk('A','♣'),mk('A','♦')],board:[mk('K','♠'),mk('7','♥'),mk('3','♦')],street:'flop',pot:80,bet:40,options:['Fold','Call','Raise'],correct:'raise',
-    outs:'N/A — you have a made hand',outsEquity:'92',equity:92,potOddsNeeded:33,
-    setup:'A♣A♦ on K♠7♥3♦. You have an overpair (Aces over Kings). Pot 80, bet 40.',
-    why:'You have the best hand right now (~92% equity). Raise for value. You WANT to be called. This isn\'t a draw situation — you\'re raising because your hand is strong, not because you might improve.',
-    plain:'You have pocket Aces on a safe board. Raise. You want your opponent to put more money in the pot.'},
-
-  {hole:[mk('Q','♣'),mk('J','♦')],board:[mk('Q','♠'),mk('9','♥'),mk('5','♣')],street:'flop',pot:60,bet:45,options:['Fold','Call','Raise'],correct:'call',
-    outs:'N/A — made hand (top pair)',outsEquity:'65',equity:65,potOddsNeeded:43,
-    setup:'Q♣J♦ on Q♠9♥5♣. Top pair, Jack kicker. Pot 60, decent-sized bet of 45.',
-    why:'You have top pair good kicker. About 65% equity against a typical betting range. Pot odds: 43%. Call comfortably. Raising is also fine for value.',
-    plain:'Top pair with a good kicker is a strong hand on this board. Call or raise — you\'re probably ahead.'},
-
-  // MARGINAL DECISIONS
-  {hole:[mk('10','♣'),mk('9','♣')],board:[mk('J','♦'),mk('3','♠'),mk('7','♣')],street:'flop',pot:100,bet:75,options:['Fold','Call','Raise'],correct:'fold',
-    outs:'4 gutshot (any 8)',outsEquity:'16',equity:16,potOddsNeeded:43,
-    setup:'T♣9♣ on J♦3♠7♣. Gutshot straight draw (need an 8). Pot 100, big bet of 75.',
-    why:'4 × 4 = 16%. Pot odds: 75/175 = 43%. 16% << 43%. Clear fold. Gutshots are almost never worth calling large bets.',
-    plain:'A gutshot has only 4 outs — about 16% to hit by the river. The bet is too big. Fold. Don\'t chase gutshots.'},
-
-  {hole:[mk('K','♠'),mk('J','♠')],board:[mk('A','♣'),mk('10','♠'),mk('4','♠')],street:'flop',pot:150,bet:50,options:['Fold','Call','Raise'],correct:'call',
-    outs:'9 flush + 4 straight (Q for broadway) - 1 overlap = 12',outsEquity:'48',equity:45,potOddsNeeded:25,
-    setup:'K♠J♠ on A♣T♠4♠. Flush draw + gutshot to broadway (need a Q). Small bet of 50 into 150.',
-    why:'12 outs × 4 = ~48%. Pot odds: 50/200 = 25%. 48% >> 25%. Easy call with this much equity.',
-    plain:'Flush draw plus a gutshot to the best possible straight? With a small bet to call? Snap call.'},
-
-  {hole:[mk('6','♥'),mk('5','♥')],board:[mk('7','♦'),mk('8','♣'),mk('A','♠')],street:'flop',pot:60,bet:60,options:['Fold','Call','Raise'],correct:'fold',
-    outs:'8 straight outs (any 4 or 9)',outsEquity:'32',equity:32,potOddsNeeded:50,
-    setup:'6♥5♥ on 7♦8♣A♠. Open-ended straight. Pot 60, pot-sized bet of 60.',
-    why:'8 × 4 = 32%. Pot-sized bet: 50% needed. 32% < 50%. Fold. A pot-sized bet kills straight draws.',
-    plain:'The bet is too big for your draw. You need to win 1 in 2 times, but you\'ll only hit 1 in 3. Fold.'},
-
-  // THE CRITICAL LESSON
-  {hole:[mk('A','♠'),mk('2','♠')],board:[mk('K','♠'),mk('9','♦'),mk('5','♠')],street:'turn',pot:300,bet:300,options:['Fold','Call','Raise'],correct:'fold',
-    outs:'9 flush outs',outsEquity:'18',equity:18,potOddsNeeded:50,
-    setup:'A♠2♠ on K♠9♦5♠ — blank turn. Nut flush draw. Pot 300, MASSIVE bet of 300.',
-    why:'Nut flush draw looks amazing — but on the turn, 9 × 2 = 18%. The pot-sized bet requires 50% equity. 18% is not close to 50%. Even the nut flush draw doesn\'t justify calling a pot-sized bet on the turn.',
-    plain:'This is the hardest fold in poker. You have the nut flush draw — if you hit, you have the best hand. But the maths is brutal: 18% chance of hitting, and you need 50%. Even the best draws must fold to big bets on the turn. Discipline wins.'},
 ];
 
 // ═══ CHUNK 04 ═══
@@ -5564,6 +5364,20 @@ TOOLS.p21 = {
     }
   };
 
+
+// ════════════════════════════════════════
+//  MODULE CARD SUMMARIES
+//  What each card says its module holds ("Tutorial + 15 + Tool") is counted
+//  from TUTORIALS, SCENARIOS and TOOLS above, never typed.
+// ════════════════════════════════════════
+function modSummary(id){
+  var parts=[];
+  if(TUTORIALS[id])parts.push('Tutorial');
+  if(SCENARIOS[id]&&SCENARIOS[id].length)parts.push(SCENARIOS[id].length);
+  if(TOOLS[id])parts.push('Tool');
+  return parts.join(' + ');
+}
+document.querySelectorAll('.mq[data-count]').forEach(function(el){el.textContent=modSummary(el.getAttribute('data-count'))});
 
 // ════════════════════════════════════════
 //  MODULE LOADER

@@ -123,6 +123,8 @@ Components: stats bar · `.mb` maths box · `.pln` plain-English translation · 
 
 Rules: every mathematical claim shown in a `.mb`; every `.mb` has a `.pln`; no marketing language; every tool usable by someone who has never seen the terminology; all navigation uses crawlable `<a>` tags.
 
+**Lesson layer (8 Dec 2026).** Lesson pages (`/academy/<course>/module-N/`) are built from content files to one standard, `.claude/rules/lesson-standard.md`, and styled only by two shared stylesheets: `/assets/lesson.css` (every box type, one colour each, including "You might be wondering"; a calmer dark palette than the rest of the site; Inter for prose, Outfit for headings, DM Mono for maths) and `/assets/cards.css` (playing cards). Cards use a fixed four-colour deck: ♠ black, ♥ red, ♦ blue, ♣ green. A lesson page defines no colour of its own. The palette and fonts above still describe every other page; bringing them into line is a later contract.
+
 **Tone:** confident, mathematical, zero-bullshit. Educational, not gambling.
 
 **Content policy:** the words "idiot" and "stupid" never appear anywhere on the site. "Muppet" is actively encouraged where appropriate.
@@ -166,6 +168,16 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 
 ---
 
+## Decisions
+
+**8 Dec 2026, lessons:**
+1. The Poker Module 2 pilot is the standard for every lesson of every course (`.claude/rules/lesson-standard.md`).
+2. Poker School keeps its 21 modules and its tier ladder.
+3. One page per module, at `/academy/<course>/module-N/`, built from a content file.
+4. Rollout is module by module: a module moves to its own page when its lesson is rewritten; until then it stays in the course page.
+
+---
+
 ## Open Items
 
 1. **Tier enforcement (live 7 Dec 2026):** ladder tiers enforced through `mwAuth.canOpen()`/`getTier()` from the `unlocks` table in `pricing.js`; flags count only when signed in and are reconciled with the Worker on every load; no page reads purchase flags directly. Later: "pay the difference" upgrades between tiers. Paid content still ships in public HTML in a public repo; browser-side gating only stops casual sharing (accepted for now).
@@ -178,15 +190,15 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 8. **KV write limits:** free plan allows 1,000 writes and 1,000 deletes a day; each cache miss costs one of each. Watch Workers analytics as traffic grows.
 9. **Search Console:** request removal of the deleted `/parents/` and game URLs.
 10. **Undecided / unknown:** FPL Maths (planned for Aug 2026; not in repo); Card Counter Tool (originally depended on QF NFTs; would need a Stripe-based design).
-11. **Known issues, Poker School:** Modules 5–10 have no practice questions (cards claim 15–20 each); M2 has 18 (claims 20), M4 has 19 (claims 20); M15 bf05 (answer +£60, explanation +£120) and bf15 (3–4 vs 2–3); M18 opening sentence truncated ("Applied to poker,"); M3 position win-rates stated with no working or source; the scenario answer checker accepts any 2+ character substring of the answer ("8%" passes for 48.8%).
-12. Pilot lesson at /lab/gtv59rp7jh/ (noindex, unlinked): Poker Module 2 rewritten to Jon's teaching structure; shared cards.css and lesson.css. Not yet adopted.
-13. **Pot-odds formula wrong (Poker):** Module 2 and the scenario engine (academy/poker/index.html, SCENARIOS.p2 and the pot-odds display) use call ÷ (pot + call) where the pot excludes the bet; correct is call ÷ (pot + bet + call). Example: pot £80, bet £80 → the site says 50% needed, the truth is 33%, so a 36% draw is a call. Learners are marked wrong for correct play. Fixed with the Module 2 rewrite.
+11. **Known issues, Poker School:** Modules 5–10 have no practice questions; the module cards now count their contents from the data, so they no longer claim any (8 Dec 2026). The course total is 264 questions since Module 2 moved to its own page, so "280+ scenarios" (the Poker page's meta description and JSON-LD, and the course card stats in `pricing.js`) is no longer true: Jon to decide the wording; M15 bf05 (answer +£60, explanation +£120) and bf15 (3–4 vs 2–3); M18 opening sentence truncated ("Applied to poker,"); M3 position win-rates stated with no working or source; the scenario answer checker accepts any 2+ character substring of the answer ("8%" passes for 48.8%).
+12. **Lesson platform (8 Dec 2026):** Poker Module 2 is live at /academy/poker/module-2/, built by `scripts/build-lessons.js` from `scripts/data/lessons/poker/02.js`; the /lab/ pilot is deleted. Owed on Module 2: (a) the pot is defined with the word "bet" one box before "bet" is defined (a recorded waiver in the content file); (b) the EV line prints 0.196 × £150 − 0.804 × £50 = −£10.87, which is the exact answer, while the rounded figures shown give −£10.80. Both are the approved pilot wording; Jon to decide.
+13. **Pot-odds formula wrong (Poker):** Module 2 is fixed (8 Dec 2026): its lesson teaches call ÷ (pot + bet + call) and the old Module 2 tutorial and scenarios are gone. Still wrong: the shared `calcPotOdds` in academy/poker/index.html, which shows call ÷ (pot + call) on every card scenario in Modules 1, 3 and 4, and the scenario text written to match. Pending the P0 audit (`docs/audits/poker-pot-odds.md`), which measures it.
 
 ---
 
 ## Roadmap (agreed 7 Dec 2026)
 
-**Now, in order:** (1) teaching rewrite: lesson standard from the Module 2 pilot, shared lesson.css and cards.css, Poker Module 2 live with the pot-odds fix, Poker Modules 1–4, Module 21, the rest of Poker, then Sports Betting and Lottery; (2) SEO and site quality; (3) content currency (Slots stake limits, Sports Betting duty); (4) Horse Racing Maths, then Premium Bonds (free).
+**Now, in order:** (1) teaching rewrite, **Poker rebuild in progress**: done 8 Dec 2026: the lesson standard, the lesson builder, shared lesson.css and cards.css, Poker Module 2 live on its own page with the pot-odds fix. Next: the P0 pot-odds fix for the shared scenario engine, Poker Modules 1, 3 and 4, Module 21, the rest of Poker, then Sports Betting and Lottery; (2) SEO and site quality; (3) content currency (Slots stake limits, Sports Betting duty); (4) Horse Racing Maths, then Premium Bonds (free).
 
 **Done 7 Dec 2026:** static course cards (PR #2), consent-first analytics + accurate privacy notice (PR #3). Self-hosted fonts and KaTeX (PR #4). PRs #8–#14: facts in PROJECT.md only (#8); SEO audit script (#9); shared .mb rule (#10); generated sitemap (#11); Poker Module 21 (#12); Poker lessons visible again (#13); generated compliance notices (#14).
 

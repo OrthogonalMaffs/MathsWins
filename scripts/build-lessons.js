@@ -1,0 +1,404 @@
+#!/usr/bin/env node
+/* Builds one page per lesson: scripts/data/lessons/<course>/<NN>.js becomes
+ * academy/<course>/module-<N>/index.html.
+ *
+ * The content file holds the words and the inputs of each example. This script
+ * supplies everything else, the same for every lesson: the head (title, meta,
+ * canonical, Open Graph, JSON-LD), the shared stylesheets, the page partials,
+ * the notices of the lesson's course, the buy panel shown to a visitor who
+ * cannot open the module, and every number that is the result of a sum.
+ * The teaching standard and the content format: .claude/rules/lesson-standard.md.
+ *
+ *   node scripts/build-lessons.js           write the pages
+ *   node scripts/build-lessons.js --check   exit 1 if a page is out of date
+ *
+ * Never edit a built lesson page by hand. scripts/build.js runs this first, so
+ * the partials and sitemap generators see the pages it writes.
+ */
+'use strict';
+var fs = require('fs');
+var path = require('path');
+var vm = require('vm');
+var index = require('./lessons-index.js');
+var partialsGen = require('./build-partials.js');
+
+var ROOT = index.ROOT;
+var SITE = 'https://mathswins.co.uk';
+
+// ---------------------------------------------------------------------------
+// Course data: assets/pricing.js, and the course page for its payment links
+// ---------------------------------------------------------------------------
+
+function loadPricing() {
+  var sb = {};
+  sb.window = sb;
+  sb.document = { readyState: 'complete', querySelectorAll: function () { return []; } };
+  vm.createContext(sb);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets', 'pricing.js'), 'utf8'), sb);
+  return sb.MW_PRICES;
+}
+
+// "POKER SCHOOL" -> "Poker School"
+function titleCase(s) {
+  return s.toLowerCase().replace(/(^|[\s:(-])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });
+}
+
+// tier -> its Stripe payment link, read from the course page's buy section,
+// which stays the one place a payment link is written.
+function tierLinks(courseHtml, course) {
+  var out = {};
+  Object.keys(course.tiers).forEach(function (tier) {
+    var at = courseHtml.indexOf('data-tier="' + tier + '"');
+    if (at === -1) throw new Error(course.slug + ': the course page has no buy box for tier "' + tier + '"');
+    var next = courseHtml.indexOf('data-tier="', at + 1);
+    var m = /href="(https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+)"/.exec(courseHtml.slice(at, next === -1 ? undefined : next));
+    if (!m) throw new Error(course.slug + ': no payment link in the course page\'s "' + tier + '" buy box');
+    out[tier] = m[1];
+  });
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Numbers: inputs, formulas, formats
+// ---------------------------------------------------------------------------
+
+// A formula is + - * / ( ) > < over numbers and names already worked out.
+function evaluate(src, scope) {
+  var tokens = src.match(/\s*(\d+(?:\.\d+)?|[A-Za-z_]\w*|[-+*\/()<>])/g);
+  if (!tokens || tokens.join('').replace(/\s/g, '') !== src.replace(/\s/g, '')) throw new Error('cannot read formula: ' + src);
+  tokens = tokens.map(function (t) { return t.trim(); });
+  var i = 0;
+  function peek() { return tokens[i]; }
+  function take() { return tokens[i++]; }
+  function atom() {
+    var t = take();
+    if (t === undefined) throw new Error('formula ends early: ' + src);
+    if (t === '(') { var v = compare(); if (take() !== ')') throw new Error('missing ) in: ' + src); return v; }
+    if (t === '-') return -atom();
+    if (/^\d/.test(t)) return Number(t);
+    if (/^[A-Za-z_]/.test(t)) {
+      if (!Object.prototype.hasOwnProperty.call(scope, t)) throw new Error('unknown name "' + t + '" in formula: ' + src);
+      return scope[t];
+    }
+    throw new Error('unexpected "' + t + '" in formula: ' + src);
+  }
+  function product() {
+    var v = atom();
+    while (peek() === '*' || peek() === '/') { var op = take(), r = atom(); v = op === '*' ? v * r : v / r; }
+    return v;
+  }
+  function sum() {
+    var v = product();
+    while (peek() === '+' || peek() === '-') { var op = take(), r = product(); v = op === '+' ? v + r : v - r; }
+    return v;
+  }
+  function compare() {
+    var v = sum();
+    if (peek() === '>' || peek() === '<') { var op = take(), r = sum(); return op === '>' ? v > r : v < r; }
+    return v;
+  }
+  var out = compare();
+  if (i !== tokens.length) throw new Error('unexpected "' + peek() + '" in formula: ' + src);
+  return out;
+}
+
+function whole(v, what) {
+  if (typeof v !== 'number' || Math.abs(v - Math.round(v)) > 1e-9) throw new Error(what + ' needs a whole number, got ' + v);
+  return Math.round(v);
+}
+var FORMATS = {
+  int: function (v) { return String(whole(v, 'int')); },
+  pct0: function (v) { return Math.round(v * 100) + '%'; },
+  pct1: function (v) { return (v * 100).toFixed(1) + '%'; },
+  dec3: function (v) { return v.toFixed(3); },
+  gbp: function (v) { var n = whole(v, 'gbp'); return (n < 0 ? '−' : '') + '£' + Math.abs(n); },
+  gbpRound: function (v) { return '£' + Math.round(v); },
+  gbpAbs: function (v) { return '£' + Math.abs(v).toFixed(2); },
+  gbpSigned: function (v) { return (v < 0 ? '−' : '+') + '£' + Math.abs(v).toFixed(2); },
+  callFold: function (v) { return v ? 'CALL' : 'FOLD'; },
+  cmp: function (v) { return v ? '&gt;' : '&lt;'; }
+};
+
+// { values: name -> number or true/false, formats: name -> default format }
+function compute(lesson) {
+  var values = {}, formats = {};
+  Object.keys(lesson.inputs || {}).forEach(function (k) {
+    if (typeof lesson.inputs[k] !== 'number') throw new Error('input "' + k + '" must be a number');
+    values[k] = lesson.inputs[k]; formats[k] = 'int';
+  });
+  Object.keys(lesson.results || {}).forEach(function (k) {
+    var r = lesson.results[k];
+    if (k in values) throw new Error('"' + k + '" is defined twice');
+    if (!FORMATS[r.as]) throw new Error('result "' + k + '": unknown format "' + r.as + '"');
+    values[k] = evaluate(r.is, values); formats[k] = r.as;
+  });
+  return { values: values, formats: formats };
+}
+
+// ---------------------------------------------------------------------------
+// Text: {{name}}, {{name|format}} and [[card]]
+// ---------------------------------------------------------------------------
+
+var TOKEN = /\{\{\s*([A-Za-z_]\w*)\s*(?:\|\s*(\w+)\s*)?\}\}/g;
+var SUIT = { s: '♠', h: '♥', d: '♦', c: '♣' };
+
+function card(code, large) {
+  var cls = 'pc' + (large ? ' pc-lg' : '');
+  if (code === 'back') return '<span class="' + cls + ' pc-back" aria-label="face-down card"></span>';
+  var rank = code.slice(0, -1), suit = code.slice(-1);
+  if (!SUIT[suit] || !/^(?:[2-9TJQKA])$/.test(rank)) throw new Error('unknown card "' + code + '"');
+  if (rank === 'T') rank = '10';
+  return '<span class="' + cls + ' pc-' + suit + '">' + rank + (large ? '<i>' + SUIT[suit] + '</i>' : SUIT[suit]) + '</span>';
+}
+
+function fill(text, nums) {
+  var out = String(text).replace(TOKEN, function (m, name, fmt) {
+    if (!(name in nums.values)) throw new Error('unknown value {{' + name + '}}');
+    fmt = fmt || nums.formats[name];
+    if (!FORMATS[fmt]) throw new Error('unknown format in ' + m);
+    return FORMATS[fmt](nums.values[name]);
+  }).replace(/\[\[(\w+)\]\]/g, function (m, code) { return card(code, false); });
+  if (/\{\{|\}\}|\[\[|\]\]/.test(out)) throw new Error('unfinished {{ }} or [[ ]] in: ' + text);
+  return out;
+}
+
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+// ---------------------------------------------------------------------------
+// Blocks
+// ---------------------------------------------------------------------------
+
+var TAGS = {
+  problem: 'The problem', one: 'The one-sentence version', term: 'Term', met: 'You\'ve already met this',
+  think: 'How to think through it', turn: 'Your turn', recap: 'Recap', wonder: 'You might be wondering'
+};
+var NEEDS_TAG = { example: 1, trap: 1, rule: 1, 'card-sheet': 1, mistakes: 1 };
+
+function renderer(lesson, nums) {
+  var f = function (t) { return fill(t, nums); };
+
+  function felt(spec) {
+    var rows = spec.rows;
+    if (spec.hand) {
+      var h = lesson.hands && lesson.hands[spec.hand];
+      if (!h) throw new Error('unknown hand "' + spec.hand + '"');
+      rows = [[{ label: 'Your cards', cards: h.hole }], [{ label: 'The board', cards: h.board }]];
+    }
+    var out = '<div class="felt">\n';
+    rows.forEach(function (row) {
+      out += '  <div class="row">' + row.map(function (part) {
+        return '<span class="pc-label">' + esc(part.label) + '</span>' + part.cards.map(function (c) { return card(c, true); }).join('');
+      }).join('') + '</div>\n';
+    });
+    if (spec.money) {
+      var pot = f('{{' + spec.money.pot + '|gbp}}'), bet = f('{{' + spec.money.bet + '|gbp}}');
+      out += '  <div class="money"><span>Pot <b>' + pot + '</b></span><span>Opponent bets <b>' + bet + '</b></span><span>To call <b>' + bet + '</b></span></div>\n';
+    }
+    return out + '</div>';
+  }
+
+  function box(kind, tag, inner) {
+    return '<div class="box ' + kind + '"><span class="tag">' + f(tag) + '</span>\n' + inner + '</div>';
+  }
+
+  function list(tagName, items) {
+    return '<' + tagName + '>' + items.map(function (i) { return '<li>' + f(i) + '</li>'; }).join('\n') + '</' + tagName + '>';
+  }
+
+  function block(b) {
+    if (typeof b === 'string') return '<p>' + f(b) + '</p>';
+    var keys = Object.keys(b);
+    var type = keys[0];
+    switch (type) {
+      case 'h3': return '<h3>' + f(b.h3) + '</h3>';
+      case 'pln': return '<p class="pln">' + f(b.pln) + '</p>';
+      case 'mb': return '<div class="mb">' + b.mb.map(f).join('\n') + '</div>';
+      case 'felt': return felt(b.felt);
+      case 'ol': return list('ol', b.ol);
+      case 'ul': return list('ul', b.ul);
+      case 'why': return '<div class="why"><span class="tag">Why it matters</span>' + f(b.why) + '</div>';
+      case 'term': return box('term', TAGS.term, '<p>' + f(b.term) + '</p>' + (b.more ? '\n' + blocks(b.more) : ''));
+      case 'recap': return box('recap', TAGS.recap, list('ol', b.recap));
+      case 'wonder': return box('wonder', TAGS.wonder, '<p class="q">' + f(b.wonder.title) + '</p>\n' + blocks(b.wonder.body));
+      case 'details': return '<details><summary>' + f(b.details.summary) + '</summary>\n' + blocks(b.details.body) + '\n</details>';
+      case 'table':
+        var num = b.table.numeric || [];
+        var cls = function (i) { return num.indexOf(i) !== -1 ? ' class="n"' : ''; };
+        return '<div class="tw"><table><thead><tr>' + b.table.head.map(function (h, i) { return '<th' + cls(i) + '>' + f(h) + '</th>'; }).join('') + '</tr></thead>\n<tbody>' +
+          b.table.rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return '<td' + cls(i) + '>' + f(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+      case 'turn':
+        var qs = b.turn.questions;
+        return box('turn', TAGS.turn,
+          qs.map(function (q, i) { return '<p><strong>Q' + (i + 1) + '.</strong> ' + f(q.q) + '</p>'; }).join('\n') + '\n' +
+          '<details><summary>' + f(b.turn.summary) + '</summary>\n' +
+          qs.map(function (q, i) {
+            if (!q.verdict || !q.a || !q.think) throw new Error('Your turn Q' + (i + 1) + ' needs a verdict, an answer and the thinking');
+            return '<p><strong>Q' + (i + 1) + '. ' + f(q.verdict) + '</strong> ' + f(q.a) + '<br>\n<em>Think: ' + f(q.think) + '</em></p>';
+          }).join('\n') + '\n</details>');
+      case 'mistakes':
+        return box('mistakes', b.mistakes.tag, '<ul>\n' + b.mistakes.items.map(function (m) {
+          if (!m.wrong || !m.right) throw new Error('each common mistake needs a wrong and a right');
+          return '<li><span class="wrong">Wrong:</span> ' + f(m.wrong) + ' <span class="right">Right:</span> ' + f(m.right) + '</li>';
+        }).join('\n') + '\n</ul>');
+      case 'box':
+        var tag = b.tag || TAGS[b.box];
+        if (!tag || (NEEDS_TAG[b.box] && !b.tag)) throw new Error('box "' + b.box + '" needs a tag');
+        if (!(b.box in TAGS) && !NEEDS_TAG[b.box]) throw new Error('unknown box type "' + b.box + '"');
+        return box(b.box, tag, blocks(b.body));
+      default: throw new Error('unknown block: ' + JSON.stringify(b).slice(0, 80));
+    }
+  }
+  function blocks(list) { return list.map(block).join('\n'); }
+  return { blocks: blocks, block: block, fill: f, box: box, list: list };
+}
+
+// ---------------------------------------------------------------------------
+// The page
+// ---------------------------------------------------------------------------
+
+function buyPanel(course, courseName, links) {
+  var tiers = Object.keys(course.tiers);
+  var out = '<section class="lesson-buy">\n' +
+    '<h3>Unlock this lesson</h3>\n' +
+    '<p>This lesson is part of ' + esc(courseName) + '. Module 1 is free.</p>\n' +
+    '<div id="mw-buy-section">\n<div class="tiers">\n';
+  tiers.forEach(function (tier) {
+    var key = course.slug + '.' + tier;
+    var name = tiers.length > 1 ? tier.charAt(0).toUpperCase() + tier.slice(1) : 'Full course';
+    out += '<div class="tier" data-tier="' + tier + '"><div class="name">' + name + '</div>' +
+      '<div class="price"><span data-price="' + key + '"></span></div>' +
+      '<div class="range">' + (course.unlocks ? '<span data-tier-range="' + key + '"></span>' : 'Every module') + '</div>' +
+      '<a class="buy" href="' + links[tier] + '" target="_blank" rel="noopener">Get ' + name + '</a></div>\n';
+  });
+  return out + '</div>\n</div>\n' +
+    '<p class="more"><a href="/academy/' + course.slug + '/">See everything in ' + esc(courseName) + '</a></p>\n' +
+    '</section>';
+}
+
+function render(lesson, entry, ctx) {
+  var course = ctx.pricing.course(entry.course);
+  if (!course) throw new Error('no course "' + entry.course + '" in assets/pricing.js');
+  if (lesson.course !== entry.course || lesson.module !== entry.module) throw new Error('course/module in the file do not match its path');
+  if (!(entry.module >= 1 && entry.module <= course.modules)) throw new Error('module ' + entry.module + ' is outside the course');
+  var courseName = titleCase(course.name);
+  var free = entry.module === 1;
+  var nums = compute(lesson);
+  var r = renderer(lesson, nums);
+  var url = SITE + entry.url;
+  var title = lesson.title + ': ' + courseName + ' Module ' + entry.module + ' | MathsWins';
+  if (title.length >= 60) throw new Error('title is ' + title.length + ' characters; it must be under 60: ' + title);
+  if (!lesson.description || lesson.description.length >= 155) throw new Error('description must be present and under 155 characters');
+  if (!lesson.sections || !lesson.sections.length) throw new Error('a lesson needs sections');
+
+  var ld = {
+    '@context': 'https://schema.org', '@type': 'LearningResource',
+    name: lesson.title, description: lesson.description, url: url, inLanguage: 'en-GB',
+    learningResourceType: 'lesson', isAccessibleForFree: free,
+    // The course's entry price, from pricing.js: it follows a price change at the next build.
+    isPartOf: {
+      '@type': 'Course', name: courseName, url: SITE + '/academy/' + entry.course + '/',
+      offers: { '@type': 'Offer', price: Math.min.apply(null, Object.keys(course.tiers).map(function (t) { return course.tiers[t]; })).toFixed(2), priceCurrency: 'GBP' }
+    },
+    provider: { '@type': 'Organization', name: 'MathsWins', url: SITE }
+  };
+  if (!free) ld.hasPart = { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.paid' };
+
+  var notices = Object.keys(partialsGen.PAGE_PARTIALS).filter(function (n) { return partialsGen.PAGE_PARTIALS[n].indexOf(entry.page) !== -1; });
+  var marker = function (n) { return partialsGen.open(n) + '\n' + partialsGen.close(n) + '\n'; };
+
+  var head = '<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n<meta charset="UTF-8">\n' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+    '<title>' + esc(title) + '</title>\n' +
+    '<meta name="description" content="' + esc(lesson.description) + '">\n' +
+    '<link rel="canonical" href="' + url + '">\n' +
+    '<meta property="og:title" content="' + esc(lesson.title + ': ' + courseName + ' Module ' + entry.module) + '">\n' +
+    '<meta property="og:description" content="' + esc(lesson.description) + '">\n' +
+    '<meta property="og:type" content="article">\n' +
+    '<meta property="og:url" content="' + url + '">\n' +
+    '<meta property="og:image" content="' + SITE + '/assets/og-image.png">\n' +
+    '<meta name="twitter:card" content="summary_large_image">\n' +
+    '<script type="application/ld+json">\n' + JSON.stringify(ld).replace(/</g, '\\u003c') + '\n</script>\n' +
+    marker('fonts').trimEnd() + '\n' +
+    '<link rel="stylesheet" href="/assets/maths-box.css">\n' +
+    '<link rel="stylesheet" href="/assets/cards.css">\n' +
+    '<link rel="stylesheet" href="/assets/lesson.css">\n' +
+    marker('analytics') +
+    '</head>\n';
+
+  var opener = r.box('problem', TAGS.problem, r.blocks(lesson.problem)) + '\n\n' +
+    r.box('one', TAGS.one, '<p>' + r.fill(lesson.one) + '</p>');
+  var sections = lesson.sections.map(function (s, i) {
+    return '<h2><span class="num">' + (i + 1) + '</span>' + r.fill(s.title) + '</h2>\n' + r.blocks(s.body);
+  }).join('\n\n');
+
+  var body = '<body class="lesson-page">\n' +
+    '<!-- Built by scripts/build-lessons.js from ' + path.relative(ROOT, entry.source).split(path.sep).join('/') + '. Do not edit by hand. -->\n' +
+    '<main class="lesson' + (free ? '' : ' locked') + '" data-course="' + entry.course + '" data-module="' + entry.module + '">\n\n' +
+    '<div class="kicker"><a href="/academy/' + entry.course + '/">' + esc(courseName) + '</a> · Module ' + entry.module + '</div>\n' +
+    '<h1>' + r.fill(lesson.title) + '</h1>\n' +
+    '<p class="sub">' + r.fill(lesson.sub) + '</p>\n\n' +
+    '<div class="paid">\n' + opener + '\n</div>\n\n' +
+    '<h3>Today</h3>\n<div class="roadmap">\n' +
+    lesson.sections.map(function (s, i) { return '<div><b>' + (i + 1) + '</b>' + r.fill(s.title) + '</div>'; }).join('\n') + '\n</div>\n\n' +
+    '<h3>By the end you can…</h3>\n<ul class="outcomes">\n' +
+    lesson.outcomes.map(function (o) { return '<li>' + r.fill(o) + '</li>'; }).join('\n') + '\n</ul>\n\n' +
+    (free ? '' : buyPanel(course, courseName, ctx.links(entry.course)) + '\n\n') +
+    '<div class="paid">\n' +
+    r.block({ why: lesson.why }) + '\n\n' +
+    sections + '\n\n' +
+    '<p class="next">' + r.fill(lesson.next) + '</p>\n' +
+    '</div>\n</main>\n' +
+    notices.map(marker).join('') +
+    marker('cookie-banner') +
+    '<script src="/assets/pricing.js"></script>\n' +
+    '<script src="/auth/mw-auth.js"></script>\n' +
+    '<script src="/assets/lesson.js"></script>\n' +
+    '</body>\n</html>\n';
+
+  return partialsGen.applyToHtml(head + body, ctx.partials, entry.page);
+}
+
+function context() {
+  var pricing = loadPricing(), cache = {};
+  return {
+    pricing: pricing,
+    partials: partialsGen.loadPartials(),
+    links: function (slug) {
+      if (!cache[slug]) cache[slug] = tierLinks(fs.readFileSync(path.join(ROOT, 'academy', slug, 'index.html'), 'utf8'), pricing.course(slug));
+      return cache[slug];
+    }
+  };
+}
+
+function load(entry) {
+  delete require.cache[require.resolve(entry.source)];
+  return require(entry.source);
+}
+
+function main(argv) {
+  var check = argv.indexOf('--check') !== -1;
+  var ctx = context(), stale = [], failed = false;
+  var lessons = index.list();
+  lessons.forEach(function (entry) {
+    var html;
+    try { html = render(load(entry), entry, ctx); }
+    catch (e) { console.error(entry.page + ': ' + e.message); failed = true; return; }
+    var file = path.join(ROOT, entry.page);
+    var before = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+    if (before === html) return;
+    stale.push(entry.page);
+    if (!check) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, html); }
+  });
+  if (failed) return 1;
+  if (check && stale.length) {
+    console.error('Lesson pages are out of date: ' + stale.join(', '));
+    console.error('Run: node scripts/build.js   and commit the result.');
+    return 1;
+  }
+  console.log(check ? 'Lesson pages match their content files (' + lessons.length + ').' : (stale.length ? 'Updated: ' + stale.join(', ') : 'Already up to date.'));
+  return 0;
+}
+
+module.exports = { render: render, compute: compute, evaluate: evaluate, fill: fill, card: card, context: context, load: load, tierLinks: tierLinks, titleCase: titleCase, FORMATS: FORMATS, TOKEN: TOKEN, TAGS: TAGS };
+
+if (require.main === module) process.exit(main(process.argv.slice(2)));

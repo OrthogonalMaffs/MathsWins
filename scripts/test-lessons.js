@@ -1,0 +1,393 @@
+#!/usr/bin/env node
+/* Lesson pages (academy/<course>/module-<N>/index.html) are built by
+ * scripts/build-lessons.js from scripts/data/lessons/<course>/<NN>.js to the
+ * standard in .claude/rules/lesson-standard.md. For every lesson there is,
+ * this test fails if
+ *   1. the page on disk is not what the builder makes from the content file;
+ *   2. the standard's parts are missing or out of order;
+ *   3. a word defined in a Term box is used in the teaching text before that box;
+ *   4. a number is typed inside a maths box, or a result on the page differs
+ *      from the same sum worked out again here, by different code;
+ *   5. the page styles itself: a <style> block, a style attribute, a colour or
+ *      a CSS variable of its own, or a stylesheet other than the shared ones;
+ *   6. it lacks a page partial, a notice its course page carries, or part of
+ *      the head every page needs; or is missing from the sitemap;
+ * and, once, if the shared layer itself drifts: a box type without a colour in
+ * lesson.css, a changed suit colour in cards.css, or a link to the old /lab/.
+ * Access (who sees the lesson) is tested in cloudflare-worker/test-access-ladder.mjs.
+ *
+ * Run from the repo root:  node scripts/test-lessons.js
+ */
+'use strict';
+var fs = require('fs');
+var path = require('path');
+var assert = require('assert');
+var index = require('./lessons-index.js');
+var builder = require('./build-lessons.js');
+var partialsGen = require('./build-partials.js');
+
+var ROOT = index.ROOT;
+var read = function (rel) { return fs.readFileSync(path.join(ROOT, rel), 'utf8'); };
+
+var SHARED_SHEETS = ['/assets/fonts/fonts.css', '/assets/maths-box.css', '/assets/cards.css', '/assets/lesson.css'];
+var BOX_KINDS = ['problem', 'one', 'term', 'met', 'rule', 'example', 'think', 'turn', 'trap', 'mistakes', 'recap', 'card-sheet', 'wonder'];
+// The four-colour deck: spades black, hearts red, diamonds blue, clubs green.
+var SUIT_CANON = { '--suit-s': '#1d2330', '--suit-h': '#c42b2b', '--suit-d': '#1f5fc4', '--suit-c': '#16804a' };
+
+// ---------------------------------------------------------------------------
+// Walking a content file
+// ---------------------------------------------------------------------------
+
+// Every block in the lesson, depth first: fn(block, parentBoxKind, siblings, i).
+function walk(list, fn, parent) {
+  (list || []).forEach(function (b, i) {
+    fn(b, parent || null, list, i);
+    if (typeof b !== 'object') return;
+    if (b.box) walk(b.body, fn, b.box);
+    if (b.term) walk(b.more, fn, 'term');
+    if (b.wonder) walk(b.wonder.body, fn, 'wonder');
+    if (b.details) walk(b.details.body, fn, parent);
+  });
+}
+function allBlocks(lesson, fn) {
+  walk(lesson.problem, fn, 'problem');
+  lesson.sections.forEach(function (s) { walk(s.body, fn, null); });
+}
+function kindOf(b) {
+  if (typeof b === 'string') return 'p';
+  return b.box || Object.keys(b)[0];
+}
+
+// ---------------------------------------------------------------------------
+// 2. The standard's parts, in order
+// ---------------------------------------------------------------------------
+
+function structureProblems(lesson, html) {
+  var out = [];
+  var need = function (ok, msg) { if (!ok) out.push(msg); };
+
+  need(Array.isArray(lesson.problem) && lesson.problem.length > 0, 'no opening problem');
+  need(typeof lesson.one === 'string' && lesson.one, 'no one-sentence version');
+  need(Array.isArray(lesson.outcomes) && lesson.outcomes.length >= 2, '"By the end you can" needs at least two outcomes');
+  need(typeof lesson.why === 'string' && lesson.why, 'no "Why it matters" after the outcomes');
+  need(Array.isArray(lesson.sections) && lesson.sections.length >= 2, 'a lesson needs at least two sections');
+  if (out.length) return out;
+
+  // The opening, as built: problem, one sentence, roadmap, outcomes, why, then section 1.
+  var marks = ['<div class="box problem">', '<div class="box one">', '<div class="roadmap">', '<ul class="outcomes">', '<div class="why">', '<h2>'];
+  var at = marks.map(function (m) { return html.indexOf(m); });
+  at.forEach(function (p, i) {
+    need(p !== -1, 'page has no ' + marks[i]);
+    if (i) need(p > at[i - 1], marks[i] + ' must come after ' + marks[i - 1]);
+  });
+  // The roadmap lists the sections, in order.
+  var road = (/<div class="roadmap">([\s\S]*?)\n<\/div>/.exec(html) || ['', ''])[1].split('\n').filter(Boolean).map(function (l) { return l.replace(/^<div><b>\d+<\/b>|<\/div>$/g, ''); });
+  var heads = (html.match(/<h2><span class="num">\d+<\/span>[^\n]*<\/h2>/g) || []).map(function (h) { return h.replace(/^<h2><span class="num">\d+<\/span>|<\/h2>$/g, ''); });
+  need(heads.length === lesson.sections.length, 'page has ' + heads.length + ' section headings for ' + lesson.sections.length + ' sections');
+  need(JSON.stringify(road) === JSON.stringify(heads), 'the roadmap does not match the section headings');
+
+  var counts = {}, order = [];
+  lesson.sections.forEach(function (s, si) {
+    var where = 'section ' + (si + 1);
+    need(typeof s.title === 'string' && s.title, where + ' has no title');
+    need(s.body.length && kindOf(s.body[s.body.length - 1]) === 'recap', where + ' must end with a recap');
+    need(s.body.filter(function (b) { return kindOf(b) === 'recap'; }).length === 1, where + ' must have exactly one recap');
+    walk(s.body, function (b, parent, siblings, i) {
+      var k = kindOf(b);
+      counts[k] = (counts[k] || 0) + 1;
+      order.push({ kind: k, section: si });
+      if (b.box) need(BOX_KINDS.indexOf(b.box) !== -1, where + ': unknown box type "' + b.box + '"');
+      if (k === 'term') need(/<dfn>[^<]+<\/dfn>/.test(b.term), where + ': a Term box must mark the word it defines with <dfn>');
+      if (k === 'mb' && parent !== 'card-sheet') need(siblings[i + 1] && kindOf(siblings[i + 1]) === 'pln', where + ': a maths box must be followed by its plain-English line');
+      if (k === 'trap') need(b.body.some(function (c) { return kindOf(c) === 'details'; }), where + ': a trap question needs its answer in a "Show the answer" block');
+      if (k === 'turn') {
+        need(b.turn.questions && b.turn.questions.length > 0, where + ': Your turn has no questions');
+        (b.turn.questions || []).forEach(function (q, qi) { need(q.q && q.verdict && q.a && q.think, where + ': Your turn Q' + (qi + 1) + ' needs a question, a verdict, an answer and the thinking'); });
+      }
+      if (k === 'mistakes') {
+        need(b.mistakes.items && b.mistakes.items.length > 0, where + ': Common mistakes is empty');
+        (b.mistakes.items || []).forEach(function (m) { need(m.wrong && m.right, where + ': each common mistake needs a wrong and a right'); });
+      }
+      if (k === 'wonder') need(/\?$/.test(b.wonder.title || '') && b.wonder.body && b.wonder.body.length, where + ': a "You might be wondering" box needs a question as its title, and an answer');
+    }, null);
+  });
+  walk(lesson.problem, function (b, parent, siblings, i) {
+    if (kindOf(b) === 'mb') need(siblings[i + 1] && kindOf(siblings[i + 1]) === 'pln', 'opening problem: a maths box must be followed by its plain-English line');
+  }, 'problem');
+
+  // Worked example -> how to think it through -> your turn -> common mistakes -> formula card.
+  var last = lesson.sections.length - 1;
+  var first = function (k) { return order.findIndex(function (o) { return o.kind === k; }); };
+  ['example', 'think', 'trap'].forEach(function (k) { need(counts[k] >= 1, 'a lesson needs at least one "' + k + '" box'); });
+  ['turn', 'mistakes', 'card-sheet'].forEach(function (k) {
+    need(counts[k] === 1, 'a lesson needs exactly one "' + k + '" box (found ' + (counts[k] || 0) + ')');
+    if (counts[k] === 1) need(order[first(k)].section === last, 'the "' + k + '" box belongs in the last section');
+  });
+  if (!out.length) {
+    need(first('example') < first('think'), 'a worked example must come before "How to think through it"');
+    var chain = ['think', 'turn', 'mistakes', 'card-sheet'];
+    var lastThink = order.map(function (o) { return o.kind; }).lastIndexOf('think');
+    need(lastThink < first('turn'), '"How to think through it" must come before "Your turn"');
+    for (var i = 2; i < chain.length; i++) need(first(chain[i - 1]) < first(chain[i]), '"' + chain[i - 1] + '" must come before "' + chain[i] + '"');
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// 3. A Term is defined before its word is used
+// ---------------------------------------------------------------------------
+
+// "Bet, call, fold." -> ['bet', 'call', 'fold'];  "Expected value (EV)" -> ['expected value', 'ev']
+function termWords(dfn) {
+  var words = [];
+  dfn.replace(/\(([^)]*)\)/g, function (m, inner) { words.push(inner); return ''; }).split(',').forEach(function (w) { words.push(w); });
+  return words.map(function (w) { return w.replace(/[.:;]/g, '').trim().replace(/^(the|an|a)\s+/i, '').toLowerCase(); }).filter(Boolean);
+}
+
+// The teaching text is everything from section 1 on, headings left out: a
+// heading may name what its section is about to define.
+function termProblems(html, waivers) {
+  var out = [];
+  var start = html.indexOf('<h2>'), end = html.indexOf('</main>');
+  if (start === -1) return out;
+  var text = html.slice(start, end)
+    .replace(/<h[23][^>]*>[\s\S]*?<\/h[23]>/g, ' ')
+    .replace(/<div class="box term">/g, '\u0001')
+    .replace(/<[^>]+>/g, function (tag) { return /^<dfn>$/.test(tag) ? '\u0002' : /^<\/dfn>$/.test(tag) ? '\u0003' : ' '; });
+  var re = /\u0001[^\u0001\u0002]*\u0002([^\u0003]*)\u0003/g, m;
+  var waived = {};
+  (waivers || []).forEach(function (w) { waived[w.word.toLowerCase()] = false; });
+  while ((m = re.exec(text))) {
+    var before = text.slice(0, m.index).replace(/[\u0001-\u0003]/g, ' ');
+    termWords(m[1]).forEach(function (word) {
+      var use = new RegExp('(^|[^A-Za-z])' + word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:s|es)?(?![A-Za-z])', 'i').exec(before);
+      if (!use) return;
+      if (word in waived) { waived[word] = true; return; }
+      out.push('"' + word + '" is used before its Term box: "…' + before.slice(Math.max(0, use.index - 40), use.index + word.length + 25).replace(/\s+/g, ' ').trim() + '…"');
+    });
+  }
+  Object.keys(waived).forEach(function (w) { if (!waived[w]) out.push('termWaivers lists "' + w + '", which is no longer used early: remove the waiver'); });
+  (waivers || []).forEach(function (w) { if (!w.why) out.push('the waiver for "' + w.word + '" must say why'); });
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// 4. Maths: nothing typed, everything worked out again
+// ---------------------------------------------------------------------------
+
+// A second, separate way to work the numbers out, so a fault in the builder's
+// own arithmetic or formatting cannot agree with itself.
+function recompute(lesson) {
+  var names = [], vals = [], formats = {};
+  Object.keys(lesson.inputs).forEach(function (k) { names.push(k); vals.push(lesson.inputs[k]); formats[k] = 'int'; });
+  Object.keys(lesson.results).forEach(function (k) {
+    var r = lesson.results[k];
+    assert.ok(/^[\w\s+\-*\/()<>.]+$/.test(r.is), 'formula for ' + k + ' uses only names, numbers and + - * / ( ) < >');
+    vals.push(Function.apply(null, names.concat('"use strict"; return (' + r.is + ');')).apply(null, vals));
+    names.push(k); formats[k] = r.as;
+  });
+  var values = {};
+  names.forEach(function (n, i) { values[n] = vals[i]; });
+  return { values: values, formats: formats };
+}
+var money = function (v, dp) { return '£' + (Math.round(Math.abs(v) * Math.pow(10, dp)) / Math.pow(10, dp)).toFixed(dp); };
+var SHOW = {
+  int: function (v) { assert.ok(Number.isInteger(Math.round(v * 1e6) / 1e6), 'int from a whole number'); return String(Math.round(v)); },
+  pct0: function (v) { return Math.round(v * 100) + '%'; },
+  pct1: function (v) { return (Math.round(v * 1000) / 10).toFixed(1) + '%'; },
+  dec3: function (v) { return (Math.round(v * 1000) / 1000).toFixed(3); },
+  gbp: function (v) { assert.ok(Number.isInteger(Math.round(v * 1e6) / 1e6), 'gbp from whole pounds'); return (v < 0 ? '−' : '') + money(v, 0); },
+  gbpRound: function (v) { return money(v, 0); },
+  gbpAbs: function (v) { return money(v, 2); },
+  gbpSigned: function (v) { return (v < 0 ? '−' : '+') + money(v, 2); },
+  callFold: function (v) { return v === true ? 'CALL' : 'FOLD'; },
+  cmp: function (v) { return v === true ? '&gt;' : '&lt;'; }
+};
+function show(text, nums) {
+  return text.replace(/\{\{\s*(\w+)\s*(?:\|\s*(\w+)\s*)?\}\}/g, function (m, name, fmt) {
+    assert.ok(name in nums.values, 'value ' + name + ' exists');
+    return SHOW[fmt || nums.formats[name]](nums.values[name]);
+  });
+}
+
+// A typed number in a maths box: any digit outside {{ }}, other than in the
+// line's label (the words before its first colon, e.g. "5s and 10s, not spades:").
+function typedNumber(line) {
+  var bare = line.replace(/\{\{[^}]*\}\}/g, '').replace(/<[^>]+>/g, '').replace(/&\w+;/g, '');
+  var colon = bare.indexOf(':');
+  return /\d/.test(colon === -1 ? bare : bare.slice(colon + 1));
+}
+
+function mathsProblems(lesson, html) {
+  var out = [], nums = recompute(lesson), boxes = 0;
+  allBlocks(lesson, function (b) {
+    if (kindOf(b) !== 'mb') return;
+    boxes++;
+    b.mb.forEach(function (line) { if (typedNumber(line)) out.push('a number is typed in a maths box (use {{name}}): ' + line.trim()); });
+    var expect = '<div class="mb">' + b.mb.map(function (l) { return show(l, nums).replace(/\[\[\w+\]\]/g, ''); }).join('\n') + '</div>';
+    if (html.indexOf(expect) === -1) out.push('a maths box on the page differs from the sum worked out again: ' + b.mb[0].trim());
+  });
+  var onPage = (html.match(/<div class="mb">/g) || []).length;
+  if (onPage !== boxes) out.push('the page has ' + onPage + ' maths boxes; the content file has ' + boxes);
+  // Results quoted outside the boxes (tables, prose) are worked out again too.
+  var plain = function (s) { return s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); };
+  var pageText = plain(html);
+  JSON.stringify(lesson, function (k, v) {
+    if (typeof v === 'string' && /\{\{/.test(v)) {
+      var want = plain(show(v, nums).replace(/\[\[(\w+)\]\]/g, function (m, code) { return builder.card(code, false); }));
+      if (pageText.indexOf(want) === -1) out.push('text on the page differs from the sum worked out again: ' + v.slice(0, 70));
+    }
+    return v;
+  });
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// 5. Shared styles only
+// ---------------------------------------------------------------------------
+
+function styleProblems(html, partials) {
+  var out = [];
+  var own = partialsGen.outsideBlocks(html, partials);
+  if (/<style\b/i.test(own)) out.push('the page has a <style> block of its own');
+  if (/\sstyle\s*=/i.test(own.replace(/<script[\s\S]*?<\/script>/g, ''))) out.push('the page has a style attribute of its own');
+  if (/--[\w-]+\s*:/.test(own)) out.push('the page defines a CSS variable of its own');
+  if (/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i.test(own.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '').replace(/&#\d+;/g, ''))) out.push('the page sets a colour of its own');
+  var sheets = (html.match(/<link rel="stylesheet" href="[^"]*">/g) || []).map(function (l) { return /href="([^"]*)"/.exec(l)[1]; });
+  if (JSON.stringify(sheets) !== JSON.stringify(SHARED_SHEETS)) out.push('the page must link exactly the shared stylesheets ' + SHARED_SHEETS.join(', ') + '; it links ' + sheets.join(', '));
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// 6. Partials, notices and the head
+// ---------------------------------------------------------------------------
+
+function pageProblems(html, entry, partials, sitemap) {
+  var out = [];
+  var count = function (s) { return html.split(s).length - 1; };
+  partialsGen.REQUIRED.forEach(function (name) {
+    if (count(partialsGen.open(name)) !== 1) out.push('needs exactly one ' + partialsGen.open(name) + ' block');
+  });
+  var coursePage = 'academy/' + entry.course + '/index.html';
+  Object.keys(partialsGen.PAGE_PARTIALS).forEach(function (name) {
+    var courseHas = partialsGen.PAGE_PARTIALS[name].indexOf(coursePage) !== -1;
+    var listed = partialsGen.PAGE_PARTIALS[name].indexOf(entry.page) !== -1;
+    if (courseHas !== listed) out.push('the ' + name + ' list does not treat the lesson as it treats its course page');
+    var body = partials[name] || '';
+    if (courseHas && (count(partialsGen.open(name)) !== 1 || html.indexOf(body) === -1)) out.push('the lesson must carry the ' + name + ' its course page carries');
+    if (!courseHas && count(partialsGen.open(name)) !== 0) out.push('the lesson carries a ' + name + ' its course page does not');
+  });
+  partialsGen.lint(html, partials, entry.page).forEach(function (p) { out.push(p); });
+
+  var url = 'https://mathswins.co.uk' + entry.url;
+  var title = (/<title>([^<]*)<\/title>/.exec(html) || [])[1] || '';
+  var desc = (/<meta name="description" content="([^"]*)">/.exec(html) || [])[1] || '';
+  if (!/ \| MathsWins$/.test(title) || title.length >= 60) out.push('title must end "| MathsWins" and be under 60 characters: "' + title + '"');
+  if (!desc || desc.length >= 155) out.push('meta description must be present and under 155 characters');
+  ['<link rel="canonical" href="' + url + '">', '<meta property="og:url" content="' + url + '">', '<meta property="og:title"', '<meta property="og:description"', '<meta property="og:image"', '<meta name="twitter:card"']
+    .forEach(function (tag) { if (count(tag) !== 1) out.push('head needs exactly one ' + tag); });
+  if (/<meta[^>]*name="robots"[^>]*noindex/i.test(html)) out.push('a lesson page must be indexable');
+  if (sitemap.indexOf('<loc>' + url + '</loc>') === -1) out.push('the lesson is not in sitemap.xml');
+  var ld = /<script type="application\/ld\+json">\n([^\n]*)\n<\/script>/.exec(html);
+  try {
+    var data = JSON.parse(ld[1]);
+    if (data.url !== url) out.push('JSON-LD url is not the page');
+    if (data.isAccessibleForFree !== (entry.module === 1)) out.push('JSON-LD isAccessibleForFree must be true only for Module 1');
+    if (entry.module !== 1 && !(data.hasPart && data.hasPart.cssSelector === '.paid' && count('<div class="paid">') > 0)) out.push('JSON-LD must mark the paid part of the page (.paid)');
+  } catch (e) { out.push('JSON-LD missing or not valid JSON'); }
+  if (/<a\b[^>]*href="#?"/.test(html)) out.push('an empty link');
+  if (count('<a href="/academy/' + entry.course + '/">') < 1) out.push('no link back to the course page');
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// The checks must catch what they are for
+// ---------------------------------------------------------------------------
+
+assert.deepStrictEqual(termWords('Bet, call, fold.'), ['bet', 'call', 'fold']);
+assert.deepStrictEqual(termWords('Expected value (EV)'), ['ev', 'expected value']);
+assert.deepStrictEqual(termWords('The pot'), ['pot']);
+var T = function (body) { return '<main><h2><span class="num">1</span>Outs first</h2>' + body + '</main>'; };
+var TERM = function (w) { return '<div class="box term"><span class="tag">Term</span><p><dfn>' + w + '</dfn>: meaning.</p></div>'; };
+assert.strictEqual(termProblems(T('<p>Count your outs.</p>' + TERM('An out')), []).length, 1, 'a word used before its Term box is caught');
+assert.strictEqual(termProblems(T(TERM('An out') + '<p>Count your outs.</p>'), []).length, 0, 'a word used after its Term box is fine');
+assert.strictEqual(termProblems(T('<p>Without doubt.</p>' + TERM('An out')), []).length, 0, 'a longer word that contains the term is not a use');
+assert.strictEqual(termProblems(T('<p>Count your outs.</p>' + TERM('An out')), [{ word: 'out', why: 'x' }]).length, 0, 'a waiver covers its word');
+assert.strictEqual(termProblems(T(TERM('An out')), [{ word: 'out', why: 'x' }]).length, 1, 'a waiver that is no longer needed is reported');
+assert.strictEqual(typedNumber('Hearts still to come:   {{suit}} − {{seen}} = <span class="hl">{{outs}} outs</span>'), false);
+assert.strictEqual(typedNumber('Hearts still to come:   13 − {{seen}} = {{outs}}'), true, 'a typed input is caught');
+assert.strictEqual(typedNumber('  = {{bet|gbp}} ÷ {{finalPot}} = 25.0%'), true, 'a typed result is caught');
+assert.strictEqual(typedNumber('5s and 10s, not spades:   {{offSuit}} + {{offSuit}} = {{sideOuts}}'), false, 'digits in a label are words, not numbers');
+assert.strictEqual(typedNumber('Decide:      your % &gt; break-even → call'), false);
+
+// ---------------------------------------------------------------------------
+// Every lesson
+// ---------------------------------------------------------------------------
+
+var lessons = index.list();
+assert.ok(lessons.length > 0, 'no lessons found: the scan is broken');
+var partials = partialsGen.loadPartials();
+var ctx = builder.context();
+var sitemap = read('sitemap.xml');
+var failures = [];
+var boxesSeen = {};
+
+lessons.forEach(function (entry) {
+  var lesson = builder.load(entry);
+  var fail = function (p) { failures.push(entry.page + ': ' + p); };
+  assert.ok(fs.existsSync(path.join(ROOT, entry.page)), entry.page + ' has not been built: run node scripts/build.js');
+  var html = read(entry.page);
+  if (builder.render(lesson, entry, ctx) !== html) fail('differs from what scripts/build-lessons.js makes: run node scripts/build.js');
+
+  structureProblems(lesson, html).forEach(fail);
+  termProblems(html, lesson.termWaivers).forEach(fail);
+  mathsProblems(lesson, html).forEach(fail);
+  styleProblems(html, partials).forEach(fail);
+  pageProblems(html, entry, partials, sitemap).forEach(fail);
+  (html.match(/<div class="box ([\w-]+)">/g) || []).forEach(function (b) { boxesSeen[/box ([\w-]+)/.exec(b)[1]] = true; });
+
+  // The checks bite on this very page.
+  var broken = function (from, to) { assert.ok(html.indexOf(from) !== -1, 'fixture text present: ' + from); return html.replace(from, to); };
+  assert.ok(styleProblems(broken('<main class="lesson', '<main style="color:#fff" class="lesson'), partials).length >= 2, 'an inline colour is caught');
+  assert.ok(styleProblems(broken('</head>', '<style>.lesson{--accent:red}</style></head>'), partials).length >= 2, 'a page-level variable is caught');
+  assert.ok(pageProblems(broken(partialsGen.open('cookie-banner'), '<!-- gone -->'), entry, partials, sitemap).length >= 1, 'a missing partial is caught');
+  var firstMb = /<div class="mb">[\s\S]*?<\/div>/.exec(html);
+  if (firstMb) assert.ok(mathsProblems(lesson, html.replace(firstMb[0], firstMb[0].replace(/\d(?=\D*<\/div>$)/, function (d) { return String((Number(d) + 1) % 10); }))).length >= 1, 'a changed digit in a maths box is caught');
+  var shuffled = JSON.parse(JSON.stringify(lesson));
+  shuffled.sections[0].body.pop();
+  assert.ok(structureProblems(shuffled, html).length >= 1, 'a section without its recap is caught');
+});
+
+// ---------------------------------------------------------------------------
+// The shared layer
+// ---------------------------------------------------------------------------
+
+var lessonCss = read('assets/lesson.css').replace(/\/\*[\s\S]*?\*\//g, '');
+var cardsCss = read('assets/cards.css').replace(/\/\*[\s\S]*?\*\//g, '');
+BOX_KINDS.concat(Object.keys(boxesSeen)).forEach(function (kind) {
+  if (!new RegExp('\\.lesson \\.' + kind + '[\\s{.>:,]').test(lessonCss)) failures.push('assets/lesson.css has no rule for the "' + kind + '" box');
+});
+var wonder = (/--c-wonder:\s*(#[0-9a-f]{6})/i.exec(lessonCss) || [])[1];
+if (!wonder) failures.push('assets/lesson.css must give "You might be wondering" its own colour, --c-wonder');
+(lessonCss.match(/--c-[\w]+:\s*#[0-9a-f]{6}/gi) || []).forEach(function (decl) {
+  if (!/^--c-wonder:/.test(decl) && wonder && decl.split(':')[1].trim().toLowerCase() === wonder.toLowerCase()) failures.push('--c-wonder must differ from ' + decl.split(':')[0]);
+});
+if (!/\.lesson \.wonder\{[^}]*var\(--c-wonder\)/.test(lessonCss)) failures.push('the .wonder box must use --c-wonder');
+Object.keys(SUIT_CANON).forEach(function (v) {
+  var got = (new RegExp(v + ':\\s*(#[0-9a-f]{6})', 'i').exec(cardsCss) || [])[1];
+  if ((got || '').toLowerCase() !== SUIT_CANON[v]) failures.push('assets/cards.css ' + v + ' is ' + got + '; the four-colour deck fixes it at ' + SUIT_CANON[v]);
+});
+if (/--suit-|--card-/.test(lessonCss)) failures.push('assets/lesson.css must not define card or suit variables: they belong to cards.css');
+
+// The pilot has gone: nothing links to /lab/, and no page lives there.
+partialsGen.listPages().forEach(function (file) {
+  if (/^lab\//.test(file)) failures.push(file + ': the /lab/ pilot should have been deleted');
+  if (/["'(]\/lab\//.test(read(file))) failures.push(file + ': links to /lab/');
+});
+if (/\/lab\//.test(sitemap)) failures.push('sitemap.xml lists /lab/');
+
+if (failures.length) {
+  console.error('Lessons: built from content files to the lesson standard (.claude/rules/lesson-standard.md).\n  ' + failures.join('\n  '));
+  process.exit(1);
+}
+console.log('lessons: ' + lessons.length + ' lesson page(s) match their content, the standard\'s order, Term-before-use, recomputed maths, shared styles and partials');
