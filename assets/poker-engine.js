@@ -23,11 +23,13 @@
   }
   function cardName(c) { return RANKS[c >> 2] + SUITS[c & 3]; }
 
-  // "Ah Kd", "AhKd" or "A♥ K♦" -> { cards: [50, 47], bad: [], repeated: [] }.
+  // "Ah Kd", "AhKd", "A h K d" or "A♥ K♦" -> { cards: [50, 47], bad: [], repeated: [] }.
+  // Spaces and commas are ignored and the rest is read two characters at a
+  // time, so nothing typed is skipped: a stray character is reported as bad.
   function cards(text) {
     var out = { cards: [], bad: [], repeated: [] };
-    var tokens = String(text).replace(/10/g, 'T').match(/[^\s,]{2}/g) || [];
-    if (String(text).replace(/[\s,]/g, '').length % 2) out.bad.push(String(text).trim());
+    var t = String(text).replace(/\uFE0F/g, '').replace(/10/g, 'T').replace(/[\s,]+/g, '');
+    var tokens = t.match(/[\s\S]{1,2}/g) || [];
     tokens.forEach(function (tok) {
       var c = card(tok);
       if (c < 0) out.bad.push(tok);
@@ -190,13 +192,20 @@
   // Short stacks: small blind against big blind, no antes, chips only
   // ---------------------------------------------------------------------------
   // All amounts in chips; stack is the smaller of the two stacks before the blinds.
+  // `shown` is the same working in whole chips, each step from the one shown
+  // before it, so a learner adding up the lines on screen gets the total shown.
   function shove(o) {
     var called = o.equity * (o.stack + o.stack) - o.stack;
     var ev = o.foldRate * o.bb + (1 - o.foldRate) * called;
     var fold = -o.sb;
-    // The fold rate at which shoving and folding are worth the same.
-    var breakEven = (-o.sb - called) / (o.bb - called);
-    return { called: called, ev: ev, fold: fold, breakEven: breakEven, better: ev > fold };
+    // The fold rate at which shoving and folding are worth the same. If being
+    // called is worth at least as much as folding, any fold rate will do (0).
+    var breakEven = called >= fold ? 0 : (fold - called) / (o.bb - called);
+    var c = Math.round(called), fp = Math.round(o.foldRate * o.bb), cp = Math.round((1 - o.foldRate) * c);
+    return {
+      called: called, ev: ev, fold: fold, breakEven: breakEven, better: ev > fold,
+      shown: { called: c, foldPart: fp, callPart: cp, ev: fp + cp, better: fp + cp > fold }
+    };
   }
   function callShove(o) {
     var toCall = o.stack - o.bb, pot = o.stack + o.stack;
@@ -235,6 +244,18 @@
     return value.slice(0, n);
   }
 
+  // Rounds each share to a whole `unit` (1 for pounds, 0.01 for pence) so that
+  // the rounded shares still add up to `total`: the largest remainders get the
+  // spare units. This is how a deal is paid out.
+  function roundToTotal(values, total, unit) {
+    var units = Math.round(total / unit), exact = values.map(function (v) { return v / unit; });
+    var floors = exact.map(Math.floor), spare = units - floors.reduce(function (a, b) { return a + b; }, 0);
+    exact.map(function (v, i) { return { i: i, rem: v - floors[i] }; })
+      .sort(function (a, b) { return b.rem - a.rem || a.i - b.i; })
+      .slice(0, Math.max(0, spare)).forEach(function (x) { floors[x.i]++; });
+    return floors.map(function (f) { return Math.round(f * unit * 100) / 100; });
+  }
+
   var api = {
     RANKS: RANKS, SUITS: SUITS, CATEGORIES: CATEGORIES,
     card: card, cardName: cardName, cards: cards,
@@ -242,7 +263,7 @@
     range: range, kindName: kindName, combosOfKind: combosOfKind, combos: combos,
     generator: generator, equity: equity,
     shove: shove, callShove: callShove,
-    chipChop: chipChop, floorChop: floorChop, icm: icm
+    chipChop: chipChop, floorChop: floorChop, icm: icm, roundToTotal: roundToTotal
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwPoker = api;

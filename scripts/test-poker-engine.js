@@ -38,6 +38,10 @@ check(P.evaluate(hand('AsAhAdKsKh2c2d')) === P.evaluate(hand('AsAhAdKsKh')), 'a 
 check(P.cards('A♥ 10♦').cards.join() === hand('Ah Td').join(), 'suit symbols and "10"');
 check(P.cards('Ah Ah').repeated.length === 1, 'a repeated card is reported');
 check(P.cards('Ax Kd').bad.length === 1, 'a bad card is reported');
+check(P.cards('A h K h').cards.join() === hand('AhKh').join(), 'spaces inside a card are ignored');
+check(P.cards('Ah,Kh').cards.join() === hand('AhKh').join(), 'commas between cards');
+check(P.cards('Ah K').bad.join() === 'K', 'a card with no suit is reported');
+check(P.cards('A\u2665\uFE0F K\u2666').cards.join() === hand('AhKd').join(), 'emoji-style suit symbols');
 
 // 2. Ranges and card removal.
 function count(text, dead) { var r = P.range(text); assert.deepStrictEqual(r.bad, [], 'bad range ' + text); return P.combos(r.kinds, dead ? hand(dead) : []).length; }
@@ -105,6 +109,9 @@ for (var trial = 0; trial < 40; trial++) {
   got.forEach(function (v, k) { near(v, want[k], 1e-6, 'ICM trial ' + trial + ' player ' + k); });
   [got, P.chipChop(stacks, prizes), P.floorChop(stacks, prizes)].forEach(function (deal, k) {
     near(deal.reduce(function (x, y) { return x + y; }, 0), 10000, 1e-6, 'deal ' + k + ' of trial ' + trial + ' adds up to the pool');
+    var whole = P.roundToTotal(deal, 10000, 1);
+    check(whole.reduce(function (x, y) { return x + y; }, 0) === 10000, 'rounded deal ' + k + ' of trial ' + trial + ' still adds up to the pool');
+    whole.forEach(function (v, j) { check(v === Math.round(v) && Math.abs(v - deal[j]) < 1, 'rounded share within £1, trial ' + trial); });
   });
 }
 var m13 = [150000, 100000, 50000], m13p = [5000, 3000, 2000];
@@ -114,6 +121,8 @@ near(P.icm(m13, m13p)[2], 2750, 1e-6, 'Module 13: C by ICM');
 near(P.chipChop(m13, m13p)[2], 10000 / 6, 1e-6, 'Module 13: C by chip chop');
 near(P.floorChop(m13, m13p)[2], 2000 + 4000 / 6, 1e-6, 'Module 13: C with third paid first');
 near(P.icm([200000, 200000, 200000], m13p)[0], 10000 / 3, 1e-6, 'equal stacks share equally');
+check(P.roundToTotal(P.chipChop(m13, m13p), 10000, 1).join() === '5000,3333,1667', 'Module 13 chip chop in whole pounds: ' + P.roundToTotal(P.chipChop(m13, m13p), 10000, 1));
+check(P.roundToTotal([3.335, 3.335, 3.33], 10, 0.01).reduce(function (x, y) { return x + y; }, 0).toFixed(2) === '10.00', 'pence rounding adds up');
 
 // 6. Short stacks: Module 12's figures.
 var fold = 921 / 1225;
@@ -122,6 +131,19 @@ check(Math.round(s76.ev) === 221 && s76.better, 'Module 12: shoving 7-6 suited i
 check(Math.round(s76.breakEven * 1000) === 522, 'Module 12: break-even fold rate 52.2%: ' + s76.breakEven);
 var s72 = P.shove({ stack: 10000, sb: 500, bb: 1000, foldRate: fold, equity: 0.283 });
 check(Math.round(s72.ev) === -325 && s72.better, 'Module 12: shoving 7-2 is worth -325 and beats folding: ' + s72.ev);
+// A hand that wins more when called than when they fold: any fold rate will do.
+var aa = P.shove({ stack: 10000, sb: 500, bb: 1000, foldRate: fold, equity: 0.85 });
+check(aa.breakEven === 0 && aa.better, 'aces shove at any fold rate: ' + aa.breakEven);
+// The working shown in whole chips adds up, over many inputs.
+var r2 = P.generator(11), sweepBad = 0;
+for (var t2 = 0; t2 < 2000; t2++) {
+  var o = { stack: 1000 + Math.floor(r2() * 50000), sb: 100 + Math.floor(r2() * 400), foldRate: r2(), equity: Math.round(r2() * 1000) / 1000 };
+  o.bb = o.sb * 2;
+  var sh = P.shove(o).shown;
+  if (sh.called !== Math.round(o.equity * 2 * o.stack - o.stack) || sh.foldPart !== Math.round(o.foldRate * o.bb) ||
+      sh.callPart !== Math.round((1 - o.foldRate) * sh.called) || sh.ev !== sh.foldPart + sh.callPart || Math.abs(sh.ev - P.shove(o).ev) > 1.5) sweepBad++;
+}
+check(sweepBad === 0, 'the shown shove working adds up in every case: ' + sweepBad + ' failed');
 var k4 = P.callShove({ stack: 10000, bb: 1000, equity: 0.524 });
 check(k4.need === 0.45 && Math.round(k4.ev) === 1480 && k4.better, 'Module 12: K-4 calls for +1,480');
 
