@@ -317,10 +317,10 @@
     return {
       count: function () { return Number(count.value); },
       read: function () {
-        var s = stacks.map(function (i) { return number(i.value); });
-        var p = prizes.map(function (i) { return i.value.trim() === '' ? 0 : number(i.value); });
-        if (s.some(function (x) { return !(x > 0); })) return { error: 'Each player\'s chips must be a number above 0, such as 150,000.' };
-        if (p.some(function (x) { return !(x >= 0); })) return { error: 'Each prize must be a number, such as 5,000, or left empty.' };
+        var s = stacks.map(function (i) { return number(i.value, 1e9); });
+        var p = prizes.map(function (i) { return i.value.trim() === '' ? 0 : number(i.value, 1e9); });
+        if (s.some(function (x) { return !(x > 0); })) return { error: 'Each player\'s chips must be a number above 0 and no more than 1,000,000,000, such as 150,000.' };
+        if (p.some(function (x) { return !(x >= 0); })) return { error: 'Each prize must be a number of no more than 1,000,000,000, such as 5,000, or left empty.' };
         if (p.some(function (x, i) { return i && x > p[i - 1]; })) return { error: 'Each prize must be no bigger than the one for the place above it.' };
         if (!p[0]) return { error: 'Type at least the prize for 1st place.' };
         return { stacks: s, prizes: p };
@@ -669,13 +669,15 @@
       // The average is exact: a win rate to two places times hundreds of hands to two places.
       var average = Math.round(w * 100) * n / 10000, averageText = P.decimals(average, 4).replace(/\.?0+$/, '');
       var swingPlaces = Math.abs(r.swing) >= 100 ? 0 : 1;
-      var swingShown = P.shownSoThat(r.swing, swingPlaces, function (x) { return P.decimals(Number(averageText) / x, ratioPlaces) === ratioShown; });
-      var avgOut = signedText(averageText), swingOut = groupedText(swingShown), ratioOut = groupedText(ratioShown);
       var bbs = function (x) { return withSign(x, swingPlaces); };
+      var swingShown = P.shownSoThat(r.swing, swingPlaces, function (x) {
+        return P.decimals(Number(averageText) / x, ratioPlaces) === ratioShown && bbs(average - P.Z95 * x) === bbs(r.low) && bbs(average + P.Z95 * x) === bbs(r.high);
+      });
+      var avgOut = signedText(averageText), swingOut = groupedText(swingShown), ratioOut = groupedText(ratioShown);
       var nodes = [mathsBox(sumLines('Hundreds of hands (H):', grouped(n) + ' ÷ 100', tidy(r.hundreds, 2))
         .concat(['Average:  win rate × H', '  = ' + avgOut + ' big blinds', 'Swing:  SD × square root of H', '  = ' + swingOut + ' big blinds'])
         .concat(sumLines('Average ÷ swing:', avgOut.replace('+', '') + ' ÷ ' + swingOut, ratioOut))
-        .concat(['Chance of a loss, from the normal', '  curve at that figure = ' + lossText, '95 results in 100 fall between', '  ' + bbs(r.low) + ' and ' + bbs(r.high)]))];
+        .concat(['Chance of a loss, from the normal', '  curve at that figure = ' + lossText, '95 results in 100 fall within 1.96', '  swings of the average:', '  ' + bbs(r.low) + ' to ' + bbs(r.high)]))];
       var text = 'After ' + grouped(n) + ' hand' + (n === 1 ? '' : 's') + ' a player whose true win rate is ' + withSign(w, w === Math.round(w) ? 0 : 2) + ' is on average ' + avgOut + ' big blinds, give or take ' + swingOut + '. They have lost money ' + lossText + ' of the time.';
       if (hasSeen) {
         var margin = P.winRateMargin(s, n), low = withSign(o - margin, 1), high = withSign(o + margin, 1);
@@ -708,10 +710,10 @@
     ui.appendChild(form); ui.appendChild(out);
 
     function run() {
-      var b = signedAmount(best.value), w = signedAmount(worst.value), s = amount(String(share.value).replace('%', '')), n = number(hands.value), bb = amount(blind.value);
-      if (isNaN(b) || isNaN(w)) return show(out, [problem('Each win rate must be a number with no more than two decimal places, such as 8 or −15.')]);
+      var b = signedAmount(best.value, 1e5), w = signedAmount(worst.value, 1e5), s = amount(String(share.value).replace('%', '')), n = number(hands.value, 1e9), bb = amount(blind.value, 1e6);
+      if (isNaN(b) || isNaN(w)) return show(out, [problem('Each win rate must be a number between −100,000 and 100,000 with no more than two decimal places, such as 8 or −15.')]);
       if (!(s >= 0 && s <= 100)) return show(out, [problem('Hands played on tilt must be a percentage from 0 to 100, with no more than two decimal places.')]);
-      if (!(n >= 1 && n === Math.round(n)) || !(bb > 0)) return show(out, [problem('Hands in a year must be a whole number of at least 1, and the big blind an amount above 0.')]);
+      if (!(n >= 1 && n === Math.round(n)) || !(bb > 0)) return show(out, [problem('Hands in a year must be a whole number from 1 to 1,000,000,000, and the big blind an amount above 0 and no more than 1,000,000.')]);
       if (!(w < b)) return show(out, [plain('The win rate on tilt is not below the win rate at your best, so on these figures tilt costs nothing. Check the two win rates.')]);
       var real = P.mixedRate(b, w, s / 100), cost = b - real, yearBb = cost * n / 100, year = pounds(yearBb * bb);
       // Each figure is shown with enough decimal places that the next line follows from it as shown:
@@ -755,8 +757,8 @@
       go.disabled = false;
       var h = readCards(mine.value, 2, 'your cards');
       if (h.error) return show(out, [problem(h.error)]);
-      var st = amount(stack.value);
-      if (!(st > 1)) return show(out, [problem('Each stack must be more than 1 big blind, with no more than two decimal places.')]);
+      var st = amount(stack.value, 1e6);
+      if (!(st > 1)) return show(out, [problem('Each stack must be more than 1 big blind and no more than 1,000,000, with no more than two decimal places.')]);
       var r = readRange(range.value, 'the hands they shove');
       if (r.error) return show(out, [problem(r.error)]);
       var opp = P.combos(r.kinds, h.cards);
