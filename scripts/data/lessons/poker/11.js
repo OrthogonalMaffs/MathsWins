@@ -15,7 +15,8 @@ var inputs = {
   boardK: 1, boardSeven: 1,
   // Blockers and board: you hold A♥ K♥ on Q♠ J♦ 3♣
   heldAce: 1, heldKing: 1,
-  // River: you hold A♥ K♥; board K♠ 7♥ 7♦ 2♣ 9♠
+  // River: you hold A♥ K♥; board K♠ 7♠ 7♦ 2♣ 9♥ (two spades on the flop, so
+  // the spade bluffs are flush draws that missed)
   rvKingsGone: 2, rvSevensGone: 2, rvNinesGone: 1, rvTwosGone: 1,
   bluffQJ: 1, bluffJT: 1, bluffT8: 1, bluffAQ: 1, bluffAJ: 1, bluffAT: 1,
   potBet: 100, pot: 100,
@@ -89,7 +90,7 @@ module.exports = {
 
   hands: {
     board1: { hole: [], board: ['Ks', '7d', '2c'] },
-    river: { hole: ['Ah', 'Kh'], board: ['Ks', '7h', '7d', '2c', '9s'] }
+    river: { hole: ['Ah', 'Kh'], board: ['Ks', '7s', '7d', '2c', '9h'] }
   },
 
   problem: [

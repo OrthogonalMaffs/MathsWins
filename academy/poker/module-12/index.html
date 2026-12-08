@@ -97,7 +97,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <div class="row"><span class="pc-label">The board</span></div>
 </div>
 <p>You hold seven-six suited. The big blind will call an all-in with any pair, any ace, or king-ten or better, and fold everything else.</p>
-<p>Move all-in, or fold? You can't raise small and see a flop with ten big blinds: one raise commits half your stack. (It's worked out in section 2.)</p></div>
+<p>Move all-in, or fold? You can't raise small and see a flop with ten big blinds: a raise to two and a half big blinds puts a quarter of your stack in, and it's lost if they shove and you fold. So this lesson prices the two clean choices. (It's worked out in section 2.)</p></div>
 
 <div class="box one"><span class="tag">The one-sentence version</span>
 <p>An all-in wins the blinds every time they fold, and your share of the pot when they call; add the two and compare with folding.</p></div>
@@ -141,13 +141,13 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <p><dfn>A shove</dfn>: moving all-in before the flop.</p></div>
 <div class="box term"><span class="tag">Term</span>
 <p><dfn>Fold equity</dfn>: the chips you win because the other player folds, without needing a showdown.</p></div>
-<p>In the small blind with 10 big blinds, folding costs you the 500 you've posted. A shove puts 10,000 at risk to win the 1,500 in the middle.</p>
+<p>In the small blind with 10 big blinds, folding costs you the 500 you've posted. A shove puts 10,000 at risk. If the big blind folds, you take the 1,500 in the middle, but 500 of it was yours: you are 1,000 up on the hand.</p>
 <div class="mb">Dead money: 500 + 1,000 = 1,500
 Fold:  −500</div>
 <p class="pln">If you fold you're 500 chips down on the hand. Any shove that loses less than that on average is the better play.</p>
 <div class="box recap"><span class="tag">Recap</span>
-<ol><li>With about ten big blinds, the choices are shove or fold.</li>
-<li>Folding the small blind costs 500 chips.</li>
+<ol><li>With about ten big blinds, shove or fold is the usual choice.</li>
+<li>Folding the small blind costs 500 chips; a shove they fold to wins 1,000.</li>
 <li>A shove wins without a fight whenever they fold.</li></ol></div>
 
 <h2><span class="num">2</span>The value of a shove</h2>
@@ -178,7 +178,7 @@ Shove:  +752 + (−531)
 <div class="box think"><span class="tag">How to think through it</span>
 <p>"How often do they fold? What do I make when they fold, and what do I make when they call? Weight each by how often it happens, and compare with folding."</p></div>
 <div class="box recap"><span class="tag">Recap</span>
-<ol><li>Shove = fold rate × blinds won + call rate × (equity × pot − stack).</li>
+<ol><li>Shove = fold rate × big blind + call rate × (equity × pot − stack).</li>
 <li>Count the calling range with your own cards taken out.</li>
 <li>Seven-six suited against this range: +221 against −500 for folding.</li></ol></div>
 
@@ -242,7 +242,7 @@ K4 call:  52.4% × 20,000
 <div class="box card-sheet"><span class="tag">Formula card: keep this</span>
 <div class="mb">Fold rate = folds ÷ all combos
 Called = equity × pot − stack
-Shove = fold rate × blinds
+Shove = fold rate × big blind
   + call rate × called
 Shove beats fold: > −small blind
 Call need = to call ÷ final pot</div></div>
@@ -293,7 +293,7 @@ Call need = to call ÷ final pot</div></div>
 <p class="pq-q"><strong>6.</strong> What is the shove with seven-six suited worth, in chips, against that calling range?</p>
 <details><summary>Show the answer</summary>
 <p class="pq-answer"><strong>+221</strong></p>
-<p>75.2% × +1,000 + 24.8% × −2,140 = +221.</p>
+<p>921 ÷ 1,225 × +1,000 + 304 ÷ 1,225 × (−2,140) = +752 + (−531) = +221.</p>
 </details>
 </div>
 <div class="box pq" data-options="[&quot;Shove&quot;,&quot;Fold&quot;]" data-answer="Shove">
@@ -307,7 +307,7 @@ Call need = to call ÷ final pot</div></div>
 <p class="pq-q"><strong>8.</strong> What is the shove with seven-deuce worth, in chips, against the same range?</p>
 <details><summary>Show the answer</summary>
 <p class="pq-answer"><strong>−325</strong></p>
-<p>75.2% × +1,000 + 24.8% × −4,340 = −325.</p>
+<p>921 ÷ 1,225 × +1,000 + 304 ÷ 1,225 × (−4,340) = +752 + (−1,077) = −325.</p>
 </details>
 </div>
 <div class="box pq" data-options="[&quot;Shove&quot;,&quot;Fold&quot;]" data-answer="Shove">

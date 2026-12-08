@@ -94,7 +94,7 @@ module.exports = {
     'A tournament, blinds {{sb|count}} and {{bb|count}}, no antes. Everyone folds to you in the small blind. You and the big blind each have {{stack|count}} chips: {{bbs}} big blinds.',
     { felt: { hand: 'shove' } },
     'You hold seven-six suited. The big blind will call an all-in with any pair, any ace, or king-ten or better, and fold everything else.',
-    'Move all-in, or fold? You can\'t raise small and see a flop with ten big blinds: one raise commits half your stack. (It\'s worked out in section 2.)'
+    'Move all-in, or fold? You can\'t raise small and see a flop with ten big blinds: a raise to two and a half big blinds puts a quarter of your stack in, and it\'s lost if they shove and you fold. So this lesson prices the two clean choices. (It\'s worked out in section 2.)'
   ],
   one: 'An all-in wins the blinds every time they fold, and your share of the pot when they call; add the two and compare with folding.',
   outcomes: [
@@ -111,15 +111,15 @@ module.exports = {
       body: [
         { term: '<dfn>A shove</dfn>: moving all-in before the flop.' },
         { term: '<dfn>Fold equity</dfn>: the chips you win because the other player folds, without needing a showdown.' },
-        'In the small blind with {{bbs}} big blinds, folding costs you the {{sb|count}} you\'ve posted. A shove puts {{stack|count}} at risk to win the {{dead|count}} in the middle.',
+        'In the small blind with {{bbs}} big blinds, folding costs you the {{sb|count}} you\'ve posted. A shove puts {{stack|count}} at risk. If the big blind folds, you take the {{dead|count}} in the middle, but {{sb|count}} of it was yours: you are {{bb|count}} up on the hand.',
         { mb: [
           'Dead money: {{sb|count}} + {{bb|count}} = {{dead|count}}',
           'Fold:  {{foldEv}}'
         ] },
         { pln: 'If you fold you\'re {{sb|count}} chips down on the hand. Any shove that loses less than that on average is the better play.' },
         { recap: [
-          'With about ten big blinds, the choices are shove or fold.',
-          'Folding the small blind costs {{sb|count}} chips.',
+          'With about ten big blinds, shove or fold is the usual choice.',
+          'Folding the small blind costs {{sb|count}} chips; a shove they fold to wins {{bb|count}}.',
           'A shove wins without a fight whenever they fold.'
         ] }
       ]
@@ -156,7 +156,7 @@ module.exports = {
           '"How often do they fold? What do I make when they fold, and what do I make when they call? Weight each by how often it happens, and compare with folding."'
         ] },
         { recap: [
-          'Shove = fold rate × blinds won + call rate × (equity × pot − stack).',
+          'Shove = fold rate × big blind + call rate × (equity × pot − stack).',
           'Count the calling range with your own cards taken out.',
           'Seven-six suited against this range: {{shoveEv}} against {{foldEv}} for folding.'
         ] }
@@ -248,7 +248,7 @@ module.exports = {
           { mb: [
             'Fold rate = folds ÷ all combos',
             'Called = equity × pot − stack',
-            'Shove = fold rate × blinds',
+            'Shove = fold rate × big blind',
             '  + call rate × called',
             'Shove beats fold: > −small blind',
             'Call need = to call ÷ final pot'
@@ -269,9 +269,9 @@ module.exports = {
     { q: 'You hold seven-six suited. How many combinations of any ace can the big blind hold (ace-ace aside)?', answer: 'acesC', explain: '{{aceRanks}} ranks × {{offWays}}, minus four each for ace-seven and ace-six: {{acesC}}.' },
     { q: 'Against the calling range 22+, any ace, KT+, what share of the time does the big blind fold when you hold seven-six suited?', answer: 'foldP', explain: '{{folders}} of {{deals|count}} = {{foldP}}.' },
     { q: 'Called, seven-six suited wins {{eq76|pct1}} of a {{potAll|count}} pot, having put in {{stack|count}}. What is being called worth, in chips?', answer: 'calledEv', explain: '{{eq76|pct1}} × {{potAll|count}} − {{stack|count}} = {{calledEv}}.' },
-    { q: 'What is the shove with seven-six suited worth, in chips, against that calling range?', answer: 'shoveEv', explain: '{{foldP}} × {{stealEv}} + {{callP}} × {{calledEv}} = {{shoveEv}}.' },
+    { q: 'What is the shove with seven-six suited worth, in chips, against that calling range?', answer: 'shoveEv', explain: '{{folders}} ÷ {{deals|count}} × {{stealEv}} + {{callers}} ÷ {{deals|count}} × ({{calledEv}}) = {{foldPart}} + ({{callPart}}) = {{shoveEv}}.' },
     { q: 'Shove seven-six suited, or fold?', options: ['Shove', 'Fold'], answer: 'Shove', explain: 'Shoving is worth {{shoveEv}}; folding is worth {{foldEv}}.' },
-    { q: 'What is the shove with seven-deuce worth, in chips, against the same range?', answer: 'shoveEv72', explain: '{{foldP}} × {{stealEv}} + {{callP}} × {{calledEv72}} = {{shoveEv72}}.' },
+    { q: 'What is the shove with seven-deuce worth, in chips, against the same range?', answer: 'shoveEv72', explain: '{{folders}} ÷ {{deals|count}} × {{stealEv}} + {{callers}} ÷ {{deals|count}} × ({{calledEv72}}) = {{foldPart}} + ({{callPart72}}) = {{shoveEv72}}.' },
     { q: 'Against the same range, shove seven-deuce or fold?', options: ['Shove', 'Fold'], answer: 'Shove', explain: '{{shoveEv72}} beats {{foldEv}}: the fold rate carries it.' },
     { q: 'What fold rate does seven-six suited need for a shove to beat folding?', answer: 'needFold', explain: 'Solve f × {{bb|count}} + (1 − f) × ({{calledEv}}) = {{foldEv}}: f = {{needFold}}.' },
     { q: 'The small blind shoves {{stack|count}}; you posted {{bb|count}} in the big blind. How many chips must you put in to call?', answer: 'toCall', explain: '{{stack|count}} − {{bb|count}} = {{toCall|count}}.' },
