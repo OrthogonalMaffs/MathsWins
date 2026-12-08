@@ -54,7 +54,7 @@ everyday/                           # Everyday Maths courses
   probability/
 
 tools/                              # Calculators (see tools-list.md)
-  index.html                        # Hub with filter pills
+  index.html                        # Hub with filter pills; cards and tool counts generated from scripts/data/tools.js
   accumulator-calculator/
   child-benefit/
   childcare-costs/
@@ -118,11 +118,14 @@ assets/
 scripts/
   build.js                          # Runs every generator (--check for CI)
   build-course-cards.js             # Course cards on index.html and academy/index.html, from pricing.js
+  build-tool-cards.js               # Tools hub cards and every tool count on tools/index.html, from data/tools.js
+  data/tools.js                     # The one list of tools: slug, section, card text. Build-time only
   build-partials.js                 # Writes scripts/partials/ into every page between gen: markers; lints for stray analytics or banner code
   partials/fonts.html               # The one font set-up
   partials/analytics.html           # The one analytics snippet; defines mwTrack()
   partials/cookie-banner.html       # The one cookie banner
   test-course-cards.js              # A pricing.js change reaches both pages
+  test-tool-cards.js                # The tools list equals the tools/ folders; the hub's cards and counts match it
   test-partials.js                  # The partials and the lint
   test-ground-truth.js              # CLAUDE.md and the rules hold no module counts, prices or Payment Link counts
   test-maths-boxes.js               # Maths boxes use the shared rule and the one source convention
