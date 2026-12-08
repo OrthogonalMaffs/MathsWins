@@ -41,7 +41,8 @@ If it is a class, the fix goes in the shared layer. A flag or patch in one calle
 
 ## Working rules
 - **Who decides:** Jon owns all architecture, mathematics and financial decisions. Project Claude owns design and approach, and writes the contracts. Code Claude implements what is specified. If you think a better approach exists, state it once, clearly, then implement what Jon decides.
-- **Branch and PR:** work on a branch and open a PR. Never merge without Jon's explicit approval.
+- **Branch and PR:** work on a branch and open a PR. Merge a PR only when Jon's message in this session says 'merge #N'. Quote that message in the merge report.
+- **What is published:** anything that is not part of the site goes in `docs/` or another path excluded by `_config.yml`.
 - **PROJECT.md:** when a contract changes a fact, update PROJECT.md in the same PR. Never restate its facts in this file or the rules.
 - **Report in plain English:** what changed, the result of each success condition, any decisions you made, and what Jon must do. Run every test before reporting.
 - **Safety:** no wallet connection code without explicit approval. No crossover with MaffsGames in content, branding or contact details (see PROJECT.md §Separation From MaffsGames).
