@@ -356,13 +356,13 @@ a.cta,a.cta:hover{text-decoration:none}
 <a class="mc locked" data-module="3" href="/academy/poker/module-3/"><div><div class="mn">3. Position & Pre-flop Strategy</div><div class="md">Why the same cards are worth less in some seats: the blinds, players still to act, and counting a range.</div></div><div class="mq">Lesson</div></a>
 <a class="mc locked" data-module="4" href="/academy/poker/module-4/"><div><div class="mn">4. Post-flop Fundamentals</div><div class="md">What the flop usually gives you, wet and dry boards, and the price of a bluff.</div></div><div class="mq">Lesson</div></a>
 <a class="mc locked" data-module="5" href="/academy/poker/module-5/"><div><div class="mn">5. Equity vs Range</div><div class="md">Counting combinations, blockers, and your chances against a whole range.</div></div><div class="mq">Lesson</div></a>
-<div class="mc locked" data-module="6" onclick="loadMod('p6')"><div><div class="mn">6. Implied Odds & Reverse Implied</div><div class="md">When pot odds say fold but you should call — and vice versa</div></div><div class="mq" data-count="p6"></div></div>
-<div class="mc locked" data-module="7" onclick="loadMod('p7')"><div><div class="mn">7. Bet Sizing Theory</div><div class="md">Why you bet ⅔ pot. Polarised vs merged. Value vs bluff ratios</div></div><div class="mq" data-count="p7"></div></div>
+<a class="mc locked" data-module="6" href="/academy/poker/module-6/"><div><div class="mn">6. Implied Odds & Reverse Implied</div><div class="md">When future winnings justify a call: the money you need later, the stack that caps it, and hitting but still losing.</div></div><div class="mq">Lesson</div></a>
+<a class="mc locked" data-module="7" href="/academy/poker/module-7/"><div><div class="mn">7. Bet Sizing Theory</div><div class="md">The two prices every bet sets, balancing value bets and bluffs, and sizing a value bet.</div></div><div class="mq">Lesson</div></a>
 </div>
 
 <div class="tier-group">
 <div class="tier-hdr"><span class="tb tb-a">Advanced</span><span class="tp"><span data-price="poker.advanced"></span> · <span data-tier-range="poker.advanced"></span></span></div>
-<div class="mc locked" data-module="8" onclick="loadMod('p8')"><div><div class="mn">8. Opponent Profiling</div><div class="md">TAG, LAG, calling station, nit. How to exploit each type</div></div><div class="mq" data-count="p8"></div></div>
+<a class="mc locked" data-module="8" href="/academy/poker/module-8/"><div><div class="mn">8. Opponent Profiling</div><div class="md">VPIP, PFR and aggression, how many hands a stat needs, and exploiting what you measure.</div></div><div class="mq">Lesson</div></a>
 <div class="mc locked" data-module="9" onclick="loadMod('p9')"><div><div class="mn">9. GTO Fundamentals</div><div class="md">Game Theory Optimal play. Balanced ranges. Nash equilibrium</div></div><div class="mq" data-count="p9"></div></div>
 <div class="mc locked" data-module="10" onclick="loadMod('p10')"><div><div class="mn">10. Tournament Strategy & ICM</div><div class="md">Chip EV ≠ money EV. Bubble dynamics. Final table theory</div></div><div class="mq" data-count="p10"></div></div>
 <div class="mc locked" data-module="11" onclick="loadMod('p11')"><div><div class="mn">11. Combinatorics & Hand Counting</div><div class="md">1,326 starting hands, suited vs offsuit combos, board texture removal, blockers</div></div><div class="mq" data-count="p11"></div></div>
@@ -467,13 +467,6 @@ function back(){show('landing')}
 //  CARD ENGINE
 // ════════════════════════════════════════
 const ST=['♠','♥','♦','♣'],RK=['A','K','Q','J','10','9','8','7','6','5','4','3','2'];
-const RV={A:14,K:13,Q:12,J:11,'10':10,'9':9,'8':8,'7':7,'6':6,'5':5,'4':4,'3':3,'2':2};
-let deck=[];
-
-function mkDeck(){deck=[];ST.forEach(s=>RK.forEach(r=>deck.push({rank:r,suit:s})));shuf(deck)}
-function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function dl(){return deck.pop()}
-function mk(r,s){return{rank:r,suit:s||'♠'}}
 
 function rc(c,down){
   if(down)return '<div class="c fd" style="position:relative"><span class="r"></span><span class="s"></span></div>';
@@ -481,154 +474,17 @@ function rc(c,down){
   return `<div class="c ${red?'rd':'bk'}"><span class="r">${c.rank}</span><span class="s">${c.suit}</span></div>`;
 }
 
-function outsToEquity(outs,street){
-  // Rule of 2 and 4
-  if(street==='flop')return Math.min(outs*4,100); // 2 cards to come
-  return Math.min(outs*2,100); // 1 card to come (turn)
-}
-
 // ════════════════════════════════════════
 //  SCENARIO/TUTORIAL DATA — MERGED FROM CHUNKS
 // ════════════════════════════════════════
 const SCENARIOS={
-  p6:[],p7:[],p8:[],p9:[],p10:[],p11:[],p12:[],p13:[],p14:[],p15:[],p16:[],p17:[],p18:[],p19:[],p20:[],p21:[]
+  p9:[],p10:[],p11:[],p12:[],p13:[],p14:[],p15:[],p16:[],p17:[],p18:[],p19:[],p20:[],p21:[]
 };
 const TUTORIALS={
-  p6:null,p7:null,p8:null,p9:null,p10:null,p11:null,p12:null,p13:null,p14:null,p15:null,p16:null,p17:null,p18:null,p19:null,p20:null,p21:null
+  p9:null,p10:null,p11:null,p12:null,p13:null,p14:null,p15:null,p16:null,p17:null,p18:null,p19:null,p20:null,p21:null
 };
 const TOOLS={};
 
-
-TUTORIALS.p6 = `
-<div class="tut">
-<h3>Module 6: Implied Odds & Reverse Implied Odds</h3>
-<p>Pot odds tell you whether a call is profitable based on the current pot. Implied odds factor in the <em>future money</em> you'll win when you hit your hand.</p>
-
-<div class="pt">Implied odds = money you'll win on later streets when you complete your draw. Reverse implied odds = money you'll LOSE on later streets when you complete your draw but your opponent has you beat.</div>
-
-<h3>When Implied Odds Matter</h3>
-<div class="mb"><strong>Scenario: Set mining with 44</strong>
-
-You call a raise with pocket 4s. You'll flop a set ~12% of the time.
-If the raise is 10 into a pot of 15, you need to call 10 to win 25.
-Pot odds: 10/35 = 29%. Your equity of hitting a set: 12%.
-Pot odds alone say FOLD.
-
-But when you hit a set, you often win your opponent's entire stack.
-If stacks are 100 big blinds deep, you stand to win ~200 total.
-Implied odds: 10 to win potentially 200 = 5% breakeven.
-12% > 5%. <span class="pos">CALL</span> — implied odds make it profitable.</div>
-
-<h3>Reverse Implied Odds — The Trap</h3>
-<div class="mb"><strong>Scenario: You have K♠Q♠ on A♠5♣2♦</strong>
-
-You have a gutshot (need a J) and a backdoor flush draw.
-If a Jack comes, you make a straight — but your opponent with AJ makes two pair or a better straight with KT.
-If a spade runner-runner comes, great — but it's very unlikely.
-
-The problem: when you "hit," you often lose to a better hand.
-<span class="neg">These are reverse implied odds</span> — the future money flows AWAY from you.</div>
-
-<div class="mb"><strong>Hands with GOOD implied odds:</strong>
-<span class="pos">Sets</span> — hidden, opponents pay off big
-<span class="pos">Nut flush draws</span> — when you hit, you have the best flush
-<span class="pos">Open-ended straight draws on rainbow boards</span> — obvious when you hit, but opponents still call
-
-<strong>Hands with BAD (reverse) implied odds:</strong>
-<span class="neg">Non-nut flush draws</span> — you make a flush, they have a bigger one
-<span class="neg">Bottom end of a straight</span> — you have 56 on a 789 board; if a T comes, anyone with J has a higher straight
-<span class="neg">Dominated hands</span> — KJ vs AK; when you hit a King, you lose to a better kicker</div>
-
-<div class="pln">In plain English: implied odds are about whether you get PAID when you hit. Nut draws get paid. Non-nut draws get stacked. Always ask: "If I hit, am I drawing to the BEST hand, or could I be drawing to the SECOND-best hand?" Second-best hands are the most expensive hands in poker.</div>
-</div>
-`;
-
-TUTORIALS.p7 = `
-<div class="tut">
-<h3>Module 7: Bet Sizing Theory</h3>
-<p>The SIZE of your bet communicates information and controls the mathematics of the pot. Wrong sizing leaves money on the table or bleeds chips unnecessarily.</p>
-
-<div class="pt">Your bet size should be determined by what you're trying to achieve, not by habit. Different goals require different sizes.</div>
-
-<h3>The Three Reasons to Bet</h3>
-<div class="mb">1. <span class="pos">Value</span> — you have the best hand and want worse hands to call
-2. <span class="pos">Bluff</span> — you have a weak hand and want better hands to fold
-3. <span class="neg">Protection</span> — you have a vulnerable hand and want to charge draws
-
-There is NO fourth reason. "I want to see where I'm at" is not a valid reason to bet — that's called a "feeler bet" and it's a leak.</div>
-
-<h3>Common Bet Sizes and Their Purpose</h3>
-<div class="mb"><strong>25-33% pot (small):</strong>
-Used on dry boards (K72 rainbow). Gets folds from nothing and calls from worse. Efficient — risks little.
-
-<strong>50-66% pot (standard):</strong>
-The default on most boards. Charges draws correctly. Builds the pot at a reasonable rate.
-
-<strong>75-100% pot (large):</strong>
-Used on wet boards to charge flush/straight draws. Also used for polarised ranges (very strong hands OR bluffs).
-
-<strong>125%+ pot (overbet):</strong>
-Polarised — either the nuts or air. Used when your range has more strong hands than your opponent's range can contain. Advanced concept.</div>
-
-<h3>The Maths of Bet Sizing</h3>
-<div class="mb"><strong>When you bet, you set the price for your opponent:</strong>
-
-You bet ⅓ pot: they need <span class="pos">25%</span> equity to call
-You bet ½ pot: they need <span class="pos">33%</span> equity to call
-You bet ⅔ pot: they need <span class="pos">40%</span> equity to call
-You bet pot: they need <span class="pos">50%</span> equity to call
-You bet 2× pot: they need <span class="pos">67%</span> equity to call
-
-<strong>For your BLUFFS, you want to bet the minimum that achieves the desired fold frequency.</strong>
-<strong>For your VALUE bets, you want to bet the maximum your opponent will call with worse.</strong></div>
-
-<div class="pln">In plain English: if you have a monster, bet as big as your opponent will pay. If you're bluffing, bet as small as you need to make them fold. The art is making both sizes look identical — that's what "balanced" means.</div>
-
-<div class="pt">The key insight: your bluffs and value bets should use the SAME sizing in the same spot. If you always bet big with strong hands and small with bluffs, observant opponents will exploit you immediately.</div>
-</div>
-`;
-
-TUTORIALS.p8 = `
-<div class="tut">
-<h3>Module 8: Opponent Profiling</h3>
-<p>GTO (Game Theory Optimal) play is unexploitable but doesn't maximise profit against weak opponents. The real money comes from identifying opponent types and adjusting.</p>
-
-<div class="pt">Against good players, play GTO. Against bad players, play exploitatively — identify their mistakes and punish them.</div>
-
-<h3>The Four Player Types</h3>
-<div class="mb"><strong>1. TAG (Tight-Aggressive) — "The Rock"</strong>
-Plays few hands, bets aggressively. Solid, predictable. When they bet big, respect it — they have it.
-<span class="pos">Exploit: fold more to their big bets. Steal their blinds more. They fold too much pre-flop.</span>
-
-<strong>2. LAG (Loose-Aggressive) — "The Maniac"</strong>
-Plays many hands, bets aggressively. Unpredictable, creates big pots. Can be brilliant or suicidal.
-<span class="pos">Exploit: tighten up and let them bluff into your strong hands. Don't try to outbluff a LAG.</span>
-
-<strong>3. Calling Station — "The ATM"</strong>
-Calls too much, rarely raises or folds. Hates folding. Will call bets with bottom pair, gutshots, Ace-high.
-<span class="pos">Exploit: NEVER bluff. Value bet relentlessly — they'll call with worse. Bet your medium hands that you'd normally check.</span>
-
-<strong>4. Nit — "The Statue"</strong>
-Plays extremely few hands (8-10%). Only enters pots with premiums. Extremely predictable.
-<span class="pos">Exploit: steal their blinds constantly. When they 3-bet, fold everything but your best hands. They literally only have AA-QQ and AK.</span></div>
-
-<div class="pln">In plain English: watch how your opponents play for 20-30 minutes. Count how many hands they play. Do they bet or call? Do they fold to raises? Within 30 minutes, you should be able to classify every player at the table into one of these four types.</div>
-
-<h3>Key Stats to Track</h3>
-<div class="mb"><strong>VPIP (Voluntarily Put $ In Pot):</strong>
-How many hands they play. TAG: 15-22%. LAG: 28-35%. Station: 35-50%. Nit: 8-12%.
-
-<strong>PFR (Pre-Flop Raise):</strong>
-How often they raise vs limp. TAG: PFR close to VPIP. Station: VPIP >> PFR (they call but don't raise).
-
-<strong>AF (Aggression Factor):</strong>
-Bets+Raises / Calls. TAG: 2-3. LAG: 3-5. Station: 0.5-1. Nit: 2-4.
-
-<strong>The exploitable player has a gap between VPIP and PFR.</strong> A player with VPIP 40 and PFR 8 is calling WAY too much. They're a calling station. Extract maximum value.</div>
-
-<div class="dg">The #1 mistake at low stakes: trying to bluff calling stations. They don't fold. Stop bluffing them. Just bet your good hands and let them pay you off. It's boring. It's incredibly profitable.</div>
-</div>
-`;
 
 // ═══ CHUNK 07 ═══
 TUTORIALS.p9 = `
@@ -4843,7 +4699,7 @@ document.querySelectorAll('.mq[data-count]').forEach(function(el){el.textContent
 //  MODULE LOADER
 // ════════════════════════════════════════
 let curMod,scIdx,optP,totD,strk,scList;
-const MOD_NAMES={p6:'6: Implied Odds',p7:'7: Bet Sizing',p8:'8: Opponent Profiling',p9:'9: GTO Fundamentals',p10:'10: Tournaments & ICM',p11:'11: Combinatorics',p12:'12: Short Stack Maths',p13:'13: Deal Mathematics',p14:'14: Chip Leader & Bubble',p15:'15: Bluffing Frequency',p16:'16: Bet Sizing (Adv)',p17:'17: Exploitative Maths',p18:'18: Bankroll & Kelly',p19:'19: Variance & Downswings',p20:'20: Tilt & Discipline',p21:'21: Bluffing in Practice'};
+const MOD_NAMES={p9:'9: GTO Fundamentals',p10:'10: Tournaments & ICM',p11:'11: Combinatorics',p12:'12: Short Stack Maths',p13:'13: Deal Mathematics',p14:'14: Chip Leader & Bubble',p15:'15: Bluffing Frequency',p16:'16: Bet Sizing (Adv)',p17:'17: Exploitative Maths',p18:'18: Bankroll & Kelly',p19:'19: Variance & Downswings',p20:'20: Tilt & Discipline',p21:'21: Bluffing in Practice'};
 
 function loadMod(id){
   if(window.mwAuth&&!mwAuth.canOpen('poker',parseInt(String(id).replace(/\D/g,''),10)))return;
@@ -4894,7 +4750,7 @@ function startScenarios(){
   scList=[...SCENARIOS[curMod]];
   document.getElementById('hudArea').style.display='flex';
   document.getElementById('feltArea').style.display='block';
-  mkDeck();loadSc();
+  loadSc();
 }
 
 // ════════════════════════════════════════
@@ -4932,24 +4788,6 @@ function loadSc(){
     wrap.appendChild(btn);
     return;
   }
-
-  // Original card-based scenario rendering
-  document.getElementById('feltArea').style.display='block';
-  document.getElementById('boardCards').innerHTML=(s.board||[]).map(c=>rc(c)).join('')||(s.street==='preflop'?'<span style="font-size:.7rem;color:rgba(255,255,255,.2)">Pre-flop</span>':'');
-  document.getElementById('holeCards').innerHTML=s.hole.map(c=>rc(c)).join('');
-  document.getElementById('potSize').textContent=s.pot||0;
-  document.getElementById('toCall').textContent=s.bet||0;
-
-  // Tutorial text
-  document.getElementById('tutArea').innerHTML=s.setup?'<div class="tut"><div class="pt">'+s.setup+'</div></div>':'';
-
-  // Actions
-  const el=document.getElementById('actR');el.style.display='flex';el.innerHTML='';
-  (s.options||['Fold','Call','Raise']).forEach(a=>{
-    const b=document.createElement('button');b.className='ab';
-    b.textContent=a;b.addEventListener('click',()=>handlePokerAct(a,s));
-    el.appendChild(b);
-  });
 }
 
 function checkQAnswer(){
@@ -4984,27 +4822,6 @@ function checkQAnswer(){
   a.innerHTML=h;a.className='an show';
 }
 
-
-function handlePokerAct(action,s){
-  document.getElementById('actR').style.display='none';
-  totD++;
-  const correct=action.toLowerCase()===s.correct.toLowerCase();
-  if(correct){optP++;strk++}else strk=0;
-  document.getElementById('hOpt').textContent=optP+'/'+totD;
-  document.getElementById('hAcc').textContent=Math.round(optP/totD*100)+'%';
-  document.getElementById('hStrk').textContent=strk;
-
-  const a=document.getElementById('anl');
-  let h='<h3>Analysis</h3>';
-  if(s.equity)h+='<div class="ag"><div class="ac"><div class="al">Your equity</div><div class="av pos">'+s.equity+'%</div></div>'+(s.potOddsNeeded?'<div class="ac"><div class="al">Pot odds needed</div><div class="av '+(s.equity>=s.potOddsNeeded?'pos':'neg')+'">'+s.potOddsNeeded+'%</div></div>':'')+'</div>';
-  if(s.outs)h+='<div class="ag"><div class="ac"><div class="al">Outs</div><div class="av">'+s.outs+'</div></div><div class="ac"><div class="al">Equity (Rule of 2&4)</div><div class="av">~'+s.outsEquity+'%</div></div></div>';
-  h+='<div class="rsn"><strong>Correct play: '+s.correct.toUpperCase()+'</strong><br>'+s.why+'</div>';
-  if(s.plain)h+='<div class="pln">'+s.plain+'</div>';
-  h+='<div class="vrd '+(correct?'ok':'no')+'">'+(correct?'✓ Optimal play.':'✗ Not optimal. The correct play is '+s.correct.toUpperCase()+'.')+'</div>';
-  h+='<button class="nb" onclick="advSc()">Next Scenario →</button>';
-  a.innerHTML=h;a.className='an show';
-}
-
 function advSc(){document.getElementById('anl').className='an';scIdx++;loadSc()}
 
 // ════════════════════════════════════════
@@ -5018,29 +4835,6 @@ function showRes(){
   document.getElementById('rB').textContent=pct+'%';
   document.getElementById('rD').innerHTML=(MOD_NAMES[curMod]||'')+'<br>Optimal: '+optP+'/'+totD+' ('+pct+'%)<br>Streak: '+strk;
   show('results');
-}
-
-// ════════════════════════════════════════
-//  RANGE GRID BUILDER (used by multiple modules)
-// ════════════════════════════════════════
-function buildRangeGrid(containerId, playHands){
-  // playHands = Set of hand strings like 'AKs','AKo','AA' etc
-  const ranks='AKQJT98765432';
-  const el=document.getElementById(containerId);
-  if(!el)return;
-  let html='';
-  for(let r=0;r<13;r++){
-    for(let c=0;c<13;c++){
-      let hand='';
-      if(r===c)hand=ranks[r]+ranks[c]; // pair
-      else if(r<c)hand=ranks[r]+ranks[c]+'s'; // suited (above diagonal)
-      else hand=ranks[c]+ranks[r]+'o'; // offsuit (below diagonal)
-      const type=r===c?'pair':r<c?'suited':'offsuit';
-      const play=playHands&&playHands.has(hand);
-      html+=`<div class="rg-cell ${type} ${play?'play':'fold'}" title="${hand}">${hand}</div>`;
-    }
-  }
-  el.innerHTML=html;
 }
 </script>
 <!-- gen:gambling-notice -->

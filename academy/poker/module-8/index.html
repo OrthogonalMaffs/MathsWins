@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opponent Profiling: Poker School Module 8 | MathsWins</title>
+<meta name="description" content="Poker opponent profiling with numbers: VPIP, PFR and aggression, how many hands a stat needs to mean anything, and the arithmetic of exploiting it.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/poker/module-8/">
+<meta property="og:title" content="Opponent Profiling: Poker School Module 8">
+<meta property="og:description" content="Poker opponent profiling with numbers: VPIP, PFR and aggression, how many hands a stat needs to mean anything, and the arithmetic of exploiting it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/poker/module-8/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Opponent Profiling","description":"Poker opponent profiling with numbers: VPIP, PFR and aggression, how many hands a stat needs to mean anything, and the arithmetic of exploiting it.","url":"https://mathswins.co.uk/academy/poker/module-8/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Poker School","url":"https://mathswins.co.uk/academy/poker/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/poker/08.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="poker" data-module="8">
+
+<div class="kicker"><a href="/academy/poker/">Poker School</a> · Module 8</div>
+<h1>Opponent Profiling</h1>
+<p class="sub">Measuring how an opponent plays, and how little a few hands can tell you.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You've watched a player for 30 hands. They've put money in before the flop in 12 of them, mostly by calling.</p>
+<p>Your friend says: "That's 40.0% of hands. Classic calling station: never bluff them, bet every good hand." Assume every hand you saw was dealt fairly, and nothing else is known about them.</p>
+<p>How sure can you be that this player really plays that many hands? Most people say "pretty sure, I've watched for half an hour". By the end of this lesson you'll put a number on it. (It's in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Count what opponents do, then ask how much those counts can really tell you, and only bet on the differences you can trust.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Counting how a player plays</div>
+<div><b>2</b>How much a few hands can tell you</div>
+<div><b>3</b>Using what you've measured</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out VPIP, PFR and an aggression ratio from hands you've watched.</li>
+<li>Say how far a stat can be from the truth after a given number of hands.</li>
+<li>Work out what a bluff or a value bet earns against players who fold or call different amounts.</li>
+<li>Decide when you've seen enough to change your play.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this lesson</h3>
+<p>This lesson is part of Poker School. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="poker.basic"></span></div><div class="range"><span data-tier-range="poker.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq00c7775lBbR9eHfcwg0o" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="poker.advanced"></span></div><div class="range"><span data-tier-range="poker.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228k0IJ01h7AT7eNcwg0q" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="poker.master"></span></div><div class="range"><span data-tier-range="poker.master"></span></div><a class="buy" href="https://buy.stripe.com/8x2cMYcrr3dt9J156Fcwg0r" target="_blank" rel="noopener">Get Master</a></div>
+<div class="tier" data-tier="pro"><div class="name">Pro</div><div class="price"><span data-price="poker.pro"></span></div><div class="range"><span data-tier-range="poker.pro"></span></div><a class="buy" href="https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p" target="_blank" rel="noopener">Get Pro</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/poker/">See everything in Poker School</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Most profit in poker comes from other players' mistakes. You can only use a mistake you've measured, and a measurement from too few hands can point the wrong way.</div>
+
+<h2><span class="num">1</span>Counting how a player plays</h2>
+<p>Three counts describe most of a player's style before the flop and after it.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>VPIP</dfn> (voluntarily put money in pot): the share of hands in which a player chooses to put money in before the flop, by calling or raising. Paying a blind doesn't count; it isn't a choice.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>PFR</dfn> (pre-flop raise): the share of hands in which they raise before the flop.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Aggression factor</dfn>: after the flop, their bets and raises divided by their calls. Above 1, they bet more than they call.</p></div>
+<div class="box example"><span class="tag">Worked example: one player's counts</span>
+<div class="mb">Dealt:   30 hands
+VPIP:    12 ÷ 30 = 40.0%
+PFR:     3 ÷ 30 = 10.0%</div>
+<p class="pln">They play 40.0% of hands but raise with only 10.0%: most of the time they call. A big gap between VPIP and PFR means a player who calls a lot.</p>
+<div class="mb">Player A: 9 ÷ 3 = 3
+Player B calls 4× as often
+  as they bet or raise</div>
+<p class="pln">Player A bets or raises three times for every call: aggressive. Player B calls four times for every bet: passive.</p></div>
+<div class="tw"><table><thead><tr><th>Label players use</th><th>What it means in counts</th></tr></thead>
+<tbody><tr><td>Tight</td><td>low VPIP: plays few hands</td></tr><tr><td>Loose</td><td>high VPIP: plays many hands</td></tr><tr><td>Aggressive</td><td>aggression factor above 1; PFR close to VPIP</td></tr><tr><td>Passive</td><td>aggression factor below 1; VPIP well above PFR</td></tr><tr><td>Calling station</td><td>loose and passive: calls a lot, rarely folds</td></tr><tr><td>Nit</td><td>very tight: plays very few hands</td></tr></tbody></table></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>VPIP: hands they choose to play. PFR: hands they raise.</li>
+<li>Aggression factor: bets and raises ÷ calls after the flop.</li>
+<li>A wide gap between VPIP and PFR means a caller.</li></ol></div>
+
+<h2><span class="num">2</span>How much a few hands can tell you</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A sample</dfn>: the hands you've actually seen, as opposed to how the player plays in the long run.</p></div>
+<div class="box example"><span class="tag">Worked example: a player who plays a quarter of hands</span>
+<p>Suppose a player really does choose to play 25% of hands. Their VPIP over the hands you see still bounces about. Here is the range it falls in 95% of the time, worked out exactly:</p>
+<div class="tw"><table><thead><tr><th class="n">Hands seen</th><th class="n">VPIP you'll see</th></tr></thead>
+<tbody><tr><td class="n">30</td><td class="n">10% to 40%</td></tr><tr><td class="n">100</td><td class="n">17% to 34%</td></tr><tr><td class="n">500</td><td class="n">21.2% to 28.8%</td></tr><tr><td class="n">1,000</td><td class="n">22.3% to 27.7%</td></tr></tbody></table></div>
+<p class="pln">After 30 hands, a real 25% player can look like anything from a nit to a calling station. It takes hundreds of hands before the number settles near the truth.</p></div>
+<div class="box trap"><span class="tag">Trap question: half an hour is enough?</span>
+<p>A guide says you can classify every player at the table within thirty minutes. Is that right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>Not from their VPIP.</strong> Over 30 hands, a player who really plays a quarter of hands shows 35% or more about 11% of the time, and a player who really plays 35% shows a quarter or less about 12% of the time. Big, repeated habits show up quickly; a few percentage points don't.</p>
+</details></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Why does it settle so slowly?</p>
+<p>Because the spread shrinks with the square root of the number of hands: to halve the range you need four times as many hands. Going from 100 hands to 1,000 only narrows it about three times over.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A stat from a few hands is a rough guess, not a fact.</li>
+<li>A real 25% player shows 10% to 40% over 30 hands, 21.2% to 28.8% over 500.</li>
+<li>Halving the uncertainty takes four times the hands.</li></ol></div>
+
+<h2><span class="num">3</span>Using what you've measured</h2>
+<p>Once you trust a count, the arithmetic of Modules 4 and 7 tells you what to do with it.</p>
+<div class="box example"><span class="tag">Worked example: bluffing two different players</span>
+<p>You bluff £10 into a £10 pot; it must work 50.0% of the time. Assume one player folds 20% of the time here and another 60%.</p>
+<div class="mb">Folds 20%:
+  0.200 × £10 − 0.800 × £10
+  = −£6.00
+Folds 60%:
+  0.600 × £10 − 0.400 × £10
+  = +£2.00</div>
+<p class="pln">Against the player who rarely folds, the bluff loses £6.00 each time; against the one who folds often, it wins £2.00. Same bet, opposite answers.</p></div>
+<div class="box example"><span class="tag">Worked example: value betting the same two players</span>
+<p>Now you hold the best hand and bet £10. Assume you win whenever called and they never raise; one player calls with worse 70% of the time, the other 30%.</p>
+<div class="mb">Calls 70%:  0.700 × £10 = +£7.00
+Calls 30%:  0.300 × £10 = +£3.00</div>
+<p class="pln">The player who calls a lot is the one to value bet. Bluff the folders; value bet the callers.</p></div>
+<div class="why"><span class="tag">Why it matters</span>the right play against one player is the wrong play against another. That's why measuring them, carefully, is worth the effort.</div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Bluff EV = folds × pot − (1 − folds) × bet.</li>
+<li>Value EV = calls with worse × bet, if you win when called.</li>
+<li>Bluff players who fold; value bet players who call.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Seen:   12 of 30 = 40.0%
+A real 25% player,
+  over 30 hands, shows
+  10% to 40%</div>
+<p class="pln">A player who really plays a quarter of hands could easily show 40.0% over 30 hands. You can't yet call them a calling station; keep watching, and look for big, repeated habits, not one number.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"How many hands is this based on? Thirty is nothing for VPIP. I'll lean a little on what I've seen, but I won't stop bluffing them altogether until the sample is much bigger or the habit is obvious."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> In 30 hands a player raises before the flop 3 times and plays 12 hands. What are their PFR and VPIP?</p>
+<p><strong>Q2.</strong> After 100 hands, a real 25% player could show what range of VPIP, 95% of the time?</p>
+<p><strong>Q3.</strong> You bluff £10 into £10 against a player who folds 20% of the time. What does it earn on average?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. PFR 10.0%, VPIP 40.0%.</strong> PFR: 3 ÷ 30 = 10.0%. VPIP: 12 ÷ 30 = 40.0%.<br>
+<em>Think: "Three raises in thirty is ten per cent; twelve hands played is forty."</em></p>
+<p><strong>Q2. 17% to 34%.</strong> Worked out exactly from the chances of each count: 17 to 34 hands played out of 100.<br>
+<em>Think: "A hundred hands still leaves about eight points either way."</em></p>
+<p><strong>Q3. −£6.00.</strong> 0.200 × £10 − 0.800 × £10 = −£6.00. They needed to fold 50.0%.<br>
+<em>Think: "Two pounds won, eight lost. Don't bluff this player."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> labelling a player after thirty hands. <span class="right">Right:</span> over 30 hands a real 25% player shows 10% to 40%.</li>
+<li><span class="wrong">Wrong:</span> counting the blinds in VPIP. <span class="right">Right:</span> only money they choose to put in counts.</li>
+<li><span class="wrong">Wrong:</span> bluffing players who rarely fold. <span class="right">Right:</span> they need to fold more than bet ÷ (pot + bet).</li>
+<li><span class="wrong">Wrong:</span> checking good hands against players who call a lot. <span class="right">Right:</span> value bet them: they pay you.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">VPIP = hands played ÷ hands dealt
+PFR  = hands raised ÷ hands dealt
+Aggression = (bets + raises)
+             ÷ calls
+Real 25%: 30 hands 10%–40%,
+  500 hands 21.2%–28.8%
+Bluff EV = folds × pot
+  − (1 − folds) × bet</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>VPIP, PFR and aggression describe a style.</li>
+<li>Thirty hands says little: a real 25% player shows 10% to 40%.</li>
+<li>Bluff the folders, value bet the callers, once you trust the counts.</li></ol></div>
+
+<p class="next">Next: Module 9, where you see why a balanced strategy is the safe starting point against players you can't yet read.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
+<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>
