@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combinatorics: Poker School Module 11 | MathsWins</title>
+<meta name="description" content="Poker combinatorics worked through: combinations of every hand, how the board and your own cards remove them, and counting value hands against bluffs.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/poker/module-11/">
+<meta property="og:title" content="Combinatorics: Poker School Module 11">
+<meta property="og:description" content="Poker combinatorics worked through: combinations of every hand, how the board and your own cards remove them, and counting value hands against bluffs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/poker/module-11/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Combinatorics","description":"Poker combinatorics worked through: combinations of every hand, how the board and your own cards remove them, and counting value hands against bluffs.","url":"https://mathswins.co.uk/academy/poker/module-11/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Poker School","url":"https://mathswins.co.uk/academy/poker/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/poker/11.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="poker" data-module="11">
+
+<div class="kicker"><a href="/academy/poker/">Poker School</a> · Module 11</div>
+<h1>Combinatorics</h1>
+<p class="sub">Counting exactly how many ways an opponent can hold each hand, once the cards you can see are taken out.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Last card dealt. You hold ace-king, and you have two pair: kings and sevens, ace kicker.</p>
+<div class="felt">
+  <div class="row"><span class="pc-label">Your cards</span><span class="pc pc-lg pc-h">A<i>♥</i></span><span class="pc pc-lg pc-h">K<i>♥</i></span></div>
+  <div class="row"><span class="pc-label">The board</span><span class="pc pc-lg pc-s">K<i>♠</i></span><span class="pc pc-lg pc-h">7<i>♥</i></span><span class="pc pc-lg pc-d">7<i>♦</i></span><span class="pc pc-lg pc-c">2<i>♣</i></span><span class="pc pc-lg pc-s">9<i>♠</i></span></div>
+</div>
+<p>Your opponent bets the pot. Assume that when they bet like this they hold one of these: a hand that beats you (77, K7, 99, 22 or K9), or a missed spade draw (Q♠J♠, J♠T♠, T♠8♠, A♠Q♠, A♠J♠ or A♠T♠), and nothing else.</p>
+<p>Call or fold? "They could be bluffing" isn't an answer: by the end of this lesson you'll count exactly how often they are. (It's in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Count the ways each hand can be dealt, take away the cards you can see, and compare the hands that beat you with the ones that don't.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Counting combinations</div>
+<div><b>2</b>What the board removes</div>
+<div><b>3</b>What your own cards remove</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Count the combinations of any hand before the flop.</li>
+<li>Take away combinations the board makes impossible.</li>
+<li>Take away combinations your own cards make impossible.</li>
+<li>Count value hands against bluffs, and decide whether a call pays.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this lesson</h3>
+<p>This lesson is part of Poker School. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="poker.basic"></span></div><div class="range"><span data-tier-range="poker.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq00c7775lBbR9eHfcwg0o" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="poker.advanced"></span></div><div class="range"><span data-tier-range="poker.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228k0IJ01h7AT7eNcwg0q" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="poker.master"></span></div><div class="range"><span data-tier-range="poker.master"></span></div><a class="buy" href="https://buy.stripe.com/8x2cMYcrr3dt9J156Fcwg0r" target="_blank" rel="noopener">Get Master</a></div>
+<div class="tier" data-tier="pro"><div class="name">Pro</div><div class="price"><span data-price="poker.pro"></span></div><div class="range"><span data-tier-range="poker.pro"></span></div><a class="buy" href="https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p" target="_blank" rel="noopener">Get Pro</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/poker/">See everything in Poker School</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>A guess like "they probably have it" can't be checked. A count can, and it's the basis of every range decision in the rest of the course.</div>
+
+<h2><span class="num">1</span>Counting combinations</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A combination</dfn> (combo): one particular pair of cards. <span class="pc pc-h">A♥</span><span class="pc pc-d">K♦</span> is one combination of ace-king.</p></div>
+<p>Each kind of hand can be dealt a fixed number of ways:</p>
+<div class="mb">Pair:     4 × (4 − 1) ÷ 2 = 6
+Suited:   one per suit = 4
+Offsuit:  4 × 4 − 4 = 12
+All deals:
+  = 52 × (52 − 1) ÷ 2
+  = 1,326</div>
+<p class="pln">A pair has 6 combinations, an unpaired hand 16 (4 suited and 12 offsuit), out of 1,326 deals in all.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Pair 6, suited 4, offsuit 12, any unpaired hand 16.</li>
+<li>A pair's count is left × (left − 1) ÷ 2; an unpaired hand's is first rank left × second rank left.</li>
+<li>There are 1,326 two-card deals.</li></ol></div>
+
+<h2><span class="num">2</span>What the board removes</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Card removal</dfn>: a card you can see can't be in anyone's hand, so every combination that needs it is gone.</p></div>
+<div class="box example"><span class="tag">Worked example: one king on the flop</span>
+<div class="felt">
+  <div class="row"><span class="pc-label">Board</span><span class="pc pc-lg pc-s">K<i>♠</i></span><span class="pc pc-lg pc-d">7<i>♦</i></span><span class="pc pc-lg pc-c">2<i>♣</i></span></div>
+</div>
+<p>Three kings and three sevens are left.</p>
+<div class="mb">KK:   3 × (3 − 1) ÷ 2 = 3
+K7:   3 × 3 = 9
+K7 suited:   2
+K7 offsuit:  9 − 2 = 7</div>
+<p class="pln">One king on the board halves the kings, from 6 to 3. King-seven suited keeps only the two suits that have both cards left: hearts and clubs.</p></div>
+<div class="box trap"><span class="tag">Trap question: how many pairs of jacks?</span>
+<p>The board is J♠ J♥ 4♦. How many combinations of JJ can your opponent hold?</p>
+<details><summary>Show the answer</summary>
+<p><strong>1.</strong> Two jacks are left, J♦ and J♣, and there's only one way to hold both. A paired board makes the pair that matches it very unlikely.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Count only the cards still unseen.</li>
+<li>One board card of a rank: a pair drops from 6 to 3.</li>
+<li>Suited combinations need both cards of the same suit still unseen.</li></ol></div>
+
+<h2><span class="num">3</span>What your own cards remove</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A blocker</dfn>: a card in your hand that an opponent's hand would need.</p></div>
+<div class="box example"><span class="tag">Worked example: holding ace-king</span>
+<div class="felt">
+  <div class="row"><span class="pc-label">You</span><span class="pc pc-lg pc-h">A<i>♥</i></span><span class="pc pc-lg pc-h">K<i>♥</i></span><span class="pc-label">Board</span><span class="pc pc-lg pc-s">Q<i>♠</i></span><span class="pc pc-lg pc-d">J<i>♦</i></span><span class="pc pc-lg pc-c">3<i>♣</i></span></div>
+</div>
+<div class="mb">Aces left:   3
+Kings left:  3
+Their AK:    3 × 3 = 9
+Removed:  16 − 9 = 7</div>
+<p class="pln">Your ace and king remove 7 of the 16 ace-kings, 43.8% of them, before the opponent has done anything.</p></div>
+<div class="why"><span class="tag">Why it matters</span>blockers move whole ranges. Holding a card that their strong hands need makes those hands less likely, and their bluffs relatively more likely.</div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Your cards are unseen to them but known to you: remove them too.</li>
+<li>Holding one ace and one king leaves 9 ace-kings, not 16.</li>
+<li>Remove board cards and your cards before counting.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="felt">
+  <div class="row"><span class="pc-label">Your cards</span><span class="pc pc-lg pc-h">A<i>♥</i></span><span class="pc pc-lg pc-h">K<i>♥</i></span></div>
+  <div class="row"><span class="pc-label">The board</span><span class="pc pc-lg pc-s">K<i>♠</i></span><span class="pc pc-lg pc-h">7<i>♥</i></span><span class="pc pc-lg pc-d">7<i>♦</i></span><span class="pc pc-lg pc-c">2<i>♣</i></span><span class="pc pc-lg pc-s">9<i>♠</i></span></div>
+</div>
+<p>Count each value hand with the board and your cards removed. Two kings are gone (K♠ on the board, K♥ in your hand), two sevens, one nine and one deuce:</p>
+<div class="mb">77:  2 × (2 − 1) ÷ 2 = 1
+K7:  2 × 2 = 4
+99:  3 × (3 − 1) ÷ 2 = 3
+22:  3 × (3 − 1) ÷ 2 = 3
+K9:  2 × 3 = 6
+Value:  17
+Bluffs (one each):  6</div>
+<p class="pln">They beat you with 17 combinations and bluff with 6, so they bet with 23 in all.</p>
+<div class="mb">Bluffs:  6 ÷ 23 = 26.1%
+Need:  £100 ÷ (£100 + £100 + £100)
+  = 33.3%
+26.1% &lt; 33.3%  →  <span class="hl">FOLD</span></div>
+<p class="pln">Only 6 of their 23 betting combinations are bluffs, about one in four. A pot-sized bet needs one in three to make calling pay. Fold.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Which hands beat me, and how many of each are left after my cards and the board? Which bluffs could they have, and how many? Bluffs over everything they bet with, against bet over pot plus two bets."</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">What if I'm wrong about their bluffs?</p>
+<p>Then the count moves, and so might the answer. That's the point of counting: you can see exactly which assumption matters. Here, three more bluff combinations would make it 6 plus three over 23 plus three: a third, and a call.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> The board is T♠ 7♥ 2♦. How many combinations of TT can your opponent hold?</p>
+<p><strong>Q2.</strong> You hold K♥ K♦. The board is K♠ J♥ 7♦. How many combinations of KJ can your opponent hold?</p>
+<p><strong>Q3.</strong> You hold A♠ 2♠. The board is Q♠ J♠ 4♦ 8♣ T♠. How many combinations of two spades can your opponent hold?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 3.</strong> Three tens are left: 3 × 2 ÷ 2 = 3.<br>
+<em>Think: "One ten gone: half the pairs."</em></p>
+<p><strong>Q2. 3.</strong> Only K♣ is left of the kings; three jacks are left (J♠, J♦, J♣): 1 × 3 = 3.<br>
+<em>Think: "I hold two kings and one is on the board, so they need the last king."</em></p>
+<p><strong>Q3. 28.</strong> Five spades are gone (three on the board, two in your hand), so 8 are left: 8 × 7 ÷ 2 = 28.<br>
+<em>Think: "Thirteen spades, five gone: eight left, eight times seven over two."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> forgetting your own cards when counting their hands. <span class="right">Right:</span> remove board cards and your hole cards.</li>
+<li><span class="wrong">Wrong:</span> counting suited combinations as one per suit after board cards fall. <span class="right">Right:</span> a suit counts only if both its cards are still unseen.</li>
+<li><span class="wrong">Wrong:</span> "they could be bluffing, so I call." <span class="right">Right:</span> count the bluffs and compare their share with the price.</li>
+<li><span class="wrong">Wrong:</span> counting a hand that beats you twice in two lists. <span class="right">Right:</span> each combination goes in one list only.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Pair:  left × (left − 1) ÷ 2
+Unpaired:  first left × second left
+Suited:  suits with both cards left
+Offsuit = unpaired − suited
+Remove: board cards and your cards
+Call when bluffs ÷ all bets
+  > bet ÷ (pot + bet + bet)</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Count combinations, then remove what you can see.</li>
+<li>Your cards are blockers: they change their range too.</li>
+<li>The opening river: 6 bluffs in 23 combinations, 26.1%, against 33.3% needed: fold.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 15 correct</p>
+<div class="box pq" data-format="int" data-answer="6">
+<p class="pq-q"><strong>1.</strong> How many combinations of pocket aces are there before the flop?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>6</strong></p>
+<p>Four aces, choose two: 4 × 3 ÷ 2 = 6.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="16">
+<p class="pq-q"><strong>2.</strong> How many combinations of ace-king are there before the flop, suited and offsuit together?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>16</strong></p>
+<p>Four aces times four kings: 16 (4 suited, 12 offsuit).</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="4">
+<p class="pq-q"><strong>3.</strong> How many combinations of 8♣7♣-type hands, eight-seven suited, are there before the flop?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>4</strong></p>
+<p>One per suit: 4.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="3">
+<p class="pq-q"><strong>4.</strong> The board is A♠ 8♦ 3♣. How many combinations of AA can your opponent hold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>3</strong></p>
+<p>Three aces left: 3 × 2 ÷ 2 = 3.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="2">
+<p class="pq-q"><strong>5.</strong> The board is K♥ Q♦ 5♠. How many combinations of king-queen suited can your opponent hold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>2</strong></p>
+<p>K♥ and Q♦ are gone, so hearts and diamonds can't make it suited: spades and clubs are left, 2.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="1">
+<p class="pq-q"><strong>6.</strong> The board is J♠ J♥ 4♦. How many combinations of JJ can your opponent hold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>1</strong></p>
+<p>Two jacks left: one way to hold both, 1.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="9">
+<p class="pq-q"><strong>7.</strong> The board is A♠ K♦ 8♣. How many combinations of ace-king can your opponent hold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>9</strong></p>
+<p>Three aces and three kings left: 3 × 3 = 9.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="9">
+<p class="pq-q"><strong>8.</strong> You hold A♥ K♥ on Q♠ J♦ 3♣. How many combinations of ace-king can your opponent hold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>9</strong></p>
+<p>3 aces × 3 kings = 9.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="3">
+<p class="pq-q"><strong>9.</strong> You hold K♥ K♦. The board is K♠ J♥ 7♦. How many combinations of KJ can your opponent hold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>3</strong></p>
+<p>One king left × three jacks left = 3.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="9">
+<p class="pq-q"><strong>10.</strong> You hold T♥ 9♥. The board is A♠ K♥ Q♦ J♣. How many combinations of T9 can your opponent hold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>9</strong></p>
+<p>Three tens and three nines left: 3 × 3 = 9.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="12">
+<p class="pq-q"><strong>11.</strong> You hold T♥ 6♥. The board is 9♠ 8♥ 3♦ 2♣ 7♠. How many combinations of JT can your opponent hold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>12</strong></p>
+<p>Four jacks × three tens (you hold T♥) = 12.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="28">
+<p class="pq-q"><strong>12.</strong> You hold A♠ 2♠. The board is Q♠ J♠ 4♦ 8♣ T♠. How many combinations of two spades can your opponent hold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>28</strong></p>
+<p>8 spades left: 8 × 7 ÷ 2 = 28.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="0">
+<p class="pq-q"><strong>13.</strong> You hold A♦ K♥. The board is A♠ A♥ 8♦ 5♣ K♠. How many combinations of AA can your opponent hold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0</strong></p>
+<p>Only one ace is left, so nobody can hold two: 0.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="6">
+<p class="pq-q"><strong>14.</strong> In the opening problem, how many of the opponent's betting combinations are bluffs?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>6</strong></p>
+<p>One each of Q♠J♠, J♠T♠, T♠8♠, A♠Q♠, A♠J♠ and A♠T♠: 6.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Call&quot;,&quot;Fold&quot;]" data-answer="Fold">
+<p class="pq-q"><strong>15.</strong> In the opening problem, call or fold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Fold</strong></p>
+<p>Bluffs are 26.1% of their bets; a pot-sized bet needs 33.3%.</p>
+</details>
+</div>
+</div>
+
+<p class="next">Next: Module 12, where short stacks turn every decision into all-in or fold, and the arithmetic of a shove.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
+<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>

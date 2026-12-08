@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deal Mathematics: Poker School Module 13 | MathsWins</title>
+<meta name="description" content="Tournament deal maths: chip chop and ICM chop worked through, why satellites change which hands to play, and turning a knockout bounty into chips.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/poker/module-13/">
+<meta property="og:title" content="Deal Mathematics: Poker School Module 13">
+<meta property="og:description" content="Tournament deal maths: chip chop and ICM chop worked through, why satellites change which hands to play, and turning a knockout bounty into chips.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/poker/module-13/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Deal Mathematics","description":"Tournament deal maths: chip chop and ICM chop worked through, why satellites change which hands to play, and turning a knockout bounty into chips.","url":"https://mathswins.co.uk/academy/poker/module-13/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Poker School","url":"https://mathswins.co.uk/academy/poker/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/poker/13.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="poker" data-module="13">
+
+<div class="kicker"><a href="/academy/poker/">Poker School</a> · Module 13</div>
+<h1>Deal Mathematics</h1>
+<p class="sub">Chip chop or ICM chop, satellites where a seat is all that counts, and what a bounty is worth in chips.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Three players are left in a tournament. A has 150,000 chips, B 100,000, you (C) 50,000. First pays £5,000, second £3,000, third £2,000.</p>
+<p>A suggests a deal: "Let's chip chop. Everyone takes their share of the chips as their share of the £10,000."</p>
+<p>Should you agree? A deal sounds fair because it's in proportion. (It's worked out in section 2.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A deal is fair to you when it pays at least what your chips are worth in prize money, and chip share is not the same thing.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The chip chop</div>
+<div><b>2</b>The ICM chop</div>
+<div><b>3</b>Satellites</div>
+<div><b>4</b>Knockout bounties</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out a chip chop, and a chop that guarantees the next prize first.</li>
+<li>Compare a chip chop with an ICM chop.</li>
+<li>Explain why satellites make even strong hands folds.</li>
+<li>Turn a knockout bounty into chips and reprice a call.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this lesson</h3>
+<p>This lesson is part of Poker School. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="poker.basic"></span></div><div class="range"><span data-tier-range="poker.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq00c7775lBbR9eHfcwg0o" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="poker.advanced"></span></div><div class="range"><span data-tier-range="poker.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228k0IJ01h7AT7eNcwg0q" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="poker.master"></span></div><div class="range"><span data-tier-range="poker.master"></span></div><a class="buy" href="https://buy.stripe.com/8x2cMYcrr3dt9J156Fcwg0r" target="_blank" rel="noopener">Get Master</a></div>
+<div class="tier" data-tier="pro"><div class="name">Pro</div><div class="price"><span data-price="poker.pro"></span></div><div class="range"><span data-tier-range="poker.pro"></span></div><a class="buy" href="https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p" target="_blank" rel="noopener">Get Pro</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/poker/">See everything in Poker School</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Deals are offered at most final tables, often fast and with pressure to agree. The short stack who takes a chip chop can walk away with less than the prize for finishing last.</div>
+
+<h2><span class="num">1</span>The chip chop</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A deal</dfn> (or chop): the players left agree to share the remaining prize money instead of playing on.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Chip chop</dfn>: each player's share of the money equals their share of the chips.</p></div>
+<div class="mb">Chips: 150,000 + 100,000 + 50,000
+  = 300,000
+A:  50.00% × £10,000 = £5,000
+B:  33.33% × £10,000 = £3,333
+C:  16.67% × £10,000 = £1,667</div>
+<p class="pln">You get £1,667, which is £333 less than the £2,000 you're guaranteed for finishing third.</p>
+<div class="box example"><span class="tag">Worked example: guarantee third place first</span>
+<p>A common variation pays everyone the smallest prize still to come, then chip chops the rest:</p>
+<div class="mb">Floor:  £2,000 × 3 = £6,000
+Rest:  £10,000 − £6,000 = £4,000
+C:  £2,000 + 16.67% × £4,000
+  = £2,667
+A:  £4,000     B:  £3,333</div>
+<p class="pln">Now you get £2,667: at least third prize, plus your share of what's left.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A straight chip chop can pay a short stack less than last place.</li>
+<li>Guaranteeing the next prize first fixes that.</li>
+<li>Here: £1,667 straight, £2,667 with third guaranteed.</li></ol></div>
+
+<h2><span class="num">2</span>The ICM chop</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>ICM chop</dfn>: each player is paid their ICM value (Module 10), the money their chips are worth given everyone's chances of each place.</p></div>
+<div class="box example"><span class="tag">Worked example: what your stack is worth</span>
+<div class="mb">C first:  50,000 ÷ 300,000 = 16.67%
+C second:
+  = 50.00% × 33.33% + 33.33% × 25.00%
+  = 25.00%
+C third:  1 − 16.67% − 25.00% = 58.33%</div>
+<p class="pln">You win one time in six and finish third more often than not.</p>
+<div class="mb">First:  £5,000 × 50,000 ÷ 300,000
+  = £833
+Second:  £3,000 × 25.00% = £750
+Third:   £2,000 × 58.33% = £1,167
+C is worth:
+  = £833 + £750 + £1,167
+  = <span class="hl">£2,750</span></div>
+<p class="pln">Your chips are worth £2,750 in prize money. The chip chop offers £1,667.</p></div>
+<div class="tw"><table><thead><tr><th>Player</th><th class="n">Chips</th><th class="n">Chip chop</th><th class="n">Third first</th><th class="n">ICM chop</th></tr></thead>
+<tbody><tr><td>A</td><td class="n">50.00%</td><td class="n">£5,000</td><td class="n">£4,000</td><td class="n">£3,850</td></tr><tr><td>B</td><td class="n">33.33%</td><td class="n">£3,333</td><td class="n">£3,333</td><td class="n">£3,400</td></tr><tr><td>C (you)</td><td class="n">16.67%</td><td class="n">£1,667</td><td class="n">£2,667</td><td class="n">£2,750</td></tr></tbody></table></div>
+<p class="pln">Each column adds up to the £10,000. The chip chop moves £1,150 to the chip leader compared with ICM.</p>
+<div class="box trap"><span class="tag">Trap: an ICM figure that doesn't add up</span>
+<p>Someone says ICM gives A £5,000 minus a little, about £4,400. Right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> A's ICM value is £3,850. Check: £3,850 + £3,400 + £2,750 makes the £10,000 exactly. A figure that breaks the total is wrong.</p>
+</details></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"What does the offer pay me? What does ICM say my chips are worth? What is the next prize? If the offer is below either, ask for more or play on."</p></div>
+<div class="why"><span class="tag">Why it matters</span>the leader proposes the chip chop because it pays the leader most. Knowing the ICM numbers lets you answer with a figure, not a feeling.</div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>ICM pays a short stack more than its chips, a big stack less.</li>
+<li>Here you're worth £2,750; a chip chop offers £1,667.</li>
+<li>Every column of a deal must add up to the prize pool.</li></ol></div>
+
+<h2><span class="num">3</span>Satellites</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A satellite</dfn>: a tournament whose prizes are identical seats in a bigger tournament. Extra chips beyond a seat are worth nothing.</p></div>
+<div class="box example"><span class="tag">Worked example: six left, five seats</span>
+<p>Six players with equal stacks; the top five each win a £500 seat. One player shoves; you're next, with the same stack. If either of you is knocked out, everyone left wins a seat.</p>
+<div class="mb">Fold share:  5 ÷ 6 = 83.3%
+Fold value:  5 ÷ 6 × £500
+  = £416.67
+Coin flip:  £500 ÷ 2 = £250.00
+Flip costs:  £416.67 − £250.00
+  = £166.67</div>
+<p class="pln">Folding is worth about £416.67, five-sixths of a seat. Calling a coin flip throws £166.67 of that away.</p></div>
+<div class="box example"><span class="tag">Worked example: pocket kings</span>
+<div class="felt">
+  <div class="row"><span class="pc-label">Your cards</span><span class="pc pc-lg pc-s">K<i>♠</i></span><span class="pc pc-lg pc-h">K<i>♥</i></span></div>
+  <div class="row"><span class="pc-label">The board</span></div>
+</div>
+<p>Say the shove could be any two cards. Kings win 82.2% and tie 0.6% (by simulation); a tie leaves everyone where they were.</p>
+<div class="mb">KK:  82.2% + 0.6% × 5 ÷ 6
+  = 82.7%
+82.7% &lt; 83.3%  →  <span class="hl">FOLD</span>
+AA:  85.0% + 0.5% × 5 ÷ 6
+  = 85.4%
+85.4% &gt; 83.3%  →  <span class="hl">CALL</span></div>
+<p class="pln">Folding gives you 83.3% of a seat. Kings fall just short of that, against any two cards; only aces clear it.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Isn't folding kings ridiculous?</p>
+<p>In a normal tournament, yes. Here there's no first prize to chase: a seat is a seat. Folding keeps your 83.3% chance without risking it. The odd-looking answer comes from the prize structure, not from the cards.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>In a satellite every seat is worth the same.</li>
+<li>Folding is worth your share of the seats; a call must beat it.</li>
+<li>Six left, five seats, equal stacks: kings fold, aces call.</li></ol></div>
+
+<h2><span class="num">4</span>Knockout bounties</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Progressive knockout</dfn> (PKO): part of each buy-in is a bounty on that player. Knock someone out and you get half their bounty in cash; the other half goes on your own head.</p></div>
+<p>To use a bounty in a pot-odds sum, turn the cash into chips at the rate the tournament sells chips for prize money:</p>
+<div class="mb">Chips per £:
+  = 10,000 ÷ £5
+  = 2,000
+KO cash:  £5 ÷ 2 = £2.50
+KO chips:  £2.50 × 2,000
+  = 5,000</div>
+<p class="pln">In a £10 PKO, £5 to the prize pool and £5 bounty, with 10,000 starting chips, knocking out a player on a starting bounty is worth about 5,000 chips.</p>
+<div class="box example"><span class="tag">Worked example: king-nine against a shove</span>
+<div class="felt">
+  <div class="row"><span class="pc-label">Your cards</span><span class="pc pc-lg pc-s">K<i>♠</i></span><span class="pc pc-lg pc-d">9<i>♦</i></span></div>
+  <div class="row"><span class="pc-label">The board</span></div>
+</div>
+<p>Blinds 500 and 1,000. A player with a starting bounty shoves 8,000 from the button; the small blind folds. You're in the big blind and cover them. Against their range (any pair, any ace, two cards ten or higher) king-nine wins 38.7% (by simulation).</p>
+<div class="mb">To call:  8,000 − 1,000 = 7,000
+Pot:  8,000 + 8,000 + 500
+  = 16,500
+No bounty:  7,000 ÷ 16,500 = 42.4%
+Bounty:  7,000 ÷ (16,500 + 5,000)
+  = 32.6%
+38.7% &lt; 42.4%  →  FOLD
+38.7% &gt; 32.6%  →  <span class="hl">CALL</span></div>
+<p class="pln">Without the bounty, king-nine is a fold. The bounty adds 5,000 chips to what you win, the price drops to 32.6%, and it's a call.</p></div>
+<div class="box trap"><span class="tag">Trap: the bounty when you don't cover them</span>
+<p>If the shover has more chips than you, does their bounty still count?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> You only collect a bounty by knocking the player out. If they cover you, winning the pot doesn't eliminate them, so the bounty adds nothing to your call.</p>
+</details></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> Three players have equal stacks, prizes £5,000, £3,000 and £2,000. What does each get in an ICM chop?</p>
+<p><strong>Q2.</strong> Same PKO as above. A player whose bounty has grown to £10 shoves, and you cover them. How many chips is knocking them out worth?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £3,333.</strong> Equal stacks give equal chances of each place, so each gets a third of the £10,000.<br>
+<em>Think: "Same chips, same chances, same money."</em></p>
+<p><strong>Q2. 10,000 chips.</strong> Half of £10 is £5 cash; £5 × 2,000 = 10,000.<br>
+<em>Think: "Half the bounty in cash, times the chip rate."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> accepting a chip chop as the short stack. <span class="right">Right:</span> compare it with your ICM value, and with the next prize.</li>
+<li><span class="wrong">Wrong:</span> trusting a deal figure because it's close to a prize. <span class="right">Right:</span> check every column adds up to the pool.</li>
+<li><span class="wrong">Wrong:</span> playing a satellite like a normal tournament. <span class="right">Right:</span> a seat is a seat; extra chips are worth nothing.</li>
+<li><span class="wrong">Wrong:</span> counting a bounty you can't win. <span class="right">Right:</span> it counts only if you cover the player.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Chip chop = chip share × pool
+Third first: prize + share × rest
+ICM: chance of each place × prize
+Satellite fold = seats ÷ players
+KO chips = half bounty
+  × starting stack ÷ pool part
+Need = call ÷ (pot + KO chips)</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A bounty is extra chips in the pot, but only if you cover the player.</li>
+<li>Here it turns king-nine from a fold into a call.</li>
+<li>These are chip sums: near the money, prize money (Module 10) still counts.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 16 correct</p>
+<div class="box pq" data-format="gbpRound" data-answer="1666.6666666666665">
+<p class="pq-q"><strong>1.</strong> Stacks 150,000, 100,000 and 50,000; prizes £5,000, £3,000, £2,000. Under a chip chop, what does the 50,000 stack receive?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£1,667</strong></p>
+<p>16.67% × £10,000 = £1,667.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpRound" data-answer="5000">
+<p class="pq-q"><strong>2.</strong> Same table. Under a chip chop, what does the 150,000 stack receive?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£5,000</strong></p>
+<p>50.00% × £10,000 = £5,000.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpRound" data-answer="2666.6666666666665">
+<p class="pq-q"><strong>3.</strong> Same table. Everyone is first paid third prize, then the rest is chip chopped. What does the 50,000 stack receive?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£2,667</strong></p>
+<p>£2,000 + 16.67% × £4,000 = £2,667.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.16666666666666666">
+<p class="pq-q"><strong>4.</strong> Same table. What is the 50,000 stack's chance of finishing first under ICM?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>16.67%</strong></p>
+<p>50,000 ÷ 300,000 = 16.67%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpRound" data-answer="2750">
+<p class="pq-q"><strong>5.</strong> Same table. What is the 50,000 stack worth under ICM?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£2,750</strong></p>
+<p>£833 + £750 + £1,167 = £2,750.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpRound" data-answer="3850">
+<p class="pq-q"><strong>6.</strong> Same table. What is the 150,000 stack worth under ICM?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£3,850</strong></p>
+<p>Worked the same way: £3,850. Check: £3,850 + £3,400 + £2,750 = £10,000.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Yes&quot;,&quot;No&quot;]" data-answer="No">
+<p class="pq-q"><strong>7.</strong> As the 50,000 stack, should you accept a straight chip chop?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>No</strong></p>
+<p>It pays £1,667, less than third prize and far less than your ICM value of £2,750.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpRound" data-answer="3333.3333333333335">
+<p class="pq-q"><strong>8.</strong> Three players with equal stacks; prizes £5,000, £3,000, £2,000. What does each receive in an ICM chop?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£3,333</strong></p>
+<p>£10,000 ÷ 3 = £3,333.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="416.6666666666667">
+<p class="pq-q"><strong>9.</strong> A satellite: six left, five equal seats worth £500, equal stacks. What is folding worth, in pounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£416.67</strong></p>
+<p>5 ÷ 6 × £500 = £416.67.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="250">
+<p class="pq-q"><strong>10.</strong> Same satellite. You call an all-in and it's a coin flip. How much is that worth, in pounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£250.00</strong></p>
+<p>£500 ÷ 2 = £250.00: £166.67 less than folding.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Call&quot;,&quot;Fold&quot;]" data-answer="Fold">
+<p class="pq-q"><strong>11.</strong> Same satellite, against a shove with any two cards. Call or fold with pocket kings?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Fold</strong></p>
+<p>Kings are worth 82.7% of a seat if you call, below the 83.3% for folding.</p>
+</details>
+</div>
+<div class="box pq" data-format="count" data-answer="2000">
+<p class="pq-q"><strong>12.</strong> A £10 PKO: £5 to the prize pool, £5 bounty, 10,000 starting chips. How many chips is £1 of prize money worth?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>2,000</strong></p>
+<p>10,000 ÷ £5 = 2,000.</p>
+</details>
+</div>
+<div class="box pq" data-format="count" data-answer="5000">
+<p class="pq-q"><strong>13.</strong> Same PKO. How many chips is knocking out a player on a starting bounty worth?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>5,000</strong></p>
+<p>£2.50 × 2,000 = 5,000.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.42424242424242425">
+<p class="pq-q"><strong>14.</strong> In the king-nine example, what share must you win to call without counting the bounty?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>42.4%</strong></p>
+<p>7,000 ÷ 16,500 = 42.4%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.32558139534883723">
+<p class="pq-q"><strong>15.</strong> And counting the bounty?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>32.6%</strong></p>
+<p>7,000 ÷ (16,500 + 5,000) = 32.6%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Call&quot;,&quot;Fold&quot;]" data-answer="Call">
+<p class="pq-q"><strong>16.</strong> King-nine wins 38.7% against that shove. Counting the bounty, call or fold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Call</strong></p>
+<p>38.7% is above the 32.6% needed once the bounty is counted.</p>
+</details>
+</div>
+</div>
+
+<p class="next">Next: Module 14, playing a big stack and a bubble when chips and prize money pull in different directions.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
+<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>

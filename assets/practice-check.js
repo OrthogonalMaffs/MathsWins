@@ -26,7 +26,7 @@
   var SHOWN = {
     int: same, count: same, dec3: same,
     pct0: percent, pct1: percent, pct2: percent, pp1: percent,
-    gbp: same, gbpSigned: same,
+    gbp: same, gbpSigned: same, chipsSigned: same,
     gbpRound: Math.abs, gbpAbs: Math.abs
   };
 

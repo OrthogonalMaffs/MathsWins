@@ -212,6 +212,7 @@ var SHOW = {
   gbpRound: function (v) { return money(v, 0); },
   gbpAbs: function (v) { return money(v, 2); },
   gbpSigned: function (v) { return (v < 0 ? '−' : '+') + money(v, 2); },
+  chipsSigned: function (v) { var n = Math.round(v); return (n < 0 ? '−' : '+') + money(Math.abs(n), 0).slice(1); },
   callFold: function (v) { return v === true ? 'CALL' : 'FOLD'; },
   cmp: function (v) { return v === true ? '&gt;' : '&lt;'; },
   count: function (v) { assert.ok(Number.isInteger(Math.round(v * 1e6) / 1e6), 'count from a whole number'); return money(Math.round(v), 0).slice(1); },
@@ -509,6 +510,8 @@ marks({ value: 0.488, format: 'pct1' }, ['48.8', '49', '48.8%', ' 48.8 % ', '+48
 marks({ value: 1 / 3, format: 'pct1' }, ['33.3', '33', '33.3%', '33.33'], ['30', '3', '34', '33.4']);
 marks({ value: -500 / 46, format: 'gbpSigned' }, ['\u221210.87', '-10.87', '-11', '-£10.87', '\u2212£10.87', '£-10.87', '-10.9'], ['10.87', '+10.87', '11', '-10', '-10.86']);
 marks({ value: 500 / 92, format: 'gbpSigned' }, ['+£5.43', '5.43', '5'], ['-5.43', '6']);
+marks({ value: 220.7, format: 'chipsSigned' }, ['+221', '221', '220.7'], ['-221', '220', '2,207']);
+marks({ value: -325.3, format: 'chipsSigned' }, ['\u2212325', '-325', '-325.3'], ['325', '-326']);
 marks({ value: -500 / 46, format: 'gbpAbs' }, ['10.87', '£10.87'], ['-10.87']);
 marks({ value: 15, format: 'int' }, ['15', '15.0'], ['14', '16', '1', '-15', '15.4']);
 marks({ value: 14, format: 'int' }, ['14'], ['15.0']);
