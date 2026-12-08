@@ -134,6 +134,9 @@ near(P.allIn([200000, 100000, 60000, 40000], [5000, 3000, 2000], 0, 1).need, 0.5
 near(P.allIn([5000, 3000, 2000], [500, 300, 200], 1, 0).need, 0.6071, 0.0001, 'Module 10: B must win 60.7%');
 check(P.allIn([5000, 3000, 2000], [500, 300, 200], 1, 0).lose === 200, 'a player knocked out third of three takes third prize');
 near(P.allIn([5000, 3000, 2000], [1000], 1, 0).need, 0.5, 1e-12, 'one prize: chips are money, half is enough');
+// Rounded money must never move the answer (found in review: whole pounds gave 52.4% and 100%).
+near(P.allIn([200000, 100000, 60000, 10000], [500, 300, 200], 0, 3).need, 0.505, 0.0005, 'leader against a tiny stack: 50.5%');
+near(P.allIn([234000, 1000, 173000], [499, 309, 192], 0, 1).need, 0.500, 0.0005, 'leader against 1,000 chips: 50.0%');
 var flat = P.allIn([5000, 3000], [100, 100], 1, 0);
 check(flat.need === null && flat.factor === null, 'equal prizes already won: nothing at stake');
 // A knockout's prizes: the values always add up to the pool, whoever is out.
@@ -150,7 +153,8 @@ for (var t3 = 0; t3 < 300; t3++) {
     var ai = P.allIn(st3, pz3, me3, th3);
     check(ai.win >= ai.now - 1e-9 && ai.now >= ai.lose - 1e-9, 'winning chips never loses prize money, trial ' + t3);
     check(ai.need === null || (ai.need >= 0 && ai.need <= 1), 'the win rate needed is a share, trial ' + t3);
-    check(Math.abs(ai.shown.loss - (ai.shown.now - ai.shown.lose)) < 1e-9 && Math.abs(ai.shown.gain - (ai.shown.win - ai.shown.now)) < 1e-9, 'shown all-in sums add up');
+    check(Math.abs(ai.shown.loss - (ai.shown.now - ai.shown.lose)) < 0.001 && Math.abs(ai.shown.gain - (ai.shown.win - ai.shown.now)) < 0.001, 'shown all-in sums add up');
+    check(ai.need === null ? (ai.loss < 0.005 && ai.gain < 0.005) : Math.abs(ai.need - ai.loss / (ai.loss + ai.gain)) < 1e-12, 'the win rate needed is from the exact figures, trial ' + t3);
   }
 }
 var potBet = P.bet(100, 100), halfBet = P.bet(100, 50), overBet = P.bet(100, 200);
@@ -169,6 +173,14 @@ for (var t4 = 0; t4 < 500; t4++) {
   gg.streets.forEach(function (s) { near(s.pot, pot4, 1e-6 * pot4, 'pot before a street'); near(s.bet / s.pot, gg.fraction, 1e-6, 'same fraction each street'); put += s.bet; pot4 += 2 * s.bet; });
   near(put, gs, 1e-9 * gs, 'the bets add up to the stack'); near(pot4, gp + 2 * gs, 1e-6 * pot4, 'final pot is pot plus both stacks');
 }
+// The fraction shown follows from the multiplier shown, for every pot and stack (found in review: 23% did not).
+var shownBad = [];
+for (var gp2 = 1; gp2 <= 60; gp2++) for (var gs2 = 1; gs2 <= 120; gs2++) for (var gn2 = 1; gn2 <= 3; gn2++) {
+  var sh2 = P.geometric(gp2, gs2, gn2).shown;
+  if (((Number(sh2.growth) - 1) / 2 * 100).toFixed(1) + '%' !== sh2.fraction || !/^\d+\.\d{4,}$/.test(sh2.growth)) shownBad.push([gp2, gs2, gn2].join('/'));
+}
+check(!shownBad.length, 'sizing: the shown fraction follows from the shown multiplier: ' + shownBad.length + ' failed, e.g. ' + shownBad[0]);
+check(P.geometric(20, 60, 3).shown.fraction === '45.6%', 'pot 20, stack 60, three streets: 45.6%, shown multiplier ' + P.geometric(20, 60, 3).shown.growth);
 
 // 6. Short stacks: Module 12's figures.
 var fold = 921 / 1225;

@@ -267,25 +267,24 @@
   // with nothing else in the pot. What `me` is worth now, after winning and after
   // losing; the bubble factor (loss / gain); and the share of the time `me` must
   // win for the all-in to pay: loss / (loss + gain).
-  function allIn(stacks, prizes, me, them, unit) {
+  function allIn(stacks, prizes, me, them) {
     var m = Math.min(stacks[me], stacks[them]);
     var w = stacks.slice(), l = stacks.slice();
     w[me] += m; w[them] -= m; l[me] -= m; l[them] += m;
     var now = icmWithBusts(stacks, prizes)[me], win = icmWithBusts(w, prizes)[me], lose = icmWithBusts(l, prizes)[me];
-    // `shown` is the same sum from the figures as displayed (rounded to `unit`,
-    // 0.01 unless given), so the working on screen gives the answer on screen.
-    function sums(n, w, lo) {
-      var loss = n - lo, gain = w - n;
-      return {
-        now: n, win: w, lose: lo, loss: loss, gain: gain,
-        // Nothing to gain: no win rate is enough (Infinity, 1). Nothing at stake either way: null.
-        factor: gain > 0 ? loss / gain : (loss > 0 ? Infinity : null),
-        need: loss + gain > 0 ? loss / (loss + gain) : null
-      };
-    }
-    var u = unit || 0.01, out = sums(now, win, lose);
-    out.shown = sums(roundTo(now, u), roundTo(win, u), roundTo(lose, u));
-    return out;
+    // The factor and the win rate needed always come from the exact figures:
+    // rounded money can move them (a gain of pennies rounds to nothing).
+    // Less than a penny at stake either way counts as nothing at stake: null.
+    var loss = now - lose, gain = win - now, atStake = loss >= 0.005 || gain >= 0.005;
+    // `shown`: the money to the penny, with a loss and gain that follow from
+    // the figures shown. For display only; nothing is worked out from it.
+    var sn = roundTo(now, 0.01), sw = roundTo(win, 0.01), sl = roundTo(lose, 0.01);
+    return {
+      now: now, win: win, lose: lose, loss: loss, gain: gain,
+      factor: !atStake ? null : gain > 0 ? loss / gain : Infinity,
+      need: !atStake ? null : loss / (loss + gain),
+      shown: { now: sn, win: sw, lose: sl, loss: roundTo(sn - sl, 0.01), gain: roundTo(sw - sn, 0.01) }
+    };
   }
 
   // ---------------------------------------------------------------------------
@@ -311,7 +310,12 @@
       out.push({ pot: p, bet: b });
       left -= b; p += b + b;
     }
-    return { fraction: fraction, growth: growth, streets: out };
+    // `shown`: the multiplier with enough decimal places (four or more) that
+    // (multiplier - 1) / 2, worked out from the figure shown, gives the
+    // fraction shown (a percentage to one decimal place).
+    var places = 4, tenths = function (x) { return (x * 100).toFixed(1); };
+    while (places < 12 && tenths((Number(growth.toFixed(places)) - 1) / 2) !== tenths(fraction)) places++;
+    return { fraction: fraction, growth: growth, streets: out, shown: { growth: growth.toFixed(places), fraction: tenths(fraction) + '%' } };
   }
 
   // Rounds each share to a whole `unit` (1 for pounds, 0.01 for pence) so that

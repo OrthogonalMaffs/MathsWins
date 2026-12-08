@@ -367,7 +367,6 @@
   }
 
   // --- Shared by the tools below ----------------------------------------------
-  function cash(n, unit) { return unit === 1 ? wholePounds(n) : pounds(n); }
   // A plain amount (pounds, chips or big blinds): whole if it is, otherwise two decimals.
   function plainAmount(n) { return fixed(n, Math.abs(n - Math.round(n)) < 0.005 ? 0 : 2); }
   // An amount typed with at most two decimal places; NaN otherwise.
@@ -383,8 +382,10 @@
     function pick(n) {
       var keepMe = me ? Number(me.value) : 2, keepThem = them ? Number(them.value) : 1;
       pickers.textContent = '';
-      me = select(pickers, 'You are', options(n), keepMe <= n ? keepMe : 2);
-      them = select(pickers, 'All-in against', options(n), keepThem <= n ? keepThem : 1);
+      if (keepMe > n) keepMe = 2;
+      if (keepThem > n || keepThem === keepMe) keepThem = keepMe === 1 ? 2 : 1;
+      me = select(pickers, 'You are', options(n), keepMe);
+      them = select(pickers, 'All-in against', options(n), keepThem);
     }
     var players = playersInput(form, { stacks: ['200,000', '100,000', '60,000', '40,000'], prizes: ['5,000', '3,000', '2,000', ''] }, function (n) { pick(n); run(); });
     form.appendChild(pickers);
@@ -398,18 +399,18 @@
       if (typed.error) return show(out, [problem(typed.error)]);
       var s = typed.stacks, p = typed.prizes, a = Number(me.value) - 1, b = Number(them.value) - 1;
       if (a === b) return show(out, [problem('Choose two different players.')]);
-      var pool = p.reduce(function (x, y) { return x + y; }, 0);
-      // Whole pounds for a big prize pool; pence otherwise, so rounding can't move the answer.
-      var unit = moneyUnit(pool) === 1 && pool >= 1000 ? 1 : 0.01;
+      // Money to the penny. The factor and the win rate come from the exact
+      // figures (rounded money can move them), so their lines are in words.
+      var m = pounds;
       function side(i, j) {
-        var r = P.allIn(s, p, i, j, unit).shown, m = function (x) { return cash(x, unit); };
-        var lines = ['Player ' + (i + 1) + ', ' + grouped(s[i]) + (s[i] === 1 ? ' chip' : ' chips'), 'Now:   ' + m(r.now), 'Win:   ' + m(r.win), 'Lose:  ' + m(r.lose)]
-          .concat(sumLines('Loss:', m(r.now) + ' − ' + m(r.lose), m(r.loss)))
-          .concat(sumLines('Gain:', m(r.win) + ' − ' + m(r.now), m(r.gain)));
+        var r = P.allIn(s, p, i, j), w = r.shown;
+        var lines = ['Player ' + (i + 1) + ', ' + grouped(s[i]) + (s[i] === 1 ? ' chip' : ' chips'), 'Now:   ' + m(w.now), 'Win:   ' + m(w.win), 'Lose:  ' + m(w.lose)]
+          .concat(sumLines('Loss:', m(w.now) + ' \u2212 ' + m(w.lose), m(w.loss)))
+          .concat(sumLines('Gain:', m(w.win) + ' \u2212 ' + m(w.now), m(w.gain)));
         if (r.need === null) lines.push('Nothing at stake');
         else {
-          if (r.gain > 0) lines = lines.concat(sumLines('Bubble factor:', m(r.loss) + ' ÷ ' + m(r.gain), r.factor.toFixed(1)));
-          lines.push('Must win:  loss ÷ (loss + gain)', '  = ' + pct(r.need));
+          if (r.factor !== Infinity) lines.push('Bubble factor:  loss \u00f7 gain', '  = ' + r.factor.toFixed(1));
+          lines.push('Must win:  loss \u00f7 (loss + gain)', '  = ' + pct(r.need));
         }
         return { r: r, box: mathsBox(lines) };
       }
@@ -418,10 +419,10 @@
         var who = 'Player ' + (i + 1);
         if (r.need === null) return who + ' has nothing at stake: winning or losing this all-in changes none of their prize money.';
         var t = who + ' must win ' + pct(r.need) + ' of the time for the all-in to pay';
-        if (s[i] <= s[j]) t += '; if they lose they are out in ' + ordinal(n) + ' place, which pays ' + cash(p[n - 1] || 0, unit);
+        if (s[i] <= s[j]) t += '; if they lose they are out in ' + ordinal(n) + ' place, which pays ' + m(p[n - 1] || 0);
         return t + '.';
       }
-      show(out, [x.box, y.box, plain(says(a, x.r, b) + ' ' + says(b, y.r, a) + ' With chips worth their face value, as in a cash game, each would need 50.0%.')]);
+      show(out, [x.box, y.box, plain(says(a, x.r, b) + ' ' + says(b, y.r, a) + ' With chips worth their face value, as in a cash game, each would need 50.0%. Money is shown to the penny; the bubble factor and the win rate are worked out from the unrounded figures.')]);
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
     run();
@@ -444,8 +445,8 @@
       if (!(p > 0 && b > 0)) return show(out, [problem('The pot and the bet must each be an amount above 0, with no more than two decimal places.')]);
       var hasValue = value.value.trim() !== '', v = hasValue ? number(value.value) : 0;
       if (hasValue && !(v >= 0 && v === Math.round(v))) return show(out, [problem('Value combinations must be a whole number, or left empty.')]);
-      var hasFold = folds.value.trim() !== '', f = hasFold ? number(folds.value.replace('%', '')) : 0;
-      if (hasFold && !(f >= 0 && f <= 100)) return show(out, [problem('How often they fold must be a percentage from 0 to 100, or left empty.')]);
+      var hasFold = folds.value.trim() !== '', f = hasFold ? amount(folds.value.replace('%', '')) : 0;
+      if (hasFold && !(f >= 0 && f <= 100)) return show(out, [problem('How often they fold must be a percentage from 0 to 100 with no more than two decimal places, or left empty.')]);
       var r = P.bet(p, b), m = function (x) { return '£' + plainAmount(x); };
       var lines = sumLines('Break-even folds:', m(b) + ' ÷ ' + m(p + b), pct(r.alpha))
         .concat(sumLines('They must continue:', m(p) + ' ÷ ' + m(p + b), pct(r.defend)))
@@ -491,9 +492,10 @@
       var bets = P.roundToTotal(g.streets.map(function (x) { return x.bet; }), s, 0.01), running = p;
       if (bets.some(function (b) { return !(b > 0); })) return show(out, [problem('These amounts are too small to split into bets to the nearest 0.01. Use a bigger unit, such as chips in place of big blinds.')]);
       var share = fixed(g.fraction * 100, 1) + '%';
+      var growth = fixed(Number(g.shown.growth), g.shown.growth.split('.')[1].length);
       var lines = sumLines('Final pot:', a(p) + ' + ' + a(s) + ' + ' + a(s), a(p + s + s))
         .concat(sumLines('Growth:', a(p + s + s) + ' ÷ ' + a(p), fixed((p + s + s) / p, 2) + ' times'))
-        .concat(['Each street multiplies the pot', '  by ' + fixed(g.growth, 3), 'Fraction:  (that − one) ÷ two', '  = ' + share + ' of the pot']);
+        .concat(['Each street multiplies the pot', '  by ' + growth, 'Fraction:  (' + growth + ' \u2212 1) \u00f7 2', '  = ' + share + ' of the pot']);
       var plan = [];
       bets.forEach(function (b, i) { plan.push(STREETS[n][i] + '  ' + a(b) + ' into ' + a(running)); running += b + b; });
       if (n > 1) plan = plan.concat(sumLines('Total:', bets.map(a).join(' + '), a(s)));

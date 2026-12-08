@@ -293,7 +293,7 @@ module.exports = {
     { q: 'Which bet size lets you bluff with the most hands while staying balanced?', options: ['Half pot', 'Pot', 'Twice pot'], answer: 'Twice pot', explain: 'Bluff share grows with the bet: {{shareHalf}}, {{sharePot}}, {{shareOver}}.' },
     { q: 'Three spades are on the board. With no spade in your hand, how many flush combinations can your opponent hold?', answer: 'flushes', explain: '{{flushLeft}} spades left: {{flushLeft}} × ({{flushLeft}} − 1) ÷ 2 = {{flushes}}.' },
     { q: 'You hold one spade. How many flush combinations can they hold now?', answer: 'flushesYou', explain: '{{flushLeftYou}} spades left: {{flushLeftYou}} × ({{flushLeftYou}} − 1) ÷ 2 = {{flushesYou}}.' },
-    { q: 'You can bluff with A♠5♦ or with 8♦7♦ on that board. Which is the better bluff?', options: ['A♠5♦', '8♦7♦'], answer: 'A♠5♦', explain: 'The ace of spades removes every ace-high flush from their hands, so they fold more often.' },
+    { q: 'The board is K♠ 9♠ 4♠ 7♦ 2♣. You can bluff with one of two hands. Which is the better bluff?', options: ['A♠ 5♦', '8♦ 6♦'], answer: 'A♠ 5♦', explain: 'The ace of spades removes every ace-high flush from their hands, so they fold more often.' },
     { q: 'You have {{qValue}} value combinations and bet {{qBet|gbp}} into {{qPot|gbp}}. How many bluffs balance them?', answer: 'qBluffs', explain: '{{qValue}} × {{qBet|gbp}} ÷ {{qAfter}} = {{qBluffs}}.' }
   ]
 };

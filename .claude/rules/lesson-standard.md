@@ -46,6 +46,7 @@ A question is one of two kinds:
 Rules:
 - **No free-text answers.** They cannot be marked reliably.
 - **Every answer is computed or a fixed option.** None is typed as a number.
+- **A question, with its options, names each card once.** No deal has two of a card; the test fails on a repeat, so give alternative hands that share a card in separate questions.
 - **Every question has an explanation that shows the working** and the reason. `explain` is text with `{{ }}`, or a list of blocks if it needs a maths box; the 35-character limit for an answer applies.
 - A number is right when the true value, rounded to the decimal places the learner typed, is what they typed (33.3% accepts 33.3 and 33, not 30), and the sign matches. The whole rule is in `practice-check.js`, with its tests in `test-lessons.js`; no lesson marks an answer itself.
 - Each answer sits in a "Show the answer" block, which works without JavaScript. `lesson.js` adds the input or the buttons, and the tally. Nothing is stored.

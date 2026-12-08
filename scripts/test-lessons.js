@@ -395,6 +395,21 @@ function pageProblems(html, entry, partials, sitemap) {
 // 7. Practice
 // ---------------------------------------------------------------------------
 
+// Cards named in a piece of text ("A♠", "10♦", "[[Kh]]") that appear more than once.
+function repeatedCards(text) {
+  var SUIT = { '\u2660': 's', '\u2665': 'h', '\u2666': 'd', '\u2663': 'c' }, seen = {}, twice = [];
+  (String(text).match(/(?:10|[2-9TJQKA])[\u2660\u2665\u2666\u2663]|\[\[(?:10|[2-9TJQKA])[shdc]\]\]/g) || []).forEach(function (t) {
+    var c = t.charAt(0) === '[' ? t.slice(2, -2) : t.slice(0, -1) + SUIT[t.slice(-1)];
+    c = c.replace(/^10/, 'T');
+    if (seen[c] && twice.indexOf(c) === -1) twice.push(c);
+    seen[c] = true;
+  });
+  return twice;
+}
+assert.deepStrictEqual(repeatedCards('You hold 8\u26667\u2666. The board is K\u2660 9\u2660 4\u2660 7\u2666 2\u2663.'), ['7d'], 'a card dealt twice is found');
+assert.deepStrictEqual(repeatedCards('You hold [[Ah]] and A\u2665, on 10\u2660 T\u2660'), ['Ah', 'Ts'], 'small cards and tens are read too');
+assert.deepStrictEqual(repeatedCards('A\u2660 5\u2666 or 8\u2666 6\u2666 on K\u2660 9\u2660 4\u2660 7\u2666 2\u2663'), [], 'different cards pass');
+
 function practiceProblems(lesson, html) {
   var out = [];
   var need = function (ok, msg) { if (!ok) out.push(msg); };
@@ -418,6 +433,8 @@ function practiceProblems(lesson, html) {
   lesson.practice.forEach(function (p, i) {
     var where = 'practice question ' + (i + 1);
     need(p.q, where + ' has no question');
+    var twice = repeatedCards(String(p.q) + ' ' + (p.options || []).join(' '));
+    need(!twice.length, where + ' names the same card twice (' + twice.join(', ') + '): no deal has two of a card');
     need(p.explain && p.explain.length, where + ' has no explanation');
     need(Object.keys(p).every(function (k) { return ['q', 'options', 'answer', 'explain'].indexOf(k) !== -1; }), where + ' has a field that is not q, options, answer or explain');
     var attrs = unesc(String(built[i]).split('>\n')[0]);
