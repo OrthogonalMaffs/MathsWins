@@ -3,7 +3,8 @@
 //
 // Covers: Stripe signature accept / bad signature / stale timestamp;
 // getPurchases cache hit, miss and force (stub KV, stubbed lookupPurchases);
-// the webhook handler's invalidation for each event type.
+// the webhook handler's invalidation for each of its five event types,
+// including the no-email and failed-lookup paths.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -49,10 +50,19 @@ function makeKV(initial = {}) {
   };
 }
 
+// Stripe reads made by the webhook (customers/{id}, charges/{id}).
+const stripeGetCalls = [];
+let stripeObjects = {};
+async function stripeGet(path, params, apiKey) {
+  stripeGetCalls.push({ path, apiKey });
+  if (!(path in stripeObjects)) throw new Error(`Stripe ${path} 404: no such object`);
+  return stripeObjects[path];
+}
+
 const api = new Function(
-  'lookupPurchases', 'buildProductList', 'console',
+  'lookupPurchases', 'buildProductList', 'console', 'stripeGet',
   `${m[1]}\nreturn { getPurchases, invalidatePurchases, verifyStripeSignature, handleStripeWebhook };`,
-)(lookupPurchases, buildProductList, fakeConsole);
+)(lookupPurchases, buildProductList, fakeConsole, stripeGet);
 
 // --- 1. Signature ------------------------------------------------------------
 const SECRET = 'whsec_test_secret';
@@ -136,7 +146,7 @@ const seeded = () => makeKV({
   'upgrade-credit:buyer@x.com': '{}',
   'purchases:other@x.com': '[]',
 });
-const env = (kv) => ({ RESTORE_KV: kv, STRIPE_WEBHOOK_SECRET: SECRET });
+const env = (kv) => ({ RESTORE_KV: kv, STRIPE_WEBHOOK_SECRET: SECRET, STRIPE_SECRET_KEY: 'rk_hook' });
 
 { // checkout.session.completed
   const kv = seeded();
@@ -157,6 +167,73 @@ const env = (kv) => ({ RESTORE_KV: kv, STRIPE_WEBHOOK_SECRET: SECRET });
     assert.equal(kv.store.has('purchases:buyer@x.com'), false);
     assert.equal(kv.store.has('upgrade-credit:buyer@x.com'), false);
   }
+}
+// Subscription changed or ended: email comes from the subscription's customer.
+for (const type of ['customer.subscription.updated', 'customer.subscription.deleted']) {
+  for (const customer of ['cus_1', { id: 'cus_1' }]) { // id, or an expanded object
+    const kv = seeded();
+    stripeGetCalls.length = 0;
+    stripeObjects = { 'customers/cus_1': { id: 'cus_1', email: 'Buyer@X.com' } };
+    const r = await api.handleStripeWebhook(webhookRequest({ id: 'evt_s', type, data: { object: { id: 'sub_1', customer } } }), env(kv));
+    assert.equal(r.status, 200);
+    assert.deepEqual(stripeGetCalls, [{ path: 'customers/cus_1', apiKey: 'rk_hook' }]);
+    assert.equal(kv.store.has('purchases:buyer@x.com'), false, `${type} clears purchases`);
+    assert.equal(kv.store.has('upgrade-credit:buyer@x.com'), false, `${type} clears upgrade credit`);
+    assert.equal(kv.store.has('purchases:other@x.com'), true, 'other buyers untouched');
+  }
+}
+// Dispute closed: email comes from the dispute's charge (billing details, then receipt email).
+for (const chargeObj of [{ billing_details: { email: 'buyer@x.com' } }, { billing_details: { email: null }, receipt_email: 'buyer@x.com' }]) {
+  const kv = seeded();
+  stripeGetCalls.length = 0;
+  stripeObjects = { 'charges/ch_1': chargeObj };
+  const r = await api.handleStripeWebhook(webhookRequest({
+    id: 'evt_d', type: 'charge.dispute.closed', data: { object: { id: 'dp_1', charge: 'ch_1', status: 'lost' } },
+  }), env(kv));
+  assert.equal(r.status, 200);
+  assert.deepEqual(stripeGetCalls, [{ path: 'charges/ch_1', apiKey: 'rk_hook' }]);
+  assert.equal(kv.store.has('purchases:buyer@x.com'), false, 'charge.dispute.closed clears purchases');
+  assert.equal(kv.store.has('upgrade-credit:buyer@x.com'), false);
+  assert.equal(kv.store.has('purchases:other@x.com'), true);
+}
+// The three looked-up events with no email to be found: 200, a warning, nothing deleted.
+for (const [type, object, objects] of [
+  ['customer.subscription.updated', { customer: 'cus_gone' }, { 'customers/cus_gone': { id: 'cus_gone', deleted: true } }],
+  ['customer.subscription.deleted', { customer: 'cus_blank' }, { 'customers/cus_blank': { id: 'cus_blank', email: null } }],
+  ['customer.subscription.updated', {}, {}], // no customer on the event at all
+  ['charge.dispute.closed', { charge: 'ch_blank' }, { 'charges/ch_blank': { billing_details: {}, receipt_email: null } }],
+  ['charge.dispute.closed', {}, {}],
+]) {
+  logs.length = 0;
+  const kv = seeded();
+  stripeObjects = objects;
+  const r = await api.handleStripeWebhook(webhookRequest({ id: 'evt_noemail', type, data: { object } }), env(kv));
+  assert.equal(r.status, 200, `${type} with no email still 200`);
+  assert.equal(kv.ops.length, 0, `${type} with no email deletes nothing`);
+  assert.ok(logs.some(([lvl, msg]) => lvl === 'warn' && msg.includes('evt_noemail')), `${type} with no email is logged`);
+}
+// The Stripe lookup itself fails: logged as an error, still 200, nothing deleted.
+for (const [type, object] of [
+  ['customer.subscription.updated', { customer: 'cus_404' }],
+  ['customer.subscription.deleted', { customer: 'cus_404' }],
+  ['charge.dispute.closed', { charge: 'ch_404' }],
+]) {
+  logs.length = 0;
+  const kv = seeded();
+  stripeObjects = {};
+  const r = await api.handleStripeWebhook(webhookRequest({ id: 'evt_fail', type, data: { object } }), env(kv));
+  assert.equal(r.status, 200, `${type}: failed lookup still 200`);
+  assert.equal(kv.ops.length, 0);
+  assert.ok(logs.some(([lvl, msg]) => lvl === 'error' && msg.includes('evt_fail')), `${type}: failed lookup is logged`);
+}
+// Neighbouring events are still ignored without touching Stripe.
+for (const type of ['customer.subscription.created', 'charge.dispute.created', 'customer.subscription.paused']) {
+  const kv = seeded();
+  stripeGetCalls.length = 0;
+  const r = await api.handleStripeWebhook(webhookRequest({ id: 'evt_i', type, data: { object: { customer: 'cus_1', charge: 'ch_1' } } }), env(kv));
+  assert.equal(r.status, 200);
+  assert.equal(await r.text(), 'Ignored');
+  assert.equal(kv.ops.length + stripeGetCalls.length, 0);
 }
 { // other event: 200, nothing deleted
   const kv = seeded();
