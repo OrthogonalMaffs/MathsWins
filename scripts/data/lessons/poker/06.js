@@ -180,7 +180,7 @@ module.exports = {
           { pln: 'Call if you can expect to win about {{later}} or more after flopping a set; fold if you can\'t. With {{shortStack|gbp}} left behind, your opponent can\'t pay you that much: fold.' }
         ] },
         { box: 'think', body: [
-          '"Eight-and-a-half to one against the set, and I\'m paying ten. I need about five times my call back when I hit. Do they have it, and will they pay it? If yes, call. If they\'re short or careful, fold."'
+          '"Seven-and-a-half to one against the set, and I\'m paying ten. I need about five times my call back when I hit. Do they have it, and will they pay it? If yes, call. If they\'re short or careful, fold."'
         ] },
         { turn: {
           summary: 'Show the answers, and how to think them through',

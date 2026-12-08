@@ -165,7 +165,7 @@ module.exports = {
         { box: 'think', body: [
           '"How often will they call each size? Multiply by the bet. Pick the biggest number. If I don\'t know how they call, I don\'t know the best size yet."'
         ] },
-        { why: 'the same hand can earn half as much again with the right size. Over thousands of hands, that\'s most of the difference between good and average players.' },
+        { why: 'the same hand earns different amounts at different sizes. In this example the best size earns about a sixth more than the worst, every time, and small differences add up over many hands.' },
         { recap: [
           'Value bet earns (how often called) × bet, on these assumptions.',
           'Bigger isn\'t always better: it\'s called less.',
