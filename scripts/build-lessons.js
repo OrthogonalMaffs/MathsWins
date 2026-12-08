@@ -106,15 +106,18 @@ function whole(v, what) {
   if (typeof v !== 'number' || Math.abs(v - Math.round(v)) > 1e-9) throw new Error(what + ' needs a whole number, got ' + v);
   return Math.round(v);
 }
+// 1350 -> "1,350": every money format groups thousands.
+function grouped(digits) { return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function pounds(v, dp) { var p = Math.abs(v).toFixed(dp).split('.'); return '£' + grouped(p[0]) + (p[1] ? '.' + p[1] : ''); }
 var FORMATS = {
   int: function (v) { return String(whole(v, 'int')); },
   pct0: function (v) { return Math.round(v * 100) + '%'; },
   pct1: function (v) { return (v * 100).toFixed(1) + '%'; },
   dec3: function (v) { return v.toFixed(3); },
-  gbp: function (v) { var n = whole(v, 'gbp'); return (n < 0 ? '−' : '') + '£' + Math.abs(n); },
-  gbpRound: function (v) { return '£' + Math.round(v); },
-  gbpAbs: function (v) { return '£' + Math.abs(v).toFixed(2); },
-  gbpSigned: function (v) { return (v < 0 ? '−' : '+') + '£' + Math.abs(v).toFixed(2); },
+  gbp: function (v) { var n = whole(v, 'gbp'); return (n < 0 ? '−' : '') + pounds(n, 0); },
+  gbpRound: function (v) { return pounds(Math.round(v), 0); },
+  gbpAbs: function (v) { return pounds(v, 2); },
+  gbpSigned: function (v) { return (v < 0 ? '−' : '+') + pounds(v, 2); },
   callFold: function (v) { return v ? 'CALL' : 'FOLD'; },
   cmp: function (v) { return v ? '&gt;' : '&lt;'; }
 };

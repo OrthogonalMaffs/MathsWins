@@ -12,16 +12,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Poker School — 21 Modules of Poker Maths | MathsWins</title>
-<meta name="description" content="21 modules covering pot odds, equity, GTO, bluffing frequency, Kelly criterion. 280+ scenarios, 11 tools. Module 1 free.">
+<meta name="description" content="21 modules covering pot odds, equity, GTO, bluffing frequency and the Kelly criterion. Module 1 free.">
 <meta property="og:title" content="Poker School — 21 Modules of Poker Maths">
-<meta property="og:description" content="21 modules covering pot odds, equity, GTO, bluffing frequency, Kelly criterion. 280+ scenarios, 11 tools. Module 1 free.">
+<meta property="og:description" content="21 modules covering pot odds, equity, GTO, bluffing frequency and the Kelly criterion. Module 1 free.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mathswins.co.uk/academy/poker/">
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mathswins.co.uk/academy/poker/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"Poker School","description":"21 modules teaching poker mathematics with 280+ scenarios and 11 interactive tools","provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"},"educationalLevel":"Adult Education","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"Self-paced"}}
+{"@context":"https://schema.org","@type":"Course","name":"Poker School","description":"21 modules teaching poker mathematics","provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"},"educationalLevel":"Adult Education","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"Self-paced"}}
 </script>
 <!-- gen:fonts -->
 <link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -337,7 +337,7 @@ a.mc.locked{pointer-events:auto}
 <div style="background:#0a0d14;border:1px solid #161c28;border-radius:8px;padding:1.25rem;text-align:center;" data-tier="pro">
 <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#e8ecf4;">PRO</div>
 <div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:#2dd4a0;margin:.5rem 0;"><span data-price="poker.pro"></span></div>
-<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;"><span data-tier-range="poker.pro"></span> + 11 tools</div>
+<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;"><span data-tier-range="poker.pro"></span></div>
 <a href="https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:#2dd4a0;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Pro</a>
 </div>
 
@@ -377,7 +377,7 @@ a.mc.locked{pointer-events:auto}
 </div>
 
 <div class="tier-group">
-<div class="tier-hdr"><span class="tb tb-p">Pro</span><span class="tp"><span data-price="poker.pro"></span> · <span data-tier-range="poker.pro"></span> + 11 tools</span></div>
+<div class="tier-hdr"><span class="tb tb-p">Pro</span><span class="tp"><span data-price="poker.pro"></span> · <span data-tier-range="poker.pro"></span></span></div>
 <div class="mc locked" data-module="18" onclick="loadMod('p18')"><div><div class="mn">18. Bankroll Management & Kelly Criterion</div><div class="md">Kelly derived from first principles, half-Kelly, fractional Kelly, risk of ruin</div></div><div class="mq" data-count="p18"></div></div>
 <div class="mc locked" data-module="19" onclick="loadMod('p19')"><div><div class="mn">19. Variance & Downswing Mathematics</div><div class="md">Standard deviation, confidence intervals, how many hands needed</div></div><div class="mq" data-count="p19"></div></div>
 <div class="mc locked" data-module="20" onclick="loadMod('p20')"><div><div class="mn">20. Tilt, Psychology & EV of Discipline</div><div class="md">Quantifying tilt cost, session length optimisation, when to quit mathematically</div></div><div class="mq" data-count="p20"></div></div>
@@ -439,7 +439,6 @@ a.mc.locked{pointer-events:auto}
 <div class="pot-info">
 <div class="pi-box"><div class="pi-lbl">Pot</div><div class="pi-val" id="potSize">0</div></div>
 <div class="pi-box"><div class="pi-lbl">To Call</div><div class="pi-val" id="toCall">0</div></div>
-<div class="pi-box"><div class="pi-lbl">Pot Odds</div><div class="pi-val" id="potOdds">—</div></div>
 </div>
 <div class="fdiv"></div>
 <div class="your-hand"><div class="board-label">Your Hand</div><div class="cr" id="holeCards"></div></div>
@@ -480,16 +479,6 @@ function rc(c,down){
   return `<div class="c ${red?'rd':'bk'}"><span class="r">${c.rank}</span><span class="s">${c.suit}</span></div>`;
 }
 
-// ════════════════════════════════════════
-//  POT ODDS CALCULATOR
-// ════════════════════════════════════════
-function calcPotOdds(pot, toCall){
-  if(toCall<=0)return{pct:0,ratio:'free'};
-  const pct=Math.round(toCall/(pot+toCall)*100);
-  const r=Math.round(pot/toCall*10)/10;
-  return{pct,ratio:r+':1'};
-}
-
 function outsToEquity(outs,street){
   // Rule of 2 and 4
   if(street==='flop')return Math.min(outs*4,100); // 2 cards to come
@@ -500,10 +489,10 @@ function outsToEquity(outs,street){
 //  SCENARIO/TUTORIAL DATA — MERGED FROM CHUNKS
 // ════════════════════════════════════════
 const SCENARIOS={
-  p1:[],p2:[],p3:[],p4:[],p5:[],p6:[],p7:[],p8:[],p9:[],p10:[],p11:[],p12:[],p13:[],p14:[],p15:[],p16:[],p17:[],p18:[],p19:[],p20:[],p21:[]
+  p1:[],p3:[],p4:[],p5:[],p6:[],p7:[],p8:[],p9:[],p10:[],p11:[],p12:[],p13:[],p14:[],p15:[],p16:[],p17:[],p18:[],p19:[],p20:[],p21:[]
 };
 const TUTORIALS={
-  p1:null,p2:null,p3:null,p4:null,p5:null,p6:null,p7:null,p8:null,p9:null,p10:null,p11:null,p12:null,p13:null,p14:null,p15:null,p16:null,p17:null,p18:null,p19:null,p20:null,p21:null
+  p1:null,p3:null,p4:null,p5:null,p6:null,p7:null,p8:null,p9:null,p10:null,p11:null,p12:null,p13:null,p14:null,p15:null,p16:null,p17:null,p18:null,p19:null,p20:null,p21:null
 };
 const TOOLS={};
 
@@ -5383,7 +5372,7 @@ document.querySelectorAll('.mq[data-count]').forEach(function(el){el.textContent
 //  MODULE LOADER
 // ════════════════════════════════════════
 let curMod,scIdx,optP,totD,strk,scList;
-const MOD_NAMES={p1:'1: Hand Rankings',p2:'2: Pot Odds & Outs',p3:'3: Position & Pre-flop',p4:'4: Post-flop Fundamentals',p5:'5: Equity vs Range',p6:'6: Implied Odds',p7:'7: Bet Sizing',p8:'8: Opponent Profiling',p9:'9: GTO Fundamentals',p10:'10: Tournaments & ICM',p11:'11: Combinatorics',p12:'12: Short Stack Maths',p13:'13: Deal Mathematics',p14:'14: Chip Leader & Bubble',p15:'15: Bluffing Frequency',p16:'16: Bet Sizing (Adv)',p17:'17: Exploitative Maths',p18:'18: Bankroll & Kelly',p19:'19: Variance & Downswings',p20:'20: Tilt & Discipline',p21:'21: Bluffing in Practice'};
+const MOD_NAMES={p1:'1: Hand Rankings',p3:'3: Position & Pre-flop',p4:'4: Post-flop Fundamentals',p5:'5: Equity vs Range',p6:'6: Implied Odds',p7:'7: Bet Sizing',p8:'8: Opponent Profiling',p9:'9: GTO Fundamentals',p10:'10: Tournaments & ICM',p11:'11: Combinatorics',p12:'12: Short Stack Maths',p13:'13: Deal Mathematics',p14:'14: Chip Leader & Bubble',p15:'15: Bluffing Frequency',p16:'16: Bet Sizing (Adv)',p17:'17: Exploitative Maths',p18:'18: Bankroll & Kelly',p19:'19: Variance & Downswings',p20:'20: Tilt & Discipline',p21:'21: Bluffing in Practice'};
 
 function loadMod(id){
   if(window.mwAuth&&!mwAuth.canOpen('poker',parseInt(String(id).replace(/\D/g,''),10)))return;
@@ -5479,8 +5468,6 @@ function loadSc(){
   document.getElementById('holeCards').innerHTML=s.hole.map(c=>rc(c)).join('');
   document.getElementById('potSize').textContent=s.pot||0;
   document.getElementById('toCall').textContent=s.bet||0;
-  const po=calcPotOdds(s.pot||0,s.bet||0);
-  document.getElementById('potOdds').textContent=s.bet>0?po.pct+'% ('+po.ratio+')':'—';
 
   // Tutorial text
   document.getElementById('tutArea').innerHTML=s.setup?'<div class="tut"><div class="pt">'+s.setup+'</div></div>':'';

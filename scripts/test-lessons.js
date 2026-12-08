@@ -7,7 +7,9 @@
  *   2. the standard's parts are missing or out of order;
  *   3. a word defined in a Term box is used in the teaching text before that box;
  *   4. a number is typed inside a maths box, or a result on the page differs
- *      from the same sum worked out again here, by different code;
+ *      from the same sum worked out again here, by different code; or a line
+ *      of working, worked out from the numbers it shows, does not give the
+ *      result shown;
  *   5. the page styles itself: a <style> block, a style attribute, a colour or
  *      a CSS variable of its own, or a stylesheet other than the shared ones;
  *   6. it lacks a page partial, a notice its course page carries, or part of
@@ -190,7 +192,12 @@ function recompute(lesson) {
   names.forEach(function (n, i) { values[n] = vals[i]; });
   return { values: values, formats: formats };
 }
-var money = function (v, dp) { return '£' + (Math.round(Math.abs(v) * Math.pow(10, dp)) / Math.pow(10, dp)).toFixed(dp); };
+var money = function (v, dp) {
+  var parts = (Math.round(Math.abs(v) * Math.pow(10, dp)) / Math.pow(10, dp)).toFixed(dp).split('.');
+  var whole = parts[0], out = '';
+  while (whole.length > 3) { out = ',' + whole.slice(-3) + out; whole = whole.slice(0, -3); }
+  return '£' + whole + out + (parts[1] ? '.' + parts[1] : '');
+};
 var SHOW = {
   int: function (v) { assert.ok(Number.isInteger(Math.round(v * 1e6) / 1e6), 'int from a whole number'); return String(Math.round(v)); },
   pct0: function (v) { return Math.round(v * 100) + '%'; },
@@ -218,6 +225,74 @@ function typedNumber(line) {
   return /\d/.test(colon === -1 ? bare : bare.slice(colon + 1));
 }
 
+// Displayed working must reproduce the displayed answer. A maths box is read
+// as shown, tags removed. A line is split at its "=" signs, after its label
+// (the words before the first colon); a line that starts with "=" carries on
+// the sum of the line above. A part made only of shown numbers, + − × ÷ / and
+// brackets is working: it is worked out from those shown numbers and must
+// round to the next single number shown, at that number's own precision
+// ("19.6%" to a tenth of a percent, "−£10.87" to the penny). A unit word may
+// follow a number ("4 calls × £50", "9 outs"). A shown comparison ("19.6% <
+// 25.0%") must be true of the numbers shown. Parts with other words in them
+// ("eq × (pot + bet)") are formulas, not working, and are left alone.
+var NUM = /^£?\d[\d,]*(?:\.\d+)?%?/;
+function readNumber(tok) {
+  var pct = /%$/.test(tok), digits = tok.replace(/[£,%]/g, '');
+  var dp = (digits.split('.')[1] || '').length;
+  return { value: Number(digits) / (pct ? 100 : 1), unit: Math.pow(10, -dp) / (pct ? 100 : 1) };
+}
+// -> { kind: 'number' | 'sum' | 'words', value, unit }
+function readPart(part) {
+  var s = part.trim(), js = '', nums = [], ops = 0, prev = '';
+  while (s) {
+    var m;
+    if ((m = NUM.exec(s))) { var n = readNumber(m[0]); nums.push(n); js += '(' + n.value + ')'; prev = 'num'; }
+    else if ((m = /^[a-z]+/.exec(s)) && prev === 'num') { prev = 'unit'; }
+    else if ((m = /^[+\u2212\-×÷\/]/.exec(s))) {
+      js += { '+': '+', '\u2212': '-', '-': '-', '×': '*', '÷': '/', '/': '/' }[m[0]];
+      if (prev === 'num' || prev === 'unit' || prev === ')') ops++;
+      prev = 'op';
+    }
+    else if ((m = /^[()]/.exec(s))) { js += m[0]; prev = m[0]; }
+    else return { kind: 'words' };
+    s = s.slice(m[0].length).trim();
+  }
+  if (!nums.length) return { kind: 'words' };
+  var value;
+  try { value = Function('"use strict"; return (' + js + ');')(); } catch (e) { return { kind: 'words' }; }
+  if (typeof value !== 'number' || !isFinite(value)) return { kind: 'words' };
+  if (nums.length === 1 && ops === 0) return { kind: 'number', value: value, unit: nums[0].unit };
+  return { kind: 'sum', value: value };
+}
+// lines: one maths box as shown. Returns { problems, checked }.
+function workingProblems(lines) {
+  var out = [], checked = 0, pending = [];
+  lines.forEach(function (raw) {
+    var line = raw.replace(/<[^>]+>/g, '').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').split('→')[0];
+    if (!/^\s*=/.test(line)) { pending = []; var colon = line.indexOf(':'); if (colon !== -1) line = line.slice(colon + 1); }
+    var cmp = /^([^<>=]+)([<>])([^<>=]+)$/.exec(line);
+    if (cmp) {
+      var l = readPart(cmp[1]), r = readPart(cmp[3]);
+      if (l.kind !== 'words' && r.kind !== 'words') {
+        checked++;
+        if (!(cmp[2] === '<' ? l.value < r.value : l.value > r.value)) out.push('the comparison shown is not true of the numbers shown: ' + line.trim());
+      }
+      return;
+    }
+    line.split('=').forEach(function (part) {
+      var p = readPart(part);
+      if (p.kind === 'sum') pending.push({ text: part.trim(), value: p.value });
+      if (p.kind !== 'number') return;
+      pending.forEach(function (w) {
+        checked++;
+        if (Math.abs(w.value - p.value) > p.unit / 2 + 1e-9) out.push('the working shown does not give the result shown: "' + w.text + '" comes to ' + Number(w.value.toPrecision(8)) + ', but the box shows ' + part.trim());
+      });
+      pending = [];
+    });
+  });
+  return { problems: out, checked: checked };
+}
+
 function mathsProblems(lesson, html) {
   var out = [], nums = recompute(lesson), boxes = 0;
   allBlocks(lesson, function (b) {
@@ -226,6 +301,9 @@ function mathsProblems(lesson, html) {
     b.mb.forEach(function (line) { if (typedNumber(line)) out.push('a number is typed in a maths box (use {{name}}): ' + line.trim()); });
     var expect = '<div class="mb">' + b.mb.map(function (l) { return show(l, nums).replace(/\[\[\w+\]\]/g, ''); }).join('\n') + '</div>';
     if (html.indexOf(expect) === -1) out.push('a maths box on the page differs from the sum worked out again: ' + b.mb[0].trim());
+    var working = workingProblems(b.mb.map(function (l) { return show(l, nums); }));
+    working.problems.forEach(function (p) { out.push(p); });
+    workingChecked += working.checked;
   });
   var onPage = (html.match(/<div class="mb">/g) || []).length;
   if (onPage !== boxes) out.push('the page has ' + onPage + ' maths boxes; the content file has ' + boxes);
@@ -319,6 +397,19 @@ assert.strictEqual(typedNumber('Hearts still to come:   13 − {{seen}} = {{outs
 assert.strictEqual(typedNumber('  = {{bet|gbp}} ÷ {{finalPot}} = 25.0%'), true, 'a typed result is caught');
 assert.strictEqual(typedNumber('5s and 10s, not spades:   {{offSuit}} + {{offSuit}} = {{sideOuts}}'), false, 'digits in a label are words, not numbers');
 assert.strictEqual(typedNumber('Decide:      your % &gt; break-even → call'), false);
+var W = function (lines) { return workingProblems(lines); };
+assert.strictEqual(W(['EV of calling', '  = 0.196 × £150 − 0.804 × £50', '  = <span class="hl">−£10.87</span>']).problems.length, 1, 'rounded decimals that do not give the answer shown are caught (they give −£10.80)');
+assert.deepStrictEqual(W(['EV of calling', '  = 9/46 × £150 − 37/46 × £50', '  = (£1,350 − £1,850) ÷ 46', '  = <span class="hl">−£10.87</span>']), { problems: [], checked: 2 }, 'fraction working that gives the answer shown passes, both lines checked');
+assert.strictEqual(W(['  = (£1,350 − £1,850) ÷ 46', '  = −£10.86']).problems.length, 1, 'a result a penny out is caught');
+assert.deepStrictEqual(W(['Flush draw on the turn:   9 ÷ 46 = <span class="hl">19.6%</span>']), { problems: [], checked: 1 }, 'a ÷ b = a percentage');
+assert.strictEqual(W(['You win:   9 ÷ 46 = 19.5%']).problems.length, 1, 'a ÷ b with the wrong percentage is caught');
+assert.deepStrictEqual(W(['5s and 10s, not spades:   3 + 3 = 6', 'You pay:   4 calls × £50     = £200', 'Hearts still to come:   13 − 4 = 9 outs']), { problems: [], checked: 3 }, 'labels with digits and unit words are read');
+assert.strictEqual(W(['You pay:   4 calls × £50     = £250']).problems.length, 1);
+assert.deepStrictEqual(W(['Needed to break even', '  = your call ÷ the pot after you call', '  = £50 ÷ (£100 + £50 + £50)', '  = £50 ÷ £200 = 25.0%']), { problems: [], checked: 2 }, 'a sum carried over several lines is checked against the result at its end');
+assert.strictEqual(W(['Hit once or more:   1 − 0.650 = 35.1%']).problems.length, 1);
+assert.deepStrictEqual(W(['19.6% &lt; 25.0%  →  FOLD']), { problems: [], checked: 1 });
+assert.strictEqual(W(['19.6% &gt; 25.0%  →  CALL']).problems.length, 1, 'a false comparison is caught');
+assert.deepStrictEqual(W(['  =  eq × (pot + bet) − (1 − eq) × call', 'Two cards to come: 1 − miss × miss', '                   (≈ outs × 2)', 'Decide:      your % &gt; break-even → call', 'EV = +£5.43']), { problems: [], checked: 0 }, 'formulas in words are not working');
 
 // ---------------------------------------------------------------------------
 // Every lesson
@@ -331,6 +422,7 @@ var ctx = builder.context();
 var sitemap = read('sitemap.xml');
 var failures = [];
 var boxesSeen = {};
+var workingChecked = 0;
 
 lessons.forEach(function (entry) {
   var lesson = builder.load(entry);
@@ -390,4 +482,4 @@ if (failures.length) {
   console.error('Lessons: built from content files to the lesson standard (.claude/rules/lesson-standard.md).\n  ' + failures.join('\n  '));
   process.exit(1);
 }
-console.log('lessons: ' + lessons.length + ' lesson page(s) match their content, the standard\'s order, Term-before-use, recomputed maths, shared styles and partials');
+console.log('lessons: ' + lessons.length + ' lesson page(s) match their content, the standard\'s order, Term-before-use, recomputed maths, shared styles and partials; ' + workingChecked + ' line(s) of working reproduce the result shown');
