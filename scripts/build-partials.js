@@ -21,7 +21,8 @@
  *   - neither it nor a script it loads has the gambling helpline number outside
  *     the gambling-notice block, or names GambleAware, which has closed.
  * To give a page a notice, add it to PAGE_PARTIALS and put the empty markers
- * directly before its cookie-banner block.
+ * directly before its cookie-banner block. Lesson pages are the exception: each
+ * takes the notices of its course page, with no entry of its own.
  * A page sends an analytics event only through mwTrack(name, params), which
  * is defined in the analytics partial; gtag may not be called from a page.
  */
@@ -60,8 +61,7 @@ var PAGE_PARTIALS = {
     'learn/how-to-calculate-poker-odds/index.html',
     'learn/how-to-calculate-pot-odds/index.html',
     'learn/is-card-counting-illegal-uk/index.html',
-    'learn/overround-explained/index.html',
-    'lab/gtv59rp7jh/index.html'
+    'learn/overround-explained/index.html'
   ],
   'crypto-notice': [
     'academy/crypto-trading/index.html',
@@ -75,6 +75,14 @@ var PAGE_PARTIALS = {
     'academy/crypto-trading/index.html'
   ]
 };
+
+// A lesson page (built by scripts/build-lessons.js) carries the notices of its
+// course page. Lessons are found from their content files, never listed here.
+require('./lessons-index.js').list().forEach(function (lesson) {
+  Object.keys(PAGE_PARTIALS).forEach(function (name) {
+    if (PAGE_PARTIALS[name].indexOf('academy/' + lesson.course + '/index.html') !== -1) PAGE_PARTIALS[name].push(lesson.page);
+  });
+});
 
 // Directories that hold no site pages.
 var SKIP_DIRS = { '.git': 1, '.github': 1, '.claude': 1, 'node_modules': 1, 'scripts': 1, 'docs': 1, 'cloudflare-worker': 1 };

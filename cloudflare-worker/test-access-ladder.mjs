@@ -13,8 +13,11 @@
 //    stale one, and cleared on sign-out;
 //  - the buy section: hidden with full access, "Owned" on a lower tier;
 //  - the course pages themselves: one guard in loadMod, data-module on every
-//    card, no inline access check, no hand-written tier ranges.
+//    card, no inline access check, no hand-written tier ranges;
+//  - the lesson pages (academy/<slug>/module-N/): the real assets/lesson.js
+//    shows the lesson exactly when canOpen allows the module.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
@@ -24,6 +27,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
 const PRICING_SRC = readFileSync(join(root, 'assets', 'pricing.js'), 'utf8');
 const AUTH_SRC = readFileSync(join(root, 'auth', 'mw-auth.js'), 'utf8');
+const LESSON_SRC = readFileSync(join(root, 'assets', 'lesson.js'), 'utf8');
+// Every lesson page, from its content file (scripts/lessons-index.js).
+const LESSONS = createRequire(import.meta.url)(join(root, 'scripts', 'lessons-index.js')).list();
 
 // Course data, read from pricing.js (never typed in here).
 const P = (() => {
@@ -64,7 +70,9 @@ function element(extra = {}) {
 
 // A fake course page for `slug`: one card per module (Module 1 unlocked in
 // the markup, the rest .locked, as the real pages ship) and one buy box per tier.
-function coursePage(slug, storageInit, responder) {
+// With `lessonModule`, the page is that module's lesson page instead: the same
+// buy boxes, a <main class="lesson locked"> and the real assets/lesson.js.
+function coursePage(slug, storageInit, responder, lessonModule) {
   const modules = (LADDER[slug] || { modules: SINGLE[slug] }).modules;
   const cards = range(modules).map((n) => {
     const c = element();
@@ -92,7 +100,12 @@ function coursePage(slug, storageInit, responder) {
   const byId = new Map([['mw-buy-section', buy]]);
   const body = element({ insertBefore(c) { if (c.id) byId.set(c.id, c); return c; } });
   const head = element({ appendChild(c) { if (c.id) byId.set(c.id, c); return c; } });
+  const main = element();
+  main.setAttribute('data-course', slug);
+  main.setAttribute('data-module', lessonModule);
+  main.classList = classList(['lesson', 'locked']);
   const document = {
+    querySelector: (sel) => (lessonModule && sel.startsWith('main.lesson') ? main : null),
     readyState: 'complete', currentScript: null, body, head,
     createElement: () => element({ querySelector: (sel) => (sel === '.mw-auth-inner' ? bar.inner : null) }),
     getElementById: (id) => byId.get(id) || (id === 'mw-signout-btn' ? element() : null),
@@ -112,7 +125,7 @@ function coursePage(slug, storageInit, responder) {
     document, localStorage, Response, URLSearchParams, JSON, Promise, Error, Array, String, Object, Math, Number, parseInt,
     setTimeout, clearTimeout,
     console: { log() {}, error() {}, warn() {} },
-    location: { search: '', pathname: `/academy/${slug}/`, hash: '', reload: () => { reloads++; } },
+    location: { search: '', pathname: `/academy/${slug}/${lessonModule ? `module-${lessonModule}/` : ''}`, hash: '', reload: () => { reloads++; } },
     history: { replaceState() {} },
     fetch: async (url, opts) => {
       const r = responder(String(url).replace(/^https?:\/\/[^/]+/, ''), opts);
@@ -123,8 +136,10 @@ function coursePage(slug, storageInit, responder) {
   vm.createContext(sandbox);
   vm.runInContext(PRICING_SRC, sandbox);
   vm.runInContext(AUTH_SRC, sandbox);
+  if (lessonModule) vm.runInContext(LESSON_SRC, sandbox);
   const page = {
     sandbox, storage: m, buy, boxes, modules,
+    lessonShown: () => !main.classList.contains('locked'),
     mwAuth: sandbox.mwAuth,
     settle: async () => { for (let i = 0; i < 10; i++) await new Promise((r) => setTimeout(r, 0)); },
     // Modules whose card is unlocked, and modules canOpen allows: must agree.
@@ -148,8 +163,8 @@ const SIGNED_IN = { mw_session: 'tok', mw_user: JSON.stringify({ email: 'buyer@x
 // A Worker that is unreachable: the session and the stored flags are kept, so
 // these cases test canOpen against exactly the flags given.
 const DOWN = () => ({ status: 503, body: { ok: false, retryable: true } });
-async function load(slug, flags, { signedIn = true, responder = DOWN } = {}) {
-  const page = coursePage(slug, { ...(signedIn ? SIGNED_IN : {}), ...flags }, responder);
+async function load(slug, flags, { signedIn = true, responder = DOWN, lessonModule } = {}) {
+  const page = coursePage(slug, { ...(signedIn ? SIGNED_IN : {}), ...flags }, responder, lessonModule);
   await page.settle();
   return page;
 }
@@ -388,17 +403,30 @@ for (const [slug, modules] of Object.entries(ALL)) {
   assert.equal((html.match(/id="mw-buy-section"/g) || []).length, 1, `${slug}: one buy section`);
   assert.ok(html.indexOf('/assets/pricing.js') < html.indexOf('/auth/mw-auth.js') && html.includes('/assets/pricing.js'), `${slug}: pricing.js before mw-auth.js`);
 
-  // Every card: data-module 1..N in order, matching the id loadMod is given.
-  const cards = [...html.matchAll(/<div class="mc( locked)?"([^>]*)>/g)];
+  // Every card: data-module 1..N in order. A card is either a <div> that opens
+  // the module in the page (the id loadMod is given must match), or, for a
+  // module with its own lesson page, a link to exactly that page.
+  const cards = [...html.matchAll(/<(div|a) class="mc( locked)?"([^>]*)>/g)].map((c) => ({ tag: c[1], locked: !!c[2], 2: c[3] }));
   assert.equal(cards.length, modules, `${slug}: card count`);
+  const lessonModules = LESSONS.filter((l) => l.course === slug).map((l) => l.module);
   cards.forEach((c, i) => {
     const n = Number((c[2].match(/data-module="(\d+)"/) || [])[1]);
-    const arg = (c[2].match(/onclick="loadMod\(([^)]*)\)"/) || [])[1];
     assert.equal(n, i + 1, `${slug}: card ${i + 1} data-module`);
+    assert.equal(c.locked, n !== 1, `${slug}: card ${n} default lock`);
+    assert.equal(c.tag === 'a', lessonModules.includes(n), `${slug}: card ${n} is a link exactly when the module has a lesson page`);
+    if (c.tag === 'a') {
+      assert.equal((c[2].match(/href="([^"]*)"/) || [])[1], `/academy/${slug}/module-${n}/`, `${slug}: card ${n} links to its lesson page`);
+      assert.ok(!/onclick=/.test(c[2]), `${slug}: card ${n} is a plain link`);
+      return;
+    }
+    const arg = (c[2].match(/onclick="loadMod\(([^)]*)\)"/) || [])[1];
     const fromArg = /^\d+$/.test(arg) ? Number(arg) + 1 : Number(arg.replace(/\D/g, ''));
     assert.equal(fromArg, n, `${slug}: card ${n} opens module ${fromArg}`);
-    assert.equal(!!c[1], n !== 1, `${slug}: card ${n} default lock`);
   });
+  // A module that moved to a lesson page leaves no content behind in the course page.
+  for (const n of lessonModules) {
+    assert.ok(!new RegExp(`\\b(TUTORIALS|SCENARIOS|TOOLS)\\.p${n}\\b`).test(html), `${slug}: Module ${n} has a lesson page but still has content in the course page`);
+  }
 
   // loadMod starts with the guard, for this slug.
   const lm = html.match(/function loadMod\((\w+)\) ?\{\s*([^\n]*)/);
@@ -411,8 +439,10 @@ for (const [slug, modules] of Object.entries(ALL)) {
   const guard = new Function('window', 'mwAuth', lm[1], `${lm[2].match(/^if\([^;]*\)return;/)[0].replace('return;', 'return "blocked";')} return "opened";`);
   const page = await load(slug, {});
   const idFor = (k) => { const a = cards[k - 1][2].match(/loadMod\(([^)]*)\)/)[1]; return /^\d+$/.test(a) ? Number(a) : a.replace(/'/g, ''); };
+  const firstLocked = cards.findIndex((c, i) => i > 0 && c.tag === 'div') + 1;
+  assert.ok(firstLocked > 1, `${slug}: a locked module that opens in the page`);
   assert.equal(guard(page.sandbox, page.mwAuth, idFor(1)), 'opened', `${slug}: Module 1 opens`);
-  assert.equal(guard(page.sandbox, page.mwAuth, idFor(2)), 'blocked', `${slug}: loadMod(locked) does nothing`);
+  assert.equal(guard(page.sandbox, page.mwAuth, idFor(firstLocked)), 'blocked', `${slug}: loadMod(locked) does nothing`);
   assert.equal(guard(page.sandbox, page.mwAuth, idFor(modules)), 'blocked');
   assert.equal(guard(page.sandbox, page.mwAuth, 'nonsense'), 'blocked');
   // An owner of the whole course gets through the same guard to the last module.
@@ -430,6 +460,62 @@ for (const [slug, modules] of Object.entries(ALL)) {
     for (const tier of Object.keys(LADDER[slug].unlocks)) {
       assert.ok(landing.includes(`data-tier-range="${slug}.${tier}"`), `${slug}: ${tier} range comes from pricing.js`);
       assert.equal((landing.match(new RegExp(`data-tier="${tier}"`, 'g')) || []).length, 1, `${slug}: one ${tier} buy box`);
+    }
+  }
+}
+
+// --- 6. The lesson pages -----------------------------------------------------------
+// The real assets/lesson.js on a page shaped like the built one: the lesson shows
+// exactly when canOpen allows the module, and the buy boxes behave as on the course page.
+assert.ok(LESSONS.length > 0, 'at least one lesson page');
+for (const { course: slug, module: n, page: file } of LESSONS) {
+  const c = P.course(slug);
+  assert.ok(c && n >= 1 && n <= c.modules, `${file}: a module of a course in pricing.js`);
+  const html = readFileSync(join(root, file), 'utf8');
+  const tiers = Object.keys(c.tiers);
+  const flagFor = (tier) => (c.unlocks ? tier : 'true');
+  const opensWith = (tier) => (c.unlocks ? c.unlocks[tier] : c.modules) >= n;
+
+  // The built page: the attributes lesson.js reads, the scripts in order, one buy box per tier, no flag read.
+  assert.ok(html.includes(`<main class="lesson${n === 1 ? '' : ' locked'}" data-course="${slug}" data-module="${n}">`), `${file}: <main> names its course and module, locked by default`);
+  const at = (src) => html.indexOf(`<script src="${src}"></script>`);
+  assert.ok(at('/assets/pricing.js') !== -1 && at('/assets/pricing.js') < at('/auth/mw-auth.js') && at('/auth/mw-auth.js') < at('/assets/lesson.js'), `${file}: pricing.js, mw-auth.js, lesson.js in that order`);
+  assert.ok(!/mw_(access|premium)/.test(html) && !/mw_(access|premium)|localStorage/.test(LESSON_SRC), `${file}: reads no purchase flag`);
+  if (n > 1) {
+    assert.equal((html.match(/id="mw-buy-section"/g) || []).length, 1, `${file}: one buy section`);
+    for (const tier of tiers) {
+      assert.equal((html.match(new RegExp(`data-tier="${tier}"`, 'g')) || []).length, 1, `${file}: one ${tier} buy box`);
+      assert.ok(html.includes(`data-price="${slug}.${tier}"`), `${file}: ${tier} price comes from pricing.js`);
+    }
+    assert.ok(!/£\s*\d+\.\d\d/.test(html.slice(html.indexOf('class="lesson-buy"'), html.indexOf('</section>'))), `${file}: no typed price in the buy panel`);
+  }
+
+  const show = async (flags, opts = {}) => (await load(slug, flags, { ...opts, lessonModule: n })).lessonShown();
+  assert.equal(await show({}), n === 1, `${file}: signed in, no purchase`);
+  assert.equal(await show({}, { signedIn: false }), n === 1, `${file}: signed out`);
+  assert.equal(await show({ mw_premium: 'true' }), true, `${file}: Premium`);
+  for (const tier of tiers) {
+    assert.equal(await show({ [`mw_access_${slug}`]: flagFor(tier) }), n === 1 || opensWith(tier), `${file}: ${tier}`);
+    // A flag without a session opens nothing.
+    assert.equal(await show({ [`mw_access_${slug}`]: flagFor(tier), mw_premium: 'true' }, { signedIn: false }), n === 1, `${file}: ${tier} flag, signed out`);
+  }
+  for (const flags of [{ [`mw_access_${slug}`]: 'granted' }, { mw_access_all: 'true' }, { mw_premium: 'granted' }]) {
+    assert.equal(await show(flags), n === 1, `${file}: ${JSON.stringify(flags)}`);
+  }
+  if (n > 1) {
+    // Signing in with a purchase opens the lesson at once; a 401 closes it again.
+    const tier = tiers.find(opensWith);
+    const visitor = await load(slug, {}, { signedIn: false, lessonModule: n });
+    assert.equal(visitor.lessonShown(), false);
+    visitor.mwAuth.setSessionFromResponse({ ok: true, session: 's', user: { email: 'b@x.com' }, products: [{ key: `mw_access_${slug}`, value: flagFor(tier) }], premium: false });
+    assert.equal(visitor.lessonShown(), true, `${file}: opens on sign-in`);
+    const expired = await load(slug, { [`mw_access_${slug}`]: flagFor(tier) }, { responder: () => ({ status: 401, body: { ok: false } }), lessonModule: n });
+    assert.equal(expired.lessonShown(), false, `${file}: a 401 locks the lesson`);
+    // The buy boxes on a lesson page mark an owned tier as on the course page.
+    const low = tiers[0];
+    if (c.unlocks && c.unlocks[low] < c.modules) {
+      const owner = await load(slug, { [`mw_access_${slug}`]: low }, { lessonModule: n });
+      assert.equal(owner.labels()[low].label, 'Owned', `${file}: owned tier labelled`);
     }
   }
 }

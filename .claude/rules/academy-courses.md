@@ -4,12 +4,15 @@ Which courses exist, their module counts, tiers, prices and accent colours: PROJ
 
 ## Files
 - One page per course at `academy/<slug>/index.html`. The slug is the one in `pricing.js`; `test-access-ladder.mjs` fails if the folders and `pricing.js` disagree.
-- Most courses keep their module content inside the page. Crypto Trading Maths loads each module from a file in `academy/crypto-trading/modules/` (`<script src="modules/...">`). The `modules/` folders under Options and Sports Betting are not loaded by their pages, which carry their content inline; check before relying on them.
+- A module that has been rewritten to the lesson standard has its own page, `academy/<slug>/module-<N>/index.html`, built from a content file (`lesson-standard.md`). Its content is not in the course page.
+- Most courses keep the rest of their module content inside the page. Crypto Trading Maths loads each module from a file in `academy/crypto-trading/modules/` (`<script src="modules/...">`). The `modules/` folders under Options and Sports Betting are not loaded by their pages, which carry their content inline; check before relying on them.
 
 ## What every course page must have
 `test-access-ladder.mjs` checks each of these on the real pages.
 - `/assets/pricing.js` loaded before `/auth/mw-auth.js`.
 - One card per module, in order: `<div class="mc" data-module="1" onclick="loadMod(...)">` for the first, and `class="mc locked"` with `data-module="N"` for the rest. The number of cards equals the course's `modules` in `pricing.js`.
+- A module with a lesson page has a link card instead: `<a class="mc locked" data-module="N" href="/academy/<slug>/module-<N>/">`, with no `onclick`. It is a link exactly when a lesson content file exists for it, and the course page then holds no `TUTORIALS`, `SCENARIOS` or `TOOLS` entry for that module. The link stays clickable when locked, because the lesson page has its own locked view.
+- No typed count of what a module holds. Where a card shows one (Poker's "Tutorial + N + Tool"), the page counts it from its data.
 - One `loadMod` function, whose first statement is the access guard for this course: `if(window.mwAuth&&!mwAuth.canOpen('<slug>',<module number>))return;`.
 - No access check of its own, and no read of a purchase flag. `mw-auth.js` locks and unlocks the cards (`applyModuleLocks()`).
 - Exactly one buy section with `id="mw-buy-section"`. On a tiered course it holds one box per tier, marked `data-tier="<tier>"`.

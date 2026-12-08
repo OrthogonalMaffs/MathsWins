@@ -10,13 +10,19 @@
  *   .turn       your turn (questions)        .trap       a trap question
  *   .mistakes   common mistakes              .recap      section recap
  *   .card-sheet formula card                 .mb/.pln    maths box + plain English
+ *   .wonder     "you might be wondering": the question a learner is already asking
+ *
+ * A lesson page defines no colours of its own: every colour is a variable here
+ * or in cards.css. The page is built by scripts/build-lessons.js; the teaching
+ * standard is .claude/rules/lesson-standard.md.
  */
 .lesson-page{
   --bg:#151920; --surface:#1c212a; --surface2:#232a35; --border:#303846;
   --text:#d9dee5; --muted:#9aa4b1; --head:#eef1f5;
   --accent:#4fbf98;                       /* the course colour: Poker */
   --c-term:#7fa6d9; --c-rule:#a0a9b6; --c-one:#d9a54a; --c-why:#d9a54a;
-  --c-ex:#6fbf8e; --c-think:#ab96d8; --c-turn:#5fb4b4; --c-trap:#d98585; --c-met:#7fb0c9;
+  --c-ex:#6fbf8e; --c-think:#ab96d8; --c-turn:#5fb4b4; --c-trap:#d98585; --c-met:#7fb0c9; --c-wonder:#b7c75e;
+  --on-accent:#10161d;                    /* text on an accent-coloured button */
   background:var(--bg); color:var(--text);
 }
 .lesson-page body, body.lesson-page{margin:0;background:var(--bg);color:var(--text)}
@@ -25,6 +31,8 @@
 .lesson p{margin:.75rem 0}
 .lesson strong{color:var(--head);font-weight:600}
 .lesson h1{font-family:'Outfit',sans-serif;font-weight:600;font-size:2rem;line-height:1.2;color:var(--head);margin:.5rem 0 .25rem}
+.lesson a{color:var(--accent)}
+.lesson .kicker a{color:inherit;text-decoration:none}
 .lesson .kicker{font-family:'Outfit',sans-serif;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:1rem}
 .lesson .sub{color:var(--muted);margin:.25rem 0 1.5rem}
 .lesson h2{font-family:'Outfit',sans-serif;font-weight:600;font-size:1.45rem;color:var(--head);margin:3rem 0 .5rem;
@@ -57,6 +65,8 @@
 .lesson .trap{border-left-color:var(--c-trap)}            .lesson .trap .tag{color:var(--c-trap)}
 .lesson .recap{border-left-color:var(--accent)}           .lesson .recap .tag{color:var(--accent)}
 .lesson .recap ol{margin:.25rem 0}
+.lesson .wonder{border-left-color:var(--c-wonder)}        .lesson .wonder .tag{color:var(--c-wonder)}
+.lesson .wonder .q{color:var(--head);font-weight:600}
 .lesson .mistakes .wrong{color:var(--c-trap)} .lesson .mistakes .right{color:var(--c-ex)}
 .lesson .mistakes li{margin:.6rem 0}
 
@@ -79,6 +89,7 @@
 .lesson .felt .row{display:flex;align-items:center;flex-wrap:wrap;margin:.25rem 0}
 .lesson .felt .money{display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:.5rem;font-family:'DM Mono',monospace;font-size:.92rem;color:#e6efe9}
 .lesson .felt .money span b{color:#f3d58a;font-weight:500}
+.lesson .felt .row .pc ~ .pc-label{margin-left:1rem}      /* a second label on the same row */
 
 /* Questions with answers you reveal yourself */
 .lesson details{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:.5rem .85rem;margin:.6rem 0}
@@ -91,4 +102,23 @@
 .lesson .roadmap b{display:block;color:var(--accent);font-family:'Outfit',sans-serif;font-size:.8rem}
 .lesson .card-sheet{border-left-color:var(--c-one)} .lesson .card-sheet .tag{color:var(--c-one)}
 .lesson .next{margin-top:2.5rem;color:var(--muted)}
+
+/* A module the visitor cannot open: the title, the roadmap, "by the end you can"
+ * and the buy panel show; everything marked .paid is hidden. /assets/lesson.js
+ * removes .locked when mwAuth.canOpen() allows the module. */
+.lesson.locked .paid{display:none}
+.lesson:not(.locked) .lesson-buy{display:none}
+.lesson .lesson-buy{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--c-one);
+  border-radius:8px;padding:.85rem 1.1rem 1rem;margin:2rem 0}
+.lesson .lesson-buy h3{margin-top:0}
+.lesson .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem;margin:1rem 0 .5rem}
+.lesson .tier{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.8rem .6rem;text-align:center}
+.lesson .tier .name{font-family:'Outfit',sans-serif;font-weight:600;font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;color:var(--head)}
+.lesson .tier .price{font-family:'DM Mono',monospace;font-size:1.3rem;color:var(--accent);margin:.3rem 0 .1rem}
+.lesson .tier .range{font-size:.82rem;color:var(--muted);margin-bottom:.7rem}
+.lesson .tier a.buy{display:inline-block;padding:.5rem 1rem;background:var(--accent);color:var(--on-accent);
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:.88rem;border-radius:6px;text-decoration:none}
+.lesson .lesson-buy .more{font-size:.92rem;margin-bottom:0}
 @media (max-width:600px){.lesson{font-size:1rem;padding:1rem .9rem 3rem}.lesson h1{font-size:1.6rem}.lesson .mb{font-size:.68rem;padding:.7rem .7rem}.lesson table{font-size:.85rem}.lesson th,.lesson td{padding:.4rem .35rem}}
+/* The narrowest phones (320px): give the maths the width back, so no line of a maths box wraps. */
+@media (max-width:340px){.lesson{padding-left:.6rem;padding-right:.6rem}.lesson .box{padding-left:.7rem;padding-right:.7rem}.lesson .mb{font-size:.65rem;padding:.6rem .5rem}.lesson details{padding-left:.5rem;padding-right:.5rem}}

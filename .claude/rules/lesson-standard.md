@@ -1,0 +1,71 @@
+# The lesson standard
+
+How every lesson is written and built. The decision that this is the standard, and the rollout: PROJECT.md §Decisions and §Roadmap. The look of the lesson layer: PROJECT.md §Design System. How a course page is built and gated: `academy-courses.md`.
+
+The standard is the Poker pot-odds pilot Jon approved, as it stood, plus the two rules under "Rules added to the pilot". `scripts/test-lessons.js` checks every built lesson against it.
+
+## Files
+- `scripts/data/lessons/<course>/<NN>.js` — one lesson's words and the inputs of its examples. The only file an author edits.
+- `scripts/build-lessons.js` — builds `academy/<course>/module-<N>/index.html` from it. Supplies the head, the shared stylesheets, the partials, the course's notices, the buy panel and every worked-out number. Never edit a built page by hand.
+- `scripts/lessons-index.js` — finds the lessons from their content files. Nothing else lists them: no partials list, notice list or sitemap entry is edited when a lesson is added.
+- `/assets/lesson.css` — every box, colour and layout rule of a lesson. `/assets/cards.css` — how a playing card looks. `/assets/lesson.js` — shows the lesson or its locked view.
+- `scripts/test-lessons.js` — the standard, as a test. Access is tested in `cloudflare-worker/test-access-ladder.mjs`.
+
+## The order of a lesson
+The opening, before the first section:
+1. **The problem** (`problem`). The lesson starts with a concrete problem the learner cannot yet solve, not with theory. Say where its answer comes.
+2. **The one-sentence version** (`one`). The whole lesson in a sentence.
+3. **Today**: the roadmap. Built from the section titles; never typed.
+4. **By the end you can…** (`outcomes`). Things the learner will be able to do, each starting with a verb.
+5. **Why it matters** (`why`).
+
+Then numbered sections. Inside a section, in the order the teaching needs:
+- **Term** (`term`). A new word is defined in a Term box before its first use in the teaching text. The word is marked with `<dfn>`. Headings may name a word their section is about to define.
+- **You've already met this** (`met`). An analogy from ordinary life. Say where the analogy stops, if it does.
+- **Worked example** (`example`), with the working in a maths box.
+- **How to think through it** (`think`). The same example as the learner's inner voice, in quotation marks. It comes after a worked example.
+- **Trap question** (`trap`). A question built on a common wrong idea, placed where that idea arises. Its answer sits in a "Show the answer" block.
+- **The rule** (`rule`) and a section's own **one-sentence version** (`one`), where they help.
+- **Why it matters** (`why`), where a step would otherwise look pointless.
+- **Recap** (`recap`). Every section ends with one, and has only one.
+
+The last section also holds, in this order:
+1. **Your turn** (`turn`). Questions, then one "Show the answers" block giving each a verdict, the working and the thinking ("Think: …").
+2. **Common mistakes** (`mistakes`). Each is a wrong and a right.
+3. **Formula card** (`card-sheet`). One maths box to keep.
+
+A lesson has exactly one Your turn, one Common mistakes and one Formula card; at least one worked example, one How to think through it and one trap question.
+
+## Rules added to the pilot
+- **Every simplifying assumption is stated where it is made**, in the sentence that relies on it ("Assume one opponent is left…", "In this lesson we assume…"). A test cannot find an unstated assumption; this one is checked by the reviewer.
+- **You might be wondering** (`wonder`). When the learner is likely to be asking a question the lesson has not answered, answer it there, in this box. Its title is the question, ending in a question mark. It has its own colour in `lesson.css` (`--c-wonder`).
+
+## Maths
+- Every sum is in a maths box (`mb`), and every maths box is followed by its plain-English line (`pln`). The formula card is the one exception.
+- **No number is typed in a maths box.** The content file gives `inputs` (the facts of the examples) and `results` (each a formula over inputs and earlier results, with a format). The text prints them with `{{name}}` or `{{name|format}}`. The only digits allowed in a maths box line are in its label, before the first colon ("5s and 10s, not spades:").
+- Results quoted in prose and tables use the same `{{ }}` names, so they follow a changed input. Numbers that are wording ("one time in five") are typed.
+- The test works every result out a second time, with its own code, and compares it with the page.
+- Maths box source conventions (plain lines, no `<br>`): CLAUDE.md, Building pages.
+
+## Design
+- `lesson.css` and `cards.css` are the shared layer. A lesson page has no `<style>` block, no `style` attribute, no colour and no CSS variable of its own. A new kind of box is a new class and colour in `lesson.css`, added to the box list in `build-lessons.js` and `test-lessons.js`.
+- One colour per kind of box; the left edge and the tag carry it. `--accent` is the course colour.
+- Cards use a four-colour deck, fixed in `cards.css`: spades black, hearts red, diamonds blue, clubs green. Write `[[Ah]]` for a small card in text; a `felt` block draws a hand. No page sets a suit colour.
+
+## Access
+- The built page is `<main class="lesson locked" data-course data-module>`. `lesson.js` asks `mwAuth.canOpen(course, module)` and removes `locked` when it allows the module. Neither the page nor `lesson.js` reads a purchase flag.
+- Locked, the page shows the title, the roadmap, "By the end you can…" and the buy panel; everything inside `.paid` is hidden. Open, the buy panel is hidden.
+- The buy panel is the standard `#mw-buy-section`, one box per tier, with prices and ranges from `pricing.js`. Its payment links are read from the course page's buy section at build time, which stays the one place a link is written.
+- The first module of a course is free: its lesson is built unlocked, with no buy panel.
+- The lesson's text is in the page's HTML whether or not it is shown, as with every course (PROJECT.md §Open Items, tier enforcement). The JSON-LD marks the `.paid` part as not free.
+- A module with a lesson page has a link card on its course page and no content there (`academy-courses.md`).
+
+## Adding a lesson
+1. Write `scripts/data/lessons/<course>/<NN>.js`. Start from an existing lesson.
+2. On the course page, turn the module's card into a link to `/academy/<course>/module-<N>/` and remove the module's old content.
+3. Run `node scripts/build.js` and every test.
+4. Check the page at phone widths, signed out and with access.
+5. Update PROJECT.md in the same PR.
+
+## Waivers
+`termWaivers` in a content file lists a defined word that is knowingly used before its Term box, with the reason. It exists so that a breach in approved wording is visible instead of hidden; the test fails if a waiver is no longer needed. Do not add one to get a new lesson through: move the Term box or change the sentence.
