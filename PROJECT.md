@@ -1,9 +1,9 @@
-# MathsWins — Project Document (v10)
+# MathsWins — Project Document
 
-**Last updated:** 7 December 2026
+**Last updated:** 8 December 2026
 **Status:** Standalone, Stripe-only. QF Network failed; all QF work (dApp, contracts, backend, specs) is archived at git tag `archive/qf-final` in OrthogonalMaffs/MathsWins. Nothing QF-related is planned.
 
-This is the single source of truth for facts and decisions (process lives in the project instructions). The repo's `PROJECT.md` should be an exact copy of this file. `CLAUDE.md` holds deployed state for Code Claude and must not contradict this document. If it's not in here, it hasn't been decided.
+This is the single source of truth for facts and decisions; process lives in the project instructions. CLAUDE.md and .claude/rules/ hold implementation guidance for Code Claude and must not contradict this document. If it's not in here, it hasn't been decided.
 
 ---
 
@@ -37,7 +37,7 @@ MaffsGames (maffsgames.co.uk) is Jon's free schools site. Separate domain, repo,
 |---|---|
 | Hosting | GitHub Pages, repo OrthogonalMaffs/MathsWins, branch `main` |
 | DNS | IONOS |
-| Build step | No runtime build. scripts/ generates static course cards from pricing.js into index.html and academy/index.html, and the analytics snippet and cookie banner from scripts/partials/ into every page; a GitHub Action ("Tests and generated HTML") fails any PR where the committed HTML differs from the generator's output, a page carries analytics or banner code of its own, or any test file in `cloudflare-worker/` or `scripts/` fails (tests take course data from pricing.js; they hold none of their own). Run `node scripts/build.js` after editing pricing.js or a partial. Single-file HTML pages; course modules may be separate `.js` files |
+| Build step | No runtime build. scripts/ generates static course cards from pricing.js into index.html and academy/index.html, and the analytics snippet and cookie banner from scripts/partials/ into every page; a GitHub Action ("Tests and generated HTML") fails any PR where the committed HTML differs from the generator's output, a page carries analytics or banner code of its own, or any test file in `cloudflare-worker/` or `scripts/` fails (tests take course data from pricing.js; they hold none of their own). Run `node scripts/build.js` after editing pricing.js or a partial. Single-file HTML pages; course modules may be separate `.js` files. Pages builds with Jekyll; _config.yml excludes *.md, docs/, scripts/ and cloudflare-worker/ so only the site is published (guarded by test-publish-scope.js). |
 | Fonts | DM Mono, Bebas Neue, Crimson Pro, Outfit (plus Inter on six games), self-hosted in `/assets/fonts/` |
 | Maths rendering | KaTeX 0.16.9, self-hosted in `/assets/katex/0.16.9/`, where needed |
 | Payments | Stripe Payment Links (GBP) |
@@ -178,17 +178,17 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 8. **KV write limits:** free plan allows 1,000 writes and 1,000 deletes a day; each cache miss costs one of each. Watch Workers analytics as traffic grows.
 9. **Search Console:** request removal of the deleted `/parents/` and game URLs.
 10. **Undecided / unknown:** FPL Maths (planned for Aug 2026; not in repo); Card Counter Tool (originally depended on QF NFTs; would need a Stripe-based design).
-11. **Known issues, Poker School:** Poker Modules 5–10 have no practice questions while their cards claim 15–20 each. The scenario answer checker accepts any 2+ character substring of the answer.
+11. **Known issues, Poker School:** Modules 5–10 have no practice questions (cards claim 15–20 each); M2 has 18 (claims 20), M4 has 19 (claims 20); M15 bf05 (answer +£60, explanation +£120) and bf15 (3–4 vs 2–3); M18 opening sentence truncated ("Applied to poker,"); M3 position win-rates stated with no working or source; the scenario answer checker accepts any 2+ character substring of the answer ("8%" passes for 48.8%).
 12. Pilot lesson at /lab/gtv59rp7jh/ (noindex, unlinked): Poker Module 2 rewritten to Jon's teaching structure; shared cards.css and lesson.css. Not yet adopted.
-13. Poker Module 2 and the scenario engine (academy/poker/index.html, about line 484) compute pot odds as call ÷ (pot + call), omitting the opponent's bet; correct is call ÷ (pot + bet + call). To be fixed in the rewrite.
+13. **Pot-odds formula wrong (Poker):** Module 2 and the scenario engine (academy/poker/index.html, SCENARIOS.p2 and the pot-odds display) use call ÷ (pot + call) where the pot excludes the bet; correct is call ÷ (pot + bet + call). Example: pot £80, bet £80 → the site says 50% needed, the truth is 33%, so a 36% draw is a call. Learners are marked wrong for correct play. Fixed with the Module 2 rewrite.
 
 ---
 
 ## Roadmap (agreed 7 Dec 2026)
 
-**Now, in order:** (1) Slots stake-limit and Sports Betting duty content; (2) Horse Racing Maths course, then Premium Bonds (free).
+**Now, in order:** (1) teaching rewrite: lesson standard from the Module 2 pilot, shared lesson.css and cards.css, Poker Module 2 live with the pot-odds fix, Poker Modules 1–4, Module 21, the rest of Poker, then Sports Betting and Lottery; (2) SEO and site quality; (3) content currency (Slots stake limits, Sports Betting duty); (4) Horse Racing Maths, then Premium Bonds (free).
 
-**Done 7 Dec 2026:** static course cards (PR #2), consent-first analytics + accurate privacy notice (PR #3). Self-hosted fonts and KaTeX (PR #4).
+**Done 7 Dec 2026:** static course cards (PR #2), consent-first analytics + accurate privacy notice (PR #3). Self-hosted fonts and KaTeX (PR #4). PRs #8–#14: facts in PROJECT.md only (#8); SEO audit script (#9); shared .mb rule (#10); generated sitemap (#11); Poker Module 21 (#12); Poker lessons visible again (#13); generated compliance notices (#14).
 
 **Then — SEO and site quality (high priority):** generate everything currently hand-written (JSON-LD offers, sitemap, related-course links, nav, footers, notices) from one source; full SEO audit (crawlable links everywhere, internal linking, meta/canonical, Search Console); design refresh once the structure is right.
 
@@ -219,3 +219,4 @@ Courses that quote real-world rules or figures must be re-checked when those rul
 | Worker identified purchases by product name; tiered courses and Premium ("MathsWin" vs "MathsWins") never matched, so most buyers were invisible to sign-in (fixed 6 Dec 2026) | Identify purchases by Stripe price ID; never by editable display names |
 | Purchase cache and session token were never invalidated on payment, so buyers who signed in before paying saw nothing | Event-driven invalidation (Stripe webhook) and one shared read path |
 | Any API error signed users out | Only a 401 ends a session; upstream failures degrade to last-known data |
+| Pages published every repo file, including internal .md documents rendered as pages | _config.yml excludes everything that isn't the site; a test guards it. |

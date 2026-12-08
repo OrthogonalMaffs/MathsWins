@@ -5,6 +5,7 @@ Where things are in the repo. What the site contains and why: PROJECT.md §Catal
 ```
 index.html                          # Landing page; course cards generated from assets/pricing.js
 CNAME                               # Custom domain for GitHub Pages
+_config.yml                         # GitHub Pages (Jekyll) settings: excludes *.md, docs/, scripts/ and cloudflare-worker/, so only the site is published
 robots.txt
 sitemap.xml
 PROJECT.md                          # Facts and decisions: the single source of truth
@@ -12,13 +13,16 @@ CLAUDE.md                           # How to work in this repo
 .claude/rules/                      # Implementation guidance, one topic per file
 .github/workflows/generated-html.yml  # "Tests and generated HTML": build check and every test file, on each PR and push to main
 
+docs/                               # Not part of the site; not published
+  specs/                            # Planning documents (course specs)
+  archive/sports-betting-modules/   # Longer drafts of the later Sports Betting modules, kept for the Sports Betting rewrite; not published
+
 auth/
   mw-auth.js                        # Shared sign-in and access module (see auth-flow.md, payment-config.md)
 account/index.html                  # My Account: profile, owned and available courses, upgrade banner
 restore/index.html                  # Restore access: Google sign-in or emailed magic link
 cloudflare-worker/
   worker.js                         # The Worker: sign-in, purchases, upgrade credit, Stripe webhook. Deployed by Jon via the dashboard
-  wrangler.toml                     # Reference config only; the Worker is not deployed with wrangler
   test-access-ladder.mjs            # Tier ladder, canOpen, reconciliation, and each course page's structure
   test-page-access.mjs              # Academy hub banner and account page ask mwAuth; no page reads flags
   test-mw-auth.mjs                  # Only a 401 signs out; checkout-return handling
@@ -30,17 +34,15 @@ academy/                            # Courses (see academy-courses.md)
   index.html                        # Academy hub; course cards generated from assets/pricing.js
   blackjack/
   poker/
-  sports-betting/                   # index.html plus modules/ (.js files the page does not load)
+  sports-betting/
   roulette/
   craps/
   slots/
   lottery/
   baccarat/
   trading/
-  options/                          # index.html plus modules/ (.js files the page does not load)
+  options/
   crypto-trading/                   # index.html plus modules/ (each module a .js file the page loads)
-  options/options-maths-product-spec.md       # Planning document
-  sports-betting-expansion-spec.md            # Planning document
 
 everyday/                           # Everyday Maths courses
   index.html                        # Hub
@@ -125,4 +127,5 @@ scripts/
   test-ground-truth.js              # CLAUDE.md and the rules hold no module counts, prices or Payment Link counts
   test-maths-boxes.js               # Maths boxes use the shared rule and the one source convention
   test-course-screens.js            # On every course page the screens are siblings and <div> tags balance
+  test-publish-scope.js             # _config.yml excludes every internal file and nothing the site loads or the sitemap lists
 ```
