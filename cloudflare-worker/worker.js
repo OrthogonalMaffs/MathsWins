@@ -14,16 +14,17 @@
  *                          customer.subscription.deleted); clears cached purchases for the buyer
  *
  * Environment bindings
- *   STRIPE_SECRET_KEY   — Stripe restricted key. Permissions the code needs:
- *                           Checkout Sessions: Read   (list by email / customer; line items)
- *                           Customers: Read           (list by email; webhook email lookup)
- *                           PaymentIntents: Read      (the charge behind a payment)
- *                           Charges: Read             (refund and dispute state; webhook email lookup)
- *                           Disputes: Read            (whether a dispute was lost)
- *                           Subscriptions: Read       (Annual Premium status and period)
- *                           Invoices: Read            (Annual Premium paid periods and their payments)
- *                           Coupons: Write            (upgrade credit)
- *                           Promotion Codes: Write    (upgrade credit)
+ *   STRIPE_SECRET_KEY   — Stripe restricted key "mathswins-worker". Permissions the code
+ *                         needs, named as in the Stripe dashboard:
+ *                           Checkout Sessions: Read    (list by email / customer; line items)
+ *                           Customers: Read            (list by email; webhook email lookup)
+ *                           Payment Intents: Read      (the charge behind a payment)
+ *                           Charges and Refunds: Read  (refund and dispute state; webhook email lookup)
+ *                           Payment Disputes: Read     (whether a dispute was lost)
+ *                           Subscriptions: Read        (Annual Premium status and period)
+ *                           Invoices: Read             (Annual Premium paid periods and their payments)
+ *                           Coupons: Write             (upgrade credit)
+ *                           Promotion Codes: Write     (upgrade credit)
  *   RESEND_API_KEY      — Resend API key
  *   HMAC_SECRET         — 256-bit hex secret for HMAC-SHA256 token signing
  *   GOOGLE_CLIENT_ID    — Google OAuth 2.0 Client ID (for Sign In with Google)
@@ -326,8 +327,10 @@ function stripeId(ref) {
 
 /**
  * What happened to a payment after it was taken. charges are Charge objects,
- * disputes are Dispute objects for those charges. A lost dispute or a full
- * refund voids the payment; a partial refund, or an open or won dispute, does not.
+ * disputes are Dispute objects for those charges. A dispute closed as lost, or
+ * a full refund, voids the payment. A partial refund does not, nor does a
+ * dispute that is still open or closed as won or warning_closed (an inquiry
+ * that never became a chargeback).
  */
 function paymentOutcome(charges, disputes) {
   const list = (charges || []).filter(Boolean);

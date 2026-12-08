@@ -99,7 +99,7 @@ const keys = (e) => e.grants.map((g) => `${g.key}=${g.value}`);
   assert.equal(e.grants.length, 0);
 }
 
-// --- 2c. Disputes ---------------------------------------------------------------
+// --- 2c. Disputes: only closed-as-lost removes access; open, won and warning_closed don't ---
 {
   const disputed = charge({ disputed: true });
   const lost = entitlementFor(oneOff(), { lineItems: [li(POKER_PRO)], charges: [disputed], disputes: [{ id: 'dp_1', status: 'lost' }] }, NOW);
