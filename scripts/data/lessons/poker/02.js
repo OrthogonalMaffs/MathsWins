@@ -375,5 +375,13 @@ module.exports = {
         ] }
       ]
     }
+  ],
+
+  practice: [
+    { q: 'Flush draw on the turn, one card to come. What\'s your chance of hitting?', answer: 'hit', explain: '{{flushOuts}} outs ÷ {{unseenTurn}} unseen cards = {{hit}}.' },
+    { q: 'Pot {{pot|gbp}}, your opponent bets {{bet|gbp}}. What share of the time do you need to win to call?', answer: 'need', explain: '{{bet|gbp}} ÷ ({{pot|gbp}} + {{bet|gbp}} + {{bet|gbp}}) = {{need}}.' },
+    { q: 'Flush draw plus open-ended straight draw: how many outs?', answer: 'comboOuts', explain: '{{flushOuts}} spades plus {{sideOuts}} non-spade fives and tens: {{comboOuts}}. Two cards are in both lists, so they count once.' },
+    { q: 'The opening problem: call or fold?', options: ['Call', 'Fold'], answer: 'Fold', explain: 'You hit {{hit}}, but the price needs {{need}}.' },
+    { q: 'The opening problem: what does calling make on average?', answer: 'ev', explain: '{{flushOuts}}/{{unseenTurn}} × {{inMiddle}} − {{missRiver}}/{{unseenTurn}} × {{bet|gbp}} = {{ev}}.' }
   ]
 };

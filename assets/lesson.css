@@ -11,6 +11,7 @@
  *   .mistakes   common mistakes              .recap      section recap
  *   .card-sheet formula card                 .mb/.pln    maths box + plain English
  *   .wonder     "you might be wondering": the question a learner is already asking
+ *   .practice   the practice set             .pq         one practice question
  *
  * A lesson page defines no colours of its own: every colour is a variable here
  * or in cards.css. The page is built by scripts/build-lessons.js; the teaching
@@ -95,6 +96,24 @@
 .lesson details{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:.5rem .85rem;margin:.6rem 0}
 .lesson summary{cursor:pointer;color:var(--c-turn);font-weight:500}
 .lesson details[open] summary{margin-bottom:.4rem}
+
+/* Practice: questions the learner answers; lesson.js adds the form and marks it */
+.lesson .tally{font-family:'DM Mono',monospace;font-size:.95rem;color:var(--muted)}
+.lesson .pq{border-left-color:var(--c-turn)}
+.lesson .pq.right{border-left-color:var(--c-ex)}          .lesson .pq.right .pq-result{color:var(--c-ex)}
+.lesson .pq.wrong{border-left-color:var(--c-trap)}        .lesson .pq.wrong .pq-result{color:var(--c-trap)}
+.lesson .pq-form,.lesson .pq-options{display:flex;flex-wrap:wrap;gap:.5rem}
+.lesson .pq-form{margin:.6rem 0}
+.lesson .pq-options{flex:1 1 100%}
+.lesson .pq-input,.lesson .pq-option,.lesson .pq-check{font-size:1rem;line-height:1.4;padding:.5rem .9rem;border-radius:6px;border:1px solid var(--border);max-width:100%}
+.lesson .pq-input{flex:1 1 8rem;min-width:0;max-width:14rem;font-family:'DM Mono',monospace;background:var(--surface2);color:var(--head)}
+.lesson .pq-option,.lesson .pq-check{font-family:'Outfit',sans-serif;font-weight:600;cursor:pointer}
+.lesson .pq-option{background:var(--surface2);color:var(--head);text-align:left}
+.lesson .pq-option[aria-pressed="true"]{border-color:var(--c-turn);color:var(--c-turn)}
+.lesson .pq-check{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.lesson .pq-input:focus-visible,.lesson .pq-option:focus-visible,.lesson .pq-check:focus-visible{outline:2px solid var(--c-turn);outline-offset:2px}
+.lesson .pq-result{font-weight:600}
+.lesson .pq-result:empty{display:none}
 
 .lesson .outcomes li::marker{color:var(--accent)}
 .lesson .roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem;margin:1rem 0}
