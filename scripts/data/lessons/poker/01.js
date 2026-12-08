@@ -86,6 +86,12 @@ var results = {
   offAkEq: { is: '(offAkWins + offTies / half) / boards', as: 'pct1' },
   offTwosEq: { is: '(offTwosWins + offTies / half) / boards', as: 'pct1' },
   raceTie: { is: 'raceTies / boards', as: 'pct1' },
+  akWinPct: { is: 'akWins / boards', as: 'pct2' },
+  twosWinPct: { is: 'twosWins / boards', as: 'pct2' },
+  tiePct: { is: 'raceTies / boards', as: 'pct2' },
+  offAkWinPct: { is: 'offAkWins / boards', as: 'pct2' },
+  offTwosWinPct: { is: 'offTwosWins / boards', as: 'pct2' },
+  offTiePct: { is: 'offTies / boards', as: 'pct2' },
   akOuts: { is: 'suits - 1 + suits - 1', as: 'int' }
 };
 
@@ -324,8 +330,12 @@ module.exports = {
           'Right now your opponent is ahead: a pair of twos beats ace-high. You need help from the board: an ace or a king ({{akOuts}} of them left) to make a bigger pair, or a straight or a flush. They need the board to give you nothing.',
           'There are {{boards}} possible boards. Dealing out every one of them exactly:',
           { mb: [
-            'You:   ({{akWins|count}} + {{raceTies|count}} ÷ {{half}}) ÷ {{boards}} = <span class="hl">{{akEq}}</span>',
-            'Them:  ({{twosWins|count}} + {{raceTies|count}} ÷ {{half}}) ÷ {{boards}} = <span class="hl">{{twosEq}}</span>'
+            'Boards:    {{boards}}',
+            'You win:   {{akWinPct}}',
+            'They win:  {{twosWinPct}}',
+            'Tie:       {{tiePct}}',
+            'You:   {{akWinPct}} + {{tiePct}} ÷ {{half}} = <span class="hl">{{akEq}}</span>',
+            'Them:  {{twosWinPct}} + {{tiePct}} ÷ {{half}} = <span class="hl">{{twosEq}}</span>'
           ] },
           { pln: 'It\'s a coin toss: you\'re ahead by the width of a hair. "Ace-king, easily" is wrong, but so is "a pair is always ahead".' }
         ] },
@@ -339,8 +349,11 @@ module.exports = {
             [{ label: 'Your opponent', cards: ['2c', '2d'] }]
           ] } },
           { mb: [
-            'You:   ({{offAkWins|count}} + {{offTies|count}} ÷ {{half}}) ÷ {{boards}} = <span class="hl">{{offAkEq}}</span>',
-            'Them:  ({{offTwosWins|count}} + {{offTies|count}} ÷ {{half}}) ÷ {{boards}} = <span class="hl">{{offTwosEq}}</span>'
+            'You win:   {{offAkWinPct}}',
+            'They win:  {{offTwosWinPct}}',
+            'Tie:       {{offTiePct}}',
+            'You:   {{offAkWinPct}} + {{offTiePct}} ÷ {{half}} = <span class="hl">{{offAkEq}}</span>',
+            'Them:  {{offTwosWinPct}} + {{offTiePct}} ÷ {{half}} = <span class="hl">{{offTwosEq}}</span>'
           ] },
           { pln: 'Without the flush chances, ace-king falls a few points behind. Suits never break a tie, but they do change how often you get there.' }
         ] },
@@ -384,11 +397,12 @@ module.exports = {
             '  three of a kind, two pair,',
             '  one pair, high card',
             'Rule:  rarer ranks higher',
-            'Ties:  compare card by card, highest first;',
-            '       suits never count; equal → split',
+            'Ties:  card by card, highest first;',
+            '       no suits; all equal → split',
             'Five-card hands:   {{total}}',
-            'Starting hands:    {{deals}} deals, {{types}} types',
-            'Deals of each:     pair {{pairCombos}}, suited {{suitedCombos}}, offsuit {{offCombos}}',
+            'Starting hands:  {{deals}} deals,',
+            '                 {{types}} types',
+            'Deals: pair {{pairCombos}}, suited {{suitedCombos}}, offsuit {{offCombos}}',
             'Equity = win% + half of tie%'
           ] }
         ] },

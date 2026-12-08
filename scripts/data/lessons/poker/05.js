@@ -98,10 +98,10 @@ module.exports = {
         { term: '<dfn>A combination</dfn> (combo): one particular pair of cards. [[As]][[Ah]] and [[Ad]][[Ac]] are two combinations of the same hand, aces.' },
         'Each kind of hand comes in a fixed number of combinations:',
         { mb: [
-          'A pair, e.g. AA:        {{suits}} × ({{suits}} − {{whole}}) ÷ {{half}} = {{pairCombos}}',
-          'Suited, e.g. AKs:       {{suitedCombos}}',
-          'Offsuit, e.g. AKo:      {{suits}} × {{suits}} − {{suits}} = {{offCombos}}',
-          'AK, any suits:          {{suitedCombos}} + {{offCombos}} = {{akCombos}}'
+          'Pair (AA):     {{suits}} × ({{suits}} − {{whole}}) ÷ {{half}} = {{pairCombos}}',
+          'Suited (AKs):  {{suitedCombos}}',
+          'Offsuit (AKo): {{suits}} × {{suits}} − {{suits}} = {{offCombos}}',
+          'AK, any suits: {{suitedCombos}} + {{offCombos}} = {{akCombos}}'
         ] },
         { pln: 'A pair can be dealt {{pairCombos}} ways; ace-king {{akCombos}} ways. So in a range, ace-king counts for more than any one pair.' },
         { box: 'example', tag: 'Worked example: the opening range', body: [
@@ -172,9 +172,11 @@ module.exports = {
         { box: 'example', tag: 'Worked example: weighting by combinations', body: [
           'Your equity against the range is the average over all {{rangeCombos}} combinations, so each hand counts as many times as it can be dealt:',
           { mb: [
-            'QQ, KK, AA:  {{pairsCombos}} combinations, you have {{pairsEq}}',
-            'AK:          {{akCombos}} combinations, you have {{akEq}}',
-            'Range:  ({{pairsCombos}} × {{pairsEq}} + {{akCombos}} × {{akEq}}) ÷ {{rangeCombos}} = <span class="hl">{{rangeEq}}</span>'
+            'QQ, KK, AA:  {{pairsCombos}} combos, {{pairsEq}}',
+            'AK:          {{akCombos}} combos, {{akEq}}',
+            'Range:',
+            '  = ({{pairsCombos}} × {{pairsEq}} + {{akCombos}} × {{akEq}}) ÷ {{rangeCombos}}',
+            '  = <span class="hl">{{rangeEq}}</span>'
           ] },
           { pln: 'You\'re a big underdog to {{pairsCombos}} of the combinations and a small favourite against {{akCombos}}. Together that\'s {{rangeEq}}: a bit better than one time in three.' }
         ] },
@@ -203,7 +205,7 @@ module.exports = {
             'You have:   {{rangeEq}}',
             'You need:   {{call|gbp}} ÷ {{potAfter|gbp}} = {{need}}',
             '{{rangeEq}} {{callNo}} {{need}}  →  <span class="hl">{{verdict}}</span>',
-            'EV of calling:  {{rangeEq|pct2}} × {{potAfter|gbp}} − {{call|gbp}} = {{ev}}'
+            'EV:  {{rangeEq|pct2}} × {{potAfter|gbp}} − {{call|gbp}} = {{ev}}'
           ] },
           { pln: 'Against that range your jacks win a bit more than one time in three, and the price needs two in five. Calling would lose about {{ev|gbpAbs}} each time.' }
         ] },
@@ -212,7 +214,7 @@ module.exports = {
           { mb: [
             'You need:   {{cheapCall|gbp}} ÷ {{potAfter|gbp}} = {{cheapNeed}}',
             '{{rangeEq}} {{cheapCmp}} {{cheapNeed}}  →  <span class="hl">{{cheapVerdict}}</span>',
-            'EV of calling:  {{rangeEq|pct2}} × {{potAfter|gbp}} − {{cheapCall|gbp}} = {{cheapEv}}'
+            'EV:  {{rangeEq|pct2}} × {{potAfter|gbp}} − {{cheapCall|gbp}} = {{cheapEv}}'
           ] },
           { pln: 'Same cards, same range. At this price the call makes money.' }
         ] },
@@ -250,11 +252,13 @@ module.exports = {
         } },
         { box: 'card-sheet', tag: 'Formula card: keep this', body: [
           { mb: [
-            'Combinations: pair {{pairCombos}}, suited {{suitedCombos}}, offsuit {{offCombos}}',
+            'Combos: pair {{pairCombos}}, suited {{suitedCombos}}, offsuit {{offCombos}}',
             'Blocked pair, one card held:  {{aaLeft}}',
-            'Range equity = sum of (combinations × equity)',
-            '               ÷ total combinations',
-            'Call when equity > call ÷ pot after the call'
+            'Range equity =',
+            '  sum of (combos × equity)',
+            '  ÷ total combos',
+            'Call when equity &gt;',
+            '  call ÷ pot after the call'
           ] }
         ] },
         { recap: [

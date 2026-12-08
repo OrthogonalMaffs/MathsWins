@@ -40,6 +40,8 @@ var results = {
   badAK: { is: 'suits * (suits - 1)', as: 'int' },
   badAJ: { is: 'suits * (suits - 1)', as: 'int' },
   badKQ: { is: '(suits - 1) * suits', as: 'int' },
+  badPairs: { is: 'badAA + badKK + badQQ + badJJ', as: 'int' },
+  badOthers: { is: 'badAK + badAJ + badKQ', as: 'int' },
   bad: { is: 'badAA + badKK + badQQ + badJJ + badAK + badAJ + badKQ', as: 'int' },
   badShare: { is: 'bad / oppDeals', as: 'pct1' },
   // Blinds
@@ -122,8 +124,8 @@ module.exports = {
       body: [
         'The blinds are paid whatever cards you\'re dealt. Every six hands you pay each blind once.',
         { mb: [
-          'Blinds every six hands:   {{sb|gbp}} + {{bb|gbp}} = {{perOrbit}}',
-          'Over a hundred hands:     {{hands}} × {{perOrbit}} ÷ {{seats}} = <span class="hl">{{posted}}</span>'
+          'Every six hands:    {{sb|gbp}} + {{bb|gbp}} = {{perOrbit}}',
+          'Per hundred hands:  {{hands}} × {{perOrbit}} ÷ {{seats}} = <span class="hl">{{posted}}</span>'
         ] },
         { pln: 'Over a hundred hands you put in about {{posted}}, {{postedBB}} big blinds, before you\'ve looked at a single card.' },
         { box: 'trap', tag: 'Trap question: is the big blind a good seat?', body: [
@@ -147,9 +149,9 @@ module.exports = {
         { box: 'example', tag: 'Worked example: who has king-jack beaten?', body: [
           'Say the hands that leave K♠J♦ in bad shape are AA, KK, QQ, JJ, AK, AJ and KQ: against each of them, king-jack wins less than a third of the time. Your own king and jack mean there are fewer of some of them:',
           { mb: [
-            'Pairs:  AA {{badAA}}, KK {{badKK}}, QQ {{badQQ}}, JJ {{badJJ}}',
-            'Others: AK {{badAK}}, AJ {{badAJ}}, KQ {{badKQ}}',
-            'Total:  {{badAA}} + {{badKK}} + {{badQQ}} + {{badJJ}} + {{badAK}} + {{badAJ}} + {{badKQ}} = {{bad}}',
+            'AA KK QQ JJ: {{badAA}} + {{badKK}} + {{badQQ}} + {{badJJ}} = {{badPairs}}',
+            'AK AJ KQ:    {{badAK}} + {{badAJ}} + {{badKQ}} = {{badOthers}}',
+            'Total:       {{badPairs}} + {{badOthers}} = {{bad}}',
             'Their deals:  {{rest}} × {{restLess}} ÷ {{half}} = {{oppDeals}}',
             'One player:  {{bad}} ÷ {{oppDeals}} = <span class="hl">{{badShare}}</span>'
           ] },
@@ -221,7 +223,7 @@ module.exports = {
         { box: 'example', tag: 'Worked example: the opening problem', body: [
           { felt: { rows: [[{ label: 'You', cards: ['Ks', 'Jd'] }]] } },
           { mb: [
-            'One opponent has you in bad shape:  {{badShare}}',
+            'One opponent:        {{badShare}}',
             'Five still to act:   {{behind5|pct1}}',
             'Two still to act:    {{behind2|pct1}}'
           ] },
@@ -269,7 +271,7 @@ module.exports = {
             'After the flop: SB first, BTN last',
             'Blinds per hundred hands (six seats):',
             '  hundred × (SB + BB) ÷ six',
-            'Deals of a hand: pair {{pairCombos}}, suited {{suits}}, offsuit {{offCombos}}',
+            'Deals: pair {{pairCombos}}, suited {{suits}}, offsuit {{offCombos}}',
             'Share of a range = deals ÷ {{deals}}',
             'More players behind → play fewer hands'
           ] }

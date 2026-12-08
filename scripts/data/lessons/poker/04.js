@@ -119,25 +119,30 @@ module.exports = {
         { term: '<dfn>The flop</dfn>: the first three shared cards, dealt face up together after the first round of betting.' },
         'You hold two cards, so {{unseen}} are unseen. The flop is three of them, in any order:',
         { mb: [
-          'Possible flops:  {{unseen}} × {{u1}} × {{u2}} ÷ {{order3}} = <span class="hl">{{flops}}</span>'
+          'Flops:  {{unseen}} × {{u1}} × {{u2}} ÷ {{order3}} = <span class="hl">{{flops}}</span>'
         ] },
         { pln: 'Nearly twenty thousand flops are possible. Count the ones that help you, and you know how often you\'ll be helped.' },
         { box: 'example', tag: 'Worked example: two cards that don\'t pair', body: [
           { felt: { rows: [[{ label: 'You', cards: ['As', 'Kc'] }]] } },
           'Any of the {{rankLeft}} other aces or {{rankLeft}} other kings would give you a pair. The other {{blanks}} cards miss. Count the flops that are all misses:',
           { mb: [
-            'Flops that miss:  {{blanks}} × {{b1}} × {{b2}} ÷ {{order3}} = {{missFlops}}',
-            'Share that miss:  {{missFlops}} ÷ {{flops}} = <span class="hl">{{missPct}}</span>'
+            'Miss:   {{blanks}} × {{b1}} × {{b2}} ÷ {{order3}} = {{missFlops}}',
+            'Share:  {{missFlops}} ÷ {{flops}} = <span class="hl">{{missPct}}</span>'
           ] },
           { pln: 'Ace-king misses the flop about two times in three. So does any other pair of unpaired cards: the count only depends on there being {{outsPair}} cards that pair you.' }
         ] },
         { term: '<dfn>A set</dfn>: three of a kind made with a pair in your hand and one matching card on the board.' },
         { term: '<dfn>A flush draw</dfn>: four cards of one suit between your hand and the board. One more of that suit makes a flush.' },
         { mb: [
-          'Pocket pair, no set:  {{setBlanks}} × {{s1}} × {{s2}} ÷ {{order3}} = {{noSet}}',
-          'Set or better:        {{whole}} − {{noSet}} ÷ {{flops}} = <span class="hl">{{setPct}}</span>',
-          'Two suited cards, flush on the flop:   {{flushFlops}} ÷ {{flops}} = {{flushPct}}',
-          'Two suited cards, exactly two more of the suit:  {{drawFlops}} ÷ {{flops}} = {{drawPct}}'
+          'A pocket pair:',
+          'No set:  {{setBlanks}} × {{s1}} × {{s2}} ÷ {{order3}} = {{noSet}}',
+          'Set or better:',
+          '  = {{whole}} − {{noSet}} ÷ {{flops}}',
+          '  = <span class="hl">{{setPct}}</span>',
+          '',
+          'Two suited cards:',
+          'Flush:       {{flushFlops}} ÷ {{flops}} = {{flushPct}}',
+          'Flush draw:  {{drawFlops}} ÷ {{flops}} = {{drawPct}}'
         ] },
         { pln: 'A pocket pair flops a set {{setOneIn}}. Two suited cards flop a flush less than once in a hundred, and four to a flush about one time in nine.' },
         { box: 'trap', tag: 'Trap question: does a strong hand usually hit?', body: [
@@ -167,11 +172,11 @@ module.exports = {
           { felt: { hand: 'wet' } },
           'You hold two aces. The board is jack, ten, nine, two of them hearts. Your opponent can hold any two of the {{oppRest}} cards you can\'t see: {{oppRest}} × {{oppRest1}} ÷ {{half}} = {{oppDeals}} deals. How many of them already have a straight, or hold two hearts and need one more for a flush?',
           { mb: [
-            'Straight now (KQ, Q8, 87):  {{straightHands}} × {{perHand}} = {{straightDeals}}',
-            'Two hearts:                 {{heartsLeft}} × {{heartsLeft1}} ÷ {{half}} = {{drawDeals}}',
-            'Counted twice:              {{overlap}}',
-            'Together:   {{straightDeals}} + {{drawDeals}} − {{overlap}} = {{wetDeals}}',
-            'Share:      {{wetDeals}} ÷ {{oppDeals}} = <span class="hl">{{wetPct}}</span>'
+            'Straights (KQ, Q8, 87): {{straightHands}} × {{perHand}} = {{straightDeals}}',
+            'Two hearts:  {{heartsLeft}} × {{heartsLeft1}} ÷ {{half}} = {{drawDeals}}',
+            'Counted twice:  {{overlap}}',
+            'Together:  {{straightDeals}} + {{drawDeals}} − {{overlap}} = {{wetDeals}}',
+            'Share:  {{wetDeals}} ÷ {{oppDeals}} = <span class="hl">{{wetPct}}</span>'
           ] },
           { pln: 'About one opponent hand in eleven already beats your aces or is one heart from a flush, before you count all the other straight draws. On a dry board like king, seven, two of three suits, none does.' }
         ] },
@@ -195,9 +200,9 @@ module.exports = {
         ] },
         'A bluff that\'s called loses your bet. One that works wins the pot that\'s already there. So it breaks even when:',
         { mb: [
-          'Folds needed = your bet ÷ (pot + your bet)',
+          'Folds needed = bet ÷ (pot + bet)',
           '',
-          'Bet {{bet|gbp}} into {{pot|gbp}}:  {{bet|gbp}} ÷ ({{pot|gbp}} + {{bet|gbp}}) = <span class="hl">{{foldNeed}}</span>'
+          '{{bet|gbp}} into {{pot|gbp}}:  {{bet|gbp}} ÷ ({{pot|gbp}} + {{bet|gbp}}) = <span class="hl">{{foldNeed}}</span>'
         ] },
         { pln: 'You risk {{bet|gbp}} to win {{pot|gbp}}, so the bluff pays if they fold more than {{foldNeed}} of the time.' },
         'The smaller the bet, the less often it needs to work. With a {{sizePot|gbp}} pot:',
@@ -236,9 +241,9 @@ module.exports = {
             'Needed:  {{bet|gbp}} ÷ ({{pot|gbp}} + {{bet|gbp}}) = {{foldNeed}}',
             '{{missPct}} {{works}} {{foldNeed}}  →  <span class="hl">BET</span>',
             '',
-            'EV of betting',
-            '  = ({{missFlops}} × {{pot|gbp}} − {{hitFlops}} × {{bet|gbp}}) ÷ {{flops}}',
-            '  = ({{winPart}} − {{losePart}}) ÷ {{flops}}',
+            'Folds win:   {{missFlops}} × {{pot|gbp}} = {{winPart}}',
+            'Calls lose:  {{hitFlops}} × {{bet|gbp}} = {{losePart}}',
+            'EV:  ({{winPart}} − {{losePart}}) ÷ {{flops}}',
             '  = <span class="hl">{{ev}}</span>'
           ] },
           { pln: 'They fold about two times in three; you need a bit over one in three. On average the bet makes about {{ev|gbpAbs}} each time, even though you hold nothing.' }
@@ -286,10 +291,10 @@ module.exports = {
         } },
         { box: 'card-sheet', tag: 'Formula card: keep this', body: [
           { mb: [
-            'Possible flops (two cards held):  {{flops}}',
+            'Flops (two cards held):  {{flops}}',
             'Two unpaired cards miss:  {{missPct}}',
             'Pocket pair flops a set:  {{setPct}}',
-            'Suited: flush {{flushPct}}, four-flush {{drawPct}}',
+            'Suited: flush {{flushPct}}, draw {{drawPct}}',
             'Folds needed = bet ÷ (pot + bet)',
             'EV of a bluff = folds × pot',
             '              − ({{whole}} − folds) × bet'

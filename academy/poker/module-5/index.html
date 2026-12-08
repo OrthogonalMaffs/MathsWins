@@ -141,10 +141,10 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="box term"><span class="tag">Term</span>
 <p><dfn>A combination</dfn> (combo): one particular pair of cards. <span class="pc pc-s">A♠</span><span class="pc pc-h">A♥</span> and <span class="pc pc-d">A♦</span><span class="pc pc-c">A♣</span> are two combinations of the same hand, aces.</p></div>
 <p>Each kind of hand comes in a fixed number of combinations:</p>
-<div class="mb">A pair, e.g. AA:        4 × (4 − 1) ÷ 2 = 6
-Suited, e.g. AKs:       4
-Offsuit, e.g. AKo:      4 × 4 − 4 = 12
-AK, any suits:          4 + 12 = 16</div>
+<div class="mb">Pair (AA):     4 × (4 − 1) ÷ 2 = 6
+Suited (AKs):  4
+Offsuit (AKo): 4 × 4 − 4 = 12
+AK, any suits: 4 + 12 = 16</div>
 <p class="pln">A pair can be dealt 6 ways; ace-king 16 ways. So in a range, ace-king counts for more than any one pair.</p>
 <div class="box example"><span class="tag">Worked example: the opening range</span>
 <p>Their range is QQ, KK, AA and AK. Your jacks don't use a queen, king or ace, so nothing is removed:</p>
@@ -191,9 +191,11 @@ AK left:  (4 − 1) × (4 − 1) = 9</div>
 <p>Against a bigger pair you need one of the two jacks left, or something unusual: you're a big underdog. Against ace-king you're already ahead, and it needs an ace or a king to pass you: a slight favourite. It's Module 1's coin-toss race, with you holding the pair.</p></div>
 <div class="box example"><span class="tag">Worked example: weighting by combinations</span>
 <p>Your equity against the range is the average over all 34 combinations, so each hand counts as many times as it can be dealt:</p>
-<div class="mb">QQ, KK, AA:  18 combinations, you have 18.45%
-AK:          16 combinations, you have 56.15%
-Range:  (18 × 18.45% + 16 × 56.15%) ÷ 34 = <span class="hl">36.2%</span></div>
+<div class="mb">QQ, KK, AA:  18 combos, 18.45%
+AK:          16 combos, 56.15%
+Range:
+  = (18 × 18.45% + 16 × 56.15%) ÷ 34
+  = <span class="hl">36.2%</span></div>
 <p class="pln">You're a big underdog to 18 of the combinations and a small favourite against 16. Together that's 36.2%: a bit better than one time in three.</p></div>
 <div class="box trap"><span class="tag">Trap question: just average the four hands?</span>
 <p>There are four hands in the range. Why not add your four equities and divide by four?</p>
@@ -215,13 +217,13 @@ Range:  (18 × 18.45% + 16 × 56.15%) ÷ 34 = <span class="hl">36.2%</span></div
 <div class="mb">You have:   36.2%
 You need:   £40 ÷ £100 = 40.0%
 36.2% &lt; 40.0%  →  <span class="hl">FOLD</span>
-EV of calling:  36.19% × £100 − £40 = −£3.81</div>
+EV:  36.19% × £100 − £40 = −£3.81</div>
 <p class="pln">Against that range your jacks win a bit more than one time in three, and the price needs two in five. Calling would lose about £3.81 each time.</p></div>
 <p>Change one thing, the price, and the answer changes:</p>
 <div class="box example"><span class="tag">Worked example: a cheaper call</span>
 <div class="mb">You need:   £30 ÷ £100 = 30.0%
 36.2% &gt; 30.0%  →  <span class="hl">CALL</span>
-EV of calling:  36.19% × £100 − £30 = +£6.19</div>
+EV:  36.19% × £100 − £30 = +£6.19</div>
 <p class="pln">Same cards, same range. At this price the call makes money.</p></div>
 <div class="box turn"><span class="tag">Your turn</span>
 <p><strong>Q1.</strong> How many combinations are there in the range <strong>TT+</strong> (tens or any higher pair), when you hold no ten, jack, queen, king or ace?</p>
@@ -243,11 +245,13 @@ EV of calling:  36.19% × £100 − £30 = +£6.19</div>
 <li><span class="wrong">Wrong:</span> calling because your equity is "close". <span class="right">Right:</span> compare it with the price: call only when equity beats call ÷ pot after the call.</li>
 </ul></div>
 <div class="box card-sheet"><span class="tag">Formula card: keep this</span>
-<div class="mb">Combinations: pair 6, suited 4, offsuit 12
+<div class="mb">Combos: pair 6, suited 4, offsuit 12
 Blocked pair, one card held:  3
-Range equity = sum of (combinations × equity)
-               ÷ total combinations
-Call when equity > call ÷ pot after the call</div></div>
+Range equity =
+  sum of (combos × equity)
+  ÷ total combos
+Call when equity &gt;
+  call ÷ pot after the call</div></div>
 <div class="box recap"><span class="tag">Recap</span>
 <ol><li>Count the combinations of every hand in the range, after your blockers.</li>
 <li>Weight your equity by those counts.</li>

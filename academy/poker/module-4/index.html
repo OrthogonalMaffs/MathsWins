@@ -141,24 +141,29 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="box term"><span class="tag">Term</span>
 <p><dfn>The flop</dfn>: the first three shared cards, dealt face up together after the first round of betting.</p></div>
 <p>You hold two cards, so 50 are unseen. The flop is three of them, in any order:</p>
-<div class="mb">Possible flops:  50 × 49 × 48 ÷ 6 = <span class="hl">19,600</span></div>
+<div class="mb">Flops:  50 × 49 × 48 ÷ 6 = <span class="hl">19,600</span></div>
 <p class="pln">Nearly twenty thousand flops are possible. Count the ones that help you, and you know how often you'll be helped.</p>
 <div class="box example"><span class="tag">Worked example: two cards that don't pair</span>
 <div class="felt">
   <div class="row"><span class="pc-label">You</span><span class="pc pc-lg pc-s">A<i>♠</i></span><span class="pc pc-lg pc-c">K<i>♣</i></span></div>
 </div>
 <p>Any of the 3 other aces or 3 other kings would give you a pair. The other 44 cards miss. Count the flops that are all misses:</p>
-<div class="mb">Flops that miss:  44 × 43 × 42 ÷ 6 = 13,244
-Share that miss:  13,244 ÷ 19,600 = <span class="hl">67.6%</span></div>
+<div class="mb">Miss:   44 × 43 × 42 ÷ 6 = 13,244
+Share:  13,244 ÷ 19,600 = <span class="hl">67.6%</span></div>
 <p class="pln">Ace-king misses the flop about two times in three. So does any other pair of unpaired cards: the count only depends on there being 6 cards that pair you.</p></div>
 <div class="box term"><span class="tag">Term</span>
 <p><dfn>A set</dfn>: three of a kind made with a pair in your hand and one matching card on the board.</p></div>
 <div class="box term"><span class="tag">Term</span>
 <p><dfn>A flush draw</dfn>: four cards of one suit between your hand and the board. One more of that suit makes a flush.</p></div>
-<div class="mb">Pocket pair, no set:  48 × 47 × 46 ÷ 6 = 17,296
-Set or better:        1 − 17,296 ÷ 19,600 = <span class="hl">11.8%</span>
-Two suited cards, flush on the flop:   165 ÷ 19,600 = 0.84%
-Two suited cards, exactly two more of the suit:  2,145 ÷ 19,600 = 10.9%</div>
+<div class="mb">A pocket pair:
+No set:  48 × 47 × 46 ÷ 6 = 17,296
+Set or better:
+  = 1 − 17,296 ÷ 19,600
+  = <span class="hl">11.8%</span>
+
+Two suited cards:
+Flush:       165 ÷ 19,600 = 0.84%
+Flush draw:  2,145 ÷ 19,600 = 10.9%</div>
 <p class="pln">A pocket pair flops a set 1 in 8.5. Two suited cards flop a flush less than once in a hundred, and four to a flush about one time in nine.</p>
 <div class="box trap"><span class="tag">Trap question: does a strong hand usually hit?</span>
 <p>Ace-king is one of the best starting hands. Surely it usually hits the flop?</p>
@@ -182,11 +187,11 @@ Two suited cards, exactly two more of the suit:  2,145 ÷ 19,600 = 10.9%</div>
   <div class="row"><span class="pc-label">The board</span><span class="pc pc-lg pc-h">J<i>♥</i></span><span class="pc pc-lg pc-s">10<i>♠</i></span><span class="pc pc-lg pc-h">9<i>♥</i></span></div>
 </div>
 <p>You hold two aces. The board is jack, ten, nine, two of them hearts. Your opponent can hold any two of the 47 cards you can't see: 47 × 46 ÷ 2 = 1,081 deals. How many of them already have a straight, or hold two hearts and need one more for a flush?</p>
-<div class="mb">Straight now (KQ, Q8, 87):  3 × 16 = 48
-Two hearts:                 11 × 10 ÷ 2 = 55
-Counted twice:              3
-Together:   48 + 55 − 3 = 100
-Share:      100 ÷ 1,081 = <span class="hl">9.3%</span></div>
+<div class="mb">Straights (KQ, Q8, 87): 3 × 16 = 48
+Two hearts:  11 × 10 ÷ 2 = 55
+Counted twice:  3
+Together:  48 + 55 − 3 = 100
+Share:  100 ÷ 1,081 = <span class="hl">9.3%</span></div>
 <p class="pln">About one opponent hand in eleven already beats your aces or is one heart from a flush, before you count all the other straight draws. On a dry board like king, seven, two of three suits, none does.</p></div>
 <div class="felt">
   <div class="row"><span class="pc-label">Your cards</span><span class="pc pc-lg pc-d">A<i>♦</i></span><span class="pc pc-lg pc-c">A<i>♣</i></span></div>
@@ -207,9 +212,9 @@ Share:      100 ÷ 1,081 = <span class="hl">9.3%</span></div>
 <div class="box met"><span class="tag">You've already met this</span>
 <p>A shop that sells £6 umbrellas and makes £10 on every sale it makes. It doesn't need everyone to buy; it needs enough of them to cover the umbrellas that don't sell. A bluff is the same: it costs the bet when it fails and wins the pot when it works. Where the analogy stops: a poker opponent can see you coming, and adjusts.</p></div>
 <p>A bluff that's called loses your bet. One that works wins the pot that's already there. So it breaks even when:</p>
-<div class="mb">Folds needed = your bet ÷ (pot + your bet)
+<div class="mb">Folds needed = bet ÷ (pot + bet)
 
-Bet £6 into £10:  £6 ÷ (£10 + £6) = <span class="hl">37.5%</span></div>
+£6 into £10:  £6 ÷ (£10 + £6) = <span class="hl">37.5%</span></div>
 <p class="pln">You risk £6 to win £10, so the bluff pays if they fold more than 37.5% of the time.</p>
 <p>The smaller the bet, the less often it needs to work. With a £12 pot:</p>
 <div class="tw"><table><thead><tr><th>Bet</th><th class="n">Size</th><th class="n">Folds needed</th></tr></thead>
@@ -236,9 +241,9 @@ Bet £6 into £10:  £6 ÷ (£10 + £6) = <span class="hl">37.5%</span></div>
 Needed:  £6 ÷ (£10 + £6) = 37.5%
 67.6% &gt; 37.5%  →  <span class="hl">BET</span>
 
-EV of betting
-  = (13,244 × £10 − 6,356 × £6) ÷ 19,600
-  = (£132,440 − £38,136) ÷ 19,600
+Folds win:   13,244 × £10 = £132,440
+Calls lose:  6,356 × £6 = £38,136
+EV:  (£132,440 − £38,136) ÷ 19,600
   = <span class="hl">+£4.81</span></div>
 <p class="pln">They fold about two times in three; you need a bit over one in three. On average the bet makes about £4.81 each time, even though you hold nothing.</p></div>
 <div class="box think"><span class="tag">How to think through it</span>
@@ -266,10 +271,10 @@ EV of betting
 <li><span class="wrong">Wrong:</span> counting a hand twice when it's both a straight and a flush draw. <span class="right">Right:</span> add the counts, then take away the overlap.</li>
 </ul></div>
 <div class="box card-sheet"><span class="tag">Formula card: keep this</span>
-<div class="mb">Possible flops (two cards held):  19,600
+<div class="mb">Flops (two cards held):  19,600
 Two unpaired cards miss:  67.6%
 Pocket pair flops a set:  11.8%
-Suited: flush 0.84%, four-flush 10.9%
+Suited: flush 0.84%, draw 10.9%
 Folds needed = bet ÷ (pot + bet)
 EV of a bluff = folds × pot
               − (1 − folds) × bet</div></div>
