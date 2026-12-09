@@ -49,6 +49,7 @@
 
   function clearSession() {
     try {
+      localStorage.removeItem('mw_resume');   // the "carry on where you left off" note written by /assets/lesson.js
       localStorage.removeItem(SESSION_KEY);
       localStorage.removeItem(USER_KEY);
     } catch (e) { /* ignore */ }
@@ -340,6 +341,33 @@
     currentUser = null;
     notifyListeners();
     window.location.reload();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Carry on where you left off
+  // A lesson page calls noteModule() when a signed-in visitor has a module open;
+  // the note (course, module number, title) stays in this browser as mw_resume
+  // and is removed with the session. lastModule() gives it back only if it
+  // names a real module that is still open to the visitor.
+  // ---------------------------------------------------------------------------
+
+  function noteModule(slug, n, title) {
+    if (!currentUser || !canOpen(slug, n)) return;
+    try {
+      localStorage.setItem('mw_resume', JSON.stringify({ course: String(slug), module: Number(n), title: String(title || '').slice(0, 120) }));
+    } catch (e) { /* ignore */ }
+  }
+
+  function lastModule() {
+    if (!currentUser) return null;
+    var note = null;
+    try { note = JSON.parse(localStorage.getItem('mw_resume') || 'null'); } catch (e) { return null; }
+    if (!note || typeof note.course !== 'string') return null;
+    var MP = window.MW_PRICES;
+    var course = MP && MP.course ? MP.course(note.course) : null;
+    var n = Number(note.module);
+    if (!course || n !== Math.floor(n) || n < 1 || n > course.modules || !canOpen(course.slug, n)) return null;
+    return { course: course.slug, module: n, title: typeof note.title === 'string' ? note.title.slice(0, 120) : '' };
   }
 
   // ---------------------------------------------------------------------------
@@ -777,6 +805,8 @@
     hasAccess: hasAccess,
     signOut: signOut,
     openSignIn: openSignIn,
+    noteModule: noteModule,
+    lastModule: lastModule,
     setSessionFromResponse: setSessionFromResponse,
     refreshPurchases: refreshPurchases,
     onAuthChange: function (fn) {

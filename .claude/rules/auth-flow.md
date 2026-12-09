@@ -41,4 +41,5 @@ The purchase endpoints (`/auth/refresh-purchases`, `/auth/upgrade-credit`, `/str
 ## Account page — `/account/`
 - Signed out: a sign-in prompt and nothing else.
 - Signed out: the prompt's button opens the shared pop-up.
+- "Carry on where you left off": a lesson page calls `mwAuth.noteModule(slug, n, title)` when a module is open; `mw-auth.js` keeps the note for a signed-in visitor (`mw_resume`, this browser only) and removes it when the session ends. The account page asks `mwAuth.lastModule()`, which returns it only for a real module that `canOpen()` still allows. Neither page touches storage itself.
 - Signed in: the email signed in with, beside a receipt of what is owned (each course and its tier, and the number of modules open, counted from `pricing.js`), then the purchase sections described in `payment-config.md`. Every price on the page comes from `pricing.js` or from the Worker's upgrade-credit answer.

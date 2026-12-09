@@ -219,6 +219,33 @@ async function account(storage, responder = DOWN) {
   assert.ok(none.html.includes('Nothing bought yet.'));
 }
 
+// --- 3b. Carry on where you left off: noteModule / lastModule ---------------------
+{
+  const at = (storage) => page({ path: '/academy/poker/module-12/', pageSrc: '', ids: [], storage, responder: DOWN });
+  // Signed in with Advanced: a module that is open is noted and given back.
+  const a = await at({ ...SIGNED_IN, mw_access_poker: 'advanced' });
+  a.mwAuth.noteModule('poker', 12, 'Short Stack Maths');
+  assert.deepEqual({ ...a.mwAuth.lastModule() }, { course: 'poker', module: 12, title: 'Short Stack Maths' });
+  // A module the tier does not open is not noted, and the earlier note stands.
+  a.mwAuth.noteModule('poker', 20, 'x');
+  assert.equal(a.mwAuth.lastModule().module, 12);
+  // Signed out: nothing is written, nothing is given back, whatever is in storage.
+  const out = await at({ mw_resume: JSON.stringify({ course: 'poker', module: 1, title: 't' }) });
+  out.mwAuth.noteModule('poker', 1, 'Hand Rankings');
+  assert.equal(out.mwAuth.lastModule(), null);
+  assert.equal(JSON.parse(out.storage.get('mw_resume')).title, 't', 'signed out: the stored note is not overwritten');
+  // A stored note is never trusted: unknown course, module out of range, module not owned, junk.
+  for (const note of ['{"course":"nope","module":1}', '{"course":"poker","module":99}', '{"course":"poker","module":2.5}', '{"course":"poker","module":20}', 'not json', '[]']) {
+    const r = await at({ ...SIGNED_IN, mw_access_poker: 'advanced', mw_resume: note });
+    assert.equal(r.mwAuth.lastModule(), null, `stored note ${note} is refused`);
+  }
+  // A session rejected by the Worker (401) removes the note with the session.
+  const ended = await at({ ...SIGNED_IN, mw_access_poker: 'advanced', mw_resume: '{"course":"poker","module":12,"title":"t"}' });
+  assert.ok(ended.storage.has('mw_resume'));
+  const gone = await page({ path: '/academy/poker/module-12/', pageSrc: '', ids: [], storage: { ...SIGNED_IN, mw_resume: '{"course":"poker","module":12,"title":"t"}' }, responder: UNAUTHORISED });
+  assert.equal(gone.storage.has('mw_resume'), false, 'the note goes when the session ends');
+}
+
 // --- 4. Site-wide: only mw-auth.js reads purchase flags -------------------------
 {
   const SKIP = new Set(['.git', 'node_modules', 'cloudflare-worker', 'qf-dapp']);

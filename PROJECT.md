@@ -124,6 +124,9 @@ To change a price: **any new Stripe price must be added to `PRICE_MAP` in `worke
 - **Removed with the redesign:** the stat blocks on course cards (`stats` in `pricing.js` is no longer shown anywhere), the home page's hero counts and "0% Guesswork", the Poker course page's win-rate bar and "90% of recreational players" comparison, and the figures bar at the top of the other ten course landings. The Everyday Maths and tool pages keep their figures bars (tax thresholds and the like).
 - **Cookie banner:** Accept and Decline are now equal buttons. The compliance notices carry no styles of their own.
 - **Headings** that were typed in capitals are now sentence case (tool titles in `scripts/data/tools.js` included).
+- **Carry on where you left off (decided 9 Dec 2026):** a lesson page tells `mwAuth.noteModule()` which module is open; `mw-auth.js` keeps it for a signed-in visitor, in that browser only (`mw_resume`: course, module number, title). The account page offers the way back if the module is still open to them; sign-out removes the note. It covers lesson pages, so Poker School today and each course as it is rebuilt. The privacy page describes it.
+- **Wording:** the site says "module", not "lesson", for a numbered part of a course (decided 9 Dec 2026).
+- **Sign-in (decided 9 Dec 2026):** unchanged. Google is the way in for new visitors; the emailed link serves existing buyers. Email as a full sign-in is held back.
 - **Home page:** the Everyday, Tools, Learn and About tabs are gone; the board links to those sections' own pages. Games and the course tiles stay on the home page.
 
 Rules: every mathematical claim shown in a `.mb`; every `.mb` has a `.pln`; no marketing language; every tool usable by someone who has never seen the terminology; all navigation uses crawlable `<a>` tags.

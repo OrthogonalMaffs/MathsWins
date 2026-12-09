@@ -366,8 +366,8 @@ function tool(spec, r) {
 function buyPanel(course, courseName, links) {
   var tiers = Object.keys(course.tiers);
   var out = '<section class="lesson-buy">\n' +
-    '<h3>Unlock this lesson</h3>\n' +
-    '<p>This lesson is part of ' + esc(courseName) + '. Module 1 is free.</p>\n' +
+    '<h3>Unlock this module</h3>\n' +
+    '<p>This module is part of ' + esc(courseName) + '. Module 1 is free.</p>\n' +
     '<div id="mw-buy-section">\n<div class="tiers">\n';
   tiers.forEach(function (tier) {
     var key = course.slug + '.' + tier;

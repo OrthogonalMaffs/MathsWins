@@ -135,6 +135,19 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       '<span class="fs-tile-foot">' + esc(foot) + '</span></a>';
   }
 
+  // Carry on where you left off: mwAuth.lastModule() gives the last module the
+  // visitor had open, checked against the course table and what they may open.
+  // This page builds the link from that, and reads no storage itself.
+  function resumeHtml() {
+    var last = window.mwAuth && mwAuth.lastModule ? mwAuth.lastModule() : null;
+    if (!last) return '';
+    var c = courses.filter(function(x) { return x.slug === last.course; })[0];
+    if (!c) return '';
+    return '<section class="fs-upgrade t-lime"><h2>Carry on where you left off</h2>' +
+      '<p>' + esc(c.name) + ', module ' + last.module + (last.title ? ': ' + esc(last.title) : '') + '</p>' +
+      '<div class="fs-acc-actions"><a class="fs-btn" href="/academy/' + esc(c.slug) + '/module-' + last.module + '/">Open module ' + last.module + '</a></div></section>';
+  }
+
   function render() {
     var el = document.getElementById('account-content');
     var user = window.mwAuth ? mwAuth.getUser() : null;
@@ -180,6 +193,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
             : '<p>Nothing bought yet. The first module of every course is free.</p>') +
         '</div></div>' +
       '</div>';
+
+    html += resumeHtml();
 
     if (owned.length) {
       html += '<h2 class="fs-band">Your courses</h2><div class="fs-tiles">';
