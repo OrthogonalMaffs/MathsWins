@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/content.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -100,116 +101,81 @@
 }
 </script>
 <style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--sky:#0ea5e9;--sky-dim:rgba(14,165,233,0.10);--green:#2dd4a0;--green-dim:rgba(45,212,160,0.10);--red:#ef5350;--red-dim:rgba(239,83,80,0.10);--gold:#d4a847;--gold-dim:rgba(212,168,71,0.10);--cyan:#22d3ee;--teal:#0d9488;--teal-dim:rgba(13,148,136,0.10);--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568;}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;}
-.container{max-width:960px;margin:0 auto;padding:2rem 1.25rem 4rem;}
-.nav-bar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--border);margin-bottom:2rem;}
-.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);text-decoration:none;letter-spacing:0.06em;}
-.nav-brand span{color:var(--text-bright);}
-.nav-link{font-size:0.85rem;font-weight:600;color:var(--sky);text-decoration:none;padding:0.4rem 1rem;border:1px solid var(--sky);border-radius:4px;transition:background 0.2s,color 0.2s;}
-.nav-link:hover{background:var(--sky);color:var(--bg);}
-.hero{text-align:center;margin-bottom:2rem;}
-.hero-eyebrow{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:var(--sky);margin-bottom:0.5rem;}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--text-bright);letter-spacing:0.04em;line-height:1.1;margin-bottom:0.75rem;}
-.hero-sub{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--cyan);max-width:620px;margin:0 auto;}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1.25rem;}
-.panel-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);letter-spacing:0.05em;margin-bottom:1rem;}
-.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-@media(max-width:600px){.input-grid{grid-template-columns:1fr;}}
-.fg{display:flex;flex-direction:column;gap:0.3rem;}
-.fg label{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);}
-.fg input,.fg select{font-family:'DM Mono',monospace;font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;color:var(--text-bright);outline:none;}
-.fg input:focus,.fg select:focus{border-color:var(--sky);}
-.fg .hint{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.78rem;color:var(--muted);}
-.checkbox-row{display:flex;align-items:center;gap:0.6rem;margin-top:0.5rem;}
-.checkbox-row input[type="checkbox"]{accent-color:var(--gold);width:16px;height:16px;cursor:pointer;}
-.checkbox-row label{font-size:0.85rem;color:var(--text);cursor:pointer;}
-.calc-btn{font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;padding:0.85rem;background:var(--sky);color:#fff;border:none;border-radius:6px;cursor:pointer;width:100%;margin:1.25rem 0 0;transition:background 0.2s;}
-.calc-btn:hover{background:#38bdf8;}
-.results{display:none;}
-.results.show{display:block;}
-
-/* Scenario cards */
-.scenario-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.5rem;}
-@media(max-width:800px){.scenario-cards{grid-template-columns:1fr;}}
-.scenario-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;position:relative;}
-.scenario-card.all-salary{border-left:3px solid var(--red);border-top:3px solid var(--red);}
-.scenario-card.optimal{border:2px solid var(--gold);box-shadow:0 0 20px rgba(212,168,71,0.12);}
-.scenario-card.all-dividends{border-left:3px solid var(--sky);border-top:3px solid var(--sky);}
-.sc-badge{position:absolute;top:-1px;right:12px;font-family:'Outfit',sans-serif;font-weight:700;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.08em;padding:0.25rem 0.6rem;border-radius:0 0 6px 6px;}
-.scenario-card.all-salary .sc-badge{background:var(--red-dim);color:var(--red);}
-.scenario-card.optimal .sc-badge{background:var(--gold-dim);color:var(--gold);}
-.scenario-card.all-dividends .sc-badge{background:var(--sky-dim);color:var(--sky);}
-.sc-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.05em;margin-bottom:0.75rem;}
-.scenario-card.all-salary .sc-title{color:var(--red);}
-.scenario-card.optimal .sc-title{color:var(--gold);}
-.scenario-card.all-dividends .sc-title{color:var(--sky);}
-.sc-row{display:flex;justify-content:space-between;padding:0.3rem 0;border-bottom:1px solid var(--border);}
-.sc-row:last-child{border-bottom:none;}
-.sc-row.sc-total{border-top:2px solid var(--border2);padding-top:0.5rem;margin-top:0.25rem;}
-.sc-label{font-size:0.78rem;}
-.sc-val{font-family:'DM Mono',monospace;font-weight:500;font-size:0.85rem;}
-.sc-val.bright{color:var(--text-bright);}
-.sc-val.green{color:var(--green);}
-.sc-val.red{color:var(--red);}
-.sc-val.gold{color:var(--gold);}
-.sc-val.sky{color:var(--sky);}
-
-/* Saving callout */
-.saving-box{background:var(--gold-dim);border:1px solid var(--gold);border-radius:10px;padding:1.25rem;text-align:center;margin-top:1rem;}
-.saving-box .big{font-family:'DM Mono',monospace;font-size:1.6rem;font-weight:500;color:var(--gold);}
-.saving-box .sub{font-size:0.85rem;color:var(--gold);margin-top:0.25rem;}
-
-/* Explanation box */
-.explain-box{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:1.25rem;margin-bottom:1.5rem;}
-.explain-box h3{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--gold);letter-spacing:0.04em;margin-bottom:0.75rem;}
-.explain-box ul{list-style:none;padding:0;}
-.explain-box li{font-size:0.88rem;line-height:1.7;padding:0.2rem 0;padding-left:1.2rem;position:relative;}
-.explain-box li::before{content:'\2713';position:absolute;left:0;color:var(--gold);font-weight:700;}
-
-/* Slider section */
-.slider-section{margin-bottom:1.5rem;}
-.slider-section h3{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--text-bright);letter-spacing:0.04em;margin-bottom:0.75rem;}
-.slider-wrap{display:flex;align-items:center;gap:1rem;margin-bottom:0.75rem;}
-.slider-wrap input[type="range"]{flex:1;accent-color:var(--sky);height:6px;cursor:pointer;}
-.slider-val{font-family:'DM Mono',monospace;font-size:1rem;color:var(--text-bright);min-width:80px;text-align:right;}
-.slider-chart{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;position:relative;height:220px;}
-.slider-chart canvas{width:100%!important;height:100%!important;}
-.slider-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-top:0.75rem;}
-@media(max-width:600px){.slider-stats{grid-template-columns:1fr;}}
-.slider-stat{text-align:center;}
-.slider-stat .stat-label{font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);}
-.slider-stat .stat-val{font-family:'DM Mono',monospace;font-size:1.1rem;font-weight:500;color:var(--text-bright);margin-top:0.15rem;}
-
-/* Educational content */
-.edu-section{margin-top:2rem;}
-.edu-section h2{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);letter-spacing:0.04em;margin-bottom:1rem;}
-.edu-section h3{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--text-bright);letter-spacing:0.04em;margin:1.25rem 0 0.5rem;}
-.edu-section p{font-size:0.92rem;line-height:1.7;margin-bottom:0.75rem;}
-.edu-section .formula{font-family:'DM Mono',monospace;font-size:0.88rem;color:var(--cyan);background:var(--surface2);padding:0.75rem 1rem;border-radius:6px;margin:0.75rem 0;border-left:3px solid var(--cyan);}
-.pln{font-family:'Crimson Pro',serif;font-style:italic;color:var(--cyan);background:rgba(34,211,238,0.08);border-left:3px solid var(--cyan);padding:0.85rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0;font-size:0.92rem;line-height:1.6;}
-
-/* FAQ */
-.faq-section{margin-top:2rem;}
-.faq-section h2{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);letter-spacing:0.04em;margin-bottom:1rem;}
-.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:0.75rem;overflow:hidden;}
-.faq-q{font-family:'Outfit',sans-serif;font-weight:600;font-size:0.92rem;padding:1rem 1.25rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text-bright);transition:background 0.2s;}
-.faq-q:hover{background:var(--surface2);}
-.faq-q::after{content:'+';font-family:'DM Mono',monospace;font-size:1.2rem;color:var(--sky);transition:transform 0.2s;}
-.faq-item.open .faq-q::after{content:'-';}
-.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease;}
-.faq-item.open .faq-a{max-height:300px;padding:0 1.25rem 1rem;}
-.faq-a p{font-size:0.88rem;line-height:1.6;color:var(--text);}
-
-/* CTA */
-.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--sky);border-radius:0 10px 10px 0;padding:1.5rem;margin-top:2rem;}
-.cta-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--sky);letter-spacing:0.04em;margin-bottom:0.5rem;}
-.cta-card p{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.92rem;color:var(--text);line-height:1.5;margin-bottom:0.75rem;}
-.cta-link{font-weight:600;font-size:0.9rem;color:var(--sky);text-decoration:none;}
-.footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border);text-align:center;}
-.footer p{font-size:0.72rem;color:var(--muted);line-height:1.8;}
-.footer a{color:var(--muted);text-decoration:underline;}
+.panel{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem}
+.panel-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.792rem;color:var(--text-bright);margin-bottom:1rem}
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:600px){.input-grid{grid-template-columns:1fr}}
+.fg{display:flex;flex-direction:column;gap:0.3rem}
+.fg label{font-size:0.875rem;font-weight:600;color:var(--muted)}
+.fg input,.fg select{font-family:var(--fs-mono);font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);color:var(--text-bright);outline:none}
+.fg input:focus,.fg select:focus{border-color:var(--sky)}
+.fg .hint{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted)}
+.checkbox-row{display:flex;align-items:center;gap:0.6rem;margin-top:0.5rem}
+.checkbox-row input[type="checkbox"]{accent-color:var(--gold);width:16px;height:16px;cursor:pointer}
+.checkbox-row label{font-size:0.952rem;color:var(--text);cursor:pointer}
+.calc-btn{font-family:var(--fs-body);font-weight:700;font-size:1rem;padding:0.85rem;background:var(--sky);color:#fff;border:none;cursor:pointer;width:100%;margin:1.25rem 0 0;transition:background 0.2s}
+.calc-btn:hover{background:var(--sky)}
+.results{display:none}
+.results.show{display:block}
+.scenario-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+@media(max-width:800px){.scenario-cards{grid-template-columns:1fr}}
+.scenario-card{background:var(--surface);border:1px solid var(--border);padding:1.25rem;position:relative}
+.scenario-card.all-salary{border-left:3px solid var(--red);border-top:3px solid var(--red)}
+.scenario-card.optimal{border:2px solid var(--gold)}
+.scenario-card.all-dividends{border-left:3px solid var(--sky);border-top:3px solid var(--sky)}
+.sc-badge{position:absolute;top:-1px;right:12px;font-family:var(--fs-body);font-weight:700;font-size:0.875rem;padding:0.25rem 0.6rem}
+.scenario-card.all-salary .sc-badge{background:var(--red-dim);color:var(--red)}
+.scenario-card.optimal .sc-badge{background:var(--gold-dim);color:var(--gold)}
+.scenario-card.all-dividends .sc-badge{background:var(--sky-dim);color:var(--sky)}
+.sc-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.72rem;margin-bottom:0.75rem}
+.scenario-card.all-salary .sc-title{color:var(--red)}
+.scenario-card.optimal .sc-title{color:var(--gold)}
+.scenario-card.all-dividends .sc-title{color:var(--sky)}
+.sc-row{display:flex;justify-content:space-between;padding:0.3rem 0;border-bottom:1px solid var(--border)}
+.sc-row:last-child{border-bottom:none}
+.sc-row.sc-total{border-top:2px solid var(--border2);padding-top:0.5rem;margin-top:0.25rem}
+.sc-label{font-size:0.875rem}
+.sc-val{font-family:var(--fs-mono);font-weight:500;font-size:0.952rem}
+.sc-val.bright{color:var(--text-bright)}
+.sc-val.green{color:var(--green)}
+.sc-val.red{color:var(--red)}
+.sc-val.gold{color:var(--gold)}
+.sc-val.sky{color:var(--sky)}
+.saving-box{background:var(--gold-dim);border:1px solid var(--gold);padding:1.25rem;text-align:center;margin-top:1rem}
+.saving-box .big{font-family:var(--fs-mono);font-size:1.6rem;font-weight:500;color:var(--gold)}
+.saving-box .sub{font-size:0.952rem;color:var(--gold);margin-top:0.25rem}
+.explain-box{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold);padding:1.25rem;margin-bottom:1.5rem}
+.explain-box h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.72rem;color:var(--gold);margin-bottom:0.75rem}
+.explain-box ul{list-style:none;padding:0}
+.explain-box li{font-size:0.986rem;line-height:1.7;padding:0.2rem 0;padding-left:1.2rem;position:relative}
+.explain-box li::before{content:'\2713';position:absolute;left:0;color:var(--gold);font-weight:700}
+.slider-section{margin-bottom:1.5rem}
+.slider-section h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.72rem;color:var(--text-bright);margin-bottom:0.75rem}
+.slider-wrap{display:flex;align-items:center;gap:1rem;margin-bottom:0.75rem}
+.slider-wrap input[type="range"]{flex:1;accent-color:var(--sky);height:6px;cursor:pointer}
+.slider-val{font-family:var(--fs-mono);font-size:1rem;color:var(--text-bright);min-width:80px;text-align:right}
+.slider-chart{background:var(--surface);border:1px solid var(--border);padding:1.25rem;position:relative;height:220px}
+.slider-chart canvas{width:100%!important;height:100%!important}
+.slider-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-top:0.75rem}
+@media(max-width:600px){.slider-stats{grid-template-columns:1fr}}
+.slider-stat{text-align:center}
+.slider-stat .stat-label{font-size:0.875rem;font-weight:600;color:var(--muted)}
+.slider-stat .stat-val{font-family:var(--fs-mono);font-size:1.1rem;font-weight:500;color:var(--text-bright);margin-top:0.15rem}
+.edu-section{margin-top:2rem}
+.edu-section h2{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.01rem;color:var(--text-bright);margin-bottom:1rem}
+.edu-section h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.756rem;color:var(--text-bright);margin:1.25rem 0 0.5rem}
+.edu-section p{font-size:1rem;line-height:1.7;margin-bottom:0.75rem}
+.edu-section .formula{font-family:var(--fs-mono);font-size:0.986rem;color:var(--cyan);background:var(--surface2);padding:0.75rem 1rem;margin:0.75rem 0;border-left:3px solid var(--cyan)}
+.pln{font-family:var(--fs-body);color:var(--cyan);background:var(--cyan-dim);border-left:3px solid var(--cyan);padding:0.85rem 1rem;margin:1rem 0;font-size:1rem;line-height:1.6}
+.faq-q{font-family:var(--fs-body);font-weight:600;font-size:1rem;padding:1rem 1.25rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text-bright);transition:background 0.2s}
+.faq-q:hover{background:var(--surface2)}
+.faq-q::after{content:'+';font-family:var(--fs-mono);font-size:1.2rem;color:var(--sky);transition:transform 0.2s}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease}
+.faq-a p{font-size:0.986rem;line-height:1.6;color:var(--text)}
+.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--sky);padding:1.5rem;margin-top:2rem}
+.cta-card h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.864rem;color:var(--sky);margin-bottom:0.5rem}
+.cta-card p{font-family:var(--fs-body);font-size:1rem;color:var(--text);line-height:1.5;margin-bottom:0.75rem}
+.cta-link{font-weight:600;font-size:1rem;color:var(--sky);text-decoration:none}
 </style>
 <!-- gen:analytics -->
 <script>
@@ -269,21 +235,20 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 </head>
-<body>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
-<div class="container">
-<nav class="nav-bar">
-  <a href="/" class="nav-brand">MATHS<span>WINS</span></a>
-  <a href="/everyday/tax/" class="nav-link">UK Tax Maths Course (Free) &rarr;</a>
-</nav>
-<div class="hero">
-  <div class="hero-eyebrow">Free Tool</div>
-  <h1>DIVIDEND VS SALARY CALCULATOR</h1>
-  <div class="hero-sub">For limited company directors: find the most tax-efficient split between salary and dividends. See exactly how much you save &mdash; with the maths behind every number.</div>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="−">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Dividend vs salary calculator</span></p>
+<h1>Dividend vs salary calculator</h1>
+<p>For limited company directors: find the most tax-efficient split between salary and dividends. See exactly how much you save &mdash; with the maths behind every number.</p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/tax/">UK Tax Maths Course (Free) &rarr;</a></p>
 </div>
-
+<div class="container">
 <div class="panel">
-  <div class="panel-title">YOUR COMPANY</div>
+  <div class="panel-title">Your company</div>
   <div class="input-grid">
     <div class="fg">
       <label>Company profit (before salary)</label>
@@ -307,7 +272,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       </select>
     </div>
     <div class="fg">
-      <div class="checkbox-row" style="margin-top:1.4rem;">
+      <div class="checkbox-row" style="margin-top:1.4rem">
         <input type="checkbox" id="isScotland">
         <label for="isScotland">Scotland?</label>
       </div>
@@ -320,7 +285,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <!-- How the maths works -->
 <div class="edu-section">
-  <h2>HOW THE MATHS WORKS</h2>
+  <h2>How the maths works</h2>
 
   <h3>The Core Trade-off</h3>
   <p>As a limited company director, you have two ways to extract money: salary and dividends. Each is taxed differently, and the optimal strategy exploits the gap between them.</p>
@@ -342,7 +307,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <!-- FAQ -->
 <div class="faq-section">
-  <h2>FREQUENTLY ASKED QUESTIONS</h2>
+  <h2>Frequently asked questions</h2>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">What's the most tax-efficient salary for a director?</div>
     <div class="faq-a"><p>Usually &pound;12,570 per year (the personal allowance). This uses your tax-free allowance, avoids employee NI, and reduces corporation tax.</p></div>
@@ -370,14 +335,11 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </div>
 
 <div class="cta-card">
-  <h3>UK TAX MATHS &mdash; FREE COURSE</h3>
+  <h3>UK tax maths &mdash; free course</h3>
   <p>Understand marginal vs effective rates, the &pound;100k trap, Scotland comparison, deductions, and fiscal drag. With live calculators. Completely free.</p>
   <a href="/everyday/tax/" class="cta-link">Start the free course &rarr;</a>
 </div>
 
-<div class="footer">
-  <p><a href="/">MathsWins</a> &middot; <a href="/tools/">Tools</a> &middot; <a href="/everyday/">Everyday Maths</a><br>&copy; 2026 MathsWins. Not financial advice.<br><a href="/restore/">Restore Access</a></p>
-</div>
 </div>
 
 <script>
@@ -620,12 +582,12 @@ function optimise() {
     <div class="slider-section" id="sliderSection">
       <h3>WHAT IF YOU NEED MORE SALARY?</h3>
       <div class="slider-wrap">
-        <span style="font-size:0.78rem;color:var(--muted);">&pound;0</span>
+        <span style="font-size:0.78rem;color:#55525c;">&pound;0</span>
         <input type="range" id="salarySlider" min="0" max="${companyProfit}" value="${Math.round(optimal.salary)}" step="100">
-        <span style="font-size:0.78rem;color:var(--muted);">&pound;${fmt(companyProfit)}</span>
+        <span style="font-size:0.78rem;color:#55525c;">&pound;${fmt(companyProfit)}</span>
       </div>
       <div class="slider-wrap" style="justify-content:center;">
-        <span style="font-size:0.78rem;color:var(--muted);margin-right:0.5rem;">Salary:</span>
+        <span style="font-size:0.78rem;color:#55525c;margin-right:0.5rem;">Salary:</span>
         <span class="slider-val" id="sliderVal">&pound;${fmt(Math.round(optimal.salary))}</span>
       </div>
       <div class="slider-stats" id="sliderStats"></div>
@@ -744,7 +706,7 @@ function drawChart(companyProfit, markerSalary) {
   const taxRange = maxTax - minTax || 1;
 
   /* Grid lines */
-  chartCtx.strokeStyle = '#161c28';
+  chartCtx.strokeStyle = '#181719';
   chartCtx.lineWidth = 1;
   for (let i = 0; i <= 4; i++) {
     const y = pad.top + (plotH / 4) * i;
@@ -754,15 +716,15 @@ function drawChart(companyProfit, markerSalary) {
     chartCtx.stroke();
 
     const val = maxTax - (taxRange / 4) * i;
-    chartCtx.fillStyle = '#4a5568';
-    chartCtx.font = '10px DM Mono, monospace';
+    chartCtx.fillStyle = '#55525c';
+    chartCtx.font = '10px Space Mono, monospace';
     chartCtx.textAlign = 'right';
     chartCtx.fillText('\u00A3' + fmtShort(val), pad.left - 6, y + 3);
   }
 
   /* X axis labels */
-  chartCtx.fillStyle = '#4a5568';
-  chartCtx.font = '10px DM Mono, monospace';
+  chartCtx.fillStyle = '#55525c';
+  chartCtx.font = '10px Space Mono, monospace';
   chartCtx.textAlign = 'center';
   for (let i = 0; i <= 4; i++) {
     const x = pad.left + (plotW / 4) * i;
@@ -771,7 +733,7 @@ function drawChart(companyProfit, markerSalary) {
   }
 
   /* Total tax line */
-  chartCtx.strokeStyle = '#ef5350';
+  chartCtx.strokeStyle = '#a32015';
   chartCtx.lineWidth = 2;
   chartCtx.beginPath();
   for (let i = 0; i < chartData.length; i++) {
@@ -782,7 +744,7 @@ function drawChart(companyProfit, markerSalary) {
   chartCtx.stroke();
 
   /* Label */
-  chartCtx.fillStyle = '#ef5350';
+  chartCtx.fillStyle = '#a32015';
   chartCtx.font = '11px Outfit, sans-serif';
   chartCtx.textAlign = 'left';
   chartCtx.fillText('Total Tax', pad.left + 4, pad.top - 5);
@@ -790,7 +752,7 @@ function drawChart(companyProfit, markerSalary) {
   /* Marker */
   if (markerSalary !== undefined) {
     const mx = pad.left + (markerSalary / companyProfit) * plotW;
-    chartCtx.strokeStyle = '#d4a847';
+    chartCtx.strokeStyle = '#5425f5';
     chartCtx.lineWidth = 1.5;
     chartCtx.setLineDash([4, 3]);
     chartCtx.beginPath();
@@ -807,7 +769,7 @@ function drawChart(companyProfit, markerSalary) {
       if (dist < closestDist) { closestDist = dist; closest = d; }
     }
     const my = pad.top + (1 - (closest.totalTax - minTax) / taxRange) * plotH;
-    chartCtx.fillStyle = '#d4a847';
+    chartCtx.fillStyle = '#5425f5';
     chartCtx.beginPath();
     chartCtx.arc(mx, my, 4, 0, Math.PI * 2);
     chartCtx.fill();
@@ -821,18 +783,18 @@ function drawSliderMarker(salary, companyProfit) {
 function updateSliderStats(salary, companyProfit, otherIncome, studentLoan, isScotland, optimalScenario) {
   const scenario = buildScenario(companyProfit, salary, otherIncome, studentLoan, isScotland);
   const diff = scenario.youKeep - optimalScenario.youKeep;
-  const diffColor = diff >= 0 ? 'var(--green)' : 'var(--red)';
+  const diffColor = diff >= 0 ? '#0a5a30' : '#a32015';
   const diffSign = diff >= 0 ? '+' : '-';
   const statsEl = document.getElementById('sliderStats');
   if (!statsEl) return;
   statsEl.innerHTML = `
     <div class="slider-stat">
       <div class="stat-label">Total Tax</div>
-      <div class="stat-val" style="color:var(--red)">&pound;${fmt(scenario.totalTax)}</div>
+      <div class="stat-val" style="color:#a32015">&pound;${fmt(scenario.totalTax)}</div>
     </div>
     <div class="slider-stat">
       <div class="stat-label">You Keep</div>
-      <div class="stat-val" style="color:var(--green)">&pound;${fmt(scenario.youKeep)}</div>
+      <div class="stat-val" style="color:#0a5a30">&pound;${fmt(scenario.youKeep)}</div>
     </div>
     <div class="slider-stat">
       <div class="stat-label">vs Optimal</div>
@@ -871,11 +833,16 @@ window.addEventListener('resize', function() {
   }
 });
 </script>
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

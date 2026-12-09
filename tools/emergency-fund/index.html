@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/content.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -92,123 +93,88 @@
 }
 </script>
 <style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--sky:#0ea5e9;--sky-dim:rgba(14,165,233,0.10);--green:#2dd4a0;--green-dim:rgba(45,212,160,0.10);--red:#ef5350;--red-dim:rgba(239,83,80,0.10);--gold:#d4a847;--gold-dim:rgba(212,168,71,0.10);--cyan:#22d3ee;--teal:#0d9488;--teal-dim:rgba(13,148,136,0.10);--amber:#f59e0b;--amber-dim:rgba(245,158,11,0.10);--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568;}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;}
-.container{max-width:960px;margin:0 auto;padding:2rem 1.25rem 4rem;}
-.nav-bar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--border);margin-bottom:2rem;}
-.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);text-decoration:none;letter-spacing:0.06em;}
-.nav-brand span{color:var(--text-bright);}
-.nav-link{font-size:0.85rem;font-weight:600;color:var(--sky);text-decoration:none;padding:0.4rem 1rem;border:1px solid var(--sky);border-radius:4px;transition:background 0.2s,color 0.2s;}
-.nav-link:hover{background:var(--sky);color:var(--bg);}
-.hero{text-align:center;margin-bottom:2rem;}
-.hero-eyebrow{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:var(--sky);margin-bottom:0.5rem;}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--text-bright);letter-spacing:0.04em;line-height:1.1;margin-bottom:0.75rem;}
-.hero-sub{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--cyan);max-width:620px;margin:0 auto;}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1.25rem;}
-.panel-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);letter-spacing:0.05em;margin-bottom:1rem;}
-.fg{display:flex;flex-direction:column;gap:0.3rem;margin-bottom:0.75rem;}
-.fg label{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);}
-.fg input{font-family:'DM Mono',monospace;font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;color:var(--text-bright);outline:none;width:100%;}
-.fg input:focus{border-color:var(--sky);}
-.fg .hint{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.78rem;color:var(--muted);}
-.expense-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1.25rem;}
-@media(max-width:600px){.expense-grid{grid-template-columns:1fr;}}
-.savings-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);}
-@media(max-width:600px){.savings-row{grid-template-columns:1fr;}}
-.calc-btn{font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;padding:0.85rem;background:var(--sky);color:#fff;border:none;border-radius:6px;cursor:pointer;width:100%;margin:1rem 0 0;transition:background 0.2s;}
-.calc-btn:hover{background:#38bdf8;}
-.results{display:none;}
-.results.show{display:block;}
-
-/* Status indicator */
-.status-card{border-radius:10px;padding:1.5rem;text-align:center;margin-bottom:1.5rem;}
-.status-card.red{background:var(--red-dim);border:1px solid var(--red);}
-.status-card.amber{background:var(--amber-dim);border:1px solid var(--amber);}
-.status-card.green{background:var(--green-dim);border:1px solid var(--green);}
-.status-card.gold{background:var(--gold-dim);border:1px solid var(--gold);}
-.status-big{font-family:'DM Mono',monospace;font-size:2rem;font-weight:500;margin-bottom:0.25rem;}
-.status-card.red .status-big{color:var(--red);}
-.status-card.amber .status-big{color:var(--amber);}
-.status-card.green .status-big{color:var(--green);}
-.status-card.gold .status-big{color:var(--gold);}
-.status-sub{font-size:0.9rem;}
-.status-card.red .status-sub{color:var(--red);}
-.status-card.amber .status-sub{color:var(--amber);}
-.status-card.green .status-sub{color:var(--green);}
-.status-card.gold .status-sub{color:var(--gold);}
-
-/* Target cards */
-.target-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.5rem;}
-@media(max-width:700px){.target-cards{grid-template-columns:1fr;}}
-.target-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;position:relative;}
-.target-card.reached{border-color:var(--green);background:rgba(45,212,160,0.04);}
-.tc-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.05em;color:var(--text-bright);margin-bottom:0.75rem;}
-.tc-row{display:flex;justify-content:space-between;padding:0.35rem 0;border-bottom:1px solid var(--border);}
-.tc-row:last-child{border-bottom:none;}
-.tc-label{font-size:0.82rem;}
-.tc-val{font-family:'DM Mono',monospace;font-weight:500;font-size:0.9rem;}
-.tc-val.bright{color:var(--text-bright);}
-.tc-val.green{color:var(--green);}
-.tc-val.sky{color:var(--sky);}
-.tc-val.gold{color:var(--gold);}
-.tc-badge{position:absolute;top:0.75rem;right:0.75rem;font-family:'DM Mono',monospace;font-size:0.65rem;font-weight:500;padding:0.2rem 0.5rem;border-radius:4px;background:var(--green-dim);color:var(--green);border:1px solid var(--green);}
-
-/* Thermometer */
-.thermo-section{margin-bottom:1.5rem;}
-.thermo-section h3{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.05em;color:var(--text-bright);margin-bottom:1rem;}
-.thermo-wrap{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;}
-.thermo-track{position:relative;height:36px;background:var(--surface2);border-radius:6px;overflow:visible;margin:0.5rem 0 2.5rem;}
-.thermo-fill{height:100%;border-radius:6px;transition:width 0.6s ease;position:relative;}
-.thermo-fill.red{background:linear-gradient(90deg,#ef5350,#ef5350);}
-.thermo-fill.amber{background:linear-gradient(90deg,#ef5350,#f59e0b);}
-.thermo-fill.green{background:linear-gradient(90deg,#ef5350,#f59e0b,#2dd4a0);}
-.thermo-fill.gold{background:linear-gradient(90deg,#ef5350,#f59e0b,#2dd4a0,#d4a847);}
-.thermo-marker{position:absolute;top:0;height:100%;width:2px;z-index:2;}
-.thermo-marker-line{width:2px;height:100%;background:var(--text-bright);opacity:0.6;}
-.thermo-marker-label{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--muted);white-space:nowrap;}
-.thermo-current{position:absolute;top:-8px;transform:translateX(-50%);z-index:3;}
-.thermo-current-dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--text-bright);background:var(--bg);}
-.thermo-current-label{position:absolute;top:calc(100% + 28px);left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--text-bright);white-space:nowrap;font-weight:500;}
-
-/* What could go wrong */
-.scenarios-section{margin-bottom:1.5rem;}
-.scenarios-section h3{font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.05em;color:var(--text-bright);margin-bottom:1rem;}
-.scenario-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-@media(max-width:600px){.scenario-grid{grid-template-columns:1fr;}}
-.scenario-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;}
-.scenario-title{font-family:'Outfit',sans-serif;font-weight:600;font-size:0.92rem;color:var(--text-bright);margin-bottom:0.5rem;}
-.scenario-cost{font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--sky);margin-bottom:0.4rem;}
-.scenario-desc{font-size:0.82rem;line-height:1.5;color:var(--muted);}
-
-/* Educational content */
-.edu-section{margin-top:2rem;}
-.edu-section h2{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);letter-spacing:0.04em;margin-bottom:1rem;}
-.edu-section h3{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--text-bright);letter-spacing:0.04em;margin:1.25rem 0 0.5rem;}
-.edu-section p{font-size:0.92rem;line-height:1.7;margin-bottom:0.75rem;}
-.edu-section .formula{font-family:'DM Mono',monospace;font-size:0.88rem;color:var(--cyan);background:var(--surface2);padding:0.75rem 1rem;border-radius:6px;margin:0.75rem 0;border-left:3px solid var(--cyan);}
-.pln{font-family:'Crimson Pro',serif;font-style:italic;color:var(--cyan);background:rgba(34,211,238,0.08);border-left:3px solid var(--cyan);padding:0.85rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0;font-size:0.92rem;line-height:1.6;}
-
-/* FAQ */
-.faq-section{margin-top:2rem;}
-.faq-section h2{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);letter-spacing:0.04em;margin-bottom:1rem;}
-.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:0.75rem;overflow:hidden;}
-.faq-q{font-family:'Outfit',sans-serif;font-weight:600;font-size:0.92rem;padding:1rem 1.25rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text-bright);transition:background 0.2s;}
-.faq-q:hover{background:var(--surface2);}
-.faq-q::after{content:'+';font-family:'DM Mono',monospace;font-size:1.2rem;color:var(--sky);transition:transform 0.2s;}
-.faq-item.open .faq-q::after{content:'-';}
-.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease;}
-.faq-item.open .faq-a{max-height:300px;padding:0 1.25rem 1rem;}
-.faq-a p{font-size:0.88rem;line-height:1.6;color:var(--text);}
-
-/* CTA */
-.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--sky);border-radius:0 10px 10px 0;padding:1.5rem;margin-top:2rem;}
-.cta-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--sky);letter-spacing:0.04em;margin-bottom:0.5rem;}
-.cta-card p{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.92rem;color:var(--text);line-height:1.5;margin-bottom:0.75rem;}
-.cta-link{font-weight:600;font-size:0.9rem;color:var(--sky);text-decoration:none;}
-.footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border);text-align:center;}
-.footer p{font-size:0.72rem;color:var(--muted);line-height:1.8;}
-.footer a{color:var(--muted);text-decoration:underline;}
+.panel{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem}
+.panel-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.792rem;color:var(--text-bright);margin-bottom:1rem}
+.fg{display:flex;flex-direction:column;gap:0.3rem;margin-bottom:0.75rem}
+.fg label{font-size:0.875rem;font-weight:600;color:var(--muted)}
+.fg input{font-family:var(--fs-mono);font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);color:var(--text-bright);outline:none;width:100%}
+.fg input:focus{border-color:var(--sky)}
+.fg .hint{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted)}
+.expense-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1.25rem}
+@media(max-width:600px){.expense-grid{grid-template-columns:1fr}}
+.savings-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
+@media(max-width:600px){.savings-row{grid-template-columns:1fr}}
+.calc-btn{font-family:var(--fs-body);font-weight:700;font-size:1rem;padding:0.85rem;background:var(--sky);color:#fff;border:none;cursor:pointer;width:100%;margin:1rem 0 0;transition:background 0.2s}
+.calc-btn:hover{background:var(--sky)}
+.results{display:none}
+.results.show{display:block}
+.status-card{padding:1.5rem;text-align:center;margin-bottom:1.5rem}
+.status-card.red{background:var(--red-dim);border:1px solid var(--red)}
+.status-card.amber{background:var(--amber-dim);border:1px solid var(--amber)}
+.status-card.green{background:var(--green-dim);border:1px solid var(--green)}
+.status-card.gold{background:var(--gold-dim);border:1px solid var(--gold)}
+.status-big{font-family:var(--fs-mono);font-size:2rem;font-weight:500;margin-bottom:0.25rem}
+.status-card.red .status-big{color:var(--red)}
+.status-card.amber .status-big{color:var(--amber)}
+.status-card.green .status-big{color:var(--green)}
+.status-card.gold .status-big{color:var(--gold)}
+.status-sub{font-size:1rem}
+.status-card.red .status-sub{color:var(--red)}
+.status-card.amber .status-sub{color:var(--amber)}
+.status-card.green .status-sub{color:var(--green)}
+.status-card.gold .status-sub{color:var(--gold)}
+.target-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+@media(max-width:700px){.target-cards{grid-template-columns:1fr}}
+.target-card{background:var(--surface);border:1px solid var(--border);padding:1.25rem;position:relative}
+.target-card.reached{border-color:var(--green);background:var(--green-dim)}
+.tc-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.792rem;color:var(--text-bright);margin-bottom:0.75rem}
+.tc-row{display:flex;justify-content:space-between;padding:0.35rem 0;border-bottom:1px solid var(--border)}
+.tc-row:last-child{border-bottom:none}
+.tc-label{font-size:0.918rem}
+.tc-val{font-family:var(--fs-mono);font-weight:500;font-size:1rem}
+.tc-val.bright{color:var(--text-bright)}
+.tc-val.green{color:var(--green)}
+.tc-val.sky{color:var(--sky)}
+.tc-val.gold{color:var(--gold)}
+.tc-badge{position:absolute;top:0.75rem;right:0.75rem;font-family:var(--fs-mono);font-size:0.875rem;font-weight:500;padding:0.2rem 0.5rem;background:var(--green-dim);color:var(--green);border:1px solid var(--green)}
+.thermo-section{margin-bottom:1.5rem}
+.thermo-section h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.72rem;color:var(--text-bright);margin-bottom:1rem}
+.thermo-wrap{background:var(--surface);border:1px solid var(--border);padding:1.5rem}
+.thermo-track{position:relative;height:36px;background:var(--surface2);overflow:visible;margin:0.5rem 0 2.5rem}
+.thermo-fill{height:100%;transition:width 0.6s ease;position:relative}
+.thermo-fill.red{background:var(--surface)}
+.thermo-fill.amber{background:var(--surface)}
+.thermo-fill.green{background:var(--surface)}
+.thermo-fill.gold{background:var(--surface)}
+.thermo-marker{position:absolute;top:0;height:100%;width:2px;z-index:2}
+.thermo-marker-line{width:2px;height:100%;background:var(--text-bright);opacity:0.6}
+.thermo-marker-label{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted);white-space:nowrap}
+.thermo-current{position:absolute;top:-8px;transform:translateX(-50%);z-index:3}
+.thermo-current-dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--text-bright);background:var(--bg)}
+.thermo-current-label{position:absolute;top:calc(100% + 28px);left:50%;transform:translateX(-50%);font-family:var(--fs-mono);font-size:0.875rem;color:var(--text-bright);white-space:nowrap;font-weight:500}
+.scenarios-section{margin-bottom:1.5rem}
+.scenarios-section h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.72rem;color:var(--text-bright);margin-bottom:1rem}
+.scenario-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:600px){.scenario-grid{grid-template-columns:1fr}}
+.scenario-card{background:var(--surface);border:1px solid var(--border);padding:1.25rem}
+.scenario-title{font-family:var(--fs-body);font-weight:600;font-size:1rem;color:var(--text-bright);margin-bottom:0.5rem}
+.scenario-cost{font-family:var(--fs-mono);font-size:0.952rem;color:var(--sky);margin-bottom:0.4rem}
+.scenario-desc{font-size:0.918rem;line-height:1.5;color:var(--muted)}
+.edu-section{margin-top:2rem}
+.edu-section h2{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.01rem;color:var(--text-bright);margin-bottom:1rem}
+.edu-section h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.756rem;color:var(--text-bright);margin:1.25rem 0 0.5rem}
+.edu-section p{font-size:1rem;line-height:1.7;margin-bottom:0.75rem}
+.edu-section .formula{font-family:var(--fs-mono);font-size:0.986rem;color:var(--cyan);background:var(--surface2);padding:0.75rem 1rem;margin:0.75rem 0;border-left:3px solid var(--cyan)}
+.pln{font-family:var(--fs-body);color:var(--cyan);background:var(--cyan-dim);border-left:3px solid var(--cyan);padding:0.85rem 1rem;margin:1rem 0;font-size:1rem;line-height:1.6}
+.faq-q{font-family:var(--fs-body);font-weight:600;font-size:1rem;padding:1rem 1.25rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text-bright);transition:background 0.2s}
+.faq-q:hover{background:var(--surface2)}
+.faq-q::after{content:'+';font-family:var(--fs-mono);font-size:1.2rem;color:var(--sky);transition:transform 0.2s}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease}
+.faq-a p{font-size:0.986rem;line-height:1.6;color:var(--text)}
+.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--sky);padding:1.5rem;margin-top:2rem}
+.cta-card h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.864rem;color:var(--sky);margin-bottom:0.5rem}
+.cta-card p{font-family:var(--fs-body);font-size:1rem;color:var(--text);line-height:1.5;margin-bottom:0.75rem}
+.cta-link{font-weight:600;font-size:1rem;color:var(--sky);text-decoration:none}
 </style>
 <!-- gen:analytics -->
 <script>
@@ -268,21 +234,20 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 </head>
-<body>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
-<div class="container">
-<nav class="nav-bar">
-  <a href="/" class="nav-brand">MATHS<span>WINS</span></a>
-  <a href="/everyday/compound-interest/" class="nav-link">Compound Interest Course (Free) &rarr;</a>
-</nav>
-<div class="hero">
-  <div class="hero-eyebrow">Free Tool</div>
-  <h1>EMERGENCY FUND CALCULATOR</h1>
-  <div class="hero-sub">How long could you survive without income? Enter your monthly expenses, see your targets, and find out exactly how long it takes to build your safety net.</div>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="−">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Emergency fund calculator</span></p>
+<h1>Emergency fund calculator</h1>
+<p>How long could you survive without income? Enter your monthly expenses, see your targets, and find out exactly how long it takes to build your safety net.</p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/compound-interest/">Compound Interest Course (Free) &rarr;</a></p>
 </div>
-
+<div class="container">
 <div class="panel">
-  <div class="panel-title">MONTHLY ESSENTIAL EXPENSES</div>
+  <div class="panel-title">Monthly essential expenses</div>
   <div class="expense-grid">
     <div class="fg">
       <label>Rent / Mortgage (&pound;)</label>
@@ -323,12 +288,12 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     </div>
   </div>
   <div class="savings-row">
-    <div class="fg" style="margin-bottom:0;">
+    <div class="fg" style="margin-bottom:0">
       <label>Current Emergency Savings (&pound;)</label>
       <input type="number" id="currentSavings" min="0" step="100" value="0" placeholder="0">
       <div class="hint">What you have set aside right now</div>
     </div>
-    <div class="fg" style="margin-bottom:0;">
+    <div class="fg" style="margin-bottom:0">
       <label>Monthly Amount You Can Save (&pound;)</label>
       <input type="number" id="monthlySaving" min="0" step="10" placeholder="200">
       <div class="hint">After all expenses and debt payments</div>
@@ -346,8 +311,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <!-- What could go wrong — always visible -->
 <div class="scenarios-section" id="scenariosStatic">
-  <h3>WHAT COULD GO WRONG? (AND WHY THIS MATTERS)</h3>
-  <p style="font-size:0.88rem;color:var(--text);margin-bottom:1rem;line-height:1.6;">This is not about fear. It is about being practical. These are the most common financial shocks in the UK &mdash; and none of them are unlikely.</p>
+  <h3>What could go wrong? (and why this matters)</h3>
+  <p style="font-size:0.986rem;color:var(--text);margin-bottom:1rem;line-height:1.6">This is not about fear. It is about being practical. These are the most common financial shocks in the UK &mdash; and none of them are unlikely.</p>
   <div class="scenario-grid">
     <div class="scenario-card">
       <div class="scenario-title">Job loss</div>
@@ -374,7 +339,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <!-- Educational content -->
 <div class="edu-section">
-  <h2>THE MATHS BEHIND YOUR EMERGENCY FUND</h2>
+  <h2>The maths behind your emergency fund</h2>
 
   <h3>Why 3, 6, and 12 Months?</h3>
   <p>These are not arbitrary numbers. Three months covers the most common short-term shocks: a car repair, a broken boiler, a brief gap between jobs. Six months covers a proper redundancy &mdash; enough time to job-search without panic. Twelve months is the gold standard for self-employed people, single-income households, or anyone who wants maximum resilience.</p>
@@ -395,7 +360,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <!-- FAQ -->
 <div class="faq-section">
-  <h2>FREQUENTLY ASKED QUESTIONS</h2>
+  <h2>Frequently asked questions</h2>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">How much should I have in an emergency fund?</div>
     <div class="faq-a"><p>Most financial guidance recommends 3 to 6 months of essential expenses. Three months covers short-term disruptions. Six months gives you a proper safety net. Twelve months is the gold standard for self-employed people or single-income households.</p></div>
@@ -419,20 +384,17 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </div>
 
 <div class="cta-card">
-  <h3>COMPOUND INTEREST &amp; DEBT &mdash; FREE COURSE</h3>
+  <h3>Compound interest &amp; debt &mdash; free course</h3>
   <p>Understand exactly how compound interest works for and against you. Simple vs compound, the credit card trap, APR decoded, and the Rule of 72. Completely free.</p>
   <a href="/everyday/compound-interest/" class="cta-link">Start the free course &rarr;</a>
 </div>
 
-<div class="cta-card" style="border-left-color:var(--gold);margin-top:1rem;">
-  <h3>DEBT SNOWBALL CALCULATOR &mdash; FREE TOOL</h3>
+<div class="cta-card" style="border-left-color:var(--gold);margin-top:1rem">
+  <h3>Debt snowball calculator &mdash; free tool</h3>
   <p>Already have debt? Compare snowball and avalanche methods side by side. See exactly how much money and time each strategy saves.</p>
-  <a href="/tools/debt-snowball/" class="cta-link" style="color:var(--gold);">Try the Debt Snowball Calculator &rarr;</a>
+  <a href="/tools/debt-snowball/" class="cta-link" style="color:var(--gold)">Try the Debt Snowball Calculator &rarr;</a>
 </div>
 
-<div class="footer">
-  <p><a href="/">MathsWins</a> &middot; <a href="/tools/">Tools</a> &middot; <a href="/everyday/">Everyday Maths</a><br>&copy; 2026 MathsWins. Not financial advice.<br><a href="/restore/">Restore Access</a></p>
-</div>
 </div>
 
 <script>
@@ -569,11 +531,16 @@ function toggleFaq(el) {
   item.classList.toggle('open');
 }
 </script>
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

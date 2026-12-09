@@ -14,55 +14,45 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/content.css">
 <style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--orange:#f97316;--orange-dim:rgba(249,115,22,0.10);--green:#2dd4a0;--green-dim:rgba(45,212,160,0.10);--red:#ef5350;--red-dim:rgba(239,83,80,0.10);--gold:#d4a847;--cyan:#22d3ee;--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568;}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
-.container{max-width:900px;margin:0 auto;padding:2rem 1.25rem 4rem;}
-.nav-bar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--border);margin-bottom:2rem;}
-.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);text-decoration:none;letter-spacing:0.06em;}.nav-brand span{color:var(--text-bright);}
-.nav-link{font-size:0.85rem;font-weight:600;color:var(--orange);text-decoration:none;padding:0.4rem 1rem;border:1px solid var(--orange);border-radius:4px;}
-.hero{text-align:center;margin-bottom:2rem;}
-.hero-eyebrow{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:var(--orange);margin-bottom:0.5rem;}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--text-bright);letter-spacing:0.04em;line-height:1.1;margin-bottom:0.75rem;}
-.hero-sub{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--cyan);max-width:560px;margin:0 auto;}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1.25rem;}
-.panel-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);letter-spacing:0.05em;margin-bottom:1rem;}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-@media(max-width:600px){.form-grid{grid-template-columns:1fr;}}
-.fg{display:flex;flex-direction:column;gap:0.3rem;}
-.fg label{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);}
-.fg input,.fg select{font-family:'DM Mono',monospace;font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;color:var(--text-bright);outline:none;}
-.fg input:focus{border-color:var(--orange);}
-.calc-btn{font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;padding:0.85rem;background:var(--orange);color:#fff;border:none;border-radius:6px;cursor:pointer;width:100%;margin:1.25rem 0;}
-.results{display:none;}.results.show{display:block;}
-.liq-display{text-align:center;padding:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:1rem;}
-.liq-price{font-family:'DM Mono',monospace;font-size:2.2rem;font-weight:500;color:var(--red);}
-.liq-label{font-size:0.85rem;color:var(--muted);margin-top:0.25rem;}
-.liq-dist{font-family:'DM Mono',monospace;font-size:1.1rem;color:var(--orange);margin-top:0.5rem;}
-.risk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1rem 0;}
-@media(max-width:600px){.risk-grid{grid-template-columns:1fr;}}
-.risk-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center;}
-.risk-val{font-family:'DM Mono',monospace;font-size:1.5rem;font-weight:500;display:block;}
-.risk-label{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-top:0.25rem;}
-.result-row{display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);}
-.result-row:last-child{border-bottom:none;}
-.rv{font-family:'DM Mono',monospace;font-weight:500;}
-.rv-red{color:var(--red);}.rv-green{color:var(--green);}.rv-bright{color:var(--text-bright);}
-.warn-box{background:var(--red-dim);border:1px solid var(--red);border-radius:8px;padding:1rem;margin:1rem 0;font-family:'Crimson Pro',serif;font-style:italic;font-size:0.92rem;color:var(--red);}
-.mb{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:1rem;font-family:'DM Mono',monospace;font-size:0.82rem;color:var(--text-bright);line-height:1.7;margin:1rem 0;}
-.pln{font-family:'Crimson Pro',serif;font-style:italic;color:var(--cyan);background:rgba(34,211,238,0.08);border-left:3px solid var(--cyan);padding:0.85rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0;font-size:0.92rem;}
-.lev-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:0.8rem;}
-.lev-table th{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);padding:0.5rem;text-align:left;border-bottom:2px solid var(--border);}
-.lev-table td{padding:0.4rem 0.5rem;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;}
-.lev-table .current{background:var(--orange-dim);font-weight:600;}
-.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--orange);border-radius:0 10px 10px 0;padding:1.5rem;margin-top:2rem;}
-.cta-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--orange);margin-bottom:0.5rem;}
-.cta-card p{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.92rem;color:var(--text);margin-bottom:0.75rem;}
-.cta-link{font-weight:600;font-size:0.9rem;color:var(--orange);text-decoration:none;}
-.footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border);text-align:center;}
-.footer p{font-size:0.72rem;color:var(--muted);line-height:1.8;}
-.footer a{color:var(--muted);text-decoration:underline;}
+.panel{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem}
+.panel-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.792rem;color:var(--text-bright);margin-bottom:1rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+.fg{display:flex;flex-direction:column;gap:0.3rem}
+.fg label{font-size:0.875rem;font-weight:600;color:var(--muted)}
+.fg input,.fg select{font-family:var(--fs-mono);font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);color:var(--text-bright);outline:none}
+.fg input:focus{border-color:var(--orange)}
+.calc-btn{font-family:var(--fs-body);font-weight:700;font-size:1rem;padding:0.85rem;background:var(--orange);color:#fff;border:none;cursor:pointer;width:100%;margin:1.25rem 0}
+.results{display:none}
+.results.show{display:block}
+.liq-display{text-align:center;padding:1.5rem;background:var(--surface);border:1px solid var(--border);margin-bottom:1rem}
+.liq-price{font-family:var(--fs-mono);font-size:2.2rem;font-weight:500;color:var(--red)}
+.liq-label{font-size:0.952rem;color:var(--muted);margin-top:0.25rem}
+.liq-dist{font-family:var(--fs-mono);font-size:1.1rem;color:var(--orange);margin-top:0.5rem}
+.risk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1rem 0}
+@media(max-width:600px){.risk-grid{grid-template-columns:1fr}}
+.risk-card{background:var(--surface);border:1px solid var(--border);padding:1rem;text-align:center}
+.risk-val{font-family:var(--fs-mono);font-size:1.5rem;font-weight:500;display:block}
+.risk-label{font-size:0.875rem;color:var(--muted);margin-top:0.25rem}
+.result-row{display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border)}
+.result-row:last-child{border-bottom:none}
+.rv{font-family:var(--fs-mono);font-weight:500}
+.rv-red{color:var(--red)}
+.rv-green{color:var(--green)}
+.rv-bright{color:var(--text-bright)}
+.warn-box{background:var(--red-dim);border:1px solid var(--red);padding:1rem;margin:1rem 0;font-family:var(--fs-body);font-size:1rem;color:var(--red)}
+.mb{background:var(--surface2);border:1px solid var(--border2);padding:1rem;font-family:var(--fs-mono);font-size:0.918rem;color:var(--text-bright);line-height:1.7;margin:1rem 0}
+.pln{font-family:var(--fs-body);color:var(--cyan);background:var(--cyan-dim);border-left:3px solid var(--cyan);padding:0.85rem 1rem;margin:1rem 0;font-size:1rem}
+.lev-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:0.896rem}
+.lev-table th{font-size:0.875rem;color:var(--muted);padding:0.5rem;text-align:left;border-bottom:2px solid var(--border)}
+.lev-table td{padding:0.4rem 0.5rem;border-bottom:1px solid var(--border);font-family:var(--fs-mono)}
+.lev-table .current{background:var(--orange-dim);font-weight:600}
+.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--orange);padding:1.5rem;margin-top:2rem}
+.cta-card h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.864rem;color:var(--orange);margin-bottom:0.5rem}
+.cta-card p{font-family:var(--fs-body);font-size:1rem;color:var(--text);margin-bottom:0.75rem}
+.cta-link{font-weight:600;font-size:1rem;color:var(--orange);text-decoration:none}
 </style>
 <!-- gen:analytics -->
 <script>
@@ -135,27 +125,26 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a liquidation price?","acceptedAnswer":{"@type":"Answer","text":"The price at which your leveraged position is automatically closed by the exchange to prevent further losses. Your margin is consumed and the position is gone."}},{"@type":"Question","name":"How does leverage affect liquidation price?","acceptedAnswer":{"@type":"Answer","text":"Higher leverage = closer liquidation price. At 10x long, a 10% drop liquidates you. At 100x, a 1% drop does. The maths is brutally simple."}},{"@type":"Question","name":"Can I avoid liquidation?","acceptedAnswer":{"@type":"Answer","text":"Add more margin to push your liquidation price further away. Or use lower leverage. Or set a stop-loss above your liquidation price (recommended)."}},{"@type":"Question","name":"What happens to my money when I get liquidated?","acceptedAnswer":{"@type":"Answer","text":"Your margin is used to close the position. Any remaining balance after covering the loss stays in your account. At high leverage, there's usually nothing left."}},{"@type":"Question","name":"Is cross-margin or isolated margin safer?","acceptedAnswer":{"@type":"Answer","text":"Isolated margin limits your loss to the margin assigned to that trade. Cross-margin uses your entire account balance, risking everything but giving more room before liquidation."}}]}
 </script>
 </head>
-<body>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
-<div class="container">
-<nav class="nav-bar">
-  <a href="/" class="nav-brand">MATHS<span>WINS</span></a>
-  <a href="/academy/crypto-trading/" class="nav-link">Crypto Trading Maths →</a>
-</nav>
-<div class="hero">
-  <div class="hero-eyebrow">Free Tool</div>
-  <h1>CRYPTO LIQUIDATION CALCULATOR</h1>
-  <div class="hero-sub">Enter your leverage and entry price. See your exact liquidation price, the probability of getting liquidated, and the daily cost of holding the position.</div>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="−">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Crypto liquidation calculator</span></p>
+<h1>Crypto liquidation calculator</h1>
+<p>Enter your leverage and entry price. See your exact liquidation price, the probability of getting liquidated, and the daily cost of holding the position.</p>
+<p class="fs-start"><a class="fs-btn" href="/academy/crypto-trading/">Crypto Trading Maths</a></p>
 </div>
-
+<div class="container">
 <div class="panel">
-  <div class="panel-title">YOUR POSITION</div>
+  <div class="panel-title">Your position</div>
   <div class="form-grid">
     <div class="fg"><label>Entry price ($)</label><input type="number" id="entry" value="60000" min="0.01" step="any"></div>
     <div class="fg"><label>Leverage (×)</label><input type="number" id="leverage" value="10" min="1" max="200" step="1"></div>
     <div class="fg"><label>Margin ($)</label><input type="number" id="margin" value="1000" min="1" step="any"></div>
     <div class="fg"><label>Direction</label><select id="direction"><option value="long">Long</option><option value="short">Short</option></select></div>
-    <div class="fg"><label>Daily volatility (%)</label><input type="number" id="vol" value="3.5" min="0.1" max="50" step="0.1"><div style="font-family:'Crimson Pro',serif;font-style:italic;font-size:0.75rem;color:var(--muted);">BTC: ~3.5%, ETH: ~4.5%, alts: 5-10%</div></div>
+    <div class="fg"><label>Daily volatility (%)</label><input type="number" id="vol" value="3.5" min="0.1" max="50" step="0.1"><div style="font-family:var(--fs-body);font-size:0.875rem;color:var(--muted)">BTC: ~3.5%, ETH: ~4.5%, alts: 5-10%</div></div>
     <div class="fg"><label>Funding rate (%/8hr)</label><input type="number" id="funding" value="0.01" min="-0.5" max="0.5" step="0.001"></div>
   </div>
   <button class="calc-btn" onclick="calculate()">Calculate Risk</button>
@@ -164,14 +153,13 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="results" id="results"></div>
 
 <div class="cta-card">
-  <h3>CRYPTO TRADING MATHS</h3>
+  <h3>Crypto Trading Maths</h3>
   <p>Module 3 covers leverage and liquidation mathematics in full — including how exchanges profit from your liquidation, the probability of liquidation at every leverage level, and why even 5× is aggressive in crypto's volatility regime. Module 1 free.</p>
   <a href="/academy/crypto-trading/" class="cta-link">Explore the full course →</a>
 </div>
-<div style="margin-top:1rem;padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;">
-  <p style="font-size:0.78rem;color:var(--muted);">FCA risk warning: Leveraged trading can result in losses exceeding your deposit. This is mathematical education, not financial advice.</p>
+<div style="margin-top:1rem;padding:1rem;background:var(--surface);border:1px solid var(--border)">
+  <p style="font-size:0.875rem;color:var(--muted)">FCA risk warning: Leveraged trading can result in losses exceeding your deposit. This is mathematical education, not financial advice.</p>
 </div>
-<div class="footer"><p><a href="/">MathsWins</a> · <a href="/tools/">Tools</a> · <a href="/academy/">Academy</a><br>© 2026 MathsWins.<br><a href="/restore/">Restore Access</a></p></div>
 </div>
 
 <script>
@@ -283,23 +271,27 @@ function calculate(){
 }
 calculate();
 </script>
-<style>.faq-section{max-width:800px;margin:3rem auto;padding:0 1.5rem}.faq-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#e8ecf4;margin-bottom:1.5rem;letter-spacing:.03em}.faq-item{border-bottom:1px solid #161c28;padding:0}.faq-item summary{padding:1rem 0;cursor:pointer;font-weight:600;color:#e8ecf4;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center}.faq-item summary::after{content:'+';color:#d4a847;font-size:1.3rem;font-weight:700;transition:transform 0.2s}.faq-item[open] summary::after{transform:rotate(45deg)}.faq-item p{padding:0 0 1rem;color:#94a3b8;line-height:1.7;font-size:0.95rem}</style>
 <div class="faq-section">
-<h2 class="faq-title">FREQUENTLY ASKED QUESTIONS</h2>
+<h2 class="faq-title">Frequently asked questions</h2>
 <details class="faq-item"><summary>What is a liquidation price?</summary><p>The price at which your leveraged position is automatically closed by the exchange to prevent further losses. Your margin is consumed and the position is gone.</p></details>
 <details class="faq-item"><summary>How does leverage affect liquidation price?</summary><p>Higher leverage = closer liquidation price. At 10x long, a 10% drop liquidates you. At 100x, a 1% drop does. The maths is brutally simple.</p></details>
 <details class="faq-item"><summary>Can I avoid liquidation?</summary><p>Add more margin to push your liquidation price further away. Or use lower leverage. Or set a stop-loss above your liquidation price (recommended).</p></details>
 <details class="faq-item"><summary>What happens to my money when I get liquidated?</summary><p>Your margin is used to close the position. Any remaining balance after covering the loss stays in your account. At high leverage, there's usually nothing left.</p></details>
 <details class="faq-item"><summary>Is cross-margin or isolated margin safer?</summary><p>Isolated margin limits your loss to the margin assigned to that trade. Cross-margin uses your entire account balance, risking everything but giving more room before liquidation.</p></details>
 </div>
+</main>
 <!-- gen:crypto-notice -->
-<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>Cryptoassets are not regulated in the UK. Capital at risk.</strong></aside>
+<aside class="mw-notice" role="note"><strong>Cryptoassets are not regulated in the UK. Capital at risk.</strong></aside>
 <!-- /gen:crypto-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

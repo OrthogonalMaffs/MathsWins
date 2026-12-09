@@ -22,343 +22,136 @@
 <link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/content.css">
 
 <style>
-  :root {
-    --bg: #050709;
-    --surface: #0a0d14;
-    --surface2: #0f1319;
-    --border: #161c28;
-    --border2: #1e2638;
-    --navy: #1a2744;
-    --gold: #d4a847;
-    --teal: #0d9488;
-    --teal-bright: #2dd4bf;
-    --blue: #2563eb;
-    --blue-dim: rgba(37,99,235,0.12);
-    --green-bright: #2dd4a0;
-    --green-dim: rgba(45,212,160,0.12);
-    --red-bright: #ef5350;
-    --red-dim: rgba(239,83,80,0.12);
-    --text: #c8cdd8;
-    --text-bright: #e8ecf4;
-    --muted: #4a5568;
-    --cyan: #22d3ee;
-    --cyan-dim: rgba(34,211,238,0.10);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: 'Outfit', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    min-height: 100vh;
-  }
-
-  .container {
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 2rem 1.25rem 4rem;
-  }
-
-  /* Header */
-  .nav-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 2.5rem;
-  }
-  .nav-brand {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.4rem;
-    color: var(--gold);
-    text-decoration: none;
-    letter-spacing: 0.06em;
-  }
-  .nav-brand span { color: var(--text-bright); }
-  .nav-link {
-    font-family: 'Outfit', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--blue);
-    text-decoration: none;
-    padding: 0.4rem 1rem;
-    border: 1px solid var(--blue);
-    border-radius: 4px;
-    transition: background 0.2s, color 0.2s;
-  }
-  .nav-link:hover { background: var(--blue); color: var(--bg); }
-
-  /* Hero */
-  .hero {
-    text-align: center;
-    margin-bottom: 2.5rem;
-  }
-  .hero-eyebrow {
-    font-family: 'Outfit', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    color: var(--blue);
-    margin-bottom: 0.5rem;
-  }
-  .hero h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(2rem, 5vw, 3rem);
+.article-body{
+    margin-top: 1rem}
+.article-body h2{
+    font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;
+    font-size:1.15rem;
     color: var(--text-bright);
-    letter-spacing: 0.04em;
-    line-height: 1.1;
-    margin-bottom: 0.75rem;
-  }
-  .hero-sub {
-    font-family: 'Crimson Pro', serif;
-    font-style: italic;
-    font-size: 1.1rem;
-    color: var(--cyan);
-    max-width: 640px;
-    margin: 0 auto;
-  }
-
-  /* Article body */
-  .article-body {
-    margin-top: 1rem;
-  }
-  .article-body h2 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.6rem;
-    color: var(--text-bright);
-    letter-spacing: 0.04em;
     margin: 2.5rem 0 1rem;
     padding-top: 1.5rem;
-    border-top: 1px solid var(--border);
-  }
-  .article-body h2:first-child {
+    border-top: 1px solid var(--border)}
+.article-body h2:first-child{
     margin-top: 0;
     padding-top: 0;
-    border-top: none;
-  }
-  .article-body h3 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.2rem;
+    border-top: none}
+.article-body h3{
+    font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;
+    font-size:0.864rem;
     color: var(--blue);
-    margin: 1.5rem 0 0.75rem;
-    letter-spacing: 0.04em;
-  }
-  .article-body p {
-    font-family: 'Crimson Pro', serif;
+    margin: 1.5rem 0 0.75rem}
+.article-body p{
+    font-family:var(--fs-body);
     font-size: 1rem;
     color: var(--text);
     line-height: 1.7;
     margin-bottom: 1rem;
-    max-width: 720px;
-  }
-  .article-body a {
+    max-width: 720px}
+.article-body a{
     color: var(--blue);
     text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  .article-body a:hover {
-    color: var(--cyan);
-  }
-  .article-body ul {
+    text-underline-offset: 2px}
+.article-body a:hover{
+    color: var(--cyan)}
+.article-body ul{
     margin: 0 0 1rem 1.5rem;
-    font-family: 'Crimson Pro', serif;
+    font-family:var(--fs-body);
     font-size: 1rem;
     color: var(--text);
     line-height: 1.7;
-    max-width: 720px;
-  }
-  .article-body ul li {
-    margin-bottom: 0.4rem;
-  }
-
-  /* Educational boxes */
-  .mb {
+    max-width: 720px}
+.article-body ul li{
+    margin-bottom: 0.4rem}
+.mb{
     background: var(--surface2);
     border: 1px solid var(--border2);
-    border-radius: 6px;
     padding: 1rem 1.25rem;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.85rem;
+    font-family:var(--fs-mono);
+    font-size:0.952rem;
     color: var(--text-bright);
     line-height: 1.7;
     margin: 1rem 0;
-    overflow-x: auto;
-  }
-  .pln {
-    font-family: 'Crimson Pro', serif;
-    font-style: italic;
+    overflow-x: auto}
+.pln{
+    font-family:var(--fs-body);
     color: var(--cyan);
     background: var(--cyan-dim);
     border-left: 3px solid var(--cyan);
     padding: 0.85rem 1.15rem;
-    border-radius: 0 6px 6px 0;
     margin: 1rem 0;
     line-height: 1.6;
-    font-size: 0.95rem;
-  }
-  .pt {
+    font-size:1rem}
+.pt{
     border-left: 3px solid var(--blue);
     background: var(--blue-dim);
     padding: 1rem 1.25rem;
-    border-radius: 0 6px 6px 0;
     margin: 1.5rem 0;
-    font-family: 'Crimson Pro', serif;
-    font-size: 0.95rem;
+    font-family:var(--fs-body);
+    font-size:1rem;
     color: var(--text);
-    line-height: 1.6;
-  }
-  .pt strong { color: var(--blue); }
-  .dg {
+    line-height: 1.6}
+.pt strong{ color: var(--blue)}
+.dg{
     border-left: 3px solid var(--red-bright);
     background: var(--red-dim);
     padding: 1rem 1.25rem;
-    border-radius: 0 6px 6px 0;
     margin: 1.5rem 0;
-    font-family: 'Crimson Pro', serif;
-    font-size: 0.95rem;
+    font-family:var(--fs-body);
+    font-size:1rem;
     color: var(--red-bright);
-    line-height: 1.6;
-  }
-
-  /* Cross-links */
-  .cross-links {
+    line-height: 1.6}
+.cross-links{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 1rem;
-    margin-top: 2rem;
-  }
-  .cross-link {
+    margin-top: 2rem}
+.cross-link{
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
     padding: 1.25rem;
     text-decoration: none;
-    transition: border-color 0.2s;
-  }
-  .cross-link:hover { border-color: var(--blue); }
-  .cross-link h4 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1rem;
+    transition: border-color 0.2s}
+.cross-link:hover{ border-color: var(--blue)}
+.cross-link h4{
+    font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;
+    font-size:0.72rem;
     color: var(--blue);
-    letter-spacing: 0.04em;
-    margin-bottom: 0.35rem;
-  }
-  .cross-link p {
-    font-family: 'Crimson Pro', serif;
-    font-style: italic;
-    font-size: 0.85rem;
+    margin-bottom: 0.35rem}
+.cross-link p{
+    font-family:var(--fs-body);
+    font-size:0.952rem;
     color: var(--muted);
-    line-height: 1.5;
-  }
-
-  /* CTA */
-  .cta-card {
+    line-height: 1.5}
+.cta-card{
     background: var(--surface);
     border: 1px solid var(--border);
     border-left: 3px solid var(--blue);
-    border-radius: 0 10px 10px 0;
     padding: 1.5rem 1.75rem;
-    margin-top: 2.5rem;
-  }
-  .cta-card h3 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.2rem;
+    margin-top: 2.5rem}
+.cta-card h3{
+    font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;
+    font-size:0.864rem;
     color: var(--blue);
-    letter-spacing: 0.04em;
-    margin-bottom: 0.5rem;
-  }
-  .cta-card p {
-    font-family: 'Crimson Pro', serif;
-    font-style: italic;
-    font-size: 0.95rem;
+    margin-bottom: 0.5rem}
+.cta-card p{
+    font-family:var(--fs-body);
+    font-size:1rem;
     color: var(--text);
     line-height: 1.5;
-    margin-bottom: 1rem;
-  }
-  .cta-link {
-    font-family: 'Outfit', sans-serif;
+    margin-bottom: 1rem}
+.cta-link{
+    font-family:var(--fs-body);
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size:1rem;
     color: var(--blue);
     text-decoration: none;
     border-bottom: 1px solid transparent;
-    transition: border-color 0.2s;
-  }
-  .cta-link:hover { border-bottom-color: var(--blue); }
-
-  /* FAQ */
-  .faq-section {
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border);
-  }
-  .faq-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 2rem;
-    color: var(--text-bright);
-    margin-bottom: 1.5rem;
-    letter-spacing: 0.03em;
-  }
-  .faq-item {
-    border-bottom: 1px solid var(--border);
-    padding: 0;
-  }
-  .faq-item summary {
-    padding: 1rem 0;
-    cursor: pointer;
-    font-weight: 600;
-    color: var(--text-bright);
-    font-size: 1rem;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .faq-item summary::after {
-    content: '+';
-    color: var(--gold);
-    font-size: 1.3rem;
-    font-weight: 700;
-    transition: transform 0.2s;
-  }
-  .faq-item[open] summary::after { transform: rotate(45deg); }
-  .faq-item p {
-    padding: 0 0 1rem;
-    color: #94a3b8;
-    line-height: 1.7;
-    font-size: 0.95rem;
-  }
-
-  /* Footer */
-  .footer {
-    margin-top: 3rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border);
-    text-align: center;
-  }
-  .footer p {
-    font-family: 'Outfit', sans-serif;
-    font-size: 0.75rem;
-    color: var(--muted);
-    line-height: 1.8;
-  }
-  .footer a {
-    color: var(--muted);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  /* Responsive */
-  @media (max-width: 600px) {
-    .hero h1 { font-size: 2rem; }
-    .cross-links { grid-template-columns: 1fr; }
-  }
+    transition: border-color 0.2s}
+.cta-link:hover{ border-bottom-color: var(--blue)}
+@media (max-width: 600px){.cross-links{ grid-template-columns: 1fr}}
 </style>
 
 <!-- gen:analytics -->
@@ -426,27 +219,24 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is fiscal drag and how does it work?","acceptedAnswer":{"@type":"Answer","text":"Fiscal drag occurs when income tax thresholds are frozen while wages rise. As salaries increase — even modestly — more income falls into higher tax brackets automatically. The UK Personal Allowance and Basic Rate limit have been frozen since 2021 and are scheduled to remain frozen until 2028, silently increasing the tax burden on every worker whose pay rises."}},{"@type":"Question","name":"Why does freezing tax thresholds increase the amount I pay in tax?","acceptedAnswer":{"@type":"Answer","text":"Because the Personal Allowance (£12,570) has not risen with inflation. If it had been uprated with CPI, it would be approximately £14,700 in 2024/25. The £2,130 difference is now taxed at 20%, costing every worker above the threshold an extra £426 per year — with no announcement, no vote, and no visibility on the payslip."}},{"@type":"Question","name":"How do I calculate my real wage growth after inflation?","acceptedAnswer":{"@type":"Answer","text":"Subtract the cumulative inflation rate from your cumulative pay rise. If your salary has risen 22% since 2019 but prices have risen 26%, your real wage growth is approximately −4%. The Take Home Pay Calculator can show the exact impact on your net pay."}},{"@type":"Question","name":"What is the best way to reduce the impact of fiscal drag on my take-home pay?","acceptedAnswer":{"@type":"Answer","text":"Salary sacrifice into your pension is the most effective tool. It reduces your taxable income before tax and National Insurance are calculated, effectively recovering some of the fiscal drag. For a worker earning £37,796, sacrificing £3,000 saves approximately £840 in combined tax and NI."}}]}
 </script>
 </head>
-<body>
+<body class="fs fs-page fs-article">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-violet" data-sign="=">
+<p class="fs-crumbs"><a href="/learn/">Learn</a><span aria-hidden="true">/</span><span>Why your pay rise is making you poorer</span></p>
+<h1>Why your pay rise is making you poorer</h1>
+<p>You received a pay rise. Your payslip went up. And yet, at the end of every month, there is less room in your budget than there was five years ago. This is not poor financial management. It is the predictable outcome of two mechanisms working simultaneously on your income &mdash; and most people have never had either explained clearly.</p>
+</div>
 <div class="container">
 
   <!-- Nav -->
-  <nav class="nav-bar">
-    <a href="/" class="nav-brand">MATHS<span>WINS</span></a>
-    <a href="/everyday/" class="nav-link">Everyday Maths &rarr;</a>
-  </nav>
-
-  <!-- Hero -->
-  <div class="hero">
-    <div class="hero-eyebrow">Learn</div>
-    <h1>WHY YOUR PAY RISE IS MAKING YOU POORER</h1>
-    <div class="hero-sub">You received a pay rise. Your payslip went up. And yet, at the end of every month, there is less room in your budget than there was five years ago. This is not poor financial management. It is the predictable outcome of two mechanisms working simultaneously on your income &mdash; and most people have never had either explained clearly.</div>
-  </div>
-
-  <!-- Article Content -->
+    <!-- Hero -->
+    <!-- Article Content -->
   <div class="article-body">
 
-    <h2>THE TWO MECHANISMS</h2>
+    <h2>The two mechanisms</h2>
 
     <p>The first is inflation. When prices rise faster than your salary, your pay buys less than it did before, even if the number on your payslip has increased. A 5% pay rise in a year of 10% inflation is not a pay rise &mdash; it is a real-terms pay cut of approximately 4.5%.</p>
 
@@ -454,7 +244,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
     <div class="pln">Together, these mechanisms explain why millions of experienced public sector workers &mdash; nurses at the top of their pay band, teachers at the top of the main pay scale &mdash; feel considerably poorer than they did in 2019, despite receiving pay rises in most intervening years.</div>
 
-    <h2>UNDERSTANDING INFLATION</h2>
+    <h2>Understanding inflation</h2>
 
     <p>Inflation measures the rate at which prices rise across the economy. The UK&rsquo;s headline measure is the Consumer Prices Index (CPI), published monthly by the Office for National Statistics. It tracks the cost of a representative basket of goods and services &mdash; food, energy, transport, housing, clothing &mdash; and calculates how much more expensive that basket has become over the past twelve months.</p>
 
@@ -480,7 +270,7 @@ Cumulative price rise 2019 to 2024: approximately 26%</div>
 
     <div class="dg">That 26% is the benchmark. Any worker whose total salary increase over the same period falls short of 26% has experienced a real-terms pay cut, regardless of how many individual pay rises they received.</div>
 
-    <h2>THE PAY SCALE CEILING PROBLEM</h2>
+    <h2>The pay scale ceiling problem</h2>
 
     <p>Both the teaching profession and the NHS operate structured pay scales. Teachers progress annually through six points on the Main Pay Scale (M1 to M6). NHS staff progress through defined points within their pay band. Scale progression adds meaningful salary increases in the early and middle career years &mdash; above and beyond the national pay award.</p>
 
@@ -488,7 +278,7 @@ Cumulative price rise 2019 to 2024: approximately 26%</div>
 
     <div class="pln">At the ceiling, these workers are in exactly the same position as anyone else on a fixed grade: entirely dependent on national pay awards to keep pace with the cost of living.</div>
 
-    <h2>THE TEACHER AT M6</h2>
+    <h2>The teacher at M6</h2>
 
     <p>A secondary school teacher in England, outside London. They reached M6 &mdash; the top of the Main Pay Scale &mdash; by the 2019/20 academic year. From that point, their only salary increases came from national pay awards. Scale progression was exhausted.</p>
 
@@ -513,7 +303,7 @@ Real-terms shortfall:        &minus;&pound;1,360 (&minus;2.7%)</div>
 
     <div class="pln">Had the 2021/22 award matched inflation (5.4% rather than 0%), the additional salary that year would have been approximately &pound;2,221. Compounded through subsequent years, the freeze year alone accounts for approximately &pound;2,800 of cumulative shortfall.</div>
 
-    <h2>THE BAND 5 NURSE AT THE TOP OF THEIR BAND</h2>
+    <h2>The band 5 nurse at the top of their band</h2>
 
     <p>A registered nurse in England, outside London, who reached the top of NHS Band 5 by 2019/20. Like the teacher, further progression requires a different role (Band 6). National pay awards are their only annual increase.</p>
 
@@ -538,7 +328,7 @@ Real-terms shortfall:        &minus;&pound;779 (&minus;2.0%)</div>
 
     <div class="dg">The real-terms story for both workers is the same: nominal pay rose around 22&ndash;23%. Prices rose 26%. Both are behind.</div>
 
-    <h2>NOW ADD FISCAL DRAG</h2>
+    <h2>Now add fiscal drag</h2>
 
     <p>The income tax position makes the picture materially worse. The key thresholds &mdash; the Personal Allowance and the Basic Rate limit &mdash; have been frozen since April 2021 and are scheduled to remain frozen until April 2028.</p>
 
@@ -560,7 +350,7 @@ Extra income tax from frozen Personal Allowance alone: &pound;2,130 &times; 20% 
 
     <div class="pln">That &pound;426 is not the result of a Budget announcement. It accrues silently because a threshold did not move.</div>
 
-    <h2>THE TEACHER&rsquo;S FULL POSITION</h2>
+    <h2>The teacher&rsquo;s full position</h2>
 
     <div class="mb">2019/20 tax (M6, &pound;40,035):
 
@@ -588,7 +378,7 @@ Real-terms reduction in take-home pay: &minus;&pound;1,067 (&minus;3.4%)
 
 The teacher&rsquo;s nominal take-home rose by &pound;6,739. Their real take-home &mdash; what it actually buys &mdash; fell by over &pound;1,000.</div>
 
-    <h2>THE NURSE&rsquo;S FULL POSITION</h2>
+    <h2>The nurse&rsquo;s full position</h2>
 
     <div class="mb">2019/20 tax (Band 5 top, &pound;30,615):
 
@@ -616,19 +406,19 @@ The nurse&rsquo;s nominal take-home rose by over &pound;5,000. Their real take-h
 
     <div class="pln">Note: figures above use standard tax rates and primary NI thresholds. NHS pension contributions (between 6.5% and 9.8% of salary depending on earnings) would reduce take-home further. Teacher pension contributions (between 7.4% and 11.7%) similarly. These calculations show gross-to-net before pension deduction to isolate the tax and inflation effects.</div>
 
-    <h2>WHY THE FREEZE HITS HARDER ON LOWER SALARIES</h2>
+    <h2>Why the freeze hits harder on lower salaries</h2>
 
     <p>It might seem that fiscal drag primarily affects higher earners being pulled toward the 40% threshold. In fact the Personal Allowance freeze hits lower and middle earners proportionally harder.</p>
 
     <p>The Personal Allowance represents a larger share of a &pound;30,000 salary than a &pound;80,000 salary. When &pound;2,130 that should be tax-free is instead taxed at 20%, the &pound;426 cost represents 1.4% of the nurse&rsquo;s gross salary and just 0.5% of a senior manager&rsquo;s. The freeze is regressive &mdash; it extracts a larger proportion from those who can least afford it.</p>
 
-    <h2>THE SAME ARITHMETIC APPLIES TO MILLIONS</h2>
+    <h2>The same arithmetic applies to millions</h2>
 
     <p>The teacher at M6 and the nurse at the top of Band 5 are not unusual cases. They represent the most common situation for experienced public sector workers: scale progression exhausted, reliant entirely on national awards, watching inflation erode what those awards gained.</p>
 
     <p>The same calculation applies to a police constable at the top of their scale. A council worker at the ceiling of their grade. A civil servant who has not been promoted. Any worker on a structured scale who has hit the top &mdash; and there are hundreds of thousands of them &mdash; faces exactly this arithmetic.</p>
 
-    <h2>WHAT YOU CAN DO ABOUT IT</h2>
+    <h2>What you can do about it</h2>
 
     <p>Fiscal drag and inflation are structural policy decisions, not personal finance failures. But within the constraints you face, two tools reduce the damage.</p>
 
@@ -641,29 +431,29 @@ The nurse&rsquo;s nominal take-home rose by over &pound;5,000. Their real take-h
   <!-- Cross-links -->
   <div class="cross-links">
     <a href="/tools/salary-sacrifice/" class="cross-link">
-      <h4>SALARY SACRIFICE CALCULATOR</h4>
+      <h4>Salary sacrifice calculator</h4>
       <p>Enter your salary and pension contribution to see your exact tax and NI saving.</p>
     </a>
     <a href="/tools/take-home-pay/" class="cross-link">
-      <h4>UK TAKE HOME PAY CALCULATOR</h4>
+      <h4>UK take home pay calculator</h4>
       <p>See where every pound of your gross salary goes &mdash; income tax, National Insurance, pension, student loan.</p>
     </a>
     <a href="/everyday/" class="cross-link">
-      <h4>EVERYDAY MATHS &mdash; FREE COURSES</h4>
+      <h4>Everyday Maths &mdash; free courses</h4>
       <p>Inflation, compound interest, mortgage maths, pension modelling, and the real cost of debt. All free.</p>
     </a>
   </div>
 
   <!-- CTA -->
   <div class="cta-card">
-    <h3>EVERYDAY MATHS &mdash; FREE COURSES</h3>
+    <h3>Everyday Maths &mdash; free courses</h3>
     <p>This article covers inflation, fiscal drag, and real wage growth. The Everyday Maths section goes further: compound interest, mortgage mathematics, pension modelling, and the real cost of debt. All free.</p>
     <a href="/everyday/" class="cta-link">Explore Everyday Maths &rarr;</a>
   </div>
 
   <!-- FAQ -->
   <div class="faq-section">
-    <h2 class="faq-title">FREQUENTLY ASKED QUESTIONS</h2>
+    <h2 class="faq-title">Frequently asked questions</h2>
     <details class="faq-item"><summary>What is fiscal drag and how does it work?</summary><p>Fiscal drag occurs when income tax thresholds are frozen while wages rise. As salaries increase &mdash; even modestly &mdash; more income falls into higher tax brackets automatically. The UK Personal Allowance and Basic Rate limit have been frozen since 2021 and are scheduled to remain frozen until 2028, silently increasing the tax burden on every worker whose pay rises.</p></details>
     <details class="faq-item"><summary>Why does freezing tax thresholds increase the amount I pay in tax?</summary><p>Because the Personal Allowance (&pound;12,570) has not risen with inflation. If it had been uprated with CPI, it would be approximately &pound;14,700 in 2024/25. The &pound;2,130 difference is now taxed at 20%, costing every worker above the threshold an extra &pound;426 per year &mdash; with no announcement, no vote, and no visibility on the payslip.</p></details>
     <details class="faq-item"><summary>How do I calculate my real wage growth after inflation?</summary><p>Subtract the cumulative inflation rate from your cumulative pay rise. If your salary has risen 22% since 2019 but prices have risen 26%, your real wage growth is approximately &minus;4%. The <a href="/tools/take-home-pay/">Take Home Pay Calculator</a> can show the exact impact on your net pay.</p></details>
@@ -671,28 +461,25 @@ The nurse&rsquo;s nominal take-home rose by over &pound;5,000. Their real take-h
   </div>
 
   <!-- Disclaimer -->
-  <div style="margin-top:2rem; padding:1.25rem; background:var(--surface); border:1px solid var(--border); border-radius:8px;">
-    <p style="font-family:'Outfit',sans-serif; font-size:0.78rem; color:var(--muted); line-height:1.7;">
+  <div style="margin-top:2rem; padding:1.25rem; background:var(--surface); border:1px solid var(--border)">
+    <p style="font-family:var(--fs-body); font-size:0.875rem; color:var(--muted); line-height:1.7">
       This is a mathematical education article, not financial advice. Tax figures are based on standard 2024/25 rates for England and do not account for individual circumstances including student loans, pension scheme variations, or local authority tax codes.
     </p>
   </div>
 
   <!-- Footer -->
-  <div class="footer">
-    <p>
-      Built by a first-class mathematics graduate with QTS.<br>
-      <a href="/">MathsWins</a> &middot; <a href="/learn/">Articles</a> &middot; <a href="/tools/">Tools</a> &middot; <a href="/academy/">Academy</a> &middot; <a href="/restore/">Restore Access</a><br>
-      &copy; 2026 MathsWins. Maths Always Wins.
-    </p>
   </div>
 
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
 </div>
-
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

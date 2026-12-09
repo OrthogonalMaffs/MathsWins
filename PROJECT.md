@@ -112,13 +112,18 @@ To change a price: **any new Stripe price must be added to `PRICE_MAP` in `worke
 
 **Four Signs (decided 9 Dec 2026; rollout in progress).** The site is moving from the dark theme to the Four Signs design. Jon dropped the dark-only rule on 9 Dec 2026.
 
-- **Shared layer:** `/assets/four-signs.css`, linked on every page by the fonts partial. It holds the palette as variables (`--fs-ink #181719`, `--fs-paper #faf8ee`, `--fs-cream #fbf4df`, `--fs-violet #5425f5`, `--fs-lime #ccff37`, `--fs-orange #ff694a`), the top bar and sign-in pop-up that `auth/mw-auth.js` adds to every page, and every page component. A page in the new design has `<body class="fs">` and no `<style>` block of its own.
-- **Fonts:** Unbounded 800 (headings, wordmark, buttons), Instrument Sans (body), Space Mono (receipts, maths boxes, small labels). Self-hosted with the old families, which the unconverted pages still use.
+- **Shared layer:** `/assets/four-signs.css`, linked on every page by the fonts partial. It holds the palette as variables (`--fs-ink #181719`, `--fs-paper #faf8ee`, `--fs-cream #fbf4df`, `--fs-violet #5425f5`, `--fs-lime #ccff37`, `--fs-orange #ff694a`), the top bar and sign-in pop-up that `auth/mw-auth.js` adds to every page, and every page component. A page in the new design has `<body class="fs">`.
+- **Fonts:** Unbounded 800 (headings, wordmark, buttons), Instrument Sans (body), Space Mono (receipts, maths boxes, small labels). Self-hosted. The old families' files are still in `/assets/fonts/` and `fonts.css` (the playing cards use Inter); the rest can be removed once nothing references them.
 - **The signs are the menu:** + Games, × Academy, ÷ Everyday, − Tools, = Learn.
 - **Layout:** colour blocks with 2px ink gaps. The home page is the boldest; lessons read on warm cream with colour only where it means something (lime = the point to keep or a way in, orange = Academy and warnings, violet = your move). A receipt (white paper, mono type, torn edges, hard shadow) is used for worked sums (every `.mb`) and for what a buyer owns (the account page).
-- **Converted (9 Dec 2026):** home, Academy hub, Poker School course page, all Poker lesson pages, account, restore. Every other page that loads `mw-auth.js` has the new top bar above its old dark layout.
-- **Still in the old dark look:** the other ten course pages, Everyday Maths, Tools, Learn, the seven games, About, Privacy, Terms. About and Privacy do not load `mw-auth.js`, so they have no top bar. The old palette and fonts (Bebas Neue, DM Mono, Crimson Pro, Outfit) live in those pages' own `<style>` blocks until each is converted.
-- **Removed with the redesign:** the stat blocks on course cards (`stats` in `pricing.js` is no longer shown anywhere), the home page's hero counts and "0% Guesswork", and the Poker course page's win-rate bar and "90% of recreational players" comparison. None had a source.
+- **Every page is converted (9 Dec 2026)**, except the QF closure notice. Two routes:
+  - **Rebuilt by hand:** home, Academy hub, Poker School course page, account, restore, and the Poker lesson pages (from the lesson builder). These have no `<style>` block.
+  - **Converted from the old dark pages:** the other ten course pages, Everyday Maths, Tools, Learn, the seven games, About, Privacy, Terms. Each has `<body class="fs fs-page …">` and links `/assets/content.css`, which gives the old colour names (`--surface`, `--gold`, `--green` …) Four Signs values and draws the shared building blocks (panel, form field, button, maths box as a receipt, plain-English line, table, FAQ, tiles). Each of these pages keeps a `<style>` block for the layout that is its own (a results grid, a chart, a game board); it names no old colour or font. The old chrome (page nav, hero, footer) is gone: the top bar comes from `mw-auth.js`, the header is the shared `.fs-head`, the footer is the `site-footer` partial.
+  - The ten course pages have the same landing as Poker School (header, "Choose your access", numbered module tiles by tier, "More in the Academy"); their modules still open inside the page.
+- **About and Privacy now load `mw-auth.js`** (for the top bar), like every other page.
+- **Removed with the redesign:** the stat blocks on course cards (`stats` in `pricing.js` is no longer shown anywhere), the home page's hero counts and "0% Guesswork", the Poker course page's win-rate bar and "90% of recreational players" comparison, and the figures bar at the top of the other ten course landings. The Everyday Maths and tool pages keep their figures bars (tax thresholds and the like).
+- **Cookie banner:** Accept and Decline are now equal buttons. The compliance notices carry no styles of their own.
+- **Headings** that were typed in capitals are now sentence case (tool titles in `scripts/data/tools.js` included).
 - **Home page:** the Everyday, Tools, Learn and About tabs are gone; the board links to those sections' own pages. Games and the course tiles stay on the home page.
 
 Rules: every mathematical claim shown in a `.mb`; every `.mb` has a `.pln`; no marketing language; every tool usable by someone who has never seen the terminology; all navigation uses crawlable `<a>` tags.
@@ -155,7 +160,7 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 [ ] Canonical URL exact (https, trailing slash)
 [ ] <title> < 60 chars incl. "| MathsWins"; meta description < 155 chars
 [ ] OG + twitter:card tags
-[ ] Fonts loaded; Four Signs design (`<body class="fs">`, no page `<style>`); works at 375px
+[ ] Fonts loaded; Four Signs design (`<body class="fs">`; no old colour or font named in the page); works at 375px
 [ ] Internal links are <a> tags and resolve
 [ ] Prices come from pricing.js (no hardcoded prices); JSON-LD offers match
 [ ] Compliance notices for the content type

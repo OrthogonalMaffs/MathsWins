@@ -4,7 +4,7 @@
   The most intimidating casino game explained mathematically.
 -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/content.css">
 <!-- gen:analytics -->
 <script>
 /* Analytics: nothing is requested from Google until the visitor accepts.
@@ -86,123 +87,76 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#06080c;--surface:#0c0f16;--surface2:#111620;--border:#1a2030;--border2:#242e40;--accent:#f59e0b;--accent-dim:rgba(245,158,11,.08);--green-bright:#2dd4a0;--red-bright:#ef5350;--text:#d8dce4;--text-bright:#f0f2f6;--muted:#5a6478}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
-.outer{max-width:800px;margin:0 auto;padding:0 1rem 2rem}
-.hero{text-align:center;padding:3rem 0 1.5rem;border-bottom:1px solid var(--border)}
-.hero-ey{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:.04em;color:var(--text-bright);line-height:1.1}
-.hero h1 span{color:var(--accent)}
-.hero .tag{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--muted);margin-top:.5rem}
-.stats-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:1.5rem 0}
-.sc{background:var(--surface);padding:.8rem .4rem;text-align:center}
-.sc .sn{font-family:'DM Mono',monospace;font-size:1.4rem;font-weight:500;color:var(--accent)}
-.sc .sl{font-size:.6rem;color:var(--muted);margin-top:.15rem;line-height:1.3}
-.screen{display:none}.screen.active{display:block}
-.mc{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.6rem .8rem;margin-bottom:.3rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:all .12s}
-.mc:hover{border-color:var(--accent);transform:translateX(3px)}
-.mc .mn{font-size:.82rem;font-weight:600}.mc .md{font-size:.65rem;color:var(--muted)}.mc .mq{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--muted)}
-.mc.locked{opacity:.5;pointer-events:none;position:relative}
-.mc.locked::after{content:'\1F512';position:absolute;right:.8rem;top:50%;transform:translateY(-50%);font-size:.9rem}
-.mc.locked:hover{border-color:var(--border);transform:none}
-.unlock-banner{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:1rem;margin:.8rem 0;text-align:center}
-.unlock-banner h4{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:.3rem}
-.unlock-banner p{font-size:.75rem;color:var(--muted);margin-bottom:.5rem}
-.unlock-banner .unlock-btn{display:inline-block;padding:.4rem 1.2rem;border:2px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent);font-family:'DM Mono',monospace;font-size:.72rem;font-weight:500;cursor:pointer;transition:all .15s}
-.unlock-banner .unlock-btn:hover{background:var(--accent);color:#fff}
-.unlock-banner .unlock-price{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--muted);margin-top:.3rem}
-.cta{display:block;margin:1rem auto;padding:.55rem 1.5rem;border-radius:8px;font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;border:2px solid var(--accent);background:var(--accent);color:#000;text-align:center;max-width:300px}
-.bb{display:inline-block;margin:.4rem 0;padding:.3rem .9rem;border:none;border-radius:6px;background:var(--border);color:var(--text);font-family:'Outfit',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer}
-.tut{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:.5rem;line-height:1.75;font-size:.85rem}
-.tut h3{color:var(--accent);font-size:.88rem;margin-bottom:.3rem}
+.tut{background:var(--surface);border:1px solid var(--border);padding:1.1rem;margin-bottom:.5rem;line-height:1.75;font-size:0.952rem}
+.tut h3{color:var(--accent);font-size:0.986rem;margin-bottom:.3rem}
 .tut p{margin-bottom:.4rem}
-.tut .pt{padding:.4rem .7rem;margin:.4rem 0;border-radius:6px;border-left:3px solid var(--accent);background:var(--accent-dim)}
-.tut .dg{padding:.4rem .7rem;margin:.4rem 0;border-radius:6px;border-left:3px solid var(--green-bright);background:rgba(45,212,160,.06);color:var(--green-bright)}
-.tut .mb{font-family:'DM Mono',monospace;background:var(--bg);border-radius:6px;padding:.5rem;margin:.4rem 0;font-size:.78rem;line-height:1.8}
-.tut .mb .pos{color:var(--green-bright)}.tut .mb .neg{color:var(--red-bright)}
-.tut .pln{font-family:'Crimson Pro',serif;font-size:.88rem;color:#0e9aa7;font-style:italic;margin:.3rem 0}
-.disc{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:1rem;margin:1rem 0}
-.disc p{font-family:'Crimson Pro',serif;font-size:.85rem;color:var(--muted);line-height:1.6;font-style:italic;margin-bottom:.3rem}
+.tut .pt{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--accent);background:var(--accent-dim)}
+.tut .dg{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--green-bright);background:var(--green-dim);color:var(--green-bright)}
+.tut .mb{font-family:var(--fs-mono);background:var(--bg);padding:.5rem;margin:.4rem 0;font-size:0.875rem;line-height:1.8}
+.tut .mb .pos{color:var(--green-bright)}
+.tut .mb .neg{color:var(--red-bright)}
+.tut .pln{font-family:var(--fs-body);font-size:0.986rem;color:var(--cyan);margin:.3rem 0}
+.disc{background:var(--surface);border:1px solid var(--border2);padding:1rem;margin:1rem 0}
+.disc p{font-family:var(--fs-body);font-size:0.952rem;color:var(--muted);line-height:1.6;margin-bottom:.3rem}
 .disc p strong{color:var(--accent);font-style:normal}
-@media(max-width:600px){.hero h1{font-size:2.2rem}}
 </style>
 </head>
-<body>
+<body class="fs fs-page fs-course">
+<a class="fs-skip" href="#main">Skip to content</a>
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-orange" data-sign="×">
+<p class="fs-crumbs"><a href="/academy/">Academy</a><span aria-hidden="true">/</span><span>Craps decoded</span></p>
+<h1>Craps decoded</h1>
+<p>The most intimidating game in the casino. The best maths on the floor.</p>
+<p class="fs-start"><button type="button" class="fs-btn" onclick="loadMod(0)">Start module 1 for free</button></p>
+</div>
 <div class="outer">
 
 <div id="landing" class="screen active">
-<div class="hero">
-<div class="hero-ey">MathsWins Academy</div>
-<h1>CRAPS <span>DECODED</span></h1>
-<div class="tag">The most intimidating game in the casino. The best maths on the floor.</div>
+<section class="fs-buy" aria-labelledby="buy-h">
+<h2 id="buy-h">Choose your access</h2>
+<div id="mw-buy-section">
+<p><a class="fs-btn" href="https://buy.stripe.com/dRm6oA1MN7tJ5sL6aJcwg0u" target="_blank" rel="noopener">Get full access: <span data-price="craps"></span></a></p>
+<p>Lifetime access to all 5 modules. Pay once. Learn forever.</p>
 </div>
+<p>Want every course? <a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" rel="noopener">MathsWins Premium</a> opens all of them.</p>
+</section>
 
-<div class="stats-bar">
-<div class="sc"><div class="sn">1.41%</div><div class="sl">Pass line<br>house edge</div></div>
-<div class="sc"><div class="sn">0%</div><div class="sl">Odds bet<br>house edge</div></div>
-<div class="sc"><div class="sn">16.67%</div><div class="sl">"Any 7" bet<br>house edge</div></div>
+<h2 class="fs-band">Modules</h2>
+<div class="fs-lessons">
+<div class="mc" data-module="1" onclick="loadMod(0)"><span class="mc-n" aria-hidden="true">1</span><span class="mn">Two Dice Probability</span><span class="md">36 outcomes. The probability of every total. The foundation.</span><span class="mq">Tutorial</span></div>
+<div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">The Pass Line — The Core Bet</span><span class="md">How the game actually works. Come-out roll, point, resolution.</span><span class="mq">Tutorial</span></div>
+<div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">The Odds Bet — Zero House Edge</span><span class="md">The only bet in any casino that pays true odds. And it's hidden.</span><span class="mq">Tutorial</span></div>
+<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Every Other Bet — Ranked by Edge</span><span class="md">From good (1.41%) to terrible (16.67%). Know what you're paying.</span><span class="mq">Tutorial</span></div>
+<div class="mc locked" data-module="5" onclick="loadMod(4)"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Optimal Strategy</span><span class="md">The mathematically best way to play craps. Spoiler: it's simple.</span><span class="mq">Tutorial</span></div>
 </div>
+<div class="fs-text">
+
+
+
+
 
 <div class="disc">
 <p>Craps has the <strong>best bets AND the worst bets</strong> in the entire casino, sitting right next to each other on the same table. This course teaches you which is which — and why the odds bet is the only zero-edge bet in any casino game.</p>
-<p><strong><span data-price="craps"></span> · Lifetime access</strong></p>
 </div>
 
 <div style="margin:1rem 0">
-<div class="mc" data-module="1" onclick="loadMod(0)"><div><div class="mn">1. Two Dice Probability</div><div class="md">36 outcomes. The probability of every total. The foundation.</div></div><div class="mq">Tutorial</div></div>
 
-<div class="unlock-banner" id="mw-buy-section">
-<h4>Get Full Access — <span data-price="craps"></span></h4>
-<p>Lifetime access to all 5 modules. Pay once. Learn forever.</p>
-<a href="https://buy.stripe.com/dRm6oA1MN7tJ5sL6aJcwg0u" target="_blank" class="unlock-btn" style="display:inline-block;padding:.75rem 2rem;background:#d4a847;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:1rem;border-radius:6px;text-decoration:none;letter-spacing:.03em;cursor:pointer;">Get Full Access — <span data-price="craps"></span></a>
-<div class="unlock-price" style="margin-top:.75rem;font-size:.85rem;color:#4a5568;">Lifetime access · Instant delivery · No subscription</div>
+
+
+
 </div>
 
-<div style="text-align:center;margin:1rem 0;padding:.75rem;border:1px solid #161c28;border-radius:6px;background:#0a0d14;">
-<span style="font-family:'Outfit',sans-serif;font-size:.8rem;color:#4a5568;">Want everything? </span>
-<a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.8rem;color:#d4a847;text-decoration:none;">MathsWins Premium →</a>
 </div>
-
-<div class="mc locked" data-module="2" onclick="loadMod(1)"><div><div class="mn">2. The Pass Line — The Core Bet</div><div class="md">How the game actually works. Come-out roll, point, resolution.</div></div><div class="mq">Tutorial</div></div>
-<div class="mc locked" data-module="3" onclick="loadMod(2)"><div><div class="mn">3. The Odds Bet — Zero House Edge</div><div class="md">The only bet in any casino that pays true odds. And it's hidden.</div></div><div class="mq">Tutorial</div></div>
-<div class="mc locked" data-module="4" onclick="loadMod(3)"><div><div class="mn">4. Every Other Bet — Ranked by Edge</div><div class="md">From good (1.41%) to terrible (16.67%). Know what you're paying.</div></div><div class="mq">Tutorial</div></div>
-<div class="mc locked" data-module="5" onclick="loadMod(4)"><div><div class="mn">5. Optimal Strategy</div><div class="md">The mathematically best way to play craps. Spoiler: it's simple.</div></div><div class="mq">Tutorial</div></div>
+<h2 class="fs-band">More in the Academy</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/roulette/"><span class="fs-tile-title">Roulette Reality Check</span><span class="fs-tile-desc">Both are table games, both are pure chance. But the house edges couldn't be more different.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/academy/baccarat/"><span class="fs-tile-title">Baccarat Breakdown</span><span class="fs-tile-desc">Another game where bet selection is your only decision — and the maths varies wildly by bet.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/academy/blackjack/"><span class="fs-tile-title">Blackjack Academy</span><span class="fs-tile-desc">Craps has the only 0% house edge bet in a casino. Blackjack gets close. Learn both.</span><span class="fs-tile-foot">Open the course</span></a>
 </div>
-
-<button class="cta" onclick="loadMod(0)">Try Module 1 Free</button>
-
-<div style="max-width:700px;margin:2rem auto;padding:1.5rem;border-top:1px solid #161c28">
-<div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#4a5568;letter-spacing:.05em;margin-bottom:1rem">YOU MIGHT ALSO LIKE</div>
-<div style="display:flex;gap:1rem;flex-wrap:wrap">
-<a href="/academy/roulette/" style="flex:1;min-width:200px;padding:1rem;background:#0a0d14;border:1px solid #161c28;border-radius:8px;text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='#d4a847'" onmouseout="this.style.borderColor='#161c28'">
-<div style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;color:#e8ecf4;margin-bottom:.3rem">Roulette Reality Check</div>
-<div style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.8rem;color:#4a5568">Compare casino game mathematics</div>
-</a>
-<a href="/academy/blackjack/" style="flex:1;min-width:200px;padding:1rem;background:#0a0d14;border:1px solid #161c28;border-radius:8px;text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='#d4a847'" onmouseout="this.style.borderColor='#161c28'">
-<div style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;color:#e8ecf4;margin-bottom:.3rem">Blackjack Academy</div>
-<div style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.8rem;color:#4a5568">The only beatable game</div>
-</a>
-</div>
-</div>
-
-<section class="related-courses" style="margin-top:3rem;padding:2rem;background:var(--surface);border:1px solid var(--border);border-radius:10px">
-<h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-bottom:1.5rem;letter-spacing:.05em">EXPLORE THE ACADEMY</h3>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem">
-<a href="/academy/roulette/" style="display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid #ef5350;border-radius:6px;text-decoration:none;transition:border-color .2s">
-<span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#ef5350;display:block;margin-bottom:.25rem">ROULETTE REALITY CHECK</span>
-<span style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.9rem;color:var(--text);line-height:1.4">Both are table games, both are pure chance. But the house edges couldn't be more different.</span>
-</a>
-<a href="/academy/baccarat/" style="display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid #b8860b;border-radius:6px;text-decoration:none;transition:border-color .2s">
-<span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#b8860b;display:block;margin-bottom:.25rem">BACCARAT BREAKDOWN</span>
-<span style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.9rem;color:var(--text);line-height:1.4">Another game where bet selection is your only decision — and the maths varies wildly by bet.</span>
-</a>
-<a href="/academy/blackjack/" style="display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid #d4a847;border-radius:6px;text-decoration:none;transition:border-color .2s">
-<span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#d4a847;display:block;margin-bottom:.25rem">BLACKJACK ACADEMY</span>
-<span style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.9rem;color:var(--text);line-height:1.4">Craps has the only 0% house edge bet in a casino. Blackjack gets close. Learn both.</span>
-</a>
-</div>
-</section>
 </div>
 
 <div id="lesson" class="screen">
@@ -211,8 +165,6 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 </div>
 </div>
 
-<script src="/assets/pricing.js"></script>
-<script src="/auth/mw-auth.js"></script>
 <script>
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
 function loadMod(i){if(window.mwAuth&&!mwAuth.canOpen('craps',i+1))return;show('lesson');const c=document.getElementById('content');[modDice,modPass,modOdds,modAllBets,modOptimal][i](c)}
@@ -391,14 +343,19 @@ Full layout betting: ~£20-40/hr
 <div class="pln">That is the entire message of Craps Decoded: the game has the best and worst bets in the casino, inches apart on the same table. Knowing the difference between a 0% edge bet and a 16.67% edge bet is the difference between cheap entertainment and expensive stupidity. Now you know.</div>
 </div>`}
 </script>
+</main>
 <!-- gen:gambling-notice -->
-<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
 <!-- /gen:gambling-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/content.css">
 <!-- gen:analytics -->
 <script>
 /* Analytics: nothing is requested from Google until the visitor accepts.
@@ -81,87 +82,29 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 <style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--gold:#d4a847;--gold-dim:rgba(212,168,71,0.08);--green:#2dd4a0;--green-dim:rgba(45,212,160,0.08);--blue:#2563eb;--blue-dim:rgba(37,99,235,0.12);--cyan:#22d3ee;--cyan-dim:rgba(34,211,238,0.10);--orange:#f97316;--orange-dim:rgba(249,115,22,0.10);--purple:#7c3aed;--purple-dim:rgba(124,58,237,0.10);--sky:#0ea5e9;--sky-dim:rgba(14,165,233,0.10);--red:#ef5350;--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.7;-webkit-font-smoothing:antialiased}
-.container{max-width:960px;margin:0 auto;padding:0 1.5rem}
-header{padding:3rem 0 2rem;text-align:center;border-bottom:1px solid var(--border);margin-bottom:1.5rem}
-.breadcrumb{font-size:.8rem;color:var(--muted);margin-bottom:1.5rem}
-.breadcrumb a{color:var(--muted);text-decoration:none}.breadcrumb a:hover{color:var(--gold)}
-.section-label{font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);margin-bottom:.75rem}
-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,7vw,4rem);color:var(--text-bright);letter-spacing:.03em;line-height:1.05;margin-bottom:.75rem}
-.subtitle{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.15rem;color:var(--gold);max-width:600px;margin:0 auto 1rem}
-.stats-bar{display:flex;justify-content:center;gap:2rem;margin-top:1rem}
-.stat{text-align:center}
-.stat-num{font-family:'DM Mono',monospace;font-weight:500;font-size:1.6rem;color:var(--gold);display:block}
-.stat-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:.15rem}
-
-/* Filter pills */
-.filter-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:2rem;padding:0 1rem}
-.filter-btn{font-family:'Outfit',sans-serif;font-size:.75rem;font-weight:600;padding:6px 16px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .15s}
-.filter-btn:hover{border-color:var(--gold);color:var(--text)}
-.filter-btn.active{background:var(--gold);border-color:var(--gold);color:var(--bg)}
-.tool-count{font-size:.75rem;color:var(--muted);text-align:center;margin-bottom:1.5rem}
-
-h2{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:1rem}
-.category-label{font-weight:600;font-size:.7rem;text-transform:uppercase;letter-spacing:.15em;margin-bottom:1.25rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
-.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem;margin-bottom:3rem}
-.tool-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:all .15s;text-decoration:none;display:block;position:relative;overflow:hidden}
-.tool-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
-.tool-card.hidden{display:none}
-.card-accent{position:absolute;top:0;left:0;right:0;height:3px}
-.card-icon{font-size:1.6rem;margin-bottom:.75rem}
-.card-title{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;color:var(--text-bright);letter-spacing:.03em;line-height:1.1;margin-bottom:.4rem}
-.card-desc{font-size:.78rem;color:var(--muted);line-height:1.5;margin-bottom:.75rem}
-.card-meta{display:flex;justify-content:space-between;align-items:center}
-.card-course{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.02em}
-.card-badge{font-family:'DM Mono',monospace;font-size:.65rem;padding:.2rem .6rem;border-radius:4px}
-.badge-live{background:var(--green-dim);color:var(--green)}
-.badge-new{background:var(--gold-dim);color:var(--gold)}
-.section-group{margin-bottom:1rem}
-.section-group.hidden{display:none}
-
-.cta-section{background:var(--gold-dim);border:2px solid var(--gold);border-radius:12px;padding:2rem;text-align:center;margin:2rem 0 3rem}
-.cta-section h3{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--gold);letter-spacing:.03em;margin-bottom:.5rem}
-.cta-section p{font-family:'Crimson Pro',serif;font-style:italic;color:var(--text);font-size:1rem;margin-bottom:1rem;max-width:500px;margin-left:auto;margin-right:auto}
-.cta-btn{display:inline-block;padding:.7rem 2rem;background:var(--gold);color:var(--bg);font-weight:600;font-size:.9rem;border-radius:6px;text-decoration:none;transition:opacity .2s}
+h2{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.15rem;color:var(--text-bright);margin-bottom:1rem}
+.cta-section{background:var(--gold-dim);border:2px solid var(--gold);padding:2rem;text-align:center;margin:2rem 0 3rem}
+.cta-section h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.08rem;color:var(--gold);margin-bottom:.5rem}
+.cta-section p{font-family:var(--fs-body);color:var(--text);font-size:1rem;margin-bottom:1rem;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-btn{display:inline-block;padding:.7rem 2rem;background:var(--gold);color:#fff;font-weight:600;font-size:1rem;text-decoration:none;transition:opacity .2s}
 .cta-btn:hover{opacity:.9}
-footer{text-align:center;padding:2rem 0;border-top:1px solid var(--border);font-size:.75rem;color:var(--muted)}
-footer a{color:var(--gold);text-decoration:none}
-.nav-bar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--border);margin-bottom:0}
-.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);text-decoration:none;letter-spacing:0.06em}
-.nav-brand span{color:var(--text-bright)}
-.nav-links{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
-.nav-link{font-size:0.8rem;font-weight:600;color:var(--muted);text-decoration:none;transition:color 0.15s}
-.nav-link:hover{color:var(--gold)}
-.nav-link.active{color:var(--gold)}
 </style>
 </head>
-<body>
+<body class="fs fs-page fs-tool fs-wide">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="−">
+<h1>MathsWins tools</h1>
+<p>Free calculators powered by the maths behind the courses. No sign-up. No paywall.</p>
+</div>
 <div class="container">
-<nav class="nav-bar">
-  <a href="/" class="nav-brand">MATHS<span>WINS</span></a>
-  <div class="nav-links">
-    <a href="/tools/" class="nav-link active">Tools</a>
-    <a href="/everyday/" class="nav-link">Everyday Maths</a>
-    <a href="/academy/" class="nav-link">Academy</a>
-    <a href="/games/countdown-numbers/" class="nav-link">Games</a>
-  </div>
-</nav>
-
-<header>
-<div class="breadcrumb"><a href="/">MathsWins</a> / Tools</div>
-<div class="section-label">Free Calculators</div>
-<h1>MATHSWINS TOOLS</h1>
-<p class="subtitle">Free calculators powered by the maths behind the courses. No sign-up. No paywall.</p>
 <div class="stats-bar">
 <div class="stat"><span class="stat-num">28</span><span class="stat-label">Tools</span></div>
 <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Free</span></div>
 <div class="stat"><span class="stat-num">0</span><span class="stat-label">Sign-up Required</span></div>
 </div>
-</header>
-
 <!-- FILTER PILLS -->
 <div class="filter-bar">
 <button class="filter-btn active" onclick="filterTools('all')">All</button>
@@ -181,17 +124,17 @@ footer a{color:var(--gold);text-decoration:none}
 <div class="tools-grid">
 <!-- TOOL-CARDS:START popular generated from scripts/data/tools.js by scripts/build-tool-cards.js; do not edit by hand -->
 
-<a href="/tools/take-home-pay/" class="tool-card" data-cats="popular home-family"><div class="card-accent" style="background:var(--gold)"></div><div class="card-icon">💰</div><div class="card-title">UK TAKE HOME PAY CALCULATOR</div><div class="card-desc">Enter your salary. See exactly what you take home after tax, NI, pension and student loan — plus how pension contributions could reduce your tax.</div><div class="card-meta"><span class="card-course" style="color:var(--gold)">→ Tax Maths</span><span class="card-badge badge-new">New</span></div></a>
+<a href="/tools/take-home-pay/" class="tool-card" data-cats="popular home-family"><div class="card-meta"><span class="card-course">→ Tax Maths</span><span class="card-badge badge-new">New</span></div><div class="card-title">UK take home pay calculator</div><div class="card-desc">Enter your salary. See exactly what you take home after tax, NI, pension and student loan — plus how pension contributions could reduce your tax.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/student-loan/" class="tool-card" data-cats="popular debt-savings"><div class="card-accent" style="background:var(--gold)"></div><div class="card-icon">🎓</div><div class="card-title">UK STUDENT LOAN CALCULATOR</div><div class="card-desc">All 5 plan types. Year-by-year repayment breakdown, write-off analysis, marginal rates, and total cost comparison.</div><div class="card-meta"><span class="card-course" style="color:var(--gold)">→ Tax Maths</span><span class="card-badge badge-live">Live</span></div></a>
+<a href="/tools/student-loan/" class="tool-card" data-cats="popular debt-savings"><div class="card-meta"><span class="card-course">→ Tax Maths</span></div><div class="card-title">UK student loan calculator</div><div class="card-desc">All 5 plan types. Year-by-year repayment breakdown, write-off analysis, marginal rates, and total cost comparison.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/stamp-duty/" class="tool-card" data-cats="popular home-family"><div class="card-accent" style="background:var(--gold)"></div><div class="card-icon">🏡</div><div class="card-title">STAMP DUTY CALCULATOR</div><div class="card-desc">Enter property price. First-time buyer relief, additional property surcharge, Scotland LBTT, Wales LTT. Instant and accurate.</div><div class="card-meta"><span class="card-course" style="color:var(--gold)">→ Mortgage Maths</span><span class="card-badge badge-new">New</span></div></a>
+<a href="/tools/stamp-duty/" class="tool-card" data-cats="popular home-family"><div class="card-meta"><span class="card-course">→ Mortgage Maths</span><span class="card-badge badge-new">New</span></div><div class="card-title">Stamp Duty calculator</div><div class="card-desc">Enter property price. First-time buyer relief, additional property surcharge, Scotland LBTT, Wales LTT. Instant and accurate.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/pension-gap/" class="tool-card" data-cats="popular"><div class="card-accent" style="background:var(--gold)"></div><div class="card-icon">🏖️</div><div class="card-title">PENSION GAP CALCULATOR</div><div class="card-desc">Are you saving enough to retire? Enter your age, salary and contributions — see your projected pot and the gap you need to close.</div><div class="card-meta"><span class="card-course" style="color:var(--gold)">→ Pension Maths</span><span class="card-badge badge-new">New</span></div></a>
+<a href="/tools/pension-gap/" class="tool-card" data-cats="popular"><div class="card-meta"><span class="card-course">→ Pension Maths</span><span class="card-badge badge-new">New</span></div><div class="card-title">Pension gap calculator</div><div class="card-desc">Are you saving enough to retire? Enter your age, salary and contributions — see your projected pot and the gap you need to close.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/mortgage-overpayment/" class="tool-card" data-cats="popular home-family"><div class="card-accent" style="background:var(--gold)"></div><div class="card-icon">🏠</div><div class="card-title">MORTGAGE OVERPAYMENT CALCULATOR</div><div class="card-desc">Enter your mortgage details. See how overpayments reduce your term and total interest. Year-by-year amortisation table.</div><div class="card-meta"><span class="card-course" style="color:var(--gold)">→ Mortgage Maths</span><span class="card-badge badge-live">Live</span></div></a>
+<a href="/tools/mortgage-overpayment/" class="tool-card" data-cats="popular home-family"><div class="card-meta"><span class="card-course">→ Mortgage Maths</span></div><div class="card-title">Mortgage overpayment calculator</div><div class="card-desc">Enter your mortgage details. See how overpayments reduce your term and total interest. Year-by-year amortisation table.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/savings-goal/" class="tool-card" data-cats="popular debt-savings"><div class="card-accent" style="background:var(--gold)"></div><div class="card-icon">🎯</div><div class="card-title">SAVINGS GOAL CALCULATOR</div><div class="card-desc">Set a target amount and date. See exactly how much to save each month — or enter what you can afford and see when you'll get there.</div><div class="card-meta"><span class="card-course" style="color:var(--gold)">→ Compound Interest</span><span class="card-badge badge-new">New</span></div></a>
+<a href="/tools/savings-goal/" class="tool-card" data-cats="popular debt-savings"><div class="card-meta"><span class="card-course">→ Compound Interest</span><span class="card-badge badge-new">New</span></div><div class="card-title">Savings goal calculator</div><div class="card-desc">Set a target amount and date. See exactly how much to save each month — or enter what you can afford and see when you'll get there.</div><div class="card-go">Open the tool</div></a>
 
 <!-- TOOL-CARDS:END popular -->
 </div></div>
@@ -202,19 +145,19 @@ footer a{color:var(--gold);text-decoration:none}
 <div class="tools-grid">
 <!-- TOOL-CARDS:START self-employment generated from scripts/data/tools.js by scripts/build-tool-cards.js; do not edit by hand -->
 
-<a href="/tools/self-employment-tax/" class="tool-card" data-cats="self-employment"><div class="card-accent" style="background:var(--cyan)"></div><div class="card-icon">📋</div><div class="card-title">SELF-EMPLOYMENT TAX CALCULATOR</div><div class="card-desc">Full sole trader tax breakdown. Income tax, Class 2 &amp; 4 NI, payment on account schedule, and monthly set-aside amount.</div><div class="card-meta"><span class="card-course" style="color:var(--cyan)">→ Tax Maths</span><span class="card-badge badge-new">New</span></div></a>
+<a href="/tools/self-employment-tax/" class="tool-card" data-cats="self-employment"><div class="card-meta"><span class="card-course">→ Tax Maths</span><span class="card-badge badge-new">New</span></div><div class="card-title">Self-employment tax calculator</div><div class="card-desc">Full sole trader tax breakdown. Income tax, Class 2 &amp; 4 NI, payment on account schedule, and monthly set-aside amount.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/side-hustle-tax/" class="tool-card" data-cats="self-employment"><div class="card-accent" style="background:var(--cyan)"></div><div class="card-icon">🧾</div><div class="card-title">SIDE HUSTLE TAX CALCULATOR</div><div class="card-desc">Got a side income? Enter your salary and side earnings — see exactly how much tax, NI and student loan you'll owe on it.</div><div class="card-meta"><span class="card-course" style="color:var(--cyan)">→ Tax Maths</span><span class="card-badge badge-new">New</span></div></a>
+<a href="/tools/side-hustle-tax/" class="tool-card" data-cats="self-employment"><div class="card-meta"><span class="card-course">→ Tax Maths</span><span class="card-badge badge-new">New</span></div><div class="card-title">Side hustle tax calculator</div><div class="card-desc">Got a side income? Enter your salary and side earnings — see exactly how much tax, NI and student loan you'll owe on it.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/invoice-tax-reserve/" class="tool-card" data-cats="self-employment"><div class="card-accent" style="background:var(--cyan)"></div><div class="card-icon">🧮</div><div class="card-title">INVOICE TAX RESERVE</div><div class="card-desc">Just got paid? Enter the invoice amount — see exactly how much to put aside for tax. Use it every time you invoice.</div><div class="card-meta"><span class="card-course" style="color:var(--cyan)">→ Tax Maths</span><span class="card-badge badge-new">New</span></div></a>
+<a href="/tools/invoice-tax-reserve/" class="tool-card" data-cats="self-employment"><div class="card-meta"><span class="card-course">→ Tax Maths</span><span class="card-badge badge-new">New</span></div><div class="card-title">Invoice tax reserve</div><div class="card-desc">Just got paid? Enter the invoice amount — see exactly how much to put aside for tax. Use it every time you invoice.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/ir35-calculator/" class="tool-card" data-cats="self-employment"><div class="card-accent" style="background:var(--cyan)"></div><div class="card-icon">⚖️</div><div class="card-title">IR35 CALCULATOR</div><div class="card-desc">Compare take-home inside vs outside IR35. Enter your day rate — see the exact difference through umbrella vs limited company.</div><div class="card-meta"><span class="card-course" style="color:var(--cyan)">→ Tax Maths</span><span class="card-badge badge-new">New</span></div></a>
+<a href="/tools/ir35-calculator/" class="tool-card" data-cats="self-employment"><div class="card-meta"><span class="card-course">→ Tax Maths</span><span class="card-badge badge-new">New</span></div><div class="card-title">IR35 calculator</div><div class="card-desc">Compare take-home inside vs outside IR35. Enter your day rate — see the exact difference through umbrella vs limited company.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/dividend-vs-salary/" class="tool-card" data-cats="self-employment"><div class="card-accent" style="background:var(--cyan)"></div><div class="card-icon">💼</div><div class="card-title">DIVIDEND VS SALARY CALCULATOR</div><div class="card-desc">Find the most tax-efficient way to pay yourself from your limited company. Optimal salary + dividend split calculated instantly.</div><div class="card-meta"><span class="card-course" style="color:var(--cyan)">→ Tax Maths</span><span class="card-badge badge-new">New</span></div></a>
+<a href="/tools/dividend-vs-salary/" class="tool-card" data-cats="self-employment"><div class="card-meta"><span class="card-course">→ Tax Maths</span><span class="card-badge badge-new">New</span></div><div class="card-title">Dividend vs salary calculator</div><div class="card-desc">Find the most tax-efficient way to pay yourself from your limited company. Optimal salary + dividend split calculated instantly.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/vat-threshold/" class="tool-card" data-cats="self-employment"><div class="card-accent" style="background:var(--cyan)"></div><div class="card-icon">📊</div><div class="card-title">VAT THRESHOLD MONITOR</div><div class="card-desc">Track your turnover against the £90,000 threshold. See when you'll cross it and what VAT registration means for your pricing.</div><div class="card-meta"><span class="card-course" style="color:var(--cyan)">→ Tax Maths</span><span class="card-badge badge-new">New</span></div></a>
+<a href="/tools/vat-threshold/" class="tool-card" data-cats="self-employment"><div class="card-meta"><span class="card-course">→ Tax Maths</span><span class="card-badge badge-new">New</span></div><div class="card-title">VAT threshold monitor</div><div class="card-desc">Track your turnover against the £90,000 threshold. See when you'll cross it and what VAT registration means for your pricing.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/mileage-expenses/" class="tool-card" data-cats="self-employment"><div class="card-accent" style="background:var(--cyan)"></div><div class="card-icon">🚗</div><div class="card-title">MILEAGE &amp; EXPENSES CALCULATOR</div><div class="card-desc">Calculate HMRC-approved deductions. Mileage rates, home office, phone, and common expenses — see exactly how much tax you save.</div><div class="card-meta"><span class="card-course" style="color:var(--cyan)">→ Tax Maths</span><span class="card-badge badge-new">New</span></div></a>
+<a href="/tools/mileage-expenses/" class="tool-card" data-cats="self-employment"><div class="card-meta"><span class="card-course">→ Tax Maths</span><span class="card-badge badge-new">New</span></div><div class="card-title">Mileage &amp; expenses calculator</div><div class="card-desc">Calculate HMRC-approved deductions. Mileage rates, home office, phone, and common expenses — see exactly how much tax you save.</div><div class="card-go">Open the tool</div></a>
 
 <!-- TOOL-CARDS:END self-employment -->
 </div></div>
@@ -225,15 +168,15 @@ footer a{color:var(--gold);text-decoration:none}
 <div class="tools-grid">
 <!-- TOOL-CARDS:START home-family generated from scripts/data/tools.js by scripts/build-tool-cards.js; do not edit by hand -->
 
-<a href="/tools/rent-vs-buy/" class="tool-card" data-cats="home-family"><div class="card-accent" style="background:var(--sky)"></div><div class="card-icon">🏘️</div><div class="card-title">RENT VS BUY CALCULATOR</div><div class="card-desc">Should you rent or buy? True cost comparison over 5-25 years including mortgage interest, maintenance, and investment returns on your deposit.</div><div class="card-meta"><span class="card-course" style="color:var(--sky)">→ Mortgage Maths</span><span class="card-badge badge-new">New</span></div></a>
+<a href="/tools/rent-vs-buy/" class="tool-card" data-cats="home-family"><div class="card-meta"><span class="card-course">→ Mortgage Maths</span><span class="card-badge badge-new">New</span></div><div class="card-title">Rent vs buy calculator</div><div class="card-desc">Should you rent or buy? True cost comparison over 5-25 years including mortgage interest, maintenance, and investment returns on your deposit.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/childcare-costs/" class="tool-card" data-cats="home-family"><div class="card-accent" style="background:var(--sky)"></div><div class="card-icon">👶</div><div class="card-title">CHILDCARE COST CALCULATOR</div><div class="card-desc">See how much you save with Tax-Free Childcare. The government adds 20% — up to £2,000 per child per year. Are you using it?</div><div class="card-meta"><span class="card-course" style="color:var(--sky)">→ Tax Maths</span><span class="card-badge badge-new">New</span></div></a>
+<a href="/tools/childcare-costs/" class="tool-card" data-cats="home-family"><div class="card-meta"><span class="card-course">→ Tax Maths</span><span class="card-badge badge-new">New</span></div><div class="card-title">Childcare cost calculator</div><div class="card-desc">See how much you save with Tax-Free Childcare. The government adds 20% — up to £2,000 per child per year. Are you using it?</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/child-benefit/" class="tool-card" data-cats="home-family"><div class="card-accent" style="background:var(--sky)"></div><div class="card-icon">👨‍👩‍👧</div><div class="card-title">CHILD BENEFIT CALCULATOR</div><div class="card-desc">Should you claim Child Benefit? See the High Income charge, how much you keep, and why you should ALWAYS claim for NI credits.</div><div class="card-meta"><span class="card-course" style="color:var(--sky)">→ Tax Maths</span><span class="card-badge badge-new">New</span></div></a>
+<a href="/tools/child-benefit/" class="tool-card" data-cats="home-family"><div class="card-meta"><span class="card-course">→ Tax Maths</span><span class="card-badge badge-new">New</span></div><div class="card-title">Child Benefit calculator</div><div class="card-desc">Should you claim Child Benefit? See the High Income charge, how much you keep, and why you should ALWAYS claim for NI credits.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/salary-sacrifice/" class="tool-card" data-cats="home-family"><div class="card-accent" style="background:var(--sky)"></div><div class="card-icon">💷</div><div class="card-title">SALARY SACRIFICE CALCULATOR</div><div class="card-desc">Enter salary and sacrifice amount. See your tax saving, NI saving, net cost, and whether you cross a threshold trap.</div><div class="card-meta"><span class="card-course" style="color:var(--sky)">→ Tax Maths</span><span class="card-badge badge-live">Live</span></div></a>
+<a href="/tools/salary-sacrifice/" class="tool-card" data-cats="home-family"><div class="card-meta"><span class="card-course">→ Tax Maths</span></div><div class="card-title">Salary sacrifice calculator</div><div class="card-desc">Enter salary and sacrifice amount. See your tax saving, NI saving, net cost, and whether you cross a threshold trap.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/life-insurance/" class="tool-card" data-cats="home-family"><div class="card-accent" style="background:var(--sky)"></div><div class="card-icon">🛡️</div><div class="card-title">LIFE INSURANCE CALCULATOR</div><div class="card-desc">How much cover do you actually need? Factor in mortgage, income, children, debts and existing cover — get your number in 60 seconds.</div><div class="card-meta"><span class="card-course" style="color:var(--sky)">→ Financial Planning</span><span class="card-badge badge-new">New</span></div></a>
+<a href="/tools/life-insurance/" class="tool-card" data-cats="home-family"><div class="card-meta"><span class="card-course">→ Financial Planning</span><span class="card-badge badge-new">New</span></div><div class="card-title">Life insurance calculator</div><div class="card-desc">How much cover do you actually need? Factor in mortgage, income, children, debts and existing cover — get your number in 60 seconds.</div><div class="card-go">Open the tool</div></a>
 
 <!-- TOOL-CARDS:END home-family -->
 </div></div>
@@ -244,11 +187,11 @@ footer a{color:var(--gold);text-decoration:none}
 <div class="tools-grid">
 <!-- TOOL-CARDS:START debt-savings generated from scripts/data/tools.js by scripts/build-tool-cards.js; do not edit by hand -->
 
-<a href="/tools/debt-snowball/" class="tool-card" data-cats="debt-savings"><div class="card-accent" style="background:var(--green)"></div><div class="card-icon">☃️</div><div class="card-title">DEBT SNOWBALL CALCULATOR</div><div class="card-desc">Compare snowball vs avalanche methods. Enter your debts, add extra payments, see exactly how much money and time you'll save.</div><div class="card-meta"><span class="card-course" style="color:var(--green)">→ Compound Interest</span><span class="card-badge badge-new">New</span></div></a>
+<a href="/tools/debt-snowball/" class="tool-card" data-cats="debt-savings"><div class="card-meta"><span class="card-course">→ Compound Interest</span><span class="card-badge badge-new">New</span></div><div class="card-title">Debt snowball calculator</div><div class="card-desc">Compare snowball vs avalanche methods. Enter your debts, add extra payments, see exactly how much money and time you'll save.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/compound-interest/" class="tool-card" data-cats="debt-savings"><div class="card-accent" style="background:var(--green)"></div><div class="card-icon">📈</div><div class="card-title">COMPOUND INTEREST CALCULATOR</div><div class="card-desc">See how compound interest grows savings or destroys debt. Monthly contributions, inflation adjustment, and the Rule of 72.</div><div class="card-meta"><span class="card-course" style="color:var(--green)">→ Compound Interest</span><span class="card-badge badge-live">Live</span></div></a>
+<a href="/tools/compound-interest/" class="tool-card" data-cats="debt-savings"><div class="card-meta"><span class="card-course">→ Compound Interest</span></div><div class="card-title">Compound interest calculator</div><div class="card-desc">See how compound interest grows savings or destroys debt. Monthly contributions, inflation adjustment, and the Rule of 72.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/emergency-fund/" class="tool-card" data-cats="debt-savings"><div class="card-accent" style="background:var(--green)"></div><div class="card-icon">🆘</div><div class="card-title">EMERGENCY FUND CALCULATOR</div><div class="card-desc">How many months could you survive without income? Set your 3, 6 or 12 month target and see how long it takes to build.</div><div class="card-meta"><span class="card-course" style="color:var(--green)">→ Financial Planning</span><span class="card-badge badge-new">New</span></div></a>
+<a href="/tools/emergency-fund/" class="tool-card" data-cats="debt-savings"><div class="card-meta"><span class="card-course">→ Financial Planning</span><span class="card-badge badge-new">New</span></div><div class="card-title">Emergency fund calculator</div><div class="card-desc">How many months could you survive without income? Set your 3, 6 or 12 month target and see how long it takes to build.</div><div class="card-go">Open the tool</div></a>
 
 <!-- TOOL-CARDS:END debt-savings -->
 </div></div>
@@ -259,7 +202,7 @@ footer a{color:var(--gold);text-decoration:none}
 <div class="tools-grid">
 <!-- TOOL-CARDS:START lifestyle generated from scripts/data/tools.js by scripts/build-tool-cards.js; do not edit by hand -->
 
-<a href="/tools/habit-cost/" class="tool-card" data-cats="lifestyle"><div class="card-accent" style="background:var(--orange)"></div><div class="card-icon">🚬</div><div class="card-title">HABIT COST CALCULATOR</div><div class="card-desc">What does smoking, drinking or daily coffee actually cost? Not a lecture — just the maths. See what it could become if invested.</div><div class="card-meta"><span class="card-course" style="color:var(--orange)">→ Compound Interest</span><span class="card-badge badge-new">New</span></div></a>
+<a href="/tools/habit-cost/" class="tool-card" data-cats="lifestyle"><div class="card-meta"><span class="card-course">→ Compound Interest</span><span class="card-badge badge-new">New</span></div><div class="card-title">Habit cost calculator</div><div class="card-desc">What does smoking, drinking or daily coffee actually cost? Not a lecture — just the maths. See what it could become if invested.</div><div class="card-go">Open the tool</div></a>
 
 <!-- TOOL-CARDS:END lifestyle -->
 </div></div>
@@ -270,13 +213,13 @@ footer a{color:var(--gold);text-decoration:none}
 <div class="tools-grid">
 <!-- TOOL-CARDS:START betting generated from scripts/data/tools.js by scripts/build-tool-cards.js; do not edit by hand -->
 
-<a href="/tools/free-bet-calculator/" class="tool-card" data-cats="betting"><div class="card-accent" style="background:var(--purple)"></div><div class="card-icon">🎰</div><div class="card-title">FREE BET CALCULATOR</div><div class="card-desc">Calculate the true value of any free bet. SNR and SR valuations, qualifying bet costs, exchange lay-off for guaranteed profit.</div><div class="card-meta"><span class="card-course" style="color:var(--purple)">→ Sports Betting</span><span class="card-badge badge-live">Live</span></div></a>
+<a href="/tools/free-bet-calculator/" class="tool-card" data-cats="betting"><div class="card-meta"><span class="card-course">→ Sports Betting</span></div><div class="card-title">Free bet calculator</div><div class="card-desc">Calculate the true value of any free bet. SNR and SR valuations, qualifying bet costs, exchange lay-off for guaranteed profit.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/accumulator-calculator/" class="tool-card" data-cats="betting"><div class="card-accent" style="background:var(--purple)"></div><div class="card-icon">📊</div><div class="card-title">ACCUMULATOR CALCULATOR</div><div class="card-desc">Enter your selections and odds. See combined odds, implied probability, and the bookmaker overround costing you edge.</div><div class="card-meta"><span class="card-course" style="color:var(--purple)">→ Sports Betting</span><span class="card-badge badge-live">Live</span></div></a>
+<a href="/tools/accumulator-calculator/" class="tool-card" data-cats="betting"><div class="card-meta"><span class="card-course">→ Sports Betting</span></div><div class="card-title">Accumulator calculator</div><div class="card-desc">Enter your selections and odds. See combined odds, implied probability, and the bookmaker overround costing you edge.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/overround/" class="tool-card" data-cats="betting"><div class="card-accent" style="background:var(--purple)"></div><div class="card-icon">⚖️</div><div class="card-title">OVERROUND CALCULATOR</div><div class="card-desc">Enter the odds for every outcome in a market and see the bookmaker's built-in margin: what it costs you on every pound you stake.</div><div class="card-meta"><span class="card-course" style="color:var(--purple)">→ Sports Betting</span><span class="card-badge badge-live">Live</span></div></a>
+<a href="/tools/overround/" class="tool-card" data-cats="betting"><div class="card-meta"><span class="card-course">→ Sports Betting</span></div><div class="card-title">Overround calculator</div><div class="card-desc">Enter the odds for every outcome in a market and see the bookmaker's built-in margin: what it costs you on every pound you stake.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/poker-odds/" class="tool-card" data-cats="betting"><div class="card-accent" style="background:var(--purple)"></div><div class="card-icon">🃏</div><div class="card-title">POKER ODDS CALCULATOR</div><div class="card-desc">Enter your hand and the board. See your equity, outs, and the pot odds you need to make a mathematically correct call.</div><div class="card-meta"><span class="card-course" style="color:var(--purple)">→ Poker School</span><span class="card-badge badge-live">Live</span></div></a>
+<a href="/tools/poker-odds/" class="tool-card" data-cats="betting"><div class="card-meta"><span class="card-course">→ Poker School</span></div><div class="card-title">Poker odds calculator</div><div class="card-desc">Enter your hand and the board. See your equity, outs, and the pot odds you need to make a mathematically correct call.</div><div class="card-go">Open the tool</div></a>
 
 <!-- TOOL-CARDS:END betting -->
 </div></div>
@@ -287,26 +230,21 @@ footer a{color:var(--gold);text-decoration:none}
 <div class="tools-grid">
 <!-- TOOL-CARDS:START crypto generated from scripts/data/tools.js by scripts/build-tool-cards.js; do not edit by hand -->
 
-<a href="/tools/impermanent-loss/" class="tool-card" data-cats="crypto"><div class="card-accent" style="background:var(--orange)"></div><div class="card-icon">🔄</div><div class="card-title">IMPERMANENT LOSS CALCULATOR</div><div class="card-desc">Enter token prices before and after. See your impermanent loss, fee income needed to break even, and hold-vs-LP comparison.</div><div class="card-meta"><span class="card-course" style="color:var(--orange)">→ Crypto Trading</span><span class="card-badge badge-live">Live</span></div></a>
+<a href="/tools/impermanent-loss/" class="tool-card" data-cats="crypto"><div class="card-meta"><span class="card-course">→ Crypto Trading</span></div><div class="card-title">Impermanent loss calculator</div><div class="card-desc">Enter token prices before and after. See your impermanent loss, fee income needed to break even, and hold-vs-LP comparison.</div><div class="card-go">Open the tool</div></a>
 
-<a href="/tools/crypto-liquidation/" class="tool-card" data-cats="crypto"><div class="card-accent" style="background:var(--orange)"></div><div class="card-icon">⚡</div><div class="card-title">CRYPTO LIQUIDATION CALCULATOR</div><div class="card-desc">Enter leverage and entry price. See your liquidation price, margin of safety, and the probability of liquidation at that volatility.</div><div class="card-meta"><span class="card-course" style="color:var(--orange)">→ Crypto Trading</span><span class="card-badge badge-live">Live</span></div></a>
+<a href="/tools/crypto-liquidation/" class="tool-card" data-cats="crypto"><div class="card-meta"><span class="card-course">→ Crypto Trading</span></div><div class="card-title">Crypto liquidation calculator</div><div class="card-desc">Enter leverage and entry price. See your liquidation price, margin of safety, and the probability of liquidation at that volatility.</div><div class="card-go">Open the tool</div></a>
 
 <!-- TOOL-CARDS:END crypto -->
 </div></div>
 
 <!-- CTA -->
 <div class="cta-section">
-<h3>WANT TO UNDERSTAND THE MATHS?</h3>
+<h3>Want to understand the maths?</h3>
 <p>Every tool on this page is powered by mathematics taught in our free Everyday Maths courses. Tax, compound interest, mortgages, pensions, inflation, probability.</p>
 <a href="/everyday/" class="cta-btn">Explore Free Courses &rarr;</a>
 </div>
 
 </div>
-
-<footer>
-<a href="/">MathsWins</a> &middot; <a href="/academy/">Academy</a> &middot; <a href="/everyday/">Everyday Maths</a> &middot; <a href="/games/countdown-numbers/">Games</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/privacy/">Privacy</a>
-<br><br>&copy; 2026 MathsWins. Free tools for everyone. No sign-up required.
-</footer>
 
 <script>
 function filterTools(cat) {
@@ -341,11 +279,16 @@ function filterTools(cat) {
 }
 </script>
 
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

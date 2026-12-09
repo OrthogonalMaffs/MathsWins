@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/content.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -89,316 +90,54 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 <style>
-:root {
-  --bg: #050709;
-  --surface: #0a0d14;
-  --surface2: #0f1319;
-  --border: #161c28;
-  --border2: #1e2638;
-  --sky: #0ea5e9;
-  --sky-dim: rgba(14,165,233,0.1);
-  --green-bright: #2dd4a0;
-  --text: #c8cdd8;
-  --text-bright: #e8ecf4;
-  --muted: #4a5568;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Outfit', sans-serif;
-  font-weight: 400;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-}
-
-.container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
-
-header {
-  padding: 3rem 0 2rem;
-  text-align: center;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 3rem;
-}
-
-.breadcrumb {
-  font-size: 0.8rem;
-  color: var(--muted);
-  margin-bottom: 1.5rem;
-}
-
-.breadcrumb a { color: var(--muted); text-decoration: none; }
-.breadcrumb a:hover { color: var(--sky); }
-
-.section-label {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 600;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--sky);
-  margin-bottom: 0.75rem;
-}
-
-h1 {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(2.5rem, 7vw, 4rem);
-  color: var(--text-bright);
-  letter-spacing: 0.03em;
-  line-height: 1.05;
-  margin-bottom: 0.75rem;
-}
-
-.subtitle {
-  font-family: 'Crimson Pro', serif;
-  font-style: italic;
-  font-size: 1.2rem;
-  color: var(--sky);
-  max-width: 600px;
-  margin: 0 auto 2rem;
-}
-
-.intro {
-  font-family: 'Outfit', sans-serif;
-  font-size: 0.95rem;
+.intro{
+  font-family:var(--fs-body);
+  font-size:1rem;
   color: var(--text);
   max-width: 650px;
   margin: 0 auto;
-  line-height: 1.8;
-}
-
-/* Stats bar */
-.stats-bar {
+  line-height: 1.8}
+.stats-bar{
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 1px;
   background: var(--border);
   border: 1px solid var(--border);
-  border-radius: 8px;
   overflow: hidden;
-  margin: 2rem 0 3rem;
-}
-
-.stat-cell {
+  margin: 2rem 0 3rem}
+.stat-cell{
   background: var(--surface);
   padding: 1rem;
-  text-align: center;
-}
-
-.stat-num {
-  font-family: 'DM Mono', monospace;
+  text-align: center}
+.stat-num{
+  font-family:var(--fs-mono);
   font-weight: 500;
   font-size: 1.4rem;
   color: var(--sky);
-  display: block;
-}
-
-.stat-label {
-  font-family: 'Outfit', sans-serif;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  display: block}
+.stat-label{
+  font-family:var(--fs-body);
+  font-size:0.875rem;
   color: var(--muted);
-  margin-top: 0.25rem;
-}
-
-/* Course cards */
-.courses-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-bottom: 3rem;
-}
-
-.course-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--sky);
-  border-radius: 10px;
-  padding: 2rem;
-  text-decoration: none;
-  transition: border-color 0.2s, transform 0.15s;
-  display: block;
-}
-
-.course-card:hover {
-  border-color: var(--sky);
-  transform: translateY(-2px);
-}
-
-.course-card.coming-soon {
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-.card-eyebrow {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 600;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--sky);
-  margin-bottom: 0.5rem;
-}
-
-.card-title {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.6rem;
-  color: var(--text-bright);
-  letter-spacing: 0.03em;
-  margin-bottom: 0.5rem;
-}
-
-.card-description {
-  font-family: 'Outfit', sans-serif;
-  font-size: 0.9rem;
-  color: var(--text);
-  line-height: 1.7;
-  margin-bottom: 1.25rem;
-}
-
-.card-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-}
-
-.card-stat {
-  text-align: center;
-}
-
-.card-stat-num {
-  font-family: 'DM Mono', monospace;
-  font-weight: 500;
-  font-size: 1.1rem;
-  color: var(--sky);
-  display: block;
-}
-
-.card-stat-label {
-  font-family: 'Outfit', sans-serif;
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
-
-.card-tags {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
-
-.tag {
-  font-family: 'Outfit', sans-serif;
-  font-weight: 600;
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 0.3rem 0.6rem;
-  border-radius: 4px;
-  background: var(--sky-dim);
-  color: var(--sky);
-}
-
-.tag.soon {
-  background: rgba(74,85,104,0.2);
-  color: var(--muted);
-}
-
-/* Academy link */
-.academy-link {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 2rem;
-  text-align: center;
-  margin-bottom: 3rem;
-}
-
-.academy-link h3 {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.3rem;
-  color: var(--text-bright);
-  margin-bottom: 0.75rem;
-}
-
-.academy-link p {
-  font-family: 'Crimson Pro', serif;
-  font-style: italic;
-  color: var(--text);
-  font-size: 0.95rem;
-  margin-bottom: 1rem;
-  max-width: 500px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.academy-btn {
-  display: inline-block;
-  font-family: 'Outfit', sans-serif;
-  font-weight: 600;
-  font-size: 0.85rem;
-  padding: 0.7rem 2rem;
-  background: transparent;
-  border: 1px solid #d4a847;
-  border-radius: 6px;
-  color: #d4a847;
-  text-decoration: none;
-  transition: all 0.2s;
-}
-
-.academy-btn:hover {
-  background: rgba(212,168,71,0.1);
-}
-
-/* Disclaimer */
-.disclaimer {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1.5rem;
-  margin-bottom: 2rem;
-  font-size: 0.85rem;
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-.disclaimer a { color: var(--sky); text-decoration: none; }
-.disclaimer a:hover { text-decoration: underline; }
-
-footer {
-  text-align: center;
-  padding: 2rem 0;
-  border-top: 1px solid var(--border);
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-
-footer a { color: var(--muted); text-decoration: none; }
-footer a:hover { color: var(--sky); }
+  margin-top: 0.25rem}
 </style>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MathsWins">
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 </head>
-<body>
+<body class="fs fs-page fs-everyday fs-hub">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-paper" data-sign="÷">
+<h1>The numbers they should have taught you in school</h1>
+<p>Free mathematical education for real life. Tax, debt, mortgages, pensions — the calculations behind the decisions that matter most.</p>
+</div>
 
 <div class="container">
 
-<header>
-  <div class="breadcrumb">
-    <a href="/">MathsWins</a> → Everyday Maths
-  </div>
-  <div class="section-label">Free · No sign-up · No paywall</div>
-  <h1>THE NUMBERS THEY SHOULD HAVE<br>TAUGHT YOU IN SCHOOL</h1>
-  <p class="subtitle">Free mathematical education for real life. Tax, debt, mortgages, pensions — the calculations behind the decisions that matter most.</p>
-  <p class="intro">Every course is free, forever. Interactive calculators, worked examples, and plain English translations of every formula. Built by a first-class mathematics graduate with Qualified Teacher Status. No financial advice — just the maths.</p>
-
-  <div class="stats-bar">
+<div class="stats-bar">
     <div class="stat-cell">
       <span class="stat-num">6</span>
       <span class="stat-label">Courses live</span>
@@ -416,15 +155,13 @@ footer a:hover { color: var(--sky); }
       <span class="stat-label">Maths</span>
     </div>
   </div>
-</header>
-
 <!-- COURSES -->
 <div class="courses-grid">
 
   <!-- UK Tax Maths — LIVE -->
   <a href="/everyday/tax/" class="course-card">
     <div class="card-eyebrow">5 Modules · Interactive Calculators</div>
-    <div class="card-title">UK TAX MATHS</div>
+    <div class="card-title">UK tax maths</div>
     <div class="card-description">How income tax actually works. Marginal vs effective rates, the hidden 60% trap between £100k and £125k, Scotland's six-band system, student loans, pension relief, and fiscal drag. With live calculators that show exactly how each pound is taxed.</div>
     <div class="card-stats">
       <div class="card-stat">
@@ -450,7 +187,7 @@ footer a:hover { color: var(--sky); }
   <!-- Compound Interest — LIVE -->
   <a href="/everyday/compound-interest/" class="course-card">
     <div class="card-eyebrow">4 Modules · Interactive Calculators</div>
-    <div class="card-title">COMPOUND INTEREST & DEBT</div>
+    <div class="card-title">Compound interest & debt</div>
     <div class="card-description">Why minimum payments on a £3,000 credit card cost you over £7,000. How APR translates to real cost. The Rule of 72. And why Einstein may or may not have called compound interest the eighth wonder of the world.</div>
     <div class="card-stats">
       <div class="card-stat">
@@ -476,7 +213,7 @@ footer a:hover { color: var(--sky); }
   <!-- Mortgage Maths — LIVE -->
   <a href="/everyday/mortgages/" class="course-card">
     <div class="card-eyebrow">5 Modules · Interactive Calculator</div>
-    <div class="card-title">MORTGAGE MATHS</div>
+    <div class="card-title">Mortgage maths</div>
     <div class="card-description">In year 1 of a 25-year mortgage, roughly 67% of your payment is interest. How amortisation works, the real cost of term length, why overpayments save disproportionate amounts, and an interactive calculator that shows every single monthly payment.</div>
     <div class="card-stats">
       <div class="card-stat">
@@ -502,7 +239,7 @@ footer a:hover { color: var(--sky); }
   <!-- Pension Maths — LIVE -->
   <a href="/everyday/pensions/" class="course-card">
     <div class="card-eyebrow">4 Modules · Interactive Calculator</div>
-    <div class="card-title">PENSION MATHS</div>
+    <div class="card-title">Pension maths</div>
     <div class="card-description">Tax relief up to 62% effective. Why starting at 25 vs 35 nearly doubles your pot. The 25% tax-free lump sum. Shopping around at retirement. Annuity vs drawdown. With pension growth calculator.</div>
     <div class="card-stats">
       <div class="card-stat">
@@ -528,7 +265,7 @@ footer a:hover { color: var(--sky); }
   <!-- Inflation & Real Returns — LIVE -->
   <a href="/everyday/inflation/" class="course-card">
     <div class="card-eyebrow">3 Modules · Interactive Calculators</div>
-    <div class="card-title">INFLATION & REAL RETURNS</div>
+    <div class="card-title">Inflation & real returns</div>
     <div class="card-description">Your 4% savings account at 3.5% inflation grows at 0.5% in real terms. What inflation actually means over 10, 20, 30 years. Nominal vs real returns. And the shrinkflation maths nobody talks about.</div>
     <div class="card-stats">
       <div class="card-stat">
@@ -554,7 +291,7 @@ footer a:hover { color: var(--sky); }
   <!-- Everyday Probability — LIVE -->
   <a href="/everyday/probability/" class="course-card">
     <div class="card-eyebrow">4 Modules · Interactive Game</div>
-    <div class="card-title">EVERYDAY PROBABILITY</div>
+    <div class="card-title">Everyday probability</div>
     <div class="card-description">A 99% accurate medical test doesn't mean a 99% chance you're ill. Conditional probability, base rate neglect, the Monty Hall problem, and why humans are fundamentally terrible at assessing risk.</div>
     <div class="card-stats">
       <div class="card-stat">
@@ -581,7 +318,7 @@ footer a:hover { color: var(--sky); }
 
 <!-- ACADEMY CROSS-LINK -->
 <div class="academy-link">
-  <h3>WANT THE MATHEMATICS OF GAMES?</h3>
+  <h3>Want the mathematics of games?</h3>
   <p>The Maths Always Wins Academy teaches probability, expected value, and decision theory behind blackjack, poker, roulette, and more.</p>
   <a href="/academy/" class="academy-btn">Explore the Academy →</a>
 </div>
@@ -592,19 +329,18 @@ footer a:hover { color: var(--sky); }
   <a href="https://www.moneyhelper.org.uk" target="_blank" rel="noopener">MoneyHelper</a> — free, government-backed financial guidance.
 </div>
 
-<footer>
-  <p>MathsWins · <a href="/">Home</a> · <a href="/everyday/">Everyday Maths</a> · <a href="/academy/">Academy</a> · <a href="/about/">About</a></p>
-  <p style="margin-top: 0.5rem;">Built by a mathematician. <a href="/privacy/">Privacy: we collect only what we need.</a></p>
-<p style="margin-top:.5rem"><a href="/restore/" style="color:var(--muted);text-decoration:none">Restore Access</a></p>
-</footer>
-
 </div>
 
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

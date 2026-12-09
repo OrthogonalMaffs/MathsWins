@@ -116,6 +116,7 @@ assets/
   og-image.png                      # Social sharing image
   maths-box.css                     # The one rule for how maths boxes (.mb) break lines
   four-signs.css                    # The Four Signs design: palette, top bar, sign-in pop-up, page components
+  content.css                       # Four Signs for the converted pages: old colour names remapped, shared building blocks
   lesson.css                        # Every style of a lesson page: boxes, colours, locked view
   lesson.js                         # Shows a lesson or its locked view, by asking mwAuth.canOpen
   practice-check.js                 # Marks a practice answer: the one rule, shared with the tests

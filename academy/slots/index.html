@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/content.css">
 <!-- gen:analytics -->
 <script>
 /* Analytics: nothing is requested from Google until the visitor accepts.
@@ -80,70 +81,66 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#06080c;--surface:#0c0f16;--surface2:#111620;--border:#1a2030;--border2:#242e40;--accent:#e040fb;--accent-dim:rgba(224,64,251,.08);--green-bright:#2dd4a0;--red-bright:#ef5350;--gold:#d4a847;--text:#d8dce4;--text-bright:#f0f2f6;--muted:#5a6478}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
-.outer{max-width:800px;margin:0 auto;padding:0 1rem 2rem}
-.hero{text-align:center;padding:3rem 0 1.5rem;border-bottom:1px solid var(--border)}
-.hero-ey{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:.04em;color:var(--text-bright);line-height:1.1}
-.hero h1 span{color:var(--accent)}
-.hero .tag{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--muted);margin-top:.5rem;max-width:500px;margin-left:auto;margin-right:auto}
-.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:1.5rem 0}
-.sc{background:var(--surface);padding:.8rem .4rem;text-align:center}
-.sc .sn{font-family:'DM Mono',monospace;font-size:1.3rem;font-weight:500;color:var(--accent)}
-.sc .sl{font-size:.58rem;color:var(--muted);margin-top:.15rem;line-height:1.3}
-.screen{display:none}.screen.active{display:block}
-.mc{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.6rem .8rem;margin-bottom:.3rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:all .12s}
-.mc:hover{border-color:var(--accent);transform:translateX(3px)}
-.mc .mn{font-size:.82rem;font-weight:600}.mc .md{font-size:.65rem;color:var(--muted)}
-.mc.locked{opacity:.5;pointer-events:none;position:relative}
-.mc.locked::after{content:'\1F512';position:absolute;right:.8rem;top:50%;transform:translateY(-50%);font-size:.9rem}
-.mc.locked:hover{border-color:var(--border);transform:none}
-.unlock-banner{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:1rem;margin:.8rem 0;text-align:center}
-.unlock-banner h4{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:.3rem}
-.unlock-banner p{font-size:.75rem;color:var(--muted);margin-bottom:.5rem}
-.unlock-banner .unlock-btn{display:inline-block;padding:.4rem 1.2rem;border:2px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent);font-family:'DM Mono',monospace;font-size:.72rem;font-weight:500;cursor:pointer;transition:all .15s}
-.unlock-banner .unlock-btn:hover{background:var(--accent);color:#fff}
-.unlock-banner .unlock-price{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--muted);margin-top:.3rem}
-.cta{display:block;margin:1rem auto;padding:.55rem 1.5rem;border-radius:8px;font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;border:2px solid var(--accent);background:var(--accent);color:#fff;text-align:center;max-width:300px}
-.bb{display:inline-block;margin:.4rem 0;padding:.3rem .9rem;border:none;border-radius:6px;background:var(--border);color:var(--text);font-family:'Outfit',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer}
-.nb{display:inline-block;margin-top:.3rem;padding:.3rem .9rem;border:none;border-radius:6px;background:var(--accent);color:#fff;font-family:'Outfit',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer}
-.tut{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:.5rem;line-height:1.75;font-size:.85rem}
-.tut h3{color:var(--accent);font-size:.88rem;margin-bottom:.3rem}
+.nb{display:inline-block;margin-top:.3rem;padding:.3rem .9rem;border:none;background:var(--accent);color:#fff;font-family:var(--fs-body);font-size:0.875rem;font-weight:600;cursor:pointer}
+.tut{background:var(--surface);border:1px solid var(--border);padding:1.1rem;margin-bottom:.5rem;line-height:1.75;font-size:0.952rem}
+.tut h3{color:var(--accent);font-size:0.986rem;margin-bottom:.3rem}
 .tut p{margin-bottom:.4rem}
-.tut .pt{padding:.4rem .7rem;margin:.4rem 0;border-radius:6px;border-left:3px solid var(--accent);background:var(--accent-dim)}
-.tut .dg{padding:.4rem .7rem;margin:.4rem 0;border-radius:6px;border-left:3px solid var(--red-bright);background:rgba(239,83,80,.06);color:var(--red-bright)}
-.tut .gd{padding:.4rem .7rem;margin:.4rem 0;border-radius:6px;border-left:3px solid var(--green-bright);background:rgba(45,212,160,.06);color:var(--green-bright)}
-.tut .mb{font-family:'DM Mono',monospace;background:var(--bg);border-radius:6px;padding:.5rem;margin:.4rem 0;font-size:.78rem;line-height:1.8}
-.tut .mb .pos{color:var(--green-bright)}.tut .mb .neg{color:var(--red-bright)}.tut .mb .hl{color:var(--accent)}
-.tut .pln{font-family:'Crimson Pro',serif;font-size:.88rem;color:#0e9aa7;font-style:italic;margin:.3rem 0}
-.sim{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.9rem;margin-bottom:.5rem;text-align:center}
-.sim h3{color:var(--accent);font-size:.82rem;margin-bottom:.3rem}
+.tut .pt{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--accent);background:var(--accent-dim)}
+.tut .dg{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--red-bright);background:var(--red-dim);color:var(--red-bright)}
+.tut .gd{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--green-bright);background:var(--green-dim);color:var(--green-bright)}
+.tut .mb{font-family:var(--fs-mono);background:var(--bg);padding:.5rem;margin:.4rem 0;font-size:0.875rem;line-height:1.8}
+.tut .mb .pos{color:var(--green-bright)}
+.tut .mb .neg{color:var(--red-bright)}
+.tut .mb .hl{color:var(--accent)}
+.tut .pln{font-family:var(--fs-body);font-size:0.986rem;color:var(--cyan);margin:.3rem 0}
+.sim{background:var(--surface);border:1px solid var(--border);padding:.9rem;margin-bottom:.5rem;text-align:center}
+.sim h3{color:var(--accent);font-size:0.918rem;margin-bottom:.3rem}
 .sim canvas{display:block;width:100%;height:auto;margin:.3rem auto}
-.sim-status{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted);margin:.3rem 0}
-.disc{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:1rem;margin:1rem 0}
-.disc p{font-family:'Crimson Pro',serif;font-size:.85rem;color:var(--muted);line-height:1.6;font-style:italic;margin-bottom:.3rem}
+.sim-status{font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted);margin:.3rem 0}
+.disc{background:var(--surface);border:1px solid var(--border2);padding:1rem;margin:1rem 0}
+.disc p{font-family:var(--fs-body);font-size:0.952rem;color:var(--muted);line-height:1.6;margin-bottom:.3rem}
 .disc p strong{color:var(--accent);font-style:normal}
-@media(max-width:600px){.hero h1{font-size:2.2rem}.stats-bar{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
-<body>
+<body class="fs fs-page fs-course">
+<a class="fs-skip" href="#main">Skip to content</a>
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-orange" data-sign="×">
+<p class="fs-crumbs"><a href="/academy/">Academy</a><span aria-hidden="true">/</span><span>Slots: The ugly truth</span></p>
+<h1>Slots: The ugly truth</h1>
+<p>The most played, least understood, and most profitable game in every casino. Here's what they don't want you to know.</p>
+<p class="fs-start"><button type="button" class="fs-btn" onclick="loadMod(0)">Start module 1 for free</button></p>
+</div>
 <div class="outer">
 
 <div id="landing" class="screen active">
-<div class="hero">
-<div class="hero-ey">Maths Always Wins · Start Here</div>
-<h1>SLOTS: THE <span>UGLY TRUTH</span></h1>
-<div class="tag">The most played, least understood, and most profitable game in every casino. Here's what they don't want you to know.</div>
+<section class="fs-buy" aria-labelledby="buy-h">
+<h2 id="buy-h">Choose your access</h2>
+<div id="mw-buy-section">
+<p><a class="fs-btn" href="https://buy.stripe.com/8x29AM633aFVaN5cz7cwg0t" target="_blank" rel="noopener">Get full access: <span data-price="slots"></span></a></p>
+<p>Lifetime access to all 7 modules. Pay once. Learn forever.</p>
 </div>
+<p>Want every course? <a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" rel="noopener">MathsWins Premium</a> opens all of them.</p>
+</section>
 
-<div class="stats-bar">
-<div class="sc"><div class="sn">2-10%</div><div class="sl">House edge<br>on slot machines</div></div>
-<div class="sc"><div class="sn">£0</div><div class="sl">Skill required<br>to play</div></div>
-<div class="sc"><div class="sn">£0</div><div class="sl">Skill that can<br>change the outcome</div></div>
-<div class="sc"><div class="sn">33%</div><div class="sl">Of UK gambling<br>revenue from slots</div></div>
+<h2 class="fs-band">Modules</h2>
+<div class="fs-lessons">
+<div class="mc" data-module="1" onclick="loadMod(0)"><span class="mc-n" aria-hidden="true">1</span><span class="mn">What RTP Actually Means</span><span class="md">Return to Player sounds generous. It isn't. Here's what the number really tells you.</span></div>
+<div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Volatility: The Invisible Lever</span><span class="md">Why some machines drain you slowly and others bankrupt you fast — by design.</span></div>
+<div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">Near Misses Are Programmed</span><span class="md">That symbol one position above the payline? It's not bad luck. It's software.</span></div>
+<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Bonus Features Don't Help</span><span class="md">Free spins, multipliers, pick-a-box. They're all factored into the RTP. You gain nothing.</span></div>
+<div class="mc locked" data-module="5" onclick="loadMod(4)"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Progressive Jackpots — The Lottery Tax</span><span class="md">The jackpot grows because YOU fund it. The maths of when (if ever) they become +EV.</span></div>
+<div class="mc locked" data-module="6" onclick="loadMod(5)"><span class="mc-n" aria-hidden="true">6</span><span class="mn">The 1,000-Spin Simulation</span><span class="md">Watch £500 evaporate in real time. This is what RTP looks like in practice.</span></div>
+<div class="mc locked" data-module="7" onclick="loadMod(6)"><span class="mc-n" aria-hidden="true">7</span><span class="mn">Why You Keep Playing</span><span class="md">Variable ratio reinforcement. Dopamine. Loss disguised as wins. The psychology they exploit.</span></div>
 </div>
+<div class="fs-text">
+
+
+
+
 
 <div class="disc">
 <p>This is the most important product in our academy. Every other course teaches you to play a game with more skill. This one teaches you why <strong>no amount of skill matters</strong>.</p>
@@ -151,61 +148,19 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 </div>
 
 <div style="margin:1rem 0">
-<div class="mc" data-module="1" onclick="loadMod(0)"><div><div class="mn">1. What RTP Actually Means</div><div class="md">Return to Player sounds generous. It isn't. Here's what the number really tells you.</div></div></div>
 
-<div class="unlock-banner" id="mw-buy-section">
-<h4>Get Full Access — <span data-price="slots"></span></h4>
-<p>Lifetime access to all 7 modules. Pay once. Learn forever.</p>
-<a href="https://buy.stripe.com/8x29AM633aFVaN5cz7cwg0t" target="_blank" class="unlock-btn" style="display:inline-block;padding:.75rem 2rem;background:#e040fb;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:1rem;border-radius:6px;text-decoration:none;letter-spacing:.03em;cursor:pointer;">Get Full Access — <span data-price="slots"></span></a>
-<div class="unlock-price" style="margin-top:.75rem;font-size:.85rem;color:#4a5568;">Lifetime access · Instant delivery · No subscription</div>
+
+
+
 </div>
 
-<div style="text-align:center;margin:1rem 0;padding:.75rem;border:1px solid #161c28;border-radius:6px;background:#0a0d14;">
-<span style="font-family:'Outfit',sans-serif;font-size:.8rem;color:#4a5568;">Want everything? </span>
-<a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.8rem;color:#d4a847;text-decoration:none;">MathsWins Premium →</a>
 </div>
-
-<div class="mc locked" data-module="2" onclick="loadMod(1)"><div><div class="mn">2. Volatility: The Invisible Lever</div><div class="md">Why some machines drain you slowly and others bankrupt you fast — by design.</div></div></div>
-<div class="mc locked" data-module="3" onclick="loadMod(2)"><div><div class="mn">3. Near Misses Are Programmed</div><div class="md">That symbol one position above the payline? It's not bad luck. It's software.</div></div></div>
-<div class="mc locked" data-module="4" onclick="loadMod(3)"><div><div class="mn">4. Bonus Features Don't Help</div><div class="md">Free spins, multipliers, pick-a-box. They're all factored into the RTP. You gain nothing.</div></div></div>
-<div class="mc locked" data-module="5" onclick="loadMod(4)"><div><div class="mn">5. Progressive Jackpots — The Lottery Tax</div><div class="md">The jackpot grows because YOU fund it. The maths of when (if ever) they become +EV.</div></div></div>
-<div class="mc locked" data-module="6" onclick="loadMod(5)"><div><div class="mn">6. The 1,000-Spin Simulation</div><div class="md">Watch £500 evaporate in real time. This is what RTP looks like in practice.</div></div></div>
-<div class="mc locked" data-module="7" onclick="loadMod(6)"><div><div class="mn">7. Why You Keep Playing</div><div class="md">Variable ratio reinforcement. Dopamine. Loss disguised as wins. The psychology they exploit.</div></div></div>
+<h2 class="fs-band">More in the Academy</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/lottery/"><span class="fs-tile-title">Lottery Maths</span><span class="fs-tile-desc">Both have terrible expected value. The maths explains exactly how terrible.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/academy/roulette/"><span class="fs-tile-title">Roulette Reality Check</span><span class="fs-tile-desc">Roulette's house edge is 2.70%. Slots can hit 15%. Same principle, different scale.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/academy/blackjack/"><span class="fs-tile-title">Blackjack Academy</span><span class="fs-tile-desc">Want to see what a 0.5% house edge looks like? It's a different world.</span><span class="fs-tile-foot">Open the course</span></a>
 </div>
-
-<button class="cta" onclick="loadMod(0)">Try Module 1 Free</button>
-
-<div style="max-width:700px;margin:2rem auto;padding:1.5rem;border-top:1px solid #161c28">
-<div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#4a5568;letter-spacing:.05em;margin-bottom:1rem">YOU MIGHT ALSO LIKE</div>
-<div style="display:flex;gap:1rem;flex-wrap:wrap">
-<a href="/academy/lottery/" style="flex:1;min-width:200px;padding:1rem;background:#0a0d14;border:1px solid #161c28;border-radius:8px;text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='#d4a847'" onmouseout="this.style.borderColor='#161c28'">
-<div style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;color:#e8ecf4;margin-bottom:.3rem">Lottery Maths</div>
-<div style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.8rem;color:#4a5568">Similar expected value analysis</div>
-</a>
-<a href="/academy/roulette/" style="flex:1;min-width:200px;padding:1rem;background:#0a0d14;border:1px solid #161c28;border-radius:8px;text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='#d4a847'" onmouseout="this.style.borderColor='#161c28'">
-<div style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;color:#e8ecf4;margin-bottom:.3rem">Roulette Reality Check</div>
-<div style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.8rem;color:#4a5568">Compare house edges</div>
-</a>
-</div>
-</div>
-
-<section class="related-courses" style="margin-top:3rem;padding:2rem;background:var(--surface);border:1px solid var(--border);border-radius:10px">
-<h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-bottom:1.5rem;letter-spacing:.05em">EXPLORE THE ACADEMY</h3>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem">
-<a href="/academy/lottery/" style="display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid #facc15;border-radius:6px;text-decoration:none;transition:border-color .2s">
-<span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#facc15;display:block;margin-bottom:.25rem">LOTTERY MATHS</span>
-<span style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.9rem;color:var(--text);line-height:1.4">Both have terrible expected value. The maths explains exactly how terrible.</span>
-</a>
-<a href="/academy/roulette/" style="display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid #ef5350;border-radius:6px;text-decoration:none;transition:border-color .2s">
-<span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#ef5350;display:block;margin-bottom:.25rem">ROULETTE REALITY CHECK</span>
-<span style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.9rem;color:var(--text);line-height:1.4">Roulette's house edge is 2.70%. Slots can hit 15%. Same principle, different scale.</span>
-</a>
-<a href="/academy/blackjack/" style="display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid #d4a847;border-radius:6px;text-decoration:none;transition:border-color .2s">
-<span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#d4a847;display:block;margin-bottom:.25rem">BLACKJACK ACADEMY</span>
-<span style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.9rem;color:var(--text);line-height:1.4">Want to see what a 0.5% house edge looks like? It's a different world.</span>
-</a>
-</div>
-</section>
 </div>
 
 <div id="lesson" class="screen">
@@ -214,8 +169,6 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 </div>
 </div>
 
-<script src="/assets/pricing.js"></script>
-<script src="/auth/mw-auth.js"></script>
 <script>
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
 function loadMod(i){if(window.mwAuth&&!mwAuth.canOpen('slots',i+1))return;show('lesson');const c=document.getElementById('content');[modRTP,modVol,modNear,modBonus,modProg,modSim,modPsych][i](c)}
@@ -445,10 +398,10 @@ function modSim(c){c.innerHTML=`
     function draw(){
       ctx.fillStyle='#0c0f16';ctx.fillRect(0,0,W,H);
       // Grid
-      ctx.strokeStyle='#1a2030';ctx.lineWidth=0.5;
+      ctx.strokeStyle='#181719';ctx.lineWidth=0.5;
       for(let y=50;y<H-30;y+=50){ctx.beginPath();ctx.moveTo(40,y);ctx.lineTo(W-10,y);ctx.stroke()}
       // Starting line
-      ctx.strokeStyle='rgba(45,212,160,.2)';ctx.setLineDash([4,4]);
+      ctx.strokeStyle='#e8f8b4';ctx.setLineDash([4,4]);
       const startY=H-30-((500/Math.max(maxBal,500))*(H-80));
       ctx.beginPath();ctx.moveTo(40,startY);ctx.lineTo(W-10,startY);ctx.stroke();
       ctx.setLineDash([]);
@@ -462,7 +415,7 @@ function modSim(c){c.innerHTML=`
       });
       ctx.stroke();
       // Labels
-      ctx.fillStyle='var(--muted)';ctx.font='10px DM Mono';ctx.textAlign='left';
+      ctx.fillStyle='#55525c';ctx.font='10px Space Mono';ctx.textAlign='left';
       ctx.fillText('£'+balance.toFixed(0),W-60,H-30-(balance*yScale)-8);
       ctx.fillText('£500 start',W-80,startY-5);
     }
@@ -486,7 +439,7 @@ function modSim(c){c.innerHTML=`
           'Total wagered: £'+totalWagered.toFixed(2)+' | Expected loss (4%): £'+(totalWagered*0.04).toFixed(2)+' | Actual loss: <span style="color:var(--red-bright)">£'+lossAmt+'</span><br>'+
           'Win rate: '+wins+'/'+spins+' ('+Math.round(wins/spins*100)+'% of spins had a payout)<br>'+
           (balance<=0?'<span style="color:var(--red-bright);font-weight:700">BANKRUPT before reaching 1,000 spins.</span>':'')+
-          '<br><span style="color:var(--gold)">This is what 96% RTP looks like. The green line is the £500 you started with. The purple line is your balance.</span>';
+          '<br><span style="color:#5425f5">This is what 96% RTP looks like. The green line is the £500 you started with. The purple line is your balance.</span>';
       }
     }
     requestAnimationFrame(batch);
@@ -545,14 +498,19 @@ Understanding the maths is the first defence. But it's not the only one.
 </div>
 </div>`}
 </script>
+</main>
 <!-- gen:gambling-notice -->
-<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
 <!-- /gen:gambling-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <!-- gen:analytics -->
 <script>
@@ -74,70 +74,44 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/content.css">
 <style>
-:root{
-  --ink:#070d1a;--navy:#0b1629;--navy-mid:#0f1f3d;--navy-light:#162847;
-  --gold:#c9a84c;--gold-warm:#e2b96a;--gold-dim:#7a5e28;
-  --teal:#2dd4bf;--teal-dim:#134e4a;
-  --body:#a8b8d0;--muted:#4a6080;--border:#1a2e4a;--border-dim:#111f33;
-  --success:#22c55e;--danger:#ef4444;--warn:#f59e0b;
-  --disk1:#ef4444;--disk2:#f97316;--disk3:#eab308;--disk4:#22c55e;--disk5:#3b82f6;--disk6:#8b5cf6;--disk7:#ec4899;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--ink);color:var(--body);font-family:'Inter',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
-body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(201,168,76,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
-nav{position:sticky;top:0;z-index:100;width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:52px;background:rgba(7,13,26,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-dim)}
-.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:0.15em;color:var(--gold);text-decoration:none}
-.nav-back{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;color:var(--muted);text-decoration:none;transition:color 0.2s}
-.nav-back:hover{color:var(--gold)}
+.fs-page{
+  --disk1:#ef4444;--disk2:#f97316;--disk3:#eab308;--disk4:#22c55e;--disk5:#3b82f6;--disk6:#8b5cf6;--disk7:#ec4899}
 .page{position:relative;z-index:1;width:100%;max-width:580px;padding:2rem 1rem 4rem;display:flex;flex-direction:column;align-items:center;gap:1.2rem}
-.game-header{text-align:center}
-.game-kicker{font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--teal);margin-bottom:0.4rem}
-.game-title{font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:0.06em;color:var(--gold-warm);line-height:1}
-.game-sub{font-size:0.75rem;color:var(--muted);line-height:1.6;margin-top:0.4rem}
-.status-bar{display:flex;gap:0.8rem;width:100%;background:var(--navy-mid);border:1px solid var(--border);border-radius:4px;padding:0.75rem 1rem;justify-content:space-around}
+.status-bar{display:flex;gap:0.8rem;width:100%;background:var(--navy-mid);border:1px solid var(--border);padding:0.75rem 1rem;justify-content:space-around}
 .si{display:flex;flex-direction:column;align-items:center;gap:0.15rem}
-.si-val{font-family:'DM Mono',monospace;font-size:1.1rem;font-weight:500;color:var(--gold)}
-.si-lbl{font-family:'DM Mono',monospace;font-size:0.45rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
-
-/* Tower arena */
+.si-val{font-family:var(--fs-mono);font-size:1.1rem;font-weight:500;color:var(--gold)}
+.si-lbl{font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted)}
 .tower-arena{
-  width:100%;background:var(--navy-mid);border:1px solid var(--border);border-radius:4px;
-  padding:1.5rem 1rem 1rem;position:relative;
-}
+  width:100%;background:var(--navy-mid);border:1px solid var(--border);
+  padding:1.5rem 1rem 1rem;position:relative}
 .arena-inner{display:flex;justify-content:space-around;align-items:flex-end;gap:0.5rem;height:220px}
 .tower-col{
   flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
-  position:relative;cursor:pointer;padding:0 4px;
-  border-radius:3px;transition:background 0.2s;
-}
+  position:relative;cursor:pointer;padding:0 4px;transition:background 0.2s}
 .tower-col:hover{background:rgba(201,168,76,0.04)}
 .tower-col.selected{background:rgba(201,168,76,0.08);outline:1px dashed var(--gold-dim)}
-.tower-col.valid-target{background:rgba(34,197,94,0.06);outline:1px dashed rgba(34,197,94,0.4)}
+.tower-col.valid-target{background:var(--green-dim);outline:1px dashed var(--green)}
 .tower-label{
   position:absolute;bottom:-1.6rem;
-  font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);
-  text-align:center;width:100%;
-}
+  font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted);
+  text-align:center;width:100%}
 .peg{
   position:absolute;bottom:0;left:50%;transform:translateX(-50%);
   width:6px;height:100%;
-  background:var(--border);border-radius:3px;z-index:0;
-}
+  background:var(--border);z-index:0}
 .base{
   position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);
   width:85%;height:6px;
-  background:var(--muted);border-radius:3px;
-}
+  background:var(--muted)}
 .disk{
   position:relative;z-index:1;
-  height:22px;border-radius:3px;
+  height:22px;
   margin-bottom:2px;
   display:flex;align-items:center;justify-content:center;
-  font-family:'DM Mono',monospace;font-size:0.52rem;font-weight:500;color:rgba(0,0,0,0.6);
-  transition:all 0.2s;cursor:pointer;
-  box-shadow:0 2px 4px rgba(0,0,0,0.3);
-}
+  font-family:var(--fs-mono);font-size:0.875rem;font-weight:500;color:var(--surface2);
+  transition:all 0.2s;cursor:pointer}
 .disk:hover{filter:brightness(1.15)}
 .disk.selected-disk{outline:2px solid white;filter:brightness(1.2);transform:translateY(-3px)}
 .disk[data-size="1"]{width:28%;background:var(--disk1)}
@@ -147,60 +121,46 @@ nav{position:sticky;top:0;z-index:100;width:100%;display:flex;align-items:center
 .disk[data-size="5"]{width:68%;background:var(--disk5)}
 .disk[data-size="6"]{width:78%;background:var(--disk6)}
 .disk[data-size="7"]{width:88%;background:var(--disk7)}
-
 .arena-labels{display:flex;justify-content:space-around;width:100%;margin-top:1.5rem}
-.a-lbl{flex:1;text-align:center;font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
-
-/* Controls */
+.a-lbl{flex:1;text-align:center;font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted)}
 .controls{display:flex;gap:0.5rem;width:100%}
-.btn{padding:0.65rem 1rem;font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border-radius:3px;border:none;transition:all 0.2s;flex:1}
-.btn-gold{background:var(--gold);color:var(--ink);font-weight:500}
-.btn-gold:hover{background:var(--gold-warm)}
-.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--muted)}
-.btn-ghost:hover{border-color:var(--gold-dim);color:var(--gold)}
-
-/* Difficulty selector */
 .diff-selector{display:flex;gap:0.4rem;width:100%}
-.diff-btn{flex:1;padding:0.5rem;font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;border-radius:3px;border:1px solid var(--border);background:var(--navy-mid);color:var(--muted);transition:all 0.2s;text-align:center}
+.diff-btn{flex:1;padding:0.5rem;font-family:var(--fs-mono);font-size:0.875rem;cursor:pointer;border:1px solid var(--border);background:var(--navy-mid);color:var(--muted);transition:all 0.2s;text-align:center}
 .diff-btn:hover{border-color:var(--gold-dim);color:var(--gold)}
 .diff-btn.active{background:rgba(201,168,76,0.1);border-color:var(--gold-dim);color:var(--gold)}
-
-/* Move efficiency */
 .efficiency-bar{
-  width:100%;background:var(--navy-mid);border:1px solid var(--border);border-radius:4px;padding:0.8rem 1rem;
-}
-.eff-label{font-family:'DM Mono',monospace;font-size:0.52rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;text-align:center}
-.eff-track{height:8px;background:var(--border);border-radius:4px;overflow:hidden}
-.eff-fill{height:100%;background:var(--success);border-radius:4px;transition:width 0.3s,background 0.3s}
-.eff-labels{display:flex;justify-content:space-between;margin-top:0.3rem;font-family:'DM Mono',monospace;font-size:0.48rem;color:var(--muted)}
-
-.msg{font-family:'DM Mono',monospace;font-size:0.62rem;text-align:center;min-height:1rem;color:var(--danger)}
+  width:100%;background:var(--navy-mid);border:1px solid var(--border);padding:0.8rem 1rem}
+.eff-label{font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted);margin-bottom:0.5rem;text-align:center}
+.eff-track{height:8px;background:var(--border);overflow:hidden}
+.eff-fill{height:100%;background:var(--success);transition:width 0.3s,background 0.3s}
+.eff-labels{display:flex;justify-content:space-between;margin-top:0.3rem;font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted)}
+.msg{font-family:var(--fs-mono);font-size:0.875rem;text-align:center;min-height:1rem;color:var(--danger)}
 .msg.ok{color:var(--success)}
-
-/* LB */
-.lb-section{width:100%;background:var(--navy-mid);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.lb-section{width:100%;background:var(--navy-mid);border:1px solid var(--border);overflow:hidden}
 .lb-header{padding:0.75rem 1rem;border-bottom:1px solid var(--border-dim);display:flex;align-items:center}
-.lb-title{font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+.lb-title{font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted)}
 .lb-body{padding:0.5rem 0}
-.lb-empty{font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--muted);text-align:center;padding:1.2rem;font-style:italic}
-.lb-row{display:grid;grid-template-columns:1.5rem 1fr auto auto auto;gap:0.5rem;align-items:center;padding:0.4rem 1rem;border-bottom:1px solid var(--border-dim);font-family:'DM Mono',monospace;font-size:0.6rem}
+.lb-empty{font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted);text-align:center;padding:1.2rem;font-style:italic}
+.lb-row{display:grid;grid-template-columns:1.5rem 1fr auto auto auto;gap:0.5rem;align-items:center;padding:0.4rem 1rem;border-bottom:1px solid var(--border-dim);font-family:var(--fs-mono);font-size:0.875rem}
 .lb-row:last-child{border-bottom:none}
 .lb-row.hl{background:rgba(201,168,76,0.06)}
-.lb-rank{color:var(--muted)}.lb-name{color:var(--body)}.lb-score{color:var(--gold);text-align:right}.lb-discs{color:var(--muted);font-size:0.52rem;text-align:right}.lb-eff{color:var(--teal);font-size:0.52rem;text-align:right}
-
-/* Modal */
-.modal-overlay{position:fixed;inset:0;background:rgba(7,13,26,0.88);backdrop-filter:blur(8px);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem}
+.lb-rank{color:var(--muted)}
+.lb-name{color:var(--body)}
+.lb-score{color:var(--gold);text-align:right}
+.lb-discs{color:var(--muted);font-size:0.875rem;text-align:right}
+.lb-eff{color:var(--teal);font-size:0.875rem;text-align:right}
+.modal-overlay{position:fixed;inset:0;background:var(--surface2);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem}
 .modal-overlay.hidden{display:none}
-.modal{background:var(--navy-mid);border:1px solid var(--border);border-radius:4px;width:100%;max-width:380px;overflow:hidden}
+.modal{background:var(--navy-mid);border:1px solid var(--border);width:100%;max-width:380px;overflow:hidden}
 .modal-header{padding:1.4rem 1.4rem 0;text-align:center}
-.modal-result{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.1em;color:var(--gold-warm);margin-bottom:0.3rem}
-.modal-score{margin:1rem 1.4rem;background:var(--navy-light);border:1px solid var(--border-dim);border-radius:3px;padding:0.8rem;display:grid;grid-template-columns:1fr 1fr;gap:0.5rem}
+.modal-result{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.44rem;color:var(--gold-warm);margin-bottom:0.3rem}
+.modal-score{margin:1rem 1.4rem;background:var(--navy-light);border:1px solid var(--border-dim);padding:0.8rem;display:grid;grid-template-columns:1fr 1fr;gap:0.5rem}
 .ms-item{display:flex;flex-direction:column;gap:0.1rem}
-.ms-val{font-family:'DM Mono',monospace;font-size:0.9rem;color:var(--gold)}
-.ms-lbl{font-family:'DM Mono',monospace;font-size:0.45rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+.ms-val{font-family:var(--fs-mono);font-size:1rem;color:var(--gold)}
+.ms-lbl{font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted)}
 .modal-name{padding:0 1.4rem;display:flex;flex-direction:column;gap:0.4rem}
-.modal-name label{font-family:'DM Mono',monospace;font-size:0.52rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
-.name-input{background:var(--navy);border:1px solid var(--border);border-radius:3px;padding:0.6rem 0.8rem;font-family:'DM Mono',monospace;font-size:0.8rem;color:var(--body);outline:none;width:100%}
+.modal-name label{font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted)}
+.name-input{background:var(--navy);border:1px solid var(--border);padding:0.6rem 0.8rem;font-family:var(--fs-mono);font-size:0.896rem;color:var(--body);outline:none;width:100%}
 .name-input:focus{border-color:var(--gold-dim)}
 .modal-acts{display:flex;gap:0.5rem;padding:1rem 1.4rem 1.4rem}
 .modal-acts .btn{flex:1}
@@ -211,20 +171,19 @@ nav{position:sticky;top:0;z-index:100;width:100%;display:flex;align-items:center
 <meta name="twitter:title" content="MathsWins">
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 </head>
-<body>
+<body class="fs fs-page fs-game">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
-<nav>
-  <a class="nav-logo" href="/">MathsWins</a>
-  <a class="nav-back" href="../../">← Back</a>
-</nav>
-<div class="page">
-  <div class="game-header">
-    <p class="game-kicker">Recursive Logic · Optimisation</p>
-    <h1 class="game-title">Towers of <strong style="color:var(--teal)">Hanoi</strong></h1>
-    <p class="game-sub">Move all disks to peg C. Optimal score requires the minimum possible moves: 2ⁿ − 1.</p>
-  </div>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-lime" data-sign="+">
+<p class="fs-crumbs"><a href="/#games">Games</a><span aria-hidden="true">/</span><span>Towers of Hanoi</span></p>
+<h1>Towers of Hanoi</h1>
+<p>Move all disks to peg C. Optimal score requires the minimum possible moves: 2ⁿ − 1.</p>
+</div>
 
-  <div class="status-bar">
+<div class="page">
+    <div class="status-bar">
     <div class="si"><span class="si-val" id="sv-moves">0</span><span class="si-lbl">Moves</span></div>
     <div class="si"><span class="si-val" id="sv-optimal">—</span><span class="si-lbl">Optimal</span></div>
     <div class="si"><span class="si-val" id="sv-eff">—</span><span class="si-lbl">Efficiency</span></div>
@@ -233,11 +192,11 @@ nav{position:sticky;top:0;z-index:100;width:100%;display:flex;align-items:center
 
   <!-- Difficulty selector -->
   <div class="diff-selector" id="diff-selector">
-    <div class="diff-btn active" onclick="setDiscs(3)" data-n="3">3 Discs<br><span style="font-size:0.45rem;color:var(--muted)">7 moves</span></div>
-    <div class="diff-btn" onclick="setDiscs(4)" data-n="4">4 Discs<br><span style="font-size:0.45rem;color:var(--muted)">15 moves</span></div>
-    <div class="diff-btn" onclick="setDiscs(5)" data-n="5">5 Discs<br><span style="font-size:0.45rem;color:var(--muted)">31 moves</span></div>
-    <div class="diff-btn" onclick="setDiscs(6)" data-n="6">6 Discs<br><span style="font-size:0.45rem;color:var(--muted)">63 moves</span></div>
-    <div class="diff-btn" onclick="setDiscs(7)" data-n="7">7 Discs<br><span style="font-size:0.45rem;color:var(--muted)">127 moves</span></div>
+    <div class="diff-btn active" onclick="setDiscs(3)" data-n="3">3 Discs<br><span style="font-size:0.875rem;color:var(--muted)">7 moves</span></div>
+    <div class="diff-btn" onclick="setDiscs(4)" data-n="4">4 Discs<br><span style="font-size:0.875rem;color:var(--muted)">15 moves</span></div>
+    <div class="diff-btn" onclick="setDiscs(5)" data-n="5">5 Discs<br><span style="font-size:0.875rem;color:var(--muted)">31 moves</span></div>
+    <div class="diff-btn" onclick="setDiscs(6)" data-n="6">6 Discs<br><span style="font-size:0.875rem;color:var(--muted)">63 moves</span></div>
+    <div class="diff-btn" onclick="setDiscs(7)" data-n="7">7 Discs<br><span style="font-size:0.875rem;color:var(--muted)">127 moves</span></div>
   </div>
 
   <div class="tower-arena" id="arena">
@@ -463,11 +422,16 @@ function submitToLB(){
 renderTowers();
 renderLB('');
 </script>
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

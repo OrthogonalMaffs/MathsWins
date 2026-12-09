@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/content.css">
 <!-- gen:analytics -->
 <script>
 /* Analytics: nothing is requested from Google until the visitor accepts.
@@ -83,161 +84,139 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#050709;--surface:#0c0f16;--surface2:#111620;--border:#1a2030;--border2:#242e40;
-  --accent:#f97316;--accent-dim:rgba(249,115,22,.08);--accent-glow:rgba(249,115,22,.15);
-  --green:#1a8a5c;--green-bright:#2dd4a0;--red:#c0392b;--red-bright:#ef5350;
-  --blue:#2c6fbb;--cyan:#06b6d4;--purple:#7c3aed;
-  --text:#d8dce4;--text-bright:#f0f2f6;--muted:#5a6478;
-}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
-.outer{max-width:800px;margin:0 auto;padding:0 1rem 2rem}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-
-/* BREADCRUMB */
-.bread{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--muted);padding:1rem 0 0;letter-spacing:.03em}
-.bread a{color:var(--muted)}.bread a:hover{color:var(--accent)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.bread{font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted);padding:1rem 0 0}
+.bread a{color:var(--muted)}
+.bread a:hover{color:var(--accent)}
 .bread span{color:var(--accent)}
-
-/* HERO */
-.hero{text-align:center;padding:2.5rem 0 1.5rem;border-bottom:1px solid var(--border)}
-.hero-ey{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;letter-spacing:.04em;color:var(--text-bright);line-height:1.1}
-.hero .tag{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--muted);margin-top:.5rem}
-
-/* STANDALONE NOTICE */
-.standalone-notice{background:var(--accent-dim);border:1px solid rgba(249,115,22,.25);border-radius:10px;padding:1rem 1.25rem;margin:1.2rem 0;text-align:center}
-.standalone-notice p{font-family:'Crimson Pro',serif;font-size:.95rem;color:var(--text);line-height:1.6}
+.standalone-notice{background:var(--accent-dim);border:1px solid var(--amber-dim);padding:1rem 1.25rem;margin:1.2rem 0;text-align:center}
+.standalone-notice p{font-family:var(--fs-body);font-size:1rem;color:var(--text);line-height:1.6}
 .standalone-notice strong{color:var(--accent)}
-
-/* FCA WARNING */
-.fca-warning{background:rgba(239,83,80,.06);border:1px solid rgba(239,83,80,.25);border-radius:10px;padding:1rem 1.25rem;margin:.8rem 0}
-.fca-warning p{font-family:'Crimson Pro',serif;font-size:.85rem;color:var(--red-bright);line-height:1.6;font-style:italic}
+.fca-warning{background:var(--red-dim);border:1px solid var(--red-dim);padding:1rem 1.25rem;margin:.8rem 0}
+.fca-warning p{font-family:var(--fs-body);font-size:0.952rem;color:var(--red-bright);line-height:1.6}
 .fca-warning strong{color:var(--red-bright)}
-
-/* STATS */
-.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:1.2rem 0}
-.sc{background:var(--surface);padding:.8rem .4rem;text-align:center}
-.sc .sn{font-family:'DM Mono',monospace;font-size:1.4rem;font-weight:500;color:var(--accent)}
-.sc .sl{font-size:.6rem;color:var(--muted);margin-top:.15rem;line-height:1.3}
-
-/* MODULE CARDS */
-.mod-section{margin:1.5rem 0}
-.mod-section>h2{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.04em;color:var(--text-bright);margin-bottom:.6rem}
-.mc{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.7rem .9rem;margin-bottom:.35rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:all .12s}
-.mc:hover{border-color:var(--accent);transform:translateX(3px)}
-.mc .mn{font-size:.85rem;font-weight:600}.mc .md{font-size:.68rem;color:var(--muted);margin-top:.15rem}.mc .mq{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--muted)}
-.mc.locked{opacity:.55;pointer-events:none;cursor:default}
-.mc.locked:hover{border-color:var(--border);transform:none}
-
-.screen{display:none}.screen.active{display:block}
-
-/* LESSON SCREEN */
 .les-top{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border);margin-bottom:.5rem}
-.les-title{font-size:.9rem;font-weight:600}.les-prog{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted)}
-.pbar{background:var(--border);border-radius:3px;height:4px;margin-bottom:.5rem;overflow:hidden}
-.pfill{height:100%;background:var(--accent);border-radius:3px;transition:width .3s}
+.les-title{font-size:1rem;font-weight:600}
+.les-prog{font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted)}
+.pbar{background:var(--border);height:4px;margin-bottom:.5rem;overflow:hidden}
+.pfill{height:100%;background:var(--accent);transition:width .3s}
 .hud{display:flex;gap:1rem;justify-content:center;padding:.3rem 0;margin-bottom:.4rem}
-.hud-b{text-align:center}.hud-b .hn{font-family:'DM Mono',monospace;font-size:.95rem;font-weight:500}.hud-b .hl{font-size:.5rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-
-/* TUTORIAL */
-.tut{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.2rem;margin-bottom:.5rem;line-height:1.75;font-size:.85rem}
-.tut h2{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--accent);letter-spacing:.04em;margin-bottom:.5rem}
-.tut h3{color:var(--accent);font-size:.88rem;margin-bottom:.3rem}
-.tut h4{color:var(--text-bright);font-size:.84rem;margin:.6rem 0 .2rem}
+.hud-b{text-align:center}
+.hud-b .hn{font-family:var(--fs-mono);font-size:1rem;font-weight:500}
+.hud-b .hl{font-size:0.875rem;color:var(--muted)}
+.tut{background:var(--surface);border:1px solid var(--border);padding:1.2rem;margin-bottom:.5rem;line-height:1.75;font-size:0.952rem}
+.tut h2{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.01rem;color:var(--accent);margin-bottom:.5rem}
+.tut h3{color:var(--accent);font-size:0.986rem;margin-bottom:.3rem}
+.tut h4{color:var(--text-bright);font-size:0.941rem;margin:.6rem 0 .2rem}
 .tut p{margin-bottom:.4rem}
-.tut .pt{padding:.5rem .8rem;margin:.5rem 0;border-radius:6px;border-left:3px solid var(--accent);background:rgba(249,115,22,.06)}
-.tut .dg{padding:.4rem .7rem;margin:.4rem 0;border-radius:6px;border-left:3px solid var(--red-bright);background:rgba(239,83,80,.06);color:var(--red-bright)}
-.tut .mb{font-family:'DM Mono',monospace;background:var(--bg);border-radius:6px;padding:.6rem;margin:.5rem 0;font-size:.78rem;line-height:1.8}
-.tut .mb .pos{color:var(--green-bright)}.tut .mb .neg{color:var(--red-bright)}
-.tut .pln{font-family:'Crimson Pro',serif;font-size:.9rem;color:var(--accent);font-style:italic;margin:.4rem 0;line-height:1.7}
-.tut .gd{padding:.5rem .8rem;margin:.5rem 0;border-radius:6px;border-left:3px solid var(--green-bright);background:rgba(45,212,160,.06)}
-
-/* SCENARIO Q&A */
-.scenario-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:.5rem}
-.scenario-card .sq{font-family:'Crimson Pro',serif;font-size:.95rem;color:var(--text);line-height:1.7;margin-bottom:.8rem}
+.tut .pt{padding:.5rem .8rem;margin:.5rem 0;border-left:3px solid var(--accent);background:var(--amber-dim)}
+.tut .dg{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--red-bright);background:var(--red-dim);color:var(--red-bright)}
+.tut .mb{font-family:var(--fs-mono);background:var(--bg);padding:.6rem;margin:.5rem 0;font-size:0.875rem;line-height:1.8}
+.tut .mb .pos{color:var(--green-bright)}
+.tut .mb .neg{color:var(--red-bright)}
+.tut .pln{font-family:var(--fs-body);font-size:1rem;color:var(--accent);margin:.4rem 0;line-height:1.7}
+.tut .gd{padding:.5rem .8rem;margin:.5rem 0;border-left:3px solid var(--green-bright);background:var(--green-dim)}
+.scenario-card{background:var(--surface);border:1px solid var(--border);padding:1.1rem;margin-bottom:.5rem}
+.scenario-card .sq{font-family:var(--fs-body);font-size:1rem;color:var(--text);line-height:1.7;margin-bottom:.8rem}
 .scenario-card .sq strong{color:var(--text-bright)}
 .ans-row{display:flex;gap:.5rem;align-items:center;margin-bottom:.5rem}
-.ans-row input[type="text"]{flex:1;padding:.4rem .6rem;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:6px;font-family:'DM Mono',monospace;font-size:.85rem}
-.ans-row button{padding:.4rem 1rem;border:none;border-radius:6px;background:var(--accent);color:#000;font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;transition:opacity .15s}
+.ans-row input[type="text"]{flex:1;padding:.4rem .6rem;background:var(--surface2);color:var(--text);border:1px solid var(--border);font-family:var(--fs-mono);font-size:0.952rem}
+.ans-row button{padding:.4rem 1rem;border:none;background:var(--accent);color:#fff;font-family:var(--fs-body);font-size:0.896rem;font-weight:600;cursor:pointer;transition:opacity .15s}
 .ans-row button:hover{opacity:.85}
-.ans-feedback{display:none;padding:.6rem .8rem;border-radius:6px;margin-top:.4rem;font-size:.82rem;line-height:1.6}
+.ans-feedback{display:none;padding:.6rem .8rem;margin-top:.4rem;font-size:0.918rem;line-height:1.6}
 .ans-feedback.show{display:block;animation:su .25s ease-out}
-.ans-feedback.correct{background:rgba(45,212,160,.08);border-left:3px solid var(--green-bright)}
-.ans-feedback.incorrect{background:rgba(239,83,80,.06);border-left:3px solid var(--red-bright)}
-.ans-feedback .exp{font-family:'Crimson Pro',serif;font-style:italic;color:var(--muted);font-size:.85rem;margin-top:.3rem}
+.ans-feedback.correct{background:var(--green-dim);border-left:3px solid var(--green-bright)}
+.ans-feedback.incorrect{background:var(--red-dim);border-left:3px solid var(--red-bright)}
+.ans-feedback .exp{font-family:var(--fs-body);color:var(--muted);font-size:0.952rem;margin-top:.3rem}
 @keyframes su{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-
-.vrd{padding:.35rem;border-radius:6px;text-align:center;font-weight:600;font-size:.8rem;margin:.3rem 0}
-.vrd.ok{background:rgba(249,115,22,.08);color:var(--accent)}
-.nb{display:inline-block;margin-top:.3rem;padding:.3rem .9rem;border:none;border-radius:6px;background:var(--accent);color:#000;font-family:'Outfit',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer}
-.bb{display:inline-block;margin:.5rem 0;padding:.35rem 1rem;border:none;border-radius:6px;background:var(--border);color:var(--text);font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer}
-
-/* CTA */
-.cta-row{display:flex;gap:.5rem;justify-content:center;margin:1.2rem 0;flex-wrap:wrap}
-.cta{padding:.55rem 1.3rem;border-radius:8px;font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;border:2px solid var(--border);transition:all .15s}
-.cta-p{background:var(--accent);color:#000;border-color:var(--accent)}
+.vrd{padding:.35rem;text-align:center;font-weight:600;font-size:0.896rem;margin:.3rem 0}
+.vrd.ok{background:var(--amber-dim);color:var(--accent)}
+.nb{display:inline-block;margin-top:.3rem;padding:.3rem .9rem;border:none;background:var(--accent);color:#fff;font-family:var(--fs-body);font-size:0.875rem;font-weight:600;cursor:pointer}
+.cta-p{background:var(--accent);color:#fff;border-color:var(--accent)}
 .cta-g{background:transparent;color:var(--accent);border-color:var(--accent)}
-
-/* RESULTS */
 .res{text-align:center;padding:2rem 0}
-.res h2{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--text-bright)}
-.res .big{font-family:'DM Mono',monospace;font-size:2.8rem;color:var(--accent);margin:.4rem 0}
-.res .det{color:var(--muted);line-height:1.8;font-size:.8rem;margin-bottom:.8rem}
-
-/* FOOTER DISC */
-.disc{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:1rem;margin:1.5rem 0}
-.disc h2{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--text-bright);margin-bottom:.4rem}
-.disc p{font-family:'Crimson Pro',serif;font-size:.85rem;color:var(--muted);line-height:1.6;font-style:italic;margin-bottom:.3rem}
+.res h2{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.15rem;color:var(--text-bright)}
+.res .big{font-family:var(--fs-mono);font-size:2.8rem;color:var(--accent);margin:.4rem 0}
+.res .det{color:var(--muted);line-height:1.8;font-size:0.896rem;margin-bottom:.8rem}
+.disc{background:var(--surface);border:1px solid var(--border2);padding:1rem;margin:1.5rem 0}
+.disc h2{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.72rem;color:var(--text-bright);margin-bottom:.4rem}
+.disc p{font-family:var(--fs-body);font-size:0.952rem;color:var(--muted);line-height:1.6;margin-bottom:.3rem}
 .disc a{color:var(--accent)}
-
-/* RELATED */
-.related-courses{margin-top:2rem;padding:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:10px}
-.related-courses h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);margin-bottom:1rem;letter-spacing:.05em}
-
-/* TIER HEADERS */
-.tier-hdr{display:flex;align-items:center;gap:.5rem;margin:1.2rem 0 .3rem}
-.tb{font-family:'DM Mono',monospace;font-size:.6rem;padding:2px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.06em}
-.tb-free{background:rgba(45,212,160,.12);color:var(--green-bright)}
+.tb-free{background:var(--green-dim);color:var(--green-bright)}
 .tb-b{background:rgba(44,111,187,.12);color:var(--blue)}
-.tb-a{background:rgba(249,115,22,.12);color:var(--accent)}
-.tb-m{background:rgba(124,58,237,.12);color:var(--purple)}
-.tp{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--muted)}
-
-/* TOOL CONTAINER */
-.tool-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin:1.5rem 0}
-.tool-box h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--accent);margin-bottom:.5rem}
-.tool-box p{font-family:'Crimson Pro',serif;font-size:.9rem;color:var(--text);margin-bottom:1rem;line-height:1.6}
+.tb-a{background:var(--amber-dim);color:var(--accent)}
+.tb-m{background:var(--purple-dim);color:var(--purple)}
+.tool-box{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin:1.5rem 0}
+.tool-box h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.936rem;color:var(--accent);margin-bottom:.5rem}
+.tool-box p{font-family:var(--fs-body);font-size:1rem;color:var(--text);margin-bottom:1rem;line-height:1.6}
 .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
-.tool-input label{font-family:'Outfit',sans-serif;font-size:.75rem;color:var(--muted);text-transform:uppercase;display:block;margin-top:.5rem}
-.tool-input input,.tool-input select{width:100%;padding:.4rem;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:4px;font-family:'DM Mono',monospace;font-size:.85rem;margin:.3rem 0}
-.tool-output{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1.25rem}
-.tool-output .to-line{font-family:'DM Mono',monospace;font-size:.85rem;color:var(--text);line-height:2;margin-bottom:.3rem}
-.tool-output .to-head{font-family:'Outfit',sans-serif;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.5rem}
-
-@media(max-width:600px){
-  .stats-bar{grid-template-columns:repeat(2,1fr)}
-  .hero h1{font-size:2.2rem}
-  .tool-grid{grid-template-columns:1fr}
-}
+.tool-input label{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted);display:block;margin-top:.5rem}
+.tool-input input,.tool-input select{width:100%;padding:.4rem;background:var(--surface2);color:var(--text);border:1px solid var(--border);font-family:var(--fs-mono);font-size:0.952rem;margin:.3rem 0}
+.tool-output{background:var(--surface2);border:1px solid var(--border);padding:1.25rem}
+.tool-output .to-line{font-family:var(--fs-mono);font-size:0.952rem;color:var(--text);line-height:2;margin-bottom:.3rem}
+.tool-output .to-head{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted);margin-bottom:.5rem}
+@media(max-width:600px){.tool-grid{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
+<body class="fs fs-page fs-course">
+<a class="fs-skip" href="#main">Skip to content</a>
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-orange" data-sign="×">
+<p class="fs-crumbs"><a href="/academy/">Academy</a><span aria-hidden="true">/</span><span>Crypto Trading Maths</span></p>
+<h1>Crypto Trading Maths</h1>
+<p>The mathematics behind every crypto trade. Not signals &mdash; arithmetic.</p>
+<p class="fs-start"><button type="button" class="fs-btn" onclick="loadMod('c1')">Start module 1 for free</button></p>
+</div>
 <div class="outer">
 
 <!-- ═══════════════════════════════════
      LANDING PAGE
      ═══════════════════════════════════ -->
 <div id="landing" class="screen active">
+<section class="fs-buy" aria-labelledby="buy-h">
+<h2 id="buy-h">Choose your access</h2>
+<div id="mw-buy-section">
+<div class="fs-tiers">
+<div class="fs-tier t-paper" data-tier="basic"><span class="fs-tier-name">Basic</span><span class="fs-tier-price" data-price="crypto-trading.basic"></span><span class="fs-tier-range" data-tier-range="crypto-trading.basic"></span><a class="fs-btn" href="https://buy.stripe.com/fZu28kgHHaFV5sLdDbcwg0E" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="fs-tier t-lime" data-tier="advanced"><span class="fs-tier-name">Advanced</span><span class="fs-tier-price" data-price="crypto-trading.advanced"></span><span class="fs-tier-range" data-tier-range="crypto-trading.advanced"></span><a class="fs-btn" href="https://buy.stripe.com/8x228kdvvaFVg7pbv3cwg0G" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="fs-tier t-orange" data-tier="master"><span class="fs-tier-name">Master</span><span class="fs-tier-price" data-price="crypto-trading.master"></span><span class="fs-tier-range" data-tier-range="crypto-trading.master"></span><a class="fs-btn" href="https://buy.stripe.com/5kQ5kwcrrcO38EXdDbcwg0F" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+<p>One payment, no subscription. A higher tier includes every module of the tiers below it.</p>
+</div>
+<p>Want every course? <a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" rel="noopener">MathsWins Premium</a> opens all of them.</p>
+</section>
+
+<h2 class="fs-band">Basic<span data-price="crypto-trading.basic"></span><span data-tier-range="crypto-trading.basic"></span></h2>
+<div class="fs-lessons">
+<div class="mc" data-module="1" onclick="loadMod('c1')"><span class="mc-n" aria-hidden="true">1</span><span class="mn">The Crypto Landscape</span><span class="md">Chains, tokens, stablecoins, liquidity pools, gas, slippage, MEV &mdash; the complete vocabulary</span><span class="mq">15 Scenarios + Tool</span></div>
+<div class="mc locked" data-module="2" onclick="loadMod('c2')"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Volatility Mathematics</span><span class="md">Log returns, annualised vol, fat tails, position sizing, variance drag</span><span class="mq">12 Scenarios + Tool</span></div>
+<div class="mc locked" data-module="3" onclick="loadMod('c3')"><span class="mc-n" aria-hidden="true">3</span><span class="mn">Leverage &amp; Liquidation</span><span class="md">Liquidation prices, probability of ruin, funding costs, cross vs isolated margin</span><span class="mq">12 Scenarios + Tool</span></div>
+<div class="mc locked" data-module="4" onclick="loadMod('c4')"><span class="mc-n" aria-hidden="true">4</span><span class="mn">AMM &amp; Impermanent Loss</span><span class="md">Constant product formula, IL derivation, concentrated liquidity, fee break-even</span><span class="mq">12 Scenarios + Tool</span></div>
+</div>
+
+<h2 class="fs-band">Advanced<span data-price="crypto-trading.advanced"></span><span data-tier-range="crypto-trading.advanced"></span></h2>
+<div class="fs-lessons t-lime">
+<div class="mc locked" data-module="5" onclick="loadMod('c5')"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Funding Rates &amp; Perpetual Swaps</span><span class="md">Funding mechanics, annualised cost, carry trade arbitrage, sentiment signals</span><span class="mq">12 Scenarios + Tool</span></div>
+<div class="mc locked" data-module="6" onclick="loadMod('c6')"><span class="mc-n" aria-hidden="true">6</span><span class="mn">Token Supply &amp; On-Chain Analytics</span><span class="md">FDV, unlock schedules, inflation, Metcalfe&rsquo;s Law, MVRV, overfitting</span><span class="mq">12 Scenarios + Tool</span></div>
+<div class="mc locked" data-module="7" onclick="loadMod('c7')"><span class="mc-n" aria-hidden="true">7</span><span class="mn">Predatory Market Mechanics</span><span class="md">Stop hunting, liquidation cascades, rug pulls, oracle attacks, sandwich MEV</span><span class="mq">12 Scenarios + Tool</span></div>
+</div>
+
+<h2 class="fs-band">Master<span data-price="crypto-trading.master"></span><span data-tier-range="crypto-trading.master"></span></h2>
+<div class="fs-lessons t-orange">
+<div class="mc locked" data-module="8" onclick="loadMod('c8')"><span class="mc-n" aria-hidden="true">8</span><span class="mn">Correlation &amp; Portfolio Mathematics</span><span class="md">Crypto correlations, portfolio variance, beta, effective diversification, rebalancing</span><span class="mq">12 Scenarios + Tool</span></div>
+<div class="mc locked" data-module="9" onclick="loadMod('c9')"><span class="mc-n" aria-hidden="true">9</span><span class="mn">Stablecoin &amp; Yield Mathematics</span><span class="md">APY vs APR, token-denominated vs USD yield, real yield, auto-compounding</span><span class="mq">12 Scenarios + Tool</span></div>
+<div class="mc locked" data-module="10" onclick="loadMod('c10')"><span class="mc-n" aria-hidden="true">10</span><span class="mn">Risk Management for Fat-Tailed Markets</span><span class="md">Power law VaR, CVaR, Kelly criterion, stress testing, position sizing, exit strategies</span><span class="mq">15 Scenarios + Tool</span></div>
+</div>
+<div class="fs-text">
+
 
 <div class="bread"><a href="/">MathsWins</a> / <a href="/academy/">Academy</a> / <span>Crypto Trading Maths</span></div>
 
-<div class="hero">
-<div class="hero-ey">MathsWins Academy &middot; Standalone Course</div>
-<h1>CRYPTO TRADING MATHS</h1>
-<div class="tag">The mathematics behind every crypto trade. Not signals &mdash; arithmetic.</div>
-</div>
+
 
 <div class="fca-warning">
 <p><strong>Important:</strong> Cryptocurrency trading involves significant risk of loss. Never invest more than you can afford to lose.<br>
@@ -249,150 +228,24 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 Module 1 is free. <strong>Basic</strong>: <span data-tier-range="crypto-trading.basic"></span> (<span data-price="crypto-trading.basic"></span>) &middot; <strong>Advanced</strong>: <span data-tier-range="crypto-trading.advanced"></span> (<span data-price="crypto-trading.advanced"></span>) &middot; <strong>Master</strong>: <span data-tier-range="crypto-trading.master"></span> (<span data-price="crypto-trading.master"></span>).</p>
 </div>
 
-<div class="stats-bar">
-<div class="sc"><div class="sn">10</div><div class="sl">Modules<br>3 tiers + free intro</div></div>
-<div class="sc"><div class="sn">129</div><div class="sl">Practice<br>Scenarios</div></div>
-<div class="sc"><div class="sn">10</div><div class="sl">Interactive<br>Tools</div></div>
-<div class="sc"><div class="sn">$2T+</div><div class="sl">Market<br>Do the maths</div></div>
-</div>
 
-<div class="mod-section">
-<h2>CURRICULUM &mdash; 10 MODULES</h2>
-
-<!-- FREE -->
-<div class="tier-hdr"><span class="tb tb-free">Free</span><span class="tp">Module 1</span></div>
-<div class="mc" data-module="1" onclick="loadMod('c1')">
-  <div><div class="mn">1. The Crypto Landscape</div><div class="md">Chains, tokens, stablecoins, liquidity pools, gas, slippage, MEV &mdash; the complete vocabulary</div></div>
-  <div class="mq">Free &middot; 15 Scenarios + Tool</div>
-</div>
-
-<!-- BASIC -->
-<div class="tier-hdr"><span class="tb tb-b">Basic</span><span class="tp"><span data-price="crypto-trading.basic"></span> &middot; <span data-tier-range="crypto-trading.basic"></span></span></div>
-<div class="mc locked" data-module="2" onclick="loadMod('c2')">
-  <div><div class="mn">2. Volatility Mathematics</div><div class="md">Log returns, annualised vol, fat tails, position sizing, variance drag</div></div>
-  <div class="mq">12 Scenarios + Tool</div>
-</div>
-<div class="mc locked" data-module="3" onclick="loadMod('c3')">
-  <div><div class="mn">3. Leverage &amp; Liquidation</div><div class="md">Liquidation prices, probability of ruin, funding costs, cross vs isolated margin</div></div>
-  <div class="mq">12 Scenarios + Tool</div>
-</div>
-<div class="mc locked" data-module="4" onclick="loadMod('c4')">
-  <div><div class="mn">4. AMM &amp; Impermanent Loss</div><div class="md">Constant product formula, IL derivation, concentrated liquidity, fee break-even</div></div>
-  <div class="mq">12 Scenarios + Tool</div>
-</div>
-
-<!-- ADVANCED -->
-<div class="tier-hdr"><span class="tb tb-a">Advanced</span><span class="tp"><span data-price="crypto-trading.advanced"></span> &middot; <span data-tier-range="crypto-trading.advanced"></span></span></div>
-<div class="mc locked" data-module="5" onclick="loadMod('c5')">
-  <div><div class="mn">5. Funding Rates &amp; Perpetual Swaps</div><div class="md">Funding mechanics, annualised cost, carry trade arbitrage, sentiment signals</div></div>
-  <div class="mq">12 Scenarios + Tool</div>
-</div>
-<div class="mc locked" data-module="6" onclick="loadMod('c6')">
-  <div><div class="mn">6. Token Supply &amp; On-Chain Analytics</div><div class="md">FDV, unlock schedules, inflation, Metcalfe&rsquo;s Law, MVRV, overfitting</div></div>
-  <div class="mq">12 Scenarios + Tool</div>
-</div>
-<div class="mc locked" data-module="7" onclick="loadMod('c7')">
-  <div><div class="mn">7. Predatory Market Mechanics</div><div class="md">Stop hunting, liquidation cascades, rug pulls, oracle attacks, sandwich MEV</div></div>
-  <div class="mq">12 Scenarios + Tool</div>
-</div>
-
-<!-- MASTER -->
-<div class="tier-hdr"><span class="tb tb-m">Master</span><span class="tp"><span data-price="crypto-trading.master"></span> &middot; <span data-tier-range="crypto-trading.master"></span></span></div>
-<div class="mc locked" data-module="8" onclick="loadMod('c8')">
-  <div><div class="mn">8. Correlation &amp; Portfolio Mathematics</div><div class="md">Crypto correlations, portfolio variance, beta, effective diversification, rebalancing</div></div>
-  <div class="mq">12 Scenarios + Tool</div>
-</div>
-<div class="mc locked" data-module="9" onclick="loadMod('c9')">
-  <div><div class="mn">9. Stablecoin &amp; Yield Mathematics</div><div class="md">APY vs APR, token-denominated vs USD yield, real yield, auto-compounding</div></div>
-  <div class="mq">12 Scenarios + Tool</div>
-</div>
-<div class="mc locked" data-module="10" onclick="loadMod('c10')">
-  <div><div class="mn">10. Risk Management for Fat-Tailed Markets</div><div class="md">Power law VaR, CVaR, Kelly criterion, stress testing, position sizing, exit strategies</div></div>
-  <div class="mq">15 Scenarios + Tool</div>
-</div>
-
-</div>
-
-<!-- PRICING / BUY SECTION -->
-<div id="mw-buy-section" style="margin:1.5rem 0;">
-<h4 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:1rem;text-align:center;">CHOOSE YOUR ACCESS</h4>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
-
-<div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem;text-align:center;" data-tier="basic">
-<div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);">BASIC</div>
-<div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:var(--accent);margin:.5rem 0;"><span data-price="crypto-trading.basic"></span></div>
-<div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;"><span data-tier-range="crypto-trading.basic"></span></div>
-<a href="https://buy.stripe.com/fZu28kgHHaFV5sLdDbcwg0E" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:var(--accent);color:var(--bg);font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Basic</a>
-</div>
-
-<div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem;text-align:center;" data-tier="advanced">
-<div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);">ADVANCED</div>
-<div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:var(--accent);margin:.5rem 0;"><span data-price="crypto-trading.advanced"></span></div>
-<div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;"><span data-tier-range="crypto-trading.advanced"></span></div>
-<a href="https://buy.stripe.com/8x228kdvvaFVg7pbv3cwg0G" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:var(--accent);color:var(--bg);font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Advanced</a>
-</div>
-
-<div style="background:var(--surface);border:2px solid var(--accent);border-radius:8px;padding:1.25rem;text-align:center;position:relative;" data-tier="master">
-<div style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--bg);font-family:'DM Mono',monospace;font-size:.55rem;padding:1px 10px;border-radius:3px;letter-spacing:.06em;">BEST VALUE</div>
-<div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);">MASTER</div>
-<div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:var(--accent);margin:.5rem 0;"><span data-price="crypto-trading.master"></span></div>
-<div style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;"><span data-tier-range="crypto-trading.master"></span></div>
-<a href="https://buy.stripe.com/5kQ5kwcrrcO38EXdDbcwg0F" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:var(--accent);color:var(--bg);font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Master</a>
-</div>
-
-</div>
-</div>
-
-<div style="text-align:center;margin:1rem 0;padding:.75rem;border:1px solid #161c28;border-radius:6px;background:#0a0d14;">
-<span style="font-family:'Outfit',sans-serif;font-size:.8rem;color:#4a5568;">Want everything? </span>
-<a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.8rem;color:#d4a847;text-decoration:none;">MathsWins Premium includes this course &rarr;</a>
-</div>
-
-<div class="cta-row">
-<button class="cta cta-p" onclick="loadMod('c1')">Start Module 1 &mdash; Free</button>
-</div>
-
-<div style="max-width:700px;margin:2rem auto;padding:1.5rem;border-top:1px solid #161c28">
-<div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#4a5568;letter-spacing:.05em;margin-bottom:1rem">YOU MIGHT ALSO LIKE</div>
-<div style="display:flex;gap:1rem;flex-wrap:wrap">
-<a href="/academy/options/" style="flex:1;min-width:200px;padding:1rem;background:#0a0d14;border:1px solid #161c28;border-radius:8px;text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='#d4a847'" onmouseout="this.style.borderColor='#161c28'">
-<div style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;color:#e8ecf4;margin-bottom:.3rem">Options Maths</div>
-<div style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.8rem;color:#4a5568">Volatility modelling applies to both</div>
-</a>
-<a href="/academy/trading/" style="flex:1;min-width:200px;padding:1rem;background:#0a0d14;border:1px solid #161c28;border-radius:8px;text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='#d4a847'" onmouseout="this.style.borderColor='#161c28'">
-<div style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;color:#e8ecf4;margin-bottom:.3rem">Trading Maths</div>
-<div style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.8rem;color:#4a5568">Traditional risk foundations</div>
-</a>
-</div>
-</div>
-
-<section class="related-courses">
-<h3>EXPLORE THE ACADEMY</h3>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem">
-<a href="/academy/" style="display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;text-decoration:none">
-<span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--accent);display:block;margin-bottom:.25rem">ACADEMY HUB</span>
-<span style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.9rem;color:var(--text);line-height:1.4">Browse all MathsWins courses.</span>
-</a>
-<a href="/academy/options/" style="display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid #06b6d4;border-radius:6px;text-decoration:none">
-<span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#06b6d4;display:block;margin-bottom:.25rem">OPTIONS MATHS</span>
-<span style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.9rem;color:var(--text);line-height:1.4">The mathematics behind every options trade.</span>
-</a>
-<a href="/" style="display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid #d4a847;border-radius:6px;text-decoration:none">
-<span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#d4a847;display:block;margin-bottom:.25rem">HOME</span>
-<span style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.9rem;color:var(--text);line-height:1.4">Back to MathsWins.</span>
-</a>
-</div>
-</section>
 
 <div class="disc">
-<h2>IMPORTANT DISCLAIMER</h2>
+<h2>Important disclaimer</h2>
 <p>Cryptocurrency trading involves significant risk of loss. Never invest more than you can afford to lose.</p>
-<p><strong style="color:var(--red-bright);">FCA risk warning:</strong> The value of cryptoassets can go down as well as up, and you could lose all the money you invest.</p>
+<p><strong style="color:var(--red-bright)">FCA risk warning:</strong> The value of cryptoassets can go down as well as up, and you could lose all the money you invest.</p>
 <p><a href="https://www.moneyhelper.org.uk" target="_blank" rel="noopener">MoneyHelper</a> (free, government-backed) &middot; <a href="https://register.fca.org.uk" target="_blank" rel="noopener">FCA Register</a></p>
-<p style="margin-top:.3rem"><a href="/terms/" style="color:var(--muted);font-size:.8rem">Terms &amp; Conditions</a> &middot; <a href="/privacy/" style="color:var(--muted);font-size:.8rem">Privacy</a></p>
-<p style="margin-top:.5rem;font-size:.75rem;color:var(--muted);font-style:normal;">This site uses Google Analytics 4. Analytics cookies are set only if you accept them on the cookie banner. Details are in the <a href="/privacy/" style="color:var(--muted)">Privacy Notice</a>.</p>
+<p style="margin-top:.3rem"><a href="/terms/" style="color:var(--muted);font-size:0.896rem">Terms &amp; Conditions</a> &middot; <a href="/privacy/" style="color:var(--muted);font-size:0.896rem">Privacy</a></p>
+<p style="margin-top:.5rem;font-size:0.875rem;color:var(--muted);font-style:normal">This site uses Google Analytics 4. Analytics cookies are set only if you accept them on the cookie banner. Details are in the <a href="/privacy/" style="color:var(--muted)">Privacy Notice</a>.</p>
 </div>
 
+</div>
+<h2 class="fs-band">More in the Academy</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/"><span class="fs-tile-title">Academy Hub</span><span class="fs-tile-desc">Browse all MathsWins courses.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/academy/options/"><span class="fs-tile-title">Options Maths</span><span class="fs-tile-desc">The mathematics behind every options trade.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/"><span class="fs-tile-title">Home</span><span class="fs-tile-desc">Back to MathsWins.</span><span class="fs-tile-foot">Open the course</span></a>
+</div>
 </div>
 
 <!-- ═══════════════════════════════════
@@ -428,8 +281,6 @@ Module 1 is free. <strong>Basic</strong>: <span data-tier-range="crypto-trading.
 <script src="modules/crypto-m9-yield.js"></script>
 <script src="modules/crypto-m10-risk.js"></script>
 
-<script src="/assets/pricing.js"></script>
-<script src="/auth/mw-auth.js"></script>
 <script>
 
 // ════════════════════════════════════════
@@ -866,7 +717,7 @@ TOOLS.c7 = {
       var maxExtract=liq/2;
       var breakeven=tax>0?(1/(1-tax/100)-1)*100:0;
       var riskLevel=score>=60?'EXTREME':score>=40?'HIGH':score>=20?'MODERATE':'LOW';
-      var riskColor=score>=60?'var(--red-bright)':score>=40?'#f97316':score>=20?'#eab308':'var(--green-bright)';
+      var riskColor=score>=60?'var(--red-bright)':score>=40?'var(--amber)':score>=20?'#eab308':'var(--green-bright)';
       var rec=score>=60?'AVOID - Mathematical scam indicators':score>=40?'HIGH RISK - Multiple red flags':score>=20?'MODERATE RISK - Proceed with extreme caution':'LOWER RISK - Standard due diligence applies';
       var o='';
       o+='<div class="to-line" style="color:'+riskColor+';font-size:1.3rem;font-weight:700;">Risk Score: '+score+'/100 ('+riskLevel+')</div>';
@@ -1105,12 +956,12 @@ function loadMod(modKey) {
 // ════════════════════════════════════════
 function renderScenarios() {
   var area = document.getElementById('scenarioArea');
-  var html = '<h3 style="font-family:\'Bebas Neue\',sans-serif;font-size:1.3rem;color:var(--accent);margin:1.5rem 0 .8rem;letter-spacing:.04em;">PRACTICE SCENARIOS</h3>';
+  var html = '<h3 style="font-family:var(--fs-display);font-weight:800;font-size:1.3rem;color:var(--accent);margin:1.5rem 0 .8rem;">PRACTICE SCENARIOS</h3>';
 
   curScenarios.forEach(function(s, i) {
     var diff = s.difficulty || s.type || 'scenario';
     html += '<div class="scenario-card" id="sc-' + i + '">';
-    html += '<div style="font-family:\'DM Mono\',monospace;font-size:.6rem;color:var(--muted);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.06em;">' + diff + ' \u00b7 Question ' + (i+1) + ' of ' + curScenarios.length + '</div>';
+    html += '<div style="font-family:var(--fs-mono);font-size:.6rem;color:var(--muted);margin-bottom:.4rem;">' + diff + ' \u00b7 Question ' + (i+1) + ' of ' + curScenarios.length + '</div>';
     html += '<div class="sq">' + s.question + '</div>';
     html += '<div class="ans-row">';
     html += '<input type="text" id="ans-' + i + '" placeholder="Your answer..." onkeydown="if(event.key===\'Enter\')checkAns(' + i + ')">';
@@ -1194,17 +1045,22 @@ function showResults() {
   show('results');
 }
 </script>
+</main>
 <!-- gen:crypto-notice -->
-<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>Cryptoassets are not regulated in the UK. Capital at risk.</strong></aside>
+<aside class="mw-notice" role="note"><strong>Cryptoassets are not regulated in the UK. Capital at risk.</strong></aside>
 <!-- /gen:crypto-notice -->
 <!-- gen:nfa-notice -->
-<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
 <!-- /gen:nfa-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

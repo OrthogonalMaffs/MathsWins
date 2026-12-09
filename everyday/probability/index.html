@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/content.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Everyday Probability","description":"Conditional probability, Bayes theorem, Monty Hall, and base rate neglect.","provider":{"@type":"EducationalOrganization","name":"MathsWins","url":"https://mathswins.co.uk"},"educationalLevel":"Adult Education","isAccessibleForFree":true}</script>
 <!-- gen:analytics -->
 <script>
@@ -75,78 +76,132 @@ function mwTrack(eventName,params){
 if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
-<style>:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--sky:#0ea5e9;--sky-dim:rgba(14,165,233,0.1);--green-bright:#2dd4a0;--red-bright:#ef5350;--gold:#d4a847;--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568;--accent:var(--sky);--accent-dim:var(--sky-dim)}*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}.container{max-width:860px;margin:0 auto;padding:0 1.5rem}header{padding:2rem 0 1rem;border-bottom:1px solid var(--border)}.breadcrumb{font-size:.8rem;color:var(--muted);margin-bottom:1rem}.breadcrumb a{color:var(--muted);text-decoration:none}.breadcrumb a:hover{color:var(--accent)}.section-label{font-family:'Outfit',sans-serif;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.5rem}h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,3.5rem);color:var(--text-bright);letter-spacing:.03em;line-height:1.1;margin-bottom:.5rem}.subtitle{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.15rem;color:var(--accent);margin-bottom:1.5rem}.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:2rem}.stat-cell{background:var(--surface);padding:1rem;text-align:center}.stat-num{font-family:'DM Mono',monospace;font-weight:500;font-size:1.5rem;color:var(--accent);display:block}.stat-label{font-family:'Outfit',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:.25rem}.module-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2.5rem}.module-pill{font-family:'Outfit',sans-serif;font-weight:600;font-size:.8rem;padding:.5rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap}.module-pill:hover{border-color:var(--accent);color:var(--text)}.module-pill.active{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}.mc{display:none}.mc.active{display:block}.mh{margin-bottom:2rem}.mh h2{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:.5rem}.mh p{font-family:'Crimson Pro',serif;font-style:italic;color:var(--accent);font-size:1.05rem}.tut{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:2rem;margin-bottom:2rem}.tut h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:1rem}.tut p{margin-bottom:1rem;line-height:1.8}.tut p:last-child{margin-bottom:0}.pt{border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem 1.25rem;border-radius:0 6px 6px 0;margin:1.5rem 0}.dg{border-left:3px solid var(--red-bright);background:rgba(239,83,80,.08);padding:1rem 1.25rem;border-radius:0 6px 6px 0;margin:1.5rem 0}.gd{border-left:3px solid var(--green-bright);background:rgba(45,212,160,.08);padding:1rem 1.25rem;border-radius:0 6px 6px 0;margin:1.5rem 0}.mb{font-family:'DM Mono',monospace;font-size:.9rem;background:var(--bg);border:1px solid var(--border2);border-radius:6px;padding:1.25rem 1.5rem;margin:1.5rem 0;line-height:1.9;overflow-x:auto;color:var(--text-bright)}.mb .highlight{color:var(--accent);font-weight:500}.mb .result{color:var(--green-bright);font-weight:500}.mb .negative{color:var(--red-bright);font-weight:500}.pln{font-family:'Crimson Pro',serif;font-style:italic;color:var(--accent);background:rgba(14,165,233,.05);border-left:2px solid rgba(14,165,233,.3);padding:1rem 1.25rem;border-radius:0 6px 6px 0;margin:1.5rem 0;font-size:1.05rem;line-height:1.7}.cc{background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:2rem;margin:2rem 0}.cc h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:.5rem}.cs{font-family:'Crimson Pro',serif;font-style:italic;color:var(--muted);font-size:.95rem;margin-bottom:1.5rem}.ir{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}.ir label{font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;color:var(--text);white-space:nowrap;min-width:200px}.ci{font-family:'DM Mono',monospace;font-size:1.1rem;font-weight:500;color:var(--accent);background:var(--bg);border:1px solid var(--border2);border-radius:6px;padding:.6rem .8rem;width:100px;outline:none}.ci:focus{border-color:var(--accent)}.sl{flex:1;min-width:120px;-webkit-appearance:none;height:6px;background:var(--border2);border-radius:3px;outline:none}.sl::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--bg)}.sl::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--bg)}.cr{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-top:1.5rem}.crc{background:var(--surface);padding:1rem;text-align:center}.crn{font-family:'DM Mono',monospace;font-weight:500;font-size:1.2rem;display:block}.crl{font-family:'Outfit',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:.25rem}.disclaimer{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem;margin:3rem 0 2rem;font-size:.85rem;color:var(--muted);line-height:1.7}.disclaimer a{color:var(--accent);text-decoration:none}.related-courses{margin-top:3rem;padding:2rem;background:var(--surface);border:1px solid var(--border);border-radius:10px}.related-courses h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);letter-spacing:.05em;margin-bottom:1.5rem}.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}.rc{display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;text-decoration:none;transition:border-color .2s}.rc:hover{border-left-color:#2dd4bf}.rct{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--accent);display:block;margin-bottom:.25rem}.rch{font-family:'Crimson Pro',serif;font-style:italic;font-size:.85rem;color:var(--text);line-height:1.4}footer{text-align:center;padding:2rem 0;margin-top:2rem;border-top:1px solid var(--border);font-size:.75rem;color:var(--muted)}footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--accent)}.door-game{display:flex;gap:1rem;justify-content:center;margin:1.5rem 0;flex-wrap:wrap}.door{width:100px;height:140px;background:var(--surface2);border:2px solid var(--border2);border-radius:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all .3s;font-size:2rem}.door:hover{border-color:var(--accent)}.door.selected{border-color:var(--accent);background:var(--accent-dim)}.door.opened{border-color:var(--red-bright);background:rgba(239,83,80,.1)}.door.winner{border-color:var(--green-bright);background:rgba(45,212,160,.1)}.door-lbl{font-family:'Outfit',sans-serif;font-size:.7rem;color:var(--muted);margin-top:.5rem;text-transform:uppercase;letter-spacing:.05em}.gm{text-align:center;font-family:'Crimson Pro',serif;font-style:italic;color:var(--accent);margin:1rem 0;min-height:1.5em}.gb{font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;padding:.6rem 1.5rem;background:var(--accent-dim);border:1px solid var(--accent);border-radius:6px;color:var(--accent);cursor:pointer;margin:.25rem;display:inline-block}.gb:hover{background:var(--accent);color:var(--bg)}.gs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}.gsc{text-align:center;padding:.75rem;background:var(--bg);border-radius:6px}.gsn{font-family:'DM Mono',monospace;font-weight:500;font-size:1.2rem;display:block}.gsl{font-family:'Outfit',sans-serif;font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}</style>
+<style>
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);overflow:hidden;margin-bottom:2rem}
+.stat-cell{background:var(--surface);padding:1rem;text-align:center}
+.stat-num{font-family:var(--fs-mono);font-weight:500;font-size:1.5rem;color:var(--accent);display:block}
+.stat-label{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted);margin-top:.25rem}
+.mc{display:none}
+.mc.active{display:block}
+.mh{margin-bottom:2rem}
+.mh h2{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.3rem;color:var(--text-bright);margin-bottom:.5rem}
+.mh p{font-family:var(--fs-body);color:var(--accent);font-size:1.05rem}
+.pt{border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem 1.25rem;margin:1.5rem 0}
+.dg{border-left:3px solid var(--red-bright);background:var(--red-dim);padding:1rem 1.25rem;margin:1.5rem 0}
+.gd{border-left:3px solid var(--green-bright);background:var(--green-dim);padding:1rem 1.25rem;margin:1.5rem 0}
+.mb{font-family:var(--fs-mono);font-size:1rem;background:var(--bg);border:1px solid var(--border2);padding:1.25rem 1.5rem;margin:1.5rem 0;line-height:1.9;overflow-x:auto;color:var(--text-bright)}
+.mb .highlight{color:var(--accent);font-weight:500}
+.mb .result{color:var(--green-bright);font-weight:500}
+.mb .negative{color:var(--red-bright);font-weight:500}
+.pln{font-family:var(--fs-body);color:var(--accent);background:var(--sky-dim);border-left:2px solid var(--sky-dim);padding:1rem 1.25rem;margin:1.5rem 0;font-size:1.05rem;line-height:1.7}
+.cc{background:var(--surface2);border:1px solid var(--border2);padding:2rem;margin:2rem 0}
+.cc h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.936rem;color:var(--text-bright);margin-bottom:.5rem}
+.cs{font-family:var(--fs-body);color:var(--muted);font-size:1rem;margin-bottom:1.5rem}
+.ir{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.ir label{font-family:var(--fs-body);font-weight:600;font-size:0.952rem;color:var(--text);white-space:nowrap;min-width:200px}
+.ci{font-family:var(--fs-mono);font-size:1.1rem;font-weight:500;color:var(--accent);background:var(--bg);border:1px solid var(--border2);padding:.6rem .8rem;width:100px;outline:none}
+.ci:focus{border-color:var(--accent)}
+.sl{flex:1;min-width:120px;-webkit-appearance:none;height:6px;background:var(--border2);outline:none}
+.sl::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--bg)}
+.sl::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--bg)}
+.cr{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);overflow:hidden;margin-top:1.5rem}
+.crc{background:var(--surface);padding:1rem;text-align:center}
+.crn{font-family:var(--fs-mono);font-weight:500;font-size:1.2rem;display:block}
+.crl{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted);margin-top:.25rem}
+.disclaimer{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin:3rem 0 2rem;font-size:0.952rem;color:var(--muted);line-height:1.7}
+.disclaimer a{color:var(--accent);text-decoration:none}
+.related-courses{margin-top:3rem;padding:2rem;background:var(--surface);border:1px solid var(--border)}
+.related-courses h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.936rem;color:var(--text-bright);margin-bottom:1.5rem}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.rc{display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);text-decoration:none;transition:border-color .2s}
+.rc:hover{border-left-color:#2dd4bf}
+.rct{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.756rem;color:var(--accent);display:block;margin-bottom:.25rem}
+.rch{font-family:var(--fs-body);font-size:0.952rem;color:var(--text);line-height:1.4}
+.door-game{display:flex;gap:1rem;justify-content:center;margin:1.5rem 0;flex-wrap:wrap}
+.door{width:100px;height:140px;background:var(--surface2);border:2px solid var(--border2);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all .3s;font-size:2rem}
+.door:hover{border-color:var(--accent)}
+.door.selected{border-color:var(--accent);background:var(--accent-dim)}
+.door.opened{border-color:var(--red-bright);background:var(--red-dim)}
+.door.winner{border-color:var(--green-bright);background:var(--green-dim)}
+.door-lbl{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted);margin-top:.5rem}
+.gm{text-align:center;font-family:var(--fs-body);color:var(--accent);margin:1rem 0;min-height:1.5em}
+.gb{font-family:var(--fs-body);font-weight:600;font-size:0.952rem;padding:.6rem 1.5rem;background:var(--accent-dim);border:1px solid var(--accent);color:var(--accent);cursor:pointer;margin:.25rem;display:inline-block}
+.gb:hover{background:var(--accent);color:#fff}
+.gs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.gsc{text-align:center;padding:.75rem;background:var(--bg)}
+.gsn{font-family:var(--fs-mono);font-weight:500;font-size:1.2rem;display:block}
+.gsl{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted)}
+</style>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MathsWins">
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 </head>
-<body>
+<body class="fs fs-page fs-everyday">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-paper" data-sign="÷">
+<p class="fs-crumbs"><a href="/everyday/">Everyday Maths</a><span aria-hidden="true">/</span><span>Everyday probability</span></p>
+<h1>Everyday probability</h1>
+<p>Your brain is wired to get probability wrong. The maths shows you exactly where.</p>
+</div>
 <div class="container">
-<header>
-<div class="breadcrumb"><a href="/">MathsWins</a> → <a href="/everyday/">Everyday Maths</a> → Probability</div>
-<div class="section-label">Everyday Maths — Free</div>
-<h1>EVERYDAY PROBABILITY</h1>
-<p class="subtitle">Your brain is wired to get probability wrong. The maths shows you exactly where.</p>
 <div class="stats-bar"><div class="stat-cell"><span class="stat-num">~9%</span><span class="stat-label">Actual chance with "99% accurate" test</span></div><div class="stat-cell"><span class="stat-num">2/3</span><span class="stat-label">You should switch (Monty Hall)</span></div><div class="stat-cell"><span class="stat-num">23</span><span class="stat-label">People for 50% birthday match</span></div><div class="stat-cell"><span class="stat-num">£0</span><span class="stat-label">Cost — Always free</span></div></div>
-</header>
-
 <nav class="module-nav" id="moduleNav"><div class="module-pill active" data-module="1">1 · Base Rates</div><div class="module-pill" data-module="2">2 · Bayes' Theorem</div><div class="module-pill" data-module="3">3 · Monty Hall</div><div class="module-pill" data-module="4">4 · Birthday Problem</div></nav>
 
-<div class="mc active" id="module1"><div class="mh"><h2>MODULE 1: BASE RATE NEGLECT</h2><p>The most common probability error in medicine, law, and everyday life.</p></div>
-<div class="tut"><h3>THE MEDICAL TEST PROBLEM</h3><p>A disease affects 1 in 1,000 people. A test is 99% accurate. You test positive. What's the probability you actually have the disease?</p><p>Most people say 99%. The answer is approximately <strong>9%</strong>.</p><div class="dg"><strong>This isn't a trick.</strong> It's a genuine failure of human intuition. Almost everyone — including many doctors — gets this wrong.</div></div>
-<div class="tut"><h3>THE CALCULATION</h3><p>Imagine 100,000 people tested:</p>
+<div class="mc active" id="module1"><div class="mh"><h2>Module 1: Base rate neglect</h2><p>The most common probability error in medicine, law, and everyday life.</p></div>
+<div class="tut"><h3>The medical test problem</h3><p>A disease affects 1 in 1,000 people. A test is 99% accurate. You test positive. What's the probability you actually have the disease?</p><p>Most people say 99%. The answer is approximately <strong>9%</strong>.</p><div class="dg"><strong>This isn't a trick.</strong> It's a genuine failure of human intuition. Almost everyone — including many doctors — gets this wrong.</div></div>
+<div class="tut"><h3>The calculation</h3><p>Imagine 100,000 people tested:</p>
 <div class="mb"><span class="highlight">100,000 people</span><br>Have disease: 100 | Don't: 99,900<br><br>Of the 100 with disease: 99 test positive (true +), 1 test negative<br>Of the 99,900 without: 98,901 test negative, <span class="negative">999 test positive (false +)</span><br><br>Total positive: 99 + 999 = <span class="highlight">1,098</span><br>Actually ill: <span class="result">99</span><br><br>P(ill | positive) = 99 / 1,098 = <span class="result">9.0%</span></div>
 <div class="pln">Out of 1,098 positive tests, only 99 are genuine. The other 999 are false alarms. The base rate (1 in 1,000) is so low that false positives vastly outnumber true positives. This is why screening programmes retest positive results.</div>
 <div class="pt"><strong>The lesson:</strong> Test accuracy is meaningless without the base rate. A 99% accurate test for a rare condition produces mostly false positives. A 99% accurate test for a common condition produces mostly true positives.</div></div>
 
-<div class="cc"><h3>BASE RATE CALCULATOR</h3><p class="cs">Change prevalence and accuracy to see the maths shift.</p>
+<div class="cc"><h3>Base rate calculator</h3><p class="cs">Change prevalence and accuracy to see the maths shift.</p>
 <div class="ir"><label>Disease prevalence (1 in X):</label><input type="text" class="ci" id="br_prev" value="1000" style="width:80px"><input type="range" class="sl" id="br_ps" min="10" max="10000" value="1000" step="10"></div>
 <div class="ir"><label>Test accuracy: %</label><input type="text" class="ci" id="br_acc" value="99" style="width:80px"><input type="range" class="sl" id="br_as" min="80" max="99.9" value="99" step="0.1"></div>
 <div class="cr" id="br_r"></div></div>
 </div>
 
-<div class="mc" id="module2"><div class="mh"><h2>MODULE 2: BAYES' THEOREM</h2><p>The formula for updating beliefs when you get new evidence.</p></div>
-<div class="tut"><h3>THE FORMULA</h3>
+<div class="mc" id="module2"><div class="mh"><h2>Module 2: Bayes' theorem</h2><p>The formula for updating beliefs when you get new evidence.</p></div>
+<div class="tut"><h3>The formula</h3>
 <div class="mb">P(A|B) = P(B|A) × P(A) / P(B)<br><br>The probability of A given B =<br>(probability of B given A) × (prior probability of A)<br>÷ (total probability of B)</div>
 <div class="pln">Bayes' theorem is the mathematical framework for updating beliefs with new information. The medical test in Module 1 is a direct application: P(A) is the base rate, P(B|A) is the test accuracy, P(B) is the total probability of a positive result, and P(A|B) is what you want to know.</div></div>
-<div class="tut"><h3>APPLIED TO THE MEDICAL TEST</h3>
+<div class="tut"><h3>Applied to the medical test</h3>
 <div class="mb">P(ill | pos) = P(pos | ill) × P(ill) / P(pos)<br>= 0.99 × 0.001 / (0.99×0.001 + 0.01×0.999)<br>= 0.00099 / 0.01098<br>= <span class="result">9.02%</span></div></div>
-<div class="tut"><h3>BEYOND MEDICINE</h3><p>The same logic applies everywhere: criminal justice, spam filters, weather prediction. The common error is confusing P(B|A) with P(A|B).</p>
+<div class="tut"><h3>Beyond medicine</h3><p>The same logic applies everywhere: criminal justice, spam filters, weather prediction. The common error is confusing P(B|A) with P(A|B).</p>
 <div class="pt"><strong>Example:</strong> P(ground wet | raining) ≈ 100%. But P(raining | ground wet) is much lower — sprinklers, car washing, burst pipes all produce wet ground. Bayes' theorem quantifies exactly how much evidence should shift your belief.</div></div>
 </div>
 
-<div class="mc" id="module3"><div class="mh"><h2>MODULE 3: THE MONTY HALL PROBLEM</h2><p>Three doors. One car. Two goats. Should you switch?</p></div>
-<div class="tut"><h3>THE SETUP</h3><p>You pick a door. The host opens another door to reveal a goat. He asks: switch to the remaining door?</p><p><strong>Always switch.</strong> Switching gives 2/3 chance. Staying gives 1/3.</p>
+<div class="mc" id="module3"><div class="mh"><h2>Module 3: The Monty Hall problem</h2><p>Three doors. One car. Two goats. Should you switch?</p></div>
+<div class="tut"><h3>The setup</h3><p>You pick a door. The host opens another door to reveal a goat. He asks: switch to the remaining door?</p><p><strong>Always switch.</strong> Switching gives 2/3 chance. Staying gives 1/3.</p>
 <div class="dg"><strong>This feels wrong.</strong> Two doors, car behind one — surely 50/50? But the host's action gives you information that changes the probabilities.</div></div>
-<div class="tut"><h3>WHY SWITCHING WINS</h3>
+<div class="tut"><h3>Why switching wins</h3>
 <div class="mb">Original pick: 1/3 chance of car.<br>Other two doors: 2/3 chance combined.<br><br>Host opens one (always a goat).<br>The 2/3 concentrates on the remaining door.<br><br><span class="negative">Stay: win if original was right → 1/3</span><br><span class="result">Switch: win if original was wrong → 2/3</span></div>
 <div class="pln">When you first picked, you were probably wrong (2/3 chance). The host eliminated one wrong option. If you were originally wrong (which you probably were), the car must be behind the remaining door. Switching wins 2 out of 3 times.</div></div>
-<div class="tut"><h3>PLAY IT YOURSELF</h3><p>Play 20+ rounds and watch the statistics converge.</p>
+<div class="tut"><h3>Play it yourself</h3><p>Play 20+ rounds and watch the statistics converge.</p>
 <div class="door-game" id="doors"></div><div class="gm" id="gMsg">Pick a door.</div><div style="text-align:center" id="gBtns"></div>
 <div class="gs"><div class="gsc"><span class="gsn" id="swW" style="color:var(--green-bright)">0/0</span><span class="gsl">Switch wins</span></div><div class="gsc"><span class="gsn" id="stW" style="color:var(--red-bright)">0/0</span><span class="gsl">Stay wins</span></div></div>
 </div></div>
 
-<div class="mc" id="module4"><div class="mh"><h2>MODULE 4: THE BIRTHDAY PROBLEM</h2><p>How many people for a 50% chance two share a birthday? Just 23.</p></div>
-<div class="tut"><h3>THE MATHS</h3>
+<div class="mc" id="module4"><div class="mh"><h2>Module 4: The birthday problem</h2><p>How many people for a 50% chance two share a birthday? Just 23.</p></div>
+<div class="tut"><h3>The maths</h3>
 <div class="mb">P(no match among n people) =<br>365/365 × 364/365 × ... × (365−n+1)/365<br><br>n=23: P(match) = <span class="result">50.7%</span><br>n=30: <span class="result">70.6%</span> | n=50: <span class="result">97.0%</span> | n=70: <span class="result">99.9%</span></div>
 <div class="pln">People expect ~183 (half of 365). The answer is 23. You're not looking for someone with YOUR birthday — you're looking for ANY pair. With 23 people there are 253 possible pairs. That's 253 chances for a match.</div>
 <div class="pt"><strong>The principle:</strong> When there are many opportunities for a match, probability rises much faster than intuition suggests. This applies to hash collisions in computing, coincidences in life, and why "unlikely" events happen more often than you'd expect.</div></div>
-<div class="cc"><h3>BIRTHDAY CALCULATOR</h3><p class="cs">How many people for a given probability?</p>
+<div class="cc"><h3>Birthday calculator</h3><p class="cs">How many people for a given probability?</p>
 <div class="ir"><label>People in the room:</label><input type="text" class="ci" id="bd_n" value="23" style="width:70px"><input type="range" class="sl" id="bd_s" min="2" max="100" value="23"></div>
 <div class="cr" id="bd_r"></div></div>
 </div>
 
 <div class="disclaimer"><strong>This is mathematical education.</strong> The medical test example uses hypothetical numbers — always consult healthcare professionals for medical decisions.<br><br><a href="https://www.moneyhelper.org.uk" target="_blank" rel="noopener">MoneyHelper</a> · <a href="https://www.nhs.uk" target="_blank" rel="noopener">NHS</a></div>
 
-<section class="related-courses"><h3>EXPLORE MORE</h3><div class="related-grid">
-<a class="rc" href="/everyday/compound-interest/"><span class="rct">COMPOUND INTEREST & DEBT</span><span class="rch">Exponential growth fools your intuition the same way probability does.</span></a>
-<a class="rc" href="/everyday/tax/"><span class="rct">UK TAX MATHS</span><span class="rch">Understanding marginal vs effective rates requires the same conditional thinking as base rate problems.</span></a>
-<a class="rc" href="/academy/poker/" style="border-left-color:#2dd4a0;"><span class="rct" style="color:#2dd4a0;">POKER SCHOOL</span><span class="rch">Conditional probability and Bayesian updating are the mathematical foundations of poker ranges.</span></a>
+<section class="related-courses"><h3>Explore more</h3><div class="related-grid">
+<a class="rc" href="/everyday/compound-interest/"><span class="rct">Compound interest & debt</span><span class="rch">Exponential growth fools your intuition the same way probability does.</span></a>
+<a class="rc" href="/everyday/tax/"><span class="rct">UK tax maths</span><span class="rch">Understanding marginal vs effective rates requires the same conditional thinking as base rate problems.</span></a>
+<a class="rc" href="/academy/poker/" style="border-left-color:var(--green)"><span class="rct" style="color:var(--green)">Poker School</span><span class="rch">Conditional probability and Bayesian updating are the mathematical foundations of poker ranges.</span></a>
 </div></section>
 
-<footer><p>MathsWins · <a href="/">Home</a> · <a href="/everyday/">Everyday Maths</a> · <a href="/academy/">Academy</a> · <a href="/about/">About</a></p><p style="margin-top:.5rem">Built by a mathematician. <a href="/privacy/">Privacy: we collect only what we need.</a></p><p style="margin-top:.5rem"><a href="/restore/" style="color:var(--muted);text-decoration:none">Restore Access</a></p>
-</footer>
 </div>
 <script>
 const pills=document.querySelectorAll('.module-pill'),mods=document.querySelectorAll('.mc');
@@ -170,11 +225,16 @@ document.getElementById('bd_n').addEventListener('input',updateBD);
 document.getElementById('bd_s').addEventListener('input',e=>{document.getElementById('bd_n').value=e.target.value;updateBD();});
 updateBR();updateBD();
 </script>
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

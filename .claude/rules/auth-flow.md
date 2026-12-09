@@ -25,7 +25,7 @@ The purchase endpoints (`/auth/refresh-purchases`, `/auth/upgrade-credit`, `/str
 - CORS allows only the site's own origins (`ALLOWED_ORIGINS`).
 
 ## Browser side — `auth/mw-auth.js`
-- Loaded on every page except About, Privacy and the QF closure notice. It adds the site's top bar (`<header id="mw-auth-bar">`: the wordmark, the main navigation, and either "Sign in" or the signed-in email, "My account" and "Sign out"). The bar is in the page flow, not fixed. Its styles are in `/assets/four-signs.css`; the script injects none.
+- Loaded on every page except the QF closure notice. It adds the site's top bar (`<header id="mw-auth-bar">`: the wordmark, the main navigation, and either "Sign in" or the signed-in email, "My account" and "Sign out"). The bar is in the page flow, not fixed. Its styles are in `/assets/four-signs.css`; the script injects none.
 - "Sign in" opens a pop-up (`<dialog id="mw-signin">`) with two ways in: Google's own button, drawn by Google Identity Services inside the pop-up and nowhere else, and "Email me a link", which posts the address to `/request` exactly as the restore page does. The emailed link only reaches an address that has purchases, so a new visitor signs in with Google. `mwAuth.openSignIn()` opens the pop-up from a page.
 - The signed-out bar and the buy-button gate are drawn at page load, without waiting for Google's script. A gated buy section shows "Sign in to buy", which opens the pop-up.
 - It calls the Worker at the address in `API_BASE` (which address, and why: PROJECT.md §Technical Stack).

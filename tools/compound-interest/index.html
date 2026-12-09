@@ -14,55 +14,42 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/content.css">
 <style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--sky:#0ea5e9;--sky-dim:rgba(14,165,233,0.10);--green:#2dd4a0;--green-dim:rgba(45,212,160,0.10);--red:#ef5350;--gold:#d4a847;--cyan:#22d3ee;--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568;}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
-.container{max-width:900px;margin:0 auto;padding:2rem 1.25rem 4rem;}
-.nav-bar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--border);margin-bottom:2rem;}
-.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);text-decoration:none;letter-spacing:0.06em;}.nav-brand span{color:var(--text-bright);}
-.nav-link{font-size:0.85rem;font-weight:600;color:var(--sky);text-decoration:none;padding:0.4rem 1rem;border:1px solid var(--sky);border-radius:4px;}
-.hero{text-align:center;margin-bottom:2rem;}
-.hero-eyebrow{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:var(--sky);margin-bottom:0.5rem;}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--text-bright);letter-spacing:0.04em;line-height:1.1;margin-bottom:0.75rem;}
-.hero-sub{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--cyan);max-width:550px;margin:0 auto;}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1.25rem;}
-.panel-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);letter-spacing:0.05em;margin-bottom:1rem;}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-@media(max-width:600px){.form-grid{grid-template-columns:1fr;}}
-.fg{display:flex;flex-direction:column;gap:0.3rem;}
-.fg label{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);}
-.fg input,.fg select{font-family:'DM Mono',monospace;font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;color:var(--text-bright);outline:none;}
-.fg input:focus,.fg select:focus{border-color:var(--sky);}
-.calc-btn{font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;padding:0.85rem;background:var(--sky);color:#fff;border:none;border-radius:6px;cursor:pointer;width:100%;margin:1.25rem 0;}
-.result-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1rem;display:none;}
-.result-box.show{display:block;}
-.big-number{font-family:'DM Mono',monospace;font-size:2.2rem;font-weight:500;color:var(--green);text-align:center;margin:0.5rem 0;}
-.big-label{text-align:center;font-size:0.85rem;color:var(--muted);margin-bottom:1rem;}
-.breakdown{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin:1rem 0;}
-@media(max-width:600px){.breakdown{grid-template-columns:1fr;}}
-.bd-item{text-align:center;padding:1rem;background:var(--surface2);border-radius:8px;}
-.bd-val{font-family:'DM Mono',monospace;font-size:1.2rem;font-weight:500;display:block;margin-bottom:0.25rem;}
-.bd-label{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);}
-.bar-chart{margin:1.5rem 0;}
-.bar-row{display:flex;align-items:center;gap:0.5rem;margin-bottom:6px;}
-.bar-year{font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);min-width:35px;text-align:right;}
-.bar-track{flex:1;height:22px;background:var(--surface2);border-radius:3px;overflow:hidden;display:flex;}
-.bar-principal{background:var(--sky);height:100%;}
-.bar-contributions{background:var(--cyan);height:100%;}
-.bar-interest{background:var(--green);height:100%;}
-.bar-val{font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);min-width:70px;}
-.legend{display:flex;gap:1rem;justify-content:center;margin:0.75rem 0;flex-wrap:wrap;}
-.legend-item{display:flex;align-items:center;gap:4px;font-size:0.72rem;color:var(--muted);}
-.legend-dot{width:10px;height:10px;border-radius:2px;}
-.pln{font-family:'Crimson Pro',serif;font-style:italic;color:var(--cyan);background:rgba(34,211,238,0.08);border-left:3px solid var(--cyan);padding:0.85rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0;font-size:0.92rem;}
-.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--sky);border-radius:0 10px 10px 0;padding:1.5rem;margin-top:2rem;}
-.cta-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--sky);margin-bottom:0.5rem;}
-.cta-card p{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.92rem;color:var(--text);margin-bottom:0.75rem;}
-.cta-link{font-weight:600;font-size:0.9rem;color:var(--sky);text-decoration:none;}
-.footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border);text-align:center;}
-.footer p{font-size:0.72rem;color:var(--muted);line-height:1.8;}
-.footer a{color:var(--muted);text-decoration:underline;}
+.panel{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem}
+.panel-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.792rem;color:var(--text-bright);margin-bottom:1rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+.fg{display:flex;flex-direction:column;gap:0.3rem}
+.fg label{font-size:0.875rem;font-weight:600;color:var(--muted)}
+.fg input,.fg select{font-family:var(--fs-mono);font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);color:var(--text-bright);outline:none}
+.fg input:focus,.fg select:focus{border-color:var(--sky)}
+.calc-btn{font-family:var(--fs-body);font-weight:700;font-size:1rem;padding:0.85rem;background:var(--sky);color:#fff;border:none;cursor:pointer;width:100%;margin:1.25rem 0}
+.result-box{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1rem;display:none}
+.result-box.show{display:block}
+.big-number{font-family:var(--fs-mono);font-size:2.2rem;font-weight:500;color:var(--green);text-align:center;margin:0.5rem 0}
+.big-label{text-align:center;font-size:0.952rem;color:var(--muted);margin-bottom:1rem}
+.breakdown{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin:1rem 0}
+@media(max-width:600px){.breakdown{grid-template-columns:1fr}}
+.bd-item{text-align:center;padding:1rem;background:var(--surface2)}
+.bd-val{font-family:var(--fs-mono);font-size:1.2rem;font-weight:500;display:block;margin-bottom:0.25rem}
+.bd-label{font-size:0.875rem;color:var(--muted)}
+.bar-chart{margin:1.5rem 0}
+.bar-row{display:flex;align-items:center;gap:0.5rem;margin-bottom:6px}
+.bar-year{font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted);min-width:35px;text-align:right}
+.bar-track{flex:1;height:22px;background:var(--surface2);overflow:hidden;display:flex}
+.bar-principal{background:var(--sky);height:100%}
+.bar-contributions{background:var(--cyan);height:100%}
+.bar-interest{background:var(--green);height:100%}
+.bar-val{font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted);min-width:70px}
+.legend{display:flex;gap:1rem;justify-content:center;margin:0.75rem 0;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:4px;font-size:0.875rem;color:var(--muted)}
+.legend-dot{width:10px;height:10px}
+.pln{font-family:var(--fs-body);color:var(--cyan);background:var(--cyan-dim);border-left:3px solid var(--cyan);padding:0.85rem 1rem;margin:1rem 0;font-size:1rem}
+.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--sky);padding:1.5rem;margin-top:2rem}
+.cta-card h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.864rem;color:var(--sky);margin-bottom:0.5rem}
+.cta-card p{font-family:var(--fs-body);font-size:1rem;color:var(--text);margin-bottom:0.75rem}
+.cta-link{font-weight:600;font-size:1rem;color:var(--sky);text-decoration:none}
 </style>
 <!-- gen:analytics -->
 <script>
@@ -135,21 +122,20 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does compound interest work?","acceptedAnswer":{"@type":"Answer","text":"You earn interest on your interest. £1,000 at 5% becomes £1,050 after year one, then £1,102.50 after year two — the £50 interest also earns interest."}},{"@type":"Question","name":"What's the difference between simple and compound interest?","acceptedAnswer":{"@type":"Answer","text":"Simple interest is calculated on the original amount only. Compound interest includes previous interest. Over long periods, the difference is enormous."}},{"@type":"Question","name":"How long does it take to double my money?","acceptedAnswer":{"@type":"Answer","text":"Use the Rule of 72: divide 72 by the interest rate. At 6%, your money doubles in approximately 12 years."}},{"@type":"Question","name":"How often should interest compound?","acceptedAnswer":{"@type":"Answer","text":"The more frequently the better. Daily compounding beats monthly, which beats annual. The difference is small but adds up over decades."}},{"@type":"Question","name":"What's the effect of inflation on compound interest?","acceptedAnswer":{"@type":"Answer","text":"If inflation is 3% and your return is 5%, your real return is roughly 2%. Always think in real (inflation-adjusted) terms."}}]}
 </script>
 </head>
-<body>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
-<div class="container">
-<nav class="nav-bar">
-  <a href="/" class="nav-brand">MATHS<span>WINS</span></a>
-  <a href="/everyday/compound-interest/" class="nav-link">Compound Interest Course (Free) →</a>
-</nav>
-<div class="hero">
-  <div class="hero-eyebrow">Free Tool</div>
-  <h1>COMPOUND INTEREST CALCULATOR</h1>
-  <div class="hero-sub">Einstein reportedly called compound interest "the eighth wonder of the world." See why — enter your numbers and watch the curve bend upward.</div>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="−">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Compound interest calculator</span></p>
+<h1>Compound interest calculator</h1>
+<p>Einstein reportedly called compound interest "the eighth wonder of the world." See why — enter your numbers and watch the curve bend upward.</p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/compound-interest/">Compound Interest Course (Free)</a></p>
 </div>
-
+<div class="container">
 <div class="panel">
-  <div class="panel-title">YOUR DETAILS</div>
+  <div class="panel-title">Your details</div>
   <div class="form-grid">
     <div class="fg"><label>Starting amount (£)</label><input type="number" id="principal" value="5000" min="0" step="100"></div>
     <div class="fg"><label>Annual interest rate (%)</label><input type="number" id="rate" value="5" min="0" max="50" step="0.1"></div>
@@ -158,7 +144,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <div class="fg"><label>Compound frequency</label>
       <select id="freq"><option value="12">Monthly</option><option value="4">Quarterly</option><option value="1">Annually</option><option value="365">Daily</option></select>
     </div>
-    <div class="fg"><label>Tax rate on interest (%)</label><input type="number" id="tax" value="0" min="0" max="45" step="1"><div style="font-family:'Crimson Pro',serif;font-style:italic;font-size:0.75rem;color:var(--muted);">0% if within ISA allowance</div></div>
+    <div class="fg"><label>Tax rate on interest (%)</label><input type="number" id="tax" value="0" min="0" max="45" step="1"><div style="font-family:var(--fs-body);font-size:0.875rem;color:var(--muted)">0% if within ISA allowance</div></div>
   </div>
   <button class="calc-btn" onclick="calculate()">Calculate Growth</button>
 </div>
@@ -166,11 +152,11 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="result-box" id="results"></div>
 
 <div class="cta-card">
-  <h3>COMPOUND INTEREST & DEBT — FREE COURSE</h3>
+  <h3>Compound interest & debt — free course</h3>
   <p>Understand compound interest from first principles: simple vs compound, the Rule of 72, APR vs APY, and how the same mathematics that grows your savings also traps you in credit card debt. Four modules, completely free.</p>
   <a href="/everyday/compound-interest/" class="cta-link">Start the free course →</a>
 </div>
-<div class="footer"><p><a href="/">MathsWins</a> · <a href="/tools/">Tools</a> · <a href="/everyday/">Everyday Maths</a><br>© 2026 MathsWins. Not financial advice.<br><a href="/restore/">Restore Access</a></p></div>
+<p class="fs-smallprint">Not financial advice.</p>
 </div>
 
 <script>
@@ -256,20 +242,24 @@ function calculate(){
 }
 calculate();
 </script>
-<style>.faq-section{max-width:800px;margin:3rem auto;padding:0 1.5rem}.faq-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#e8ecf4;margin-bottom:1.5rem;letter-spacing:.03em}.faq-item{border-bottom:1px solid #161c28;padding:0}.faq-item summary{padding:1rem 0;cursor:pointer;font-weight:600;color:#e8ecf4;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center}.faq-item summary::after{content:'+';color:#d4a847;font-size:1.3rem;font-weight:700;transition:transform 0.2s}.faq-item[open] summary::after{transform:rotate(45deg)}.faq-item p{padding:0 0 1rem;color:#94a3b8;line-height:1.7;font-size:0.95rem}</style>
 <div class="faq-section">
-<h2 class="faq-title">FREQUENTLY ASKED QUESTIONS</h2>
+<h2 class="faq-title">Frequently asked questions</h2>
 <details class="faq-item"><summary>How does compound interest work?</summary><p>You earn interest on your interest. £1,000 at 5% becomes £1,050 after year one, then £1,102.50 after year two — the £50 interest also earns interest.</p></details>
 <details class="faq-item"><summary>What's the difference between simple and compound interest?</summary><p>Simple interest is calculated on the original amount only. Compound interest includes previous interest. Over long periods, the difference is enormous.</p></details>
 <details class="faq-item"><summary>How long does it take to double my money?</summary><p>Use the Rule of 72: divide 72 by the interest rate. At 6%, your money doubles in approximately 12 years.</p></details>
 <details class="faq-item"><summary>How often should interest compound?</summary><p>The more frequently the better. Daily compounding beats monthly, which beats annual. The difference is small but adds up over decades.</p></details>
 <details class="faq-item"><summary>What's the effect of inflation on compound interest?</summary><p>If inflation is 3% and your return is 5%, your real return is roughly 2%. Always think in real (inflation-adjusted) terms.</p></details>
 </div>
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

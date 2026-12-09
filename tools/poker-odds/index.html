@@ -22,125 +22,97 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/content.css">
 <style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--green:#2dd4a0;--green-dim:rgba(45,212,160,0.10);--red:#ef5350;--red-dim:rgba(239,83,80,0.10);--blue:#2563eb;--gold:#d4a847;--cyan:#22d3ee;--cyan-dim:rgba(34,211,238,0.10);--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568;
---suit-spade:#c8cdd8;--suit-heart:#ef5350;--suit-diamond:#3b82f6;--suit-club:#22c55e;}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;}
-.container{max-width:920px;margin:0 auto;padding:2rem 1.25rem 4rem;}
-.nav-bar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--border);margin-bottom:2rem;}
-.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);text-decoration:none;letter-spacing:0.06em;}.nav-brand span{color:var(--text-bright);}
-.nav-link{font-size:0.85rem;font-weight:600;color:var(--green);text-decoration:none;padding:0.4rem 1rem;border:1px solid var(--green);border-radius:4px;transition:background 0.2s,color 0.2s;}
-.nav-link:hover{background:var(--green);color:var(--bg);}
-.hero{text-align:center;margin-bottom:2rem;}
-.hero-eyebrow{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:var(--green);margin-bottom:0.5rem;}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3rem);color:var(--text-bright);letter-spacing:0.04em;line-height:1.1;margin-bottom:0.75rem;}
-.hero-sub{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--cyan);max-width:550px;margin:0 auto;}
-
-/* Steps */
-.step{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1.25rem;display:none;}
-.step.active{display:block;}
-.step-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;}
-.step-num{font-family:'DM Mono',monospace;font-size:0.85rem;font-weight:500;width:32px;height:32px;border-radius:50%;background:var(--green-dim);color:var(--green);display:flex;align-items:center;justify-content:center;border:1px solid var(--green);flex-shrink:0;}
-.step-title{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--text-bright);letter-spacing:0.04em;}
-.step-sub{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.9rem;color:var(--muted);margin-bottom:1rem;}
-
-/* Selected cards display */
-.selected-display{display:flex;gap:8px;min-height:70px;flex-wrap:wrap;align-items:center;margin-bottom:1rem;padding:0.75rem;background:var(--surface2);border-radius:8px;border:1px dashed var(--border2);}
-.selected-display.has-cards{border-style:solid;border-color:var(--green);}
-.placeholder-text{font-size:0.85rem;color:var(--muted);font-style:italic;}
-
-/* Card buttons */
-.suit-section{margin-bottom:0.75rem;}
-.suit-label{font-family:'DM Mono',monospace;font-size:0.8rem;font-weight:500;margin-bottom:0.4rem;display:flex;align-items:center;gap:0.4rem;}
-.card-row{display:flex;flex-wrap:wrap;gap:5px;}
+.fs-page{
+--suit-spade:#c8cdd8;--suit-heart:#ef5350;--suit-diamond:#3b82f6;--suit-club:#22c55e}
+.step{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem;display:none}
+.step.active{display:block}
+.step-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem}
+.step-num{font-family:var(--fs-mono);font-size:0.952rem;font-weight:500;width:32px;height:32px;border-radius:50%;background:var(--green-dim);color:var(--green);display:flex;align-items:center;justify-content:center;border:1px solid var(--green);flex-shrink:0}
+.step-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.864rem;color:var(--text-bright)}
+.step-sub{font-family:var(--fs-body);font-size:1rem;color:var(--muted);margin-bottom:1rem}
+.selected-display{display:flex;gap:8px;min-height:70px;flex-wrap:wrap;align-items:center;margin-bottom:1rem;padding:0.75rem;background:var(--surface2);border:1px dashed var(--border2)}
+.selected-display.has-cards{border-style:solid;border-color:var(--green)}
+.placeholder-text{font-size:0.952rem;color:var(--muted);font-style:italic}
+.suit-section{margin-bottom:0.75rem}
+.suit-label{font-family:var(--fs-mono);font-size:0.896rem;font-weight:500;margin-bottom:0.4rem;display:flex;align-items:center;gap:0.4rem}
+.card-row{display:flex;flex-wrap:wrap;gap:5px}
 .card-btn{
-  width:52px;height:56px;border-radius:6px;cursor:pointer;
+  width:52px;height:56px;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:var(--surface2);border:2px solid var(--border2);
-  transition:all 0.12s;position:relative;
-}
-.card-btn:hover{border-color:var(--text);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.3);}
-.card-btn.selected{border-color:var(--green);background:var(--green-dim);transform:translateY(-2px);box-shadow:0 4px 12px rgba(45,212,160,0.2);}
-.card-btn.used{opacity:0.15;pointer-events:none;transform:none;}
-.card-btn .rank{font-family:'DM Mono',monospace;font-size:1.1rem;font-weight:500;line-height:1;}
-.card-btn .suit{font-size:1.1rem;line-height:1;margin-top:1px;}
-.card-btn.s-s .rank,.card-btn.s-s .suit{color:var(--suit-spade);}
-.card-btn.s-h .rank,.card-btn.s-h .suit{color:var(--suit-heart);}
-.card-btn.s-d .rank,.card-btn.s-d .suit{color:var(--suit-diamond);}
-.card-btn.s-c .rank,.card-btn.s-c .suit{color:var(--suit-club);}
-
-/* Display cards (larger, in selected area) */
+  transition:all 0.12s;position:relative}
+.card-btn:hover{border-color:var(--text);transform:translateY(-2px)}
+.card-btn.selected{border-color:var(--green);background:var(--green-dim);transform:translateY(-2px)}
+.card-btn.used{opacity:0.15;pointer-events:none;transform:none}
+.card-btn .rank{font-family:var(--fs-mono);font-size:1.1rem;font-weight:500;line-height:1}
+.card-btn .suit{font-size:1.1rem;line-height:1;margin-top:1px}
+.card-btn.s-s .rank,.card-btn.s-s .suit{color:var(--suit-spade)}
+.card-btn.s-h .rank,.card-btn.s-h .suit{color:var(--suit-heart)}
+.card-btn.s-d .rank,.card-btn.s-d .suit{color:var(--suit-diamond)}
+.card-btn.s-c .rank,.card-btn.s-c .suit{color:var(--suit-club)}
 .display-card{
-  width:52px;height:68px;border-radius:6px;
+  width:52px;height:68px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:var(--bg);border:2px solid var(--border);cursor:pointer;
-  transition:border-color 0.15s;
-}
-.display-card:hover{border-color:var(--red);}
-.display-card .rank{font-family:'DM Mono',monospace;font-size:1.3rem;font-weight:500;line-height:1;}
-.display-card .suit{font-size:1.2rem;line-height:1;margin-top:2px;}
-.display-card.s-s .rank,.display-card.s-s .suit{color:var(--suit-spade);}
-.display-card.s-h .rank,.display-card.s-h .suit{color:var(--suit-heart);}
-.display-card.s-d .rank,.display-card.s-d .suit{color:var(--suit-diamond);}
-.display-card.s-c .rank,.display-card.s-c .suit{color:var(--suit-club);}
-
-/* Buttons */
-.btn-row{display:flex;gap:0.5rem;margin-top:1rem;flex-wrap:wrap;}
-.btn{font-family:'Outfit',sans-serif;font-weight:700;font-size:0.9rem;padding:0.65rem 1.5rem;border:none;border-radius:6px;cursor:pointer;transition:all 0.15s;}
-.btn-primary{background:var(--green);color:var(--bg);}
-.btn-primary:hover{background:#34d399;}
-.btn-primary:disabled{opacity:0.3;cursor:not-allowed;}
-.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border2);}
-.btn-secondary:hover{border-color:var(--text);}
-.btn-yes{background:var(--green-dim);color:var(--green);border:1px solid var(--green);}
-.btn-no{background:var(--red-dim);color:var(--red);border:1px solid var(--red);}
-.btn-full{width:100%;font-size:1rem;padding:0.85rem;}
-
-/* Toggle buttons for yes/no */
-.toggle-row{display:flex;gap:0.5rem;margin:0.75rem 0;}
-.toggle-btn{font-family:'Outfit',sans-serif;font-size:0.9rem;font-weight:600;padding:0.6rem 1.5rem;border-radius:6px;cursor:pointer;border:1px solid var(--border2);background:var(--surface2);color:var(--muted);transition:all 0.15s;}
-.toggle-btn.active-yes{background:var(--green-dim);border-color:var(--green);color:var(--green);}
-.toggle-btn.active-no{background:var(--red-dim);border-color:var(--red);color:var(--red);}
-
-/* Opponents */
-.opp-selector{display:flex;gap:6px;align-items:center;margin:0.75rem 0;}
-.opp-btn{font-family:'DM Mono',monospace;font-size:0.9rem;width:38px;height:38px;border-radius:6px;border:1px solid var(--border2);background:var(--surface2);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;}
-.opp-btn.active{border-color:var(--green);background:var(--green-dim);color:var(--green);}
-
-/* Results */
-.results-panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1.25rem;display:none;}
-.results-panel.show{display:block;}
-.results-title{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);letter-spacing:0.05em;margin-bottom:1rem;}
-.result-row{display:flex;justify-content:space-between;align-items:center;padding:0.55rem 0;border-bottom:1px solid var(--border);}
-.result-row:last-child{border-bottom:none;}
-.result-label{font-size:0.9rem;}
-.result-value{font-family:'DM Mono',monospace;font-size:1.05rem;font-weight:500;}
-.rv-green{color:var(--green);}.rv-red{color:var(--red);}.rv-bright{color:var(--text-bright);}
-.eq-bar{height:32px;border-radius:6px;overflow:hidden;display:flex;margin:1rem 0 0.5rem;font-family:'DM Mono',monospace;font-size:0.75rem;font-weight:500;}
-.eq-win{background:var(--green);color:var(--bg);display:flex;align-items:center;justify-content:center;min-width:30px;}
-.eq-tie{background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;min-width:20px;}
-.eq-lose{background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;min-width:30px;}
-.equity-big{text-align:center;margin:1rem 0;}
-.equity-big .num{font-family:'DM Mono',monospace;font-size:2.5rem;font-weight:500;color:var(--green);}
-.equity-big .label{font-size:0.85rem;color:var(--muted);}
-.hand-summary{display:flex;gap:12px;align-items:center;justify-content:center;margin:1rem 0;flex-wrap:wrap;}
-.hand-group{display:flex;gap:4px;align-items:center;}
-.hand-group-label{font-size:0.75rem;color:var(--muted);margin-right:4px;text-transform:uppercase;letter-spacing:0.05em;}
-.vs-text{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--muted);letter-spacing:0.1em;}
-.pln{font-family:'Crimson Pro',serif;font-style:italic;color:var(--cyan);background:var(--cyan-dim);border-left:3px solid var(--cyan);padding:0.85rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0;line-height:1.6;font-size:0.92rem;}
-.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:0 10px 10px 0;padding:1.5rem;margin-top:2rem;}
-.cta-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--green);letter-spacing:0.04em;margin-bottom:0.5rem;}
-.cta-card p{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.92rem;color:var(--text);line-height:1.5;margin-bottom:0.75rem;}
-.cta-link{font-weight:600;font-size:0.9rem;color:var(--green);text-decoration:none;border-bottom:1px solid transparent;transition:border-color 0.2s;}
-.cta-link:hover{border-bottom-color:var(--green);}
-.footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border);text-align:center;}
-.footer p{font-size:0.72rem;color:var(--muted);line-height:1.8;}
-.footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px;}
-@media(max-width:500px){
-  .card-btn{width:44px;height:48px;}.card-btn .rank{font-size:0.95rem;}.card-btn .suit{font-size:0.95rem;}
-  .display-card{width:44px;height:58px;}.display-card .rank{font-size:1.1rem;}
-}
+  transition:border-color 0.15s}
+.display-card:hover{border-color:var(--red)}
+.display-card .rank{font-family:var(--fs-mono);font-size:1.3rem;font-weight:500;line-height:1}
+.display-card .suit{font-size:1.2rem;line-height:1;margin-top:2px}
+.display-card.s-s .rank,.display-card.s-s .suit{color:var(--suit-spade)}
+.display-card.s-h .rank,.display-card.s-h .suit{color:var(--suit-heart)}
+.display-card.s-d .rank,.display-card.s-d .suit{color:var(--suit-diamond)}
+.display-card.s-c .rank,.display-card.s-c .suit{color:var(--suit-club)}
+.btn-row{display:flex;gap:0.5rem;margin-top:1rem;flex-wrap:wrap}
+.btn{font-family:var(--fs-body);font-weight:700;font-size:1rem;padding:0.65rem 1.5rem;border:none;cursor:pointer;transition:all 0.15s}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green)}
+.btn-primary:disabled{opacity:0.3;cursor:not-allowed}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border2)}
+.btn-secondary:hover{border-color:var(--text)}
+.btn-yes{background:var(--green-dim);color:var(--green);border:1px solid var(--green)}
+.btn-no{background:var(--red-dim);color:var(--red);border:1px solid var(--red)}
+.btn-full{width:100%;font-size:1rem;padding:0.85rem}
+.toggle-row{display:flex;gap:0.5rem;margin:0.75rem 0}
+.toggle-btn{font-family:var(--fs-body);font-size:1rem;font-weight:600;padding:0.6rem 1.5rem;cursor:pointer;border:1px solid var(--border2);background:var(--surface2);color:var(--muted);transition:all 0.15s}
+.toggle-btn.active-yes{background:var(--green-dim);border-color:var(--green);color:var(--green)}
+.toggle-btn.active-no{background:var(--red-dim);border-color:var(--red);color:var(--red)}
+.opp-selector{display:flex;gap:6px;align-items:center;margin:0.75rem 0}
+.opp-btn{font-family:var(--fs-mono);font-size:1rem;width:38px;height:38px;border:1px solid var(--border2);background:var(--surface2);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.opp-btn.active{border-color:var(--green);background:var(--green-dim);color:var(--green)}
+.results-panel{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem;display:none}
+.results-panel.show{display:block}
+.results-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.936rem;color:var(--text-bright);margin-bottom:1rem}
+.result-row{display:flex;justify-content:space-between;align-items:center;padding:0.55rem 0;border-bottom:1px solid var(--border)}
+.result-row:last-child{border-bottom:none}
+.result-label{font-size:1rem}
+.result-value{font-family:var(--fs-mono);font-size:1.05rem;font-weight:500}
+.rv-green{color:var(--green)}
+.rv-red{color:var(--red)}
+.rv-bright{color:var(--text-bright)}
+.eq-bar{height:32px;overflow:hidden;display:flex;margin:1rem 0 0.5rem;font-family:var(--fs-mono);font-size:0.875rem;font-weight:500}
+.eq-win{background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;min-width:30px}
+.eq-tie{background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;min-width:20px}
+.eq-lose{background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;min-width:30px}
+.equity-big{text-align:center;margin:1rem 0}
+.equity-big .num{font-family:var(--fs-mono);font-size:2.5rem;font-weight:500;color:var(--green)}
+.equity-big .label{font-size:0.952rem;color:var(--muted)}
+.hand-summary{display:flex;gap:12px;align-items:center;justify-content:center;margin:1rem 0;flex-wrap:wrap}
+.hand-group{display:flex;gap:4px;align-items:center}
+.hand-group-label{font-size:0.875rem;color:var(--muted);margin-right:4px}
+.vs-text{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.72rem;color:var(--muted)}
+.pln{font-family:var(--fs-body);color:var(--cyan);background:var(--cyan-dim);border-left:3px solid var(--cyan);padding:0.85rem 1rem;margin:1rem 0;line-height:1.6;font-size:1rem}
+.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--green);padding:1.5rem;margin-top:2rem}
+.cta-card h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.864rem;color:var(--green);margin-bottom:0.5rem}
+.cta-card p{font-family:var(--fs-body);font-size:1rem;color:var(--text);line-height:1.5;margin-bottom:0.75rem}
+.cta-link{font-weight:600;font-size:1rem;color:var(--green);text-decoration:none;border-bottom:1px solid transparent;transition:border-color 0.2s}
+.cta-link:hover{border-bottom-color:var(--green)}
+@media(max-width:500px){.card-btn{width:44px;height:48px}
+.card-btn .rank{font-size:1rem}
+.card-btn .suit{font-size:1rem}
+.display-card{width:44px;height:58px}
+.display-card .rank{font-size:1.1rem}}
 </style>
 <!-- gen:analytics -->
 <script>
@@ -203,24 +175,22 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <meta name="twitter:title" content="MathsWins">
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 </head>
-<body>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
-<div class="container">
-
-<nav class="nav-bar">
-  <a href="/" class="nav-brand">MATHS<span>WINS</span></a>
-  <a href="/academy/poker/" class="nav-link">Poker School — 21 Modules →</a>
-</nav>
-
-<div class="hero">
-  <div class="hero-eyebrow">Free Tool</div>
-  <h1>POKER ODDS CALCULATOR</h1>
-  <div class="hero-sub">Select your cards step by step. See your exact equity calculated from 10,000 Monte Carlo simulations.</div>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="−">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Poker odds calculator</span></p>
+<h1>Poker odds calculator</h1>
+<p>Select your cards step by step. See your exact equity calculated from 10,000 Monte Carlo simulations.</p>
+<p class="fs-start"><a class="fs-btn" href="/academy/poker/">Poker School — 21 Modules</a></p>
 </div>
+<div class="container">
 
 <!-- STEP 1: Your Cards -->
 <div class="step active" id="step1">
-  <div class="step-header"><div class="step-num">1</div><div class="step-title">YOUR HOLE CARDS</div></div>
+  <div class="step-header"><div class="step-num">1</div><div class="step-title">Your hole cards</div></div>
   <div class="step-sub">Select your two cards. Click a card in the grid below, or click a selected card to remove it.</div>
   <div class="selected-display" id="display-hero"><span class="placeholder-text">Select 2 cards...</span></div>
   <div id="grid1"></div>
@@ -231,19 +201,19 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <!-- STEP 2: Opponent -->
 <div class="step" id="step2">
-  <div class="step-header"><div class="step-num">2</div><div class="step-title">OPPONENT</div></div>
+  <div class="step-header"><div class="step-num">2</div><div class="step-title">Opponent</div></div>
   <div class="step-sub">How many opponents? Do you know their cards?</div>
 
-  <div style="font-size:0.85rem;color:var(--text-bright);margin-bottom:0.5rem;font-weight:600;">Number of opponents:</div>
+  <div style="font-size:0.952rem;color:var(--text-bright);margin-bottom:0.5rem;font-weight:600">Number of opponents:</div>
   <div class="opp-selector" id="oppSelector"></div>
 
-  <div style="font-size:0.85rem;color:var(--text-bright);margin:1rem 0 0.5rem;font-weight:600;">Do you know your opponent's cards?</div>
+  <div style="font-size:0.952rem;color:var(--text-bright);margin:1rem 0 0.5rem;font-weight:600">Do you know your opponent's cards?</div>
   <div class="toggle-row">
     <button class="toggle-btn" id="knowYes" onclick="setKnowOpp(true)">Yes — I'll enter them</button>
     <button class="toggle-btn active-no" id="knowNo" onclick="setKnowOpp(false)">No — use random range</button>
   </div>
 
-  <div id="oppCardSection" style="display:none;margin-top:1rem;">
+  <div id="oppCardSection" style="display:none;margin-top:1rem">
     <div class="selected-display" id="display-villain"><span class="placeholder-text">Select opponent's 2 cards...</span></div>
     <div id="grid2"></div>
   </div>
@@ -256,7 +226,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <!-- STEP 3: Board -->
 <div class="step" id="step3">
-  <div class="step-header"><div class="step-num">3</div><div class="step-title">BOARD CARDS</div></div>
+  <div class="step-header"><div class="step-num">3</div><div class="step-title">Board cards</div></div>
   <div class="step-sub">Has the flop been dealt?</div>
 
   <div class="toggle-row">
@@ -264,8 +234,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <button class="toggle-btn" id="flopYes" onclick="setFlop(true)">Yes — enter board cards</button>
   </div>
 
-  <div id="boardSection" style="display:none;margin-top:1rem;">
-    <div style="font-size:0.85rem;color:var(--text-bright);margin-bottom:0.5rem;font-weight:600;">Select board cards (3 for flop, 4 for turn, 5 for river):</div>
+  <div id="boardSection" style="display:none;margin-top:1rem">
+    <div style="font-size:0.952rem;color:var(--text-bright);margin-bottom:0.5rem;font-weight:600">Select board cards (3 for flop, 4 for turn, 5 for river):</div>
     <div class="selected-display" id="display-board"><span class="placeholder-text">Select 3-5 cards...</span></div>
     <div id="grid3"></div>
   </div>
@@ -280,42 +250,37 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="results-panel" id="results"></div>
 
 <!-- How to read your results -->
-<div class="step" style="display:block;">
-  <div class="step-header"><div class="step-num" style="background:var(--cyan-dim);color:var(--cyan);border-color:var(--cyan);">?</div><div class="step-title">HOW TO READ YOUR RESULTS</div></div>
+<div class="step" style="display:block">
+  <div class="step-header"><div class="step-num" style="background:var(--cyan-dim);color:var(--cyan);border-color:var(--cyan)">?</div><div class="step-title">How to read your results</div></div>
 
-  <div style="margin-bottom:1.25rem;">
-    <div style="font-weight:600;color:var(--text-bright);font-size:0.9rem;margin-bottom:0.4rem;">What is "equity"?</div>
-    <div style="font-family:'Crimson Pro',serif;font-style:italic;color:var(--cyan);font-size:0.92rem;">Your equity is simply your chance of winning the hand, expressed as a percentage. If you have 65% equity, you will win roughly 65 out of every 100 times this situation plays out.</div>
+  <div style="margin-bottom:1.25rem">
+    <div style="font-weight:600;color:var(--text-bright);font-size:1rem;margin-bottom:0.4rem">What is "equity"?</div>
+    <div style="font-family:var(--fs-body);color:var(--cyan);font-size:1rem">Your equity is simply your chance of winning the hand, expressed as a percentage. If you have 65% equity, you will win roughly 65 out of every 100 times this situation plays out.</div>
   </div>
 
-  <div style="margin-bottom:1.25rem;">
-    <div style="font-weight:600;color:var(--text-bright);font-size:0.9rem;margin-bottom:0.4rem;">What are "pot odds"?</div>
-    <div style="font-family:'Crimson Pro',serif;font-style:italic;color:var(--cyan);font-size:0.92rem;">Pot odds tell you whether calling a bet is worth it. If there is $50 in the pot and someone bets $25, you are being asked to pay $25 to win $75 (the $50 pot + their $25 bet). That is 75:25, or 3:1. If your chance of winning is better than 1 in 4 (25%), calling makes money in the long run.</div>
+  <div style="margin-bottom:1.25rem">
+    <div style="font-weight:600;color:var(--text-bright);font-size:1rem;margin-bottom:0.4rem">What are "pot odds"?</div>
+    <div style="font-family:var(--fs-body);color:var(--cyan);font-size:1rem">Pot odds tell you whether calling a bet is worth it. If there is $50 in the pot and someone bets $25, you are being asked to pay $25 to win $75 (the $50 pot + their $25 bet). That is 75:25, or 3:1. If your chance of winning is better than 1 in 4 (25%), calling makes money in the long run.</div>
   </div>
 
-  <div style="margin-bottom:1.25rem;">
-    <div style="font-weight:600;color:var(--text-bright);font-size:0.9rem;margin-bottom:0.4rem;">The simple rule</div>
-    <div style="font-family:'Crimson Pro',serif;font-style:italic;color:var(--cyan);font-size:0.92rem;">If calling costs you LESS than your equity share of the pot, call. If it costs MORE, fold. The money examples in the results do this calculation for you.</div>
+  <div style="margin-bottom:1.25rem">
+    <div style="font-weight:600;color:var(--text-bright);font-size:1rem;margin-bottom:0.4rem">The simple rule</div>
+    <div style="font-family:var(--fs-body);color:var(--cyan);font-size:1rem">If calling costs you LESS than your equity share of the pot, call. If it costs MORE, fold. The money examples in the results do this calculation for you.</div>
   </div>
 
-  <div style="margin-bottom:1.25rem;">
-    <div style="font-weight:600;color:var(--text-bright);font-size:0.9rem;margin-bottom:0.4rem;">How accurate is this?</div>
-    <div style="font-family:'Crimson Pro',serif;font-style:italic;color:var(--cyan);font-size:0.92rem;">We run 10,000 random simulations of the remaining cards. This gives results accurate to within about 1%. That is more than enough precision for any decision at the table.</div>
+  <div style="margin-bottom:1.25rem">
+    <div style="font-weight:600;color:var(--text-bright);font-size:1rem;margin-bottom:0.4rem">How accurate is this?</div>
+    <div style="font-family:var(--fs-body);color:var(--cyan);font-size:1rem">We run 10,000 random simulations of the remaining cards. This gives results accurate to within about 1%. That is more than enough precision for any decision at the table.</div>
   </div>
 </div>
 
 <!-- CTA -->
 <div class="cta-card">
-  <h3>POKER SCHOOL — 21 MODULES</h3>
+  <h3>Poker School — 21 modules</h3>
   <p>This calculator tells you your chances. The Poker School teaches you what to do with that information in every situation: when to bet, how much, when to bluff, and when to walk away. Module 1 is free.</p>
   <a href="/academy/poker/" class="cta-link">Explore the full course →</a>
 </div>
 
-<div class="footer">
-  <p>Built by a first-class mathematics graduate with QTS.<br>
-  <a href="/">MathsWins</a> · <a href="/academy/">Academy</a> · <a href="/tools/">Tools</a> · <a href="/games/">Games</a><br>
-  © 2026 MathsWins. Maths Always Wins.<br><a href="/restore/">Restore Access</a></p>
-</div>
 </div>
 
 <script>
@@ -606,21 +571,21 @@ function calculate(){
         <span style="color:var(--red);">Lose ${losePct.toFixed(1)}%</span>
       </div>
 
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--text-bright);letter-spacing:0.04em;margin-bottom:0.75rem;">WHAT DOES THIS MEAN IN MONEY?</div>
+      <div style="font-family:var(--fs-display);font-weight:800;font-size:1rem;color:var(--text-bright);margin-bottom:0.75rem;">WHAT DOES THIS MEAN IN MONEY?</div>
 
-      <div style="background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:1.25rem;margin-bottom:1rem;">
-        <div style="font-size:0.9rem;color:var(--text-bright);margin-bottom:0.75rem;font-weight:600;">If the pot is <span style="font-family:'DM Mono',monospace;color:var(--green);">$${exPot}</span>:</div>
+      <div style="background:var(--surface2);border:1px solid var(--border2);padding:1.25rem;margin-bottom:1rem;">
+        <div style="font-size:0.9rem;color:var(--text-bright);margin-bottom:0.75rem;font-weight:600;">If the pot is <span style="font-family:var(--fs-mono);color:var(--green);">$${exPot}</span>:</div>
         <div class="result-row"><span class="result-label">Maximum you should call</span><span class="result-value rv-green">$${maxCall}</span></div>
-        <div style="font-family:'Crimson Pro',serif;font-style:italic;font-size:0.85rem;color:var(--cyan);margin-top:0.5rem;">If someone bets less than $${maxCall} into a $${exPot} pot, calling is profitable long-term. If they bet more, fold.</div>
+        <div style="font-family:var(--fs-body);font-size:0.85rem;color:var(--cyan);margin-top:0.5rem;">If someone bets less than $${maxCall} into a $${exPot} pot, calling is profitable long-term. If they bet more, fold.</div>
       </div>
 
-      <div style="background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:1.25rem;margin-bottom:1rem;">
-        <div style="font-size:0.9rem;color:var(--text-bright);margin-bottom:0.75rem;font-weight:600;">If the pot is <span style="font-family:'DM Mono',monospace;color:var(--green);">$${exPot100}</span>:</div>
+      <div style="background:var(--surface2);border:1px solid var(--border2);padding:1.25rem;margin-bottom:1rem;">
+        <div style="font-size:0.9rem;color:var(--text-bright);margin-bottom:0.75rem;font-weight:600;">If the pot is <span style="font-family:var(--fs-mono);color:var(--green);">$${exPot100}</span>:</div>
         <div class="result-row"><span class="result-label">Maximum you should call</span><span class="result-value rv-green">$${maxCall100}</span></div>
-        <div style="font-family:'Crimson Pro',serif;font-style:italic;font-size:0.85rem;color:var(--cyan);margin-top:0.5rem;">If someone bets less than $${maxCall100} into a $${exPot100} pot, calling makes money over time. More than that, let it go.</div>
+        <div style="font-family:var(--fs-body);font-size:0.85rem;color:var(--cyan);margin-top:0.5rem;">If someone bets less than $${maxCall100} into a $${exPot100} pot, calling makes money over time. More than that, let it go.</div>
       </div>
 
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--text-bright);letter-spacing:0.04em;margin:1.25rem 0 0.75rem;">THE MATHS BEHIND IT</div>
+      <div style="font-family:var(--fs-display);font-weight:800;font-size:1rem;color:var(--text-bright);margin:1.25rem 0 0.75rem;">THE MATHS BEHIND IT</div>
 
       <div class="result-row">
         <span class="result-label">Your equity <span style="font-size:0.75rem;color:var(--muted);">(your share of the pot based on your chance of winning)</span></span>
@@ -674,23 +639,27 @@ window.resetAll=resetAll;
 updateAll();
 })();
 </script>
-<style>.faq-section{max-width:800px;margin:3rem auto;padding:0 1.5rem}.faq-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#e8ecf4;margin-bottom:1.5rem;letter-spacing:.03em}.faq-item{border-bottom:1px solid #161c28;padding:0}.faq-item summary{padding:1rem 0;cursor:pointer;font-weight:600;color:#e8ecf4;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center}.faq-item summary::after{content:'+';color:#d4a847;font-size:1.3rem;font-weight:700;transition:transform 0.2s}.faq-item[open] summary::after{transform:rotate(45deg)}.faq-item p{padding:0 0 1rem;color:#94a3b8;line-height:1.7;font-size:0.95rem}</style>
 <div class="faq-section">
-<h2 class="faq-title">FREQUENTLY ASKED QUESTIONS</h2>
+<h2 class="faq-title">Frequently asked questions</h2>
 <details class="faq-item"><summary>What are the odds of getting pocket aces?</summary><p>1 in 221 (0.45%). You'll see them roughly once every 4 hours of live play.</p></details>
 <details class="faq-item"><summary>How do you calculate poker equity?</summary><p>Equity is your probability of winning the pot. It's calculated by enumerating all possible remaining cards and counting how often your hand wins.</p></details>
 <details class="faq-item"><summary>What are pot odds in poker?</summary><p>Pot odds compare the size of the bet to the size of the pot. If the pot is £100 and you need to call £25, your pot odds are 4:1 — you need >20% equity to call.</p></details>
 <details class="faq-item"><summary>Should I call with a flush draw?</summary><p>A flush draw has ~35% equity with two cards to come. If the pot offers better than 2:1, calling is mathematically correct.</p></details>
 <details class="faq-item"><summary>How accurate is a poker odds calculator?</summary><p>Exact. Poker equity is mathematically precise — it's combinatorics, not estimation. The calculator checks every possible outcome.</p></details>
 </div>
+</main>
 <!-- gen:gambling-notice -->
-<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
 <!-- /gen:gambling-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
