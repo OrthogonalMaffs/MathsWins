@@ -153,7 +153,7 @@ module.exports = {
         { box: 'trap', tag: 'Trap question: "I need to win it back"', body: [
           'You are down five buy-ins tonight. Does that make it more important to keep playing?',
           { details: { summary: 'Show the answer', body: [
-            '<strong>No.</strong> The loss is the same whether you stop or go on. The only question is what the next hands are worth, and if you are tilting they are worth less than nothing. Tonight\'s loss can be won back on any other night, at your best.'
+            '<strong>No.</strong> The loss is the same whether you stop or go on. The only question is what the next hands are worth, and if you are tilting they are worth less than nothing. Tonight\'s result is fixed. The next session starts from nought, whenever you choose to play it.'
           ] } }
         ] },
         { wonder: {

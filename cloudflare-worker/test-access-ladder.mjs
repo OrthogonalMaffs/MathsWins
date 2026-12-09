@@ -436,6 +436,10 @@ for (const [slug, modules] of Object.entries(ALL)) {
     assert.ok(!/\b(TUTORIALS|SCENARIOS|TOOLS)\s*=/.test(html), `${slug}: every module has a lesson page, but module data is still in the course page`);
     assert.ok(!/function checkQAnswer\(/.test(html), `${slug}: every module has a lesson page, but the old answer checker is still in the course page`);
     assert.ok(!/onclick="(loadMod|startScenarios|advSc|back)\(/.test(html), `${slug}: a button still calls the removed in-page engine`);
+    // Any other piece of the old engine, by name, however it is defined or assigned.
+    const old = html.match(/\b(loadMod|startScenarios|loadSc|showRes|advSc|checkQAnswer|modSummary|MOD_NAMES)\b/);
+    assert.ok(!old, `${slug}: every module has a lesson page, but "${old && old[0]}" from the old in-page engine is still in the course page`);
+    assert.ok(!/id="(lesson|results)"/.test(html), `${slug}: every module has a lesson page, but an in-page lesson or results screen is still in the course page`);
   }
   if (opensInPage) {
   // loadMod starts with the guard, for this slug.

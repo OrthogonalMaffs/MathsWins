@@ -184,7 +184,7 @@ module.exports = {
             ['4♣ 3♦ (nothing)', '{{eqAir}}', '{{needAir}}']
           ]
         } },
-        { pln: 'With a draw, one fold in five is enough to make betting better than checking. With nothing you need more than two in five.' },
+        { pln: 'With a draw, folds a little over one time in five are enough to make betting better than checking. With nothing you need more than two in five.' },
         { box: 'trap', tag: 'Trap question: bluff with your worst hand?', body: [
           'You want to bluff. Isn\'t the hand with no chance the natural one to do it with, since it can\'t win any other way?',
           { details: { summary: 'Show the answer', body: [
@@ -250,7 +250,7 @@ module.exports = {
           ] },
           { pln: 'Ace-nine is a clear call, worth about {{callA9}} big blinds a time. So are king-jack and a pair of fives. You don\'t need aces; you need a hand that beats his average one.' }
         ] },
-        'Whether his shoving pays depends on who is behind him. Compare a player who only calls with queens or better and ace-king, with one who calls with the best 20% of hands (by simulation):',
+        'Whether his shoving pays depends on who is behind him. To keep the sum simple, assume the small blind always folds, as in the opening hand, so only the big blind can call. (With two players who might call he gets fewer folds, so shoving pays him less than this.) Compare a player who only calls with queens or better and ace-king, with one who calls with the best 20% of hands (by simulation):',
         { table: {
           head: ['Caller', 'Folds', 'His equity when called', 'His result per shove'],
           numeric: [1, 2, 3],
