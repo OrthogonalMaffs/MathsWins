@@ -12,9 +12,10 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://mathswins.co.uk/restore/">
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
 <!-- gen:analytics -->
 <script>
@@ -73,103 +74,57 @@ function mwTrack(eventName,params){
 if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
-<style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--gold:#d4a847;--gold-dim:rgba(212,168,71,0.08);--green:#2dd4a0;--green-dim:rgba(45,212,160,0.08);--red:#ef5350;--red-dim:rgba(239,83,80,0.08);--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
-.container{max-width:620px;margin:0 auto;padding:0 1.5rem}
-header{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem}
-.breadcrumb{font-size:.8rem;color:var(--muted);margin-bottom:1rem}
-.breadcrumb a{color:var(--muted);text-decoration:none}.breadcrumb a:hover{color:var(--gold)}
-h1{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:.5rem}
-.subtitle{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--muted);max-width:480px}
-
-/* Form */
-.form-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:2rem;margin-bottom:1.5rem}
-.form-label{display:block;font-size:.85rem;font-weight:600;color:var(--text-bright);margin-bottom:.5rem;letter-spacing:.02em}
-.form-input{width:100%;font-family:'DM Mono',monospace;font-size:.95rem;padding:.75rem 1rem;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;color:var(--text-bright);outline:none;transition:border-color .2s}
-.form-input::placeholder{color:var(--muted)}
-.form-input:focus{border-color:var(--gold)}
-.btn-gold{display:block;width:100%;font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;padding:.85rem 1.5rem;border:none;border-radius:6px;cursor:pointer;background:var(--gold);color:var(--bg);margin-top:1.25rem;transition:opacity .2s,transform .1s;letter-spacing:.02em}
-.btn-gold:hover{opacity:.9}.btn-gold:active{transform:scale(.98)}
-.btn-gold:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.btn-green{display:inline-block;font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;padding:.85rem 2rem;border:none;border-radius:6px;cursor:pointer;background:var(--green);color:var(--bg);margin-top:1.25rem;transition:opacity .2s;text-decoration:none;letter-spacing:.02em}
-.btn-green:hover{opacity:.9}
-.btn-link{display:inline-block;font-family:'Outfit',sans-serif;font-weight:600;font-size:.9rem;color:var(--gold);background:none;border:1px solid var(--gold);border-radius:6px;padding:.65rem 1.5rem;cursor:pointer;margin-top:1rem;transition:background .2s,color .2s}
-.btn-link:hover{background:var(--gold);color:var(--bg)}
-
-/* Status boxes */
-.success-box{background:var(--green-dim);border:1px solid var(--green);border-left:3px solid var(--green);border-radius:0 6px 6px 0;padding:1.25rem 1.5rem;margin-top:1.5rem;color:var(--green);line-height:1.7}
-.error-box{background:var(--red-dim);border:1px solid var(--red);border-left:3px solid var(--red);border-radius:0 6px 6px 0;padding:1.25rem 1.5rem;margin-top:1.5rem;color:var(--red);line-height:1.7}
-.product-list{list-style:none;margin:.75rem 0 0;padding:0}
-.product-list li{padding:.35rem 0;font-family:'DM Mono',monospace;font-size:.85rem;color:var(--green)}
-.product-list li::before{content:"+ ";font-weight:700}
-
-/* Spinner */
-.spinner-wrap{display:flex;align-items:center;justify-content:center;padding:3rem 0}
-.spinner{width:36px;height:36px;border:3px solid var(--border2);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.spinner-text{margin-left:1rem;font-size:.9rem;color:var(--muted)}
-
-/* Footer */
-footer{text-align:center;padding:2rem 0;margin-top:3rem;border-top:1px solid var(--border);font-size:.75rem;color:var(--muted)}
-footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold)}
-
-@media(max-width:480px){
-  h1{font-size:2rem}
-  .form-card{padding:1.25rem}
-  .container{padding:0 1rem}
-}
-</style>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MathsWins">
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 </head>
-<body>
+<body class="fs">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
-<div class="container">
+<div class="fs-site">
+<main id="main">
 
-<header>
-  <div class="breadcrumb"><a href="/">MathsWins</a> / Restore Access</div>
-  <h1>RESTORE YOUR ACCESS</h1>
-  <p class="subtitle">Already purchased? Sign in with Google to instantly restore your access, or enter the email you used at checkout.</p>
-</header>
-
-<!-- Google Sign-In (fastest method) -->
-<div class="form-card" style="text-align:center;margin-bottom:1rem">
-  <p style="font-size:.85rem;font-weight:600;color:var(--text-bright);margin-bottom:1rem;letter-spacing:.02em">Recommended: Sign in with Google</p>
-  <div id="mw-auth-container" style="display:inline-block"></div>
-  <p style="font-size:.75rem;color:var(--muted);margin-top:.75rem">Instantly restores all purchases linked to your Google email.</p>
+<div class="fs-head t-lime" data-sign="=">
+<h1>Restore your access</h1>
+<p>Already bought a course? Open it on this device, either by signing in or with a link sent to the email address you used at checkout.</p>
 </div>
 
-<div style="text-align:center;font-size:.75rem;color:var(--muted);margin:1rem 0">— or use email link —</div>
-
-<!-- State 1: Request form -->
 <div id="request-view">
-  <div class="form-card">
-    <form id="restore-form" autocomplete="on">
-      <label class="form-label" for="email-input">Email address</label>
-      <input class="form-input" id="email-input" type="email" placeholder="you@example.com" required autocomplete="email">
-      <button class="btn-gold" type="submit" id="submit-btn">Send Access Link</button>
-    </form>
-  </div>
-  <div id="request-result"></div>
+<div class="fs-split">
+<div class="t-paper">
+<h2>Sign in</h2>
+<p>If you bought with the email address of your Google account, signing in restores everything linked to it.</p>
+<button type="button" class="fs-btn" id="restore-signin">Sign in</button>
+</div>
+<div class="t-paper">
+<h2>Or get a link by email</h2>
+<p>We send an access link to the address you used at checkout. Open it on this device.</p>
+<form id="restore-form" class="fs-form" autocomplete="on">
+<label for="email-input">Email address</label>
+<input id="email-input" type="email" required autocomplete="email" inputmode="email">
+<button class="fs-btn" type="submit" id="submit-btn">Send the link</button>
+</form>
+<div id="request-result" aria-live="polite"></div>
+</div>
+</div>
 </div>
 
-<!-- State 2: Verify token -->
-<div id="verify-view" style="display:none"></div>
+<div id="verify-view" class="fs-text" hidden></div>
 
-<footer>
-  <p>MathsWins · <a href="/">Home</a> · <a href="/everyday/">Everyday Maths</a> · <a href="/academy/">Academy</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a></p>
-  <p style="margin-top:.5rem">&copy; 2026 MathsWins. All rights reserved.</p>
-</footer>
-
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
 </div>
 
 <script>
 (function(){
   const params = new URLSearchParams(window.location.search);
   const token = params.get('token');
+
+  // "Sign in" opens the shared sign-in pop-up (/auth/mw-auth.js).
+  const signIn = document.getElementById('restore-signin');
+  if (signIn && window.mwAuth && mwAuth.openSignIn) signIn.addEventListener('click', mwAuth.openSignIn);
 
   if (token) {
     startVerify(token);
@@ -189,9 +144,8 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
     submitBtn.textContent = '';
     resultEl.innerHTML = '';
 
-    // Inline spinner in button
-    const orig = 'Send Access Link';
-    submitBtn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:.5rem;"><span class="spinner" style="width:18px;height:18px;border-width:2px;display:inline-block;vertical-align:middle;"></span> Sending...</span>';
+    const orig = 'Send the link';
+    submitBtn.textContent = 'Sending';
 
     try {
       const res = await fetch('https://mathswins-restore.jonfox78.workers.dev/request', {
@@ -202,11 +156,11 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 
       if (!res.ok) throw new Error('Server returned ' + res.status);
 
-      resultEl.innerHTML = '<div class="success-box">If that email has purchases, we\'ve sent an access link. Check your inbox.</div>';
+      resultEl.innerHTML = '<div class="fs-note good" role="status">If that email has purchases, we\'ve sent an access link. Check your inbox.</div>';
       submitBtn.textContent = orig;
       submitBtn.disabled = false;
     } catch (err) {
-      resultEl.innerHTML = '<div class="error-box">Something went wrong. Please check your connection and try again.</div>';
+      resultEl.innerHTML = '<div class="fs-note bad" role="alert">Something went wrong. Please check your connection and try again.</div>';
       submitBtn.textContent = orig;
       submitBtn.disabled = false;
     }
@@ -218,10 +172,10 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
     const verifyView = document.getElementById('verify-view');
 
     requestView.style.display = 'none';
-    verifyView.style.display = 'block';
+    verifyView.hidden = false;
 
     // Show loading
-    verifyView.innerHTML = '<div class="spinner-wrap"><div class="spinner"></div><span class="spinner-text">Verifying your access link...</span></div>';
+    verifyView.innerHTML = '<p role="status">Checking your access link.</p>';
 
     fetch('https://mathswins-restore.jonfox78.workers.dev/verify?token=' + encodeURIComponent(tk))
       .then(function(res) {
@@ -249,29 +203,29 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 
         var listHtml = '';
         if (items.length) {
-          listHtml = '<ul class="product-list">' + items.map(function(p) { return '<li>' + p + '</li>'; }).join('') + '</ul>';
+          listHtml = '<ul>' + items.map(function(p) { return '<li>' + p + '</li>'; }).join('') + '</ul>';
         }
 
         verifyView.innerHTML =
-          '<div class="success-box">' +
-            '<strong style="color:var(--text-bright);">Access restored successfully.</strong><br>' +
+          '<div class="fs-note good" role="status">' +
+            '<strong>Access restored.</strong><br>' +
             'You are signed in as ' + esc(data.user.email) + ' on this device' +
             (items.length ? ', with access to:' : '.') +
             listHtml +
           '</div>' +
-          '<a href="/academy/" class="btn-green">Go to Academy &rarr;</a>';
+          '<p><a href="/account/" class="fs-btn">Open my account</a></p>';
       })
       .catch(function(err) {
         var message = err && err.message === 'unavailable'
           ? 'We couldn\'t confirm your purchases just now. Please request a new link in a minute.'
           : 'This link has expired or has already been used. Please request a new one.';
         verifyView.innerHTML =
-          '<div class="error-box">' + message + '</div>' +
-          '<button class="btn-link" id="new-request-btn">Request New Link</button>';
+          '<div class="fs-note bad" role="alert">' + message + '</div>' +
+          '<button type="button" class="fs-btn" id="new-request-btn">Request a new link</button>';
 
         document.getElementById('new-request-btn').addEventListener('click', function() {
           history.replaceState(null, '', '/restore/');
-          verifyView.style.display = 'none';
+          verifyView.hidden = true;
           requestView.style.display = 'block';
           document.getElementById('email-input').focus();
         });

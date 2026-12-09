@@ -138,8 +138,8 @@ async function hub(storage, responder = DOWN) {
   const p = await hub({ ...SIGNED_IN, mw_premium: 'true' });
   assert.equal(p.bannerShown, true);
   assert.equal(p.offerHidden, true);
-  assert.ok(p.banner.innerHTML.includes('MATHSWINS PREMIUM — ACTIVE'));
-  assert.equal(p.banner.className, 'all-access');
+  assert.ok(p.banner.innerHTML.includes('Premium is active'));
+  assert.equal(p.banner.className, p.offer.className, 'the banner takes the class of the offer it replaces');
   assert.deepEqual(purchaseReads(p), []);
   // Signed in without Premium (a course, a stale all-access flag): no banner.
   for (const flags of [{}, { mw_access_poker: 'pro' }, { mw_access_all: 'true' }, { mw_premium: 'granted' }]) {
@@ -163,16 +163,18 @@ async function hub(storage, responder = DOWN) {
 async function account(storage, responder = DOWN) {
   const r = await page({ path: '/account/', pageSrc: ACCOUNT_SRC, ids: ['account-content'], storage, responder });
   const html = r.find('account-content').innerHTML;
-  const rows = Object.fromEntries([...html.matchAll(/<a href="\/academy\/([a-z-]+)\/"><div><div class="course-name">([^<]*)<\/div><div class="course-tier">([^<]*)<\/div><\/div><div class="course-status status-(owned|available)">/g)]
-    .map((x) => [x[1], { name: x[2], tier: x[3], owned: x[4] === 'owned' }]));
+  // One tile per course: its first line is the tier and what it opens for a course
+  // the visitor owns, or "Module 1 free" (with the price as the description) for one they do not.
+  const rows = Object.fromEntries([...html.matchAll(/<a class="fs-tile" href="\/academy\/([a-z-]+)\/"><span class="fs-tile-meta">([^<]*)<\/span><span class="fs-tile-title">([^<]*)<\/span><span class="fs-tile-desc">([^<]*)<\/span>/g)]
+    .map((x) => { const owned = x[2] !== 'Module 1 free'; return [x[1], { name: x[3], tier: owned ? x[2].split(':')[0] : `${x[2]} · ${x[4]}`, owned }]; }));
   return { ...r, html, rows };
 }
 {
   // Signed out, with every kind of stored flag: sign-in prompt, no course rows at all.
   const out = await account({ mw_premium: 'true', mw_access_all: 'true', mw_access_poker: 'pro', mw_access_lottery: 'true' });
-  assert.ok(out.html.includes('SIGN IN TO VIEW YOUR ACCOUNT'));
+  assert.ok(out.html.includes('Sign in to see your account'));
   assert.deepEqual(out.rows, {});
-  assert.ok(!/Owned|PREMIUM|Premium|Full Access/.test(out.html));
+  assert.ok(!/Owned|What you own|Premium|Full access|Modules open/i.test(out.html));
   assert.deepEqual(purchaseReads(out), [], 'account page reads no purchase flag itself');
 
   // Signed in: labels match the stored tiers; everything else is "available".
@@ -181,20 +183,20 @@ async function account(storage, responder = DOWN) {
   const MP = r.sandbox.MW_PRICES;
   assert.deepEqual(Object.keys(r.rows).sort(), Array.from(MP.courses, (c) => c.slug).sort(), 'one row per course in pricing.js');
   assert.deepEqual(r.rows.poker, { name: 'Poker School', tier: 'Advanced', owned: true });
-  assert.deepEqual(r.rows.lottery, { name: 'Lottery Maths', tier: 'Full Access', owned: true });
+  assert.deepEqual(r.rows.lottery, { name: 'Lottery Maths', tier: 'Full access', owned: true });
   assert.equal(r.rows.blackjack.owned, false, '"granted" is not a tier');
   assert.equal(r.rows.blackjack.tier, `Module 1 free · ${MP.label('blackjack')}`);
   assert.equal(r.rows.slots.tier, `Module 1 free · ${MP.label('slots')}`);
   assert.match(MP.label('blackjack'), /^From £\d+\.\d\d$/, 'a tiered course shows its entry price');
   assert.match(MP.label('slots'), /^£\d+\.\d\d$/, 'a single-tier course shows its price');
-  // Each row's accent is the course's accent in pricing.js (no list of its own).
-  for (const c of MP.courses) {
-    assert.ok(r.html.includes(`<div class="course-row" style="border-left:3px solid ${c.accent}"><a href="/academy/${c.slug}/">`), `${c.slug}: accent from pricing.js`);
-  }
+  // The receipt lists what is owned and totals the modules it opens, from pricing.js.
+  assert.ok(r.html.includes('<div class="row"><span>Poker School</span><span>Advanced</span></div>'));
+  assert.ok(r.html.includes('<div class="row"><span>Lottery Maths</span><span>Full access</span></div>'));
+  assert.ok(r.html.includes(`<span>Modules open</span><b>${MP.course('poker').unlocks.advanced + MP.course('lottery').modules}</b>`), 'modules open, counted from pricing.js');
+  assert.ok(!/style=/.test(r.html), 'the account page sets no styles of its own');
   assert.equal(r.rows.slots.name, 'Slots: The Ugly Truth');
   assert.equal(Object.values(r.rows).filter((x) => x.owned).length, 2);
-  assert.ok(r.html.includes('YOUR COURSES (2)'));
-  assert.ok(r.html.includes('badge-member'));
+  assert.ok(r.html.includes('<h2 class="fs-band">Your courses</h2>'));
   assert.ok(!r.html.includes('ALL ACCESS'));
   assert.ok(r.html.includes('id="upgrade-banner-slot"'), 'upgrade offer still shown to a non-Premium user');
   assert.deepEqual(purchaseReads(r), []);
@@ -207,13 +209,14 @@ async function account(storage, responder = DOWN) {
   // Premium: every course owned as Premium, badge shown, no upgrade offer.
   const p = await account({ ...SIGNED_IN, mw_premium: 'true', mw_access_poker: 'basic' });
   assert.equal(Object.values(p.rows).filter((x) => x.owned && x.tier === 'Premium').length, 11);
-  assert.ok(p.html.includes('badge-premium'));
+    assert.ok(p.html.includes('Premium opens every course.'));
+  assert.ok(p.html.includes(`<span>Modules open</span><b>${MP.courses.reduce((n, c) => n + c.modules, 0)}</b>`), 'Premium opens every module of every course');
   assert.ok(!p.html.includes('upgrade-banner-slot'));
 
   // Signed in, nothing owned.
   const none = await account({ ...SIGNED_IN });
   assert.equal(Object.values(none.rows).filter((x) => x.owned).length, 0);
-  assert.ok(!none.html.includes('profile-badge'));
+  assert.ok(none.html.includes('Nothing bought yet.'));
 }
 
 // --- 4. Site-wide: only mw-auth.js reads purchase flags -------------------------

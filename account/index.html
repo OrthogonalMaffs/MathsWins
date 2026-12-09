@@ -12,9 +12,10 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://mathswins.co.uk/account/">
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
 <!-- gen:analytics -->
 <script>
@@ -73,121 +74,65 @@ function mwTrack(eventName,params){
 if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
-<style>
-:root{--blue:#2563eb;--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--gold:#d4a847;--gold-dim:rgba(212,168,71,0.08);--green:#2dd4a0;--green-dim:rgba(45,212,160,0.08);--red:#ef5350;--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
-.container{max-width:700px;margin:0 auto;padding:0 1.5rem}
-header{padding:2rem 0 1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
-.breadcrumb{font-size:.8rem;color:var(--muted);margin-bottom:1rem}
-.breadcrumb a{color:var(--muted);text-decoration:none}.breadcrumb a:hover{color:var(--gold)}
-h1{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:.5rem}
-h2{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:1rem}
-.subtitle{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--muted);max-width:480px}
-
-/* Profile card */
-.profile-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:2rem;display:flex;align-items:center;gap:1.25rem}
-.profile-pic{width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);flex-shrink:0}
-.profile-pic-placeholder{width:56px;height:56px;border-radius:50%;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;flex-shrink:0}
-.profile-info{flex:1;min-width:0}
-.profile-name{font-size:1.1rem;font-weight:600;color:var(--text-bright);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.profile-email{font-family:'DM Mono',monospace;font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.profile-badge{display:inline-block;font-family:'DM Mono',monospace;font-size:.65rem;font-weight:500;padding:.2rem .6rem;border-radius:4px;margin-top:.4rem}
-.badge-premium{background:var(--gold-dim);border:1px solid var(--gold);color:var(--gold)}
-.badge-member{background:var(--green-dim);border:1px solid var(--green);color:var(--green)}
-
-/* Course grid */
-.section{margin-bottom:2.5rem}
-.course-grid{display:grid;gap:.6rem}
-.course-row{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;transition:border-color .2s}
-.course-row:hover{border-color:var(--border2)}
-.course-row a{text-decoration:none;display:flex;align-items:center;justify-content:space-between;width:100%;gap:1rem}
-.course-name{font-size:.88rem;font-weight:600;color:var(--text-bright)}
-.course-tier{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted)}
-.course-status{flex-shrink:0;font-family:'DM Mono',monospace;font-size:.7rem;font-weight:500;padding:.25rem .7rem;border-radius:4px;white-space:nowrap}
-.status-owned{background:var(--green-dim);border:1px solid rgba(45,212,160,.3);color:var(--green)}
-.status-free{background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.3);color:#60a5fa}
-.status-available{background:var(--surface2);border:1px solid var(--border2);color:var(--muted)}
-
-/* Upgrade banner */
-.upgrade-banner{background:linear-gradient(135deg,rgba(212,168,71,.08) 0%,rgba(212,168,71,.03) 100%);border:1px solid rgba(212,168,71,.25);border-radius:10px;padding:1.5rem;margin-bottom:2rem;text-align:center}
-.upgrade-banner h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--gold);letter-spacing:.04em;margin-bottom:.4rem}
-.upgrade-banner .upgrade-savings{font-family:'DM Mono',monospace;font-size:.85rem;color:var(--green);margin-bottom:.3rem}
-.upgrade-banner .upgrade-desc{font-family:'Crimson Pro',serif;font-style:italic;font-size:.9rem;color:var(--text);margin-bottom:1rem}
-.upgrade-banner .upgrade-btn{display:inline-block;padding:.7rem 2rem;background:var(--gold);color:var(--bg);font-family:'Outfit',sans-serif;font-weight:700;font-size:.95rem;border:none;border-radius:6px;text-decoration:none;letter-spacing:.02em;cursor:pointer;transition:opacity .2s}
-.upgrade-banner .upgrade-btn:hover{opacity:.9}
-.upgrade-banner .upgrade-note{font-size:.7rem;color:var(--muted);margin-top:.6rem}
-
-/* Not signed in */
-.signin-prompt{text-align:center;padding:4rem 1rem}
-.signin-prompt h2{margin-bottom:.5rem}
-.signin-prompt p{color:var(--muted);font-size:.9rem;margin-bottom:1.5rem}
-.signin-prompt .g-btn-wrap{display:inline-block}
-
-/* Footer */
-footer{text-align:center;padding:2rem 0;margin-top:3rem;border-top:1px solid var(--border);font-size:.75rem;color:var(--muted)}
-footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold)}
-
-@media(max-width:480px){
-  h1{font-size:2rem}
-  .profile-card{padding:1rem;gap:1rem}
-  .container{padding:0 1rem}
-}
-</style>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MathsWins">
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 </head>
-<body>
+<body class="fs">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/assets/pricing.js"></script>
 <script src="/auth/mw-auth.js"></script>
-<div class="container">
+<div class="fs-site">
+<main id="main">
 
-<header>
-  <div class="breadcrumb"><a href="/">MathsWins</a> / My Account</div>
-  <h1>MY ACCOUNT</h1>
-  <p class="subtitle">Your purchases and course access.</p>
-</header>
-
-<div id="account-content">
-  <!-- Populated by JS based on auth state -->
+<div class="fs-head t-violet" data-sign="=">
+<h1>My account</h1>
+<p>What you own, on every device you sign in on.</p>
 </div>
 
-<footer>
-  <p>MathsWins · <a href="/">Home</a> · <a href="/academy/">Academy</a> · <a href="/everyday/">Everyday Maths</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a></p>
-  <p style="margin-top:.5rem">&copy; 2026 MathsWins. All rights reserved.</p>
-</footer>
+<div id="account-content" aria-live="polite">
+<div class="fs-text"><p>Loading your account.</p></div>
+</div>
 
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
 </div>
 
 <script>
 (function(){
-  // Course catalogue: every academy course in /assets/pricing.js.
+  // Course catalogue and every price: /assets/pricing.js. What the visitor owns:
+  // mwAuth (this page reads no purchase flags itself).
+  var MP = window.MW_PRICES;
+  var WORKER = 'https://mathswins-restore.jonfox78.workers.dev';
+  var LIFETIME_LINK = 'https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m';
+  var ANNUAL_LINK = 'https://buy.stripe.com/4gMcMY4YZdS7bR9gPncwg0n';
+  var tierLabels = { premium:'Premium', full:'Full access', basic:'Basic', advanced:'Advanced', master:'Master', pro:'Pro' };
+
   function titleCase(t) {
     return t.toLowerCase().replace(/(^|[\s:])([a-z])/g, function(m, pre, ch) { return pre + ch.toUpperCase(); });
   }
-  var MP = window.MW_PRICES;
   var courses = (MP ? MP.courses : []).map(function(c) {
-    return { slug:c.slug, name:titleCase(c.name), accent:c.accent, price:MP.label(c.slug) };
+    return { slug:c.slug, name:titleCase(c.name), modules:c.modules, unlocks:c.unlocks || {}, price:MP.label(c.slug) };
   });
 
-  var tierLabels = { premium:'Premium', full:'Full Access', basic:'Basic', advanced:'Advanced', master:'Master', pro:'Pro' };
-
-  // What the user holds for a course, asked through mwAuth (which applies the
-  // signed-in and valid-tier rules). This page reads no purchase flags itself.
-  function getAccess(slug) {
-    var tier = window.mwAuth ? mwAuth.getTier(slug) : null;
-    return tier ? { owned:true, tier:tierLabels[tier] || tier } : { owned:false };
-  }
-
-  function hasPremium() {
-    return !!window.mwAuth && courses.length > 0 && mwAuth.getTier(courses[0].slug) === 'premium';
-  }
-
-  function escapeHtml(str) {
+  function esc(str) {
     var div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
+    div.textContent = str == null ? '' : String(str);
+    return div.innerHTML.replace(/"/g, '&quot;');
+  }
+  function pounds(n) { return '\u00a3' + Number(n).toFixed(2); }
+
+  // How many modules of a course the visitor's tier opens.
+  function openCount(c, tier) {
+    return c.unlocks[tier] ? Math.min(c.unlocks[tier], c.modules) : c.modules;
+  }
+
+  function tile(href, meta, title, desc, foot) {
+    return '<a class="fs-tile" href="' + esc(href) + '"><span class="fs-tile-meta">' + esc(meta) + '</span>' +
+      '<span class="fs-tile-title">' + esc(title) + '</span><span class="fs-tile-desc">' + esc(desc) + '</span>' +
+      '<span class="fs-tile-foot">' + esc(foot) + '</span></a>';
   }
 
   function render() {
@@ -196,120 +141,73 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
 
     if (!user) {
       el.innerHTML =
-        '<div class="signin-prompt">' +
-          '<h2>SIGN IN TO VIEW YOUR ACCOUNT</h2>' +
-          '<p>Sign in with Google to see your purchases and course access.</p>' +
-          '<div class="g-btn-wrap" id="account-g-btn"></div>' +
+        '<div class="fs-text">' +
+          '<h2>Sign in to see your account</h2>' +
+          '<p>Your purchases are kept against your email address, so signing in opens them on this device.</p>' +
+          '<p><button type="button" class="fs-btn" id="account-signin">Sign in</button></p>' +
+          '<p>Bought with a different email address? <a href="/restore/">Restore access</a> finds your purchases.</p>' +
         '</div>';
-
-      // Render Google button when GIS loads
-      waitForGIS(function() {
-        var btn = document.getElementById('account-g-btn');
-        if (btn && window.google && google.accounts) {
-          google.accounts.id.renderButton(btn, {
-            type:'standard', shape:'pill', theme:'filled_black', size:'large', text:'signin_with', width:300
-          });
-        }
-      });
+      var b = document.getElementById('account-signin');
+      if (b && window.mwAuth && mwAuth.openSignIn) b.addEventListener('click', mwAuth.openSignIn);
       return;
     }
 
-    // --- Signed in ---
-    var initial = (user.name || user.email || '?').charAt(0).toUpperCase();
-    var picHtml = user.picture
-      ? '<img src="' + user.picture + '" class="profile-pic" referrerpolicy="no-referrer" alt="">'
-      : '<div class="profile-pic-placeholder">' + initial + '</div>';
-
-    var isPremium = hasPremium();
-    var badgeHtml = '';
-    if (isPremium) {
-      badgeHtml = '<div class="profile-badge badge-premium">PREMIUM</div>';
-    } else {
-      // Check if they own anything
-      var ownsAnything = false;
-      for (var i=0;i<courses.length;i++) {
-        if (getAccess(courses[i].slug).owned) { ownsAnything = true; break; }
-      }
-      if (ownsAnything) badgeHtml = '<div class="profile-badge badge-member">MEMBER</div>';
-    }
+    var owned = [], others = [], lessons = 0, premium = false, rows = '';
+    courses.forEach(function(c) {
+      var tier = mwAuth.getTier(c.slug);
+      if (!tier) { others.push(c); return; }
+      if (tier === 'premium') premium = true;
+      var n = openCount(c, tier);
+      lessons += n;
+      owned.push({ c:c, tier:tier, n:n });
+      rows += '<div class="row"><span>' + esc(c.name) + '</span><span>' + esc(tierLabels[tier] || tier) + '</span></div>';
+    });
 
     var html =
-      '<div class="profile-card">' +
-        picHtml +
-        '<div class="profile-info">' +
-          '<div class="profile-name">' + escapeHtml(user.name || 'MathsWins User') + '</div>' +
-          '<div class="profile-email">' + escapeHtml(user.email) + '</div>' +
-          badgeHtml +
+      '<div class="fs-acc">' +
+        '<div class="fs-acc-you t-paper">' +
+          '<p>Signed in as</p>' +
+          '<p class="fs-acc-who">' + esc(user.email || user.name || '') + '</p>' +
+          '<p>Bought with a different email address? <a href="/restore/">Restore access</a> finds your purchases.</p>' +
+          '<div class="fs-acc-actions"><button type="button" class="fs-btn" id="account-signout">Sign out</button>' +
+          '<a class="fs-btn quiet" href="mailto:contact@mathswins.co.uk">Contact us</a></div>' +
         '</div>' +
+        '<div class="fs-acc-rec t-orange"><div class="fs-receipt">' +
+          '<h2>What you own</h2>' +
+          (owned.length
+            ? rows + '<p class="total"><span>Modules open</span><b>' + lessons + '</b></p>' +
+              (premium ? '<p class="small">Premium opens every course.</p>' : '')
+            : '<p>Nothing bought yet. The first module of every course is free.</p>') +
+        '</div></div>' +
       '</div>';
 
-    // Split courses into owned and available
-    var ownedHtml = '';
-    var availableHtml = '';
-    var ownedCount = 0;
-
-    for (var i=0;i<courses.length;i++) {
-      var c = courses[i];
-      var access = getAccess(c.slug);
-
-      var row =
-        '<div class="course-row" style="border-left:3px solid ' + c.accent + '">' +
-          '<a href="/academy/' + c.slug + '/">' +
-            '<div>' +
-              '<div class="course-name">' + escapeHtml(c.name) + '</div>' +
-              (access.owned
-                ? '<div class="course-tier">' + escapeHtml(access.tier) + '</div>'
-                : '<div class="course-tier">Module 1 free · ' + escapeHtml(c.price) + '</div>') +
-            '</div>' +
-            (access.owned
-              ? '<div class="course-status status-owned">Owned</div>'
-              : '<div class="course-status status-available">Browse</div>') +
-          '</a>' +
-        '</div>';
-
-      if (access.owned) {
-        ownedHtml += row;
-        ownedCount++;
-      } else {
-        availableHtml += row;
-      }
+    if (owned.length) {
+      html += '<h2 class="fs-band">Your courses</h2><div class="fs-tiles">';
+      owned.forEach(function(o) {
+        var all = o.n >= o.c.modules;
+        html += tile('/academy/' + o.c.slug + '/', (tierLabels[o.tier] || o.tier) + ': ' + (all ? 'all ' + o.c.modules + ' modules open' : 'modules 1 to ' + o.n + ' open'),
+          o.c.name, all ? 'Every module is open to you.' : 'A higher tier opens the rest.', 'Open the course');
+      });
+      html += '</div>';
     }
 
-    // Owned courses section
-    if (ownedCount > 0) {
-      html +=
-        '<div class="section">' +
-          '<h2>YOUR COURSES (' + ownedCount + ')</h2>' +
-          '<div class="course-grid">' + ownedHtml + '</div>' +
-        '</div>';
+    if (!premium) html += '<div id="upgrade-banner-slot"></div>';
+
+    if (others.length) {
+      html += '<h2 class="fs-band">' + (owned.length ? 'Other courses' : 'Courses') + '</h2><div class="fs-tiles">';
+      others.forEach(function(c) { html += tile('/academy/' + c.slug + '/', 'Module 1 free', c.name, c.price, 'Open the course'); });
+      html += '</div>';
     }
 
-    // Upgrade banner — placeholder that gets populated by API call
-    if (!isPremium) {
-      html += '<div id="upgrade-banner-slot"></div>';
-    }
-
-    // Available courses section
-    if (availableHtml) {
-      html +=
-        '<div class="section">' +
-          '<h2>AVAILABLE COURSES</h2>' +
-          '<div class="course-grid">' + availableHtml + '</div>' +
-        '</div>';
-    }
-
-    // Free content section
-    html +=
-      '<div class="section">' +
-        '<h2>FREE CONTENT</h2>' +
-        '<div class="course-grid">' +
-          '<div class="course-row" style="border-left:3px solid #0ea5e9"><a href="/everyday/"><div><div class="course-name">Everyday Maths</div><div class="course-tier">6 courses · Tax, mortgages, pensions & more</div></div><div class="course-status status-free">Free</div></a></div>' +
-          '<div class="course-row" style="border-left:3px solid #0d9488"><a href="/"><div><div class="course-name">Maths Games</div><div class="course-tier">13 free games · Logic, numbers & puzzles</div></div><div class="course-status status-free">Free</div></a></div>' +
-          '<div class="course-row" style="border-left:3px solid #7c3aed"><a href="/tools/student-loan/"><div><div class="course-name">Student Loan Calculator</div><div class="course-tier">All 5 UK plans · Year-by-year schedule</div></div><div class="course-status status-free">Free</div></a></div>' +
-        '</div>' +
+    html += '<h2 class="fs-band">Free on MathsWins</h2><div class="fs-tiles">' +
+      tile('/everyday/', 'Free', 'Everyday Maths', 'Tax, mortgages, pensions and more.', 'Open Everyday Maths') +
+      tile('/tools/', 'Free', 'Tools', 'Calculators for money decisions.', 'Open the tools') +
+      tile('/#games', 'Free', 'Games', 'Logic, number and puzzle games.', 'Open the games') +
       '</div>';
 
     el.innerHTML = html;
+    var out = document.getElementById('account-signout');
+    if (out) out.addEventListener('click', mwAuth.signOut);
   }
 
   function loadUpgradeCredit() {
@@ -319,98 +217,51 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
     try { session = localStorage.getItem('mw_session'); } catch(e) {}
     if (!session) return;
 
-    // Show loading state
-    slot.innerHTML =
-      '<div class="upgrade-banner" style="opacity:.5">' +
-        '<h3>CHECKING YOUR UPGRADE CREDIT...</h3>' +
-        '<div class="upgrade-desc">Calculating your personalised pricing.</div>' +
-      '</div>';
-
-    fetch('https://mathswins-restore.jonfox78.workers.dev/auth/upgrade-credit', {
-      headers: { 'Authorization': 'Bearer ' + session }
-    })
+    fetch(WORKER + '/auth/upgrade-credit', { headers: { 'Authorization': 'Bearer ' + session } })
     .then(function(r) { return r.json(); })
     .then(function(data) {
       if (!data.ok || data.state === 'has_premium') { slot.innerHTML = ''; return; }
       renderUpgradeBanner(slot, data);
     })
     .catch(function() {
-      // Fallback: show standard pricing without coupon
+      // The Worker could not be reached: show the standard prices from pricing.js, with no credit.
       renderUpgradeBanner(slot, {
         state: 'no_spend', totalSpend: 0,
-        lifetimePrice: 149.99, annualPrice: 99.99,
-        lifetimeEffective: 149.99, annualEffective: 99.99,
-        lifetimeLink: 'https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m',
-        annualLink: 'https://buy.stripe.com/4gMcMY4YZdS7bR9gPncwg0n',
-        promoCode: null
+        lifetimeEffective: MP.lifetime, annualEffective: MP.annual,
+        lifetimeLink: LIFETIME_LINK, annualLink: ANNUAL_LINK, promoCode: null
       });
     });
   }
 
   function renderUpgradeBanner(slot, d) {
-    var h = '<div class="upgrade-banner">';
+    function btn(link, text, quiet) {
+      return '<a href="' + esc(link) + '" target="_blank" rel="noopener" class="fs-btn' + (quiet ? ' quiet' : '') + '">' + esc(text) + '</a>';
+    }
+    var spent = pounds(d.totalSpend || 0);
+    var h = '<section class="fs-upgrade t-violet">';
 
     if (d.state === 'lifetime_free') {
-      h += '<h3>YOU\'VE EARNED FREE PREMIUM!</h3>' +
-        '<div class="upgrade-savings">You\'ve spent <strong style="color:var(--text-bright)">£' + d.totalSpend.toFixed(2) + '</strong> on individual courses — that covers the full Premium price!</div>' +
-        '<div class="upgrade-desc">Claim your free upgrade to unlock every core academy course forever.</div>' +
-        '<div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:.75rem;">' +
-          '<a href="' + escapeHtml(d.lifetimeLink) + '" target="_blank" class="upgrade-btn">Claim Free Lifetime Premium</a>' +
-        '</div>';
-      if (d.promoCode) {
-        h += '<div class="upgrade-note">Your code <strong>' + escapeHtml(d.promoCode) + '</strong> will be applied automatically.</div>';
-      }
+      h += '<h2>Your spending covers Premium</h2>' +
+        '<p>You have spent ' + spent + ' on single courses, which covers the full Lifetime price. Claim it to open every course.</p>' +
+        '<div class="fs-acc-actions">' + btn(d.lifetimeLink, 'Claim Lifetime Premium') + '</div>';
     } else if (d.state === 'annual_free') {
-      h += '<h3>FREE ANNUAL PREMIUM AVAILABLE!</h3>' +
-        '<div class="upgrade-savings">You\'ve spent <strong style="color:var(--text-bright)">£' + d.totalSpend.toFixed(2) + '</strong> — that covers a full year of Premium!</div>' +
-        '<div class="upgrade-desc">Or upgrade to Lifetime for just <strong style="color:var(--green)">£' + d.lifetimeEffective.toFixed(2) + '</strong>.</div>' +
-        '<div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:.75rem;">' +
-          '<a href="' + escapeHtml(d.annualLink) + '" target="_blank" class="upgrade-btn">Claim Free Annual Premium</a>' +
-          '<a href="' + escapeHtml(d.lifetimeLink) + '" target="_blank" class="upgrade-btn" style="background:transparent;color:var(--gold);border:2px solid var(--gold);">Lifetime — £' + d.lifetimeEffective.toFixed(2) + '</a>' +
-        '</div>';
-      if (d.promoCode) {
-        h += '<div class="upgrade-note">Your code <strong>' + escapeHtml(d.promoCode) + '</strong> will be applied automatically.</div>';
-      }
+      h += '<h2>Your spending covers a year of Premium</h2>' +
+        '<p>You have spent ' + spent + ' on single courses, which covers a year of Premium. Lifetime would cost you ' + pounds(d.lifetimeEffective) + '.</p>' +
+        '<div class="fs-acc-actions">' + btn(d.annualLink, 'Claim Annual Premium') + btn(d.lifetimeLink, 'Lifetime: ' + pounds(d.lifetimeEffective), true) + '</div>';
     } else if (d.state === 'partial_credit') {
-      h += '<h3>UPGRADE TO MATHSWINS PREMIUM</h3>' +
-        '<div class="upgrade-savings">You\'ve spent <strong style="color:var(--text-bright)">£' + d.totalSpend.toFixed(2) + '</strong> on individual courses. ' +
-          'Upgrade for an effective price of <strong style="color:var(--green)">£' + d.lifetimeEffective.toFixed(2) + '</strong></div>' +
-        '<div class="upgrade-desc">Your credit is applied automatically at checkout. Pay once, access forever.</div>' +
-        '<div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:.75rem;">' +
-          '<a href="' + escapeHtml(d.lifetimeLink) + '" target="_blank" class="upgrade-btn">Lifetime — £' + d.lifetimeEffective.toFixed(2) + '</a>' +
-          '<a href="' + escapeHtml(d.annualLink) + '" target="_blank" class="upgrade-btn" style="background:transparent;color:var(--gold);border:2px solid var(--gold);">Annual — £' + d.annualEffective.toFixed(2) + '/yr</a>' +
-        '</div>';
-      if (d.promoCode) {
-        h += '<div class="upgrade-note">Code <strong>' + escapeHtml(d.promoCode) + '</strong> applied at checkout.</div>';
-      } else if (d.totalSpend > 0) {
-        h += '<div class="upgrade-note">Contact us at contact@mathswins.co.uk to claim your £' + d.totalSpend.toFixed(2) + ' credit.</div>';
-      }
+      h += '<h2>Premium, less what you have spent</h2>' +
+        '<p>You have spent ' + spent + ' on single courses. That comes off the price of Premium, which opens every course.</p>' +
+        '<div class="fs-acc-actions">' + btn(d.lifetimeLink, 'Lifetime: ' + pounds(d.lifetimeEffective)) + btn(d.annualLink, 'Annual: ' + pounds(d.annualEffective) + ' a year', true) + '</div>';
+      if (!d.promoCode && d.totalSpend > 0) h += '<p>To claim your ' + spent + ' credit, email contact@mathswins.co.uk.</p>';
     } else {
-      // no_spend
-      h += '<h3>UPGRADE TO MATHSWINS PREMIUM</h3>' +
-        '<div class="upgrade-savings">Get lifetime access to all 9 core academy courses.</div>' +
-        '<div class="upgrade-desc">Pay once, access forever. Every core course included.</div>' +
-        '<div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:.75rem;">' +
-          '<a href="' + escapeHtml(d.lifetimeLink) + '" target="_blank" class="upgrade-btn">Lifetime — £149.99</a>' +
-          '<a href="' + escapeHtml(d.annualLink) + '" target="_blank" class="upgrade-btn" style="background:transparent;color:var(--gold);border:2px solid var(--gold);">Annual — £99.99/yr</a>' +
-        '</div>' +
-        '<div class="upgrade-note">Instant access to every core academy course.</div>';
+      h += '<h2>Premium opens every course</h2>' +
+        '<p>All ' + MP.courseCount + ' Academy courses, with one payment or by the year.</p>' +
+        '<div class="fs-acc-actions">' + btn(d.lifetimeLink, 'Lifetime: ' + pounds(d.lifetimeEffective)) + btn(d.annualLink, 'Annual: ' + pounds(d.annualEffective) + ' a year', true) + '</div>';
     }
+    if (d.promoCode) h += '<p>Your code ' + esc(d.promoCode) + ' is applied at checkout.</p>';
 
-    h += '</div>';
+    h += '</section>';
     slot.innerHTML = h;
-  }
-
-  function waitForGIS(callback) {
-    if (window.google && google.accounts) { callback(); return; }
-    var attempts = 0;
-    var check = setInterval(function() {
-      attempts++;
-      if ((window.google && google.accounts) || attempts > 50) {
-        clearInterval(check);
-        if (window.google && google.accounts) callback();
-      }
-    }, 100);
   }
 
   function renderAndLoad() {
@@ -418,16 +269,9 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
     loadUpgradeCredit();
   }
 
-  // Render on load and on auth changes
-  if (window.mwAuth) {
-    mwAuth.onAuthChange(function() { renderAndLoad(); });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderAndLoad);
-  } else {
-    renderAndLoad();
-  }
+  if (window.mwAuth) mwAuth.onAuthChange(function() { renderAndLoad(); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderAndLoad);
+  else renderAndLoad();
 })();
 </script>
 <!-- gen:cookie-banner -->

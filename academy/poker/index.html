@@ -4,7 +4,7 @@
   scripts/build-lessons.js; no module content or module code lives here.
 -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,9 +21,10 @@
 {"@context":"https://schema.org","@type":"Course","name":"Poker School","description":"21 modules teaching poker mathematics","provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"},"educationalLevel":"Adult Education","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"Self-paced"}}
 </script>
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/maths-box.css">
 <!-- gen:analytics -->
@@ -83,351 +84,94 @@ function mwTrack(eventName,params){
 if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#06080c;--surface:#0c0f16;--surface2:#111620;--border:#1a2030;--border2:#242e40;
-  --gold:#d4a847;--gold-dim:rgba(212,168,71,.08);--gold-glow:rgba(212,168,71,.15);
-  --green:#1a8a5c;--green-bright:#2dd4a0;--red:#c0392b;--red-bright:#ef5350;
-  --blue:#2c6fbb;--cyan:#0e9aa7;--purple:#7c3aed;
-  --text:#d8dce4;--text-bright:#f0f2f6;--muted:#5a6478;
-  --felt:#0a2e1c;--felt-border:#145a38;
-  --card-face:#f2efe6;--card-red:#b71c1c;
-}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
-.outer{max-width:800px;margin:0 auto;padding:0 1rem 2rem}
-a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
-
-/* HERO */
-.hero{text-align:center;padding:3rem 0 1.5rem;border-bottom:1px solid var(--border)}
-.hero-ey{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--green-bright);margin-bottom:.6rem}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;letter-spacing:.04em;color:var(--text-bright);line-height:1.1}
-.hero h1 span{color:var(--green-bright)}
-.hero .tag{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--muted);margin-top:.5rem}
-
-/* STATS */
-.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:1.5rem 0}
-.sc{background:var(--surface);padding:.8rem .4rem;text-align:center}
-.sc .sn{font-family:'DM Mono',monospace;font-size:1.4rem;font-weight:500;color:var(--green-bright)}
-.sc .sl{font-size:.6rem;color:var(--muted);margin-top:.15rem;line-height:1.3}
-
-/* PROOF */
-.proof{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.3rem;margin:1.2rem 0}
-.proof h2{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.04em;color:var(--text-bright);margin-bottom:.6rem}
-.proof-note{font-family:'Crimson Pro',serif;font-size:.85rem;color:var(--muted);line-height:1.6;font-style:italic}
-.proof-note strong{color:var(--green-bright);font-style:normal}
-.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.5rem 0}
-.proof-col h3{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.4rem}
-.proof-row{display:flex;justify-content:space-between;padding:.25rem 0;border-bottom:1px solid var(--border);font-size:.78rem}
-.proof-row .v{font-family:'DM Mono',monospace;font-size:.75rem}
-.proof-row .v.bad{color:var(--red-bright)}.proof-row .v.good{color:var(--green-bright)}
-
-/* MODULE CARDS */
-.mod-section{margin:1.2rem 0}
-.mod-section>h2{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.04em;color:var(--text-bright);margin-bottom:.4rem}
-.tier-group{margin-bottom:.8rem}
-.tier-hdr{display:flex;align-items:center;gap:.5rem;margin-bottom:.3rem}
-.tb{font-family:'DM Mono',monospace;font-size:.58rem;padding:2px 8px;border-radius:5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
-.tb-b{background:rgba(44,111,187,.12);color:var(--blue)}
-.tb-a{background:var(--gold-dim);color:var(--gold)}
-.tb-m{background:rgba(124,58,237,.1);color:var(--purple)}
-.tb-p{background:rgba(239,68,68,.1);color:#ef5350}
-.tp{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--muted)}
-.mc{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.6rem .8rem;margin-bottom:.3rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:all .12s}
-.mc:hover{border-color:var(--green-bright);transform:translateX(3px)}
-.mc .mn{font-size:.82rem;font-weight:600}.mc .md{font-size:.65rem;color:var(--muted)}.mc .mq{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--muted)}
-.mc.locked{opacity:.5;pointer-events:none;position:relative}
-/* A module with its own lesson page is a link. It stays clickable when locked: the lesson page shows what the module covers and how to unlock it. */
-a.mc{color:inherit;text-decoration:none}
-a.mc.locked{pointer-events:auto}
-.mc.locked::after{content:'\1F512';position:absolute;right:.8rem;top:50%;transform:translateY(-50%);font-size:.9rem}
-.mc.locked:hover{border-color:var(--border);transform:none}
-.unlock-banner{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:1rem;margin:.8rem 0;text-align:center}
-.unlock-banner h4{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:.3rem}
-.unlock-banner p{font-size:.75rem;color:var(--muted);margin-bottom:.5rem}
-.unlock-banner .unlock-btn{display:inline-block;padding:.4rem 1.2rem;border:2px solid var(--green-bright);border-radius:8px;background:transparent;color:var(--green-bright);font-family:'DM Mono',monospace;font-size:.72rem;font-weight:500;cursor:pointer;transition:all .15s}
-.unlock-banner .unlock-btn:hover{background:var(--green-bright);color:#fff}
-.unlock-banner .unlock-price{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--muted);margin-top:.3rem}
-
-.cta-row{display:flex;gap:.5rem;justify-content:center;margin:1.2rem 0;flex-wrap:wrap}
-.cta{padding:.55rem 1.3rem;border-radius:8px;font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;border:2px solid var(--border);transition:all .15s}
-.cta-p{background:var(--green-bright);color:#000;border-color:var(--green-bright)}
-.cta-g{background:transparent;color:var(--green-bright);border-color:var(--green-bright)}
-/* A call to action that is a link looks the same as one that is a button. */
-a.cta,a.cta:hover{text-decoration:none}
-
-.disc{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:1rem;margin:1rem 0}
-.disc h2{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--text-bright);margin-bottom:.4rem}
-.disc p{font-family:'Crimson Pro',serif;font-size:.85rem;color:var(--muted);line-height:1.6;font-style:italic;margin-bottom:.3rem}
-.disc p strong{color:var(--green-bright);font-style:normal}
-
-.screen{display:none}.screen.active{display:block}
-
-/* LESSON SCREEN */
-.les-top{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border);margin-bottom:.5rem}
-.les-title{font-size:.9rem;font-weight:600}.les-prog{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--muted)}
-.pbar{background:var(--border);border-radius:3px;height:4px;margin-bottom:.5rem;overflow:hidden}
-.pfill{height:100%;background:var(--green-bright);border-radius:3px;transition:width .3s}
-.hud{display:flex;gap:1rem;justify-content:center;padding:.3rem 0;margin-bottom:.4rem}
-.hud-b{text-align:center}.hud-b .hn{font-family:'DM Mono',monospace;font-size:.95rem;font-weight:500}.hud-b .hl{font-size:.5rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-
-/* TUTORIAL */
-.tut{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:.5rem;line-height:1.75;font-size:.85rem}
-.tut h3{color:var(--green-bright);font-size:.88rem;margin-bottom:.3rem}
-.tut p{margin-bottom:.4rem}
-.tut .pt{padding:.4rem .7rem;margin:.4rem 0;border-radius:6px;border-left:3px solid var(--green-bright);background:rgba(45,212,160,.06)}
-.tut .dg{padding:.4rem .7rem;margin:.4rem 0;border-radius:6px;border-left:3px solid var(--red-bright);background:rgba(239,83,80,.06);color:var(--red-bright)}
-.tut .mb{font-family:'DM Mono',monospace;background:var(--bg);border-radius:6px;padding:.5rem;margin:.4rem 0;font-size:.78rem;line-height:1.8}
-.tut .mb .pos{color:var(--green-bright)}.tut .mb .neg{color:var(--red-bright)}
-.tut .pln{font-family:'Crimson Pro',serif;font-size:.88rem;color:var(--cyan);font-style:italic;margin:.3rem 0}
-
-/* POKER TABLE */
-.felt{background:linear-gradient(180deg,#0a2e1c,#082618);border-radius:14px;padding:1rem;margin-bottom:.5rem;border:2px solid var(--felt-border)}
-.board-area{text-align:center;margin:.5rem 0}
-.board-label{font-size:.5rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem}
-.cr{display:flex;gap:.3rem;justify-content:center;flex-wrap:wrap;margin:.2rem 0}
-.your-hand{text-align:center;margin:.5rem 0}
-.fdiv{height:1px;background:rgba(255,255,255,.06);margin:.4rem 0}
-
-/* POT & INFO */
-.pot-info{display:flex;justify-content:center;gap:1rem;margin:.4rem 0}
-.pi-box{text-align:center;background:rgba(0,0,0,.2);border-radius:6px;padding:.3rem .6rem}
-.pi-box .pi-lbl{font-size:.5rem;color:rgba(255,255,255,.35);text-transform:uppercase}
-.pi-box .pi-val{font-family:'DM Mono',monospace;font-size:.9rem;color:var(--gold)}
-
-/* CARDS — same as blackjack */
-.c{width:46px;height:64px;background:var(--card-face);border-radius:5px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-weight:500;box-shadow:0 2px 5px rgba(0,0,0,.4);line-height:1}
-.c .r{font-size:.85rem}.c .s{font-size:.75rem}
-.c.rd{color:var(--card-red)}.c.bk{color:#1a1a1a}
-.c.fd{background:linear-gradient(135deg,#14305a,#0c2040);border:1.5px solid #1e4070}
-.c.fd .r,.c.fd .s{visibility:hidden}
-
-/* ACTIONS */
-.ar{display:flex;gap:.3rem;justify-content:center;margin:.4rem 0;flex-wrap:wrap}
-.ab{padding:.4rem .9rem;border-radius:7px;border:1.5px solid var(--border2);background:var(--surface2);color:var(--text);font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .1s}
-.ab:hover{border-color:var(--green-bright)}.ab.dis{opacity:.2;pointer-events:none}
-
-/* ANALYSIS */
-.an{display:none;background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:.9rem;margin-bottom:.4rem;font-size:.8rem;line-height:1.6}
-.an.show{display:block;animation:su .25s ease-out}
-@keyframes su{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.an h3{color:var(--green-bright);font-size:.8rem;margin-bottom:.2rem;font-weight:600}
-.ag{display:grid;grid-template-columns:1fr 1fr;gap:.25rem;margin:.3rem 0}
-.ac{background:var(--bg);border-radius:5px;padding:.3rem .4rem;text-align:center}
-.ac .al{font-size:.5rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.ac .av{font-family:'DM Mono',monospace;font-size:.82rem}
-.ac .av.pos{color:var(--green-bright)}.ac .av.neg{color:var(--red-bright)}
-.rsn{margin:.3rem 0;padding:.4rem .6rem;border-left:2px solid var(--green-bright);color:var(--muted);font-size:.75rem;line-height:1.6}
-.rsn strong{color:var(--text)}
-.pln{font-family:'Crimson Pro',serif;font-size:.82rem;color:var(--cyan);margin:.3rem 0;font-style:italic}
-.vrd{padding:.35rem;border-radius:6px;text-align:center;font-weight:600;font-size:.8rem;margin:.3rem 0}
-.vrd.ok{background:rgba(45,212,160,.08);color:var(--green-bright)}
-.vrd.no{background:rgba(239,83,80,.08);color:var(--red-bright)}
-.vrd.nu{background:rgba(212,168,71,.06);color:var(--gold)}
-.nb{display:inline-block;margin-top:.3rem;padding:.3rem .9rem;border:none;border-radius:6px;background:var(--green-bright);color:#000;font-family:'Outfit',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer}
-.bb{display:inline-block;margin:.4rem 0;padding:.3rem .9rem;border:none;border-radius:6px;background:var(--border);color:var(--text);font-family:'Outfit',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer}
-
-/* RANGE GRID */
-.range-grid{display:grid;grid-template-columns:repeat(13,1fr);gap:1px;margin:.5rem 0;font-size:.5rem;font-family:'DM Mono',monospace}
-.rg-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:2px;cursor:default;font-size:.48rem;line-height:1}
-.rg-cell.suited{background:rgba(45,212,160,.15);color:var(--green-bright)}
-.rg-cell.offsuit{background:rgba(212,168,71,.1);color:var(--gold)}
-.rg-cell.pair{background:rgba(44,111,187,.15);color:var(--blue)}
-.rg-cell.fold{background:var(--border);color:var(--muted)}
-.rg-cell.play{border:1px solid var(--green-bright)}
-
-/* RESULTS */
-.res{text-align:center;padding:2rem 0}
-.res h2{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--text-bright)}
-.res .big{font-family:'DM Mono',monospace;font-size:2.8rem;color:var(--green-bright);margin:.4rem 0}
-.res .det{color:var(--muted);line-height:1.8;font-size:.8rem;margin-bottom:.8rem}
-
-@media(max-width:600px){
-  .stats-bar{grid-template-columns:repeat(2,1fr)}
-  .proof-grid{grid-template-columns:1fr}
-  .hero h1{font-size:2.2rem}
-  .range-grid{font-size:.4rem}
-}
-</style>
 </head>
-<body>
-<div class="outer">
+<body class="fs">
+<a class="fs-skip" href="#main">Skip to content</a>
+<div class="fs-site">
+<main id="main">
 
-<!-- ═══════════════════════════════════
-     LANDING PAGE
-     ═══════════════════════════════════ -->
-<div id="landing" class="screen active">
-<div class="hero">
-<div class="hero-ey">MathsWins Academy</div>
-<h1>POKER <span>SCHOOL</span></h1>
-<div class="tag">The maths behind every decision at the table.</div>
-</div>
-
-<div class="stats-bar">
-<div class="sc"><div class="sn">−4 BB/hr</div><div class="sl">Average recreational<br>player loss rate</div></div>
-<div class="sc"><div class="sn">0 BB/hr</div><div class="sl">Breakeven player<br>(understands pot odds)</div></div>
-<div class="sc"><div class="sn">+5 BB/hr</div><div class="sl">Winning regular<br>(applies range theory)</div></div>
-<div class="sc"><div class="sn">+10 BB/hr</div><div class="sl">Strong player<br>(Game Theory Optimal + exploitation)</div></div>
-<div style="grid-column:1/-1;background:var(--surface);padding:.4rem .6rem;text-align:center"><div class="sl" style="font-size:.58rem;color:var(--muted)">BB/hr = Big Blinds won per hour — the standard profit measure in poker</div></div>
+<div class="fs-head t-orange" data-sign="×">
+<p class="fs-crumbs"><a href="/academy/">Academy</a><span aria-hidden="true">/</span><span>Poker School</span></p>
+<h1>Poker School</h1>
+<p>21 lessons on the maths behind each decision at the table, from hand rankings and pot odds to bankroll.</p>
+<p>Lesson 1 is free. Each lesson ends with questions that are marked as you go.</p>
+<p class="fs-start"><a class="fs-btn" href="/academy/poker/module-1/">Start lesson 1 for free</a></p>
 </div>
 
-<div class="proof">
-<h2>WHY MATHS WINS AT POKER</h2>
-<div class="proof-grid">
-<div class="proof-col">
-<h3>The recreational player</h3>
-<div class="proof-row"><span>Plays too many hands</span><span class="v bad">Plays 40%+ of hands</span></div>
-<div class="proof-row"><span>Calls without pot odds</span><span class="v bad">−EV (unprofitable) calls</span></div>
-<div class="proof-row"><span>Ignores position</span><span class="v bad">Blind to advantage</span></div>
-<div class="proof-row"><span>Doesn't count outs</span><span class="v bad">Guessing</span></div>
-<div class="proof-row"><span>Chases flushes/straights</span><span class="v bad">Overvalues draws</span></div>
+<section class="fs-buy" aria-labelledby="buy-h">
+<h2 id="buy-h">Choose your access</h2>
+<div id="mw-buy-section">
+<div class="fs-tiers">
+<div class="fs-tier t-paper" data-tier="basic"><span class="fs-tier-name">Basic</span><span class="fs-tier-price" data-price="poker.basic"></span><span class="fs-tier-range" data-tier-range="poker.basic"></span><a class="fs-btn" href="https://buy.stripe.com/eVq00c7775lBbR9eHfcwg0o" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="fs-tier t-lime" data-tier="advanced"><span class="fs-tier-name">Advanced</span><span class="fs-tier-price" data-price="poker.advanced"></span><span class="fs-tier-range" data-tier-range="poker.advanced"></span><a class="fs-btn" href="https://buy.stripe.com/8x228k0IJ01h7AT7eNcwg0q" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="fs-tier t-orange" data-tier="master"><span class="fs-tier-name">Master</span><span class="fs-tier-price" data-price="poker.master"></span><span class="fs-tier-range" data-tier-range="poker.master"></span><a class="fs-btn" href="https://buy.stripe.com/8x2cMYcrr3dt9J156Fcwg0r" target="_blank" rel="noopener">Get Master</a></div>
+<div class="fs-tier t-violet" data-tier="pro"><span class="fs-tier-name">Pro</span><span class="fs-tier-price" data-price="poker.pro"></span><span class="fs-tier-range" data-tier-range="poker.pro"></span><a class="fs-btn" href="https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p" target="_blank" rel="noopener">Get Pro</a></div>
 </div>
-<div class="proof-col">
-<h3>The Poker School graduate</h3>
-<div class="proof-row"><span>Plays 18-22% of hands</span><span class="v good">Disciplined</span></div>
-<div class="proof-row"><span>Calculates pot odds</span><span class="v good">+EV (profitable) only</span></div>
-<div class="proof-row"><span>Adjusts by position</span><span class="v good">Positional edge</span></div>
-<div class="proof-row"><span>Counts outs precisely</span><span class="v good">Rule of 2 and 4</span></div>
-<div class="proof-row"><span>Folds when odds say fold</span><span class="v good">Discipline = profit</span></div>
+<p>One payment, no subscription. A higher tier includes every lesson of the tiers below it.</p>
 </div>
-</div>
-<div class="proof-note">Poker is the only common casino/card game where <strong>the house doesn't have an edge against you</strong> — you're playing against other humans. The house takes a small <strong>rake</strong> (the small fee the casino takes from each pot), but your opponent's mistakes are your profit. The maths isn't about beating the casino. It's about <strong>being better than the other players at the table</strong>.</div>
-</div>
-
-<div class="disc">
-<h2>POKER VS BLACKJACK: THE KEY DIFFERENCE</h2>
-<p>In blackjack, perfect play reduces the house edge to 0.5% — but you still lose long-term. In poker, <strong>there is no house edge</strong>. You play against other people. If you make better mathematical decisions than your opponents, you win their money. The rake is the cost of playing — typically 2.5-5% of each pot, capped.</p>
-<p>This school teaches you to make <strong>better mathematical decisions</strong> than 90% of recreational players. That's the edge. That's the profit.</p>
-</div>
-
-<div class="mod-section">
-<h2>CURRICULUM — 21 MODULES</h2>
-
-<div class="tier-group">
-<div class="tier-hdr"><span class="tb tb-b">Basic</span><span class="tp"><span data-price="poker.basic"></span> · <span data-tier-range="poker.basic"></span></span></div>
-<a class="mc" data-module="1" href="/academy/poker/module-1/"><div><div class="mn">1. Hand Rankings & Starting Hands</div><div class="md">Why the ranking is what it is, kickers and split pots, and what your two cards are worth.</div></div><div class="mq">Lesson</div></a>
-
-<div id="mw-buy-section" style="margin:1.5rem 0;">
-<h4 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:#e8ecf4;letter-spacing:.03em;margin-bottom:1rem;text-align:center;">CHOOSE YOUR ACCESS</h4>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
-
-<div style="background:#0a0d14;border:1px solid #161c28;border-radius:8px;padding:1.25rem;text-align:center;" data-tier="basic">
-<div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#e8ecf4;">BASIC</div>
-<div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:#2dd4a0;margin:.5rem 0;"><span data-price="poker.basic"></span></div>
-<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;"><span data-tier-range="poker.basic"></span></div>
-<a href="https://buy.stripe.com/eVq00c7775lBbR9eHfcwg0o" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:#2dd4a0;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Basic</a>
-</div>
-
-<div style="background:#0a0d14;border:1px solid #161c28;border-radius:8px;padding:1.25rem;text-align:center;" data-tier="advanced">
-<div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#e8ecf4;">ADVANCED</div>
-<div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:#2dd4a0;margin:.5rem 0;"><span data-price="poker.advanced"></span></div>
-<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;"><span data-tier-range="poker.advanced"></span></div>
-<a href="https://buy.stripe.com/8x228k0IJ01h7AT7eNcwg0q" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:#2dd4a0;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Advanced</a>
-</div>
-
-<div style="background:#0a0d14;border:2px solid #2dd4a0;border-radius:8px;padding:1.25rem;text-align:center;position:relative;" data-tier="master">
-<div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#2dd4a0;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:.6rem;padding:2px 10px;border-radius:4px;text-transform:uppercase;letter-spacing:.08em;">Most Popular</div>
-<div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#e8ecf4;">MASTER</div>
-<div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:#2dd4a0;margin:.5rem 0;"><span data-price="poker.master"></span></div>
-<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;"><span data-tier-range="poker.master"></span></div>
-<a href="https://buy.stripe.com/8x2cMYcrr3dt9J156Fcwg0r" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:#2dd4a0;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Master</a>
-</div>
-
-<div style="background:#0a0d14;border:1px solid #161c28;border-radius:8px;padding:1.25rem;text-align:center;" data-tier="pro">
-<div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#e8ecf4;">PRO</div>
-<div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:#2dd4a0;margin:.5rem 0;"><span data-price="poker.pro"></span></div>
-<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;"><span data-tier-range="poker.pro"></span></div>
-<a href="https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:#2dd4a0;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Pro</a>
-</div>
-
-</div>
-<div style="text-align:center;margin-top:.75rem;font-size:.8rem;color:#4a5568;">Lifetime access · Instant delivery · No subscription</div>
-</div>
-
-<div style="text-align:center;margin:1rem 0;padding:.75rem;border:1px solid #161c28;border-radius:6px;background:#0a0d14;">
-<span style="font-family:'Outfit',sans-serif;font-size:.8rem;color:#4a5468;">Want everything? </span>
-<a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.8rem;color:#d4a847;text-decoration:none;">MathsWins Premium →</a>
-</div>
-
-<a class="mc locked" data-module="2" href="/academy/poker/module-2/"><div><div class="mn">2. Pot Odds & Outs</div><div class="md">Counting outs, calculating pot odds, the Rule of 2 and 4</div></div><div class="mq">Lesson</div></a>
-<a class="mc locked" data-module="3" href="/academy/poker/module-3/"><div><div class="mn">3. Position & Pre-flop Strategy</div><div class="md">Why the same cards are worth less in some seats: the blinds, players still to act, and counting a range.</div></div><div class="mq">Lesson</div></a>
-<a class="mc locked" data-module="4" href="/academy/poker/module-4/"><div><div class="mn">4. Post-flop Fundamentals</div><div class="md">What the flop usually gives you, wet and dry boards, and the price of a bluff.</div></div><div class="mq">Lesson</div></a>
-<a class="mc locked" data-module="5" href="/academy/poker/module-5/"><div><div class="mn">5. Equity vs Range</div><div class="md">Counting combinations, blockers, and your chances against a whole range.</div></div><div class="mq">Lesson</div></a>
-<a class="mc locked" data-module="6" href="/academy/poker/module-6/"><div><div class="mn">6. Implied Odds & Reverse Implied</div><div class="md">When future winnings justify a call: the money you need later, the stack that caps it, and hitting but still losing.</div></div><div class="mq">Lesson</div></a>
-<a class="mc locked" data-module="7" href="/academy/poker/module-7/"><div><div class="mn">7. Bet Sizing Theory</div><div class="md">The two prices every bet sets, balancing value bets and bluffs, and sizing a value bet.</div></div><div class="mq">Lesson</div></a>
-</div>
-
-<div class="tier-group">
-<div class="tier-hdr"><span class="tb tb-a">Advanced</span><span class="tp"><span data-price="poker.advanced"></span> · <span data-tier-range="poker.advanced"></span></span></div>
-<a class="mc locked" data-module="8" href="/academy/poker/module-8/"><div><div class="mn">8. Opponent Profiling</div><div class="md">VPIP, PFR and aggression, how many hands a stat needs, and exploiting what you measure.</div></div><div class="mq">Lesson</div></a>
-<a class="mc locked" data-module="9" href="/academy/poker/module-9/"><div><div class="mn">9. GTO Fundamentals</div><div class="md">The balanced strategy no opponent can beat: balanced bluffing, minimum defence, and when to leave balance to exploit.</div></div><div class="mq">Lesson</div></a>
-<a class="mc locked" data-module="10" href="/academy/poker/module-10/"><div><div class="mn">10. Tournament Strategy & ICM</div><div class="md">Why tournament chips aren't money: ICM worked place by place, and the extra equity an all-in call needs.</div></div><div class="mq">Lesson</div></a>
-<a class="mc locked" data-module="11" href="/academy/poker/module-11/"><div><div class="mn">11. Combinatorics & Hand Counting</div><div class="md">Counting combinations exactly: what the board and your own cards remove, and value hands against bluffs.</div></div><div class="mq">Lesson</div></a>
-<a class="mc locked" data-module="12" href="/academy/poker/module-12/"><div><div class="mn">12. Short Stack Mathematics</div><div class="md">All-in or fold with ten big blinds: fold equity counted from a stated range, and the price of calling a shove.</div></div><div class="mq">Lesson</div></a>
-<a class="mc locked" data-module="13" href="/academy/poker/module-13/"><div><div class="mn">13. Tournament Deal Mathematics</div><div class="md">Chip chop against ICM chop, why satellites fold strong hands, and a knockout bounty turned into chips.</div></div><div class="mq">Lesson</div></a>
-<a class="mc locked" data-module="14" href="/academy/poker/module-14/"><div><div class="mn">14. Chip Leader & Bubble Strategy</div><div class="md">Bubble factor worked out with ICM: what an all-in risks and gains for each stack near the prizes.</div></div><div class="mq">Lesson</div></a>
-</div>
-
-<div class="tier-group">
-<div class="tier-hdr"><span class="tb tb-m">Master</span><span class="tp"><span data-price="poker.master"></span> · <span data-tier-range="poker.master"></span></span></div>
-<a class="mc locked" data-module="15" href="/academy/poker/module-15/"><div><div class="mn">15. Optimal Bluffing Frequency</div><div class="md">The fold rate a bluff needs, how many bluffs a bet size allows, and which hands to bluff with.</div></div><div class="mq">Lesson</div></a>
-<a class="mc locked" data-module="16" href="/academy/poker/module-16/"><div><div class="mn">16. Bet Sizing Theory (Advanced)</div><div class="md">Stack-to-pot ratio, how a called bet grows the pot, and the bet size that gets a stack in by the river.</div></div><div class="mq">Lesson</div></a>
-<a class="mc locked" data-module="17" href="/academy/poker/module-17/"><div><div class="mn">17. Exploitative Mathematics</div><div class="md">Bayes' rule with counts: how often a bet is a bluff, and what an opponent's folding or calling mistake is worth.</div></div><div class="mq">Lesson</div></a>
-</div>
-
-<div class="tier-group">
-<div class="tier-hdr"><span class="tb tb-p">Pro</span><span class="tp"><span data-price="poker.pro"></span> · <span data-tier-range="poker.pro"></span></span></div>
-<a class="mc locked" data-module="18" href="/academy/poker/module-18/"><div><div class="mn">18. Bankroll Management & Kelly Criterion</div><div class="md">Why a winning player can still go broke: risk of ruin for any bankroll, and the Kelly criterion.</div></div><div class="mq">Lesson</div></a>
-<a class="mc locked" data-module="19" href="/academy/poker/module-19/"><div><div class="mn">19. Variance & Downswing Mathematics</div><div class="md">The chance a winner is behind after any number of hands, how well results show a win rate, and how deep downswings go.</div></div><div class="mq">Lesson</div></a>
-<a class="mc locked" data-module="20" href="/academy/poker/module-20/"><div><div class="mn">20. Tilt, Psychology & EV of Discipline</div><div class="md">What your worst play costs, why past losses don't change the next hand, and when stopping is the best play.</div></div><div class="mq">Lesson</div></a>
-<a class="mc locked" data-module="21" href="/academy/poker/module-21/"><div><div class="mn">21. Bluffing in Practice</div><div class="md">Semi-bluffs worked out, why bluffs fail against several players, calling an all-in bully, and Three Card Brag odds.</div></div><div class="mq">Lesson</div></a>
-</div>
-
-<div class="cta-row">
-<a class="cta cta-p" href="/academy/poker/module-1/">Try Module 1 Free</a>
-</div>
-
-<div style="max-width:700px;margin:2rem auto;padding:1.5rem;border-top:1px solid #161c28">
-<div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#4a5568;letter-spacing:.05em;margin-bottom:1rem">YOU MIGHT ALSO LIKE</div>
-<div style="display:flex;gap:1rem;flex-wrap:wrap">
-<a href="/academy/blackjack/" style="flex:1;min-width:200px;padding:1rem;background:#0a0d14;border:1px solid #161c28;border-radius:8px;text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='#d4a847'" onmouseout="this.style.borderColor='#161c28'">
-<div style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;color:#e8ecf4;margin-bottom:.3rem">Blackjack Academy</div>
-<div style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.8rem;color:#4a5568">Apply probability to blackjack</div>
-</a>
-<a href="/academy/sports-betting/" style="flex:1;min-width:200px;padding:1rem;background:#0a0d14;border:1px solid #161c28;border-radius:8px;text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='#d4a847'" onmouseout="this.style.borderColor='#161c28'">
-<div style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;color:#e8ecf4;margin-bottom:.3rem">Sports Betting Maths</div>
-<div style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.8rem;color:#4a5568">Same EV framework</div>
-</a>
-</div>
-</div>
-
-<section class="related-courses" style="margin-top:3rem;padding:2rem;background:var(--surface);border:1px solid var(--border);border-radius:10px">
-<h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-bottom:1.5rem;letter-spacing:.05em">EXPLORE THE ACADEMY</h3>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem">
-<a href="/academy/blackjack/" style="display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid #d4a847;border-radius:6px;text-decoration:none;transition:border-color .2s">
-<span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#d4a847;display:block;margin-bottom:.25rem">BLACKJACK ACADEMY</span>
-<span style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.9rem;color:var(--text);line-height:1.4">The other casino game where mathematics gives you a genuine edge.</span>
-</a>
-<a href="/academy/sports-betting/" style="display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid #2563eb;border-radius:6px;text-decoration:none;transition:border-color .2s">
-<span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#2563eb;display:block;margin-bottom:.25rem">SPORTS BETTING MATHS</span>
-<span style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.9rem;color:var(--text);line-height:1.4">Same probability concepts — implied odds, expected value, bankroll management.</span>
-</a>
-<a href="/academy/trading/" style="display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid #10b981;border-radius:6px;text-decoration:none;transition:border-color .2s">
-<span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#10b981;display:block;margin-bottom:.25rem">TRADING MATHS</span>
-<span style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.9rem;color:var(--text);line-height:1.4">Kelly criterion and position sizing apply to both poker bankrolls and trading accounts.</span>
-</a>
-</div>
+<p>Want every course? <a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" rel="noopener">MathsWins Premium</a> opens all of them.</p>
 </section>
-</div>
+
+<h2 class="fs-band">Basic<span data-price="poker.basic"></span><span data-tier-range="poker.basic"></span></h2>
+<div class="fs-lessons">
+<a class="mc" data-module="1" href="/academy/poker/module-1/"><span class="mc-n" aria-hidden="true">1</span><span class="mc-free">Free: start here</span><span class="mn">Hand Rankings & Starting Hands</span><span class="md">Why the ranking is what it is, kickers and split pots, and what your two cards are worth.</span><span class="mq">Lesson 1</span></a>
+<a class="mc locked" data-module="2" href="/academy/poker/module-2/"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Pot Odds & Outs</span><span class="md">Counting outs, calculating pot odds, the Rule of 2 and 4</span><span class="mq">Lesson 2<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
+<a class="mc locked" data-module="3" href="/academy/poker/module-3/"><span class="mc-n" aria-hidden="true">3</span><span class="mn">Position & Pre-flop Strategy</span><span class="md">Why the same cards are worth less in some seats: the blinds, players still to act, and counting a range.</span><span class="mq">Lesson 3<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
+<a class="mc locked" data-module="4" href="/academy/poker/module-4/"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Post-flop Fundamentals</span><span class="md">What the flop usually gives you, wet and dry boards, and the price of a bluff.</span><span class="mq">Lesson 4<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
+<a class="mc locked" data-module="5" href="/academy/poker/module-5/"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Equity vs Range</span><span class="md">Counting combinations, blockers, and your chances against a whole range.</span><span class="mq">Lesson 5<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
+<a class="mc locked" data-module="6" href="/academy/poker/module-6/"><span class="mc-n" aria-hidden="true">6</span><span class="mn">Implied Odds & Reverse Implied</span><span class="md">When future winnings justify a call: the money you need later, the stack that caps it, and hitting but still losing.</span><span class="mq">Lesson 6<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
+<a class="mc locked" data-module="7" href="/academy/poker/module-7/"><span class="mc-n" aria-hidden="true">7</span><span class="mn">Bet Sizing Theory</span><span class="md">The two prices every bet sets, balancing value bets and bluffs, and sizing a value bet.</span><span class="mq">Lesson 7<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
 </div>
 
-
+<h2 class="fs-band">Advanced<span data-price="poker.advanced"></span><span data-tier-range="poker.advanced"></span></h2>
+<div class="fs-lessons t-lime">
+<a class="mc locked" data-module="8" href="/academy/poker/module-8/"><span class="mc-n" aria-hidden="true">8</span><span class="mn">Opponent Profiling</span><span class="md">VPIP, PFR and aggression, how many hands a stat needs, and exploiting what you measure.</span><span class="mq">Lesson 8<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
+<a class="mc locked" data-module="9" href="/academy/poker/module-9/"><span class="mc-n" aria-hidden="true">9</span><span class="mn">GTO Fundamentals</span><span class="md">The balanced strategy no opponent can beat: balanced bluffing, minimum defence, and when to leave balance to exploit.</span><span class="mq">Lesson 9<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
+<a class="mc locked" data-module="10" href="/academy/poker/module-10/"><span class="mc-n" aria-hidden="true">10</span><span class="mn">Tournament Strategy & ICM</span><span class="md">Why tournament chips aren't money: ICM worked place by place, and the extra equity an all-in call needs.</span><span class="mq">Lesson 10<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
+<a class="mc locked" data-module="11" href="/academy/poker/module-11/"><span class="mc-n" aria-hidden="true">11</span><span class="mn">Combinatorics & Hand Counting</span><span class="md">Counting combinations exactly: what the board and your own cards remove, and value hands against bluffs.</span><span class="mq">Lesson 11<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
+<a class="mc locked" data-module="12" href="/academy/poker/module-12/"><span class="mc-n" aria-hidden="true">12</span><span class="mn">Short Stack Mathematics</span><span class="md">All-in or fold with ten big blinds: fold equity counted from a stated range, and the price of calling a shove.</span><span class="mq">Lesson 12<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
+<a class="mc locked" data-module="13" href="/academy/poker/module-13/"><span class="mc-n" aria-hidden="true">13</span><span class="mn">Tournament Deal Mathematics</span><span class="md">Chip chop against ICM chop, why satellites fold strong hands, and a knockout bounty turned into chips.</span><span class="mq">Lesson 13<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
+<a class="mc locked" data-module="14" href="/academy/poker/module-14/"><span class="mc-n" aria-hidden="true">14</span><span class="mn">Chip Leader & Bubble Strategy</span><span class="md">Bubble factor worked out with ICM: what an all-in risks and gains for each stack near the prizes.</span><span class="mq">Lesson 14<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
 </div>
-<script src="/assets/pricing.js"></script>
-<script src="/auth/mw-auth.js"></script>
+
+<h2 class="fs-band">Master<span data-price="poker.master"></span><span data-tier-range="poker.master"></span></h2>
+<div class="fs-lessons t-orange">
+<a class="mc locked" data-module="15" href="/academy/poker/module-15/"><span class="mc-n" aria-hidden="true">15</span><span class="mn">Optimal Bluffing Frequency</span><span class="md">The fold rate a bluff needs, how many bluffs a bet size allows, and which hands to bluff with.</span><span class="mq">Lesson 15<span class="mq-open">: open</span><span class="mq-locked">: needs Master</span></span></a>
+<a class="mc locked" data-module="16" href="/academy/poker/module-16/"><span class="mc-n" aria-hidden="true">16</span><span class="mn">Bet Sizing Theory (Advanced)</span><span class="md">Stack-to-pot ratio, how a called bet grows the pot, and the bet size that gets a stack in by the river.</span><span class="mq">Lesson 16<span class="mq-open">: open</span><span class="mq-locked">: needs Master</span></span></a>
+<a class="mc locked" data-module="17" href="/academy/poker/module-17/"><span class="mc-n" aria-hidden="true">17</span><span class="mn">Exploitative Mathematics</span><span class="md">Bayes' rule with counts: how often a bet is a bluff, and what an opponent's folding or calling mistake is worth.</span><span class="mq">Lesson 17<span class="mq-open">: open</span><span class="mq-locked">: needs Master</span></span></a>
+</div>
+
+<h2 class="fs-band">Pro<span data-price="poker.pro"></span><span data-tier-range="poker.pro"></span></h2>
+<div class="fs-lessons t-violet">
+<a class="mc locked" data-module="18" href="/academy/poker/module-18/"><span class="mc-n" aria-hidden="true">18</span><span class="mn">Bankroll Management & Kelly Criterion</span><span class="md">Why a winning player can still go broke: risk of ruin for any bankroll, and the Kelly criterion.</span><span class="mq">Lesson 18<span class="mq-open">: open</span><span class="mq-locked">: needs Pro</span></span></a>
+<a class="mc locked" data-module="19" href="/academy/poker/module-19/"><span class="mc-n" aria-hidden="true">19</span><span class="mn">Variance & Downswing Mathematics</span><span class="md">The chance a winner is behind after any number of hands, how well results show a win rate, and how deep downswings go.</span><span class="mq">Lesson 19<span class="mq-open">: open</span><span class="mq-locked">: needs Pro</span></span></a>
+<a class="mc locked" data-module="20" href="/academy/poker/module-20/"><span class="mc-n" aria-hidden="true">20</span><span class="mn">Tilt, Psychology & EV of Discipline</span><span class="md">What your worst play costs, why past losses don't change the next hand, and when stopping is the best play.</span><span class="mq">Lesson 20<span class="mq-open">: open</span><span class="mq-locked">: needs Pro</span></span></a>
+<a class="mc locked" data-module="21" href="/academy/poker/module-21/"><span class="mc-n" aria-hidden="true">21</span><span class="mn">Bluffing in Practice</span><span class="md">Semi-bluffs worked out, why bluffs fail against several players, calling an all-in bully, and Three Card Brag odds.</span><span class="mq">Lesson 21<span class="mq-open">: open</span><span class="mq-locked">: needs Pro</span></span></a>
+</div>
+
+<div class="fs-text">
+<h2>How poker differs from casino games</h2>
+<p>In poker you play against the other players, not against the house. The house takes a small fee from each pot, called the rake, and has no stake in who wins the hand.</p>
+<p>That is why the maths matters here: the players who make better decisions than the others at the table gain what the others lose, less the rake. This course teaches how to work those decisions out. It does not promise that you will win.</p>
+</div>
+
+<h2 class="fs-band">More in the Academy</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/blackjack/"><span class="fs-tile-title">Blackjack Academy</span><span class="fs-tile-desc">Probability applied to another card game, this time against the house.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/academy/sports-betting/"><span class="fs-tile-title">Sports Betting Maths</span><span class="fs-tile-desc">The same ideas in another setting: implied odds, expected value and bankroll.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/academy/trading/"><span class="fs-tile-title">Trading Maths</span><span class="fs-tile-desc">The Kelly criterion and position sizing, which Poker School meets as bankroll.</span><span class="fs-tile-foot">Open the course</span></a>
+</div>
+
+</main>
 <!-- gen:gambling-notice -->
 <aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
 <!-- /gen:gambling-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
 <!-- gen:cookie-banner -->
 <div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
 <span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>

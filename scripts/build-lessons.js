@@ -438,7 +438,7 @@ function render(lesson, entry, ctx) {
     return '<h2><span class="num">' + (i + 1) + '</span>' + r.fill(s.title) + '</h2>\n' + r.blocks(s.body);
   }).join('\n\n');
 
-  var body = '<body class="lesson-page">\n' +
+  var body = '<body class="lesson-page fs">\n' +
     '<!-- Built by scripts/build-lessons.js from ' + path.relative(ROOT, entry.source).split(path.sep).join('/') + '. Do not edit by hand. -->\n' +
     '<main class="lesson' + (free ? '' : ' locked') + '" data-course="' + entry.course + '" data-module="' + entry.module + '">\n\n' +
     '<div class="kicker"><a href="/academy/' + entry.course + '/">' + esc(courseName) + '</a> · Module ' + entry.module + '</div>\n' +
