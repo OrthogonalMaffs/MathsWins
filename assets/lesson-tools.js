@@ -103,6 +103,25 @@
     if (want && r.cards.length !== want) return { error: what.charAt(0).toUpperCase() + what.slice(1) + ' must be ' + want + ' cards; I read ' + r.cards.length + '.' };
     return { cards: r.cards };
   }
+  // "top 40%" depends on how hands are ranked, so a field that can take a share
+  // says which ranking is used, in a note under the field, whenever it holds one.
+  // The note follows the field's own text and nothing else: one listener for the
+  // whole page re-reads every such field after any typing, click or submit, so it
+  // cannot depend on which of a tool's checks runs or fails first.
+  var SHARE_NOTE = '"Top" ranks hands by how often each one beats a single random hand, all-in before the flop. It is one fair way to rank hands, not the only one.';
+  var shareFields = [];
+  function hasShare(text) { return /top\s*\d/i.test(String(text)) && !P.range(text).bad.length; }
+  function syncShares() { shareFields.forEach(function (f) { f.note.hidden = !hasShare(f.input.value); }); }
+  ['input', 'change', 'click', 'submit'].forEach(function (type) {
+    document.addEventListener(type, function () { setTimeout(syncShares, 0); }, true);
+  });
+  function shareField(input) {
+    var note = el('p', 'tool-help tool-share', SHARE_NOTE);
+    input.parentNode.appendChild(note);
+    shareFields.push({ input: input, note: note });
+    note.hidden = !hasShare(input.value);
+    return input;
+  }
   function readRange(text, what) {
     var r = P.range(text);
     if (r.bad.length) return { error: 'I can\'t read ' + r.bad.join(', ') + ' in ' + what + '. Write hands such as AK, QQ+, A2s-A5s or KTo+, a share such as top 40%, or "any".' };
@@ -113,8 +132,8 @@
   // --- Module 11: combinations -----------------------------------------------
   function combosTool(ui) {
     var form = el('form', 'tool-form');
-    var hands = field(form, 'Hands to count', 'AK',
-      'One hand, or a list: AK, QQ, KQs (suited), AKo (offsuit), QQ+ (queens or better), A2s-A5s, or "any".');
+    var hands = shareField(field(form, 'Hands to count', 'AK',
+      'One hand, or a list: AK, QQ, KQs (suited), AKo (offsuit), QQ+ (queens or better), A2s-A5s, or "any".'));
     var seen = field(form, 'Cards you can see', 'Ah Kh Qs Jd 3c',
       'Your two cards and the board, such as Ah Kh Qs Jd 3c. Leave it empty to count before any card is dealt.');
     button(form, 'Count');
@@ -189,7 +208,7 @@
     var stack = field(form, 'Chips each player has', '10,000', 'If the two stacks differ, use the smaller: nobody can win or lose more than that.');
     var sb = field(form, 'Small blind', '500');
     var bb = field(form, 'Big blind', '1,000');
-    var range = field(form, 'Hands the big blind calls with', '22+, A2+, KT+', 'Such as 22+ (any pair), A2+ (any ace), KT+ (king-ten or better), or "any".');
+    var range = shareField(field(form, 'Hands the big blind calls with', '22+, A2+, KT+', 'Such as 22+ (any pair), A2+ (any ace), KT+ (king-ten or better), or "any".'));
     var rangeLabel = range.parentNode.querySelector('label');
     var go = button(form, 'Work it out');
     var out = el('div', 'tool-out');
@@ -746,7 +765,7 @@
     form.appendChild(el('p', 'tool-help', 'Before the flop, a player on the button goes all-in. The small blind (half a big blind) folds, and you are in the big blind with one big blind posted. Stacks are in big blinds. Chips only: prize money in a tournament is not counted.'));
     var mine = field(form, 'Your two cards', 'Ac 9d', 'Such as Ac 9d, or K♥ J♦.');
     var stack = field(form, 'Big blinds each player has', '50', 'If the two stacks differ, use the smaller.');
-    var range = field(form, 'Hands they shove', 'top 40%', 'A share of all hands, such as top 40%, or a list such as 22+, A2+, KT+, or "any".');
+    var range = shareField(field(form, 'Hands they shove', 'top 40%', 'A share of all hands, such as top 40%, or a list such as 22+, A2+, KT+, or "any".'));
     var go = button(form, 'Work it out');
     var out = el('div', 'tool-out');
     out.setAttribute('aria-live', 'polite');
