@@ -136,7 +136,7 @@ module.exports = {
     'A cash game, {{stack}} big blinds each. One player has gone all-in before the flop on almost every hand tonight, and everyone keeps folding to him.',
     'He does it again from the button. The small blind folds. You are in the big blind, with one big blind already posted.',
     { felt: { hand: 'a9' } },
-    'Ace-nine offsuit is not a hand you\'d normally risk {{stack}} big blinds with. Fold and wait for aces? Assume he is shoving the best 40% of his hands. (It\'s worked out in section 3.)'
+    'Ace-nine offsuit is not a hand you\'d normally risk {{stack}} big blinds with. Fold and wait for aces? Assume he is shoving the best 40% of his hands, where "best" means the hands that beat a single random hand most often: one fair way to rank hands, not the only one. (It\'s worked out in section 3.)'
   ],
   one: 'A bluff is a bet priced like any other: add what you win when they fold to what you win or lose when they don\'t, and the same sum tells you when to call someone else\'s.',
   outcomes: [

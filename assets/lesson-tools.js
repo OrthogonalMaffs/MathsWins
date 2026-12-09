@@ -103,8 +103,21 @@
     if (want && r.cards.length !== want) return { error: what.charAt(0).toUpperCase() + what.slice(1) + ' must be ' + want + ' cards; I read ' + r.cards.length + '.' };
     return { cards: r.cards };
   }
-  function readRange(text, what) {
+  // "top 40%" depends on how hands are ranked, so a tool that is given a share
+  // says which ranking it uses, in a line above its answer.
+  var SHARE_NOTE = '"Top" ranks hands by how often each one beats a single random hand, all-in before the flop. It is one fair way to rank hands, not the only one.';
+  function shareNote(out, on) {
+    var note = out.previousSibling;
+    if (!note || note.className !== 'tool-help tool-share') {
+      if (!on || !out.parentNode) return;
+      note = el('p', 'tool-help tool-share', SHARE_NOTE);
+      out.parentNode.insertBefore(note, out);
+    }
+    note.hidden = !on;
+  }
+  function readRange(text, what, out) {
     var r = P.range(text);
+    if (out) shareNote(out, !r.bad.length && /top\s*\d/i.test(String(text)));
     if (r.bad.length) return { error: 'I can\'t read ' + r.bad.join(', ') + ' in ' + what + '. Write hands such as AK, QQ+, A2s-A5s or KTo+, a share such as top 40%, or "any".' };
     if (!r.kinds.length) return { error: 'Type at least one hand in ' + what + '.' };
     return { kinds: r.kinds };
@@ -122,7 +135,7 @@
     ui.appendChild(form); ui.appendChild(out);
 
     function run() {
-      var r = readRange(hands.value, 'the hands');
+      var r = readRange(hands.value, 'the hands', out);
       if (r.error) return show(out, [problem(r.error)]);
       var s = readCards(seen.value, 0, 'the cards you can see');
       if (s.error) return show(out, [problem(s.error)]);
@@ -221,7 +234,7 @@
       if (h.error) return show(out, [problem(h.error)]);
       var st = number(stack.value, 1e9), s = number(sb.value, 1e9), b = number(bb.value, 1e9);
       if (!(s > 0 && b > s && st >= b)) return show(out, [problem('The small blind must be more than 0, the big blind more than the small blind, and each stack at least the big blind and no more than 1,000,000,000.')]);
-      var r = readRange(range.value, mode === 'shove' ? 'the calling hands' : 'the shoving hands');
+      var r = readRange(range.value, mode === 'shove' ? 'the calling hands' : 'the shoving hands', out);
       if (r.error) return show(out, [problem(r.error)]);
       var opp = P.combos(r.kinds, h.cards), all = choose2(50), seat = mode;
       if (!opp.length) return show(out, [problem('Those hands all need one of your cards, so the other player can\'t hold any of them.')]);
@@ -759,7 +772,7 @@
       if (h.error) return show(out, [problem(h.error)]);
       var st = amount(stack.value, 1e6);
       if (!(st > 1)) return show(out, [problem('Each stack must be more than 1 big blind and no more than 1,000,000, with no more than two decimal places.')]);
-      var r = readRange(range.value, 'the hands they shove');
+      var r = readRange(range.value, 'the hands they shove', out);
       if (r.error) return show(out, [problem(r.error)]);
       var opp = P.combos(r.kinds, h.cards);
       if (!opp.length) return show(out, [problem('Those hands all need one of your cards, so the other player can\'t hold any of them.')]);
