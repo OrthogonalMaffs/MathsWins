@@ -62,7 +62,7 @@ var results = {
   qShare: { is: 'qAll / deals', as: 'pct1' },
   // Practice set
   p3posted: { is: '90 * (1 + 2) / 9', as: 'gbp' },
-  p3orbit: { is: '2 + 5', as: 'gbp' },
+  p3orbit: { is: '2 + 4', as: 'gbp' },
   p3range: { is: '4 * 6 + 4 + 12', as: 'int' },
   p3share: { is: '(4 * 6 + 4 + 12) / deals', as: 'pct1' }
 };
@@ -290,7 +290,7 @@ module.exports = {
     }
   ],
   practice: [
-    { q: 'Six players, blinds £2 and £5. What does one trip round the table cost you in blinds?', answer: 'p3orbit', explain: 'You post each blind once a round: £2 + £5 = {{p3orbit}}.' },
+    { q: 'Six players, blinds £2 and £4. What does one trip round the table cost you in blinds?', answer: 'p3orbit', explain: 'You post each blind once a round: £2 + £4 = {{p3orbit}}.' },
     { q: 'Nine players, blinds £1 and £2. How much do you post in blinds over 90 hands?', answer: 'p3posted', explain: '90 hands is 10 rounds of the table, and each round costs £1 + £2: 90 × £3 ÷ 9 = {{p3posted}}.' },
     { q: 'You hold two cards. How many different two-card hands can one opponent hold?', answer: 'oppDeals', explain: '{{rest}} cards are left: {{rest}} × {{restLess}} ÷ 2 = {{oppDeals}}.' },
     { q: 'You hold K♠ J♦. How many combinations of ace-king can one opponent hold?', answer: 'badAK', explain: 'Four aces × three kings left = {{badAK}}.' },
