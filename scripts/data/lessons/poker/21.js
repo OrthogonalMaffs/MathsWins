@@ -7,10 +7,13 @@
  * Semi-bluff equities are exact: of the 990 ways the turn and river can fall
  * on K-7-2 with two spades against K-Q, the flush draw wins 394, the nut draw
  * 454 and four-three 47 (counted by /assets/poker-engine.js, which
- * scripts/test-poker-engine.js checks). Equities against the top 40% of hands,
- * and the bully's fold rates and equities when called, are simulated (the same
- * engine; 1,500,000 deals a hand, 30,000 a shoving combination) and enter as
- * inputs. "Top 40%" ranks starting hands by equity against one random hand.
+ * scripts/test-poker-engine.js checks). "Top 40%" ranks starting hands by their
+ * exact equity against one random hand (docs/audits/poker-ranking.md); it is
+ * 536 combinations. Equities against it are exact, every board counted: A9o
+ * 54.99%, KJo 51.40%, 55 52.77%, QTs 46.56%. The bully's fold rates are exact
+ * counts (97.68% and 80.18%) and his equities when called are simulated, 40
+ * million deals each (27.23% and 43.35%, good to about 0.02 of a point). All
+ * enter as inputs.
  * Three Card Brag hand counts are worked from the cards.
  */
 'use strict';
@@ -23,7 +26,7 @@ var inputs = {
   foldEach: 0.6, potBluffNeeds: 0.5,
   // The all-in bully: stacks and blinds in big blinds
   stack: 50, sb: 0.5, bbPost: 1,
-  eqA9: 0.551, eqKJ: 0.515, eq55: 0.527, eqQT: 0.468,
+  eqA9: 0.550, eqKJ: 0.514, eq55: 0.528, eqQT: 0.466,
   foldScared: 0.977, eqScared: 0.272, foldSensible: 0.802, eqSensible: 0.433,
   // Three Card Brag
   deck: 52, ranks: 13, suits: 4, runs: 12, six: 6, pairWays: 6, others: 48,
@@ -241,7 +244,7 @@ module.exports = {
             'Need:  {{toCall}} ÷ {{finalPot}} = {{need}}'
           ] },
           { pln: 'You need a hand that wins {{need}} of the time against the hands he shoves.' },
-          'Against the best 40% of hands, by simulation:',
+          'Against the best 40% of hands, every board counted:',
           { mb: [
             'A9:  {{eqA9|pct1}} {{cA9}} {{need}}  →  <span class="hl">{{vA9}}</span>',
             'KJ:  {{eqKJ|pct1}} {{cKJ}} {{need}}  →  {{vKJ}}',

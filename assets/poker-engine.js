@@ -128,10 +128,11 @@
   }
 
   // The 169 kinds of starting hand, strongest first, ranked by equity against
-  // one random hand (simulated, 300,000 deals a hand, 8 Dec 2026). "top 40%" in a
+  // one random hand: exact, every board and opposing hand counted (9 Dec 2026;
+  // docs/audits/poker-ranking.md, figures in scripts/data/poker-preflop-equity.js). "top 40%" in a
   // range means hands from the front of this list until they make up at least
   // that share of the 1,326 two-card combinations.
-  var RANKING = ('AA KK QQ JJ TT 99 88 AKs 77 AQs AKo AJs ATs AQo AJo KQs 66 ATo A9s KJs A8s KTs KQo A7s A9o KJo 55 QJs K9s A6s KTo A8o A5s QTs A4s A7o K8s A3s QJo K9o A6o JTs A5o K7s Q9s QTo A2s 44 A4o K6s Q8s K8o A3o K5s J9s Q9o JTo K7o A2o K4s K6o Q7s T9s J8s K3s Q6s 33 Q8o K5o K2s J9o Q5s J7s T8s K4o Q4s T9o Q7o J8o K3o Q6o Q3s 98s J6s T7s K2o 22 Q2s Q5o J5s J7o T8o Q4o J4s T6s 97s Q3o J3s 98o T7o J6o 87s Q2o 96s J2s J5o T5s T4s 86s 97o J4o T6o T3s 95s J3o 76s 87o T2s 85s 96o J2o T5o T4o 94s 75s 93s 86o 65s 95o 84s T3o 92s 76o 74s T2o 54s 85o 64s 83s 94o 75o 82s 93o 73s 53s 65o 63s 84o 92o 74o 43s 72s 54o 64o 52s 62s 83o 82o 42s 73o 53o 63o 32s 43o 72o 52o 62o 42o 32o').split(' ');
+  var RANKING = ('AA KK QQ JJ TT 99 88 AKs 77 AQs AJs AKo ATs AQo AJo KQs 66 A9s ATo KJs A8s KTs KQo A7s A9o KJo 55 QJs K9s A5s A6s A8o KTo QTs A4s A7o K8s A3s QJo K9o A5o A6o Q9s K7s JTs A2s QTo 44 A4o K6s K8o Q8s A3o K5s J9s Q9o JTo K7o A2o K4s Q7s K6o K3s T9s J8s 33 Q6s Q8o K5o J9o K2s Q5s T8s K4o J7s Q4s Q7o T9o J8o K3o Q6o Q3s 98s T7s J6s K2o 22 Q2s Q5o J5s T8o J7o Q4o 97s J4s T6s J3s Q3o 98o 87s T7o J6o 96s J2s Q2o T5s J5o T4s 97o 86s J4o T6o 95s T3s 76s J3o 87o T2s 85s 96o J2o T5o 94s 75s T4o 93s 86o 65s 84s 95o T3o 92s 76o 74s T2o 54s 85o 64s 83s 94o 75o 82s 73s 93o 65o 53s 63s 84o 92o 43s 74o 72s 54o 64o 52s 62s 83o 42s 82o 73o 53o 63o 32s 43o 72o 52o 62o 42o 32o').split(' ');
 
   // Every two-card combination of one kind that uses no dead card.
   function combosOfKind(k, dead) {
