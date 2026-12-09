@@ -59,7 +59,13 @@ var results = {
   qAces: { is: '(suits - 1) * (suits - 2) / half', as: 'int' },
   qAk: { is: '(suits - 1) * suits', as: 'int' },
   qAll: { is: 'qGroupA + qGroupB', as: 'int' },
-  qEq: { is: '(qGroupA * qEqA + qGroupB * qEqB) / (qGroupA + qGroupB)', as: 'pct1' }
+  qEq: { is: '(qGroupA * qEqA + qGroupB * qEqB) / (qGroupA + qGroupB)', as: 'pct1' },
+  // Practice set
+  p5range: { is: '6 + 6 + 16', as: 'int' },
+  p5ak: { is: '3 * 4', as: 'int' },
+  p5eq: { is: '(12 * 0.7 + 6 * 0.2) / (12 + 6)', as: 'pct1' },
+  p5need: { is: '25 / 100', as: 'pct1' },
+  p5ev: { is: '0.45 * 120 - 50', as: 'gbpSigned' }
 };
 
 module.exports = {
@@ -268,5 +274,14 @@ module.exports = {
         ] }
       ]
     }
+  ],
+  practice: [
+    { q: 'A range of aces, kings and ace-king: how many combinations, before you look at your own cards?', answer: 'p5range', explain: '6 + 6 + 16 = {{p5range}}. Each pair has 6 combinations and ace-king has 16.' },
+    { q: 'You hold A♠ Q♠. How many combinations of ace-king can your opponent hold?', answer: 'p5ak', explain: 'Three aces left × four kings = {{p5ak}}.' },
+    { q: 'You hold A♠ K♠. How many combinations of ace-king can your opponent hold?', answer: 'akLeft', explain: 'Three aces left × three kings left = {{akLeft}}.' },
+    { q: 'Their range is 12 combinations you beat 70% of the time and 6 combinations you beat 20% of the time. What is your equity against the range?', answer: 'p5eq', explain: '(12 × 0.7 + 6 × 0.2) ÷ 18 = (8.4 + 1.2) ÷ 18 = {{p5eq}}.' },
+    { q: 'Calling costs £25, the pot will then be £100, and there is no more betting. What equity do you need?', answer: 'p5need', explain: '£25 ÷ £100 = {{p5need}}.' },
+    { q: 'Your equity against their range is 45%. Calling costs £50, the pot will then be £120, and there is no more betting. What does calling make on average?', answer: 'p5ev', explain: '0.45 × £120 − £50 = £54 − £50 = {{p5ev}}.' },
+    { q: 'The lesson\'s range was queens, kings, aces and ace-king. Is your equity against it the plain average of your equity against the four hands?', options: ['Yes', 'No: weight each by its combinations'], answer: 'No: weight each by its combinations', explain: 'Ace-king is {{akCombos}} of the {{rangeCombos}} combinations, not one hand in four. The plain average gives {{naive}}; weighting by combinations gives {{rangeEq}}.' }
   ]
 };

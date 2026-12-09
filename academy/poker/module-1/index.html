@@ -311,6 +311,67 @@ Equity = win% + half of tie%</div></div>
 <li>Your hand is the best five of seven; settle ties card by card, never by suit.</li>
 <li>The opening problem was a coin toss: 50.1% to 49.9%. A starting hand is a head start, not a result.</li></ol></div>
 
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 8 correct</p>
+<div class="box pq" data-options="[&quot;The flush&quot;,&quot;The straight&quot;]" data-answer="The flush">
+<p class="pq-q"><strong>1.</strong> Which hand wins: a flush or a straight?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The flush</strong></p>
+<p>There are 5,108 flushes and 10,200 straights among the 2,598,960 five-card hands. The rarer hand wins.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Three of a kind&quot;,&quot;Two pair&quot;]" data-answer="Three of a kind">
+<p class="pq-q"><strong>2.</strong> Which hand wins: three of a kind or two pair?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Three of a kind</strong></p>
+<p>There are 54,912 hands with three of a kind and 123,552 with two pair. The rarer hand wins.</p>
+</details>
+</div>
+<div class="box pq" data-format="count" data-answer="1326">
+<p class="pq-q"><strong>3.</strong> How many different two-card starting hands can you be dealt?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>1,326</strong></p>
+<p>52 × 51 ÷ 2 = 1,326. Divide by 2 because the order of your two cards doesn't matter.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="6">
+<p class="pq-q"><strong>4.</strong> How many ways can you be dealt a pair of kings?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>6</strong></p>
+<p>Four kings, choose two: 4 × 3 ÷ 2 = 6.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="16">
+<p class="pq-q"><strong>5.</strong> How many ways can you be dealt ace-king, suited or not?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>16</strong></p>
+<p>4 suited (one per suit) + 12 offsuit = 16.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.058823529411764705">
+<p class="pq-q"><strong>6.</strong> What is the chance of being dealt a pair, of any rank?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>5.9%</strong></p>
+<p>13 ranks × 6 ways each = 78 deals. 78 ÷ 1,326 = 5.9%.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="169">
+<p class="pq-q"><strong>7.</strong> How many types of starting hand are there, counting pairs, suited hands and offsuit hands?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>169</strong></p>
+<p>13 pairs + 78 suited + 78 offsuit = 169.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;A straight, ace high&quot;,&quot;A flush&quot;,&quot;Ace high&quot;]" data-answer="A flush">
+<p class="pq-q"><strong>8.</strong> You hold A♥ K♦. The board is Q♠ J♠ T♠ 4♠ 2♠. What is your best hand?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>A flush</strong></p>
+<p>The five spades on the board are a flush, and a flush beats your ace-high straight. Your best five cards are the board itself, so any opponent with a spade higher than the two beats you.</p>
+</details>
+</div>
+</div>
+
 <p class="next">Next: Module 2, where you work out whether a call is worth its price.</p>
 </div>
 </main>
@@ -333,6 +394,7 @@ function mwCookieSettings(){document.getElementById('cookieConsent').style.displ
 <!-- /gen:cookie-banner -->
 <script src="/assets/pricing.js"></script>
 <script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
 <script src="/assets/lesson.js"></script>
 </body>
 </html>

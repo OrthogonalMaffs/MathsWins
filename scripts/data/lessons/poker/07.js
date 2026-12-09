@@ -47,7 +47,15 @@ var results = {
   q3fold: { is: 'q3bet / (q3pot + q3bet)', as: 'pct1' },
   q3need: { is: 'q3bet / (q3pot + q3bet + q3bet)', as: 'pct1' },
   q3final: { is: 'q3pot + q3bet + q3bet', as: 'gbp' },
-  q3win: { is: 'q3pot + q3bet', as: 'gbp' }
+  q3win: { is: 'q3pot + q3bet', as: 'gbp' },
+  // Practice set
+  p7third: { is: '30 / (90 + 30 + 30)', as: 'pct1' },
+  p7over: { is: '100 / (50 + 100 + 100)', as: 'pct1' },
+  p7fold: { is: '45 / (90 + 45)', as: 'pct1' },
+  p7foldOver: { is: '150 / (100 + 150)', as: 'pct1' },
+  p7small: { is: '0.5 * 40', as: 'gbpAbs' },
+  p7big: { is: '0.3 * 80', as: 'gbpAbs' },
+  p7value: { is: '0.45 * 50', as: 'gbpAbs' }
 };
 
 module.exports = {
@@ -239,5 +247,14 @@ module.exports = {
         ] }
       ]
     }
+  ],
+  practice: [
+    { q: 'On the last card the pot is £90 and your opponent bets £30. What share of the time must you win to call?', answer: 'p7third', explain: '£30 ÷ (£90 + £30 + £30) = {{p7third}}.' },
+    { q: 'On the last card the pot is £50 and your opponent bets £100. What share of the time must you win to call?', answer: 'p7over', explain: '£100 ÷ (£50 + £100 + £100) = {{p7over}}.' },
+    { q: 'You bluff £45 into a £90 pot, and you lose the bet whenever they call. How often must they fold for it to break even?', answer: 'p7fold', explain: '£45 ÷ (£90 + £45) = {{p7fold}}.' },
+    { q: 'The same kind of bluff, £150 into a £100 pot. How often must they fold?', answer: 'p7foldOver', explain: '£150 ÷ (£100 + £150) = {{p7foldOver}}.' },
+    { q: 'You bet {{halfB|gbp}} into {{pot|gbp}} on the last card. Your bets are either the best hand or a bluff, and their calling hand beats only your bluffs. How many value bets should you have for each bluff, so that calling and folding are worth the same to your opponent?', answer: 'valuePerBluffHalf', explain: '({{pot|gbp}} + {{halfB|gbp}}) ÷ {{halfB|gbp}} = {{valuePerBluffHalf}} value bets per bluff.' },
+    { q: 'You hold the best hand, so you win whenever you are called, and your opponent never raises. They call a £40 bet half the time and an £80 bet 30% of the time. Which bet earns more on average?', options: ['The £40 bet', 'The £80 bet'], answer: 'The £80 bet', explain: '0.5 × £40 = {{p7small}}. 0.3 × £80 = {{p7big}}. The bigger bet is called less often but earns more.' },
+    { q: 'Again you hold the best hand and your opponent never raises. They call a £50 bet 45% of the time. What does the bet earn on average?', answer: 'p7value', explain: '0.45 × £50 = {{p7value}}.' }
   ]
 };

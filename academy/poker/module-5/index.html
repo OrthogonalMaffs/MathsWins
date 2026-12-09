@@ -257,6 +257,60 @@ Call when equity &gt;
 <li>Weight your equity by those counts.</li>
 <li>The opening jacks have 36.2% against QQ+ and AK, less than the 40.0% needed: fold.</li></ol></div>
 
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="int" data-answer="28">
+<p class="pq-q"><strong>1.</strong> A range of aces, kings and ace-king: how many combinations, before you look at your own cards?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>28</strong></p>
+<p>6 + 6 + 16 = 28. Each pair has 6 combinations and ace-king has 16.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="12">
+<p class="pq-q"><strong>2.</strong> You hold A♠ Q♠. How many combinations of ace-king can your opponent hold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>12</strong></p>
+<p>Three aces left × four kings = 12.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="9">
+<p class="pq-q"><strong>3.</strong> You hold A♠ K♠. How many combinations of ace-king can your opponent hold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>9</strong></p>
+<p>Three aces left × three kings left = 9.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.5333333333333332">
+<p class="pq-q"><strong>4.</strong> Their range is 12 combinations you beat 70% of the time and 6 combinations you beat 20% of the time. What is your equity against the range?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>53.3%</strong></p>
+<p>(12 × 0.7 + 6 × 0.2) ÷ 18 = (8.4 + 1.2) ÷ 18 = 53.3%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.25">
+<p class="pq-q"><strong>5.</strong> Calling costs £25, the pot will then be £100, and there is no more betting. What equity do you need?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>25.0%</strong></p>
+<p>£25 ÷ £100 = 25.0%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpSigned" data-answer="4">
+<p class="pq-q"><strong>6.</strong> Your equity against their range is 45%. Calling costs £50, the pot will then be £120, and there is no more betting. What does calling make on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>+£4.00</strong></p>
+<p>0.45 × £120 − £50 = £54 − £50 = +£4.00.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Yes&quot;,&quot;No: weight each by its combinations&quot;]" data-answer="No: weight each by its combinations">
+<p class="pq-q"><strong>7.</strong> The lesson's range was queens, kings, aces and ace-king. Is your equity against it the plain average of your equity against the four hands?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>No: weight each by its combinations</strong></p>
+<p>Ace-king is 16 of the 34 combinations, not one hand in four. The plain average gives 27.9%; weighting by combinations gives 36.2%.</p>
+</details>
+</div>
+</div>
+
 <p class="next">Next: Module 6, where money you might win later changes what a call is worth now.</p>
 </div>
 </main>
@@ -279,6 +333,7 @@ function mwCookieSettings(){document.getElementById('cookieConsent').style.displ
 <!-- /gen:cookie-banner -->
 <script src="/assets/pricing.js"></script>
 <script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
 <script src="/assets/lesson.js"></script>
 </body>
 </html>

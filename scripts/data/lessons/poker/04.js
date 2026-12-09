@@ -76,7 +76,15 @@ var results = {
   q1need: { is: 'q1bet / (q1pot + q1bet)', as: 'pct1' },
   q3win: { is: 'q3fold * q3pot', as: 'gbpAbs' },
   q3lose: { is: '(1 - q3fold) * q3bet', as: 'gbpAbs' },
-  q3ev: { is: 'q3fold * q3pot - (1 - q3fold) * q3bet', as: 'gbpSigned' }
+  q3ev: { is: 'q3fold * q3pot - (1 - q3fold) * q3bet', as: 'gbpSigned' },
+  // Practice set
+  p4fold: { is: '20 / (30 + 20)', as: 'pct1' },
+  p4quarter: { is: '10 / (40 + 10)', as: 'pct1' },
+  p4win: { is: '0.45 * 50', as: 'gbpAbs' },
+  p4lose: { is: '0.55 * 25', as: 'gbpAbs' },
+  p4ev: { is: '0.45 * 50 - 0.55 * 25', as: 'gbpSigned' },
+  p4need: { is: '25 / (50 + 25)', as: 'pct1' },
+  hitSet: { is: 'flops - noSet', as: 'count' }
 };
 
 module.exports = {
@@ -307,5 +315,14 @@ module.exports = {
         ] }
       ]
     }
+  ],
+  practice: [
+    { q: 'You hold two unpaired cards. What share of flops pairs neither of them?', answer: 'missPct', explain: '{{missFlops}} of the {{flops}} flops miss both cards: {{missFlops}} ÷ {{flops}} = {{missPct}}.' },
+    { q: 'You hold a pocket pair. How many of the {{flops}} flops contain at least one of the two other cards of your rank, giving you a set or better?', answer: 'hitSet', explain: '{{flops}} − {{noSet}} flops without your rank = {{hitSet}}.' },
+    { q: 'You hold two cards of one suit. What is the chance the flop brings exactly two more of that suit?', answer: 'drawPct', explain: '{{drawFlops}} ÷ {{flops}} = {{drawPct}}.' },
+    { q: 'The pot is £30 and you bluff £20, and you lose the bet whenever they call. How often must your opponent fold for the bluff to break even?', answer: 'p4fold', explain: 'You risk £20 to win £30: £20 ÷ (£30 + £20) = {{p4fold}}.' },
+    { q: 'The same kind of bluff, £10 into a £40 pot. How often must they fold?', answer: 'p4quarter', explain: '£10 ÷ (£40 + £10) = {{p4quarter}}. A small bet needs few folds.' },
+    { q: 'The pot is £50 and you bluff £25. They fold 45% of the time, and you lose the bet when they call. What does the bluff make on average?', answer: 'p4ev', explain: 'Folds: 0.45 × £50 = {{p4win}}. Calls: 0.55 × £25 = {{p4lose}}. {{p4win}} − {{p4lose}} = {{p4ev}}.' },
+    { q: 'Same bluff, £25 into £50, but this opponent folds only 30% of the time. Does it make money?', options: ['Yes', 'No'], answer: 'No', explain: 'It needs £25 ÷ (£50 + £25) = {{p4need}} folds to break even, and 30% is less.' }
   ]
 };

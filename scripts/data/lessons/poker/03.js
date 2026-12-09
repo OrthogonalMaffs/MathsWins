@@ -59,7 +59,12 @@ var results = {
   qSuited: { is: 'qSuitedTypes * suits', as: 'int' },
   qOff: { is: 'qOffTypes * offCombos', as: 'int' },
   qAll: { is: 'qPairs + qSuited + qOff', as: 'int' },
-  qShare: { is: 'qAll / deals', as: 'pct1' }
+  qShare: { is: 'qAll / deals', as: 'pct1' },
+  // Practice set
+  p3posted: { is: '90 * (1 + 2) / 9', as: 'gbp' },
+  p3orbit: { is: '2 + 4', as: 'gbp' },
+  p3range: { is: '4 * 6 + 4 + 12', as: 'int' },
+  p3share: { is: '(4 * 6 + 4 + 12) / deals', as: 'pct1' }
 };
 
 module.exports = {
@@ -283,5 +288,16 @@ module.exports = {
         ] }
       ]
     }
+  ],
+  practice: [
+    { q: 'Six players, blinds £2 and £4. What does one trip round the table cost you in blinds?', answer: 'p3orbit', explain: 'You post each blind once a round: £2 + £4 = {{p3orbit}}.' },
+    { q: 'Nine players, blinds £1 and £2. How much do you post in blinds over 90 hands?', answer: 'p3posted', explain: '90 hands is 10 rounds of the table, and each round costs £1 + £2: 90 × £3 ÷ 9 = {{p3posted}}.' },
+    { q: 'You hold two cards. How many different two-card hands can one opponent hold?', answer: 'oppDeals', explain: '{{rest}} cards are left: {{rest}} × {{restLess}} ÷ 2 = {{oppDeals}}.' },
+    { q: 'You hold K♠ J♦. How many combinations of ace-king can one opponent hold?', answer: 'badAK', explain: 'Four aces × three kings left = {{badAK}}.' },
+    { q: 'You hold K♠ J♦. How many combinations of a pair of kings can one opponent hold?', answer: 'badKK', explain: 'Three kings left, choose two: 3 × 2 ÷ 2 = {{badKK}}.' },
+    { q: 'You hold K♠ J♦ with one player still to act. What is the chance they hold one of the lesson\'s seven better hands?', answer: 'badShare', explain: '{{bad}} combinations out of {{oppDeals}}: {{bad}} ÷ {{oppDeals}} = {{badShare}}.' },
+    { q: 'A player raises only with jacks or better, or ace-king. How many combinations is that, before you look at your own cards?', answer: 'p3range', explain: 'Four pairs at 6 each, plus 4 suited and 12 offsuit ace-kings: 24 + 4 + 12 = {{p3range}}.' },
+    { q: 'What share of all starting hands is that range?', answer: 'p3share', explain: '{{p3range}} ÷ {{deals}} = {{p3share}}.' },
+    { q: 'You hold K♠ J♦ at a six-player table. In which seat is it more likely that someone still to act holds a better hand?', options: ['First to act, five behind', 'On the button, two behind'], answer: 'First to act, five behind', explain: 'Each player behind is another chance of a better hand: about {{behind5|pct1}} with five behind, {{behind2|pct1}} with two.' }
   ]
 };
