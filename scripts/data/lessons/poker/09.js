@@ -244,8 +244,8 @@ module.exports = {
     { q: 'You bet £200 into £100. What share of your bets should be bluffs?', answer: 'p9over', explain: '£200 ÷ (£100 + £200 + £200) = {{p9over}}. A bigger bet can carry more bluffs.' },
     { q: 'Your opponent bets £25 into £100. What share of your hands must you continue with, so a bluff with any two cards can\'t profit?', answer: 'p9mdfSmall', explain: '£100 ÷ (£100 + £25) = {{p9mdfSmall}}.' },
     { q: 'Your opponent bets £150 into £100. What share of your hands must you continue with?', answer: 'p9mdfOver', explain: '£100 ÷ (£100 + £150) = {{p9mdfOver}}.' },
-    { q: 'The pot is £60 and your opponent bets £60. They are bluffing 40% of the time. What does calling make on average?', answer: 'p9evHigh', explain: '0.4 × £120 − 0.6 × £60 = £48 − £36 = {{p9evHigh}}.' },
-    { q: 'The same bet, from a player who bluffs only 20% of the time?', answer: 'p9evLow', explain: '0.2 × £120 − 0.8 × £60 = £24 − £48 = {{p9evLow}}.' },
+    { q: 'The pot is £60 and your opponent bets £60 on the last card. Your hand beats a bluff and nothing else. They are bluffing 40% of the time. What does calling make on average?', answer: 'p9evHigh', explain: '0.4 × £120 − 0.6 × £60 = £48 − £36 = {{p9evHigh}}.' },
+    { q: 'The same bet and the same hand, against a player who bluffs only 20% of the time. What does calling make on average?', answer: 'p9evLow', explain: '0.2 × £120 − 0.8 × £60 = £24 − £48 = {{p9evLow}}.' },
     { q: 'Is the balanced strategy the one that wins the most against a player who makes clear mistakes?', options: ['Yes', 'No'], answer: 'No', explain: 'It can\'t be beaten, but it doesn\'t punish mistakes either. Against a player who folds too much, bluffing more than the balanced share earns more.' }
   ]
 };

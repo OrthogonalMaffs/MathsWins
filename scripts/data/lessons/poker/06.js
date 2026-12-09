@@ -240,7 +240,7 @@ module.exports = {
   ],
   practice: [
     { q: 'There is £30 in the middle and it costs £10 to call. On pot odds alone, how often must you win?', answer: 'p6need', explain: '£10 ÷ (£30 + £10) = {{p6need}}.' },
-    { q: 'You hold a pocket pair. How many of the {{flops}} flops contain at least one of the two other cards of your rank, giving you a set or better?', answer: 'setFlops', explain: '{{flops}} − {{noSet}} = {{setFlops}}, which is {{setPct}}.' },
+    { q: 'You hold a pocket pair. What is the chance that the flop brings at least one more card of your rank?', answer: 'setPct', explain: '{{setFlops}} of the {{flops}} flops do: {{setFlops}} ÷ {{flops}} = {{setPct}}.' },
     { q: 'Small pair, £20 in the middle, £5 to call, and you fold whenever you miss. How much more must you win, on average, each time you hit?', answer: 'p6later', explain: 'You miss {{noSet}} flops for every {{setFlops}} you hit, at £5 a time: {{noSet}} × £5 ÷ {{setFlops}} = {{p6miss}} per hit. £20 of that is already in the middle: {{p6miss}} − £20 = {{p6later}}.' },
     { q: 'Same call, but your opponent has only £12 left to bet. Can the call pay?', options: ['Yes', 'No'], answer: 'No', explain: 'You need {{p6later}} more each time you hit, and there is only £12 to win.' },
     { q: 'Flush draw on the turn: {{flushOuts}} outs, {{unseenTurn}} unseen cards. There is £40 in the middle and it costs £20 to call. How much more must you win on the river, on average, when you hit?', answer: 'p6fl', explain: '{{missTurn}} misses × £20 ÷ {{flushOuts}} hits = {{q3miss}} per hit. {{q3miss}} − £40 = {{p6fl}}.' },

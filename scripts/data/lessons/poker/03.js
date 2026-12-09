@@ -298,6 +298,6 @@ module.exports = {
     { q: 'You hold K♠ J♦ with one player still to act. What is the chance they hold one of the lesson\'s seven better hands?', answer: 'badShare', explain: '{{bad}} combinations out of {{oppDeals}}: {{bad}} ÷ {{oppDeals}} = {{badShare}}.' },
     { q: 'A player raises only with jacks or better, or ace-king. How many combinations is that, before you look at your own cards?', answer: 'p3range', explain: 'Four pairs at 6 each, plus 4 suited and 12 offsuit ace-kings: 24 + 4 + 12 = {{p3range}}.' },
     { q: 'What share of all starting hands is that range?', answer: 'p3share', explain: '{{p3range}} ÷ {{deals}} = {{p3share}}.' },
-    { q: 'Same table, same K♠ J♦. Where is it more likely that someone behind you holds a better hand?', options: ['First to act, five behind', 'On the button, two behind'], answer: 'First to act, five behind', explain: 'Each player behind is another chance of a better hand: about {{behind5|pct1}} with five behind, {{behind2|pct1}} with two.' }
+    { q: 'You hold K♠ J♦ at a six-player table. In which seat is it more likely that someone still to act holds a better hand?', options: ['First to act, five behind', 'On the button, two behind'], answer: 'First to act, five behind', explain: 'Each player behind is another chance of a better hand: about {{behind5|pct1}} with five behind, {{behind2|pct1}} with two.' }
   ]
 };
