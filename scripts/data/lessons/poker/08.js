@@ -44,7 +44,14 @@ var results = {
   evValueStation: { is: 'callsWorseStation * bet', as: 'gbpSigned' },
   evValueTight: { is: 'callsWorseTight * bet', as: 'gbpSigned' },
   missStation: { is: '1 - foldsStation', as: 'dec3' },
-  missTight: { is: '1 - foldsTight', as: 'dec3' }
+  missTight: { is: '1 - foldsTight', as: 'dec3' },
+  // Practice set
+  p8vpip: { is: '14 / 50', as: 'pct1' },
+  p8pfr: { is: '9 / 50', as: 'pct1' },
+  p8af: { is: '10 / 4', as: 'dec1' },
+  p8bluff: { is: '0.25 * 20 - 0.75 * 10', as: 'gbpSigned' },
+  p8bluffTight: { is: '0.6 * 20 - 0.4 * 10', as: 'gbpSigned' },
+  p8value: { is: '0.6 * 15', as: 'gbpSigned' }
 };
 
 module.exports = {
@@ -249,5 +256,15 @@ module.exports = {
         ] }
       ]
     }
+  ],
+  practice: [
+    { q: 'A player is dealt 50 hands and puts money in before the flop, by choice, in 14 of them. What share of hands do they play?', answer: 'p8vpip', explain: '14 ÷ 50 = {{p8vpip}}.' },
+    { q: 'The same player raises before the flop in 9 of the 50 hands. What share is that?', answer: 'p8pfr', explain: '9 ÷ 50 = {{p8pfr}}.' },
+    { q: 'After the flop a player has bet or raised 10 times and called 4 times. How many bets or raises do they make per call?', answer: 'p8af', explain: '10 ÷ 4 = {{p8af}}.' },
+    { q: 'You have seen a player put money in on {{played}} of {{dealt}} hands. Is that enough to be sure they play far more hands than a typical {{trueRate|pct0}} player?', options: ['Yes', 'No'], answer: 'No', explain: 'Over {{n30}} hands a player who truly plays {{trueRate|pct0}} of them shows anything from {{r30lo}} to {{r30hi}}, 95 times in 100. Over {{n1000|count}} hands the range narrows to {{r1000lo}} to {{r1000hi}}.' },
+    { q: 'The pot is £20 and you bluff £10. This player folds 25% of the time. What does the bluff make on average?', answer: 'p8bluff', explain: '0.25 × £20 − 0.75 × £10 = £5 − £7.50 = {{p8bluff}}.' },
+    { q: 'The same £10 bluff into £20, against a player who folds 60% of the time?', answer: 'p8bluffTight', explain: '0.6 × £20 − 0.4 × £10 = £12 − £4 = {{p8bluffTight}}.' },
+    { q: 'You bet £15 with the best hand and a worse hand calls 60% of the time. What does the bet earn on average?', answer: 'p8value', explain: '0.6 × £15 = {{p8value}}.' },
+    { q: 'Against a player who calls far too often, what should change?', options: ['Bluff less, and bet your good hands more', 'Bluff more, because they call with weak hands'], answer: 'Bluff less, and bet your good hands more', explain: 'A bluff needs folds and this player doesn\'t fold; a value bet needs calls from worse hands and this player supplies them.' }
   ]
 };

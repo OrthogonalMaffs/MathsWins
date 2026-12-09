@@ -237,6 +237,60 @@ Known mistake: exploit it</div></div>
 <li>Balanced pot-sized betting bluffs 33.3%; defending needs at least 50.0%.</li>
 <li>Leave balance only for a mistake you trust.</li></ol></div>
 
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="pct1" data-answer="0.2">
+<p class="pq-q"><strong>1.</strong> On the last card you bet £30 into £90. What share of your bets should be bluffs, so your opponent gains nothing by calling or folding?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>20.0%</strong></p>
+<p>£30 ÷ (£90 + £30 + £30) = 20.0%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.4">
+<p class="pq-q"><strong>2.</strong> You bet £200 into £100. What share of your bets should be bluffs?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>40.0%</strong></p>
+<p>£200 ÷ (£100 + £200 + £200) = 40.0%. A bigger bet can carry more bluffs.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.8">
+<p class="pq-q"><strong>3.</strong> Your opponent bets £25 into £100. What share of your hands must you continue with, so a bluff with any two cards can't profit?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>80.0%</strong></p>
+<p>£100 ÷ (£100 + £25) = 80.0%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.4">
+<p class="pq-q"><strong>4.</strong> Your opponent bets £150 into £100. What share of your hands must you continue with?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>40.0%</strong></p>
+<p>£100 ÷ (£100 + £150) = 40.0%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpSigned" data-answer="12">
+<p class="pq-q"><strong>5.</strong> The pot is £60 and your opponent bets £60. They are bluffing 40% of the time. What does calling make on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>+£12.00</strong></p>
+<p>0.4 × £120 − 0.6 × £60 = £48 − £36 = +£12.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpSigned" data-answer="-24">
+<p class="pq-q"><strong>6.</strong> The same bet, from a player who bluffs only 20% of the time?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>−£24.00</strong></p>
+<p>0.2 × £120 − 0.8 × £60 = £24 − £48 = −£24.00.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Yes&quot;,&quot;No&quot;]" data-answer="No">
+<p class="pq-q"><strong>7.</strong> Is the balanced strategy the one that wins the most against a player who makes clear mistakes?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>No</strong></p>
+<p>It can't be beaten, but it doesn't punish mistakes either. Against a player who folds too much, bluffing more than the balanced share earns more.</p>
+</details>
+</div>
+</div>
+
 <p class="next">Next: Module 10, where tournament prizes make chips worth something other than their face value.</p>
 </div>
 </main>
@@ -259,6 +313,7 @@ function mwCookieSettings(){document.getElementById('cookieConsent').style.displ
 <!-- /gen:cookie-banner -->
 <script src="/assets/pricing.js"></script>
 <script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
 <script src="/assets/lesson.js"></script>
 </body>
 </html>

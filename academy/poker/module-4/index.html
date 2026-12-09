@@ -283,6 +283,60 @@ EV of a bluff = folds × pot
 <li>A bluff needs folds more often than bet ÷ (pot + bet).</li>
 <li>The opening bet makes about £4.81 on average under the assumption: bet.</li></ol></div>
 
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="pct1" data-answer="0.6757142857142857">
+<p class="pq-q"><strong>1.</strong> You hold two unpaired cards. What share of flops pairs neither of them?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>67.6%</strong></p>
+<p>13,244 of the 19,600 flops miss both cards: 13,244 ÷ 19,600 = 67.6%.</p>
+</details>
+</div>
+<div class="box pq" data-format="count" data-answer="2304">
+<p class="pq-q"><strong>2.</strong> You hold a pocket pair. How many of the 19,600 flops contain at least one of the two other cards of your rank, giving you a set or better?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>2,304</strong></p>
+<p>19,600 − 17,296 flops without your rank = 2,304.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.10943877551020408">
+<p class="pq-q"><strong>3.</strong> You hold two cards of one suit. What is the chance the flop brings exactly two more of that suit?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>10.9%</strong></p>
+<p>2,145 ÷ 19,600 = 10.9%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.4">
+<p class="pq-q"><strong>4.</strong> The pot is £30 and you bluff £20. How often must your opponent fold for the bluff to break even?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>40.0%</strong></p>
+<p>You risk £20 to win £30: £20 ÷ (£30 + £20) = 40.0%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.2">
+<p class="pq-q"><strong>5.</strong> The pot is £40 and you bluff £10. How often must they fold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>20.0%</strong></p>
+<p>£10 ÷ (£40 + £10) = 20.0%. A small bet needs few folds.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpSigned" data-answer="8.749999999999998">
+<p class="pq-q"><strong>6.</strong> The pot is £50 and you bluff £25. They fold 45% of the time, and you lose the bet when they call. What does the bluff make on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>+£8.75</strong></p>
+<p>Folds: 0.45 × £50 = £22.50. Calls: 0.55 × £25 = £13.75. £22.50 − £13.75 = +£8.75.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Yes&quot;,&quot;No&quot;]" data-answer="No">
+<p class="pq-q"><strong>7.</strong> Same bluff, £25 into £50, but this opponent folds only 30% of the time. Does it make money?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>No</strong></p>
+<p>It needs £25 ÷ (£50 + £25) = 33.3% folds to break even, and 30% is less.</p>
+</details>
+</div>
+</div>
+
 <p class="next">Next: Module 5, where you stop guessing one hand and work out your chances against everything an opponent might hold.</p>
 </div>
 </main>
@@ -305,6 +359,7 @@ function mwCookieSettings(){document.getElementById('cookieConsent').style.displ
 <!-- /gen:cookie-banner -->
 <script src="/assets/pricing.js"></script>
 <script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
 <script src="/assets/lesson.js"></script>
 </body>
 </html>

@@ -413,5 +413,15 @@ module.exports = {
         ] }
       ]
     }
+  ],
+  practice: [
+    { q: 'Which hand wins: a flush or a straight?', options: ['The flush', 'The straight'], answer: 'The flush', explain: 'There are {{flush}} flushes and {{straight}} straights among the {{total}} five-card hands. The rarer hand wins.' },
+    { q: 'Which hand wins: three of a kind or two pair?', options: ['Three of a kind', 'Two pair'], answer: 'Three of a kind', explain: 'There are {{trips}} hands with three of a kind and {{twoPair}} with two pair. The rarer hand wins.' },
+    { q: 'How many different two-card starting hands can you be dealt?', answer: 'deals', explain: '52 × 51 ÷ 2 = {{deals}}. Divide by 2 because the order of your two cards doesn\'t matter.' },
+    { q: 'How many ways can you be dealt a pair of kings?', answer: 'pairCombos', explain: 'Four kings, choose two: 4 × 3 ÷ 2 = {{pairCombos}}.' },
+    { q: 'How many ways can you be dealt ace-king, suited or not?', answer: 'akCombos', explain: '{{suitedCombos}} suited (one per suit) + {{offCombos}} offsuit = {{akCombos}}.' },
+    { q: 'What is the chance of being dealt a pair, of any rank?', answer: 'anyPair', explain: '{{pairTypes}} ranks × {{pairCombos}} ways each = {{pairDeals}} deals. {{pairDeals}} ÷ {{deals}} = {{anyPair}}.' },
+    { q: 'How many types of starting hand are there, counting pairs, suited hands and offsuit hands?', answer: 'types', explain: '{{pairTypes}} pairs + {{suitedTypes}} suited + {{offTypes}} offsuit = {{types}}.' },
+    { q: 'You hold A♥ K♦. The board is Q♠ J♠ T♠ 4♠ 2♠. What is your best hand?', options: ['A straight, ace high', 'A flush', 'Ace high'], answer: 'A flush', explain: 'The five spades on the board are a flush, and a flush beats your ace-high straight. Your best five cards are the board itself, so any opponent with a spade higher than the two beats you.' }
   ]
 };
