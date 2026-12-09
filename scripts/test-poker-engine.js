@@ -250,6 +250,30 @@ near(P.winRateMargin(80, 10000), 15.68, 1e-9, 'Module 19: margin 15.68'); near(P
 near(P.winRateMargin(80, P.handsForMargin(80, 2)), 2, 1e-9, 'the hands for a margin give that margin');
 check(P.shownSoThat(1.63299316, 4, function (g) { return P.decimals((g - 1) / 2 * 100, 1) === '31.6'; }) === '1.63299', 'a figure is shown with enough places for its working');
 
+// 5d. Tilt (Module 20), and the ranking, semi-bluffs and all-in price of Module 21.
+near(P.mixedRate(8, -15, 0.3), 1.1, 1e-12, 'Module 20: real win rate +1.1'); near(P.breakEvenShare(8, -15), 8 / 23, 1e-12, 'Module 20: break-even tilt share 34.8%');
+near(P.mixedRate(8, -15, P.breakEvenShare(8, -15)), 0, 1e-12, 'at the break-even share the win rate is nought');
+check(P.RANKING.length === 169 && P.RANKING[0] === 'AA' && P.RANKING[168] === '32o', 'the ranking has 169 hands, aces first');
+check(P.combos(P.range(P.RANKING.join(' ')).kinds, []).length === 1326 && P.range(P.RANKING.join(' ')).kinds.length === 169 && P.range(P.RANKING.join(' ')).bad.length === 0, 'the ranking is every starting hand once');
+check(count('top 100%') === 1326 && count('top 40%') === 540 && count('top40%') === 540 && count('top 20%') === 276, 'top 40% is 540 combinations, top 20% is 276');
+check(P.range('top 110%').bad.length === 1 && P.range('top 0%').bad.length === 1, 'an impossible share is reported');
+check(count('A10s, 1010') === 10, 'tens typed as 10 still read');
+// The ranking's order, spot-checked: a hand 40 places higher beats a random hand more often.
+(function () {
+  var rnd = P.generator(17), any = P.combos(P.range('any').kinds, []);
+  function vsRandom(name) { var c = P.combosOfKind(P.range(name).kinds[0], [])[0], r = P.equity(c, [], any, 40000, rnd); return r.win + r.tie / 2; }
+  var marks = [0, 40, 80, 120, 168].map(function (i) { return vsRandom(P.RANKING[i]); });
+  for (var i = 1; i < marks.length; i++) check(marks[i - 1] > marks[i] + 0.01, 'ranking order: ' + P.RANKING[(i - 1) * 40] + ' beats a random hand more often than the hand 40 places down');
+})();
+[['9s8s', 394], ['As5s', 454], ['4c3d', 47]].forEach(function (c) {
+  var r = P.equity(hand(c[0]), hand('Ks7s2d'), [hand('KdQc')], 0);
+  check(r.exact && r.n === 990 && Math.round(r.win * r.n) === c[1] && r.tie === 0, 'Module 21: ' + c[0] + ' wins ' + c[1] + ' of 990');
+});
+var price = P.allInPrice(50, 1, 0.5);
+check(price.toCall === 49 && price.pot === 100.5, 'Module 21: 49 to call into 100.5'); near(price.need, 0.4876, 0.0001, 'Module 21: need 48.8%');
+near(sim('Ac9d', 'top 40%', 5), 0.551, 0.004, 'Module 21: A-9 against the top 40%');
+near(sim('QsTs', 'top 40%', 6), 0.468, 0.004, 'Module 21: Q-T suited against the top 40%');
+
 // 6. Short stacks: Module 12's figures.
 var fold = 921 / 1225;
 var s76 = P.shove({ stack: 10000, sb: 500, bb: 1000, foldRate: fold, equity: 0.393 });

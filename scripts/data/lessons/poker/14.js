@@ -290,7 +290,7 @@ module.exports = {
             {
               q: 'What share of the time must D win to call an all-in from A?',
               verdict: '{{dNeed}}.',
-              a: 'Loss {{dNow}}; gain {{dGain}}; {{dNow}} ÷ ({{dNow}} + {{dGain}}) = {{dNeed}}.',
+              a: 'Loss {{dNow|gbpAbs}}; gain {{dGain|gbpAbs}}; {{dNow|gbpAbs}} ÷ ({{dNow|gbpAbs}} + {{dGain|gbpAbs}}) = {{dNeed}}.',
               think: '"The short stack has least to lose, so it needs the least."'
             },
             {
@@ -341,7 +341,7 @@ module.exports = {
     { q: 'Your hand wins {{eqHand|pct0}} of the time against A\'s all-in. Call or fold?', options: ['Call', 'Fold'], answer: 'Fold', explain: '{{eqHand|pct0}} is below the {{bNeed}} needed.' },
     { q: 'C is worth {{cNow}} now and {{cWin}} after doubling through A. What is C\'s bubble factor, to one decimal place?', answer: 'cFactor', explain: '{{cNow}} ÷ {{cGain}} = {{cFactor}}.' },
     { q: 'What share of the time must C win to call A\'s all-in?', answer: 'cNeed', explain: '{{cNow}} ÷ ({{cNow}} + {{cGain}}) = {{cNeed}}.' },
-    { q: 'What share of the time must D win to call A\'s all-in?', answer: 'dNeed', explain: '{{dNow}} ÷ ({{dNow}} + {{dGain}}) = {{dNeed}}.' },
+    { q: 'What share of the time must D win to call A\'s all-in?', answer: 'dNeed', explain: 'To the penny: {{dNow|gbpAbs}} ÷ ({{dNow|gbpAbs}} + {{dGain|gbpAbs}}) = {{dNeed}}.' },
     { q: 'Calling an all-in from A, who needs the highest win rate?', options: ['B, the second stack', 'C', 'D, the short stack'], answer: 'B, the second stack', explain: 'B needs {{bNeed}}, C {{cNeed}}, D {{dNeed}}: B has the most to lose.' },
     { q: 'A is all-in against you. A is worth {{aNow}} now, {{aWin}} after winning and {{aLose}} after losing. What share of the time must A win?', answer: 'aNeed', explain: '{{aLoss}} ÷ ({{aLoss}} + {{aGain}}) = {{aNeed}}.' },
     { q: 'A knocks out D. You were worth {{bNow}}; now you are worth {{bAfter}}. How much did you gain?', answer: 'bFree', explain: '{{bAfter}} − {{bNow}} = {{bFree}}, without playing a hand.' },

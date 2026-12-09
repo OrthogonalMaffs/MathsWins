@@ -93,9 +93,20 @@
       });
     }
     function rk(ch) { return RANKS.indexOf(ch.toUpperCase()); }
-    String(text).replace(/10/g, 'T').split(/[\s,]+/).filter(Boolean).forEach(function (t) {
+    // "top 40%" is one part, however it is spaced.
+    String(text).replace(/top\s*(\d+(?:\.\d+)?)\s*%/gi, 'top$1%').split(/[\s,]+/).filter(Boolean).forEach(function (t) {
+      if (!/^top/i.test(t)) t = t.replace(/10/g, 'T');
       var m, i, j;
       if (/^(any|all|random)$/i.test(t)) { for (i = 0; i < 13; i++) for (j = 0; j <= i; j++) add(i, j, i === j ? 'pair' : ''); return; }
+      if ((m = /^top(\d{1,3}(?:\.\d+)?)%$/i.exec(t)) && Number(m[1]) > 0 && Number(m[1]) <= 100) {
+        var want = Number(m[1]) / 100 * 1326, got = 0;
+        for (i = 0; i < RANKING.length && got < want - 1e-9; i++) {
+          var name = RANKING[i], kind = name.length === 2 ? 'pair' : name[2];
+          add(rk(name[0]), rk(name[1]), kind);
+          got += kind === 'pair' ? 6 : kind === 's' ? 4 : 12;
+        }
+        return;
+      }
       if ((m = /^([2-9TJQKA])\1(\+)?$/i.exec(t))) { for (i = rk(m[1]); i <= (m[2] ? 12 : rk(m[1])); i++) add(i, i, 'pair'); return; }
       if ((m = /^([2-9TJQKA])\1-([2-9TJQKA])\2$/i.exec(t))) {
         var a = rk(m[1]), b = rk(m[2]);
@@ -115,6 +126,12 @@
     });
     return { kinds: kinds, bad: bad };
   }
+
+  // The 169 kinds of starting hand, strongest first, ranked by equity against
+  // one random hand (simulated, 300,000 deals a hand, 8 Dec 2026). "top 40%" in a
+  // range means hands from the front of this list until they make up at least
+  // that share of the 1,326 two-card combinations.
+  var RANKING = ('AA KK QQ JJ TT 99 88 AKs 77 AQs AKo AJs ATs AQo AJo KQs 66 ATo A9s KJs A8s KTs KQo A7s A9o KJo 55 QJs K9s A6s KTo A8o A5s QTs A4s A7o K8s A3s QJo K9o A6o JTs A5o K7s Q9s QTo A2s 44 A4o K6s Q8s K8o A3o K5s J9s Q9o JTo K7o A2o K4s K6o Q7s T9s J8s K3s Q6s 33 Q8o K5o K2s J9o Q5s J7s T8s K4o Q4s T9o Q7o J8o K3o Q6o Q3s 98s J6s T7s K2o 22 Q2s Q5o J5s J7o T8o Q4o J4s T6s 97s Q3o J3s 98o T7o J6o 87s Q2o 96s J2s J5o T5s T4s 86s 97o J4o T6o T3s 95s J3o 76s 87o T2s 85s 96o J2o T5o T4o 94s 75s 93s 86o 65s 95o 84s T3o 92s 76o 74s T2o 54s 85o 64s 83s 94o 75o 82s 93o 73s 53s 65o 63s 84o 92o 74o 43s 72s 54o 64o 52s 62s 83o 82o 42s 73o 53o 63o 32s 43o 72o 52o 62o 42o 32o').split(' ');
 
   // Every two-card combination of one kind that uses no dead card.
   function combosOfKind(k, dead) {
@@ -230,6 +247,18 @@
     var toCall = o.stack - o.bb, pot = o.stack + o.stack;
     return { toCall: toCall, pot: pot, need: toCall / pot, ev: o.equity * pot - toCall, better: o.equity * pot - toCall > 0 };
   }
+
+  // Calling an all-in for `stack` when you have `posted` in already and `dead`
+  // more is in the pot from players who folded. Chips only.
+  function allInPrice(stack, posted, dead) {
+    var toCall = stack - posted, pot = stack + stack + dead;
+    return { toCall: toCall, pot: pot, need: toCall / pot };
+  }
+
+  // A win rate that mixes two ways of playing: `share` of hands at `worst`, the rest at `best`.
+  function mixedRate(best, worst, share) { return (1 - share) * best + share * worst; }
+  // The share of hands at `worst` at which a winning `best` game breaks even overall.
+  function breakEvenShare(best, worst) { return best / (best - worst); }
 
   // ---------------------------------------------------------------------------
   // Deals
@@ -398,12 +427,12 @@
   }
 
   var api = {
-    RANKS: RANKS, SUITS: SUITS, CATEGORIES: CATEGORIES,
+    RANKS: RANKS, SUITS: SUITS, CATEGORIES: CATEGORIES, RANKING: RANKING,
     card: card, cardName: cardName, cards: cards,
     evaluate: evaluate, category: category,
     range: range, kindName: kindName, combosOfKind: combosOfKind, combos: combos,
     generator: generator, equity: equity,
-    shove: shove, callShove: callShove, chipUnit: chipUnit, roundTo: roundTo, decimals: decimals,
+    shove: shove, callShove: callShove, allInPrice: allInPrice, mixedRate: mixedRate, breakEvenShare: breakEvenShare, chipUnit: chipUnit, roundTo: roundTo, decimals: decimals,
     chipChop: chipChop, floorChop: floorChop, icm: icm, roundToTotal: roundToTotal,
     icmWithBusts: icmWithBusts, allIn: allIn,
     bet: bet, bluffValue: bluffValue, geometric: geometric,

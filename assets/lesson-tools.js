@@ -9,7 +9,8 @@
  *
  * Tools: combos (Module 11), shove (Module 12), deal (Module 13),
  * bubble (Module 14), bluff (Module 15), sizing (Module 16),
- * reads (Module 17), bankroll (Module 18), swings (Module 19).
+ * reads (Module 17), bankroll (Module 18), swings (Module 19),
+ * tilt (Module 20), bully (Module 21).
  */
 (function () {
   'use strict';
@@ -104,7 +105,7 @@
   }
   function readRange(text, what) {
     var r = P.range(text);
-    if (r.bad.length) return { error: 'I can\'t read ' + r.bad.join(', ') + ' in ' + what + '. Write hands such as AK, QQ+, A2s-A5s or KTo+, or "any".' };
+    if (r.bad.length) return { error: 'I can\'t read ' + r.bad.join(', ') + ' in ' + what + '. Write hands such as AK, QQ+, A2s-A5s or KTo+, a share such as top 40%, or "any".' };
     if (!r.kinds.length) return { error: 'Type at least one hand in ' + what + '.' };
     return { kinds: r.kinds };
   }
@@ -316,10 +317,10 @@
     return {
       count: function () { return Number(count.value); },
       read: function () {
-        var s = stacks.map(function (i) { return number(i.value); });
-        var p = prizes.map(function (i) { return i.value.trim() === '' ? 0 : number(i.value); });
-        if (s.some(function (x) { return !(x > 0); })) return { error: 'Each player\'s chips must be a number above 0, such as 150,000.' };
-        if (p.some(function (x) { return !(x >= 0); })) return { error: 'Each prize must be a number, such as 5,000, or left empty.' };
+        var s = stacks.map(function (i) { return number(i.value, 1e9); });
+        var p = prizes.map(function (i) { return i.value.trim() === '' ? 0 : number(i.value, 1e9); });
+        if (s.some(function (x) { return !(x > 0); })) return { error: 'Each player\'s chips must be a number above 0 and no more than 1,000,000,000, such as 150,000.' };
+        if (p.some(function (x) { return !(x >= 0); })) return { error: 'Each prize must be a number of no more than 1,000,000,000, such as 5,000, or left empty.' };
         if (p.some(function (x, i) { return i && x > p[i - 1]; })) return { error: 'Each prize must be no bigger than the one for the place above it.' };
         if (!p[0]) return { error: 'Type at least the prize for 1st place.' };
         return { stacks: s, prizes: p };
@@ -668,13 +669,15 @@
       // The average is exact: a win rate to two places times hundreds of hands to two places.
       var average = Math.round(w * 100) * n / 10000, averageText = P.decimals(average, 4).replace(/\.?0+$/, '');
       var swingPlaces = Math.abs(r.swing) >= 100 ? 0 : 1;
-      var swingShown = P.shownSoThat(r.swing, swingPlaces, function (x) { return P.decimals(Number(averageText) / x, ratioPlaces) === ratioShown; });
-      var avgOut = signedText(averageText), swingOut = groupedText(swingShown), ratioOut = groupedText(ratioShown);
       var bbs = function (x) { return withSign(x, swingPlaces); };
+      var swingShown = P.shownSoThat(r.swing, swingPlaces, function (x) {
+        return P.decimals(Number(averageText) / x, ratioPlaces) === ratioShown && bbs(average - P.Z95 * x) === bbs(r.low) && bbs(average + P.Z95 * x) === bbs(r.high);
+      });
+      var avgOut = signedText(averageText), swingOut = groupedText(swingShown), ratioOut = groupedText(ratioShown);
       var nodes = [mathsBox(sumLines('Hundreds of hands (H):', grouped(n) + ' ÷ 100', tidy(r.hundreds, 2))
         .concat(['Average:  win rate × H', '  = ' + avgOut + ' big blinds', 'Swing:  SD × square root of H', '  = ' + swingOut + ' big blinds'])
         .concat(sumLines('Average ÷ swing:', avgOut.replace('+', '') + ' ÷ ' + swingOut, ratioOut))
-        .concat(['Chance of a loss, from the normal', '  curve at that figure = ' + lossText, '95 results in 100 fall between', '  ' + bbs(r.low) + ' and ' + bbs(r.high)]))];
+        .concat(['Chance of a loss, from the normal', '  curve at that figure = ' + lossText, '95 results in 100 fall within 1.96', '  swings of the average:', '  ' + bbs(r.low) + ' to ' + bbs(r.high)]))];
       var text = 'After ' + grouped(n) + ' hand' + (n === 1 ? '' : 's') + ' a player whose true win rate is ' + withSign(w, w === Math.round(w) ? 0 : 2) + ' is on average ' + avgOut + ' big blinds, give or take ' + swingOut + '. They have lost money ' + lossText + ' of the time.';
       if (hasSeen) {
         var margin = P.winRateMargin(s, n), low = withSign(o - margin, 1), high = withSign(o + margin, 1);
@@ -693,7 +696,98 @@
     run();
   }
 
-  var TOOLS = { combos: combosTool, shove: shoveTool, deal: dealTool, bubble: bubbleTool, bluff: bluffTool, sizing: sizingTool, reads: readsTool, bankroll: bankrollTool, swings: swingsTool };
+  // --- Module 20: the cost of tilt ------------------------------------------------
+  function tiltTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Win rates are in big blinds per 100 hands. All five figures are your own estimates, and the answer is only as good as they are.'));
+    var best = field(form, 'Win rate at your best', '8');
+    var worst = field(form, 'Win rate on tilt', '-15', 'Usually a loss: type it with a minus sign.');
+    var share = field(form, 'Hands played on tilt (%)', '30');
+    var hands = field(form, 'Hands played in a year', '104,000');
+    var blind = field(form, 'Big blind (£)', '2');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var b = signedAmount(best.value, 1e5), w = signedAmount(worst.value, 1e5), s = amount(String(share.value).replace('%', '')), n = number(hands.value, 1e9), bb = amount(blind.value, 1e6);
+      if (isNaN(b) || isNaN(w)) return show(out, [problem('Each win rate must be a number between −100,000 and 100,000 with no more than two decimal places, such as 8 or −15.')]);
+      if (!(s >= 0 && s <= 100)) return show(out, [problem('Hands played on tilt must be a percentage from 0 to 100, with no more than two decimal places.')]);
+      if (!(n >= 1 && n === Math.round(n)) || !(bb > 0)) return show(out, [problem('Hands in a year must be a whole number from 1 to 1,000,000,000, and the big blind an amount above 0 and no more than 1,000,000.')]);
+      if (!(w < b)) return show(out, [plain('The win rate on tilt is not below the win rate at your best, so on these figures tilt costs nothing. Check the two win rates.')]);
+      var real = P.mixedRate(b, w, s / 100), cost = b - real, yearBb = cost * n / 100, year = pounds(yearBb * bb);
+      // Each figure is shown with enough decimal places that the next line follows from it as shown:
+      // the pounds from the big blinds, the big blinds from the cost, the cost from the real win rate.
+      var bbShown = P.shownSoThat(yearBb, 0, function (x) { return pounds(x * bb) === year; }), bbPlaces = (bbShown.split('.')[1] || '').length;
+      var costShown = P.shownSoThat(cost, 2, function (x) { return P.decimals(x * n / 100, bbPlaces) === bbShown; }), costPlaces = costShown.split('.')[1].length;
+      var realShown = P.shownSoThat(real, 2, function (x) { return P.decimals(b - x, costPlaces) === costShown; });
+      var rate = function (x) { return withSign(x, 2); }, realText = signedText(realShown), costText = groupedText(costShown), bbText = groupedText(bbShown), bestText = signedText(P.decimals(b, 2));
+      var lines = ['Real win rate:', '  ' + plainAmount(100 - s) + '% × ' + rate(b) + ' + ' + plainAmount(s) + '% × ' + rate(w), '  = ' + realText]
+        .concat(sumLines('Cost of tilt:', bestText.replace('+', '') + ' − ' + (Number(realShown) < 0 ? '(' + realText + ')' : realText.replace('+', '')), costText))
+        .concat(sumLines('In a year:', costText + ' × ' + grouped(n) + ' ÷ 100', bbText + ' big blinds'))
+        .concat(sumLines('In pounds:', bbText + ' × £' + plainAmount(bb), year));
+      var text = 'On these figures your real win rate is ' + realText + ' big blinds per 100 hands, not ' + bestText + '. Tilt costs ' + costText + ' per 100 hands: about ' + year + ' a year.';
+      if (b > 0 && w < 0) {
+        var even = P.breakEvenShare(b, w);
+        lines = lines.concat(sumLines('Break-even tilt share:', plainAmount(b) + ' ÷ ' + plainAmount(b - w), pct(even)));
+        text += ' You stop being a winning player if tilt reaches ' + pct(even) + ' of your hands.';
+      } else if (b > 0) text += ' Even on tilt you do not lose on these figures, so tilt costs you money without making you a losing player.';
+      else text += ' Even at your best this game does not show a profit on these figures.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Module 21: calling an all-in -----------------------------------------------
+  function bullyTool(ui) {
+    var current = 0;
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Before the flop, a player on the button goes all-in. The small blind (half a big blind) folds, and you are in the big blind with one big blind posted. Stacks are in big blinds. Chips only: prize money in a tournament is not counted.'));
+    var mine = field(form, 'Your two cards', 'Ac 9d', 'Such as Ac 9d, or K♥ J♦.');
+    var stack = field(form, 'Big blinds each player has', '50', 'If the two stacks differ, use the smaller.');
+    var range = field(form, 'Hands they shove', 'top 40%', 'A share of all hands, such as top 40%, or a list such as 22+, A2+, KT+, or "any".');
+    var go = button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    out.setAttribute('aria-live', 'polite');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var token = ++current, live = function () { return token === current; };
+      go.disabled = false;
+      var h = readCards(mine.value, 2, 'your cards');
+      if (h.error) return show(out, [problem(h.error)]);
+      var st = amount(stack.value, 1e6);
+      if (!(st > 1)) return show(out, [problem('Each stack must be more than 1 big blind and no more than 1,000,000, with no more than two decimal places.')]);
+      var r = readRange(range.value, 'the hands they shove');
+      if (r.error) return show(out, [problem(r.error)]);
+      var opp = P.combos(r.kinds, h.cards);
+      if (!opp.length) return show(out, [problem('Those hands all need one of your cards, so the other player can\'t hold any of them.')]);
+      go.disabled = true;
+      show(out, [el('p', 'tool-help', 'Dealing ' + grouped(SIMS) + ' hands…')]);
+      simulate(h.cards, opp, live, function (sim) {
+        if (!live()) return;
+        go.disabled = false;
+        // Shown to 0.1%, and used as shown, so the working gives the answer on screen.
+        var eq = Math.round(sim * 1000) / 1000, price = P.allInPrice(st, 1, 0.5), worth = eq * price.pot - price.toCall, a = plainAmount;
+        var near = Math.abs(eq - price.need) < MARGIN;
+        show(out, [
+          mathsBox(['Their hands:  ' + grouped(opp.length) + ' combinations']
+            .concat(sumLines('To call:', a(st) + ' − 1', a(price.toCall)))
+            .concat(sumLines('Pot:', a(st) + ' + ' + a(st) + ' + 0.5', a(price.pot)))
+            .concat(sumLines('Need:', a(price.toCall) + ' ÷ ' + a(price.pot), pct(price.need)))
+            .concat(['Equity:  ' + pct(eq) + ' (' + grouped(SIMS) + ' deals)'])
+            .concat(sumLines('Call:', pct(eq) + ' × ' + a(price.pot) + ' − ' + a(price.toCall), withSign(worth, 2)))),
+          plain((near ? 'Too close to call. ' : worth > 0 ? 'Call. ' : 'Fold. ') + 'Your hand wins ' + pct(eq) + ' of the time against these hands, and the call needs ' + pct(price.need) + '. Calling is worth about ' + withSign(worth, 2) + ' big blinds a time.' +
+            (near ? ' The equity is simulated and can be out by about 0.3 of a percentage point, enough to change the answer here.' : ' The equity is simulated, so it can be out by about 0.3 of a percentage point.'))
+        ]);
+      });
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); if (!go.disabled) run(); });
+    run();
+  }
+
+  var TOOLS = { combos: combosTool, shove: shoveTool, deal: dealTool, bubble: bubbleTool, bluff: bluffTool, sizing: sizingTool, reads: readsTool, bankroll: bankrollTool, swings: swingsTool, tilt: tiltTool, bully: bullyTool };
   Array.prototype.forEach.call(document.querySelectorAll('section.tool[data-tool]'), function (section) {
     var make = TOOLS[section.getAttribute('data-tool')], ui = section.querySelector('.tool-ui');
     if (make && ui) make(ui);

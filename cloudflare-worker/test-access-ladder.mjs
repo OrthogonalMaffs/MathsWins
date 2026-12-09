@@ -428,6 +428,20 @@ for (const [slug, modules] of Object.entries(ALL)) {
     assert.ok(!new RegExp(`\\b(TUTORIALS|SCENARIOS|TOOLS)\\.p${n}\\b`).test(html), `${slug}: Module ${n} has a lesson page but still has content in the course page`);
   }
 
+  // A course whose modules all have lesson pages has nothing that opens in the
+  // page: no loader, no module data and no in-page answer checker may remain.
+  const opensInPage = cards.some((c) => c.tag === 'div');
+  if (!opensInPage) {
+    assert.ok(!/function loadMod\(/.test(html), `${slug}: every module has a lesson page, but loadMod is still in the course page`);
+    assert.ok(!/\b(TUTORIALS|SCENARIOS|TOOLS)\s*=/.test(html), `${slug}: every module has a lesson page, but module data is still in the course page`);
+    assert.ok(!/function checkQAnswer\(/.test(html), `${slug}: every module has a lesson page, but the old answer checker is still in the course page`);
+    assert.ok(!/onclick="(loadMod|startScenarios|advSc|back)\(/.test(html), `${slug}: a button still calls the removed in-page engine`);
+    // Any other piece of the old engine, by name, however it is defined or assigned.
+    const old = html.match(/\b(loadMod|startScenarios|loadSc|showRes|advSc|checkQAnswer|modSummary|MOD_NAMES)\b/);
+    assert.ok(!old, `${slug}: every module has a lesson page, but "${old && old[0]}" from the old in-page engine is still in the course page`);
+    assert.ok(!/id="(lesson|results)"/.test(html), `${slug}: every module has a lesson page, but an in-page lesson or results screen is still in the course page`);
+  }
+  if (opensInPage) {
   // loadMod starts with the guard, for this slug.
   const lm = html.match(/function loadMod\((\w+)\) ?\{\s*([^\n]*)/);
   assert.ok(lm, `${slug}: loadMod`);
@@ -455,6 +469,7 @@ for (const [slug, modules] of Object.entries(ALL)) {
       assert.equal(guard(owner.sandbox, owner.mwAuth, idFor(lastInPage)), 'opened', `${slug}: owner opens the last module`);
     }
     assert.equal(guard(page.sandbox, page.mwAuth, 'nonsense'), 'blocked');
+  }
   }
 
   // No hand-written tier ranges outside module content: none in the landing

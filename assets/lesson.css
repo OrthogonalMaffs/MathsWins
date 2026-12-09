@@ -131,6 +131,8 @@
 .lesson .tool-go:disabled{opacity:.6;cursor:wait}
 .lesson .tool-input:focus-visible,.lesson .tool-mode:focus-visible,.lesson .tool-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lesson .tool-error{color:var(--c-trap);font-weight:600}
+/* Typed text is repeated back in messages: a long unbroken word must wrap, not widen the page. */
+.lesson .tool-error,.lesson .tool-out p{overflow-wrap:anywhere}
 .lesson .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
 .lesson .tool-grid .tool-input{min-width:0}
 /* A deal table can have six rows of seven-figure stacks: on a phone, tighter */

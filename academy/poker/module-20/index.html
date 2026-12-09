@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tilt and Discipline: Poker School Module 20 | MathsWins</title>
+<meta name="description" content="Tilt in numbers: what playing badly part of the time does to a win rate, why past losses don't change the next hand, and when to stop.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/poker/module-20/">
+<meta property="og:title" content="Tilt and Discipline: Poker School Module 20">
+<meta property="og:description" content="Tilt in numbers: what playing badly part of the time does to a win rate, why past losses don't change the next hand, and when to stop.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/poker/module-20/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Tilt and Discipline","description":"Tilt in numbers: what playing badly part of the time does to a win rate, why past losses don't change the next hand, and when to stop.","url":"https://mathswins.co.uk/academy/poker/module-20/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Poker School","url":"https://mathswins.co.uk/academy/poker/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/poker/20.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="poker" data-module="20">
+
+<div class="kicker"><a href="/academy/poker/">Poker School</a> · Module 20</div>
+<h1>Tilt and Discipline</h1>
+<p class="sub">What your worst play costs you, when to stop, and why the table you choose matters more than how you play it.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You are a good player. Assume that at your best you win 8 big blinds per 100 hands. But after a bad loss you play angry for a while, and then you lose 15 big blinds per 100.</p>
+<p>Assume that happens on 30% of the hands you play. The other 70% you play your best game.</p>
+<p>Seventy percent of the time you're winning 8. So you're still a comfortable winner overall? (It's worked out in section 1.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A win rate is an average over all your hands, so the hands you play badly are part of it, and cutting them is usually worth more than playing your good hands better.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>What tilt costs</div>
+<div><b>2</b>Money already lost</div>
+<div><b>3</b>When to stop</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out a win rate that mixes good play and bad.</li>
+<li>Work out what tilt costs in a year.</li>
+<li>Explain why past losses don't change what the next hand is worth.</li>
+<li>Work out when a longer session or a tougher table costs money.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this lesson</h3>
+<p>This lesson is part of Poker School. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="poker.basic"></span></div><div class="range"><span data-tier-range="poker.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq00c7775lBbR9eHfcwg0o" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="poker.advanced"></span></div><div class="range"><span data-tier-range="poker.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228k0IJ01h7AT7eNcwg0q" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="poker.master"></span></div><div class="range"><span data-tier-range="poker.master"></span></div><a class="buy" href="https://buy.stripe.com/8x2cMYcrr3dt9J156Fcwg0r" target="_blank" rel="noopener">Get Master</a></div>
+<div class="tier" data-tier="pro"><div class="name">Pro</div><div class="price"><span data-price="poker.pro"></span></div><div class="range"><span data-tier-range="poker.pro"></span></div><a class="buy" href="https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p" target="_blank" rel="noopener">Get Pro</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/poker/">See everything in Poker School</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Most players study strategy to win a little more at their best. The bigger leak is usually the hands they play at their worst.</div>
+
+<h2><span class="num">1</span>What tilt costs</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Tilt</dfn>: playing worse than you can because of how you feel, usually after losing.</p></div>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<p>Weight each win rate by how often you play that way:</p>
+<div class="mb">Best game:  70% × 8 = +5.6
+On tilt:    30% × −15 = −4.5
+Overall:  +5.6 + (−4.5)
+  = <span class="hl">+1.1</span></div>
+<p class="pln">Your real win rate is +1.1 big blinds per 100 hands, not 8. Tilt on three hands in ten takes away 6.9 of the 8.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"What do I win at my best, and what do I lose at my worst? How often is each? Weight them and add: that is my real win rate."</p></div>
+<p>Now put a year on it. Assume you play 2,000 hands a week, 52 weeks a year, in a game with a £2 big blind:</p>
+<div class="mb">Hands:  2,000 × 52 = 104,000
+Cost:  6.9 × 1,040 = 7,176 big blinds
+In pounds:  7,176 × £2 = £14,352</div>
+<p class="pln">On these assumptions tilt costs £14,352 a year. No improvement to your best game is likely to be worth as much.</p>
+<div class="box trap"><span class="tag">Trap question: how much tilt can a winner afford?</span>
+<p>With these two win rates, what share of hands on tilt turns a winning player into a losing one?</p>
+<details><summary>Show the answer</summary>
+<p><strong>34.8%.</strong> Each hand moved from best to tilt costs 8 + 15 = 23 per 100. The whole 8 is gone when the share reaches 8 ÷ 23 = 34.8%. At 30% you are already most of the way there.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Real win rate = each win rate × how often you play that way, added up.</li>
+<li>Here: +1.1, not 8.</li>
+<li>On these assumptions tilt costs £14,352 a year.</li></ol></div>
+
+<h2><span class="num">2</span>Money already lost</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Sunk cost</dfn>: money already spent or lost, which no decision can bring back.</p></div>
+<p>The cards have no memory. What you expect to win over the next 100 hands depends on how well you play them, not on whether you are ahead or behind. A good player at their best expects +8 whether they are up five buy-ins or down five.</p>
+<p>What losing can change is you. Assume that when you are well behind, you play on tilt for 60% of hands, not 30%:</p>
+<div class="mb">Best game:  40% × 8 = +3.2
+On tilt:    60% × −15 = −9.0
+Overall:  +3.2 + (−9.0)
+  = −5.8</div>
+<p class="pln">In that state you expect to lose 5.8 big blinds for every 100 more hands you play. Stopping is worth nought, which is better.</p>
+<div class="box trap"><span class="tag">Trap question: "I need to win it back"</span>
+<p>You are down five buy-ins tonight. Does that make it more important to keep playing?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> The loss is the same whether you stop or go on. The only question is what the next hands are worth, and if you are tilting they are worth less than nothing. Tonight's result is fixed. The next session starts from nought, whenever you choose to play it.</p>
+</details></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">What if I can't stop when I'm losing?</p>
+<p>Then it is more than tilt. Chasing losses, and finding it hard to stop, are warning signs that gambling is causing harm. The support services listed at the foot of this page are there for exactly that, and talking to one of them is a strong move, not a weak one.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Past results don't change what the next hand is worth.</li>
+<li>Your state of mind does: on these assumptions, −5.8 per 100 when well behind.</li>
+<li>When the next hands are worth less than nothing, stop.</li></ol></div>
+
+<h2><span class="num">3</span>When to stop</h2>
+<p>Tiredness works the same way as tilt, only more slowly. Assume your win rate falls through a long session like this:</p>
+<div class="tw"><table><thead><tr><th>Part of the session</th><th class="n">Hands</th><th class="n">Win rate per 100</th><th class="n">Result</th><th class="n">Running total</th></tr></thead>
+<tbody><tr><td>Fresh</td><td class="n">150</td><td class="n">+8</td><td class="n">+12.0</td><td class="n">+12.0</td></tr><tr><td>A little tired</td><td class="n">100</td><td class="n">+5</td><td class="n">+5.0</td><td class="n">+17.0</td></tr><tr><td>Tired</td><td class="n">100</td><td class="n">+2</td><td class="n">+2.0</td><td class="n">+19.0</td></tr><tr><td>Exhausted</td><td class="n">100</td><td class="n">−3</td><td class="n">−3.0</td><td class="n">+16.0</td></tr></tbody></table></div>
+<div class="mb">After three parts:  +19.0
+Last part:  −3 × 100 ÷ 100 = −3.0
+After four:  +19.0 + (−3.0) = +16.0</div>
+<p class="pln">The last 100 hands cost 3.0 big blinds. You played longer and went home with less.</p>
+<div class="why"><span class="tag">Why it matters</span>the right time to stop is when your win rate for the next hands drops to nought, not when you are ahead, behind, or out of time.</div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A falling win rate is still profit until it reaches nought.</li>
+<li>Past that point, every extra hand costs money.</li>
+<li>Here the last part turns +19.0 into +16.0.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<p>The same sum covers the choice of game. Assume two tables at the same stakes: at one, full of strong players, you win 2 big blinds per 100; at the other, with weaker players, 8. Over 50,000 hands with a £2 big blind:</p>
+<div class="mb">Tough table:  2 × 500 = 1,000
+  × £2 = £2,000
+Soft table:   8 × 500 = 4,000
+  × £2 = £8,000</div>
+<p class="pln">The same player, the same hands, and £6,000 more from sitting at the right table.</p>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> You cut your tilt from 30% of hands to 20%. What is your win rate now?</p>
+<p><strong>Q2.</strong> On the same yearly hands and stakes, how much does that cut in tilt save in a year?</p>
+<p><strong>Q3.</strong> In the long session, after which part should you have stopped?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. +3.4.</strong> 80% × 8 − 20% × 15 = +3.4.<br>
+<em>Think: "Eight tenths at plus eight, two tenths at minus fifteen."</em></p>
+<p><strong>Q2. £4,784.</strong> Tilt now costs 4.6 per 100: £9,568 a year, down from £14,352.<br>
+<em>Think: "Each tenth of my hands moved off tilt is worth 2.3 per hundred."</em></p>
+<p><strong>Q3. After the third.</strong> The running total peaks at +19.0; the fourth part loses 3.0.<br>
+<em>Think: "Stop when the next hands are worth nothing or less."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> judging yourself by your best game. <span class="right">Right:</span> your win rate includes your worst hands, weighted by how often.</li>
+<li><span class="wrong">Wrong:</span> "I'm stuck, so I have to keep playing." <span class="right">Right:</span> the loss is sunk; ask only what the next hands are worth.</li>
+<li><span class="wrong">Wrong:</span> playing on because the game is good, however tired you are. <span class="right">Right:</span> stop when your own win rate reaches nought.</li>
+<li><span class="wrong">Wrong:</span> sitting at the first table with a seat. <span class="right">Right:</span> the table can be worth more than any strategy change.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Real win rate = best × its share
+  + worst × its share
+Cost of tilt = best − real win rate
+Break-even tilt share
+  = best ÷ (best + tilt loss)
+Past losses: not in the sum
+Stop when the next hands
+  are worth nought or less</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Your real win rate is an average over your best and your worst.</li>
+<li>The opening problem: +1.1 per 100, not 8.</li>
+<li>Cutting bad hands, stopping in time and choosing the table are all worth money.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 14 correct</p>
+<div class="box pq" data-format="signed1" data-answer="5.6">
+<p class="pq-q"><strong>1.</strong> You win 8 per 100 at your best on 70% of hands. How much does that part add to your win rate?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>+5.6</strong></p>
+<p>70% × 8 = +5.6.</p>
+</details>
+</div>
+<div class="box pq" data-format="signed1" data-answer="-4.5">
+<p class="pq-q"><strong>2.</strong> You lose 15 per 100 on tilt, on 30% of hands. How much does that part add (give a minus sign)?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>−4.5</strong></p>
+<p>30% × −15 = −4.5.</p>
+</details>
+</div>
+<div class="box pq" data-format="signed1" data-answer="1.0999999999999996">
+<p class="pq-q"><strong>3.</strong> What is your overall win rate, in big blinds per 100 hands?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>+1.1</strong></p>
+<p>+5.6 + (−4.5) = +1.1.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec1" data-answer="6.9">
+<p class="pq-q"><strong>4.</strong> How many big blinds per 100 hands is tilt costing you?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>6.9</strong></p>
+<p>8 − 1.1 = 6.9.</p>
+</details>
+</div>
+<div class="box pq" data-format="count" data-answer="104000">
+<p class="pq-q"><strong>5.</strong> You play 2,000 hands a week for 52 weeks. How many hands a year?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>104,000</strong></p>
+<p>2,000 × 52 = 104,000.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpRound" data-answer="14352">
+<p class="pq-q"><strong>6.</strong> At 6.9 per 100 hands, with a £2 big blind, what does tilt cost in a year, in pounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£14,352</strong></p>
+<p>6.9 × 1,040 × £2 = £14,352.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.34782608695652173">
+<p class="pq-q"><strong>7.</strong> At what share of hands on tilt does this player stop winning?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>34.8%</strong></p>
+<p>8 ÷ (8 + 15) = 34.8%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;More&quot;,&quot;The same&quot;,&quot;Less&quot;]" data-answer="The same">
+<p class="pq-q"><strong>8.</strong> You are down five buy-ins. What is the next hand worth compared with when you were level, if you play it equally well?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The same</strong></p>
+<p>The cards have no memory; past losses are sunk.</p>
+</details>
+</div>
+<div class="box pq" data-format="signed1" data-answer="-5.8">
+<p class="pq-q"><strong>9.</strong> When well behind, this player tilts on 60% of hands. What is their win rate then (give a minus sign)?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>−5.8</strong></p>
+<p>+3.2 + (−9.0) = −5.8.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Playing on&quot;,&quot;Stopping&quot;]" data-answer="Stopping">
+<p class="pq-q"><strong>10.</strong> In that state, which is worth more: playing another 100 hands, or stopping?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Stopping</strong></p>
+<p>Playing on is worth −5.8 big blinds; stopping is worth nought.</p>
+</details>
+</div>
+<div class="box pq" data-format="signed1" data-answer="19">
+<p class="pq-q"><strong>11.</strong> In the long session, what is the running total after the first three parts, in big blinds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>+19.0</strong></p>
+<p>+12.0, +5.0 and +2.0: +19.0.</p>
+</details>
+</div>
+<div class="box pq" data-format="signed1" data-answer="16">
+<p class="pq-q"><strong>12.</strong> And after the fourth part?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>+16.0</strong></p>
+<p>+19.0 + (−3.0) = +16.0.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="8000">
+<p class="pq-q"><strong>13.</strong> At the soft table you win 8 per 100. Over 50,000 hands with a £2 big blind, how many pounds is that?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£8,000</strong></p>
+<p>8 × 500 × £2 = £8,000.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="6000">
+<p class="pq-q"><strong>14.</strong> How much more is that than the tough table, where you win 2 per 100?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£6,000</strong></p>
+<p>£8,000 − £2,000 = £6,000.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="tilt">
+<h2>Tool: Tilt cost calculator</h2>
+<p>Type your own win rates and how often you tilt; it works out your real win rate and what tilt costs in a year, as in section 1.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the lesson above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 21, bluffing in practice: semi-bluffs, pots with several players, and the player who goes all-in every hand.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
+<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/poker-engine.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+</body>
+</html>
