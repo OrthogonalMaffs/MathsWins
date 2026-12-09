@@ -255,7 +255,16 @@ near(P.mixedRate(8, -15, 0.3), 1.1, 1e-12, 'Module 20: real win rate +1.1'); nea
 near(P.mixedRate(8, -15, P.breakEvenShare(8, -15)), 0, 1e-12, 'at the break-even share the win rate is nought');
 check(P.RANKING.length === 169 && P.RANKING[0] === 'AA' && P.RANKING[168] === '32o', 'the ranking has 169 hands, aces first');
 check(P.combos(P.range(P.RANKING.join(' ')).kinds, []).length === 1326 && P.range(P.RANKING.join(' ')).kinds.length === 169 && P.range(P.RANKING.join(' ')).bad.length === 0, 'the ranking is every starting hand once');
-check(count('top 100%') === 1326 && count('top 40%') === 540 && count('top40%') === 540 && count('top 20%') === 276, 'top 40% is 540 combinations, top 20% is 276');
+check(count('top 100%') === 1326 && count('top 40%') === 536 && count('top40%') === 536 && count('top 20%') === 276, 'top 40% is 536 combinations, top 20% is 276');
+// The ranking is the exact order: each hand's equity against a random hand, every board counted.
+(function () {
+  var rows = require('./data/poker-preflop-equity.js'), exact = {}, names = rows.map(function (r) { exact[r[0]] = r[1]; return r[0]; });
+  var weight = function (h) { return h.length === 2 ? 6 : h[2] === 's' ? 4 : 12; };
+  check(names.length === 169 && names.every(function (h, i) { return !i || exact[names[i - 1]] > exact[h]; }), 'the exact table has 169 hands, strictly strongest first');
+  near(names.reduce(function (s, h) { return s + weight(h) * exact[h]; }, 0) / 1326, 50, 0.0001, 'over all starting hands the exact equities average 50%');
+  check(P.RANKING.join(' ') === names.join(' '), 'RANKING is the exact order');
+  near(exact.AA, 85.2037, 0.0001, 'aces beat a random hand 85.2%'); near(exact['32o'], 32.3032, 0.0001, 'three-two offsuit 32.3%');
+})();
 check(P.range('top 110%').bad.length === 1 && P.range('top 0%').bad.length === 1, 'an impossible share is reported');
 check(count('A10s, 1010') === 10, 'tens typed as 10 still read');
 // The ranking's order, spot-checked: a hand 40 places higher beats a random hand more often.
@@ -271,8 +280,8 @@ check(count('A10s, 1010') === 10, 'tens typed as 10 still read');
 });
 var price = P.allInPrice(50, 1, 0.5);
 check(price.toCall === 49 && price.pot === 100.5, 'Module 21: 49 to call into 100.5'); near(price.need, 0.4876, 0.0001, 'Module 21: need 48.8%');
-near(sim('Ac9d', 'top 40%', 5), 0.551, 0.004, 'Module 21: A-9 against the top 40%');
-near(sim('QsTs', 'top 40%', 6), 0.468, 0.004, 'Module 21: Q-T suited against the top 40%');
+near(sim('Ac9d', 'top 40%', 5), 0.550, 0.004, 'Module 21: A-9 against the top 40%');
+near(sim('QsTs', 'top 40%', 6), 0.466, 0.004, 'Module 21: Q-T suited against the top 40%');
 
 // 6. Short stacks: Module 12's figures.
 var fold = 921 / 1225;
