@@ -1,0 +1,167 @@
+#!/usr/bin/env node
+/* The tax figures the tools use come from /assets/tax-rates.js and nowhere else.
+ *
+ *   1. tax-rates.js loads, states its tax year, and every section names the
+ *      GOV.UK page it was checked against and the date it was checked.
+ *   2. A page that uses MW_TAX loads /assets/tax-rates.js before its first use.
+ *   3. No page keeps its own copy of a figure that is in the table: a tool's
+ *      script reads it from MW_TAX.
+ *   4. No page shows a figure from an earlier tax year (RETIRED). When the
+ *      table moves to a new tax year, the values it replaces are added here,
+ *      so any copy left behind in a page's text fails.
+ *   5. An element with data-tax already shows, in the page's own HTML, the
+ *      figure the table will fill in, so visitors without scripts and search
+ *      engines see the right one.
+ */
+'use strict';
+var fs = require('fs');
+var path = require('path');
+var vm = require('vm');
+var assert = require('assert');
+
+var ROOT = path.join(__dirname, '..');
+var SOURCE = fs.readFileSync(path.join(ROOT, 'assets', 'tax-rates.js'), 'utf8');
+
+function load(src) {
+  var sandbox = { window: {} };
+  vm.runInNewContext(src, sandbox, { filename: 'assets/tax-rates.js' });
+  return sandbox.window.MW_TAX;
+}
+var T = load(SOURCE);
+
+// The pages whose text and scripts are checked: every page except the course
+// pages, whose betting and trading maths uses some of the same numbers.
+var DIRS = ['tools', 'everyday', 'learn'];
+function pages() {
+  var out = ['index.html'];
+  DIRS.forEach(function (d) {
+    (function walk(rel) {
+      fs.readdirSync(path.join(ROOT, rel)).forEach(function (n) {
+        var r = rel + '/' + n, st = fs.statSync(path.join(ROOT, r));
+        if (st.isDirectory()) walk(r);
+        else if (n === 'index.html') out.push(r);
+      });
+    })(d);
+  });
+  return out;
+}
+
+// Figures from earlier tax years. Each is written as it would appear on a page.
+var RETIRED = [
+  // Student loan thresholds, 2024/25 and 2025/26
+  '24,990', '24990', '27,295', '27295', '31,395', '31395',
+  '26,065', '26065', '28,470', '28470', '32,745', '32745',
+  // Dividend ordinary and upper rates before April 2026; the £1,000 allowance before April 2024
+  '8.75%', '33.75%', '0.0875', '0.3375', 'DIVIDEND_ALLOWANCE = 1000',
+  // Employer NI before April 2025
+  '13.8%', '0.138', '9,100', '9100',
+  // Child Benefit 2025/26
+  '26.05', '17.25', '1,354.60', '1354.60', '897.00',
+  // NI lower earnings limit 2024/25 and 2025/26
+  '6,396', '6,500',
+  // Class 2 NI, not payable since April 2024
+  '3.45/week', 'CLASS2_WEEKLY', 'CLASS2_ANNUAL'
+];
+
+// Current figures that a script must read from MW_TAX, never type.
+function literals(t) {
+  var out = [];
+  Object.keys(t.studentLoan).forEach(function (k) {
+    var p = t.studentLoan[k];
+    if (p && p.threshold) out.push(new RegExp('threshold\\s*:\\s*' + p.threshold + '\\b'));
+  });
+  ['ordinary', 'upper', 'additional'].forEach(function (k) {
+    out.push(new RegExp('\\*\\s*' + String(t.dividend[k]).replace('.', '\\.') + '\\b'));
+  });
+  out.push(new RegExp('EMPLOYER_NI_RATE\\s*=\\s*[0-9.]'));
+  out.push(new RegExp('EMPLOYER_NI_THRESHOLD\\s*=\\s*[0-9]'));
+  out.push(new RegExp('DIVIDEND_ALLOWANCE\\s*=\\s*[0-9]'));
+  out.push(new RegExp('_WEEKLY\\s*=\\s*' + String(t.childBenefit.eldest).replace('.', '\\.')));
+  return out;
+}
+
+function scripts(html) {
+  var out = [], m, re = /<script(?![^>]*(?:src=|application\/ld\+json))[^>]*>([\s\S]*?)<\/script>/gi;
+  while ((m = re.exec(html))) out.push(m[1]);
+  return out.join('\n');
+}
+
+function decode(s) {
+  return s.replace(/<[^>]+>/g, '').replace(/&pound;/g, '£').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').trim();
+}
+
+function problems(file, html, t) {
+  var out = [];
+  var tag = html.indexOf('<script src="/assets/tax-rates.js"></script>');
+  var use = html.search(/\bMW_TAX\b/);
+  var usesTable = use !== -1 || /\sdata-tax="/.test(html);
+  if (usesTable && tag === -1) out.push('uses MW_TAX or data-tax but does not load /assets/tax-rates.js');
+  if (use !== -1 && tag !== -1 && use < tag) out.push('uses MW_TAX before loading /assets/tax-rates.js');
+  RETIRED.forEach(function (v) {
+    var i = html.indexOf(v);
+    if (i !== -1) out.push('shows a figure from an earlier tax year: "' + v + '" (…' + html.slice(Math.max(0, i - 40), i + v.length + 20).replace(/\s+/g, ' ') + '…)');
+  });
+  var js = scripts(html);
+  literals(t).forEach(function (re) {
+    var m = js.match(re);
+    if (m) out.push('types a figure that is in the tax table: ' + m[0] + ' (read it from MW_TAX)');
+  });
+  var m, re = /<([a-z]+)[^>]*\sdata-tax="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g;
+  while ((m = re.exec(html))) {
+    var p = m[2];
+    if (t.get(p) === undefined) { out.push('data-tax="' + p + '" is not in the tax table'); continue; }
+    if (decode(m[3]) !== t.show(p)) out.push('data-tax="' + p + '" shows "' + decode(m[3]) + '" in the page, but the table gives "' + t.show(p) + '"');
+  }
+  return out;
+}
+
+// 1. The table itself.
+assert.ok(T, 'tax-rates.js did not set window.MW_TAX');
+assert.ok(/^\d{4}\/\d{2}$/.test(T.year), 'the table states its tax year');
+var sections = ['studentLoan', 'dividend', 'employerNI', 'employeeNI', 'class2', 'childBenefit'];
+sections.forEach(function (s) { assert.ok(T[s], 'the table has ' + s); });
+var checked = (SOURCE.match(/Checked \d{1,2} [A-Z][a-z]{2} \d{4}/g) || []).length;
+var sourced = (SOURCE.match(/Source: gov\.uk\//g) || []).length;
+assert.ok(checked >= sections.length, 'every section says when it was checked (' + checked + ' of ' + sections.length + ')');
+assert.ok(sourced >= sections.length, 'every section names its GOV.UK source (' + sourced + ' of ' + sections.length + ')');
+assert.strictEqual(T.show('studentLoan.plan2.threshold'), '£' + T.studentLoan.plan2.threshold.toLocaleString('en-GB'), 'a threshold shows as money');
+assert.strictEqual(T.show('dividend.ordinary'), (T.dividend.ordinary * 100).toFixed(2).replace(/\.?0+$/, '') + '%', 'a rate shows as a percentage');
+assert.strictEqual(T.show('childBenefit.other'), '£' + T.childBenefit.other.toFixed(2), 'pence keep two places');
+
+// The shared dividend calculation, against sums worked by hand at this year's figures.
+function near(a, b, what) { assert.ok(Math.abs(a - b) < 0.005, what + ': got ' + a + ', want ' + b); }
+var D = T.dividend, B = T.incomeTax;
+near(T.dividendTax(20000, 0, 0), (20000 - D.allowance) * D.ordinary, 'dividends inside the basic band');
+near(T.dividendTax(50000, 0, 0), (B.basicBand - D.allowance) * D.ordinary + (50000 - B.basicBand) * D.upper,
+  'the dividend allowance uses up basic band, so the band ends at its usual place');
+near(T.dividendTax(20000, 0, B.personalAllowance), (20000 - B.personalAllowance - D.allowance) * D.ordinary, 'unused personal allowance covers dividends first');
+near(T.dividendTax(10000, 35000, 0), (B.basicBand - 35000 - D.allowance) * D.ordinary + (10000 - D.allowance - (B.basicBand - 35000 - D.allowance)) * D.upper,
+  'dividends on top of other income start where it ends');
+near(T.dividendTax(10000, B.additionalFrom + 5000, 0), (10000 - D.allowance) * D.additional, 'above the additional-rate threshold');
+near(T.dividendTax(300, 0, 0), 0, 'dividends within the allowance pay nothing');
+
+// 2–5. Every page.
+var failures = 0, files = pages(), using = 0;
+files.forEach(function (f) {
+  var html = fs.readFileSync(path.join(ROOT, f), 'utf8');
+  if (html.indexOf('/assets/tax-rates.js') !== -1) using++;
+  problems(f, html, T).forEach(function (p) { failures++; console.error('FAIL ' + f + ': ' + p); });
+});
+
+// Self-checks: each rule catches its fault and passes the right form.
+var ok = '<script src="/assets/tax-rates.js"></script><script>var x = MW_TAX.studentLoan.plan2.threshold;</script>';
+assert.deepStrictEqual(problems('x', ok, T), [], 'a page that loads the table and reads it passes');
+assert.strictEqual(problems('x', '<script>var x = MW_TAX.year;</script>', T).length, 1, 'using MW_TAX without loading the table is caught');
+assert.strictEqual(problems('x', '<script>var x = MW_TAX.year;</script><script src="/assets/tax-rates.js"></script>', T).length, 1, 'using MW_TAX before loading the table is caught');
+assert.strictEqual(problems('x', '<p>Plan 2: 9% above £27,295</p>', T).length, 1, 'a retired threshold in text is caught');
+assert.strictEqual(problems('x', ok + '<script>const P = { plan2: { threshold: ' + T.studentLoan.plan2.threshold + ', rate: 0.09 } };</script>', T).length, 1, 'a typed current threshold in a script is caught');
+assert.strictEqual(problems('x', ok + '<script>tax += d * ' + T.dividend.ordinary + ';</script>', T).length, 1, 'a typed dividend rate in a script is caught');
+assert.strictEqual(problems('x', ok + '<span data-tax="dividend.ordinary">8.5%</span>', T).length, 1, 'a data-tax element showing the wrong figure is caught');
+assert.deepStrictEqual(problems('x', ok + '<span data-tax="dividend.ordinary">' + T.show('dividend.ordinary') + '</span>', T), [], 'a data-tax element showing the table figure passes');
+assert.strictEqual(problems('x', ok + '<span data-tax="dividend.nothing">1%</span>', T).length, 1, 'a data-tax path not in the table is caught');
+
+if (failures) {
+  console.error(failures + ' problem(s). Tax figures belong in /assets/tax-rates.js.');
+  process.exit(1);
+}
+console.log('tax-rates: ' + T.year + ' table; ' + files.length + ' pages checked, ' + using + ' load the table');

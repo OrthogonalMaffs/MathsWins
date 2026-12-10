@@ -47,7 +47,7 @@ var TOOLS = [
   // self-employment
   { slug: "self-employment-tax", section: "self-employment", icon: "📋", accent: 'var(--cyan)', badge: 'New',
     title: "Self-employment tax calculator",
-    desc: "Full sole trader tax breakdown. Income tax, Class 2 & 4 NI, payment on account schedule, and monthly set-aside amount.",
+    desc: "Full sole trader tax breakdown. Income tax, Class 4 NI, payment on account schedule, and monthly set-aside amount.",
     course: "→ Tax maths" },
   { slug: "side-hustle-tax", section: "self-employment", icon: "🧾", accent: 'var(--cyan)', badge: 'New',
     title: "Side hustle tax calculator",

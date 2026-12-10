@@ -62,7 +62,7 @@
       "name": "How much tax will I pay on side income?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on your employment income. Your side income is taxed at your marginal rate — 20% if you're a basic rate taxpayer, 40% if higher rate. Plus Class 2 and Class 4 National Insurance on self-employment profits."
+        "text": "It depends on your employment income. Your side income is taxed at your marginal rate — 20% if you're a basic rate taxpayer, 40% if higher rate. Plus Class 4 National Insurance on self-employment profits."
       }
     },
     {
@@ -78,7 +78,7 @@
       "name": "Do I pay National Insurance on side income?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, if profits exceed £12,570. Class 2 NI is a flat £3.45/week. Class 4 NI is 6% on profits between £12,570 and £50,270, then 2% above that. This is separate from the NI your employer deducts from your salary."
+        "text": "Yes, if profits exceed £12,570: Class 4 NI is 6% on profits between £12,570 and £50,270, then 2% above that. This is separate from the NI your employer deducts from your salary."
       }
     },
     {
@@ -244,6 +244,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </head>
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
+<script src="/assets/tax-rates.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
@@ -315,7 +316,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <div class="formula">Effective rate between &pound;100k&ndash;&pound;125,140 = 40% income tax + 20% PA clawback = 60%</div>
 
   <h3>National Insurance &mdash; the one people forget</h3>
-  <p>Self-employment profits above &pound;12,570 attract both Class 2 NI (&pound;3.45/week flat) and Class 4 NI (6% on profits between &pound;12,570 and &pound;50,270, then 2% above that). This is on top of income tax and is separate from the NI your employer deducts from your salary.</p>
+  <p>Self-employment profits above &pound;12,570 attract Class 4 NI (6% on profits between &pound;12,570 and &pound;50,270, then 2% above that). Class 2 NI has not been payable since April 2024. This is on top of income tax and is separate from the NI your employer deducts from your salary.</p>
 
   <h3>Payment on account</h3>
   <p>After your first Self Assessment, HMRC demands advance payments. In January and July, you pay 50% of your previous year's tax bill as an advance for the current year. This catches many first-time side hustlers off guard &mdash; your first January bill can be 150% of what you expected.</p>
@@ -330,7 +331,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
         <tr><td class="label-cell">Taxable side income</td><td>&pound;6,800</td></tr>
         <tr><td class="label-cell" colspan="2" style="padding-top:0.75rem;border-bottom:none;font-weight:600">Tax calculation:</td></tr>
         <tr><td class="label-cell">Income tax at marginal rate (20%)</td><td>&pound;1,360</td></tr>
-        <tr><td class="label-cell">Class 2 NI (not applicable &mdash; profit &lt; &pound;12,570)</td><td>&pound;0</td></tr>
+        <tr><td class="label-cell">Class 2 NI (not payable since April 2024)</td><td>&pound;0</td></tr>
         <tr><td class="label-cell">Class 4 NI (not applicable &mdash; profit &lt; &pound;12,570)</td><td>&pound;0</td></tr>
         <tr><td class="label-cell" style="font-weight:600">Total tax on side income</td><td style="font-weight:600">&pound;1,360</td></tr>
         <tr><td class="label-cell" style="color:var(--green)">You keep</td><td style="color:var(--green)">&pound;6,640</td></tr>
@@ -353,7 +354,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">How much tax will I pay on side income?</div>
-    <div class="faq-a"><p>It depends on your employment income. Your side income is taxed at your marginal rate &mdash; 20% if you are a basic rate taxpayer, 40% if higher rate. Plus Class 2 and Class 4 National Insurance on self-employment profits above &pound;12,570.</p></div>
+    <div class="faq-a"><p>It depends on your employment income. Your side income is taxed at your marginal rate &mdash; 20% if you are a basic rate taxpayer, 40% if higher rate. Plus Class 4 National Insurance on self-employment profits above &pound;12,570.</p></div>
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">What is the &pound;1,000 Trading Allowance?</div>
@@ -361,7 +362,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">Do I pay National Insurance on side income?</div>
-    <div class="faq-a"><p>Yes, if profits exceed &pound;12,570. Class 2 NI is a flat &pound;3.45/week (&pound;179.40/year). Class 4 NI is 6% on profits between &pound;12,570 and &pound;50,270, then 2% above that. This is separate from the NI your employer deducts from your salary.</p></div>
+    <div class="faq-a"><p>Yes, if profits exceed &pound;12,570: Class 4 NI is 6% on profits between &pound;12,570 and &pound;50,270, then 2% above that. This is separate from the NI your employer deducts from your salary.</p></div>
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">When do I need to register for Self Assessment?</div>
@@ -394,18 +395,17 @@ const HIGHER_BAND = HIGHER_RATE_LIMIT - BASIC_RATE_LIMIT;  // 74870
 // NI thresholds for self-employment
 const NI_LOWER_PROFITS = 12570;
 const NI_UPPER_PROFITS = 50270;
-const CLASS2_WEEKLY = 3.45;
 const CLASS4_MAIN_RATE = 0.06;
 const CLASS4_UPPER_RATE = 0.02;
 
-// Student loan thresholds 2025/26
+// Student loan thresholds and rates: /assets/tax-rates.js
 const STUDENT_LOANS = {
   none:     { rate: 0, threshold: Infinity },
-  plan1:    { rate: 0.09, threshold: 24990 },
-  plan2:    { rate: 0.09, threshold: 27295 },
-  plan4:    { rate: 0.09, threshold: 31395 },
-  plan5:    { rate: 0.09, threshold: 25000 },
-  postgrad: { rate: 0.06, threshold: 21000 }
+  plan1:    { threshold: MW_TAX.studentLoan.plan1.threshold, rate: MW_TAX.studentLoan.plan1.rate },
+  plan2:    { threshold: MW_TAX.studentLoan.plan2.threshold, rate: MW_TAX.studentLoan.plan2.rate },
+  plan4:    { threshold: MW_TAX.studentLoan.plan4.threshold, rate: MW_TAX.studentLoan.plan4.rate },
+  plan5:    { threshold: MW_TAX.studentLoan.plan5.threshold, rate: MW_TAX.studentLoan.plan5.rate },
+  postgrad: { threshold: MW_TAX.studentLoan.postgrad.threshold, rate: MW_TAX.studentLoan.postgrad.rate }
 };
 
 /* ===== Income Tax Calculator ===== */
@@ -453,8 +453,8 @@ function calculateSideHustleTax(employmentIncome, sideIncome, expenses, useTradi
   // Difference = income tax on side income
   const incomeTax = taxWith - taxWithout;
 
-  // Class 2 NI (flat rate if profits above threshold)
-  const class2 = taxableProfit > NI_LOWER_PROFITS ? CLASS2_WEEKLY * 52 : 0;
+  // Class 2 NI: not payable since 6 April 2024 (/assets/tax-rates.js, class2.payable)
+  const class2 = 0;
 
   // Class 4 NI on self-employment profits only
   let class4 = 0;
@@ -607,11 +607,7 @@ function calculate() {
   html += '<div class="bk-row"><span class="bk-label">Income tax on side income</span><span class="bk-val red">' + fmt(result.incomeTax) + '</span></div>';
 
   // Class 2 NI
-  if (result.class2 > 0) {
-    html += '<div class="bk-row"><span class="bk-label">Class 2 NI (&pound;3.45/week &times; 52)</span><span class="bk-val red">' + fmt(result.class2) + '</span></div>';
-  } else {
-    html += '<div class="bk-row"><span class="bk-label">Class 2 NI (profit &lt; &pound;12,570)</span><span class="bk-val muted">&pound;0.00</span></div>';
-  }
+  html += '<div class="bk-row"><span class="bk-label">Class 2 NI (not payable since April 2024)</span><span class="bk-val muted">&pound;0.00</span></div>';
 
   // Class 4 NI
   if (result.class4 > 0) {

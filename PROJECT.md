@@ -42,6 +42,8 @@ MaffsGames (maffsgames.co.uk) is Jon's free schools site. Separate domain, repo,
 | Maths rendering | KaTeX 0.16.9, self-hosted in `/assets/katex/0.16.9/`, where needed |
 | Payments | Stripe Payment Links (GBP) |
 | Prices | `/assets/pricing.js`: single source for every displayed price, the homepage course cards and the course count |
+| Tax figures | `/assets/tax-rates.js`: single source for the tax figures the tools use, for one tax year (2026/27), each with its GOV.UK source and the date checked. So far: student loan thresholds and interest, dividend allowance and rates, the dividend tax sum, income tax bands for dividends, employer NI, the NI lower earnings limit, Class 2 (not payable) and Child Benefit. Other figures (income tax and employee NI in each tool, corporation tax, stamp duty, Scottish and Welsh rates) still sit in each tool and move there next. `scripts/test-tax-rates.js` fails a page that types a figure the table holds or shows one from an earlier year (10 Dec 2026) |
+| Merging | Squash merge only; head branches are deleted automatically on merge (set 10 Dec 2026). Merge with `gh pr merge --squash` |
 | Auth | Google Identity Services sign-in; magic-link restore at `/restore/` as fallback |
 | Backend | Cloudflare Worker `mathswins-restore` (auth, Stripe purchase lookup, upgrade credit, Stripe webhook). Reachable at api.mathswins.co.uk and mathswins-restore.jonfox78.workers.dev; `mw-auth.js` calls the workers.dev URL. Deployed by pasting `cloudflare-worker/worker.js` into the Cloudflare dashboard (not wrangler). Secrets: STRIPE_SECRET_KEY, HMAC_SECRET, GOOGLE_CLIENT_ID, RESEND_API_KEY, STRIPE_WEBHOOK_SECRET. All Stripe calls pin API version `2026-02-25.clover` (`STRIPE_API_VERSION`). Required Stripe key permissions (restricted key `mathswins-worker`, names as in the Stripe dashboard): Read on Charges and Refunds, Checkout Sessions, Customers, Invoices, Payment Disputes, Payment Intents, Subscriptions; Write on Coupons, Promotion Codes |
 | User data | Cloudflare KV `RESTORE_KV` (`purchases:<email>` cache, 1h; `upgrade-credit:<email>`); session JWT and `mw_access_*` / `mw_premium` flags in localStorage |
@@ -222,7 +224,7 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 
 ## Content Currency
 
-Courses that quote real-world rules or figures must be re-checked when those rules change. Known dependencies: Lottery (Lotto two-round format from 7 June 2026; UK Powerball from July 2026; rewritten Dec 2026), Slots (online stake limits £5 / £2 under-25s since April/May 2025), Sports Betting (remote betting duty 25% from April 2027). Every rewritten module cites its source in-page.
+Courses that quote real-world rules or figures must be re-checked when those rules change. Tax tools: every April, update `/assets/tax-rates.js` to the new tax year from GOV.UK, add the old values to `RETIRED` in `scripts/test-tax-rates.js`, and correct whatever page text the test then flags. On 10 Dec 2026 the tools were found still on 2024/25 and 2025/26 figures, and two were charging Class 2 NI, abolished in April 2024; this is why the table exists. Known dependencies: Lottery (Lotto two-round format from 7 June 2026; UK Powerball from July 2026; rewritten Dec 2026), Slots (online stake limits £5 / £2 under-25s since April/May 2025), Sports Betting (remote betting duty 25% from April 2027). Every rewritten module cites its source in-page.
 
 ---
 

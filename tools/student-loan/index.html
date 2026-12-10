@@ -20,10 +20,10 @@
 <link rel="stylesheet" href="/assets/maths-box.css">
 <link rel="stylesheet" href="/assets/content.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"UK Student Loan Repayment Calculator","url":"https://mathswins.co.uk/tools/student-loan/","description":"Calculate your UK student loan repayments across all plans with 2025/26 thresholds.","provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"operatingSystem":"Web Browser"}
+{"@context":"https://schema.org","@type":"WebApplication","name":"UK Student Loan Repayment Calculator","url":"https://mathswins.co.uk/tools/student-loan/","description":"Calculate your UK student loan repayments across all plans with 2026/27 thresholds.","provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"operatingSystem":"Web Browser"}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much will I repay on my student loan?","acceptedAnswer":{"@type":"Answer","text":"Depends on your plan. Plan 2 threshold is £27,295 (2025/26). You repay 9% of everything above that."}},{"@type":"Question","name":"Will my student loan be written off?","acceptedAnswer":{"@type":"Answer","text":"Plan 2 loans are written off after 30 years. Plan 1 after 25 years. Plan 5 after 40 years. Most graduates never repay in full."}},{"@type":"Question","name":"Should I overpay my student loan?","acceptedAnswer":{"@type":"Answer","text":"Usually not. At 9% above threshold, it works like a graduate tax. Unless you'll repay in full before write-off, overpaying loses money."}},{"@type":"Question","name":"How does student loan interest work?","acceptedAnswer":{"@type":"Answer","text":"Plan 2: RPI + up to 3% while studying, then RPI to RPI+3% based on income. The rate doesn't matter if the loan is written off."}},{"@type":"Question","name":"Can I have two student loans at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Undergraduate (Plan 2/5) and Postgraduate Loan repay simultaneously — 9% + 6% = 15% above the thresholds."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much will I repay on my student loan?","acceptedAnswer":{"@type":"Answer","text":"Depends on your plan. Plan 2 threshold is £29,385 (2026/27). You repay 9% of everything above that."}},{"@type":"Question","name":"Will my student loan be written off?","acceptedAnswer":{"@type":"Answer","text":"Plan 2 loans are written off after 30 years. Plan 1 after 25 years. Plan 5 after 40 years. Most graduates never repay in full."}},{"@type":"Question","name":"Should I overpay my student loan?","acceptedAnswer":{"@type":"Answer","text":"Usually not. At 9% above threshold, it works like a graduate tax. Unless you'll repay in full before write-off, overpaying loses money."}},{"@type":"Question","name":"How does student loan interest work?","acceptedAnswer":{"@type":"Answer","text":"Plan 2: RPI + up to 3% while studying, then RPI to RPI+3% based on income. The rate doesn't matter if the loan is written off."}},{"@type":"Question","name":"Can I have two student loans at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Undergraduate (Plan 2/5) and Postgraduate Loan repay simultaneously — 9% + 6% = 15% above the thresholds."}}]}
 </script>
 <!-- gen:analytics -->
 <script>
@@ -154,6 +154,7 @@ select.calc-select{font-family:var(--fs-body);font-size:1rem;padding:.6rem .8rem
 </head>
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
+<script src="/assets/tax-rates.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
@@ -179,27 +180,27 @@ select.calc-select{font-family:var(--fs-body);font-size:1rem;padding:.6rem .8rem
     <div class="plan-card selected" data-plan="plan2" onclick="selectPlan('plan2')">
       <h4>Plan 2</h4>
       <p>England/Wales, started Sept 2012 – July 2023. Most common plan.</p>
-      <div class="plan-detail">Threshold: £28,470 | Rate: 9% | Write-off: 30 years</div>
+      <div class="plan-detail">Threshold: <span data-tax="studentLoan.plan2.threshold">£29,385</span> | Rate: 9% | Write-off: 30 years</div>
     </div>
     <div class="plan-card" data-plan="plan1" onclick="selectPlan('plan1')">
       <h4>Plan 1</h4>
       <p>England/Wales, started before Sept 2012. Also NI students.</p>
-      <div class="plan-detail">Threshold: £26,065 | Rate: 9% | Write-off: 25 years</div>
+      <div class="plan-detail">Threshold: <span data-tax="studentLoan.plan1.threshold">£26,900</span> | Rate: 9% | Write-off: 25 years</div>
     </div>
     <div class="plan-card" data-plan="plan5" onclick="selectPlan('plan5')">
       <h4>Plan 5</h4>
       <p>England, started from Aug 2023. The newest plan.</p>
-      <div class="plan-detail">Threshold: £25,000 | Rate: 9% | Write-off: 40 years</div>
+      <div class="plan-detail">Threshold: <span data-tax="studentLoan.plan5.threshold">£25,000</span> | Rate: 9% | Write-off: 40 years</div>
     </div>
     <div class="plan-card" data-plan="plan4" onclick="selectPlan('plan4')">
       <h4>Plan 4 (Scotland)</h4>
       <p>Scotland, started from 1998.</p>
-      <div class="plan-detail">Threshold: £32,745 | Rate: 9% | Write-off: 30 years</div>
+      <div class="plan-detail">Threshold: <span data-tax="studentLoan.plan4.threshold">£33,795</span> | Rate: 9% | Write-off: 30 years</div>
     </div>
     <div class="plan-card" data-plan="postgrad" onclick="selectPlan('postgrad')">
       <h4>Postgraduate</h4>
       <p>Master's/PhD from 2016+, England/Wales.</p>
-      <div class="plan-detail">Threshold: £21,000 | Rate: 6% | Write-off: 30 years</div>
+      <div class="plan-detail">Threshold: <span data-tax="studentLoan.postgrad.threshold">£21,000</span> | Rate: 6% | Write-off: 30 years</div>
     </div>
   </div>
 </div>
@@ -225,8 +226,8 @@ select.calc-select{font-family:var(--fs-body);font-size:1rem;padding:.6rem .8rem
   </div>
   <div class="input-row">
     <label>Interest rate: %</label>
-    <input type="text" class="calc-input" id="sl_interest" value="5.5" style="width:70px">
-    <span style="font-size:0.875rem;color:var(--muted)">(Plan 2: currently RPI to RPI+3%, approx 3.2%–6.2%)</span>
+    <input type="text" class="calc-input" id="sl_interest" value="6" style="width:70px">
+    <span style="font-size:0.875rem;color:var(--muted)">(Plan 2: RPI to RPI+3%, capped at 6% until 31 August 2027: 4.1%–6%)</span>
   </div>
 
   <div class="calc-results" id="sl_results"></div>
@@ -244,7 +245,7 @@ select.calc-select{font-family:var(--fs-body);font-size:1rem;padding:.6rem .8rem
   <p>Your student loan is not like a mortgage or a credit card. It behaves like a graduate tax with an expiry date. Understanding this changes how you think about it.</p>
 
   <div class="pt">
-    <strong>You only repay above the threshold.</strong> On Plan 2, you repay 9% of earnings above £28,470 — not 9% of your whole salary. Earning £30,000 means repaying 9% of £1,530 = £137.70/year = £11.48/month. That's it.
+    <strong>You only repay above the threshold.</strong> On Plan 2, you repay 9% of earnings above <span data-tax="studentLoan.plan2.threshold">£29,385</span> — not 9% of your whole salary. Earning £30,000 means repaying 9% of £615 = £55.35/year = £4.61/month. That's it.
   </div>
 
   <div class="gd">
@@ -252,7 +253,7 @@ select.calc-select{font-family:var(--fs-body);font-size:1rem;padding:.6rem .8rem
   </div>
 
   <div class="dg">
-    <strong>Interest accrues from day one.</strong> While you're studying, Plan 2 charges RPI + 3%. After graduating, the rate scales from RPI (at the threshold) to RPI + 3% (at £52,885+). At current RPI of 3.2%, that's 3.2% to 6.2% depending on your income. For many borrowers, the balance grows faster than they repay it — and that's by design. The write-off is the intended exit for most.
+    <strong>Interest accrues from day one.</strong> While you're studying, Plan 2 charges RPI + 3%. After graduating, the rate scales from RPI (at the threshold) to RPI + 3% (at £52,885+). RPI for September 2026 to August 2027 is 4.1%, and the government has capped Plan 2 interest at 6% for that year, so the rate is 4.1% to 6% depending on your income. For many borrowers, the balance grows faster than they repay it — and that's by design. The write-off is the intended exit for most.
   </div>
 </div>
 
@@ -316,7 +317,7 @@ Higher rate + Plan 2 + Postgraduate:
 
 <!-- DISCLAIMER -->
 <div class="disclaimer">
-  <strong>This is mathematical education, not financial advice.</strong> Student loan terms are complex and subject to change — always verify your plan details with the <a href="https://www.gov.uk/repaying-your-student-loan" target="_blank" rel="noopener">Student Loans Company</a>. Interest rates update annually in September. Thresholds update in April. This calculator uses 2025/26 figures and makes simplifying assumptions about future salary growth and interest rates.<br><br>
+  <strong>This is mathematical education, not financial advice.</strong> Student loan terms are complex and subject to change — always verify your plan details with the <a href="https://www.gov.uk/repaying-your-student-loan" target="_blank" rel="noopener">Student Loans Company</a>. Interest rates update annually in September. Thresholds update in April. This calculator uses 2026/27 figures and makes simplifying assumptions about future salary growth and interest rates.<br><br>
   For personalised advice about student loan repayment, visit <a href="https://www.moneyhelper.org.uk/en/money-troubles/student-finance" target="_blank" rel="noopener">MoneyHelper</a>.
 </div>
 
@@ -346,13 +347,12 @@ function fmt(n){return Math.round(n).toLocaleString('en-GB');}
 function fmt2(n){return n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function parseNum(s){return parseFloat(String(s).replace(/[^0-9.]/g,''))||0;}
 
-const PLANS={
-  plan1:{name:'Plan 1',threshold:26065,rate:0.09,writeOff:25,defaultInterest:4.3},
-  plan2:{name:'Plan 2',threshold:28470,rate:0.09,writeOff:30,defaultInterest:5.5},
-  plan4:{name:'Plan 4 (Scotland)',threshold:32745,rate:0.09,writeOff:30,defaultInterest:4.3},
-  plan5:{name:'Plan 5',threshold:25000,rate:0.09,writeOff:40,defaultInterest:5.5},
-  postgrad:{name:'Postgraduate',threshold:21000,rate:0.06,writeOff:30,defaultInterest:6.2}
-};
+// Thresholds, rates, write-off terms and interest come from /assets/tax-rates.js.
+const PLANS={};
+['plan1','plan2','plan4','plan5','postgrad'].forEach(function(k){
+  const p=MW_TAX.studentLoan[k];
+  PLANS[k]={name:p.name,threshold:p.threshold,rate:p.rate,writeOff:p.writeOff,defaultInterest:p.interest};
+});
 
 let currentPlan='plan2';
 
@@ -464,7 +464,7 @@ calculate();
 <div style="text-align:center;margin:1.5rem 0;padding:1rem;background:var(--green-dim);border:1px solid var(--green-dim)"><a href="https://www.gov.uk/repaying-your-student-loan" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:600;text-decoration:none;font-size:1rem">Check your student loan balance &rarr; GOV.UK</a><div style="font-size:0.875rem;color:var(--muted);margin-top:4px">Opens in a new tab — official UK Government website</div></div>
 <div class="faq-section">
 <h2 class="faq-title">Frequently asked questions</h2>
-<details class="faq-item"><summary>How much will I repay on my student loan?</summary><p>Depends on your plan. Plan 2 threshold is £27,295 (2025/26). You repay 9% of everything above that.</p></details>
+<details class="faq-item"><summary>How much will I repay on my student loan?</summary><p>Depends on your plan. Plan 2 threshold is £29,385 (2026/27). You repay 9% of everything above that.</p></details>
 <details class="faq-item"><summary>Will my student loan be written off?</summary><p>Plan 2 loans are written off after 30 years. Plan 1 after 25 years. Plan 5 after 40 years. Most graduates never repay in full.</p></details>
 <details class="faq-item"><summary>Should I overpay my student loan?</summary><p>Usually not. At 9% above threshold, it works like a graduate tax. Unless you'll repay in full before write-off, overpaying loses money.</p></details>
 <details class="faq-item"><summary>How does student loan interest work?</summary><p>Plan 2: RPI + up to 3% while studying, then RPI to RPI+3% based on income. The rate doesn't matter if the loan is written off.</p></details>

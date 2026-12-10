@@ -124,6 +124,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </head>
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
+<script src="/assets/tax-rates.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
@@ -169,8 +170,8 @@ const NI_UEL=50270;
 const NI_RATE_MAIN=0.08;
 const NI_RATE_UPPER=0.02;
 
-// Student loan thresholds 2025/26
-const LOAN_THRESHOLDS={plan1:{threshold:24990,rate:0.09},plan2:{threshold:27295,rate:0.09},plan4:{threshold:31395,rate:0.09},plan5:{threshold:25000,rate:0.09},pg:{threshold:21000,rate:0.06}};
+// Student loan thresholds and rates: /assets/tax-rates.js
+const LOAN_THRESHOLDS={plan1:{ threshold: MW_TAX.studentLoan.plan1.threshold, rate: MW_TAX.studentLoan.plan1.rate },plan2:{ threshold: MW_TAX.studentLoan.plan2.threshold, rate: MW_TAX.studentLoan.plan2.rate },plan4:{ threshold: MW_TAX.studentLoan.plan4.threshold, rate: MW_TAX.studentLoan.plan4.rate },plan5:{ threshold: MW_TAX.studentLoan.plan5.threshold, rate: MW_TAX.studentLoan.plan5.rate },pg:{ threshold: MW_TAX.studentLoan.postgrad.threshold, rate: MW_TAX.studentLoan.postgrad.rate }};
 
 function calcTax(income,region){
   const bands=region==='scotland'?BANDS_SCO:BANDS_ENG;
@@ -236,7 +237,7 @@ function calculate(){
   const totalSaved=taxSaved+niSaved+loanSaved;
   const takeHomeDrop=net1-net2;
   const pensionGain=annualSac; // employer pays this to pension
-  const employerNISaved=annualSac*0.138; // employer also saves NI
+  const employerNISaved=annualSac*MW_TAX.employerNI.rate; // employer also saves NI (/assets/tax-rates.js)
   const totalPensionBenefit=annualSac+employerNISaved; // if employer passes NI saving
 
   // Effective cost

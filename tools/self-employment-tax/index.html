@@ -54,7 +54,7 @@
       "name": "How much tax do I pay as self-employed?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Income tax on profits above \u00a312,570, plus Class 2 NI (\u00a33.45/week) and Class 4 NI (6% then 2%). Total is typically 29-42% depending on profit level."
+        "text": "Income tax on profits above \u00a312,570, plus Class 4 NI (6% then 2%). Class 2 NI has not been payable since April 2024. Together that is typically 26-42% of each extra pound of profit."
       }
     },
     {
@@ -243,6 +243,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </head>
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
+<script src="/assets/tax-rates.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
@@ -381,8 +382,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="edu-section">
   <h2>How self-employment tax works</h2>
 
-  <h3>The three taxes you pay</h3>
-  <p>As a sole trader, your profit (turnover minus expenses) is subject to three separate taxes: income tax, Class 2 National Insurance, and Class 4 National Insurance. Each has different thresholds and rates.</p>
+  <h3>The taxes you pay</h3>
+  <p>As a sole trader, your profit (turnover minus expenses) is subject to two taxes: income tax and Class 4 National Insurance. Each has different thresholds and rates.</p>
 
   <h3>Income tax</h3>
   <p>Your self-employment profit is added to any other income (employment salary, etc.) to determine your total taxable income. Everyone gets a &pound;12,570 personal allowance &mdash; you pay no tax on the first &pound;12,570.</p>
@@ -390,8 +391,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <p>If your total income exceeds &pound;100,000, your personal allowance is reduced by &pound;1 for every &pound;2 above &pound;100,000. This creates an effective 60% marginal rate between &pound;100,000 and &pound;125,140.</p>
 
   <h3>National Insurance</h3>
-  <p>Class 2 NI is a flat &pound;3.45 per week (&pound;179.40/year) if your profits exceed &pound;12,570. Class 4 NI is 6% on profits between &pound;12,570 and &pound;50,270, then 2% above that.</p>
-  <div class="formula">Class 2: &pound;3.45/week (if profit &gt; &pound;12,570)<br>Class 4: 6% on &pound;12,570 &ndash; &pound;50,270, 2% above &pound;50,270</div>
+  <p>Class 2 NI is no longer payable: since 6 April 2024, if your profits are at or above the small profits threshold you are treated as having paid it, so the year still counts towards your State Pension. Class 4 NI is 6% on profits between &pound;12,570 and &pound;50,270, then 2% above that.</p>
+  <div class="formula">Class 4: 6% on &pound;12,570 &ndash; &pound;50,270, 2% above &pound;50,270</div>
 
   <h3>Payment on account</h3>
   <p>After your first tax return, HMRC assumes you will earn a similar amount next year and asks for advance payments. In January, you pay your outstanding balance <strong>plus</strong> 50% of next year&rsquo;s estimated tax. In July, you pay the other 50%. This means your second year of self-employment can feel like paying 150% of your tax bill.</p>
@@ -405,7 +406,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <h2>Frequently asked questions</h2>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">How much tax do I pay as self-employed?</div>
-    <div class="faq-a"><p>Income tax on profits above &pound;12,570, plus Class 2 NI (&pound;3.45/week) and Class 4 NI (6% then 2%). Total is typically 29&ndash;42% depending on profit level.</p></div>
+    <div class="faq-a"><p>Income tax on profits above &pound;12,570, plus Class 4 NI (6% then 2%). Class 2 NI has not been payable since April 2024. Together that is typically 26&ndash;42% of each extra pound of profit.</p></div>
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">What is payment on account?</div>
@@ -489,8 +490,6 @@ const PA = 12570;
 const PA_TAPER_START = 100000;
 const BASIC_LIMIT = 50270;
 const HIGHER_LIMIT = 125140;
-const CLASS2_WEEKLY = 3.45;
-const CLASS2_ANNUAL = CLASS2_WEEKLY * 52;
 const CLASS4_LOWER = 12570;
 const CLASS4_UPPER = 50270;
 const CLASS4_MAIN = 0.06;
@@ -508,11 +507,11 @@ const SCOTTISH_BANDS = [
 
 /* Student loan thresholds 2025/26 */
 const STUDENT_LOANS = {
-  plan1: { threshold: 24990, rate: 0.09 },
-  plan2: { threshold: 27295, rate: 0.09 },
-  plan4: { threshold: 31395, rate: 0.09 },
-  plan5: { threshold: 25000, rate: 0.09 },
-  postgrad: { threshold: 21000, rate: 0.06 }
+  plan1: { threshold: MW_TAX.studentLoan.plan1.threshold, rate: MW_TAX.studentLoan.plan1.rate },
+  plan2: { threshold: MW_TAX.studentLoan.plan2.threshold, rate: MW_TAX.studentLoan.plan2.rate },
+  plan4: { threshold: MW_TAX.studentLoan.plan4.threshold, rate: MW_TAX.studentLoan.plan4.rate },
+  plan5: { threshold: MW_TAX.studentLoan.plan5.threshold, rate: MW_TAX.studentLoan.plan5.rate },
+  postgrad: { threshold: MW_TAX.studentLoan.postgrad.threshold, rate: MW_TAX.studentLoan.postgrad.rate }
 };
 
 /* ── Calculate income tax (rUK) ── */
@@ -622,11 +621,8 @@ function calculate() {
   // Income tax attributable to self-employment
   const incomeTax = incomeTaxTotal - incomeTaxOnEmployment;
 
-  // Class 2 NI — only on self-employment profit
-  let class2 = 0;
-  if (taxableProfit > PA) {
-    class2 = CLASS2_ANNUAL;
-  }
+  // Class 2 NI: not payable since 6 April 2024 (/assets/tax-rates.js, class2.payable)
+  const class2 = 0;
 
   // Class 4 NI — only on self-employment profit
   let class4 = 0;
@@ -694,7 +690,7 @@ function calculate() {
   }
 
   breakdownHTML += `<div class="breakdown-row section-gap"><span class="br-label">Income tax${isScotland ? ' (Scottish rates)' : ''}</span><span class="br-value">${fmt(incomeTax)}</span></div>`;
-  breakdownHTML += `<div class="breakdown-row"><span class="br-label">Class 2 NI</span><span class="br-value">${fmt(class2)}${class2 > 0 ? '<span class="br-dim">(&pound;' + CLASS2_WEEKLY.toFixed(2) + '/week)</span>' : ''}</span></div>`;
+  breakdownHTML += `<div class="breakdown-row"><span class="br-label">Class 2 NI</span><span class="br-value">${fmt(class2)}<span class="br-dim">(not payable since April 2024)</span></span></div>`;
   breakdownHTML += `<div class="breakdown-row"><span class="br-label">Class 4 NI</span><span class="br-value">${fmt(class4)}</span></div>`;
 
   if (studentLoanType !== 'none') {

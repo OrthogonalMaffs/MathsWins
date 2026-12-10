@@ -62,7 +62,7 @@
       "name": "Why take dividends instead of salary?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dividend tax rates (8.75% basic) are much lower than income tax + NI (20% + 8% = 28%). The trade-off: dividends don't count toward pension or mortgage applications as reliably."
+        "text": "Dividend tax rates (10.75% basic) are much lower than income tax + NI (20% + 8% = 28%). The trade-off: dividends don't count toward pension or mortgage applications as reliably."
       }
     },
     {
@@ -70,7 +70,7 @@
       "name": "Do I still pay tax on dividends?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, but at lower rates. The first £1,000 is tax-free (dividend allowance). Then 8.75% basic rate, 33.75% higher rate, 39.35% additional rate. Much less than salary."
+        "text": "Yes, but at lower rates. The first £500 is tax-free (dividend allowance). Then 10.75% basic rate, 35.75% higher rate, 39.35% additional rate. Much less than salary."
       }
     },
     {
@@ -237,6 +237,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </head>
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
+<script src="/assets/tax-rates.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
@@ -295,11 +296,11 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <div class="formula">Salary cost = Income tax + Employee NI + Employer NI &minus; Corp tax saved</div>
 
   <h3>Dividends: cheaper but not deductible</h3>
-  <p>Dividends are paid from post-tax profits, so the company pays corporation tax first. But the personal tax rate on dividends is much lower: 8.75% basic vs 20% income tax, and no National Insurance at all.</p>
-  <div class="formula">Dividend cost = Corporation tax (19&ndash;25%) + Dividend tax (8.75&ndash;39.35%)</div>
+  <p>Dividends are paid from post-tax profits, so the company pays corporation tax first. But the personal tax rate on dividends is much lower: <span data-tax="dividend.ordinary">10.75%</span> basic vs 20% income tax, and no National Insurance at all.</p>
+  <div class="formula">Dividend cost = Corporation tax (19&ndash;25%) + Dividend tax (10.75&ndash;39.35%)</div>
 
   <h3>The sweet spot</h3>
-  <p>Take exactly &pound;12,570 as salary (the personal allowance). You pay zero income tax on it, zero employee NI (below the primary threshold), and the company saves 19&ndash;25% in corp tax because salary is deductible. Everything above that comes out as dividends at 8.75% basic rate.</p>
+  <p>Take exactly &pound;12,570 as salary (the personal allowance). You pay zero income tax on it, zero employee NI (below the primary threshold), and the company saves 19&ndash;25% in corp tax because salary is deductible. Everything above that comes out as dividends at <span data-tax="dividend.ordinary">10.75%</span> basic rate.</p>
   <p>This is why hundreds of thousands of UK directors pay themselves this way. It is not a loophole &mdash; it is how the tax system is designed.</p>
 
   <div class="pln">The difference between all-salary and the optimal split typically saves a director between &pound;5,000 and &pound;15,000 per year. On &pound;80,000 profit, the saving is usually around &pound;7,000 &mdash; money that stays in your pocket instead of going to HMRC.</div>
@@ -314,11 +315,11 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">Why take dividends instead of salary?</div>
-    <div class="faq-a"><p>Dividend tax rates (8.75% basic) are much lower than income tax + NI (20% + 8% = 28%). The trade-off: dividends don't count toward pension or mortgage applications as reliably.</p></div>
+    <div class="faq-a"><p>Dividend tax rates (10.75% basic) are much lower than income tax + NI (20% + 8% = 28%). The trade-off: dividends don't count toward pension or mortgage applications as reliably.</p></div>
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">Do I still pay tax on dividends?</div>
-    <div class="faq-a"><p>Yes, but at lower rates. The first &pound;1,000 is tax-free (dividend allowance). Then 8.75% basic rate, 33.75% higher rate, 39.35% additional rate. Much less than salary.</p></div>
+    <div class="faq-a"><p>Yes, but at lower rates. The first <span data-tax="dividend.allowance">&pound;500</span> is tax-free (dividend allowance). Then <span data-tax="dividend.ordinary">10.75%</span> basic rate, <span data-tax="dividend.upper">35.75%</span> higher rate, <span data-tax="dividend.additional">39.35%</span> additional rate. Much less than salary.</p></div>
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">What about corporation tax?</div>
@@ -348,11 +349,10 @@ const PERSONAL_ALLOWANCE = 12570;
 const PA_TAPER_START = 100000;
 const NI_PRIMARY_THRESHOLD = 12570;
 const NI_UPPER_LIMIT = 50270;
-const EMPLOYER_NI_THRESHOLD = 5000;
-const EMPLOYER_NI_RATE = 0.15;
-const DIVIDEND_ALLOWANCE = 500;
-const BASIC_BAND_END = 50270;
-const HIGHER_BAND_END = 125140;
+/* Employer NI and dividend figures: /assets/tax-rates.js */
+const EMPLOYER_NI_THRESHOLD = MW_TAX.employerNI.threshold;
+const EMPLOYER_NI_RATE = MW_TAX.employerNI.rate;
+const DIVIDEND_ALLOWANCE = MW_TAX.dividend.allowance;
 
 /* Scotland income tax bands 2025/26 */
 const SCOTLAND_BANDS = [
@@ -374,11 +374,11 @@ const RUK_BANDS = [
 /* Student loan thresholds and rates 2025/26 */
 const STUDENT_LOANS = {
   none:  { threshold: Infinity, rate: 0 },
-  plan1: { threshold: 24990, rate: 0.09 },
-  plan2: { threshold: 27295, rate: 0.09 },
-  plan4: { threshold: 31395, rate: 0.09 },
-  plan5: { threshold: 25000, rate: 0.09 },
-  pg:    { threshold: 21000, rate: 0.06 }
+  plan1: { threshold: MW_TAX.studentLoan.plan1.threshold, rate: MW_TAX.studentLoan.plan1.rate },
+  plan2: { threshold: MW_TAX.studentLoan.plan2.threshold, rate: MW_TAX.studentLoan.plan2.rate },
+  plan4: { threshold: MW_TAX.studentLoan.plan4.threshold, rate: MW_TAX.studentLoan.plan4.rate },
+  plan5: { threshold: MW_TAX.studentLoan.plan5.threshold, rate: MW_TAX.studentLoan.plan5.rate },
+  pg:    { threshold: MW_TAX.studentLoan.postgrad.threshold, rate: MW_TAX.studentLoan.postgrad.rate }
 };
 
 /* ===== Tax Calculation Functions ===== */
@@ -439,31 +439,10 @@ function calculateCorpTax(profit) {
   return mainCharge - marginalRelief;
 }
 
-function calculateDividendTax(dividends, otherTaxableIncome) {
-  if (dividends <= 0) return 0;
-  const taxableDividends = Math.max(0, dividends - DIVIDEND_ALLOWANCE);
-  if (taxableDividends <= 0) return 0;
-
-  /* Work out where dividends sit in bands. Dividends stack on top of other income. */
-  const basicBandRemaining = Math.max(0, BASIC_BAND_END - otherTaxableIncome);
-  const higherBandRemaining = Math.max(0, HIGHER_BAND_END - Math.max(otherTaxableIncome, BASIC_BAND_END));
-
-  let tax = 0;
-  let remaining = taxableDividends;
-
-  /* Basic rate: 8.75% */
-  const basicDiv = Math.min(remaining, basicBandRemaining);
-  tax += basicDiv * 0.0875;
-  remaining -= basicDiv;
-
-  /* Higher rate: 33.75% */
-  const higherDiv = Math.min(remaining, higherBandRemaining);
-  tax += higherDiv * 0.3375;
-  remaining -= higherDiv;
-
-  /* Additional rate: 39.35% */
-  tax += remaining * 0.3935;
-  return tax;
+/* Dividend tax: the shared function in /assets/tax-rates.js. otherTaxableIncome is
+   other income after the personal allowance; unusedPA is allowance left for dividends. */
+function calculateDividendTax(dividends, otherTaxableIncome, unusedPA) {
+  return MW_TAX.dividendTax(dividends, otherTaxableIncome, unusedPA);
 }
 
 function calculateStudentLoan(grossIncome, plan) {
@@ -491,7 +470,7 @@ function buildScenario(companyProfit, salary, otherIncome, studentLoan, isScotla
   const totalNonDivIncome = salary + otherIncome;
   const paNonDiv = getPersonalAllowance(totalNonDivIncome + availableDividends);
   const taxableNonDiv = Math.max(0, totalNonDivIncome - paNonDiv);
-  const dividendTax = calculateDividendTax(availableDividends, taxableNonDiv);
+  const dividendTax = calculateDividendTax(availableDividends, taxableNonDiv, Math.max(0, paNonDiv - totalNonDivIncome));
 
   /* Student loan on salary + dividends (combined gross income) */
   const studentLoanAmount = calculateStudentLoan(salary + availableDividends + otherIncome, studentLoan)
@@ -576,7 +555,7 @@ function optimise() {
         <li>Take &pound;${fmt(optimal.salary)} as salary &mdash; ${optimal.salary <= PERSONAL_ALLOWANCE ? 'within your personal allowance (&pound;0 income tax on salary)' : 'partially covered by your personal allowance'}</li>
         <li>${optimal.salary <= NI_PRIMARY_THRESHOLD ? 'Below the NI primary threshold (&pound;0 employee NI)' : 'Employee NI applies above &pound;' + fmt(NI_PRIMARY_THRESHOLD)}</li>
         <li>Salary reduces company profits by &pound;${fmt(optimal.salary)} (saving ${(calculateCorpTax(companyProfit) - optimal.corpTax > 0 ? '&pound;' + fmt(calculateCorpTax(companyProfit) - optimal.corpTax) : 'on')} corp tax)</li>
-        <li>The rest comes out as dividends at 8.75% basic rate (vs 20% income tax + 8% NI)</li>
+        <li>The rest comes out as dividends at ${MW_TAX.show('dividend.ordinary')} basic rate (vs 20% income tax + 8% NI)</li>
       </ul>
     </div>` : ''}
     <div class="slider-section" id="sliderSection">

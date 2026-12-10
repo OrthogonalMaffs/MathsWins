@@ -114,6 +114,7 @@ qf-dapp/index.html                  # Notice that QF Games has closed (noindex)
 
 assets/
   pricing.js                        # Single source for prices, course data and the access ladder
+  tax-rates.js                      # Single source for the tax figures the tools use, one tax year, each sourced and dated; the shared dividend tax sum
   og-image.png                      # Social sharing image
   maths-box.css                     # The one rule for how maths boxes (.mb) break lines
   four-signs.css                    # The Four Signs design: palette, top bar, sign-in pop-up, page components
@@ -149,6 +150,7 @@ scripts/
   test-course-screens.js            # On every course page the screens are siblings and <div> tags balance
   test-lessons.js                   # Every lesson page matches its content file and the lesson standard
   test-headings.js                  # No heading or module tile name is typed in capitals
+  test-tax-rates.js                 # Tools read tax figures from tax-rates.js; no page types one or shows an earlier year's
   test-poker-engine.js              # /assets/poker-engine.js against independent counts, a separate evaluator, a simulation and the lessons' own figures
   test-publish-scope.js             # _config.yml excludes every internal file and nothing the site loads or the sitemap lists
 ```

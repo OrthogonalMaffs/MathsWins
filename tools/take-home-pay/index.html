@@ -257,6 +257,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </head>
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
+<script src="/assets/tax-rates.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
@@ -445,11 +446,11 @@ const SCOTTISH_BANDS = [
 
 /* Student loan thresholds */
 const SL_PLANS = {
-  plan1:   { threshold: 24990, rate: 0.09 },
-  plan2:   { threshold: 27295, rate: 0.09 },
-  plan4:   { threshold: 31395, rate: 0.09 },
-  plan5:   { threshold: 25000, rate: 0.09 },
-  postgrad:{ threshold: 21000, rate: 0.06 }
+  plan1:   { threshold: MW_TAX.studentLoan.plan1.threshold, rate: MW_TAX.studentLoan.plan1.rate },
+  plan2:   { threshold: MW_TAX.studentLoan.plan2.threshold, rate: MW_TAX.studentLoan.plan2.rate },
+  plan4:   { threshold: MW_TAX.studentLoan.plan4.threshold, rate: MW_TAX.studentLoan.plan4.rate },
+  plan5:   { threshold: MW_TAX.studentLoan.plan5.threshold, rate: MW_TAX.studentLoan.plan5.rate },
+  postgrad:{ threshold: MW_TAX.studentLoan.postgrad.threshold, rate: MW_TAX.studentLoan.postgrad.rate }
 };
 
 let currentPeriod = 'monthly';
