@@ -363,20 +363,23 @@ function practice(items, nums, r) {
 // Tool
 // ---------------------------------------------------------------------------
 
-// The calculators a lesson may end with. /assets/lesson-tools.js builds each
-// one in the browser; `scripts` are what it needs, loaded before it.
+// The calculators a lesson may end with, listed once here. Each is drawn in the
+// browser by the course-neutral runner /assets/lesson-tools.js; `scripts` are
+// the course's engine and its tools file (/assets/<course>-tools.js), which
+// registers the tool with the runner. scripts/test-lessons.js fails if the
+// registered names and this list disagree.
 var TOOLS = {
-  combos: { title: 'Combination counter', scripts: ['/assets/poker-engine.js'] },
-  shove: { title: 'Shove or fold', scripts: ['/assets/poker-engine.js'] },
-  deal: { title: 'Deal calculator', scripts: ['/assets/poker-engine.js'] },
-  bubble: { title: 'Bubble factor calculator', scripts: ['/assets/poker-engine.js'] },
-  bluff: { title: 'Bluff calculator', scripts: ['/assets/poker-engine.js'] },
-  sizing: { title: 'Bet sizing planner', scripts: ['/assets/poker-engine.js'] },
-  reads: { title: 'Bluff share calculator', scripts: ['/assets/poker-engine.js'] },
-  bankroll: { title: 'Bankroll calculator', scripts: ['/assets/poker-engine.js'] },
-  swings: { title: 'Swings calculator', scripts: ['/assets/poker-engine.js'] },
-  tilt: { title: 'Tilt cost calculator', scripts: ['/assets/poker-engine.js'] },
-  bully: { title: 'All-in call calculator', scripts: ['/assets/poker-engine.js'] }
+  combos: { title: 'Combination counter', scripts: ['/assets/poker-engine.js', '/assets/poker-tools.js'] },
+  shove: { title: 'Shove or fold', scripts: ['/assets/poker-engine.js', '/assets/poker-tools.js'] },
+  deal: { title: 'Deal calculator', scripts: ['/assets/poker-engine.js', '/assets/poker-tools.js'] },
+  bubble: { title: 'Bubble factor calculator', scripts: ['/assets/poker-engine.js', '/assets/poker-tools.js'] },
+  bluff: { title: 'Bluff calculator', scripts: ['/assets/poker-engine.js', '/assets/poker-tools.js'] },
+  sizing: { title: 'Bet sizing planner', scripts: ['/assets/poker-engine.js', '/assets/poker-tools.js'] },
+  reads: { title: 'Bluff share calculator', scripts: ['/assets/poker-engine.js', '/assets/poker-tools.js'] },
+  bankroll: { title: 'Bankroll calculator', scripts: ['/assets/poker-engine.js', '/assets/poker-tools.js'] },
+  swings: { title: 'Swings calculator', scripts: ['/assets/poker-engine.js', '/assets/poker-tools.js'] },
+  tilt: { title: 'Tilt cost calculator', scripts: ['/assets/poker-engine.js', '/assets/poker-tools.js'] },
+  bully: { title: 'All-in call calculator', scripts: ['/assets/poker-engine.js', '/assets/poker-tools.js'] }
 };
 
 // The empty tool, with its heading and a line on what it does. Without
@@ -498,7 +501,8 @@ function render(lesson, entry, ctx) {
     '<script src="/auth/mw-auth.js"></script>\n' +
     (lesson.practice ? '<script src="/assets/practice-check.js"></script>\n' : '') +
     '<script src="/assets/lesson.js"></script>\n' +
-    (lesson.tool ? TOOLS[lesson.tool.name].scripts.concat(['/assets/lesson-tools.js']).map(function (src) { return '<script src="' + src + '"></script>\n'; }).join('') : '') +
+    // A tool needs the rounding rule, then the runner, then its own scripts.
+    (lesson.tool ? ['/assets/tool-numbers.js', '/assets/lesson-tools.js'].concat(TOOLS[lesson.tool.name].scripts).map(function (src) { return '<script src="' + src + '"></script>\n'; }).join('') : '') +
     '</body>\n</html>\n';
 
   return partialsGen.applyToHtml(head + body, ctx.partials, entry.page);

@@ -124,7 +124,9 @@ assets/
   lesson.css                        # Every style of a lesson page: boxes, colours, locked view
   lesson.js                         # Shows a lesson or its locked view, by asking mwAuth.canOpen
   practice-check.js                 # Marks a practice answer: the one rule, shared with the tests
-  lesson-tools.js                   # The calculator a lesson may end with (combos, shove, deal, bubble, bluff, sizing, reads, bankroll, swings, tilt, bully)
+  lesson-tools.js                   # Course-neutral runner and building blocks for lesson tools
+  tool-numbers.js                   # The one rounding rule for every figure a tool shows (nearest, decimals, shownSoThat); tested by scripts/test-tool-numbers.js
+  poker-tools.js                    # The poker lesson tools (combos, shove, deal, bubble, bluff, sizing, reads, bankroll, swings, tilt, bully), registered with lesson-tools.js
   poker-engine.js                   # Poker hands, ranges, equity, short-stack sums, ICM, deals, all-in pressure, bluffs, bet sizes, reads, bankroll, swings and the hand ranking; tested by scripts/test-poker-engine.js
   cards.css                         # How a playing card looks; the four-colour deck
   cards.js                          # The same card markup for scripts
@@ -156,5 +158,6 @@ scripts/
   test-seo.js                       # Every indexable page has a short title, description, canonical, Open Graph tags; JSON-LD parses and course prices match; one h1; no broken links
   audit-seo.js                      # The full SEO report (node scripts/audit-seo.js); test-seo.js uses its readers
   test-poker-engine.js              # /assets/poker-engine.js against independent counts, a separate evaluator, a simulation and the lessons' own figures
+  test-tool-numbers.js              # /assets/tool-numbers.js: halves away from zero, huge figures in digits, enough places for the working
   test-publish-scope.js             # _config.yml excludes every internal file and nothing the site loads or the sitemap lists
 ```

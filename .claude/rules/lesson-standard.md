@@ -74,14 +74,14 @@ What a question's sum takes for granted is stated in one of twelve standard sent
 A question whose sum uses a fold, call, equity or raise figure must carry `assumes:`. The figures are listed by name in `RELIES_ON` in `test-lessons.js`; add a new one there. `assumes: []` is allowed only for a question in `EMPTY_ASSUMES`, with the reason no sentence applies (an all-in call, say). If a question needs an assumption none of the sentences states, add a sentence to the table and this list; do not write it into the question.
 
 ## Tool
-A lesson may end with a calculator: `tool: { name, intro }`. It is built after the practice set, inside `.paid`, headed "Tool: <title>", with `intro` (one line on what it works out) and an empty `.tool-ui` that `/assets/lesson-tools.js` fills. Without JavaScript it says so.
+A lesson may end with a calculator: `tool: { name, intro }`. It is built after the practice set, inside `.paid`, headed "Tool: <title>", with `intro` (one line on what it works out) and an empty `.tool-ui` that the course-neutral runner `/assets/lesson-tools.js` fills. Without JavaScript it says so.
 
-- The tools are listed once in `build-lessons.js` (`TOOLS`: name, title, the scripts it needs) and built in `lesson-tools.js`; the test fails if the two lists differ.
-- A tool does no sums of its own: the arithmetic is in a shared, tested file (for poker, `/assets/poker-engine.js`, checked by `scripts/test-poker-engine.js` against independent counts).
+- The tools are listed once in `build-lessons.js` (`TOOLS`: name, title, scripts) and registered by each course's tools file (`/assets/<course>-tools.js`) with the course-neutral runner `/assets/lesson-tools.js`, which holds the shared building blocks and no tool of any course; the test fails if the two disagree. A tool page loads `/assets/tool-numbers.js`, then `/assets/lesson-tools.js`, then the tool's own scripts.
+- A tool does no sums of its own: the arithmetic is in a shared, tested file (for poker, `/assets/poker-engine.js`, checked by `scripts/test-poker-engine.js` against independent counts; the poker tools themselves are `/assets/poker-tools.js`).
 - It shows its working in maths boxes with a plain-English line, like the lesson, and states its assumptions above the inputs. A simulated figure says how far out it can be.
 - Everything the learner types is shown with `textContent`, never as HTML. Nothing is stored or sent.
 - Poker tools: `combos` (Module 11), `shove` (Module 12), `deal` (Module 13), `bubble` (Module 14), `bluff` (Module 15), `sizing` (Module 16), `reads` (Module 17), `bankroll` (Module 18), `swings` (Module 19), `tilt` (Module 20), `bully` (Module 21).
-- **A figure a tool shows is rounded by the engine's one rule** (`decimals()`: halves away from zero). Its answers and verdicts come from the exact figures, never from rounded ones. Where a line of working uses a rounded figure, that figure is shown with enough decimal places that the working gives the answer on screen (`shownSoThat()`).
+- **A figure a tool shows is rounded by the one rule in `/assets/tool-numbers.js`** (`nearest()`: halves away from zero; `decimals()`: to a number of places; `shownSoThat()`), checked by `scripts/test-tool-numbers.js`; no engine or tool rounds its own way. Its answers and verdicts come from the exact figures, never from rounded ones. Where a line of working uses a rounded figure, that figure is shown with enough decimal places that the working gives the answer on screen (`shownSoThat()`).
 
 ## Rules added to the pilot
 - **Every simplifying assumption is stated where it is made**, in the sentence that relies on it ("Assume one opponent is left…", "In this lesson we assume…"). A test cannot find an unstated assumption; this one is checked by the reviewer.

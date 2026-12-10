@@ -20,7 +20,10 @@
  *   7b. a sum written out in a practice explanation or a Your-turn answer does
  *      not give the answer it states;
  *   8. a tool on the page differs from its content file: missing, out of place,
- *      outside .paid, unknown to /assets/lesson-tools.js, or without its scripts;
+ *      outside .paid, registered by no tools file, or without its scripts in
+ *      order (the rounding rule, the runner, then the tool's own); and, once,
+ *      if the tools build-lessons.js lists and the tools registered with
+ *      /assets/lesson-tools.js disagree;
  * and, once, if the shared layer itself drifts: a box type without a colour in
  * lesson.css, a changed suit colour in cards.css, or a link to the old /lab/.
  * Access (who sees the lesson) is tested in cloudflare-worker/test-access-ladder.mjs.
@@ -31,6 +34,7 @@
 var fs = require('fs');
 var path = require('path');
 var assert = require('assert');
+var vm = require('vm');
 var index = require('./lessons-index.js');
 var builder = require('./build-lessons.js');
 var partialsGen = require('./build-partials.js');
@@ -558,11 +562,58 @@ assert.strictEqual(lineLengthProblems('<div class="mb">' + 'x'.repeat(MB_MAX + 1
 assert.strictEqual(lineLengthProblems('<details><div class="mb">' + 'x'.repeat(MB_MAX_IN_ANSWER + 1) + '</div></details>').length, 1, 'a long line in an answer is caught');
 assert.strictEqual(lineLengthProblems('<details open class="x"><div class="mb">' + 'x'.repeat(MB_MAX_IN_ANSWER + 1) + '</div></details>').length, 1, 'an answer block with attributes is still an answer');
 
-// The tool at the end of a lesson: built by build-lessons.js, run by
-// /assets/lesson-tools.js. The two must name the same tools.
-var toolsScript = read('assets/lesson-tools.js');
-var TOOL_NAMES = (/var TOOLS = \{([^}]*)\}/.exec(toolsScript) || [, ''])[1].split(',').map(function (p) { return p.split(':')[0].trim(); }).filter(Boolean);
-assert.deepStrictEqual(TOOL_NAMES.slice().sort(), Object.keys(builder.TOOLS).sort(), 'lesson-tools.js and build-lessons.js name the same tools');
+// The tool at the end of a lesson: listed once in build-lessons.js (TOOLS:
+// name, title, scripts) and registered by its course's tools file with the
+// course-neutral runner, /assets/lesson-tools.js. The rounding rule, the runner
+// and every file named in TOOLS are run here in a vm with a stub window and
+// document (the page is still "loading", so no tool is drawn), and each
+// register() call is recorded with the file that made it: { name: [files] }.
+var TOOL_BASE = ['/assets/tool-numbers.js', '/assets/lesson-tools.js'];
+function toolRegistry(tools) {
+  var files = TOOL_BASE.slice(), registered = Object.create(null), current = null;
+  Object.keys(tools).forEach(function (name) {
+    tools[name].scripts.forEach(function (src) { if (files.indexOf(src) === -1) files.push(src); });
+  });
+  var noop = function () {};
+  var sandbox = { console: console, setTimeout: setTimeout,
+    document: { readyState: 'loading', addEventListener: noop, querySelectorAll: function () { return []; } } };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  files.forEach(function (src) {
+    current = src;
+    vm.runInContext(read(src.slice(1)), sandbox, { filename: src });
+    if (src === '/assets/lesson-tools.js') {
+      var runner = sandbox.mwLessonTools, real = runner.register;
+      runner.register = function (name, make) { (registered[name] = registered[name] || []).push(current); return real(name, make); };
+    }
+  });
+  return registered;
+}
+// What is wrong between the list in TOOLS and the registrations.
+function registryProblems(tools, registered) {
+  var out = [];
+  Object.keys(tools).forEach(function (name) {
+    var by = registered[name] || [];
+    if (!by.length) out.push('the tool "' + name + '" is in TOOLS in build-lessons.js, but no tools file registers it');
+    else if (by.length > 1) out.push('the tool "' + name + '" is registered more than once: ' + by.join(', '));
+    else if (tools[name].scripts.indexOf(by[0]) === -1) out.push('the tool "' + name + '" is registered by ' + by[0] + ', which is not in its scripts in TOOLS');
+  });
+  Object.keys(registered).forEach(function (name) {
+    if (!Object.prototype.hasOwnProperty.call(tools, name)) out.push(registered[name].join(', ') + ' registers the tool "' + name + '", which is not in TOOLS in build-lessons.js');
+  });
+  return out;
+}
+var TOOL_FILES = toolRegistry(builder.TOOLS);
+assert.deepStrictEqual(Object.keys(TOOL_FILES).sort(), Object.keys(builder.TOOLS).sort(), 'the tools registered with /assets/lesson-tools.js are the tools build-lessons.js lists');
+assert.deepStrictEqual(registryProblems(builder.TOOLS, TOOL_FILES), [], 'each tool is registered once, by a file in its own scripts');
+(function () {
+  var extraTool = Object.assign({}, builder.TOOLS, { nothing: { title: 'Nothing', scripts: ['/assets/poker-engine.js', '/assets/poker-tools.js'] } });
+  assert.ok(registryProblems(extraTool, TOOL_FILES).length >= 1, 'a TOOLS entry that no file registers is caught');
+  var extraRegistration = Object.assign({}, TOOL_FILES, { nothing: ['/assets/poker-tools.js'] });
+  assert.ok(registryProblems(builder.TOOLS, extraRegistration).length >= 1, 'a registration with no TOOLS entry is caught');
+  var elsewhere = Object.assign({}, TOOL_FILES, { combos: ['/assets/lesson-tools.js'] });
+  assert.ok(registryProblems(builder.TOOLS, elsewhere).length >= 1, 'a tool registered by a file outside its scripts is caught');
+})();
 function toolProblems(lesson, html) {
   var out = [];
   var need = function (ok, msg) { if (!ok) out.push(msg); };
@@ -573,13 +624,13 @@ function toolProblems(lesson, html) {
     return out;
   }
   var name = lesson.tool.name;
-  need(TOOL_NAMES.indexOf(name) !== -1, 'the tool "' + name + '" is not one /assets/lesson-tools.js builds');
+  need(Object.prototype.hasOwnProperty.call(TOOL_FILES, name), 'the tool "' + name + '" is not one a tools file registers with /assets/lesson-tools.js');
   need(html.split('<section class="tool"').length === 2, 'a lesson has at most one tool');
   need(html.indexOf('<section class="tool" data-tool="' + name + '">') === at && at !== -1, 'the page does not have the "' + name + '" tool');
   need(at > html.lastIndexOf('<h2><span class="num">') && at > html.indexOf('<div class="practice">') && at < html.indexOf('<p class="next">'), 'the tool must come after the last section and the practice set');
   need(at > html.lastIndexOf('<div class="paid">') && html.lastIndexOf('<div class="paid">') > html.indexOf('<main'), 'the tool must be inside the .paid part');
   need(html.indexOf('<div class="tool-ui"></div>', at) !== -1 && html.indexOf('<noscript>', at) !== -1, 'the tool needs its empty .tool-ui and a line for no JavaScript');
-  var scripts = ((builder.TOOLS[name] || {}).scripts || []).concat(['/assets/lesson-tools.js']);
+  var scripts = TOOL_BASE.concat((builder.TOOLS[name] || {}).scripts || []);
   var last = html.indexOf('<script src="/assets/lesson.js"></script>');
   scripts.forEach(function (src) {
     var i = html.indexOf('<script src="' + src + '"></script>');
