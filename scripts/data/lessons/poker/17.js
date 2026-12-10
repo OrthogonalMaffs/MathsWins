@@ -247,6 +247,7 @@ module.exports = {
             },
             {
               q: 'Your opponent folds {{foldsTooMuch|pct0}} of the time to a {{bet|gbp}} bet into {{pot|gbp}}. What is a bluff worth?',
+              assumes: ['loseWhenCalled'],
               verdict: '{{bluffVsFolder}}.',
               a: '{{foldsTooMuch|pct0}} × {{pot|gbp}} − {{staysTooMuch}} × {{bet|gbp}} = {{bluffVsFolder}}.',
               think: '"Win the pot six times in ten, lose the bet four times in ten."'
@@ -290,15 +291,15 @@ module.exports = {
     { q: 'They bet {{betStrong|pct0}} of their {{strong}} strong hands. How many value bets is that?', answer: 'valueBets', explain: '{{betStrong|pct0}} of {{strong}} = {{valueBets}}.' },
     { q: 'They bet {{betWeak|pct0}} of the {{weak}} times they hold nothing. How many bluffs is that?', answer: 'bluffs', explain: '{{betWeak|pct0}} of {{weak}} = {{bluffs}}.' },
     { q: 'What share of this opponent\'s bets are bluffs?', answer: 'share', explain: '{{bluffs}} ÷ {{allBets}} = {{share}}.' },
-    { q: 'They bet {{bet|gbp}} into {{pot|gbp}} on the last card, and your hand beats a bluff and nothing else. What share of bluffs does your call need?', answer: 'need', explain: '{{bet|gbp}} ÷ ({{pot|gbp}} + {{bet|gbp}} + {{bet|gbp}}) = {{need}}.' },
-    { q: 'With a hand that beats only a bluff, call or fold against this opponent?', options: ['Call', 'Fold'], answer: 'Call', explain: '{{share}} of their bets are bluffs, more than the {{need}} needed.' },
-    { q: 'What is that call worth on average, in pounds?', answer: 'callEv', explain: '({{bluffs}} × {{win}} − {{valueBets}} × {{bet|gbp}}) ÷ {{allBets}} = {{callEv}}.' },
+    { q: 'They bet {{bet|gbp}} into {{pot|gbp}}, and your hand beats a bluff and nothing else. What share of bluffs does your call need?', assumes: ['lastCard'], answer: 'need', explain: '{{bet|gbp}} ÷ ({{pot|gbp}} + {{bet|gbp}} + {{bet|gbp}}) = {{need}}.' },
+    { q: 'With a hand that beats only a bluff, call or fold against this opponent?', assumes: ['lastCard'], options: ['Call', 'Fold'], answer: 'Call', explain: '{{share}} of their bets are bluffs, more than the {{need}} needed.' },
+    { q: 'What is that call worth on average, in pounds?', assumes: ['lastCard'], answer: 'callEv', explain: '({{bluffs}} × {{win}} − {{valueBets}} × {{bet|gbp}}) ÷ {{allBets}} = {{callEv}}.' },
     { q: 'A second opponent is the same but bets with nothing only {{betWeakTight|pct0}} of the time. What share of their bets are bluffs?', answer: 'shareTight', explain: '{{bluffsTight}} ÷ {{allBetsTight}} = {{shareTight}}.' },
-    { q: 'Call or fold against the second opponent?', options: ['Call', 'Fold'], answer: 'Fold', explain: '{{shareTight}} is below the {{need}} needed; calling loses {{callEvTight|gbpAbs}} a time.' },
+    { q: 'Call or fold against the second opponent?', assumes: ['lastCard'], options: ['Call', 'Fold'], answer: 'Fold', explain: '{{shareTight}} is below the {{need}} needed; calling loses {{callEvTight|gbpAbs}} a time.' },
     { q: '"They bet with nothing {{betWeak|pct0}} of the time" and "{{betWeak|pct0}} of their bets are bluffs" mean the same thing. True or false?', options: ['True', 'False'], answer: 'False', explain: 'The first is how often nothing bets; the second is the share of bets that are nothing. Here the second is {{share}}.' },
-    { q: 'An opponent folds {{foldsTooMuch|pct0}} of the time to a {{bet|gbp}} bet into {{pot|gbp}}, and your bluff loses the bet whenever they call. What is each bluff worth, in pounds?', answer: 'bluffVsFolder', explain: '{{foldsTooMuch|pct0}} × {{pot|gbp}} − {{staysTooMuch}} × {{bet|gbp}} = {{bluffVsFolder}}.' },
-    { q: 'An opponent folds only {{foldsTooLittle|pct0}} of the time to the same bet. What is each bluff worth, in pounds?', answer: 'bluffVsCaller', explain: '{{foldsTooLittle|pct0}} × {{pot|gbp}} − {{callsTooMuch}} × {{bet|gbp}} = {{bluffVsCaller}}.' },
-    { q: 'That opponent calls {{callsTooMuch}} of the time and never raises. With the best hand, so you win whenever you are called, what does a {{bet|gbp}} bet earn on average, in pounds?', answer: 'valueVsCaller', explain: '{{callsTooMuch}} × {{bet|gbp}} = {{valueVsCaller}}.' },
-    { q: 'Against a player who calls too much, what should you do?', options: ['Bluff more', 'Stop bluffing and bet more hands for value', 'Play exactly as against anyone'], answer: 'Stop bluffing and bet more hands for value', explain: 'Bluffs lose {{bluffVsCaller|gbpAbs}} each; value bets earn {{valueExtra}} more than against a balanced caller.' }
+    { q: 'An opponent folds {{foldsTooMuch|pct0}} of the time to a {{bet|gbp}} bet into {{pot|gbp}}. What is each bluff worth, in pounds?', assumes: ['loseWhenCalled'], answer: 'bluffVsFolder', explain: '{{foldsTooMuch|pct0}} × {{pot|gbp}} − {{staysTooMuch}} × {{bet|gbp}} = {{bluffVsFolder}}.' },
+    { q: 'An opponent folds only {{foldsTooLittle|pct0}} of the time to the same bet. What is each bluff worth, in pounds?', assumes: ['loseWhenCalled'], answer: 'bluffVsCaller', explain: '{{foldsTooLittle|pct0}} × {{pot|gbp}} − {{callsTooMuch}} × {{bet|gbp}} = {{bluffVsCaller}}.' },
+    { q: 'That opponent calls {{callsTooMuch}} of the time. What does a {{bet|gbp}} bet earn on average, in pounds?', assumes: ['neverRaises', 'winWhenCalled'], answer: 'valueVsCaller', explain: '{{callsTooMuch}} × {{bet|gbp}} = {{valueVsCaller}}.' },
+    { q: 'Against a player who calls too much, what should you do?', assumes: [], options: ['Bluff more', 'Stop bluffing and bet more hands for value', 'Play exactly as against anyone'], answer: 'Stop bluffing and bet more hands for value', explain: 'Bluffs lose {{bluffVsCaller|gbpAbs}} each; value bets earn {{valueExtra}} more than against a balanced caller.' }
   ]
 };

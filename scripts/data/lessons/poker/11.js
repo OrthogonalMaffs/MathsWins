@@ -282,6 +282,6 @@ module.exports = {
     { q: 'You hold A♠ 2♠. The board is Q♠ J♠ 4♦ 8♣ T♠. How many combinations of two spades can your opponent hold?', answer: 'pSpades', explain: '{{pSpadesLeft}} spades left: {{pSpadesLeft}} × 7 ÷ 2 = {{pSpades}}.' },
     { q: 'You hold A♦ K♥. The board is A♠ A♥ 8♦ 5♣ K♠. How many combinations of AA can your opponent hold?', answer: 'pAA0', explain: 'Only one ace is left, so nobody can hold two: {{pAA0}}.' },
     { q: 'In the opening problem, how many of the opponent\'s betting combinations are bluffs?', answer: 'bluffs', explain: 'One each of Q♠J♠, J♠T♠, T♠8♠, A♠Q♠, A♠J♠ and A♠T♠: {{bluffs}}.' },
-    { q: 'In the opening problem, call or fold?', options: ['Call', 'Fold'], answer: 'Fold', explain: 'Bluffs are {{bluffShare}} of their bets; a pot-sized bet needs {{need}}.' }
+    { q: 'In the opening problem, call or fold?', assumes: [], options: ['Call', 'Fold'], answer: 'Fold', explain: 'Bluffs are {{bluffShare}} of their bets; a pot-sized bet needs {{need}}.' }
   ]
 };

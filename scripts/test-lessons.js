@@ -461,7 +461,7 @@ function practiceProblems(lesson, html) {
     var twice = repeatedCards(String(p.q) + ' ' + (p.options || []).join(' '));
     need(!twice.length, where + ' names the same card twice (' + twice.join(', ') + '): no deal has two of a card');
     need(p.explain && p.explain.length, where + ' has no explanation');
-    need(Object.keys(p).every(function (k) { return ['q', 'options', 'answer', 'explain'].indexOf(k) !== -1; }), where + ' has a field that is not q, options, answer or explain');
+    need(Object.keys(p).every(function (k) { return ['q', 'assumes', 'options', 'answer', 'explain'].indexOf(k) !== -1; }), where + ' has a field that is not q, assumes, options, answer or explain');
     var attrs = unesc(String(built[i]).split('>\n')[0]);
     var shown, answer;
     if (p.options) {
@@ -581,25 +581,310 @@ function toolProblems(lesson, html) {
 // Sums written out in prose must reproduce their answers too: the explanation of
 // a practice question and the worked answer of a Your-turn question. Each
 // sentence or clause holding an "=" is read as a line of working, as shown.
-function proseWorkingProblems(lesson) {
-  var nums = recompute(lesson), texts = [], out = [], checked = 0;
+// The sums written out in prose: each practice explanation and each Your-turn
+// answer, as [where, text].
+function proseTexts(lesson) {
+  var texts = [];
   (lesson.practice || []).forEach(function (p, i) { if (typeof p.explain === 'string') texts.push(['practice question ' + (i + 1), p.explain]); });
+  turnQuestions(lesson).forEach(function (q, i) { texts.push(['Your turn Q' + (i + 1), q.a]); });
+  return texts;
+}
+// The parts of a piece of prose that are working: each sentence or clause
+// holding an "=".
+function workingParts(text) {
+  return text.split(/(?<=[.;:])\s+|,\s+(?=[a-z])/).filter(function (part) { return part.indexOf('=') !== -1; }).map(function (part) { return part.replace(/[.;:]$/, ''); });
+}
+function turnQuestions(lesson) {
+  var qs = [];
   (function walk(x) {
     if (Array.isArray(x)) return x.forEach(walk);
     if (!x || typeof x !== 'object') return;
-    if (x.turn) x.turn.questions.forEach(function (q, i) { texts.push(['Your turn Q' + (i + 1), q.a]); });
+    if (x.turn) x.turn.questions.forEach(function (q) { qs.push(q); });
     Object.keys(x).forEach(function (k) { walk(x[k]); });
   })(lesson.sections);
-  texts.forEach(function (t) {
-    show(t[1], nums).replace(/<[^>]+>/g, '').split(/(?<=[.;:])\s+|,\s+(?=[a-z])/).forEach(function (part) {
-      if (part.indexOf('=') === -1) return;
-      var r = workingProblems([part.replace(/[.;:]$/, '')]);
+  return qs;
+}
+function proseWorkingProblems(lesson) {
+  var nums = recompute(lesson), out = [], checked = 0;
+  proseTexts(lesson).forEach(function (t) {
+    workingParts(show(t[1], nums).replace(/<[^>]+>/g, '')).forEach(function (part) {
+      var r = workingProblems([part]);
       checked += r.checked;
       r.problems.forEach(function (p) { out.push(t[0] + ': ' + p.replace('the box shows', 'the text says')); });
     });
   });
   return { problems: out, checked: checked };
 }
+
+// ---------------------------------------------------------------------------
+// 4c. What a question's sum assumes is stated, in the standard words
+// ---------------------------------------------------------------------------
+
+// The fold, call, equity and raise figures of each lesson: fold and call
+// rates, equities, the equity or fold rate a bet or call needs, and what a
+// bluff, a value bet or a call is worth. A question whose sum uses one of them,
+// directly or through a result built from it, must say what it assumes
+// (assumes: [...], with the sentences in build-lessons.js ASSUMPTIONS), or
+// declare that it relies on none of them (assumes: []). The sum of a question:
+// the answer of a number question, the values named in the explanation of a
+// choice question, the values named in the verdict and answer of a Your-turn
+// question.
+var RELIES_ON = {
+  'poker/01': ['eqAA', 'eqAKs', 'eqAKo', 'eq22', 'eq76s', 'eq76o', 'eq72o', 'akEq', 'twosEq', 'offAkEq', 'offTwosEq'],
+  'poker/02': ['need', 'smallNeed', 'q1need', 'needPotBet', 'ev', 'smallEv', 'comboEv', 'maxBet'],
+  'poker/03': ['vsAA', 'vsKK', 'vsQQ', 'vsJJ', 'vsAK', 'vsAJ', 'vsKQ'],
+  'poker/04': ['foldNeed', 'qNeed', 'tNeed', 'hNeed', 'tqNeed', 'pNeed', 'ev', 'works', 'q1need', 'q3fold', 'q3ev', 'p4fold', 'p4quarter', 'p4win', 'p4lose', 'p4ev', 'p4need'],
+  'poker/05': ['eqAA', 'eqKK', 'eqQQ', 'eqAK', 'pairsEq', 'akEq', 'rangeEq', 'naive', 'need', 'ev', 'cheapNeed', 'cheapEv', 'qEqA', 'qEqB', 'qEq', 'p5eq', 'p5need', 'p5ev'],
+  'poker/06': ['need', 'later', 'missShare', 'q1setNeed', 'q1miss', 'q3miss', 'q3later', 'p6need', 'p6miss', 'p6later', 'p6fl', 'ajEq', 'ajHitEq'],
+  'poker/07': ['thirdNeed', 'halfNeed', 'twoThirdNeed', 'potNeed', 'overNeed', 'thirdFold', 'halfFold', 'twoThirdFold', 'potFold', 'overFold', 'valuePerBluffPot', 'valuePerBluffHalf', 'valuePerBluffThird', 'callHalf', 'callPot', 'callOver', 'evHalf', 'evPot', 'evOver', 'q1need', 'q3fold', 'q3need', 'p7third', 'p7over', 'p7fold', 'p7foldOver', 'p7small', 'p7big', 'p7value'],
+  'poker/08': ['foldNeed', 'foldsStation', 'foldsTight', 'callsWorseStation', 'callsWorseTight', 'evBluffStation', 'evBluffTight', 'evValueStation', 'evValueTight', 'p8bluff', 'p8bluffTight', 'p8value'],
+  'poker/09': ['bluffShare', 'callEv', 'mdfThird', 'mdfHalf', 'mdfTwoThird', 'mdfPot', 'mdfOver', 'foldMaxPot', 'bluffsHigh', 'bluffsLow', 'evHigh', 'evLow', 'q1mdf', 'q1bluffs', 'q2mdf', 'p9third', 'p9over', 'p9mdfSmall', 'p9mdfOver', 'p9evHigh', 'p9evLow'],
+  'poker/10': ['need', 'premium', 'wtaNeed'],
+  'poker/11': ['bluffShare', 'need'],
+  'poker/12': ['eq76', 'eq72', 'eqK4', 'eqT5', 'eqQ9', 'eqAJ', 'eq72any', 'foldP', 'callP', 'needFold', 'need', 'pNeedBig'],
+  'poker/13': ['aaWin', 'aaTie', 'kkWin', 'kkTie', 'eqK9', 'needPlain', 'needKo'],
+  'poker/14': ['eqHand', 'aNeed', 'bNeed', 'cNeed', 'dNeed', 'needGap', 'evenNeed'],
+  'poker/15': ['alphaHalf', 'alphaPot', 'alphaOver', 'foldsOften', 'foldsRarely', 'shareHalf', 'sharePot', 'shareOver', 'bluffsHalf', 'bluffsPot', 'bluffsOver', 'qAlpha', 'qBluffs', 'qFold', 'qShare'],
+  'poker/16': ['callsSmall', 'callsMid', 'callsBig', 'bigNeeds'],
+  'poker/17': ['need', 'callEv', 'callEvTight', 'foldsBalanced', 'foldsTooMuch', 'foldsTooLittle'],
+  'poker/18': [],
+  'poker/19': [],
+  'poker/20': [],
+  'poker/21': ['eqDraw', 'eqNut', 'eqAir', 'calledDraw', 'calledAir', 'checkDraw', 'checkAir', 'betDraw', 'betAir', 'drawGain', 'airLoss', 'needDraw', 'needNut', 'needAir', 'foldsHere', 'foldEach', 'potBluffNeeds', 'eqA9', 'eqKJ', 'eq55', 'eqQT', 'foldScared', 'eqScared', 'foldSensible', 'eqSensible', 'need', 'bullyNeeds', 'qFold', 'qBet', 'qNeed']
+};
+function lessonKey(entry) { return entry.course + '/' + (entry.module < 10 ? '0' : '') + entry.module; }
+// Every input and result a value is built from, itself included.
+function builtFrom(lesson, names) {
+  var seen = {}, todo = names.slice();
+  while (todo.length) {
+    var n = todo.pop();
+    if (seen[n]) continue;
+    seen[n] = true;
+    if (lesson.results[n]) (lesson.results[n].is.match(/[A-Za-z_]\w*/g) || []).forEach(function (t) { todo.push(t); });
+  }
+  return Object.keys(seen);
+}
+var named = function (x) { return (JSON.stringify(x || '').match(/\{\{\s*\w+/g) || []).map(function (t) { return t.replace(/^\{\{\s*/, ''); }); };
+function assumptionProblems(lesson, entry, html) {
+  var out = [], key = lessonKey(entry), figures = RELIES_ON[key];
+  if (!figures) return [key + ' has no entry in RELIES_ON: list its fold, call, equity and raise figures'];
+  var nums = recompute(lesson);
+  figures.forEach(function (f) { if (!(f in nums.values)) out.push('RELIES_ON lists "' + f + '", which is not a value in ' + key); });
+  var plain = function (s) { return s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); };
+  var pageText = plain(html);
+  var questions = (lesson.practice || []).map(function (p, i) { return ['practice question ' + (i + 1), p, p.options ? named(p.explain) : [p.answer]]; })
+    .concat(turnQuestions(lesson).map(function (q, i) { return ['Your turn Q' + (i + 1), q, named([q.verdict, q.a])]; }));
+  questions.forEach(function (t) {
+    var q = t[1], uses = builtFrom(lesson, t[2]).filter(function (n) { return figures.indexOf(n) !== -1; });
+    if (uses.length && !Array.isArray(q.assumes)) out.push(t[0] + ' uses ' + uses.join(', ') + ' but does not say what it assumes (assumes: [...], or assumes: [] if none of the standard sentences applies)');
+    if (q.assumes === undefined) return;
+    if (!Array.isArray(q.assumes)) { out.push(t[0] + ': assumes must be a list'); return; }
+    var order = Object.keys(builder.ASSUMPTIONS), last = -1;
+    q.assumes.forEach(function (k) {
+      var at = order.indexOf(k);
+      if (at === -1) out.push(t[0] + ': unknown assumption "' + k + '"');
+      else if (at <= last) out.push(t[0] + ': assumptions are listed once each, in the order of build-lessons.js ASSUMPTIONS');
+      last = at;
+    });
+    var want = plain(show(q.q, nums).replace(/\[\[(\w+)\]\]/g, function (m, code) { return builder.card(code, false); })) +
+      q.assumes.map(function (k) { return ' ' + builder.ASSUMPTIONS[k]; }).join('');
+    if (pageText.indexOf(want) === -1) out.push(t[0] + ': the page does not show the question followed by its assumptions: "' + want.slice(0, 90) + '"');
+  });
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// 4d. Working that is right only by coincidence
+// ---------------------------------------------------------------------------
+
+// Working written with named figures is worked out again with each input
+// moved a little, one at a time. Working that names the wrong figure can still
+// add up when two figures happen to be equal (a fold rate of 50% is also the
+// call rate); once an input moves, it no longer does. Each input moves by one
+// step of the coarsest precision it is shown at, so every number on the page
+// stays exact: 1 for an input shown whole, 0.01 for one shown as a whole
+// percentage. An input that is never shown moves by 7%. A nudge that leaves a
+// value its format cannot show (a count that is no longer whole) is skipped
+// for that piece of working. Prose working that has a number typed by hand
+// cannot follow a nudge, so it is left to the typed-figure list below.
+// Inputs that are constants of the arithmetic, not figures of an example: one
+// whole, two, a half, nothing, and the orderings of three, five or seven cards.
+var CONSTANTS = ['whole', 'two', 'half', 'halves', 'none', 'even', 'order3', 'order5', 'order7', 'six'];
+var STEP = { int: 1, count: 1, gbp: 1, gbpRound: 1, countRound: 1, chipsSigned: 1, pct0: 0.01, pct1: 0.001, pct2: 0.0001, pp1: 0.001, dec1: 0.1, dec2: 0.01, dec3: 0.001, signed1: 0.1, signed2: 0.01, gbpAbs: 0.01, gbpSigned: 0.01 };
+function inputSteps(lesson) {
+  var shownAs = {};
+  JSON.stringify(lesson, function (k, v) {
+    if (typeof v === 'string') v.replace(/\{\{\s*(\w+)\s*(?:\|\s*(\w+)\s*)?\}\}/g, function (m, name, fmt) {
+      if (Object.prototype.hasOwnProperty.call(lesson.inputs, name)) (shownAs[name] = shownAs[name] || []).push(fmt || 'int');
+      return m;
+    });
+    return v;
+  });
+  var steps = {};
+  Object.keys(lesson.inputs).forEach(function (name) {
+    var units = (shownAs[name] || []).map(function (f) { return STEP[f]; }).filter(function (u) { return u !== undefined; });
+    steps[name] = units.length ? { by: Math.max.apply(null, units) } : { times: 1.07 };
+  });
+  return steps;
+}
+// Every piece of working written with named figures only: maths-box lines (a
+// box at a time) and prose parts with no number typed in them.
+function namedWorking(lesson) {
+  var pieces = [];
+  allBlocks(lesson, function (b) { if (kindOf(b) === 'mb') pieces.push({ where: 'maths box "' + b.mb[0].trim().slice(0, 40) + '"', lines: b.mb }); });
+  proseTexts(lesson).forEach(function (t) {
+    workingParts(t[1].replace(/<[^>]+>/g, '')).forEach(function (part) {
+      if (!/\d/.test(part.replace(/\{\{[^}]*\}\}/g, ''))) pieces.push({ where: t[0] + ' "' + part.slice(0, 60) + '"', lines: [part] });
+    });
+  });
+  return pieces;
+}
+function nudgedWorkingProblems(lesson) {
+  var out = [], pieces = namedWorking(lesson), steps = inputSteps(lesson), checked = 0;
+  var showAll = function (piece, nums) { try { return piece.lines.map(function (l) { return show(l, nums); }); } catch (e) { return null; } };
+  var base = recompute(lesson);
+  var good = pieces.filter(function (piece) { var shown = showAll(piece, base); return shown && workingProblems(shown).problems.length === 0; });
+  var failed = {};
+  Object.keys(steps).forEach(function (name) {
+    if (CONSTANTS.indexOf(name) !== -1) return;
+    var inputs = Object.assign({}, lesson.inputs);
+    inputs[name] = steps[name].by ? inputs[name] + steps[name].by : inputs[name] * steps[name].times;
+    var nums;
+    try { nums = recompute({ inputs: inputs, results: lesson.results }); } catch (e) { return; }
+    good.forEach(function (piece, i) {
+      if (failed[i]) return;
+      var shown = showAll(piece, nums);
+      if (!shown || shown.some(function (l) { return /NaN|Infinity/.test(l); })) return;
+      var r = workingProblems(shown);
+      checked += r.checked;
+      if (r.problems.length) { failed[i] = true; out.push(piece.where + ': the working stops giving the result when ' + name + ' moves from ' + lesson.inputs[name] + ' to ' + Number(inputs[name].toPrecision(10)) + ' (' + r.problems[0] + ')'); }
+    });
+  });
+  return { problems: out, checked: checked };
+}
+
+// ---------------------------------------------------------------------------
+// 4e. Numbers typed by hand in working
+// ---------------------------------------------------------------------------
+
+// New working names its figures ({{name}}), so it follows a changed input and
+// is checked above. The numbers typed by hand in prose working today are
+// listed here, question by question, until a later change turns them into
+// named figures. The list may only shrink: a typed number not on it fails, and
+// so does an entry that is no longer on the page.
+function typedFigures(lesson) {
+  var found = {};
+  proseTexts(lesson).forEach(function (t) {
+    workingParts(t[1].replace(/<[^>]+>/g, '')).forEach(function (part) {
+      (part.replace(/\{\{[^}]*\}\}/g, ' ').replace(/\[\[\w+\]\]/g, ' ').replace(/&\w+;/g, ' ').match(/\d[\d,]*(?:\.\d+)?/g) || []).forEach(function (n) {
+        (found[t[0]] = found[t[0]] || []).push(n);
+      });
+    });
+  });
+  return found;
+}
+function typedFigureProblems(lesson, entry, list) {
+  var out = [], key = lessonKey(entry), found = typedFigures(lesson), allowed = list[key] || {};
+  Object.keys(found).concat(Object.keys(allowed)).filter(function (w, i, all) { return all.indexOf(w) === i; }).forEach(function (where) {
+    var have = (found[where] || []).slice().sort(), ok = (allowed[where] || []).slice().sort();
+    have.forEach(function (n) {
+      var at = ok.indexOf(n);
+      if (at === -1) out.push(where + ': the number ' + n + ' is typed in its working; name the figure ({{name}}) instead');
+      else ok.splice(at, 1);
+    });
+    ok.forEach(function (n) { out.push(where + ': TYPED_FIGURES lists ' + n + ', which is no longer typed there: remove it from the list'); });
+  });
+  return out;
+}
+
+var TYPED_FIGURES = {
+  'poker/01': {
+    'practice question 3': ['52', '51', '2'],
+    'practice question 4': ['4', '3', '2']
+  },
+  'poker/03': {
+    'practice question 1': ['2', '4'],
+    'practice question 2': ['90', '3', '9'],
+    'practice question 3': ['2'],
+    'practice question 5': ['3', '2', '2'],
+    'practice question 7': ['24', '4', '12']
+  },
+  'poker/04': {
+    'practice question 4': ['20', '30', '20'],
+    'practice question 5': ['10', '40', '10'],
+    'practice question 6': ['0.45', '50', '0.55', '25'],
+    'practice question 7': ['25', '50', '25'],
+    'Your turn Q3': ['1']
+  },
+  'poker/05': {
+    'practice question 1': ['6', '6', '16'],
+    'practice question 4': ['12', '0.7', '6', '0.2', '18', '8.4', '1.2', '18'],
+    'practice question 5': ['25', '100'],
+    'practice question 6': ['0.45', '120', '50', '54', '50']
+  },
+  'poker/06': {
+    'practice question 1': ['10', '30', '10'],
+    'practice question 3': ['5', '20'],
+    'practice question 5': ['20', '40']
+  },
+  'poker/07': {
+    'practice question 1': ['30', '90', '30', '30'],
+    'practice question 2': ['100', '50', '100', '100'],
+    'practice question 3': ['45', '90', '45'],
+    'practice question 4': ['150', '100', '150'],
+    'practice question 6': ['0.5', '40', '0.3', '80'],
+    'practice question 7': ['0.45', '50']
+  },
+  'poker/08': {
+    'practice question 1': ['14', '50'],
+    'practice question 2': ['9', '50'],
+    'practice question 3': ['10', '4'],
+    'practice question 5': ['0.25', '20', '0.75', '10', '5', '7.50'],
+    'practice question 6': ['0.6', '20', '0.4', '10', '12', '4'],
+    'practice question 7': ['0.6', '15']
+  },
+  'poker/09': {
+    'practice question 1': ['30', '90', '30', '30'],
+    'practice question 2': ['200', '100', '200', '200'],
+    'practice question 3': ['100', '100', '25'],
+    'practice question 4': ['100', '100', '150'],
+    'practice question 5': ['0.4', '120', '0.6', '60', '48', '36'],
+    'practice question 6': ['0.2', '120', '0.8', '60', '24', '48']
+  },
+  'poker/10': {
+    'practice question 7': ['0.3', '600', '0.7', '400', '180', '280']
+  },
+  'poker/11': {
+    'practice question 1': ['4', '3', '2'],
+    'practice question 4': ['3', '2', '2'],
+    'practice question 7': ['3', '3'],
+    'practice question 10': ['3', '3'],
+    'practice question 12': ['7', '2'],
+    'Your turn Q1': ['3', '2', '2'],
+    'Your turn Q2': ['1', '3'],
+    'Your turn Q3': ['7', '2']
+  },
+  'poker/12': {
+    'practice question 10': ['1']
+  },
+  'poker/13': {
+    'Your turn Q2': ['5']
+  },
+  'poker/15': {
+    'practice question 12': ['1', '2'],
+    'practice question 13': ['1', '2']
+  },
+  'poker/16': {
+    'practice question 4': ['1', '2', '1']
+  },
+  'poker/18': {
+    'practice question 14': ['2']
+  },
+  'poker/19': {
+    'practice question 3': ['1,000']
+  }
+};
+var typedCount = Object.keys(TYPED_FIGURES).reduce(function (n, k) { return n + Object.keys(TYPED_FIGURES[k]).reduce(function (m, w) { return m + TYPED_FIGURES[k][w].length; }, 0); }, 0);
 
 // Marking a practice answer (assets/practice-check.js).
 var marks = function (answer, right, wrong) {
@@ -684,6 +969,7 @@ var sitemap = read('sitemap.xml');
 var failures = [];
 var boxesSeen = {};
 var workingChecked = 0;
+var nudgedChecked = 0;
 var practiceQuestions = 0;
 var toolsBuilt = [];
 
@@ -703,6 +989,11 @@ lessons.forEach(function (entry) {
   var prose = proseWorkingProblems(lesson);
   prose.problems.forEach(fail);
   workingChecked += prose.checked;
+  assumptionProblems(lesson, entry, html).forEach(fail);
+  var nudged = nudgedWorkingProblems(lesson);
+  nudged.problems.forEach(fail);
+  nudgedChecked += nudged.checked;
+  typedFigureProblems(lesson, entry, TYPED_FIGURES).forEach(fail);
   toolProblems(lesson, html).forEach(fail);
   if (lesson.tool) toolsBuilt.push(lesson.tool.name);
   styleProblems(html, partials).forEach(fail);

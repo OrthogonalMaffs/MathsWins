@@ -241,6 +241,7 @@ module.exports = {
             },
             {
               q: 'A range has {{qGroupA}} combinations you beat {{qEqA|pct0}} of the time and {{qGroupB}} combinations you beat {{qEqB|pct0}} of the time. What\'s your equity?',
+              assumes: [],
               verdict: '{{qEq}}.',
               a: '({{qGroupA}} × {{qEqA|pct0}} + {{qGroupB}} × {{qEqB|pct0}}) ÷ {{qAll}} = {{qEq}}.',
               think: '"Twice as many of the bad ones, so it\'s a third of the way from thirty up to eighty: just under half."'
@@ -279,9 +280,9 @@ module.exports = {
     { q: 'A range of aces, kings and ace-king: how many combinations, before you look at your own cards?', answer: 'p5range', explain: '6 + 6 + 16 = {{p5range}}. Each pair has 6 combinations and ace-king has 16.' },
     { q: 'You hold A♠ Q♠. How many combinations of ace-king can your opponent hold?', answer: 'p5ak', explain: 'Three aces left × four kings = {{p5ak}}.' },
     { q: 'You hold A♠ K♠. How many combinations of ace-king can your opponent hold?', answer: 'akLeft', explain: 'Three aces left × three kings left = {{akLeft}}.' },
-    { q: 'Their range is 12 combinations you beat 70% of the time and 6 combinations you beat 20% of the time. What is your equity against the range?', answer: 'p5eq', explain: '(12 × 0.7 + 6 × 0.2) ÷ 18 = (8.4 + 1.2) ÷ 18 = {{p5eq}}.' },
-    { q: 'Calling costs £25, the pot will then be £100, and there is no more betting. What equity do you need?', answer: 'p5need', explain: '£25 ÷ £100 = {{p5need}}.' },
-    { q: 'Your equity against their range is 45%. Calling costs £50, the pot will then be £120, and there is no more betting. What does calling make on average?', answer: 'p5ev', explain: '0.45 × £120 − £50 = £54 − £50 = {{p5ev}}.' },
-    { q: 'The lesson\'s range was queens, kings, aces and ace-king. Is your equity against it the plain average of your equity against the four hands?', options: ['Yes', 'No: weight each by its combinations'], answer: 'No: weight each by its combinations', explain: 'Ace-king is {{akCombos}} of the {{rangeCombos}} combinations, not one hand in four. The plain average gives {{naive}}; weighting by combinations gives {{rangeEq}}.' }
+    { q: 'Their range is 12 combinations you beat 70% of the time and 6 combinations you beat 20% of the time. What is your equity against the range?', assumes: [], answer: 'p5eq', explain: '(12 × 0.7 + 6 × 0.2) ÷ 18 = (8.4 + 1.2) ÷ 18 = {{p5eq}}.' },
+    { q: 'Calling costs £25, and the pot will then be £100. What equity do you need?', assumes: ['noMoreBetting'], answer: 'p5need', explain: '£25 ÷ £100 = {{p5need}}.' },
+    { q: 'Your equity against their range is 45%. Calling costs £50, and the pot will then be £120. What does calling make on average?', assumes: ['noMoreBetting'], answer: 'p5ev', explain: '0.45 × £120 − £50 = £54 − £50 = {{p5ev}}.' },
+    { q: 'The lesson\'s range was queens, kings, aces and ace-king. Is your equity against it the plain average of your equity against the four hands?', assumes: [], options: ['Yes', 'No: weight each by its combinations'], answer: 'No: weight each by its combinations', explain: 'Ace-king is {{akCombos}} of the {{rangeCombos}} combinations, not one hand in four. The plain average gives {{naive}}; weighting by combinations gives {{rangeEq}}.' }
   ]
 };

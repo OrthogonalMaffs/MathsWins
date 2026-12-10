@@ -289,6 +289,7 @@ module.exports = {
             },
             {
               q: 'What share of the time must D win to call an all-in from A?',
+              assumes: [],
               verdict: '{{dNeed}}.',
               a: 'Loss {{dNow|gbpAbs}}; gain {{dGain|gbpAbs}}; {{dNow|gbpAbs}} ÷ ({{dNow|gbpAbs}} + {{dGain|gbpAbs}}) = {{dNeed}}.',
               think: '"The short stack has least to lose, so it needs the least."'
@@ -337,14 +338,14 @@ module.exports = {
     { q: 'Is A worth more or less than half the prize money?', options: ['More', 'Less', 'Exactly half'], answer: 'Less', explain: 'A is worth {{aNow}} of the {{pool}}: first prize is capped at {{p1|gbp}} and A can still finish lower.' },
     { q: 'You (B) are worth {{bNow}} now and {{bWin}} if you double through A. How much does winning gain you?', answer: 'bGain', explain: '{{bWin}} − {{bNow}} = {{bGain}}.' },
     { q: 'If you lose that all-in you get nothing. What is your bubble factor, to one decimal place?', answer: 'bFactor', explain: '{{bLoss}} ÷ {{bGain}} = {{bFactor}}.' },
-    { q: 'What share of the time must you win to call A\'s all-in?', answer: 'bNeed', explain: '{{bLoss}} ÷ ({{bLoss}} + {{bGain}}) = {{bNeed}}.' },
-    { q: 'Your hand wins {{eqHand|pct0}} of the time against A\'s all-in. Call or fold?', options: ['Call', 'Fold'], answer: 'Fold', explain: '{{eqHand|pct0}} is below the {{bNeed}} needed.' },
+    { q: 'What share of the time must you win to call A\'s all-in?', assumes: [], answer: 'bNeed', explain: '{{bLoss}} ÷ ({{bLoss}} + {{bGain}}) = {{bNeed}}.' },
+    { q: 'Your hand wins {{eqHand|pct0}} of the time against A\'s all-in. Call or fold?', assumes: [], options: ['Call', 'Fold'], answer: 'Fold', explain: '{{eqHand|pct0}} is below the {{bNeed}} needed.' },
     { q: 'C is worth {{cNow}} now and {{cWin}} after doubling through A. What is C\'s bubble factor, to one decimal place?', answer: 'cFactor', explain: '{{cNow}} ÷ {{cGain}} = {{cFactor}}.' },
-    { q: 'What share of the time must C win to call A\'s all-in?', answer: 'cNeed', explain: '{{cNow}} ÷ ({{cNow}} + {{cGain}}) = {{cNeed}}.' },
-    { q: 'What share of the time must D win to call A\'s all-in?', answer: 'dNeed', explain: 'To the penny: {{dNow|gbpAbs}} ÷ ({{dNow|gbpAbs}} + {{dGain|gbpAbs}}) = {{dNeed}}.' },
-    { q: 'Calling an all-in from A, who needs the highest win rate?', options: ['B, the second stack', 'C', 'D, the short stack'], answer: 'B, the second stack', explain: 'B needs {{bNeed}}, C {{cNeed}}, D {{dNeed}}: B has the most to lose.' },
-    { q: 'A is all-in against you. A is worth {{aNow}} now, {{aWin}} after winning and {{aLose}} after losing. What share of the time must A win?', answer: 'aNeed', explain: '{{aLoss}} ÷ ({{aLoss}} + {{aGain}}) = {{aNeed}}.' },
+    { q: 'What share of the time must C win to call A\'s all-in?', assumes: [], answer: 'cNeed', explain: '{{cNow}} ÷ ({{cNow}} + {{cGain}}) = {{cNeed}}.' },
+    { q: 'What share of the time must D win to call A\'s all-in?', assumes: [], answer: 'dNeed', explain: 'To the penny: {{dNow|gbpAbs}} ÷ ({{dNow|gbpAbs}} + {{dGain|gbpAbs}}) = {{dNeed}}.' },
+    { q: 'Calling an all-in from A, who needs the highest win rate?', assumes: [], options: ['B, the second stack', 'C', 'D, the short stack'], answer: 'B, the second stack', explain: 'B needs {{bNeed}}, C {{cNeed}}, D {{dNeed}}: B has the most to lose.' },
+    { q: 'A is all-in against you. A is worth {{aNow}} now, {{aWin}} after winning and {{aLose}} after losing. What share of the time must A win?', assumes: [], answer: 'aNeed', explain: '{{aLoss}} ÷ ({{aLoss}} + {{aGain}}) = {{aNeed}}.' },
     { q: 'A knocks out D. You were worth {{bNow}}; now you are worth {{bAfter}}. How much did you gain?', answer: 'bFree', explain: '{{bAfter}} − {{bNow}} = {{bFree}}, without playing a hand.' },
-    { q: 'If first place took the whole prize pool, what share must you win to call A\'s all-in?', answer: 'evenNeed', explain: 'With one prize, chips are money: the bubble factor is 1 and you need {{evenNeed}}.' }
+    { q: 'If first place took the whole prize pool, what share must you win to call A\'s all-in?', assumes: [], answer: 'evenNeed', explain: 'With one prize, chips are money: the bubble factor is 1 and you need {{evenNeed}}.' }
   ]
 };
