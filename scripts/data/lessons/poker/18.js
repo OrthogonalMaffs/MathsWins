@@ -66,6 +66,7 @@ var results = {
   qPower: { is: power('qBuyIns'), as: 'dec2' },
   qRuin: { is: ruin('qBuyIns'), as: 'pct1' },
   qKelly: { is: '(odds * qP - (whole - qP)) / odds', as: 'pct0' },
+  qEdge: { is: 'odds * qP - (whole - qP)', as: 'pct0' },
   qQ: { is: 'whole - qP', as: 'pct0' }
 };
 
@@ -179,7 +180,7 @@ module.exports = {
         { box: 'example', tag: 'Worked example: a simple bet', body: [
           'A bet pays even money and you win it {{p|pct0}} of the time. Kelly says to stake your edge divided by the odds:',
           { mb: [
-            'Edge:  {{p|pct0}} − {{q}} = {{edge}}',
+            'Edge:  {{odds}} × {{p|pct0}} − {{q}} = {{edge}}',
             'Kelly share:  {{edge}} ÷ {{odds}} = {{kelly}}',
             'Of {{roll|gbp}}:  {{kellyStake}}'
           ] },
@@ -247,7 +248,7 @@ module.exports = {
             {
               q: 'A bet pays even money and you win {{qP|pct0}} of the time. What share of your bankroll does Kelly say to stake?',
               verdict: '{{qKelly}}.',
-              a: 'Edge: {{qP|pct0}} − {{qQ}} = {{qKelly}}; divided by odds of {{odds}}: {{qKelly}}.',
+              a: 'Edge: {{odds}} × {{qP|pct0}} − {{qQ}} = {{qEdge}}; divided by odds of {{odds}}: {{qKelly}}.',
               think: '"Win share minus lose share, over the odds."'
             }
           ]
@@ -292,7 +293,7 @@ module.exports = {
     { q: 'What is the risk of ruin with {{buyIns20}} buy-ins?', answer: 'ruin20', explain: 'The power doubles; e to the power −(twice {{power10}}) = {{ruin20}}.' },
     { q: 'What is the risk of ruin with {{buyIns30}} buy-ins?', answer: 'ruin30', explain: 'e to the power −(three times {{power10}}) = {{ruin30}}.' },
     { q: 'A winning player with {{buyIns}} buy-ins who never moves down: likely, unlikely or impossible to go broke?', options: ['Impossible', 'About one time in five', 'More likely than not'], answer: 'About one time in five', explain: 'The risk of ruin is {{ruin10}}.' },
-    { q: 'A bet pays even money and you win {{p|pct0}} of the time. What share of the bankroll does Kelly say to stake?', answer: 'kelly', explain: '({{p|pct0}} − {{q}}) ÷ {{odds}} = {{kelly}}.' },
+    { q: 'A bet pays even money and you win {{p|pct0}} of the time. What share of the bankroll does Kelly say to stake?', answer: 'kelly', explain: '({{odds}} × {{p|pct0}} − {{q}}) ÷ {{odds}} = {{kelly}}.' },
     { q: 'With a {{roll|gbp}} bankroll, how many pounds is that stake?', answer: 'kellyStake', explain: '{{kelly}} of {{roll|gbp}} = {{kellyStake}}.' },
     { q: 'What happens to long-run growth if you stake twice the Kelly share?', options: ['It doubles', 'It stays the same', 'It falls to nothing'], answer: 'It falls to nothing', explain: 'Above Kelly, growth falls; at about twice Kelly it reaches zero.' },
     { q: 'Win rate {{wr}}, swing squared {{variance}}. What is the Kelly bankroll, in big blinds?', answer: 'kellyBb', explain: '{{variance}} ÷ {{wr}} = {{kellyBb}}.' },

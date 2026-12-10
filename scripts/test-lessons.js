@@ -665,10 +665,10 @@ function builtFrom(lesson, names) {
   return Object.keys(seen);
 }
 var named = function (x) { return (JSON.stringify(x || '').match(/\{\{\s*\w+/g) || []).map(function (t) { return t.replace(/^\{\{\s*/, ''); }); };
-function assumptionProblems(lesson, entry, html) {
+function assumptionProblems(lesson, entry, html, emptyAllowed) {
   var out = [], key = lessonKey(entry), figures = RELIES_ON[key];
   if (!figures) return [key + ' has no entry in RELIES_ON: list its fold, call, equity and raise figures'];
-  var nums = recompute(lesson);
+  var nums = recompute(lesson), empty = emptyAllowed || {}, unused = Object.assign({}, empty);
   figures.forEach(function (f) { if (!(f in nums.values)) out.push('RELIES_ON lists "' + f + '", which is not a value in ' + key); });
   var plain = function (s) { return s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); };
   var pageText = plain(html);
@@ -676,9 +676,13 @@ function assumptionProblems(lesson, entry, html) {
     .concat(turnQuestions(lesson).map(function (q, i) { return ['Your turn Q' + (i + 1), q, named([q.verdict, q.a])]; }));
   questions.forEach(function (t) {
     var q = t[1], uses = builtFrom(lesson, t[2]).filter(function (n) { return figures.indexOf(n) !== -1; });
-    if (uses.length && !Array.isArray(q.assumes)) out.push(t[0] + ' uses ' + uses.join(', ') + ' but does not say what it assumes (assumes: [...], or assumes: [] if none of the standard sentences applies)');
+    if (uses.length && !Array.isArray(q.assumes)) out.push(t[0] + ' uses ' + uses.join(', ') + ' but does not say what it assumes (assumes: [...])');
+    var excused = Object.prototype.hasOwnProperty.call(empty, t[0]);
+    if (excused) delete unused[t[0]];
+    if (excused && !(Array.isArray(q.assumes) && q.assumes.length === 0)) out.push('EMPTY_ASSUMES lists ' + t[0] + ', which does not have assumes: []: remove it from the list');
     if (q.assumes === undefined) return;
     if (!Array.isArray(q.assumes)) { out.push(t[0] + ': assumes must be a list'); return; }
+    if (!q.assumes.length && !excused) out.push(t[0] + ' has assumes: [] but is not in EMPTY_ASSUMES: name what it assumes, or list it there with the reason none of the sentences applies');
     var order = Object.keys(builder.ASSUMPTIONS), last = -1;
     q.assumes.forEach(function (k) {
       var at = order.indexOf(k);
@@ -690,6 +694,7 @@ function assumptionProblems(lesson, entry, html) {
       q.assumes.map(function (k) { return ' ' + builder.ASSUMPTIONS[k]; }).join('');
     if (pageText.indexOf(want) === -1) out.push(t[0] + ': the page does not show the question followed by its assumptions: "' + want.slice(0, 90) + '"');
   });
+  Object.keys(unused).forEach(function (w) { out.push('EMPTY_ASSUMES lists ' + w + ', which ' + key + ' does not have'); });
   return out;
 }
 
@@ -731,36 +736,48 @@ function inputSteps(lesson) {
 // box at a time) and prose parts with no number typed in them.
 function namedWorking(lesson) {
   var pieces = [];
-  allBlocks(lesson, function (b) { if (kindOf(b) === 'mb') pieces.push({ where: 'maths box "' + b.mb[0].trim().slice(0, 40) + '"', lines: b.mb }); });
+  allBlocks(lesson, function (b) { if (kindOf(b) === 'mb') pieces.push({ box: b.mb[0].trim(), lines: b.mb }); });
   proseTexts(lesson).forEach(function (t) {
     workingParts(t[1].replace(/<[^>]+>/g, '')).forEach(function (part) {
-      if (!/\d/.test(part.replace(/\{\{[^}]*\}\}/g, ''))) pieces.push({ where: t[0] + ' "' + part.slice(0, 60) + '"', lines: [part] });
+      if (!/\d/.test(part.replace(/\{\{[^}]*\}\}/g, ''))) pieces.push({ where: t[0], lines: [part] });
     });
   });
   return pieces;
 }
-function nudgedWorkingProblems(lesson) {
-  var out = [], pieces = namedWorking(lesson), steps = inputSteps(lesson), checked = 0;
+// The line a failure is in, as listed in NUDGE_ONLY: 'maths box "<its first
+// line>", line N: <line>' or '<question>: <part>'.
+function workingId(piece, shown) {
+  if (piece.where) return piece.where + ': ' + piece.lines[0];
+  for (var i = 0; i < shown.length; i++) if (workingProblems(shown.slice(0, i + 1)).problems.length) break;
+  return 'maths box "' + piece.box + '", line ' + (i + 1) + ': ' + piece.lines[Math.min(i, shown.length - 1)].trim();
+}
+// -> { problems, checked }. allowed: the NUDGE_ONLY entries of this lesson.
+function nudgedWorkingProblems(lesson, allowed) {
+  var out = [], pieces = namedWorking(lesson), steps = inputSteps(lesson), checked = 0, failed = {};
   var showAll = function (piece, nums) { try { return piece.lines.map(function (l) { return show(l, nums); }); } catch (e) { return null; } };
   var base = recompute(lesson);
   var good = pieces.filter(function (piece) { var shown = showAll(piece, base); return shown && workingProblems(shown).problems.length === 0; });
-  var failed = {};
   Object.keys(steps).forEach(function (name) {
     if (CONSTANTS.indexOf(name) !== -1) return;
     var inputs = Object.assign({}, lesson.inputs);
     inputs[name] = steps[name].by ? inputs[name] + steps[name].by : inputs[name] * steps[name].times;
     var nums;
     try { nums = recompute({ inputs: inputs, results: lesson.results }); } catch (e) { return; }
-    good.forEach(function (piece, i) {
-      if (failed[i]) return;
+    good.forEach(function (piece) {
       var shown = showAll(piece, nums);
       if (!shown || shown.some(function (l) { return /NaN|Infinity/.test(l); })) return;
       var r = workingProblems(shown);
       checked += r.checked;
-      if (r.problems.length) { failed[i] = true; out.push(piece.where + ': the working stops giving the result when ' + name + ' moves from ' + lesson.inputs[name] + ' to ' + Number(inputs[name].toPrecision(10)) + ' (' + r.problems[0] + ')'); }
+      if (!r.problems.length) return;
+      var id = workingId(piece, shown);
+      if (!failed[id]) failed[id] = 'when ' + name + ' moves from ' + lesson.inputs[name] + ' to ' + Number(inputs[name].toPrecision(10)) + ' (' + r.problems[0] + ')';
     });
   });
-  return { problems: out, checked: checked };
+  Object.keys(failed).forEach(function (id) {
+    if ((allowed || []).indexOf(id) === -1) out.push(id + ': the working adds up only at these figures; it stops giving the result ' + failed[id]);
+  });
+  (allowed || []).forEach(function (id) { if (!failed[id]) out.push('NUDGE_ONLY lists ' + id + ', which no longer fails: remove it from the list'); });
+  return { problems: out, checked: checked, failed: Object.keys(failed) };
 }
 
 // ---------------------------------------------------------------------------
@@ -884,7 +901,119 @@ var TYPED_FIGURES = {
     'practice question 3': ['1,000']
   }
 };
+var NUDGE_ONLY_COUNT, EMPTY_COUNT;
 var typedCount = Object.keys(TYPED_FIGURES).reduce(function (n, k) { return n + Object.keys(TYPED_FIGURES[k]).reduce(function (m, w) { return m + TYPED_FIGURES[k][w].length; }, 0); }, 0);
+
+// Questions with assumes: [], each with the reason none of the sentences
+// applies. The list may only shrink.
+var ALL_IN = 'an all-in call: nobody can bet again, and the question states every figure its sum uses';
+var EMPTY_ASSUMES = {
+  'poker/05': {
+    'practice question 4': 'equity against a range, worked out from the counts and win rates the question gives; no betting is involved',
+    'practice question 7': 'a question about how to average equities, not about a bet',
+    'Your turn Q3': 'equity against a range, worked out from the counts and win rates the question gives; no betting is involved'
+  },
+  'poker/06': {
+    'practice question 6': 'asks which kind of hand has reverse implied odds; the explanation quotes an equity but the answer is a definition'
+  },
+  'poker/10': {
+    'practice question 4': ALL_IN + ', in prize money under the lesson\'s ICM',
+    'practice question 5': ALL_IN + ', in prize money under the lesson\'s ICM',
+    'practice question 6': ALL_IN + ', with one prize',
+    'Your turn Q3': ALL_IN + ', with one prize'
+  },
+  'poker/11': {
+    'practice question 15': 'the opening problem it refers to states the last card and the hands the bettor can hold'
+  },
+  'poker/12': {
+    'practice question 4': 'a fold share counted from the calling range the question states',
+    'practice question 5': ALL_IN,
+    'practice question 6': ALL_IN,
+    'practice question 7': ALL_IN,
+    'practice question 8': ALL_IN,
+    'practice question 9': ALL_IN,
+    'practice question 10': ALL_IN,
+    'practice question 12': ALL_IN,
+    'practice question 13': ALL_IN,
+    'practice question 14': ALL_IN,
+    'practice question 15': ALL_IN,
+    'practice question 16': ALL_IN,
+    'Your turn Q1': ALL_IN,
+    'Your turn Q2': ALL_IN
+  },
+  'poker/13': {
+    'practice question 11': ALL_IN + ', in satellite seats',
+    'practice question 14': ALL_IN,
+    'practice question 15': ALL_IN + ', with the bounty counted in chips',
+    'practice question 16': ALL_IN + ', with the bounty counted in chips'
+  },
+  'poker/14': {
+    'practice question 6': ALL_IN + ', in prize money under ICM',
+    'practice question 7': ALL_IN + ', in prize money under ICM',
+    'practice question 9': ALL_IN + ', in prize money under ICM',
+    'practice question 10': ALL_IN + ', in prize money under ICM',
+    'practice question 11': ALL_IN + ', in prize money under ICM',
+    'practice question 12': ALL_IN + ', in prize money under ICM',
+    'practice question 14': ALL_IN + ', with one prize',
+    'Your turn Q2': ALL_IN + ', in prize money under ICM'
+  },
+  'poker/17': {
+    'practice question 14': 'a choice of strategy against a player type; it compares a bluff and a value bet, which rest on opposite assumptions, so no one sentence fits'
+  },
+  'poker/21': {
+    'practice question 1': 'an equity counted from the boards the question states; no betting is involved',
+    'practice question 5': 'checking, not calling: the question states in its own words that both cards come for nothing',
+    'practice question 12': ALL_IN,
+    'practice question 13': ALL_IN,
+    'practice question 14': ALL_IN,
+    'Your turn Q3': ALL_IN
+  }
+};
+// Working that adds up as shown on the page but only at the lesson's own
+// figures: it works from figures shown rounded, so a nudged input moves it a
+// penny or a point. Listed by lesson, then 'maths box "<first line>", line N:
+// <line>' or '<question>: <working>'. The list may only shrink.
+var NUDGE_ONLY = {
+  'poker/10': [
+    'maths box "All chips:", line 4: A:  {{aChips}} × {{pool}} = {{aCev}}',
+    'maths box "First:   {{p1|gbp}} × {{bFirst}} = {{b1v}}", line 1: First:   {{p1|gbp}} × {{bFirst}} = {{b1v}}',
+    'Your turn Q2: {{cChips}} × {{pool}} = {{cCev}}',
+    'maths box "First:   {{p1|gbp}} × {{bFirst}} = {{b1v}}", line 6: = <span class="hl">{{bIcm}}</span>',
+    'practice question 2: {{b1v}} + {{b2v}} + {{b3v}} = {{bIcm}}'
+  ],
+  'poker/12': [
+    'maths box "Called:  {{eq76|pct1}} × {{potAll|count}}", line 7: = {{shoveEv}}',
+    'maths box "Called:  {{eq72|pct1}} × {{potAll|count}}", line 6: = {{shoveEv72}}',
+    'practice question 6: {{folders}} ÷ {{deals|count}} × {{stealEv}} + {{callers}} ÷ {{deals|count}} × ({{calledEv}}) = {{foldPart}} + ({{callPart}}) = {{shoveEv}}',
+    'practice question 8: {{folders}} ÷ {{deals|count}} × {{stealEv}} + {{callers}} ÷ {{deals|count}} × ({{calledEv72}}) = {{foldPart}} + ({{callPart72}}) = {{shoveEv72}}'
+  ],
+  'poker/13': [
+    'maths box "Chips: {{A|count}} + {{B|count}} + {{C|count}}", line 4: B:  {{bShare}} × {{pool}} = {{bChop}}',
+    'maths box "First:  {{p1|gbp}} × {{C|count}} ÷ {{Tot}}", line 7: = <span class="hl">{{cIcm}}</span>',
+    'practice question 5: {{c1v}} + {{c2v}} + {{c3v}} = {{cIcm}}',
+    'practice question 6: {{aIcm}} + {{bIcm}} + {{cIcm}} = {{pool}}'
+  ],
+  'poker/14': [
+    'maths box "A now:   {{aNow}}", line 5: Gain:  {{aWin}} − {{aNow}} = {{aGain}}',
+    'maths box "You:  {{bAfter}} − {{bNow}} = {{bFree}}", line 1: You:  {{bAfter}} − {{bNow}} = {{bFree}}',
+    'practice question 9: {{cNow}} ÷ ({{cNow}} + {{cGain}}) = {{cNeed}}',
+    'practice question 13: {{bAfter}} − {{bNow}} = {{bFree}}',
+    'maths box "Now:   {{bNow}}", line 5: Gain:  {{bWin}} − {{bNow}} = {{bGain}}',
+    'maths box "A now:   {{aNow}}", line 4: Loss:  {{aNow}} − {{aLose}} = {{aLoss}}',
+    'practice question 4: {{bWin}} − {{bNow}} = {{bGain}}',
+    'Your turn Q3: {{cAfter}} − {{cNow}} = {{cFree}}'
+  ],
+  'poker/20': [
+    'maths box "Best game:  {{bestShare}} × {{best}} = {{bestPart}}", line 4: = <span class="hl">{{blended}}</span>',
+    'practice question 3: {{bestPart}} + ({{tiltPart}}) = {{blended}}',
+    'practice question 6: {{cost}} × {{yearHundreds}} × {{bb|gbp}} = {{costPounds}}',
+    'maths box "Best game:  {{stuckBestShare}} × {{best}} = {{stuckBestPart}}", line 4: = {{stuckBlend}}',
+    'practice question 9: {{stuckBestPart}} + ({{stuckTiltPart}}) = {{stuckBlend}}'
+  ]
+};
+
+NUDGE_ONLY_COUNT = Object.keys(NUDGE_ONLY).reduce(function (n, k) { return n + NUDGE_ONLY[k].length; }, 0);
+EMPTY_COUNT = Object.keys(EMPTY_ASSUMES).reduce(function (n, k) { return n + Object.keys(EMPTY_ASSUMES[k]).length; }, 0);
 
 // Marking a practice answer (assets/practice-check.js).
 var marks = function (answer, right, wrong) {
@@ -989,8 +1118,8 @@ lessons.forEach(function (entry) {
   var prose = proseWorkingProblems(lesson);
   prose.problems.forEach(fail);
   workingChecked += prose.checked;
-  assumptionProblems(lesson, entry, html).forEach(fail);
-  var nudged = nudgedWorkingProblems(lesson);
+  assumptionProblems(lesson, entry, html, EMPTY_ASSUMES[lessonKey(entry)]).forEach(fail);
+  var nudged = nudgedWorkingProblems(lesson, NUDGE_ONLY[lessonKey(entry)]);
   nudged.problems.forEach(fail);
   nudgedChecked += nudged.checked;
   typedFigureProblems(lesson, entry, TYPED_FIGURES).forEach(fail);
@@ -1011,6 +1140,50 @@ lessons.forEach(function (entry) {
   shuffled.sections[0].body.pop();
   assert.ok(structureProblems(shuffled, html).length >= 1, 'a section without its recap is caught');
 });
+
+// ---------------------------------------------------------------------------
+// The assumption, nudge and typed-figure checks catch what they are for
+// ---------------------------------------------------------------------------
+
+(function () {
+  var find = function (m) { return lessons.filter(function (e) { return e.course === 'poker' && e.module === m; })[0]; };
+  var copy = function (x) { return JSON.parse(JSON.stringify(x)); };
+  var e2 = find(2), l2 = builder.load(e2);
+  var check2 = function (l) { return assumptionProblems(l, e2, builder.render(l, e2, ctx), EMPTY_ASSUMES['poker/02']); };
+  assert.deepStrictEqual(check2(l2), [], 'Module 2 names what its questions assume');
+  var none = copy(l2); delete none.practice[1].assumes;
+  assert.ok(check2(none).some(function (p) { return /does not say what it assumes/.test(p); }), 'a question with no assumes: is caught');
+  var blank = copy(l2); blank.practice[1].assumes = [];
+  assert.ok(check2(blank).some(function (p) { return /is not in EMPTY_ASSUMES/.test(p); }), 'an empty assumes: [] that is not on the exception list is caught');
+  var unknown = copy(l2); unknown.practice[1].assumes = ['noRake'];
+  assert.throws(function () { builder.render(unknown, e2, ctx); }, 'the builder refuses an unknown assumption');
+  var backwards = copy(l2); backwards.practice[1].assumes = ['noMoreBetting', 'lastCard'];
+  assert.throws(function () { builder.render(backwards, e2, ctx); }, 'the builder refuses assumptions out of order');
+  assert.ok(assumptionProblems(l2, e2, read(e2.page).replace(builder.ASSUMPTIONS.noMoreBetting, 'Betting goes on.'), EMPTY_ASSUMES['poker/02']).length >= 1, 'a page that does not show the assumption is caught');
+
+  // Module 15 Your-turn Q3: fold rate where the call rate belongs, right only at 50%.
+  var l15 = builder.load(find(15)), old15 = copy(l15);
+  assert.strictEqual(nudgedWorkingProblems(l15, NUDGE_ONLY['poker/15']).problems.length, 0, 'Module 15 working follows a nudged input');
+  turnQuestions(old15)[2].a = '{{qFold|pct0}} × {{qPot|gbp}} − {{qFold|pct0}} × {{qBet|gbp}} = {{qEv}}.';
+  assert.strictEqual(proseWorkingProblems(old15).problems.length, 0, 'the old Module 15 working adds up at the lesson\'s own figures');
+  assert.ok(nudgedWorkingProblems(old15, NUDGE_ONLY['poker/15']).problems.some(function (p) { return /^Your turn Q3/.test(p); }), 'the old Module 15 working is caught once an input moves');
+
+  // Module 18 Kelly: "p − q" is the edge only at even money.
+  var l18 = builder.load(find(18)), old18 = copy(l18);
+  assert.strictEqual(nudgedWorkingProblems(l18, NUDGE_ONLY['poker/18']).problems.length, 0, 'Module 18 working follows a nudged input');
+  allBlocks(old18, function (b) { if (kindOf(b) === 'mb') b.mb = b.mb.map(function (l) { return l.replace('{{odds}} × {{p|pct0}}', '{{p|pct0}}'); }); });
+  old18.practice.forEach(function (p) { p.explain = p.explain.replace('({{odds}} × {{p|pct0}}', '({{p|pct0}}'); });
+  turnQuestions(old18)[2].a = 'Edge: {{qP|pct0}} − {{qQ}} = {{qKelly}}; divided by odds of {{odds}}: {{qKelly}}.';
+  var caught18 = nudgedWorkingProblems(old18, NUDGE_ONLY['poker/18']).problems;
+  assert.strictEqual(caught18.length, 3, 'each of the three old Module 18 Kelly workings is caught once the odds move');
+
+  // A number typed by hand, and a listed one that has gone.
+  var typed = copy(l2); typed.practice[0].explain += ' Nine outs: 9 + 0 = {{flushOuts}}.';
+  assert.ok(typedFigureProblems(typed, e2, TYPED_FIGURES).some(function (p) { return /the number 9 is typed/.test(p); }), 'a typed figure not on the list is caught');
+  var listed = copy(TYPED_FIGURES); listed['poker/02'] = Object.assign({}, listed['poker/02'], { 'practice question 1': ['46'] });
+  assert.ok(typedFigureProblems(l2, e2, listed).some(function (p) { return /no longer typed/.test(p); }), 'a listed typed figure that has gone is caught');
+  assert.ok(nudgedWorkingProblems(l15, ['maths box "x", line 1: x']).problems.some(function (p) { return /no longer fails/.test(p); }), 'a NUDGE_ONLY entry that no longer fails is caught');
+})();
 
 // ---------------------------------------------------------------------------
 // The shared layer
@@ -1044,4 +1217,4 @@ if (failures.length) {
   console.error('Lessons: built from content files to the lesson standard (.claude/rules/lesson-standard.md).\n  ' + failures.join('\n  '));
   process.exit(1);
 }
-console.log('lessons: ' + lessons.length + ' lesson page(s) match their content, the standard\'s order, Term-before-use, recomputed maths, shared styles and partials; ' + workingChecked + ' line(s) of working reproduce the result shown; ' + practiceQuestions + ' practice question(s) show and mark the answer worked out again; ' + toolsBuilt.length + ' tool(s) in place with their scripts');
+console.log('lessons: ' + lessons.length + ' lesson page(s) match their content, the standard\'s order, Term-before-use, recomputed maths, shared styles and partials; ' + workingChecked + ' line(s) of working reproduce the result shown; ' + practiceQuestions + ' practice question(s) show and mark the answer worked out again; ' + nudgedChecked + ' check(s) of working with an input moved (' + NUDGE_ONLY_COUNT + ' listed as adding up only at the lesson\'s figures); ' + typedCount + ' typed figure(s) listed; ' + EMPTY_COUNT + ' question(s) excused from naming an assumption; ' + toolsBuilt.length + ' tool(s) in place with their scripts');

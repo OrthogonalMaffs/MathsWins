@@ -217,8 +217,7 @@ var ASSUMPTIONS = {
   polarised: 'Your bets are either the best hand or a bluff, and a hand that calls beats only your bluffs.',
   foldOnMiss: 'You fold if you miss.',
   sameShare: 'You bet the same share of the pot on each street.',
-  separately: 'Each opponent decides separately.',
-  noRake: 'The pot is as stated, with no rake.'
+  separately: 'Each opponent decides separately.'
 };
 var ASSUMPTION_ORDER = Object.keys(ASSUMPTIONS);
 
