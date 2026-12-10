@@ -151,14 +151,14 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <div class="fg"><label>Your pool share (%)</label><input type="number" id="share" value="0.10" min="0.001" max="100" step="0.01"></div>
     <div class="fg"><label>Days held</label><input type="number" id="days" value="30" min="1" max="3650" step="1"></div>
   </div>
-  <button class="calc-btn" onclick="calculate()">Calculate Impermanent Loss</button>
+  <button class="calc-btn" onclick="calculate()">Calculate impermanent loss</button>
 </div>
 
 <div class="results" id="results"></div>
 
 <div class="panel" style="margin-top:2rem">
   <div class="panel-title">The formula</div>
-  <div class="mb">Impermanent Loss = 2√r / (1 + r) - 1
+  <div class="mb">Impermanent loss = 2√r / (1 + r) - 1
 
 where r = price_ratio (new relative price / old relative price)
 
@@ -260,7 +260,7 @@ function calculate(){
         <div class="cc-row"><span>IL cost</span><span class="cc-val red">-${fmt(ilDollar)}</span></div>
         <div class="cc-row"><span>Fee income (${days}d)</span><span class="cc-val green">+${fmt(totalFees)}</span></div>
         <div class="cc-row"><span>Net LP value</span><span class="cc-val ${lpVsHold>=0?'green':'red'}">${fmt(lpValue+totalFees)}</span></div>
-        <div class="cc-row"><span>LP vs Hold</span><span class="cc-val ${lpVsHold>=0?'green':'red'}">${lpVsHold>=0?'+':''}${fmt(lpVsHold)}</span></div>
+        <div class="cc-row"><span>LP vs hold</span><span class="cc-val ${lpVsHold>=0?'green':'red'}">${lpVsHold>=0?'+':''}${fmt(lpVsHold)}</span></div>
       </div>
     </div>
 
@@ -274,10 +274,10 @@ Break-even daily volume: ${fmt(breakEvenVolume)}
     <div class="panel" style="margin-top:1rem;">
       <div class="panel-title">IL reference table</div>
       <table class="il-table">
-        <thead><tr><th>Price Change</th><th>Ratio (r)</th><th>IL</th></tr></thead>
+        <thead><tr><th>Price change</th><th>Ratio (r)</th><th>IL</th></tr></thead>
         <tbody>${tableRows}</tbody>
       </table>
-      <div class="pln">Your current price ratio is ${r.toFixed(3)} (highlighted). IL grows rapidly beyond 2× price change. At 5× (400% move), IL is -25.5%. At 10× (900% move): -42.5%. For volatile pairs, the question isn't IF IL exceeds fees — it's WHEN.</div>
+      <div class="pln">Your current price ratio is ${r.toFixed(3)} (highlighted). IL grows rapidly beyond 2× price change. At 5× (400% move), IL is -25.5%. At 10× (900% move): -42.5%. For volatile pairs, the question isn't <strong>if</strong> IL exceeds fees — it's <strong>when</strong>.</div>
     </div>
   `;
 }

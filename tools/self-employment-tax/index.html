@@ -59,7 +59,7 @@
     },
     {
       "@type": "Question",
-      "name": "What is Payment on Account?",
+      "name": "What is payment on account?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "HMRC's advance payment system. After your first year, you pay 50% of next year's estimated tax in January and 50% in July, on top of this year's balance. Budget for 150% of your tax bill in year two."
@@ -250,7 +250,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Self-employment tax calculator</span></p>
 <h1>Self-employment tax calculator</h1>
 <p>Enter your income and expenses &mdash; get your complete tax breakdown, NI contributions, payment on account schedule, and exactly how much to set aside each month.</p>
-<p class="fs-start"><a class="fs-btn" href="/everyday/tax/">UK Tax Maths Course (Free) &rarr;</a></p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/tax/">UK tax maths course (free) &rarr;</a></p>
 </div>
 <div class="container">
 <!-- Income panel -->
@@ -368,7 +368,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </div>
 
 <div class="error-msg" id="errorMsg"></div>
-<button class="calc-btn" onclick="calculate()">Calculate My Tax</button>
+<button class="calc-btn" onclick="calculate()">Calculate my tax</button>
 
 <!-- Results -->
 <div class="results" id="results">
@@ -394,7 +394,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <div class="formula">Class 2: &pound;3.45/week (if profit &gt; &pound;12,570)<br>Class 4: 6% on &pound;12,570 &ndash; &pound;50,270, 2% above &pound;50,270</div>
 
   <h3>Payment on account</h3>
-  <p>After your first tax return, HMRC assumes you will earn a similar amount next year and asks for advance payments. In January, you pay your outstanding balance PLUS 50% of next year&rsquo;s estimated tax. In July, you pay the other 50%. This means your second year of self-employment can feel like paying 150% of your tax bill.</p>
+  <p>After your first tax return, HMRC assumes you will earn a similar amount next year and asks for advance payments. In January, you pay your outstanding balance <strong>plus</strong> 50% of next year&rsquo;s estimated tax. In July, you pay the other 50%. This means your second year of self-employment can feel like paying 150% of your tax bill.</p>
 
   <div class="pln">The single biggest cash-flow surprise for new sole traders is Payment on Account. If your first year&rsquo;s tax bill is &pound;6,000, your January payment will be &pound;6,000 + &pound;3,000 = &pound;9,000. Budget for it from day one.</div>
 </div>
@@ -408,7 +408,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <div class="faq-a"><p>Income tax on profits above &pound;12,570, plus Class 2 NI (&pound;3.45/week) and Class 4 NI (6% then 2%). Total is typically 29&ndash;42% depending on profit level.</p></div>
   </div>
   <div class="faq-item">
-    <div class="faq-q" onclick="toggleFaq(this)">What is Payment on Account?</div>
+    <div class="faq-q" onclick="toggleFaq(this)">What is payment on account?</div>
     <div class="faq-a"><p>HMRC&rsquo;s advance payment system. After your first year, you pay 50% of next year&rsquo;s estimated tax in January and 50% in July, on top of this year&rsquo;s balance. Budget for 150% of your tax bill in year two.</p></div>
   </div>
   <div class="faq-item">
@@ -646,8 +646,8 @@ function calculate() {
     if (totalIncome > sl.threshold) {
       studentLoan = (totalIncome - sl.threshold) * sl.rate;
     }
-    studentLoanLabel = studentLoanType === 'postgrad' ? 'Postgraduate Loan' :
-      'Student Loan (' + studentLoanType.replace('plan', 'Plan ') + ')';
+    studentLoanLabel = studentLoanType === 'postgrad' ? 'Postgraduate loan' :
+      'Student loan (' + studentLoanType.replace('plan', 'Plan ') + ')';
   }
 
   const totalTax = incomeTax + class2 + class4 + studentLoan;
@@ -713,7 +713,7 @@ function calculate() {
   poaHTML += `<div class="poa-row"><span class="poa-date">31 January 2027</span><span class="poa-amount">${fmt(poaHalf)} <span class="br-dim">(first payment)</span></span></div>`;
   poaHTML += `<div class="poa-row"><span class="poa-date">31 July 2027</span><span class="poa-amount">${fmt(poaHalf)} <span class="br-dim">(second payment)</span></span></div>`;
   poaHTML += `<div class="poa-row"><span class="poa-date">31 January 2028</span><span class="poa-amount">Balancing payment</span></div>`;
-  poaHTML += `<div class="poa-note">After your first year, HMRC asks for advance payments. Your January payment includes this year&rsquo;s balance PLUS 50% of next year&rsquo;s estimated tax. July payment is the other 50%. This catches many self-employed people off guard.</div>`;
+  poaHTML += `<div class="poa-note">After your first year, HMRC asks for advance payments. Your January payment includes this year&rsquo;s balance <strong>plus</strong> 50% of next year&rsquo;s estimated tax. July payment is the other 50%. This catches many self-employed people off guard.</div>`;
   poaHTML += `</div>`;
   document.getElementById('poaBox').innerHTML = poaHTML;
 

@@ -183,8 +183,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <div class="round-progress" id="round-progress"></div>
   <div class="msg" id="msg-bar"></div>
 
-  <button class="btn btn-gold" id="start-btn" onclick="startGame()">Start Game</button>
-  <button class="btn btn-teal" id="submit-btn" onclick="submitRecall()" style="display:none">Submit Answer</button>
+  <button class="btn btn-gold" id="start-btn" onclick="startGame()">Start game</button>
+  <button class="btn btn-teal" id="submit-btn" onclick="submitRecall()" style="display:none">Submit answer</button>
 </div>
 
 <div class="modal-overlay hidden" id="modal">
@@ -196,8 +196,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       <input class="name-input" id="name-input" type="text" maxlength="20" placeholder="Anonymous">
     </div>
     <div class="modal-acts">
-      <button class="btn btn-ghost" onclick="closeModal()">Play Again</button>
-      <button class="btn btn-gold" onclick="submitToLB()">Submit Score</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Play again</button>
+      <button class="btn btn-gold" onclick="submitToLB()">Submit score</button>
     </div>
   </div>
 </div>
@@ -390,7 +390,7 @@ function endGame(){
   setTimeout(()=>{
     document.getElementById('modal').classList.remove('hidden');
     const maxRound=currentRound-(lives<=0?1:0);
-    const v=maxRound>=8?'Eidetic.':maxRound>=6?'Exceptional Memory.':maxRound>=4?'Solid Recall.':'Keep Practising.';
+    const v=maxRound>=8?'Eidetic.':maxRound>=6?'Exceptional memory.':maxRound>=4?'Solid recall.':'Keep practising.';
     document.getElementById('modal-result').textContent=v;
     document.getElementById('modal-score').innerHTML=`
       <div class="ms-item"><span class="ms-val">${score.toLocaleString()}</span><span class="ms-lbl">Score</span></div>
@@ -404,7 +404,7 @@ function endGame(){
 function closeModal(){
   document.getElementById('modal').classList.add('hidden');
   document.getElementById('start-btn').style.display='block';
-  document.getElementById('start-btn').textContent='Play Again';
+  document.getElementById('start-btn').textContent='Play again';
   document.getElementById('phase-label').textContent='Ready?';
   document.getElementById('grid').innerHTML='';
   document.getElementById('round-progress').innerHTML='';

@@ -345,9 +345,9 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <!-- Tabs -->
   <div class="tab-row">
-    <button class="tab-btn active" data-tab="value">Free Bet Value</button>
-    <button class="tab-btn" data-tab="qualifying">Qualifying Bet</button>
-    <button class="tab-btn" data-tab="layoff">Lay-Off Calculator</button>
+    <button class="tab-btn active" data-tab="value">Free bet value</button>
+    <button class="tab-btn" data-tab="qualifying">Qualifying bet</button>
+    <button class="tab-btn" data-tab="layoff">Lay-off calculator</button>
   </div>
 
   <!-- Panel 1: Free Bet Value -->
@@ -367,7 +367,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
         <span class="form-hint">Higher odds = higher free bet value (SNR)</span>
       </div>
     </div>
-    <button class="calc-btn" id="calc-value">Calculate Value</button>
+    <button class="calc-btn" id="calc-value">Calculate value</button>
     <div class="results" id="results-value" style="display:none"></div>
   </div>
 
@@ -404,7 +404,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
         <span class="form-hint">Typical: 4-6% for match result</span>
       </div>
     </div>
-    <button class="calc-btn" id="calc-qualifying">Calculate Full Offer Value</button>
+    <button class="calc-btn" id="calc-qualifying">Calculate full offer value</button>
     <div class="results" id="results-qualifying" style="display:none"></div>
   </div>
 
@@ -439,7 +439,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
         <span class="form-hint">Smarkets 2%, Betfair 5% (or lower with discounts)</span>
       </div>
     </div>
-    <button class="calc-btn" id="calc-layoff">Calculate Guaranteed Profit</button>
+    <button class="calc-btn" id="calc-layoff">Calculate guaranteed profit</button>
     <div class="results" id="results-layoff" style="display:none"></div>
   </div>
 
@@ -451,9 +451,9 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
     <h3 style="font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em; font-size:0.864rem; color:var(--blue); margin:1.5rem 0 0.75rem">SNR free bets (stake not returned)</h3>
 
-    <p>Most free bets are SNR — if you win, you receive the profit but NOT the stake back. This means the free bet is always worth less than its face value.</p>
+    <p>Most free bets are SNR — if you win, you receive the profit but <strong>not</strong> the stake back. This means the free bet is always worth less than its face value.</p>
 
-    <div class="mb">Value = Face Value × (Odds - 1) / Odds
+    <div class="mb">Value = face value × (odds - 1) / odds
 
 £20 free bet at 2.00:  £20 × 1/2    = £10.00  (50%)
 £20 free bet at 3.00:  £20 × 2/3    = £13.33  (67%)
@@ -466,11 +466,11 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
     <p>Rare but golden. An SR free bet returns the stake with your winnings. Mathematically, it's worth 100% of its face value at any odds.</p>
 
-    <div class="mb">SR free bet EV = Face Value × P(win) × Odds / 1
-                = Face Value (at any odds)
+    <div class="mb">SR free bet EV = face value × P(win) × odds / 1
+                = face value (at any odds)
 
 Proof: At odds d, probability of winning ≈ 1/d
-EV = (1/d) × d × Face Value = Face Value ✓</div>
+EV = (1/d) × d × face value = face value ✓</div>
 
     <div class="pln">SR free bets are worth their full face value. Use them on the shortest odds you can find to minimise variance — you want the guaranteed money, not the excitement.</div>
 
@@ -480,8 +480,8 @@ EV = (1/d) × d × Face Value = Face Value ✓</div>
 
     <div class="mb">SNR free bet lay-off:
 
-Optimal lay stake = Free Bet × (Back Odds - 1)
-                    / (Lay Odds - Commission)
+Optimal lay stake = free bet × (back odds - 1)
+                    / (lay odds - commission)
 
 £20 SNR free bet, back @ 5.00, lay @ 5.20, 2% commission:
 Lay stake = 20 × 4 / (5.20 - 0.02×5.20)
@@ -589,7 +589,7 @@ Slight difference due to commission — both outcomes profitable.</div>
 
     let html = `<div class="results-title">Free bet value</div>`;
     html += buildRow('Free bet face value', fmt(fv), 'neutral');
-    html += buildRow('Type', betType === 'SNR' ? 'Stake Not Returned' : 'Stake Returned', 'accent');
+    html += buildRow('Type', betType === 'SNR' ? 'Stake not returned' : 'Stake returned', 'accent');
     html += buildRow('Odds', odds.toFixed(2), 'neutral');
     html += buildRow('Expected value', fmt(ev), 'positive');
     html += buildRow('Retention rate', pct(retPct), retPct >= 0.7 ? 'positive' : 'neutral');
@@ -649,23 +649,23 @@ Slight difference due to commission — both outcomes profitable.</div>
     const r = document.getElementById('results-qualifying');
     let html = `<div class="results-title">Full offer analysis</div>`;
 
-    html += `<div style="font-family:var(--fs-body);font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;">Qualifying Bet</div>`;
+    html += `<div style="font-family:var(--fs-body);font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;">Qualifying bet</div>`;
     html += buildRow('Qualifying stake', fmt(stake), 'neutral');
     html += buildRow('Qualifying odds', odds.toFixed(2), 'neutral');
     html += buildRow('Expected loss on qualifier', fmt(qualCost), 'negative');
 
-    html += `<div style="font-family:var(--fs-body);font-size:0.8rem;color:var(--muted);margin:1rem 0 0.75rem;">Free Bet</div>`;
+    html += `<div style="font-family:var(--fs-body);font-size:0.8rem;color:var(--muted);margin:1rem 0 0.75rem;">Free bet</div>`;
     html += buildRow('Free bet value', fmt(fbVal), 'neutral');
-    html += buildRow('Free bet type', fbType === 'SNR' ? 'Stake Not Returned' : 'Stake Returned', 'accent');
+    html += buildRow('Free bet type', fbType === 'SNR' ? 'Stake not returned' : 'Stake returned', 'accent');
     html += buildRow('Free bet odds', fbOdds.toFixed(2), 'neutral');
     html += buildRow('Free bet expected value', fmt(fbEV), 'positive');
 
-    html += `<div style="font-family:var(--fs-body);font-size:0.8rem;color:var(--muted);margin:1rem 0 0.75rem;">Net Result</div>`;
+    html += `<div style="font-family:var(--fs-body);font-size:0.8rem;color:var(--muted);margin:1rem 0 0.75rem;">Net result</div>`;
     html += buildRow('Net expected profit from offer', fmt(netProfit), netProfit > 0 ? 'positive' : 'negative');
     html += buildRow('Retention rate', pct(retention), retention >= 0.6 ? 'positive' : 'neutral');
 
     html += buildMaths(
-      `Qualifying bet cost ≈ Stake × Overround\n= ${fmt(stake)} × ${(overround*100).toFixed(1)}% = ${fmt(qualCost)}\n\nFree bet EV = ${fmt(fbVal)} × ${fbType === 'SNR' ? `(${fbOdds.toFixed(2)} - 1) / ${fbOdds.toFixed(2)}` : '1 (SR)'} = ${fmt(fbEV)}\n\nNet profit = ${fmt(fbEV)} - ${fmt(qualCost)} = ${fmt(netProfit)}`
+      `Qualifying bet cost ≈ stake × overround\n= ${fmt(stake)} × ${(overround*100).toFixed(1)}% = ${fmt(qualCost)}\n\nFree bet EV = ${fmt(fbVal)} × ${fbType === 'SNR' ? `(${fbOdds.toFixed(2)} - 1) / ${fbOdds.toFixed(2)}` : '1 (SR)'} = ${fmt(fbEV)}\n\nNet profit = ${fmt(fbEV)} - ${fmt(qualCost)} = ${fmt(netProfit)}`
     );
 
     if (netProfit > 0) {
@@ -724,7 +724,7 @@ Slight difference due to commission — both outcomes profitable.</div>
     let html = `<div class="results-title">Guaranteed profit calculation</div>`;
 
     html += buildRow('Free bet value', fmt(fv), 'neutral');
-    html += buildRow('Type', type === 'SNR' ? 'Stake Not Returned' : 'Stake Returned', 'accent');
+    html += buildRow('Type', type === 'SNR' ? 'Stake not returned' : 'Stake returned', 'accent');
     html += buildRow('Back odds (bookmaker)', backOdds.toFixed(2), 'neutral');
     html += buildRow('Lay odds (exchange)', layOdds.toFixed(2), 'neutral');
     html += buildRow('Exchange commission', (commPct * 100).toFixed(1) + '%', 'neutral');
@@ -736,18 +736,18 @@ Slight difference due to commission — both outcomes profitable.</div>
 
     html += `<div style="height:1px;background:var(--border);margin:0.75rem 0;"></div>`;
 
-    html += buildRow('If selection WINS', fmt(profitWin), 'positive');
-    html += buildRow('If selection LOSES', fmt(profitLose), 'positive');
+    html += buildRow('If selection wins', fmt(profitWin), 'positive');
+    html += buildRow('If selection loses', fmt(profitLose), 'positive');
     html += buildRow('Retention rate', pct(retention), retention >= 0.7 ? 'positive' : 'neutral');
 
     // Show the full maths
     if (type === 'SNR') {
       html += buildMaths(
-        `Lay stake = Free Bet × (Back Odds - 1) / [(Lay Odds - 1) + (1 - Commission)]\n= ${fmt(fv)} × ${(backOdds-1).toFixed(2)} / [${(layOdds-1).toFixed(2)} + ${(1-commPct).toFixed(3)}]\n= ${fmt(fv * (backOdds-1))} / ${((layOdds-1)+(1-commPct)).toFixed(3)}\n= ${fmt(layStake)}\n\nIf selection wins:\n  Bookmaker profit: ${fmt(fv)} × (${backOdds.toFixed(2)} - 1) = ${fmt(fv*(backOdds-1))}\n  Exchange loss: ${fmt(layStake)} × (${layOdds.toFixed(2)} - 1) = -${fmt(layLiability)}\n  Net: ${fmt(profitWin)}\n\nIf selection loses:\n  Bookmaker: £0.00\n  Exchange profit: ${fmt(layStake)} × ${(1-commPct).toFixed(3)} = ${fmt(profitLose)}\n  Net: ${fmt(profitLose)}`
+        `Lay stake = Free Bet × (Back Odds - 1) / [(Lay Odds - 1) + (1 - Commission)]\n= ${fmt(fv)} × ${(backOdds-1).toFixed(2)} / [${(layOdds-1).toFixed(2)} + ${(1-commPct).toFixed(3)}]\n= ${fmt(fv * (backOdds-1))} / ${((layOdds-1)+(1-commPct)).toFixed(3)}\n= ${fmt(layStake)}\n\nIf selection wins:\n  Bookmaker profit: ${fmt(fv)} × (${backOdds.toFixed(2)} - 1) = ${fmt(fv*(backOdds-1))}\n  Exchange loss: ${fmt(layStake)} × (${layOdds.toFixed(2)} - 1) = -${fmt(layLiability)}\n  Net: ${fmt(profitWin)}\n\nIf selection loses:\n  Bookmaker: £0.00\n  exchange profit: ${fmt(layStake)} × ${(1-commPct).toFixed(3)} = ${fmt(profitLose)}\n  Net: ${fmt(profitLose)}`
       );
     } else {
       html += buildMaths(
-        `Lay stake = Free Bet × Back Odds / [(Lay Odds - 1) + (1 - Commission)]\n= ${fmt(fv)} × ${backOdds.toFixed(2)} / [${(layOdds-1).toFixed(2)} + ${(1-commPct).toFixed(3)}]\n= ${fmt(fv*backOdds)} / ${((layOdds-1)+(1-commPct)).toFixed(3)}\n= ${fmt(layStake)}\n\nIf selection wins:\n  Bookmaker return: ${fmt(fv)} × ${backOdds.toFixed(2)} = ${fmt(fv*backOdds)}\n  Exchange loss: ${fmt(layStake)} × (${layOdds.toFixed(2)} - 1) = -${fmt(layLiability)}\n  Net: ${fmt(profitWin)}\n\nIf selection loses:\n  Bookmaker: £0.00\n  Exchange profit: ${fmt(layStake)} × ${(1-commPct).toFixed(3)} = ${fmt(profitLose)}\n  Net: ${fmt(profitLose)}`
+        `Lay stake = Free Bet × Back Odds / [(Lay Odds - 1) + (1 - Commission)]\n= ${fmt(fv)} × ${backOdds.toFixed(2)} / [${(layOdds-1).toFixed(2)} + ${(1-commPct).toFixed(3)}]\n= ${fmt(fv*backOdds)} / ${((layOdds-1)+(1-commPct)).toFixed(3)}\n= ${fmt(layStake)}\n\nIf selection wins:\n  Bookmaker return: ${fmt(fv)} × ${backOdds.toFixed(2)} = ${fmt(fv*backOdds)}\n  Exchange loss: ${fmt(layStake)} × (${layOdds.toFixed(2)} - 1) = -${fmt(layLiability)}\n  Net: ${fmt(profitWin)}\n\nIf selection loses:\n  Bookmaker: £0.00\n  exchange profit: ${fmt(layStake)} × ${(1-commPct).toFixed(3)} = ${fmt(profitLose)}\n  Net: ${fmt(profitLose)}`
       );
     }
 

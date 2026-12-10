@@ -258,7 +258,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>What does your habit actually cost?</span></p>
 <h1>What does your habit actually cost?</h1>
 <p>Not a lecture. Just maths.</p>
-<p class="fs-start"><a class="fs-btn" href="/everyday/compound-interest/">Compound Interest Course (Free) &rarr;</a></p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/compound-interest/">Compound interest course (free) &rarr;</a></p>
 </div>
 <div class="container">
 <div class="panel">
@@ -302,7 +302,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <label id="habitNameLabel" style="display:none">Habit name (for your results)</label>
     <input type="text" id="habitName" style="display:none" placeholder="e.g. Lottery tickets">
   </div>
-  <button class="calc-btn" onclick="calculate()">Show Me The Maths</button>
+  <button class="calc-btn" onclick="calculate()">Show me the maths</button>
 </div>
 
 <div class="results" id="results"></div>
@@ -738,7 +738,7 @@ function drawChart(r, growthRate) {
   ctx.fillStyle = '#0a5a30';
   ctx.fillRect(padL + 10, legY, 14, 3);
   ctx.fillStyle = '#181719';
-  ctx.font = '11px "Outfit", sans-serif';
+  ctx.font = '11px "Instrument Sans", sans-serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillText('Invested value', padL + 30, legY + 2);
@@ -754,7 +754,7 @@ function drawChart(r, growthRate) {
   const gapSpent = points[gapYear].spent;
   const gapMid = (gapInvested + gapSpent) / 2;
   ctx.fillStyle = '#0a5a30';
-  ctx.font = '600 12px "Outfit", sans-serif';
+  ctx.font = '600 12px "Instrument Sans", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('Compound growth', xPos(gapYear), yPos(gapMid));
 }

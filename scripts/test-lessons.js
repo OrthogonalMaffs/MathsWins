@@ -241,7 +241,7 @@ var SHOW = {
   gbpAbs: function (v) { return money(v, 2); },
   gbpSigned: function (v) { return (v < 0 ? '−' : '+') + money(v, 2); },
   chipsSigned: function (v) { var n = Math.round(v); return (n < 0 ? '−' : '+') + money(Math.abs(n), 0).slice(1); },
-  callFold: function (v) { return v === true ? 'CALL' : 'FOLD'; },
+  callFold: function (v) { return v === true ? 'Call' : 'Fold'; },
   cmp: function (v) { return v === true ? '&gt;' : '&lt;'; },
   count: function (v) { assert.ok(Number.isInteger(Math.round(v * 1e6) / 1e6), 'count from a whole number'); return money(Math.round(v), 0).slice(1); },
   pct2: function (v) { return (Math.round(v * 10000) / 100).toFixed(2) + '%'; },

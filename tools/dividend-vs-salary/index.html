@@ -244,7 +244,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Dividend vs salary calculator</span></p>
 <h1>Dividend vs salary calculator</h1>
 <p>For limited company directors: find the most tax-efficient split between salary and dividends. See exactly how much you save &mdash; with the maths behind every number.</p>
-<p class="fs-start"><a class="fs-btn" href="/everyday/tax/">UK Tax Maths Course (Free) &rarr;</a></p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/tax/">UK tax maths course (free) &rarr;</a></p>
 </div>
 <div class="container">
 <div class="panel">
@@ -649,7 +649,7 @@ function renderCard(title, cls, badge, data) {
     ).youKeep;
     const saving = data.youKeep - allSalaryKeep;
     if (saving > 0) {
-      html += `<div class="saving-box"><div class="big">YOU SAVE: &pound;${fmt(saving)}</div><div class="sub">vs all-salary</div></div>`;
+      html += `<div class="saving-box"><div class="big">You save: &pound;${fmt(saving)}</div><div class="sub">vs all-salary</div></div>`;
     }
   }
   html += '</div>';
@@ -745,9 +745,9 @@ function drawChart(companyProfit, markerSalary) {
 
   /* Label */
   chartCtx.fillStyle = '#a32015';
-  chartCtx.font = '11px Outfit, sans-serif';
+  chartCtx.font = '11px "Instrument Sans", sans-serif';
   chartCtx.textAlign = 'left';
-  chartCtx.fillText('Total Tax', pad.left + 4, pad.top - 5);
+  chartCtx.fillText('Total tax', pad.left + 4, pad.top - 5);
 
   /* Marker */
   if (markerSalary !== undefined) {
@@ -789,7 +789,7 @@ function updateSliderStats(salary, companyProfit, otherIncome, studentLoan, isSc
   if (!statsEl) return;
   statsEl.innerHTML = `
     <div class="slider-stat">
-      <div class="stat-label">Total Tax</div>
+      <div class="stat-label">Total tax</div>
       <div class="stat-val" style="color:#a32015">&pound;${fmt(scenario.totalTax)}</div>
     </div>
     <div class="slider-stat">

@@ -70,7 +70,7 @@
       "name": "How does salary sacrifice save tax?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "With salary sacrifice, your pension contribution is deducted before tax AND National Insurance are calculated. This means you save NI (8%) on top of income tax relief. Relief at source only gets income tax relief."
+        "text": "With salary sacrifice, your pension contribution is deducted before tax and National Insurance are calculated. This means you save NI (8%) on top of income tax relief. Relief at source only gets income tax relief."
       }
     },
     {
@@ -264,7 +264,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>UK take home pay calculator</span></p>
 <h1>UK take home pay calculator</h1>
 <p>Enter your salary, see exactly what you take home after tax, NI, pension and student loan &mdash; plus discover how pension contributions could reduce your tax bill.</p>
-<p class="fs-start"><a class="fs-btn" href="/everyday/tax/">UK Tax Maths Course (Free) &rarr;</a></p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/tax/">UK tax maths course (free) &rarr;</a></p>
 </div>
 <div class="container">
 <div class="panel">
@@ -324,7 +324,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     </div>
   </div>
   <div class="error-msg" id="errorMsg"></div>
-  <button class="calc-btn" onclick="calculate()">Calculate Take-Home Pay</button>
+  <button class="calc-btn" onclick="calculate()">Calculate take-home pay</button>
 </div>
 
 <div class="results" id="results">
@@ -400,7 +400,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">How does salary sacrifice save tax?</div>
-    <div class="faq-a"><p>With salary sacrifice, your pension contribution is deducted before tax AND National Insurance are calculated. This means you save NI (8%) on top of income tax relief. Relief at source only gets income tax relief &mdash; you still pay NI on the full amount.</p></div>
+    <div class="faq-a"><p>With salary sacrifice, your pension contribution is deducted before tax <strong>and</strong> National Insurance are calculated. This means you save NI (8%) on top of income tax relief. Relief at source only gets income tax relief &mdash; you still pay NI on the full amount.</p></div>
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">Do I pay tax on my pension contributions?</div>
@@ -701,7 +701,7 @@ function renderResults(r) {
   const heroCard = document.getElementById('heroCard');
   const pctGross = ((r.takeHome / r.gross) * 100).toFixed(1);
   heroCard.innerHTML = `
-    <div style="font-size:0.75rem;font-weight:600;color:var(--muted);margin-bottom:0.5rem;">${pLabel} Take-Home Pay</div>
+    <div style="font-size:0.75rem;font-weight:600;color:var(--muted);margin-bottom:0.5rem;">${pLabel} take-home pay</div>
     <div class="big-num">${fmt(r.takeHome / d)}</div>
     <div class="equiv">
       ${currentPeriod !== 'annual' ? `${fmtInt(r.takeHome)}/year` : ''}

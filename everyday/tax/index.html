@@ -563,11 +563,11 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   </div>
 <!-- MODULE NAV -->
 <nav class="module-nav" id="moduleNav">
-  <div class="module-pill active" data-module="1">1 · Marginal vs Effective</div>
-  <div class="module-pill" data-module="2">2 · The £100k Trap</div>
+  <div class="module-pill active" data-module="1">1 · Marginal vs effective</div>
+  <div class="module-pill" data-module="2">2 · The £100k trap</div>
   <div class="module-pill" data-module="3">3 · Scotland</div>
   <div class="module-pill" data-module="4">4 · Deductions</div>
-  <div class="module-pill" data-module="5">5 · Fiscal Drag</div>
+  <div class="module-pill" data-module="5">5 · Fiscal drag</div>
 </nav>
 
 <!-- ============================================================ -->
@@ -914,7 +914,7 @@ Monthly deduction: <span class="negative">£57.79</span></div>
 
     <p><strong>Relief at source</strong> (most workplace pensions): You contribute from your net pay, and the pension provider claims 20% basic-rate relief from HMRC automatically. If you're a higher-rate taxpayer, you claim the additional 20% through self-assessment.</p>
 
-    <p><strong>Salary sacrifice:</strong> Your employer reduces your gross salary and pays the difference into your pension. You save income tax AND National Insurance on the sacrificed amount.</p>
+    <p><strong>Salary sacrifice:</strong> Your employer reduces your gross salary and pays the difference into your pension. You save income tax <strong>and</strong> National Insurance on the sacrificed amount.</p>
 
     <div class="mb">£100 pension contribution — true cost by tax band:
 
@@ -1161,7 +1161,7 @@ function updateCalc() {
   document.getElementById('calcResults').innerHTML = `
     <div class="calc-result-cell">
       <span class="calc-result-num" style="color: var(--red-bright);">£${fmt(result.total)}</span>
-      <span class="calc-result-label">Income Tax</span>
+      <span class="calc-result-label">Income tax</span>
     </div>
     ${includeNI ? `<div class="calc-result-cell">
       <span class="calc-result-num" style="color: var(--purple);">£${fmt(ni)}</span>

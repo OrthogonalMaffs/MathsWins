@@ -247,7 +247,7 @@ module.exports = {
           { mb: [
             'Folds:   {{missFlops}} ÷ {{flops}} = {{missPct}}',
             'Needed:  {{bet|gbp}} ÷ ({{pot|gbp}} + {{bet|gbp}}) = {{foldNeed}}',
-            '{{missPct}} {{works}} {{foldNeed}}  →  <span class="hl">BET</span>',
+            '{{missPct}} {{works}} {{foldNeed}}  →  <span class="hl">Bet</span>',
             '',
             'Folds win:   {{missFlops}} × {{pot|gbp}} = {{winPart}}',
             'Calls lose:  {{hitFlops}} × {{bet|gbp}} = {{losePart}}',

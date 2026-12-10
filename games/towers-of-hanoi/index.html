@@ -237,8 +237,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       <input class="name-input" id="name-input" type="text" maxlength="20" placeholder="Anonymous">
     </div>
     <div class="modal-acts">
-      <button class="btn btn-ghost" onclick="closeModal()">Play Again</button>
-      <button class="btn btn-gold" onclick="submitToLB()">Submit Score</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Play again</button>
+      <button class="btn btn-gold" onclick="submitToLB()">Submit score</button>
     </div>
   </div>
 </div>
@@ -366,7 +366,7 @@ function checkWin(){
     const eff=Math.round(opt/moveCount*100);
     setTimeout(()=>{
       document.getElementById('modal').classList.remove('hidden');
-      const verdict=moveCount===opt?'Perfect Solution!':eff>=80?'Excellent!':eff>=60?'Well Done':eff>=40?'Solved!':'Brute Forced It.';
+      const verdict=moveCount===opt?'Perfect solution!':eff>=80?'Excellent!':eff>=60?'Well done':eff>=40?'Solved!':'Brute forced it.';
       document.getElementById('modal-result').textContent=verdict;
       document.getElementById('modal-score').innerHTML=`
         <div class="ms-item"><span class="ms-val">${finalScore.toLocaleString()}</span><span class="ms-lbl">Score</span></div>

@@ -256,7 +256,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Rent vs buy calculator</span></p>
 <h1>Rent vs buy calculator</h1>
 <p>The big life question, answered with maths. Enter your numbers and see the true cost of renting versus buying over 5&ndash;25 years &mdash; including every hidden cost most people miss.</p>
-<p class="fs-start"><a class="fs-btn" href="/everyday/mortgages/">Mortgage Maths Course (Free) &rarr;</a></p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/mortgages/">Mortgage maths course (free) &rarr;</a></p>
 </div>
 <div class="container">
 <div class="panel">
@@ -324,7 +324,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       </div>
     </div>
   </div>
-  <button class="calc-btn" onclick="calculate()">Compare Rent vs Buy</button>
+  <button class="calc-btn" onclick="calculate()">Compare rent vs buy</button>
 </div>
 
 <div class="results" id="results"></div>
@@ -641,7 +641,7 @@ function calculate() {
   html += '<div class="breakdown-section"><h3>Year-by-year breakdown</h3><div class="breakdown-grid">';
 
   // Renting table
-  html += '<div class="breakdown-panel"><div class="breakdown-table-wrap"><table class="breakdown-table"><thead><tr><th>Year</th><th>Monthly Rent</th><th>Cum. Rent</th><th>Deposit Value</th><th>Net Position</th></tr></thead><tbody>';
+  html += '<div class="breakdown-panel"><div class="breakdown-table-wrap"><table class="breakdown-table"><thead><tr><th>Year</th><th>Monthly rent</th><th>Cum. Rent</th><th>Deposit value</th><th>Net position</th></tr></thead><tbody>';
   let rentForTable = rent;
   for (const d of yearlyData) {
     const monthRent = (d.year === 1) ? rent : rentForTable;
@@ -652,7 +652,7 @@ function calculate() {
   html += '</tbody></table></div></div>';
 
   // Buying table
-  html += '<div class="breakdown-panel"><div class="breakdown-table-wrap"><table class="breakdown-table"><thead><tr><th>Year</th><th>Property Value</th><th>Mortgage Left</th><th>Equity</th><th>Net Position</th></tr></thead><tbody>';
+  html += '<div class="breakdown-panel"><div class="breakdown-table-wrap"><table class="breakdown-table"><thead><tr><th>Year</th><th>Property value</th><th>Mortgage left</th><th>Equity</th><th>Net position</th></tr></thead><tbody>';
   for (const d of yearlyData) {
     html += `<tr><td>Year ${d.year}</td><td>${fmt(d.propertyValue)}</td><td style="color:var(--red);">${fmt(d.mortgageBalance)}</td><td style="color:var(--cyan);">${fmt(d.equity)}</td><td style="color:${d.buyNet >= 0 ? 'var(--green)' : 'var(--red)'};">${fmt(d.buyNet)}</td></tr>`;
   }

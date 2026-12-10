@@ -195,7 +195,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <div class="selected-display" id="display-hero"><span class="placeholder-text">Select 2 cards...</span></div>
   <div id="grid1"></div>
   <div class="btn-row">
-    <button class="btn btn-primary" id="next1" disabled onclick="goStep(2)">Next — Opponent Cards →</button>
+    <button class="btn btn-primary" id="next1" disabled onclick="goStep(2)">Next — opponent cards →</button>
   </div>
 </div>
 
@@ -220,7 +220,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div class="btn-row">
     <button class="btn btn-secondary" onclick="goStep(1)">← Back</button>
-    <button class="btn btn-primary" id="next2" onclick="goStep(3)">Next — Board Cards →</button>
+    <button class="btn btn-primary" id="next2" onclick="goStep(3)">Next — board cards →</button>
   </div>
 </div>
 
@@ -242,7 +242,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div class="btn-row">
     <button class="btn btn-secondary" onclick="goStep(2)">← Back</button>
-    <button class="btn btn-primary btn-full" id="calcBtn" onclick="calculate()">Calculate Equity (10,000 simulations)</button>
+    <button class="btn btn-primary btn-full" id="calcBtn" onclick="calculate()">Calculate equity (10,000 simulations)</button>
   </div>
 </div>
 
@@ -265,7 +265,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div style="margin-bottom:1.25rem">
     <div style="font-weight:600;color:var(--text-bright);font-size:1rem;margin-bottom:0.4rem">The simple rule</div>
-    <div style="font-family:var(--fs-body);color:var(--cyan);font-size:1rem">If calling costs you LESS than your equity share of the pot, call. If it costs MORE, fold. The money examples in the results do this calculation for you.</div>
+    <div style="font-family:var(--fs-body);color:var(--cyan);font-size:1rem">If calling costs you <strong>less</strong> than your equity share of the pot, call. If it costs <strong>more</strong>, fold. The money examples in the results do this calculation for you.</div>
   </div>
 
   <div style="margin-bottom:1.25rem">
@@ -385,7 +385,7 @@ function updateAll(){
   if(calc){
     if(heroCards.length===2){
       if(hasFlop && boardCards.length<3){calc.disabled=true;calc.textContent='Select at least 3 board cards';}
-      else{calc.disabled=false;calc.textContent='Calculate Equity (10,000 simulations)';}
+      else{calc.disabled=false;calc.textContent='Calculate equity (10,000 simulations)';}
     } else {calc.disabled=true;calc.textContent='Go back and select your hole cards';}
   }
 }
@@ -615,7 +615,7 @@ function calculate(){
       </div>
 
       <div class="btn-row" style="margin-top:1rem;">
-        <button class="btn btn-secondary" onclick="resetAll()">Deal New Hand</button>
+        <button class="btn btn-secondary" onclick="resetAll()">Deal new hand</button>
       </div>
     `;
 

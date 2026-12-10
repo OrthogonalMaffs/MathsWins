@@ -70,7 +70,7 @@
       "name": "What counts as a business mile?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Travel to client sites, supplier visits, business meetings. NOT your regular commute to a fixed workplace. If you work from home, travel to clients counts from your home."
+        "text": "Travel to client sites, supplier visits, business meetings. Not your regular commute to a fixed workplace. If you work from home, travel to clients counts from your home."
       }
     },
     {
@@ -91,7 +91,7 @@
     },
     {
       "@type": "Question",
-      "name": "What expenses are NOT claimable?",
+      "name": "What expenses are not claimable?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Client entertaining (meals/drinks), clothing (unless uniform/protective), fines and penalties, your own labour, personal items. If in doubt, the HMRC test is: wholly and exclusively for business purposes."
@@ -252,7 +252,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Mileage &amp; expenses calculator</span></p>
 <h1>Mileage &amp; expenses calculator</h1>
 <p>Calculate your self-employed expense deductions at HMRC approved rates &mdash; and see exactly how much tax you save.</p>
-<p class="fs-start"><a class="fs-btn" href="/everyday/tax/">UK Tax Maths Course (Free) &rarr;</a></p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/tax/">UK tax maths course (free) &rarr;</a></p>
 </div>
 <div class="container">
 <!-- MILEAGE SECTION -->
@@ -266,7 +266,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <div class="fg">
       <label>Vehicle type</label>
       <div class="radio-group">
-        <label><input type="radio" name="vehicleType" value="car" checked><span class="radio-label">Car / Van</span></label>
+        <label><input type="radio" name="vehicleType" value="car" checked><span class="radio-label">Car / van</span></label>
         <label><input type="radio" name="vehicleType" value="motorcycle"><span class="radio-label">Motorcycle</span></label>
         <label><input type="radio" name="vehicleType" value="bicycle"><span class="radio-label">Bicycle</span></label>
       </div>
@@ -380,7 +380,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <div class="hint" style="margin-top:0.5rem;font-family:var(--fs-body);font-size:0.875rem;color:var(--muted)">Class 4 NI: 6% on profits between &pound;12,570 and &pound;50,270 (2025/26 rates).</div>
 </div>
 
-<button class="calc-btn" onclick="calculate()">Calculate My Deductions</button>
+<button class="calc-btn" onclick="calculate()">Calculate my deductions</button>
 
 <!-- RESULTS -->
 <div class="results" id="results"></div>
@@ -438,7 +438,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">What counts as a business mile?</div>
-    <div class="faq-a"><p>Travel to client sites, supplier visits, business meetings. NOT your regular commute to a fixed workplace. If you work from home, travel to clients counts from your home.</p></div>
+    <div class="faq-a"><p>Travel to client sites, supplier visits, business meetings. <strong>Not</strong> your regular commute to a fixed workplace. If you work from home, travel to clients counts from your home.</p></div>
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">Do I need receipts for everything?</div>
@@ -449,7 +449,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <div class="faq-a"><p>Yes &mdash; the business-use proportion. If you use your phone 50% for business, claim 50% of the bill. HMRC accepts reasonable estimates but keep your bills.</p></div>
   </div>
   <div class="faq-item">
-    <div class="faq-q" onclick="toggleFaq(this)">What expenses are NOT claimable?</div>
+    <div class="faq-q" onclick="toggleFaq(this)">What expenses are not claimable?</div>
     <div class="faq-a"><p>Client entertaining (meals/drinks), clothing (unless uniform/protective), fines and penalties, your own labour, personal items. If in doubt, the HMRC test is: &ldquo;wholly and exclusively for business purposes.&rdquo;</p></div>
   </div>
 </div>
@@ -458,7 +458,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="cta-card">
   <h3>Understand your tax properly</h3>
   <p>This calculator shows your deductions. Our free UK Tax Maths course explains the full picture &mdash; marginal rates, the &pound;100k trap, and how to make better decisions about your income.</p>
-  <a href="/everyday/tax/" class="cta-link">UK Tax Maths &mdash; Free Course &rarr;</a>
+  <a href="/everyday/tax/" class="cta-link">UK tax maths &mdash; free course &rarr;</a>
 </div>
 
 <!-- FOOTER -->
@@ -615,7 +615,7 @@ function calculate() {
   html += '</div>';
 
   // Saving highlight box
-  html += '<div class="saving-box"><div class="big">You\'d pay ' + fmt(totalSaved) + ' MORE in tax without these deductions.</div></div>';
+  html += '<div class="saving-box"><div class="big">You\'d pay ' + fmt(totalSaved) + ' <strong>more</strong> in tax without these deductions.</div></div>';
 
   // Missing expenses checklist
   html += '<div class="missing-panel">';
@@ -626,7 +626,7 @@ function calculate() {
   html += '<div class="check-item"><input type="checkbox" id="miss4"><label for="miss4">Working from home (even just 1 day a week)</label></div>';
   html += '<div class="check-item"><input type="checkbox" id="miss5"><label for="miss5">Eye tests (if you use a computer for work)</label></div>';
   html += '<div class="check-item"><input type="checkbox" id="miss6"><label for="miss6">Business use of personal car (mileage)</label></div>';
-  html += '<div class="check-warning">Client entertaining (meals, drinks) is NOT tax-deductible for sole traders, despite being a real business cost. One of the most common mistakes on tax returns.</div>';
+  html += '<div class="check-warning">Client entertaining (meals, drinks) is <strong>not</strong> tax-deductible for sole traders, despite being a real business cost. One of the most common mistakes on tax returns.</div>';
   html += '</div>';
 
   const r = document.getElementById('results');
