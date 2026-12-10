@@ -527,6 +527,7 @@ function autoFail(){
 }
 
 function skipPuzzle(){
+  if(!gameActive)return;
   clearTimeout(qTimer);cancelAnimationFrame(animFrame);
   updateProgressDot(qIdx,'skip');
   qIdx++;
