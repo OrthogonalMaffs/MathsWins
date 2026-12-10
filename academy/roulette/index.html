@@ -134,11 +134,11 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <h2 class="fs-band">Modules</h2>
 <div class="fs-lessons">
-<div class="mc" data-module="1" onclick="loadMod(0)"><span class="mc-n" aria-hidden="true">1</span><span class="mn">The Mathematics of the Wheel</span><span class="md">Every bet, its true probability, and the house edge. No exceptions.</span><span class="mq">Tutorial</span></div>
-<div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Martingale Destruction</span><span class="md">The most popular system. 100,000 spins prove why it fails.</span><span class="mq">Simulation</span></div>
-<div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">System Graveyard</span><span class="md">Fibonacci, D'Alembert, Labouchère, Paroli — all demolished</span><span class="mq">4 simulations</span></div>
-<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">The Gambler's Fallacy</span><span class="md">"Red is due." No it isn't. Here's 10,000 spins of proof.</span><span class="mq">Simulation</span></div>
-<div class="mc locked" data-module="5" onclick="loadMod(4)"><span class="mc-n" aria-hidden="true">5</span><span class="mn">The Only Honest Advice</span><span class="md">If you're going to play anyway, here's how to lose the least.</span><span class="mq">Tutorial</span></div>
+<div class="mc" data-module="1" onclick="loadMod(0)"><span class="mc-n" aria-hidden="true">1</span><span class="mn">The mathematics of the wheel</span><span class="md">Every bet, its true probability, and the house edge. No exceptions.</span><span class="mq">Tutorial</span></div>
+<div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Martingale destruction</span><span class="md">The most popular system. 100,000 spins prove why it fails.</span><span class="mq">Simulation</span></div>
+<div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">System graveyard</span><span class="md">Fibonacci, D'Alembert, Labouchère, Paroli — all demolished</span><span class="mq">4 simulations</span></div>
+<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">The gambler's fallacy</span><span class="md">"Red is due." No it isn't. Here's 10,000 spins of proof.</span><span class="mq">Simulation</span></div>
+<div class="mc locked" data-module="5" onclick="loadMod(4)"><span class="mc-n" aria-hidden="true">5</span><span class="mn">The only honest advice</span><span class="md">If you're going to play anyway, here's how to lose the least.</span><span class="mq">Tutorial</span></div>
 </div>
 <div class="fs-text">
 
@@ -191,7 +191,7 @@ function loadMod(idx){
 function modWheel(c){
   c.innerHTML=`
 <div class="tut">
-<h3>The Mathematics of the Wheel</h3>
+<h3>The mathematics of the wheel</h3>
 <p>A European roulette wheel has 37 pockets: numbers 1-36 (red/black) plus one green zero. Every bet on the table has a house edge of exactly 2.70%. There are no exceptions.</p>
 
 <div class="mb"><strong>Bet types and their true probabilities:</strong>
@@ -219,7 +219,7 @@ Straight up: (1/37 × 35) + (36/37 × −1) = 0.9459 − 0.9730 = <span class="n
 
 <div class="dg">American roulette has TWO zeros (0 and 00), giving 38 pockets. The house edge jumps to 5.26% — nearly double. Never play American roulette. If you see a double zero, walk away.</div>
 
-<h3>Why Combinations Don't Help</h3>
+<h3>Why combinations don't help</h3>
 <p>"But what if I bet on both red AND the third column? That covers more numbers!"</p>
 
 <div class="mb">Covering more numbers increases your P(win) but reduces your payout proportionally.
@@ -235,7 +235,7 @@ Covering 35 out of 37 numbers? You'll win 35/37 = 94.6% of spins — but your ne
 function modMartingale(c){
   c.innerHTML=`
 <div class="tut">
-<h3>The Martingale System: Why It Fails</h3>
+<h3>The Martingale system: why it fails</h3>
 <p>The Martingale is the most famous betting system: double your bet after every loss. When you eventually win, you recover all losses plus one unit of profit.</p>
 
 <div class="mb"><strong>Example sequence (£10 starting bet on red):</strong>
@@ -264,7 +264,7 @@ When it happens, you lose <span class="neg">£10,230</span> (or hit the table ma
 </div>
 
 <div class="sim">
-<h3>Live Simulation: 10,000 Martingale Sessions</h3>
+<h3>Live simulation: 10,000 Martingale sessions</h3>
 <p style="font-size:.72rem;color:#55525c">Each session: 100 spins, £10 base bet, £5,000 table max, £1,000 starting bankroll. Watch the results accumulate.</p>
 <canvas id="martCanvas" width="700" height="250"></canvas>
 <div class="sim-status" id="martStatus">Click to start</div>
@@ -336,7 +336,7 @@ When it happens, you lose <span class="neg">£10,230</span> (or hit the table ma
 function modGraveyard(c){
   c.innerHTML=`
 <div class="tut">
-<h3>The System Graveyard</h3>
+<h3>The system graveyard</h3>
 <p>Every "system" ever invented for roulette fails for the same mathematical reason: no betting pattern can change the expected value of a negative-expectation game.</p>
 
 <div class="pt">This isn't an opinion. It's a theorem. The expected value of any sequence of bets is the sum of the expected values of each individual bet. Since every bet has EV = −2.70%, every sequence has total EV = −2.70% × total amount wagered.</div>
@@ -353,14 +353,14 @@ Example: Bet 10, lose → bet 11, lose → bet 12, win → bet 11...
 
 <span class="neg">Why it fails:</span> Assumes wins and losses "balance out." They don't — the zero ensures more losses than wins on even-money bets (48.65% vs 51.35%). Slow bleed guaranteed.</div>
 
-<h3>Labouchère (Cancellation) System</h3>
+<h3>Labouchère (cancellation) system</h3>
 <div class="mb">Write a sequence of numbers: 1-2-3-4-5. Bet = first + last (6).
 Win: cross off both ends (sequence becomes 2-3-4). Lose: add the bet to end (1-2-3-4-5-6).
 Goal: cancel all numbers for a profit equal to their sum.
 
 <span class="neg">Why it fails:</span> Losing streaks cause the sequence to grow faster than wins can shrink it. Bets escalate. Table limits or bankroll ruin end the sequence uncompleted.</div>
 
-<h3>Paroli (Reverse Martingale)</h3>
+<h3>Paroli (reverse Martingale)</h3>
 <div class="mb">Double your bet after a WIN. Reset after 3 consecutive wins or any loss.
 Chasing winning streaks instead of recovering losses.
 
@@ -376,7 +376,7 @@ Chasing winning streaks instead of recovering losses.
 function modFallacy(c){
   c.innerHTML=`
 <div class="tut">
-<h3>The Gambler's Fallacy: "Red Is Due"</h3>
+<h3>The gambler's fallacy: "red is due"</h3>
 <p>You've watched 8 black results in a row. Every instinct screams: "Red is due!" You bet big on red.</p>
 
 <div class="pt">Red is not due. The wheel has no memory. The probability of red on the next spin is EXACTLY 18/37 = 48.65%, regardless of what happened on the previous 8, 80, or 800 spins.</div>
@@ -394,7 +394,7 @@ This feels rare — but in 1000 spins, you'll see it about 6-7 times. It's not s
 </div>
 
 <div class="sim">
-<h3>Simulation: 10,000 Spins — Streak Analysis</h3>
+<h3>Simulation: 10,000 spins — streak analysis</h3>
 <p style="font-size:.72rem;color:#55525c">Watch how often streaks of 5, 8, and 10+ occur. They're not rare — they're inevitable.</p>
 <div id="streakResult" style="font-family:var(--fs-mono);font-size:.78rem;color:#55525c;line-height:1.8;margin:.5rem 0"></div>
 <button class="nb" onclick="runStreakSim()">Run 10,000 Spins</button>
@@ -443,12 +443,12 @@ This feels rare — but in 1000 spins, you'll see it about 6-7 times. It's not s
 function modHonest(c){
   c.innerHTML=`
 <div class="tut">
-<h3>The Only Honest Advice About Roulette</h3>
+<h3>The only honest advice about roulette</h3>
 <p>If you're reading this, you probably enjoy playing roulette. We're not going to tell you to stop — that's your decision. But we ARE going to give you the mathematical tools to lose the least.</p>
 
 <div class="pt">Roulette is entertainment, not an investment. The price of entertainment is 2.70% of whatever you bet. Know your price before you sit down.</div>
 
-<h3>Rules for Damage Limitation</h3>
+<h3>Rules for damage limitation</h3>
 <div class="mb"><strong>1. Play European (single zero), NEVER American (double zero)</strong>
 European: 2.70% edge. American: 5.26% edge. That's nearly double. Always check for the double zero.
 

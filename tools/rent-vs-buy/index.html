@@ -333,11 +333,11 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="edu-section">
   <h2>How the maths works</h2>
 
-  <h3>The True Cost of Renting</h3>
+  <h3>The true cost of renting</h3>
   <p>Rent is not just &pound;X per month. Rent escalates. At 3% annual increases, &pound;1,200/month becomes &pound;1,619/month after 10 years and &pound;2,184/month after 20 years. The total rent paid over 25 years at these rates is over &pound;437,000 &mdash; none of which builds equity.</p>
   <p>But a renter who invests the deposit they would have used to buy is not standing still. A &pound;30,000 deposit invested at 7% annual return compounds to &pound;162,637 after 25 years. That is the opportunity cost a buyer gives up.</p>
 
-  <h3>The True Cost of Buying</h3>
+  <h3>The true cost of buying</h3>
   <p>Buying involves costs that go far beyond the mortgage payment:</p>
   <div class="formula">Total cost = Mortgage payments + Stamp duty + Maintenance &minus; Property value growth</div>
   <p>On a &pound;270,000 mortgage at 5% over 25 years, you pay &pound;473,486 in total &mdash; that is &pound;203,486 in interest alone. Add 1% annual maintenance on a property growing at 3% per year, plus stamp duty of &pound;2,500 on a &pound;300,000 property, and the true outlay is enormous.</p>
@@ -617,7 +617,7 @@ function calculate() {
   // Year-by-year chart
   const maxVal = Math.max(...yearlyData.map(d => Math.max(Math.abs(d.rentNet), Math.abs(d.buyNet))));
 
-  html += '<div class="chart-section"><h3>YEAR-BY-YEAR NET POSITION</h3><div class="chart-panel">';
+  html += '<div class="chart-section"><h3>Year-by-year net position</h3><div class="chart-panel">';
   for (const d of yearlyData) {
     const rentW = maxVal > 0 ? Math.abs(d.rentNet) / maxVal * 100 : 0;
     const buyW = maxVal > 0 ? Math.abs(d.buyNet) / maxVal * 100 : 0;
@@ -638,7 +638,7 @@ function calculate() {
   html += '</div></div>';
 
   // Breakdown tables
-  html += '<div class="breakdown-section"><h3>YEAR-BY-YEAR BREAKDOWN</h3><div class="breakdown-grid">';
+  html += '<div class="breakdown-section"><h3>Year-by-year breakdown</h3><div class="breakdown-grid">';
 
   // Renting table
   html += '<div class="breakdown-panel"><div class="breakdown-table-wrap"><table class="breakdown-table"><thead><tr><th>Year</th><th>Monthly Rent</th><th>Cum. Rent</th><th>Deposit Value</th><th>Net Position</th></tr></thead><tbody>';

@@ -287,18 +287,18 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="edu-section">
   <h2>How the maths works</h2>
 
-  <h3>The Core Trade-off</h3>
+  <h3>The core trade-off</h3>
   <p>As a limited company director, you have two ways to extract money: salary and dividends. Each is taxed differently, and the optimal strategy exploits the gap between them.</p>
 
-  <h3>Salary: Deductible but Expensive</h3>
+  <h3>Salary: deductible but expensive</h3>
   <p>Salary is a company expense &mdash; it reduces your corporation tax bill. But it attracts income tax (20&ndash;45%) and National Insurance (both employee and employer). The combined marginal rate on salary above the personal allowance can reach 33.25% or more before you even count corp tax savings.</p>
   <div class="formula">Salary cost = Income tax + Employee NI + Employer NI &minus; Corp tax saved</div>
 
-  <h3>Dividends: Cheaper but Not Deductible</h3>
+  <h3>Dividends: cheaper but not deductible</h3>
   <p>Dividends are paid from post-tax profits, so the company pays corporation tax first. But the personal tax rate on dividends is much lower: 8.75% basic vs 20% income tax, and no National Insurance at all.</p>
   <div class="formula">Dividend cost = Corporation tax (19&ndash;25%) + Dividend tax (8.75&ndash;39.35%)</div>
 
-  <h3>The Sweet Spot</h3>
+  <h3>The sweet spot</h3>
   <p>Take exactly &pound;12,570 as salary (the personal allowance). You pay zero income tax on it, zero employee NI (below the primary threshold), and the company saves 19&ndash;25% in corp tax because salary is deductible. Everything above that comes out as dividends at 8.75% basic rate.</p>
   <p>This is why hundreds of thousands of UK directors pay themselves this way. It is not a loophole &mdash; it is how the tax system is designed.</p>
 
@@ -571,7 +571,7 @@ function optimise() {
     </div>
     ${saving > 0 ? `
     <div class="explain-box">
-      <h3>WHY THE OPTIMAL SPLIT WORKS</h3>
+      <h3>Why the optimal split works</h3>
       <ul>
         <li>Take &pound;${fmt(optimal.salary)} as salary &mdash; ${optimal.salary <= PERSONAL_ALLOWANCE ? 'within your personal allowance (&pound;0 income tax on salary)' : 'partially covered by your personal allowance'}</li>
         <li>${optimal.salary <= NI_PRIMARY_THRESHOLD ? 'Below the NI primary threshold (&pound;0 employee NI)' : 'Employee NI applies above &pound;' + fmt(NI_PRIMARY_THRESHOLD)}</li>
@@ -580,7 +580,7 @@ function optimise() {
       </ul>
     </div>` : ''}
     <div class="slider-section" id="sliderSection">
-      <h3>WHAT IF YOU NEED MORE SALARY?</h3>
+      <h3>What if you need more salary?</h3>
       <div class="slider-wrap">
         <span style="font-size:0.78rem;color:#55525c;">&pound;0</span>
         <input type="range" id="salarySlider" min="0" max="${companyProfit}" value="${Math.round(optimal.salary)}" step="100">

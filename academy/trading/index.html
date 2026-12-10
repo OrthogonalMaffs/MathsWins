@@ -126,16 +126,16 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <h2 class="fs-band">Basic<span data-price="trading.basic"></span><span data-tier-range="trading.basic"></span></h2>
 <div class="fs-lessons">
-<div class="mc" data-module="1" onclick="loadMod(0)"><span class="mc-n" aria-hidden="true">1</span><span class="mn">Why Most Traders Lose</span><span class="md">The spread, overtrading, leverage, and the maths of a negative-sum game.</span></div>
-<div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Risk/Reward Ratios</span><span class="md">Why a 50% win rate can be profitable — or catastrophic — depending on R:R.</span></div>
-<div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">Position Sizing</span><span class="md">The 1-2% rule. Kelly criterion for traders. Why size matters more than direction.</span></div>
+<div class="mc" data-module="1" onclick="loadMod(0)"><span class="mc-n" aria-hidden="true">1</span><span class="mn">Why most traders lose</span><span class="md">The spread, overtrading, leverage, and the maths of a negative-sum game.</span></div>
+<div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Risk/reward ratios</span><span class="md">Why a 50% win rate can be profitable — or catastrophic — depending on R:R.</span></div>
+<div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">Position sizing</span><span class="md">The 1-2% rule. Kelly criterion for traders. Why size matters more than direction.</span></div>
 </div>
 
 <h2 class="fs-band">Advanced<span data-price="trading.advanced"></span><span data-tier-range="trading.advanced"></span></h2>
 <div class="fs-lessons t-lime">
-<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Expected Value of a Trading Strategy</span><span class="md">Win rate × average win − loss rate × average loss. The number that matters.</span></div>
-<div class="mc locked" data-module="5" onclick="loadMod(4)"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Survivorship Bias</span><span class="md">Why trading "gurus" appear successful. The graveyard of accounts you never see.</span></div>
-<div class="mc locked" data-module="6" onclick="loadMod(5)"><span class="mc-n" aria-hidden="true">6</span><span class="mn">Variance & Drawdowns</span><span class="md">Even profitable strategies have losing streaks. Can you survive them?</span></div>
+<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Expected value of a trading strategy</span><span class="md">Win rate × average win − loss rate × average loss. The number that matters.</span></div>
+<div class="mc locked" data-module="5" onclick="loadMod(4)"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Survivorship bias</span><span class="md">Why trading "gurus" appear successful. The graveyard of accounts you never see.</span></div>
+<div class="mc locked" data-module="6" onclick="loadMod(5)"><span class="mc-n" aria-hidden="true">6</span><span class="mn">Variance & drawdowns</span><span class="md">Even profitable strategies have losing streaks. Can you survive them?</span></div>
 </div>
 <div class="fs-text">
 
@@ -172,12 +172,12 @@ function loadMod(i){if(window.mwAuth&&!mwAuth.canOpen('trading',i+1))return;show
 
 function modWhy(c){c.innerHTML=`
 <div class="tut">
-<h3>Why 70-90% of Retail Traders Lose Money</h3>
+<h3>Why 70-90% of retail traders lose money</h3>
 <p>This isn't opinion. EU regulations require brokers to publish the percentage of retail accounts that lose money. The numbers are consistent: 70-90% lose.</p>
 
 <div class="pt">Trading is a NEGATIVE-SUM game for retail participants. Before anyone makes a profit, costs must be covered: spreads, commissions, overnight financing, and slippage. These costs mean the average retail trader starts at a mathematical disadvantage.</div>
 
-<h3>The Spread — Your Invisible Tax</h3>
+<h3>The spread — your invisible tax</h3>
 <div class="mb"><strong>Every trade costs you the spread before you can profit:</strong>
 
 EUR/USD spread: typically 1 pip = <span class="neg">£10 per standard lot</span>
@@ -188,7 +188,7 @@ To BREAK EVEN, your trading must generate <span class="pos">£1,000/month</span>
 
 <div class="pln">In plain English: the spread is like a casino's house edge. Every time you open a trade, you start at a loss equal to the spread. You must be right by MORE than the spread just to break even. The more you trade, the more you pay.</div>
 
-<h3>Leverage — The Accelerant</h3>
+<h3>Leverage — the accelerant</h3>
 <div class="mb"><strong>50:1 leverage on a £1,000 account:</strong>
 You control £50,000 of currency.
 A 1% move in your favour: <span class="pos">+£500 (50% return)</span>
@@ -200,7 +200,7 @@ At 50:1 leverage, a normal day's movement can destroy your account.</div>
 
 <div class="dg">Leverage doesn't increase your edge — it increases your VARIANCE. A profitable strategy at 1:1 leverage might be profitable at 10:1. At 50:1, the same strategy becomes a coin flip between doubling your account and losing it, because the position size relative to your capital is too large to survive normal drawdowns.</div>
 
-<h3>Overtrading — The Behavioural Trap</h3>
+<h3>Overtrading — the behavioural trap</h3>
 <div class="mb"><strong>The maths of overtrading:</strong>
 
 Each trade costs ~1 pip in spread.
@@ -215,7 +215,7 @@ Trade more frequently? The spread cost compounds. Your 55% win rate stays the sa
 
 function modRR(c){c.innerHTML=`
 <div class="tut">
-<h3>Risk/Reward Ratios</h3>
+<h3>Risk/reward ratios</h3>
 <p>Your win rate means nothing without knowing your risk/reward ratio. A 30% win rate can be profitable. A 70% win rate can be catastrophic.</p>
 
 <div class="mb"><strong>Strategy A: 70% win rate, 1:3 R:R (risk 3 to win 1)</strong>
@@ -247,7 +247,7 @@ Net: <span class="pos">+£40</span> (WINNING despite only 35% win rate)</div>
 
 function modSize(c){c.innerHTML=`
 <div class="tut">
-<h3>Position Sizing: The 1-2% Rule</h3>
+<h3>Position sizing: the 1-2% rule</h3>
 <p>Position sizing determines how much of your capital you risk on each trade. It's the difference between surviving a losing streak and blowing up your account.</p>
 
 <div class="pt">Professional standard: never risk more than 1-2% of your total capital on any single trade. This isn't conservative — it's mathematically necessary to survive the variance inherent in any trading strategy.</div>
@@ -268,7 +268,7 @@ After 5 losses: account at £9,000 (need 11% gain to recover)
 
 <strong>Same strategy. Same losing streak probability. Dramatically different outcomes.</strong></div>
 
-<h3>Kelly Criterion for Trading</h3>
+<h3>Kelly criterion for trading</h3>
 <div class="mb"><strong>f* = (W × R − L) / R</strong>
 Where W = win rate, L = loss rate, R = reward/risk ratio
 
@@ -287,7 +287,7 @@ That's because full Kelly is extremely aggressive.
 
 function modEV(c){c.innerHTML=`
 <div class="tut">
-<h3>Expected Value of a Trading Strategy</h3>
+<h3>Expected value of a trading strategy</h3>
 <p>Before risking real money, calculate the expected value of your strategy. If EV is negative, no amount of discipline or position sizing will save you.</p>
 
 <div class="mb"><strong>Expectancy formula:</strong>
@@ -320,7 +320,7 @@ If your position sizing can't survive it, you'll blow up before proving the stra
 
 function modSurv(c){c.innerHTML=`
 <div class="tut">
-<h3>Survivorship Bias: Why "Gurus" Look Successful</h3>
+<h3>Survivorship bias: why "gurus" look successful</h3>
 <p>For every trading guru showing their winning track record, there are 100 failed traders who tried the same thing and blew up. You never see the failures.</p>
 
 <div class="pt">Survivorship bias is the logical error of focusing on people who succeeded and ignoring those who failed, then concluding that success is more common or easier than it actually is.</div>
@@ -356,7 +356,7 @@ They write books. They sell courses. They appear on YouTube.
 
 function modVar(c){c.innerHTML=`
 <div class="tut">
-<h3>Variance & Drawdowns: The Survival Game</h3>
+<h3>Variance & drawdowns: the survival game</h3>
 <p>Even a genuinely profitable strategy will have significant losing periods. The question isn't "will I have a drawdown?" — it's "can I survive it?"</p>
 
 <div class="mb"><strong>Maximum expected drawdown by win rate (1:2 R:R, 1% risk per trade):</strong>

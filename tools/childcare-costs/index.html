@@ -316,19 +316,19 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <p>Tax-Free Childcare is a government scheme that adds 20% to the money you put into a special childcare account. For every &pound;8 you deposit, the government adds &pound;2. The maximum government contribution is &pound;2,000 per child per year (&pound;500 per quarter), which means the scheme tops up your first &pound;10,000 of annual childcare spending per child.</p>
   <div class="formula">For every &pound;8 you pay in &rarr; Government adds &pound;2 &rarr; Maximum &pound;2,000/child/year</div>
 
-  <h3>Who Is Eligible?</h3>
+  <h3>Who is eligible?</h3>
   <p>Both parents (or a single parent) must earn at least &pound;8,670 per year &mdash; that is equivalent to 16 hours per week at the National Minimum Wage. Neither parent can earn more than &pound;100,000. You must be employed or self-employed. If you are on certain benefits (like disability benefits), different rules may apply.</p>
   <p>Your child must be under 12 years old, or under 17 if they have a disability. For disabled children, the maximum government top-up doubles to &pound;4,000 per year.</p>
 
-  <h3>Free Hours Entitlements</h3>
+  <h3>Free hours entitlements</h3>
   <p>On top of Tax-Free Childcare, the government provides free childcare hours. These are term-time only (38 weeks per year), though some providers let you "stretch" them across more weeks at fewer hours per week. Use your free hours first, then Tax-Free Childcare for the remaining cost.</p>
 
-  <h3>Combining Free Hours + Tax-Free Childcare</h3>
+  <h3>Combining free hours + Tax-Free Childcare</h3>
   <p>This is where the real savings stack up. A 3-year-old getting 30 free hours could save you roughly &pound;15,000 per year in free hours alone. On top of that, Tax-Free Childcare can save another &pound;2,000 on any remaining costs. This calculator shows you the full picture.</p>
 
   <div class="pln">Tax-Free Childcare is not a tax deduction &mdash; it is free money deposited directly into your childcare account. You do not need to do a tax return to claim it. Register at childcare.service.gov.uk and reconfirm every 3 months.</div>
 
-  <h3>Childcare Vouchers vs Tax-Free Childcare</h3>
+  <h3>Childcare vouchers vs Tax-Free Childcare</h3>
   <p>Childcare vouchers closed to new entrants in September 2018. If you are still on the scheme, you can continue using them, but you cannot use both vouchers and Tax-Free Childcare at the same time. For most people, Tax-Free Childcare gives a bigger saving &mdash; especially higher-rate taxpayers who were limited to &pound;124/month in vouchers (saving &pound;993/year) versus &pound;2,000/year with Tax-Free Childcare.</p>
   <p>Basic-rate taxpayers saved up to &pound;933/year with vouchers vs &pound;2,000/year with Tax-Free Childcare. The comparison table in this calculator shows both options side by side.</p>
 </div>
@@ -614,7 +614,7 @@ function renderResults(r) {
     var govPct = 100 - youPct;
 
     html += '<div class="visual-box">';
-    html += '<h3>HOW YOUR TAX-FREE CHILDCARE BREAKS DOWN</h3>';
+    html += '<h3>How your Tax-Free Childcare breaks down</h3>';
     html += '<div class="ratio-bar">';
     html += '<div class="ratio-you" style="width:' + youPct + '%">' + fmt(youPortion) + '</div>';
     html += '<div class="ratio-gov" style="width:' + govPct + '%">' + fmt(govPortion) + '</div>';
@@ -637,7 +637,7 @@ function renderResults(r) {
 
   // Comparison table
   html += '<div class="comparison-section">';
-  html += '<h3>COMPARE ALL YOUR OPTIONS</h3>';
+  html += '<h3>Compare all your options</h3>';
   html += '<div class="comparison-wrap"><table class="comparison-table">';
   html += '<thead><tr><th>Scheme</th><th>Annual Cost</th><th>You Pay</th><th>Saving</th></tr></thead>';
   html += '<tbody>';
@@ -669,7 +669,7 @@ function renderResults(r) {
 
   // Free hours entitlements
   html += '<div class="free-hours-section">';
-  html += '<h3>FREE HOURS ENTITLEMENTS (BY AGE)</h3>';
+  html += '<h3>Free hours entitlements (by age)</h3>';
   html += '<div class="free-hours-wrap"><table class="free-hours-table">';
   html += '<thead><tr><th>Age</th><th>Free Hours</th><th>Worth (approx)</th></tr></thead>';
   html += '<tbody>';
@@ -696,7 +696,7 @@ function renderResults(r) {
   // Compound effect callout
   if (r.totalTopUp > 0) {
     html += '<div class="compound-box">';
-    html += '<h3>THE COMPOUND EFFECT</h3>';
+    html += '<h3>The compound effect</h3>';
     html += '<p>If you invested the ' + fmt(annualTotalSaving) + '/year saving at 5% growth for 18 years (until your child turns 18), it would grow to <span class="big-number">' + fmt(Math.round(r.futureValue)) + '</span>.</p>';
     html += '<p>Tax-Free Childcare doesn\'t just save you money now &mdash; it could fund part of their education.</p>';
     html += '</div>';

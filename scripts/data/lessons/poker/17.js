@@ -80,7 +80,7 @@ var results = {
 module.exports = {
   course: 'poker',
   module: 17,
-  title: 'Exploitative Maths',
+  title: 'Exploitative maths',
   sub: 'Turning what you\'ve seen an opponent do into a number, and the number into a decision.',
   description: 'Exploitative poker maths: Bayes\' rule worked with counts to find how often a bet is a bluff, and what an opponent\'s folding or calling mistake is worth.',
   next: 'Next: Module 18, how big a bankroll a winning player needs, and the Kelly criterion.',

@@ -102,7 +102,7 @@ var results = {
 module.exports = {
   course: 'poker',
   module: 13,
-  title: 'Deal Mathematics',
+  title: 'Deal mathematics',
   sub: 'Chip chop or ICM chop, satellites where a seat is all that counts, and what a bounty is worth in chips.',
   description: 'Tournament deal maths: chip chop and ICM chop worked through, why satellites change which hands to play, and turning a knockout bounty into chips.',
   next: 'Next: Module 14, playing a big stack and a bubble when chips and prize money pull in different directions.',

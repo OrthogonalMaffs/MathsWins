@@ -127,11 +127,11 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <h2 class="fs-band">Modules</h2>
 <div class="fs-lessons">
-<div class="mc" data-module="1" onclick="loadMod(0)"><span class="mc-n" aria-hidden="true">1</span><span class="mn">Two Dice Probability</span><span class="md">36 outcomes. The probability of every total. The foundation.</span><span class="mq">Tutorial</span></div>
-<div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">The Pass Line — The Core Bet</span><span class="md">How the game actually works. Come-out roll, point, resolution.</span><span class="mq">Tutorial</span></div>
-<div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">The Odds Bet — Zero House Edge</span><span class="md">The only bet in any casino that pays true odds. And it's hidden.</span><span class="mq">Tutorial</span></div>
-<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Every Other Bet — Ranked by Edge</span><span class="md">From good (1.41%) to terrible (16.67%). Know what you're paying.</span><span class="mq">Tutorial</span></div>
-<div class="mc locked" data-module="5" onclick="loadMod(4)"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Optimal Strategy</span><span class="md">The mathematically best way to play craps. Spoiler: it's simple.</span><span class="mq">Tutorial</span></div>
+<div class="mc" data-module="1" onclick="loadMod(0)"><span class="mc-n" aria-hidden="true">1</span><span class="mn">Two dice probability</span><span class="md">36 outcomes. The probability of every total. The foundation.</span><span class="mq">Tutorial</span></div>
+<div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">The Pass Line — the core bet</span><span class="md">How the game actually works. Come-out roll, point, resolution.</span><span class="mq">Tutorial</span></div>
+<div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">The odds bet — zero house edge</span><span class="md">The only bet in any casino that pays true odds. And it's hidden.</span><span class="mq">Tutorial</span></div>
+<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Every other bet — ranked by edge</span><span class="md">From good (1.41%) to terrible (16.67%). Know what you're paying.</span><span class="mq">Tutorial</span></div>
+<div class="mc locked" data-module="5" onclick="loadMod(4)"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Optimal strategy</span><span class="md">The mathematically best way to play craps. Spoiler: it's simple.</span><span class="mq">Tutorial</span></div>
 </div>
 <div class="fs-text">
 
@@ -171,7 +171,7 @@ function loadMod(i){if(window.mwAuth&&!mwAuth.canOpen('craps',i+1))return;show('
 
 function modDice(c){c.innerHTML=`
 <div class="tut">
-<h3>Two Dice: 36 Outcomes</h3>
+<h3>Two dice: 36 outcomes</h3>
 <p>Everything in craps derives from the probability of two six-sided dice. There are exactly 36 equally likely outcomes.</p>
 
 <div class="mb"><strong>Total — Ways to make it — Probability:</strong>
@@ -195,17 +195,17 @@ function modDice(c){c.innerHTML=`
 
 function modPass(c){c.innerHTML=`
 <div class="tut">
-<h3>The Pass Line: How Craps Works</h3>
+<h3>The Pass Line: how craps works</h3>
 <p>The pass line is the fundamental bet. Most players start here. Understanding it is understanding the game.</p>
 
-<h3>Phase 1: The Come-Out Roll</h3>
+<h3>Phase 1: The come-out roll</h3>
 <div class="mb">Roll 7 or 11: <span class="pos">Pass line WINS</span> (7: 16.67%, 11: 5.56% → total 22.22%)
 Roll 2, 3, or 12: <span class="neg">Pass line LOSES ("craps")</span> (2: 2.78%, 3: 5.56%, 12: 2.78% → total 11.11%)
 Roll 4, 5, 6, 8, 9, or 10: That number becomes "the point"
 
 <strong>Come-out: you win 22.22% and lose 11.11%. So far, so good.</strong></div>
 
-<h3>Phase 2: The Point</h3>
+<h3>Phase 2: The point</h3>
 <div class="mb">Once a point is established, the shooter keeps rolling until:
 • <span class="pos">The point is rolled again → Pass line WINS</span>
 • <span class="neg">7 is rolled → Pass line LOSES ("seven out")</span>
@@ -231,7 +231,7 @@ House edge = 50.71% − 49.29% = <span class="neg">1.41%</span></div>
 
 function modOdds(c){c.innerHTML=`
 <div class="tut">
-<h3>The Odds Bet: The Casino's Best-Kept Secret</h3>
+<h3>The odds bet: the casino's best-kept secret</h3>
 <p>After a point is established, you can place an additional bet behind your pass line bet called the "odds" bet. This bet pays at TRUE ODDS — meaning the casino has ZERO house edge on it.</p>
 
 <div class="dg">The odds bet is the ONLY bet in any casino game with a 0% house edge. It pays exactly what the true probability dictates. No margin. No overround. Fair odds.</div>
@@ -246,7 +246,7 @@ Point 6 or 8: Pays <span class="pos">6:5</span> (6 vs 5 = 6:5)
 
 <div class="pln">In plain English: if the point is 4, there are 3 ways to roll it and 6 ways to roll a 7. The true odds are 2:1 against. The odds bet pays exactly 2:1. The casino makes zero profit on this bet. It exists because it keeps players at the table — they make their money from the pass line (1.41%), not the odds.</div>
 
-<h3>Why Casinos Limit the Odds Bet</h3>
+<h3>Why casinos limit the odds bet</h3>
 <div class="mb">Casinos typically offer 1×, 2×, 3×, or (rarely) 10× or 100× odds.
 "3× odds" means you can bet up to 3 times your pass line bet on the odds.
 
@@ -266,7 +266,7 @@ Pass + 100× odds: <span class="neg">0.02%</span>
 
 function modAllBets(c){c.innerHTML=`
 <div class="tut">
-<h3>Every Craps Bet, Ranked by House Edge</h3>
+<h3>Every craps bet, ranked by house edge</h3>
 <p>The craps table is covered in bets. Most of them are terrible. Here's every major bet ranked from best to worst.</p>
 
 <div class="mb"><strong>THE GOOD (house edge under 2%):</strong>
@@ -300,7 +300,7 @@ function modAllBets(c){c.innerHTML=`
 
 function modOptimal(c){c.innerHTML=`
 <div class="tut">
-<h3>The Optimal Craps Strategy</h3>
+<h3>The optimal craps strategy</h3>
 <p>The mathematically best way to play craps is also the simplest. Three steps. That's it.</p>
 
 <div class="dg">
@@ -321,14 +321,14 @@ Total: £20 at risk, expected loss of £0.07 → effective edge of <span class="
 
 Compare to betting £20 on the pass line alone: expected loss of £0.28 per cycle. The odds bet cuts your effective edge by 75%.</div>
 
-<h3>What About Don't Pass?</h3>
+<h3>What about Don't Pass?</h3>
 <div class="mb">Don't Pass has a slightly lower house edge (1.36% vs 1.41%) because you're betting WITH the 7 after a point is established.
 
 Mathematically, Don't Pass + max odds is 0.01% better than Pass + max odds. The difference is negligible.
 
 <span class="neg">The social cost:</span> Don't Pass bettors bet against the shooter. When the table is celebrating, you're losing. When they're groaning, you're winning. Some people don't care. Others find it ruins the experience. Your call.</div>
 
-<h3>The Honest Truth About Craps</h3>
+<h3>The honest truth about craps</h3>
 <div class="pt">Even with optimal play (pass + max odds), the house still has an edge. You will lose in the long run. The difference is HOW FAST you lose. With optimal play, craps is one of the cheapest games in the casino per hour — comparable to blackjack basic strategy. With bad play (proposition bets, hardways, field bets), it's one of the most expensive.</div>
 
 <div class="mb"><strong>Cost per hour (60 rolls/hour, £5 minimum):</strong>

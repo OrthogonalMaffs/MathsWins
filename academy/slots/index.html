@@ -128,13 +128,13 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <h2 class="fs-band">Modules</h2>
 <div class="fs-lessons">
-<div class="mc" data-module="1" onclick="loadMod(0)"><span class="mc-n" aria-hidden="true">1</span><span class="mn">What RTP Actually Means</span><span class="md">Return to Player sounds generous. It isn't. Here's what the number really tells you.</span></div>
-<div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Volatility: The Invisible Lever</span><span class="md">Why some machines drain you slowly and others bankrupt you fast — by design.</span></div>
-<div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">Near Misses Are Programmed</span><span class="md">That symbol one position above the payline? It's not bad luck. It's software.</span></div>
-<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Bonus Features Don't Help</span><span class="md">Free spins, multipliers, pick-a-box. They're all factored into the RTP. You gain nothing.</span></div>
-<div class="mc locked" data-module="5" onclick="loadMod(4)"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Progressive Jackpots — The Lottery Tax</span><span class="md">The jackpot grows because YOU fund it. The maths of when (if ever) they become +EV.</span></div>
-<div class="mc locked" data-module="6" onclick="loadMod(5)"><span class="mc-n" aria-hidden="true">6</span><span class="mn">The 1,000-Spin Simulation</span><span class="md">Watch £500 evaporate in real time. This is what RTP looks like in practice.</span></div>
-<div class="mc locked" data-module="7" onclick="loadMod(6)"><span class="mc-n" aria-hidden="true">7</span><span class="mn">Why You Keep Playing</span><span class="md">Variable ratio reinforcement. Dopamine. Loss disguised as wins. The psychology they exploit.</span></div>
+<div class="mc" data-module="1" onclick="loadMod(0)"><span class="mc-n" aria-hidden="true">1</span><span class="mn">What RTP actually means</span><span class="md">Return to Player sounds generous. It isn't. Here's what the number really tells you.</span></div>
+<div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Volatility: the invisible lever</span><span class="md">Why some machines drain you slowly and others bankrupt you fast — by design.</span></div>
+<div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">Near misses are programmed</span><span class="md">That symbol one position above the payline? It's not bad luck. It's software.</span></div>
+<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Bonus features don't help</span><span class="md">Free spins, multipliers, pick-a-box. They're all factored into the RTP. You gain nothing.</span></div>
+<div class="mc locked" data-module="5" onclick="loadMod(4)"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Progressive jackpots — the lottery tax</span><span class="md">The jackpot grows because YOU fund it. The maths of when (if ever) they become +EV.</span></div>
+<div class="mc locked" data-module="6" onclick="loadMod(5)"><span class="mc-n" aria-hidden="true">6</span><span class="mn">The 1,000-spin simulation</span><span class="md">Watch £500 evaporate in real time. This is what RTP looks like in practice.</span></div>
+<div class="mc locked" data-module="7" onclick="loadMod(6)"><span class="mc-n" aria-hidden="true">7</span><span class="mn">Why you keep playing</span><span class="md">Variable ratio reinforcement. Dopamine. Loss disguised as wins. The psychology they exploit.</span></div>
 </div>
 <div class="fs-text">
 
@@ -175,7 +175,7 @@ function loadMod(i){if(window.mwAuth&&!mwAuth.canOpen('slots',i+1))return;show('
 
 function modRTP(c){c.innerHTML=`
 <div class="tut">
-<h3>What RTP Actually Means</h3>
+<h3>What RTP actually means</h3>
 <p>Every slot machine has an RTP — Return to Player — typically between 90% and 98%. Sounds like you get most of your money back. You don't.</p>
 
 <div class="pt">RTP is a LONG-TERM AVERAGE calculated over millions of spins. It does NOT mean you get 96p back for every £1 you bet. It means the machine is programmed to return 96% of ALL money ever wagered on it, distributed unevenly across all players.</div>
@@ -222,7 +222,7 @@ Craps (pass + odds): <span class="neg">−£0.35/hour</span> at £5 pass + £15 
 
 function modVol(c){c.innerHTML=`
 <div class="tut">
-<h3>Volatility: The Invisible Lever</h3>
+<h3>Volatility: the invisible lever</h3>
 <p>Two slots can have identical RTP (96%) but play completely differently. The difference is volatility — and it's designed to exploit you.</p>
 
 <div class="mb"><strong>Low volatility (e.g. Starburst):</strong>
@@ -256,7 +256,7 @@ The £660 win felt like a gift. It was your own money being returned, minus 4%.<
 
 function modNear(c){c.innerHTML=`
 <div class="tut">
-<h3>Near Misses Are Programmed</h3>
+<h3>Near misses are programmed</h3>
 <p>You spin. Two jackpot symbols land on the payline. The third stops one position above. "So close!" You spin again.</p>
 
 <div class="dg">That near miss was not bad luck. It was deliberately programmed into the machine's algorithm to make you feel like you almost won, even though you were never close.</div>
@@ -287,7 +287,7 @@ Studies show near-misses increase the urge to play by <span class="neg">30-40%</
 
 function modBonus(c){c.innerHTML=`
 <div class="tut">
-<h3>Bonus Features Don't Help You</h3>
+<h3>Bonus features don't help you</h3>
 <p>"Free spins!" "Pick a treasure chest!" "Wheel of fortune!" These features feel like gifts. They're not — they're part of the machine's RTP calculation.</p>
 
 <div class="pt">Every bonus feature, free spin round, multiplier, and gamble option is mathematically factored into the overall RTP. They don't give you extra value — they redistribute where the returns come from.</div>
@@ -321,7 +321,7 @@ You're paying a premium for the dopamine hit of instant access.
 
 function modProg(c){c.innerHTML=`
 <div class="tut">
-<h3>Progressive Jackpots: You Fund Them</h3>
+<h3>Progressive jackpots: you fund them</h3>
 <p>The jackpot counter ticking up feels like free money accumulating. It isn't. Every penny of that jackpot came from players' bets — including yours.</p>
 
 <div class="mb"><strong>How progressive jackpots work:</strong>
@@ -351,12 +351,12 @@ In practice: the jackpot would need to be <span class="pos">10-50× its seed val
 
 function modSim(c){c.innerHTML=`
 <div class="tut">
-<h3>The 1,000-Spin Simulation</h3>
+<h3>The 1,000-spin simulation</h3>
 <p>Theory is one thing. Watching your money disappear is another. This simulation runs 1,000 spins on a 96% RTP slot and shows you what actually happens.</p>
 </div>
 
 <div class="sim">
-<h3>1,000 Spins · £0.50/spin · 96% RTP · Medium Volatility</h3>
+<h3>1,000 spins · £0.50/spin · 96% RTP · medium volatility</h3>
 <canvas id="slotCanvas" width="700" height="300"></canvas>
 <div class="sim-status" id="slotStatus">Click to start</div>
 <button class="nb" id="slotBtn" onclick="runSlotSim()">Run 1,000 Spins</button>
@@ -448,10 +448,10 @@ function modSim(c){c.innerHTML=`
 
 function modPsych(c){c.innerHTML=`
 <div class="tut">
-<h3>Why You Keep Playing: The Psychology</h3>
+<h3>Why you keep playing: the psychology</h3>
 <p>Slot machines are not just mathematical extraction devices. They are precision-engineered psychological tools. Understanding how they target your brain is the best defence.</p>
 
-<h3>Variable Ratio Reinforcement</h3>
+<h3>Variable ratio reinforcement</h3>
 <div class="mb"><strong>The most addictive reward schedule known to psychology.</strong>
 
 Fixed reward: "You win every 10th spin." Predictable. Boring. You'd stop between rewards.
@@ -459,7 +459,7 @@ Variable reward: "You might win on any spin." Unpredictable. Compelling. You can
 
 This is the same mechanism that makes social media addictive (variable likes/notifications), and it was understood and exploited by slot designers decades before Silicon Valley discovered it.</div>
 
-<h3>Losses Disguised as Wins (LDWs)</h3>
+<h3>Losses disguised as wins (LDWs)</h3>
 <div class="mb">You bet £1 across 20 paylines (£0.05 each).
 You win £0.20 on one payline.
 The machine plays a WIN SOUND. Lights flash. Graphics celebrate.
@@ -471,7 +471,7 @@ Studies show LDWs are <span class="neg">misinterpreted as wins by 30-40% of play
 
 <div class="pln">In plain English: the machine celebrates when you lose less than your full bet. You bet £1, get back 40p, and the machine plays victory music. Your conscious brain knows you lost 60p. Your subconscious brain heard celebration sounds and felt a reward. The subconscious wins.</div>
 
-<h3>The Sunk Cost Fallacy</h3>
+<h3>The sunk cost fallacy</h3>
 <div class="mb">"I've already put £200 in. I can't stop now — I need to win it back."
 
 The £200 is gone. It does not come back by continuing to play.
@@ -479,7 +479,7 @@ Every new spin is a fresh −4% EV decision.
 The machine doesn't know or care how much you've put in.
 The next 100 spins have the same expected loss as the first 100.</div>
 
-<h3>Designed Session Length</h3>
+<h3>Designed session length</h3>
 <div class="mb">Online slots spin every 3-6 seconds.
 That's 600-1200 spins per hour.
 At £0.50/spin: £300-600 wagered per hour.

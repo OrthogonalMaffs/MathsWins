@@ -57,7 +57,7 @@ var results = {
 module.exports = {
   course: 'poker',
   module: 9,
-  title: 'GTO Fundamentals',
+  title: 'GTO fundamentals',
   sub: 'The balanced strategy no opponent can beat, and why it\'s only a starting point.',
   description: 'Game theory optimal poker explained with arithmetic: balanced bluffing, minimum defence frequency, and when to leave balance to exploit.',
   next: 'Next: Module 10, where tournament prizes make chips worth something other than their face value.',

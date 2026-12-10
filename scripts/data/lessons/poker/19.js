@@ -84,7 +84,7 @@ var results = {
 module.exports = {
   course: 'poker',
   module: 19,
-  title: 'Variance and Downswings',
+  title: 'Variance and downswings',
   sub: 'How long luck can hide a real edge, and how far a winning player\'s results can fall.',
   description: 'Poker variance worked out: the chance a winning player is behind after any number of hands, how well results show a win rate, and how deep downswings go.',
   next: 'Next: Module 20, tilt and discipline: what losing does to decisions, and what it costs.',

@@ -264,7 +264,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="edu-section">
   <h2>How the maths works</h2>
 
-  <h3>Child Benefit Rates (2025/26)</h3>
+  <h3>Child Benefit rates (2025/26)</h3>
   <p>Child Benefit is paid weekly. The first child receives a higher rate, and each additional child receives a lower rate. These rates are set by HMRC each tax year.</p>
   <div class="formula">First child: &pound;26.05/week = &pound;1,354.60/year<br>Each additional child: &pound;17.25/week = &pound;897.00/year</div>
   <p>For a family with three children, the total would be &pound;1,354.60 + (2 &times; &pound;897.00) = &pound;3,148.60 per year. This is tax-free income &mdash; unless the High Income Child Benefit Charge applies.</p>
@@ -274,11 +274,11 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <div class="formula">Clawback = 1% of total Child Benefit for every &pound;200 income exceeds &pound;60,000</div>
   <p>This means the clawback is linear: at &pound;62,000 you lose 10%. At &pound;70,000 you lose 50%. At &pound;80,000 or above, 100% is clawed back. The charge is collected via Self Assessment.</p>
 
-  <h3>The Pension Sacrifice Strategy</h3>
+  <h3>The pension sacrifice strategy</h3>
   <p>Salary sacrifice into a workplace pension reduces your adjusted net income for HICBC purposes. If you earn &pound;65,000 and sacrifice &pound;500/month (&pound;6,000/year), your adjusted income drops to &pound;59,000 &mdash; below the threshold. You keep the full Child Benefit, gain tax relief on the pension contribution, and avoid the Self Assessment requirement for HICBC.</p>
   <div class="pln">This is not tax avoidance &mdash; it is exactly how the system is designed to work. HMRC explicitly uses adjusted net income (after pension contributions) for the HICBC calculation.</div>
 
-  <h3>The NI Credits Trap</h3>
+  <h3>The NI credits trap</h3>
   <p>This is the part most people miss. A parent who is not working (or earning below the NI threshold) and who claims Child Benefit automatically receives Class 3 National Insurance credits. These credits count toward their State Pension qualification. Each missing qualifying year reduces the State Pension by approximately &pound;329 per year &mdash; for life, from age 67 onwards.</p>
   <p>Even if the HICBC claws back 100% of the benefit, the NI credits are still awarded. You can claim Child Benefit and immediately opt out of receiving payments. This gives the non-working parent NI credits without triggering the HICBC or requiring a Self Assessment return.</p>
 </div>
@@ -321,7 +321,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <!-- CTA -->
 <div class="cta-card">
-  <h3>Understand the Tax System</h3>
+  <h3>Understand the tax system</h3>
   <p>Our free UK Tax Maths course covers marginal rates, the &pound;100k personal allowance trap, Scottish tax differences, and more &mdash; all explained with clear mathematics.</p>
   <a href="/everyday/tax/" class="cta-link">UK Tax Maths &mdash; Free Course &rarr;</a>
 </div>
@@ -405,7 +405,7 @@ function calculate() {
   let html = '';
 
   // Entitlement panel
-  html += '<div class="result-panel"><h3>CHILD BENEFIT ENTITLEMENT</h3>';
+  html += '<div class="result-panel"><h3>Child Benefit entitlement</h3>';
   html += '<div class="result-row"><span class="result-label">First child</span><span class="result-val">' + fmt(firstChildWeekly) + '/week (' + fmt(firstChildAnnual) + '/year)</span></div>';
   if (children > 1) {
     html += '<div class="result-row"><span class="result-label">Each additional child (&times;' + (children - 1) + ')</span><span class="result-val">' + fmt(additionalWeekly) + '/week (' + fmt(additionalAnnual) + '/year)</span></div>';
@@ -415,7 +415,7 @@ function calculate() {
 
   // HICBC clawback panel
   if (income > HICBC_THRESHOLD) {
-    html += '<div class="result-panel"><h3>HIGH INCOME CHILD BENEFIT CHARGE</h3>';
+    html += '<div class="result-panel"><h3>High Income Child Benefit Charge</h3>';
     html += '<div class="result-row"><span class="result-label">Income</span><span class="result-val">' + fmtInt(income) + '</span></div>';
     html += '<div class="result-row"><span class="result-label">Excess over ' + fmtInt(HICBC_THRESHOLD) + '</span><span class="result-val">' + fmtInt(excess) + '</span></div>';
     html += '<div class="result-row"><span class="result-label">Clawback rate</span><span class="result-val">1% per &pound;200 over &pound;60k</span></div>';
@@ -437,7 +437,7 @@ function calculate() {
 
   // NI credits warning (always shown)
   html += '<div class="warning-box">';
-  html += '<h4>NATIONAL INSURANCE CREDITS &mdash; DO NOT SKIP THIS</h4>';
+  html += '<h4>National Insurance credits — do not skip this</h4>';
   html += '<p>Even if your benefit is fully clawed back, the non-working parent <strong>MUST</strong> claim Child Benefit to get National Insurance credits. Without these credits, they could lose years of State Pension entitlement (worth approximately <strong>&pound;329 per missing year, every year of retirement</strong>). Always claim, even if you opt out of payments.</p>';
   html += '</div>';
 
@@ -453,7 +453,7 @@ function calculate() {
     const totalGain = benefitGain + taxSaving;
 
     html += '<div class="pension-box">';
-    html += '<h4>PENSION SACRIFICE STRATEGY</h4>';
+    html += '<h4>Pension sacrifice strategy</h4>';
     html += '<div class="result-row"><span class="result-label">Pension sacrifice</span><span class="result-val">' + fmt(pensionMonthly) + '/month (' + fmt(pensionAnnual) + '/year)</span></div>';
     html += '<div class="result-row"><span class="result-label">Adjusted income</span><span class="result-val">' + fmtInt(adjustedIncome) + '</span></div>';
 
@@ -485,7 +485,7 @@ function calculate() {
     const taxSaving = needed * marginalRate;
 
     html += '<div class="pension-box">';
-    html += '<h4>PENSION SACRIFICE &mdash; COULD YOU ELIMINATE THE CHARGE?</h4>';
+    html += '<h4>Pension sacrifice — could you eliminate the charge?</h4>';
     html += '<div class="result-row"><span class="result-label">Sacrifice needed to reach &pound;60,000</span><span class="result-val">' + fmt(neededMonthly) + '/month (' + fmtInt(needed) + '/year)</span></div>';
     html += '<div class="result-row"><span class="result-label">Benefit saved</span><span class="result-val green">' + fmt(clawbackAmount) + '/year</span></div>';
     html += '<div class="result-row"><span class="result-label">Tax saving (' + Math.round(marginalRate * 100) + '% marginal rate)</span><span class="result-val green">' + fmt(taxSaving) + '/year</span></div>';

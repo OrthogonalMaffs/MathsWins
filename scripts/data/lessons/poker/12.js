@@ -77,7 +77,7 @@ var results = {
 module.exports = {
   course: 'poker',
   module: 12,
-  title: 'Short Stack Maths',
+  title: 'Short stack maths',
   sub: 'With ten big blinds or fewer, every decision is all-in or fold. Here is how to price both.',
   description: 'Short-stack poker maths: the expected value of moving all-in, fold equity counted from a stated calling range, and the price of calling a shove.',
   next: 'Next: Module 13, the maths of a deal: chip chop, ICM chop, and what each player gives up.',

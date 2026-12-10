@@ -119,12 +119,12 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <h2 class="fs-band">Modules</h2>
 <div class="fs-lessons">
-<div class="mc" data-module="1" onclick="loadMod(0)"><span class="mc-n" aria-hidden="true">1</span><span class="mn">The Combinatorics</span><span class="md">6 from 59, drawn twice. How the two-round format changes the odds.</span></div>
-<div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Expected Value of a Ticket</span><span class="md">What is a £2 lottery ticket actually worth? The answer will depress you.</span></div>
-<div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">"Lucky Numbers" & Systems</span><span class="md">Every combination is equally likely. Yes, even 1-2-3-4-5-6.</span></div>
-<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Syndicates & Rollovers</span><span class="md">Syndicates, rollovers and Must Be Won rolldowns: can a draw ever be +EV?</span></div>
-<div class="mc locked" data-module="5" onclick="loadMod(4)"><span class="mc-n" aria-hidden="true">5</span><span class="mn">What £2/Week Actually Costs You</span><span class="md">The opportunity cost over a lifetime. The number that changes minds.</span></div>
-<div class="mc locked" data-module="6" onclick="loadMod(5)"><span class="mc-n" aria-hidden="true">6</span><span class="mn">Powerball UK & the 30-Year Jackpot</span><span class="md">1 in 292 million odds, a 58.8% edge, and what a jackpot paid over 30 years is really worth.</span></div>
+<div class="mc" data-module="1" onclick="loadMod(0)"><span class="mc-n" aria-hidden="true">1</span><span class="mn">The combinatorics</span><span class="md">6 from 59, drawn twice. How the two-round format changes the odds.</span></div>
+<div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Expected value of a ticket</span><span class="md">What is a £2 lottery ticket actually worth? The answer will depress you.</span></div>
+<div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">"Lucky numbers" & systems</span><span class="md">Every combination is equally likely. Yes, even 1-2-3-4-5-6.</span></div>
+<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Syndicates & rollovers</span><span class="md">Syndicates, rollovers and Must Be Won rolldowns: can a draw ever be +EV?</span></div>
+<div class="mc locked" data-module="5" onclick="loadMod(4)"><span class="mc-n" aria-hidden="true">5</span><span class="mn">What £2/week actually costs you</span><span class="md">The opportunity cost over a lifetime. The number that changes minds.</span></div>
+<div class="mc locked" data-module="6" onclick="loadMod(5)"><span class="mc-n" aria-hidden="true">6</span><span class="mn">Powerball UK & the 30-year jackpot</span><span class="md">1 in 292 million odds, a 58.8% edge, and what a jackpot paid over 30 years is really worth.</span></div>
 </div>
 <div class="fs-text">
 
@@ -163,7 +163,7 @@ function loadMod(i){if(window.mwAuth&&!mwAuth.canOpen('lottery',i+1))return;show
 
 function modCombo(c){c.innerHTML=`
 <div class="tut">
-<h3>The Combinatorics: 6 from 59, Twice</h3>
+<h3>The combinatorics: 6 from 59, twice</h3>
 <p>UK Lotto asks you to pick 6 numbers from 59. Order doesn't matter. Since 7 June 2026, every £2 line is checked against <strong>two separate draws</strong> (Round 1 and Round 2), each using its own set of 59 balls. Start with one round.</p>
 
 <div class="mb"><strong>The formula — "n choose k":</strong>
@@ -178,7 +178,7 @@ C(59,6) = (59 × 58 × 57 × 56 × 55 × 54) / (6 × 5 × 4 × 3 × 2 × 1)
 
 <div class="pt">In one round there are 45,057,474 possible lines. Yours is one of them. P(jackpot in a round) = 1/45,057,474.</div>
 
-<h3>Two Rounds: Twice the Chance, Not Twice the Value</h3>
+<h3>Two rounds: twice the chance, not twice the value</h3>
 <div class="mb">P(jackpot in at least one round) = 1 − (1 − p)²
 where p = 1/45,057,474
 
@@ -188,7 +188,7 @@ where p = 1/45,057,474
 
 <div class="pln">In plain English: two draws means two chances, so the jackpot odds per line halve, to about 1 in 22.5 million. Play one line every week and you'd expect to wait around 433,000 years for a jackpot. Modern humans have existed for roughly 300,000.</div>
 
-<h3>Every Prize Tier (per round)</h3>
+<h3>Every prize tier (per round)</h3>
 <div class="mb"><strong>Lotto prizes from 7 June 2026, same in each round:</strong>
 
 Match 6: 1 in 45,057,474 → <span class="hl">Jackpot</span> (shared equally by all Match 6 lines in both rounds)
@@ -208,7 +208,7 @@ Any prize, either round (per £2 line): <span class="hl">1 in 4.9</span></div>
 
 function modEV(c){c.innerHTML=`
 <div class="tut">
-<h3>Expected Value of a £2 Line</h3>
+<h3>Expected value of a £2 line</h3>
 <p>Expected value (EV) is what a line returns on average, if you could play it millions of times. Because each line plays two rounds, its EV is simply twice the EV of one round — expectations add, whatever happens in the other round.</p>
 
 <div class="mb"><strong>Fixed prizes: EV = Σ (probability × prize), per round:</strong>
@@ -222,7 +222,7 @@ Match 2: (1/10.3) × £1 = <span class="pos">£0.0975</span>
 Per round: <span class="pos">£0.3645</span>
 Per £2 line (two rounds): <span class="pos">£0.7290</span></div>
 
-<h3>The Jackpot: Use the Allocation, Not the Headline</h3>
+<h3>The jackpot: use the allocation, not the headline</h3>
 <p>The jackpot changes every draw, so its EV changes too. But the rules fix how much of every ticket goes into it: <strong>8.88% of sales</strong>. Over time, every penny of that is paid out — to a jackpot winner, or rolled down to smaller prizes.</p>
 
 <div class="mb">Jackpot allocation per line: 8.88% × £2 = <span class="pos">£0.1776</span>
@@ -235,7 +235,7 @@ Cost: <span class="neg">£2.00</span>
 
 <div class="pln">In plain English: every £2 line is worth about 91p. On average you lose £1.09 every time you play. No casino game in this Academy comes close to that edge — roulette's is 2.7%.</div>
 
-<h3>"Two Chances, Same Price" — Better Value?</h3>
+<h3>"Two chances, same price" — better value?</h3>
 <div class="mb">Old format (one round, until June 2026):
 Fixed prizes £0.7164 + jackpot fund (9.79%) £0.1958 = <strong>£0.9122</strong>
 
@@ -246,14 +246,14 @@ Change: <span class="neg">−0.56p per line</span></div>
 
 <div class="pt">Twice the chances, for the same £2 — and very slightly less value. The second round was paid for by cutting Match 3 from £30 to £10, Match 4 from £140 to £50 and Match 5 from £1,750 to £1,000, and by a smaller jackpot allocation. More frequent wins feel better. The maths says you're buying the same thing, marginally worse.</div>
 
-<h3>A Single Draw</h3>
+<h3>A single draw</h3>
 <div class="mb">EV(this draw) ≈ £0.729 + J × 2/45,057,474
 (J = advertised jackpot, before any sharing)
 
 Starting jackpot £2m: £0.729 + £0.089 = <span class="neg">£0.818</span>
 £10m rollover: £0.729 + £0.444 = <span class="neg">£1.173</span></div>
 
-<h3>Where Your Pound Goes</h3>
+<h3>Where your pound goes</h3>
 <div class="mb"><strong>All National Lottery sales, April 2024 – March 2025 (Gambling Commission):</strong>
 
 Prizes: 55p
@@ -271,7 +271,7 @@ That 55p covers <em>every</em> game, including scratchcards, which pay out more.
 
 function modLucky(c){c.innerHTML=`
 <div class="tut">
-<h3>"Lucky Numbers" Don't Exist</h3>
+<h3>"Lucky numbers" don't exist</h3>
 <p>In each round, every combination of 6 numbers from 59 has exactly the same probability: 1 in 45,057,474. No exceptions. The second round doesn't change that — it's a second, independent draw from a second set of 59 balls.</p>
 
 <div class="pt">1-2-3-4-5-6 is exactly as likely as 7-14-23-31-42-58, in Round 1 and in Round 2. The machines don't know which numbers you picked, or what happened in the other round.</div>
@@ -318,7 +318,7 @@ Syndicate: J × (10/22.5m) × 1/10 = J × (1/22.5m)
 
 <div class="pln">In plain English: a syndicate makes it more likely that you win something and less likely that it's much. It reduces variance — not the 55% loss. Ten people paying £2 for 91p each is still ten people losing £1.09.</div>
 
-<h3>Rollovers: Can a Big Jackpot Make a Line +EV?</h3>
+<h3>Rollovers: can a big jackpot make a line +EV?</h3>
 <div class="mb">A line is worth £0.729 + J × 2/45,057,474 (Module 2).
 Set that equal to £2:
 
@@ -328,7 +328,7 @@ J = (£2 − £0.729) × 45,057,474 / 2
 
 <div class="pt">In theory, a jackpot above about £28.6m makes a line worth more than £2. In practice, big jackpots sell far more tickets, which makes a shared jackpot more likely and shrinks each winner's slice. And under the current rules the jackpot can only roll over five times in a row, so it rarely gets that far.</div>
 
-<h3>Must Be Won Draws: the Rolldown</h3>
+<h3>Must Be Won draws: the rolldown</h3>
 <p>When the jackpot has rolled over five times, that draw is a <strong>Must Be Won</strong> draw. If nobody matches 6 in either round, the jackpot "rolls down": every Match 2 winner gets £5 instead of £1, and everything left is shared between the Match 3 winners.</p>
 
 <div class="mb"><strong>EV of a line in a rolldown (no jackpot winner):</strong>
@@ -347,7 +347,7 @@ and £31 (21 Nov 2026) → <span class="neg">£1.95</span> per line</div>
 
 function modCost(c){c.innerHTML=`
 <div class="tut">
-<h3>What £2/Week Actually Costs You</h3>
+<h3>What £2/week actually costs you</h3>
 <p>Most players think of £2 as trivial. Over an adult lifetime — say from 18 to 68 — it isn't.</p>
 
 <div class="mb"><strong>One £2 line a week for 50 years:</strong>
@@ -381,7 +381,7 @@ If you're spending more than you can afford: support is listed at the bottom of 
 
 function modPowerball(c){c.innerHTML=`
 <div class="tut">
-<h3>Powerball UK: the Biggest Jackpot, the Worst Odds</h3>
+<h3>Powerball UK: the biggest jackpot, the worst odds</h3>
 <p>Since July 2026 the National Lottery has sold Powerball, the American game. A UK line costs <strong>£4</strong>: pick 5 numbers from 69, plus one Powerball from 26. The jackpot is pooled with the US game.</p>
 
 <div class="mb"><strong>Two drums, multiplied:</strong>
@@ -415,7 +415,7 @@ Powerball: <span class="neg">1 in 1.17 billion</span> — 26 times worse</div>
 
 <div class="pln">In plain English: Powerball takes a bigger slice than Lotto and gives you a far smaller chance of the top prize for every pound. The jackpots are bigger because tens of millions of Americans are paying into the same pot — not because the game is better for you.</div>
 
-<h3>The 30-Year Jackpot: What Is It Really Worth?</h3>
+<h3>The 30-year jackpot: what is it really worth?</h3>
 <p>Unlike Lotto, a UK Powerball jackpot isn't paid as a lump sum. The first year's payment comes from the operator; the other 29 come from an annuity whose payments rise by a set percentage each year. The advertised jackpot is the total of those 30 payments. But money paid in 2050 is not worth money paid today.</p>
 
 <div class="mb"><strong>Present value — what future payments are worth now:</strong>

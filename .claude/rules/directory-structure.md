@@ -5,6 +5,7 @@ Where things are in the repo. What the site contains and why: PROJECT.md §Catal
 ```
 index.html                          # Landing page; course cards generated from assets/pricing.js
 CNAME                               # Custom domain for GitHub Pages
+404.html                            # Page not found (Four Signs, noindex); GitHub Pages serves it for any missing address
 _config.yml                         # GitHub Pages (Jekyll) settings: excludes *.md, docs/, scripts/ and cloudflare-worker/, so only the site is published
 robots.txt
 sitemap.xml
@@ -147,6 +148,7 @@ scripts/
   test-maths-boxes.js               # Maths boxes use the shared rule and the one source convention
   test-course-screens.js            # On every course page the screens are siblings and <div> tags balance
   test-lessons.js                   # Every lesson page matches its content file and the lesson standard
+  test-headings.js                  # No heading or module tile name is typed in capitals
   test-poker-engine.js              # /assets/poker-engine.js against independent counts, a separate evaluator, a simulation and the lessons' own figures
   test-publish-scope.js             # _config.yml excludes every internal file and nothing the site loads or the sitemap lists
 ```

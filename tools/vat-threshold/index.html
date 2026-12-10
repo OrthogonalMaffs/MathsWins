@@ -353,7 +353,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <h3>De-registration</h3>
   <p>If your turnover drops below &pound;88,000, you can apply to de-register. Note this is &pound;2,000 below the registration threshold &mdash; a buffer to prevent businesses repeatedly registering and de-registering.</p>
 
-  <h3>What VAT Actually Costs You</h3>
+  <h3>What VAT actually costs you</h3>
   <p>VAT at 20% does not mean your costs increase by 20%. You reclaim VAT on your business expenses (inputs), so you only pay the difference between VAT collected and VAT reclaimed. If your expenses are 30% of turnover, the effective cost is closer to 14%.</p>
   <div class="formula">Effective VAT cost = 20% &times; (1 &minus; expense ratio)</div>
 
@@ -500,7 +500,7 @@ function calculate() {
   // Key numbers
   const headroomClass = total >= VAT_THRESHOLD ? 'red' : (total >= AMBER_ZONE ? 'amber' : 'green');
   document.getElementById('keyNumbers').innerHTML =
-    '<h3>KEY NUMBERS</h3>' +
+    '<h3>Key numbers</h3>' +
     '<div class="kn-row"><span class="kn-label">Rolling 12-month turnover</span><span class="kn-val ' + headroomClass + '">' + fmt(total) + '</span></div>' +
     '<div class="kn-row"><span class="kn-label">VAT threshold</span><span class="kn-val">' + fmt(VAT_THRESHOLD) + '</span></div>' +
     '<div class="kn-row"><span class="kn-label">Headroom</span><span class="kn-val ' + headroomClass + '">' + (headroom >= 0 ? fmt(headroom) : '-' + fmt(Math.abs(headroom))) + '</span></div>' +
@@ -645,13 +645,13 @@ function recalcFlatRate() {
   container.innerHTML =
     '<div class="fr-compare">' +
       '<div class="fr-card standard">' +
-        '<h4>STANDARD VAT</h4>' +
+        '<h4>Standard VAT</h4>' +
         '<div class="fr-row"><span>VAT on sales</span><span class="val">' + fmt(Math.round(vatOnSales)) + '</span></div>' +
         '<div class="fr-row"><span>VAT reclaimed</span><span class="val">-' + fmt(Math.round(vatOnExpenses)) + '</span></div>' +
         '<div class="fr-row"><span><strong>You pay HMRC</strong></span><span class="val"><strong>' + fmt(Math.round(standardOwed)) + '</strong></span></div>' +
       '</div>' +
       '<div class="fr-card flat">' +
-        '<h4>FLAT RATE (' + flatPct + '%)</h4>' +
+        '<h4>Flat rate (' + flatPct + '%)</h4>' +
         '<div class="fr-row"><span>Gross turnover (inc. VAT)</span><span class="val">' + fmt(Math.round(grossTurnover)) + '</span></div>' +
         '<div class="fr-row"><span>Flat rate applied</span><span class="val">' + flatPct + '%</span></div>' +
         '<div class="fr-row"><span><strong>You pay HMRC</strong></span><span class="val"><strong>' + fmt(Math.round(flatOwed)) + '</strong></span></div>' +
