@@ -141,6 +141,11 @@ body.fs-page .tut{background:var(--fs-white);border:2px solid var(--fs-ink);padd
 .fs-game{--ink:var(--fs-white);--navy:var(--fs-paper);--navy-mid:var(--fs-white);--navy-light:#f1ecd6;--body:var(--fs-ink);--gold-warm:var(--fs-ink);--gold-dim:#b9a8ff;--teal:var(--fs-good);--teal-bright:var(--fs-good);--teal-dim:#e8f8b4;--success:var(--fs-good);--warn:#8f3a00;--border-dim:#b9b4a0}
 .fs-game main{display:flex;flex-direction:column;align-items:center}
 .fs-game .fs-head{align-self:stretch}
+/* A game is played, not read: a short header keeps the board on the first screen */
+.fs-game .fs-head{padding:clamp(18px,2.6vw,32px) var(--fs-edge)}
+.fs-game .fs-head h1{font-size:clamp(1.8rem,4vw,3.2rem);margin-bottom:.2em}
+.fs-game .fs-head p{font-size:clamp(.98rem,1.3vw,1.1rem)}
+.fs-game .fs-head[data-sign]::after{font-size:clamp(6rem,12vw,11rem)}
 .fs-game .page,.fs-game .game-container{margin:0 auto;padding-top:clamp(20px,3vw,40px)}
 .fs-game .btn,.fs-game button.btn{font:800 .9rem/1.2 var(--fs-display);padding:14px 20px;border:2px solid var(--fs-ink);background:var(--fs-ink);color:var(--fs-paper);cursor:pointer;min-height:48px}
 .fs-game .btn:hover{background:var(--fs-violet);border-color:var(--fs-violet);color:#fff}
