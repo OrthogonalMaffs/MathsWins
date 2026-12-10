@@ -246,7 +246,7 @@ function calculate(){
     ${p30>50?`<div class="warn-box">This position has a ${p30.toFixed(0)}% probability of liquidation within 30 days. That means more likely than not, you will lose your entire ${fmt(margin)} margin. At ${lev}× leverage with ${vol}% daily volatility, the mathematics does not favour survival.</div>`:''}
 
     <div class="panel" style="margin-top:1rem;">
-      <div class="panel-title">POSITION DETAILS</div>
+      <div class="panel-title">Position details</div>
       <div class="result-row"><span>Position size</span><span class="rv rv-bright">${fmt(position)}</span></div>
       <div class="result-row"><span>Margin</span><span class="rv rv-bright">${fmt(margin)}</span></div>
       <div class="result-row"><span>Entry price</span><span class="rv rv-bright">${fmt(entry)}</span></div>

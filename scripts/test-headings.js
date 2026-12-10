@@ -43,9 +43,11 @@ partials.listPages().forEach(function (file) {
 // Self-checks: capitals are caught; abbreviations, names and code are not.
 assert.equal(problems('<h2>WHAT YOU NOW KNOW</h2>').length, 1, 'a heading in capitals is caught');
 assert.equal(problems('<div class="mn">PAYOFF DIAGRAM BUILDER</div>').length, 1, 'a tile name in capitals is caught');
-assert.equal(problems('<h3>Case study 5: LEAPS as share replacement</h3>').length, 0, 'an allowed abbreviation is not');
-assert.equal(problems('<h3>IV rank and IV percentile</h3>').length, 0, 'short abbreviations are not');
-assert.equal(problems('<h2>You\'ll clear this in ${CLEARED_YEAR} years</h2>').length, 0, 'code inside a heading is not');
+// Each of these would fail without the rule it tests: two long capitalised words.
+assert.equal(problems('<h3>LEAPS and BTTS explained</h3>').length, 0, 'allowed abbreviations are not counted');
+assert.equal(problems('<h3>LEAPZ and BTTX explained</h3>').length, 1, '...and the same heading with unlisted words is caught');
+assert.equal(problems('<h2>${MAXIMUM + HANDS} hands</h2>').length, 0, 'code inside a heading is not counted');
+assert.equal(problems('<h2>MAXIMUM + HANDS hands</h2>').length, 1, '...and the same words outside code are caught');
 
 if (failures) { console.error(failures + ' heading(s) in capitals.'); process.exit(1); }
 console.log('test-headings: ' + checked + ' pages, no heading typed in capitals');
