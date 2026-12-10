@@ -419,7 +419,7 @@
     bar.id = 'mw-auth-bar';
     var path = window.location.pathname;
     bar.innerHTML =
-      '<a href="/" class="mw-auth-brand"><img src="/assets/mathswins-wordmark.svg" alt="MathsWins" width="136" height="24"></a>' +
+      '<a href="/" class="mw-auth-brand"><img src="/assets/mathswins-wordmark.svg" alt="MathsWins" width="133" height="24"></a>' +
       '<nav aria-label="Main navigation">' +
         NAV.map(function (n) {
           return '<a href="' + n.href + '"' + (n.match.test(path) ? ' aria-current="true"' : '') + '>' +
