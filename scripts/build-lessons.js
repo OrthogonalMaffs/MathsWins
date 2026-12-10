@@ -219,7 +219,8 @@ var ASSUMPTIONS = {
   sameShare: 'You bet the same share of the pot on each street.',
   separately: 'Each opponent decides separately.',
   chipChance: 'Each player\'s chance of finishing first is their share of the chips.',
-  eachCalled: 'Every bet is called.'
+  eachCalled: 'Every bet is called.',
+  icmPrize: 'Prize money is worked out with ICM.'
 };
 var ASSUMPTION_ORDER = Object.keys(ASSUMPTIONS);
 

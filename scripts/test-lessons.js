@@ -928,12 +928,6 @@ var EMPTY_ASSUMES = {
   'poker/06': {
     'practice question 6': 'asks which kind of hand has reverse implied odds; the explanation quotes an equity but the answer is a definition'
   },
-  'poker/10': {
-    'practice question 4': ALL_IN + ', in prize money under the lesson\'s ICM',
-    'practice question 5': ALL_IN + ', in prize money under the lesson\'s ICM',
-    'practice question 6': ALL_IN + ', with one prize',
-    'Your turn Q3': ALL_IN + ', with one prize'
-  },
   'poker/11': {
     'practice question 15': 'the opening problem it refers to states the last card and the hands the bettor can hold'
   },

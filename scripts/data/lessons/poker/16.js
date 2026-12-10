@@ -242,7 +242,7 @@ module.exports = {
             },
             {
               q: 'So what do you bet on each of the two streets?',
-              assumes: ['sameShare'],
+              assumes: ['sameShare', 'eachCalled'],
               verdict: '{{qB1}}, then {{qB2}}.',
               a: 'Growing {{qTimes}} times in two streets means doubling twice: half the pot each time. {{qB1}} into {{qPot|gbp}}, then {{qB2}} into {{qPot2}}.',
               think: '"Two times two is four, and half pot doubles."'
