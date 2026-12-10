@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UK Take Home Pay Calculator 2025/26 — Salary After Tax | MathsWins</title>
+<title>UK Take Home Pay Calculator 2026/27 — Salary After Tax | MathsWins</title>
 <meta name="description" content="Calculate your take-home pay after income tax, National Insurance, pension and student loan. See your monthly, weekly and daily pay — plus how pension contributions could reduce your tax bill.">
-<meta property="og:title" content="UK Take Home Pay Calculator 2025/26 — Salary After Tax | MathsWins">
+<meta property="og:title" content="UK Take Home Pay Calculator 2026/27 — Salary After Tax | MathsWins">
 <meta property="og:description" content="Calculate your take-home pay after income tax, National Insurance, pension and student loan. See how pension contributions could reduce your tax bill.">
 <meta property="og:url" content="https://mathswins.co.uk/tools/take-home-pay/">
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MathsWins">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="UK Take Home Pay Calculator 2025/26 — Salary After Tax | MathsWins">
+<meta name="twitter:title" content="UK Take Home Pay Calculator 2026/27 — Salary After Tax | MathsWins">
 <meta name="twitter:description" content="Calculate your take-home pay after income tax, National Insurance, pension and student loan.">
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 <link rel="canonical" href="https://mathswins.co.uk/tools/take-home-pay/">
@@ -27,7 +27,7 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "UK Take Home Pay Calculator 2025/26",
+  "name": "UK Take Home Pay Calculator 2026/27",
   "url": "https://mathswins.co.uk/tools/take-home-pay/",
   "description": "Calculate your take-home pay after income tax, National Insurance, pension and student loan. See your monthly, weekly and daily pay — plus how pension contributions could reduce your tax bill.",
   "applicationCategory": "FinanceApplication",
@@ -278,7 +278,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <div class="fg">
       <label>Tax code</label>
       <input type="text" id="taxCode" value="1257L" style="">
-      <div class="hint">Found on your payslip. 1257L is the standard 2025/26 code</div>
+      <div class="hint">Found on your payslip. 1257L is the standard 2026/27 code</div>
     </div>
   </div>
   <div class="input-grid" style="margin-bottom:1rem">
@@ -393,7 +393,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <h2>Frequently asked questions</h2>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">How is take-home pay calculated?</div>
-    <div class="faq-a"><p>Your employer deducts income tax, National Insurance, pension contributions, and student loan repayments from your gross salary. What's left is your take-home (net) pay. This calculator uses 2025/26 HMRC rates and thresholds.</p></div>
+    <div class="faq-a"><p>Your employer deducts income tax, National Insurance, pension contributions, and student loan repayments from your gross salary. What's left is your take-home (net) pay. This calculator uses 2026/27 HMRC rates and thresholds.</p></div>
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">What tax code should I use?</div>
@@ -426,23 +426,11 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </div>
 
 <script>
-/* ========== UK 2025/26 Tax Constants ========== */
-const PERSONAL_ALLOWANCE = 12570;
-const BASIC_RATE_LIMIT = 50270;
-const HIGHER_RATE_LIMIT = 125140;
-const PA_TAPER_START = 100000;
-const NI_LOWER = 12570;
-const NI_UPPER = 50270;
-
-/* Scottish 2025/26 bands (income above PA) */
-const SCOTTISH_BANDS = [
-  { from: 12571, to: 14876, rate: 0.19, name: 'Starter' },
-  { from: 14877, to: 26561, rate: 0.20, name: 'Basic' },
-  { from: 26562, to: 43662, rate: 0.21, name: 'Intermediate' },
-  { from: 43663, to: 75000, rate: 0.42, name: 'Higher' },
-  { from: 75001, to: 125140, rate: 0.45, name: 'Advanced' },
-  { from: 125141, to: Infinity, rate: 0.48, name: 'Top' }
-];
+/* ========== Tax figures and sums: /assets/tax-rates.js ========== */
+const PERSONAL_ALLOWANCE = MW_TAX.incomeTax.personalAllowance;
+const PA_TAPER_START = MW_TAX.incomeTax.taperFrom;
+const BASIC_RATE_LIMIT = MW_TAX.incomeTax.personalAllowance + MW_TAX.incomeTax.basicBand; // with the standard allowance
+const HIGHER_RATE_LIMIT = MW_TAX.incomeTax.additionalFrom;
 
 /* Student loan thresholds */
 const SL_PLANS = {
@@ -488,67 +476,16 @@ function parseAllowanceFromCode(code) {
 }
 
 /* ========== Income Tax ========== */
+// The allowance from the tax code tapers above the taper threshold; the tax on what is
+// left is the shared sum, with the band widths fixed whatever the allowance.
 function calculateTax(taxableIncome, personalAllowance, isScotland) {
-  if (isScotland) return calculateScottishTax(taxableIncome, personalAllowance);
-
-  let pa = personalAllowance;
-  // PA taper
-  if (taxableIncome > PA_TAPER_START) {
-    pa = Math.max(0, pa - Math.floor((taxableIncome - PA_TAPER_START) / 2));
-  }
-
-  const income = Math.max(0, taxableIncome - pa);
-  let tax = 0;
-  const basicBand = BASIC_RATE_LIMIT - PERSONAL_ALLOWANCE; // 37700
-  const higherBand = HIGHER_RATE_LIMIT - BASIC_RATE_LIMIT;  // 74870
-
-  // But we need to recalculate bands relative to actual PA
-  const basicLimit = Math.max(0, BASIC_RATE_LIMIT - pa);
-  const higherLimit = Math.max(0, HIGHER_RATE_LIMIT - pa);
-
-  if (income <= basicLimit) {
-    tax = income * 0.20;
-  } else if (income <= higherLimit) {
-    tax = basicLimit * 0.20 + (income - basicLimit) * 0.40;
-  } else {
-    tax = basicLimit * 0.20 + (higherLimit - basicLimit) * 0.40 + (income - higherLimit) * 0.45;
-  }
-
-  return { tax: Math.max(0, tax), effectivePA: pa };
-}
-
-function calculateScottishTax(taxableIncome, personalAllowance) {
-  let pa = personalAllowance;
-  if (taxableIncome > PA_TAPER_START) {
-    pa = Math.max(0, pa - Math.floor((taxableIncome - PA_TAPER_START) / 2));
-  }
-
-  let remaining = Math.max(0, taxableIncome - pa);
-  let tax = 0;
-
-  for (const band of SCOTTISH_BANDS) {
-    const bandStart = Math.max(0, band.from - pa);
-    const bandEnd = band.to === Infinity ? Infinity : Math.max(0, band.to - pa);
-    const bandWidth = bandEnd === Infinity ? remaining : bandEnd - bandStart;
-
-    if (remaining <= 0) break;
-    const taxableInBand = Math.min(remaining, bandWidth);
-    tax += taxableInBand * band.rate;
-    remaining -= taxableInBand;
-  }
-
-  return { tax: Math.max(0, tax), effectivePA: pa };
+  const pa = personalAllowance > 0 ? MW_TAX.personalAllowance(taxableIncome, personalAllowance) : personalAllowance;
+  return { tax: MW_TAX.incomeTaxOn(taxableIncome - pa, isScotland), effectivePA: pa };
 }
 
 /* ========== National Insurance ========== */
 function calculateNI(niableIncome) {
-  let ni = 0;
-  if (niableIncome > NI_UPPER) {
-    ni = (NI_UPPER - NI_LOWER) * 0.08 + (niableIncome - NI_UPPER) * 0.02;
-  } else if (niableIncome > NI_LOWER) {
-    ni = (niableIncome - NI_LOWER) * 0.08;
-  }
-  return Math.max(0, ni);
+  return MW_TAX.employeeNIOn(niableIncome);
 }
 
 /* ========== Student Loan ========== */

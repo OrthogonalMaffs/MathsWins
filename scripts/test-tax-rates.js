@@ -60,8 +60,18 @@ var RETIRED = [
   // NI lower earnings limit 2024/25 and 2025/26
   '6,396', '6,500',
   // Class 2 NI, not payable since April 2024
-  '3.45/week', 'CLASS2_WEEKLY', 'CLASS2_ANNUAL'
+  '3.45/week', 'CLASS2_WEEKLY', 'CLASS2_ANNUAL',
+  // Scottish income tax bands, 2023/24 to 2025/26, as income and as taxable income
+  '14,876', '14876', '26,561', '26561', '15,397', '15397', '27,491', '27491',
+  '2306', '13991', '2827', '11962', '17025', '30537', '62649',
+  // Approved mileage rate for cars before April 2026
+  '45p/mile', 'miles &times; 45p', 'u00D7 45p', 'First 10,000 at 45p'
 ];
+
+// Pages that use tax figures, and so must load the table.
+var MUST_LOAD = ['tools/child-benefit', 'tools/dividend-vs-salary', 'tools/invoice-tax-reserve', 'tools/ir35-calculator',
+  'tools/mileage-expenses', 'tools/rent-vs-buy', 'tools/salary-sacrifice', 'tools/self-employment-tax', 'tools/side-hustle-tax',
+  'tools/stamp-duty', 'tools/student-loan', 'tools/take-home-pay', 'tools/vat-threshold', 'everyday/tax'].map(function (d) { return d + '/index.html'; });
 
 // Current figures that a script must read from MW_TAX, never type.
 function literals(t) {
@@ -77,6 +87,11 @@ function literals(t) {
   out.push(new RegExp('EMPLOYER_NI_THRESHOLD\\s*=\\s*[0-9]'));
   out.push(new RegExp('DIVIDEND_ALLOWANCE\\s*=\\s*[0-9]'));
   out.push(new RegExp('_WEEKLY\\s*=\\s*' + String(t.childBenefit.eldest).replace('.', '\\.')));
+  // Thresholds and band limits, and mileage rates, typed into a sum
+  out.push(new RegExp('\\b(' + [t.incomeTax.personalAllowance, t.incomeTax.personalAllowance + t.incomeTax.basicBand,
+    t.incomeTax.additionalFrom, t.incomeTax.basicBand].join('|') + ')\\b'));
+  out.push(/miles\s*\*\s*0\.\d+/);
+  out.push(/\bfrom:\s*\d+,\s*to:\s*\d+,\s*rate:\s*0\.(19|21|42|48)\b/);
   return out;
 }
 
@@ -96,6 +111,7 @@ function problems(file, html, t) {
   var use = html.search(/\bMW_TAX\b/);
   var usesTable = use !== -1 || /\sdata-tax="/.test(html);
   if (usesTable && tag === -1) out.push('uses MW_TAX or data-tax but does not load /assets/tax-rates.js');
+  if (MUST_LOAD.indexOf(file) !== -1 && tag === -1) out.push('uses tax figures but does not load /assets/tax-rates.js');
   if (use !== -1 && tag !== -1 && use < tag) out.push('uses MW_TAX before loading /assets/tax-rates.js');
   RETIRED.forEach(function (v) {
     var i = html.indexOf(v);
@@ -129,7 +145,7 @@ assert.strictEqual(T.show('dividend.ordinary'), (T.dividend.ordinary * 100).toFi
 assert.strictEqual(T.show('childBenefit.other'), '£' + T.childBenefit.other.toFixed(2), 'pence keep two places');
 
 // The shared dividend calculation, against sums worked by hand at this year's figures.
-function near(a, b, what) { assert.ok(Math.abs(a - b) < 0.005, what + ': got ' + a + ', want ' + b); }
+function near(a, b, what, tol) { assert.ok(Math.abs(a - b) < (tol || 0.005), what + ': got ' + a + ', want ' + b); }
 var D = T.dividend, B = T.incomeTax;
 near(T.dividendTax(20000, 0, 0), (20000 - D.allowance) * D.ordinary, 'dividends inside the basic band');
 near(T.dividendTax(50000, 0, 0), (B.basicBand - D.allowance) * D.ordinary + (50000 - B.basicBand) * D.upper,
@@ -139,6 +155,25 @@ near(T.dividendTax(10000, 35000, 0), (B.basicBand - 35000 - D.allowance) * D.ord
   'dividends on top of other income start where it ends');
 near(T.dividendTax(10000, B.additionalFrom + 5000, 0), (10000 - D.allowance) * D.additional, 'above the additional-rate threshold');
 near(T.dividendTax(300, 0, 0), 0, 'dividends within the allowance pay nothing');
+
+// The shared sums, against official worked examples and hand-worked figures.
+near(T.propertyTaxOn('scotland', 197000, { additional: true }), 16800, 'Revenue Scotland LBTT example with ADS (LBTT4010)');
+near(T.propertyTaxOn('scotland', 1200000, {}), 102350, 'Revenue Scotland LBTT example, main residence (LBTT4010)');
+near(T.corporationTaxOn(75000), 75000 * T.corporationTax.mainRate - (T.corporationTax.upperLimit - 75000) * T.corporationTax.fraction, 'corporation tax with marginal relief');
+near(T.corporationTaxOn(T.corporationTax.lowerLimit), T.corporationTax.lowerLimit * T.corporationTax.smallRate, 'marginal relief meets the small profits rate at the lower limit');
+near(T.corporationTaxOn(T.corporationTax.upperLimit - 1) / (T.corporationTax.upperLimit - 1), T.corporationTax.mainRate, 'and the main rate at the upper limit', 1e-4);
+near(T.incomeTaxOn(150000, false), B.basicBand * T.incomeTax.basic + (B.additionalFrom - B.basicBand) * T.incomeTax.higher + (150000 - B.additionalFrom) * T.incomeTax.additional,
+  'the additional rate starts at the threshold in taxable income');
+near(T.personalAllowance(B.taperFrom + 10001), B.personalAllowance - 5000, 'the allowance tapers 1 for every whole 2');
+near(T.personalAllowance(B.additionalFrom), 0, 'the allowance is gone at the additional-rate threshold');
+var S = T.scottishIncomeTax.bands;
+near(T.incomeTaxOn(S[1].to, true), S[0].to * S[0].rate + (S[1].to - S[0].to) * S[1].rate, 'Scottish starter and basic bands');
+assert.strictEqual(S[S.length - 2].to, B.additionalFrom, 'the Scottish top rate starts where the UK additional rate does');
+near(T.employeeNIOn(T.employeeNI.upperEarningsLimit + 1000), (T.employeeNI.upperEarningsLimit - T.employeeNI.primaryThreshold) * T.employeeNI.main + 1000 * T.employeeNI.upper, 'employee NI');
+near(T.class4NI(T.class4.lowerProfitsLimit), 0, 'no Class 4 at the lower profits limit');
+near(T.propertyTaxOn('wales', 300000, { additional: true }), 180000 * 0.05 + 70000 * 0.085 + 50000 * 0.10, 'Welsh higher rates are their own bands');
+near(T.propertyTaxOn('england', 400000, { firstTime: true }), 100000 * 0.05, 'first-time buyer relief in England');
+near(T.propertyTaxOn('england', 500001, { firstTime: true }), T.propertyTaxOn('england', 500001, {}), 'no relief over the first-time buyer cap');
 
 // 2–5. Every page.
 var failures = 0, files = pages(), using = 0;

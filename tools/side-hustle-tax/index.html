@@ -383,20 +383,15 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </div>
 
 <script>
-/* ===== UK 2025/26 Tax Constants ===== */
-const TAX_YEAR = '2025/26';
-const PERSONAL_ALLOWANCE = 12570;
-const BASIC_RATE_LIMIT = 50270;
-const HIGHER_RATE_LIMIT = 125140;
-const PA_TAPER_START = 100000;
-const BASIC_BAND = BASIC_RATE_LIMIT - PERSONAL_ALLOWANCE; // 37700
-const HIGHER_BAND = HIGHER_RATE_LIMIT - BASIC_RATE_LIMIT;  // 74870
-
-// NI thresholds for self-employment
-const NI_LOWER_PROFITS = 12570;
-const NI_UPPER_PROFITS = 50270;
-const CLASS4_MAIN_RATE = 0.06;
-const CLASS4_UPPER_RATE = 0.02;
+/* ===== Tax year: /assets/tax-rates.js ===== */
+const TAX_YEAR = MW_TAX.year;
+// Tax figures and sums: /assets/tax-rates.js
+const PERSONAL_ALLOWANCE = MW_TAX.incomeTax.personalAllowance;
+const NI_LOWER_PROFITS = MW_TAX.class4.lowerProfitsLimit;
+const NI_UPPER_PROFITS = MW_TAX.class4.upperProfitsLimit;
+const PA_TAPER_START = MW_TAX.incomeTax.taperFrom;
+const BASIC_RATE_LIMIT = MW_TAX.incomeTax.personalAllowance + MW_TAX.incomeTax.basicBand; // with the standard allowance
+const HIGHER_RATE_LIMIT = MW_TAX.incomeTax.additionalFrom;
 
 // Student loan thresholds and rates: /assets/tax-rates.js
 const STUDENT_LOANS = {
@@ -408,38 +403,14 @@ const STUDENT_LOANS = {
   postgrad: { threshold: MW_TAX.studentLoan.postgrad.threshold, rate: MW_TAX.studentLoan.postgrad.rate }
 };
 
-/* ===== Income Tax Calculator ===== */
+/* ===== Income Tax: the shared sums ===== */
 function calculateIncomeTax(totalIncome) {
-  let pa = PERSONAL_ALLOWANCE;
-  // PA taper: lose £1 for every £2 over £100k
-  if (totalIncome > PA_TAPER_START) {
-    const reduction = Math.floor((totalIncome - PA_TAPER_START) / 2);
-    pa = Math.max(0, pa - reduction);
-  }
-
-  const taxable = Math.max(0, totalIncome - pa);
-  let tax = 0;
-
-  // Basic rate: 20% on first £37,700 of taxable income
-  const basicBand = Math.min(taxable, BASIC_BAND);
-  tax += basicBand * 0.20;
-
-  // Higher rate: 40% from £37,701 to £125,140 taxable
-  const higherBand = Math.min(Math.max(0, taxable - BASIC_BAND), HIGHER_RATE_LIMIT - BASIC_RATE_LIMIT);
-  tax += higherBand * 0.40;
-
-  // Additional rate: 45% above £125,140
-  const additionalBand = Math.max(0, taxable - (HIGHER_RATE_LIMIT - pa > 0 ? HIGHER_RATE_LIMIT - pa : BASIC_BAND + (HIGHER_RATE_LIMIT - BASIC_RATE_LIMIT)));
-  // Simpler: additional rate on taxable income above the higher band
-  const additionalTaxable = Math.max(0, taxable - BASIC_BAND - (HIGHER_RATE_LIMIT - BASIC_RATE_LIMIT));
-  tax = basicBand * 0.20 + higherBand * 0.40 + additionalTaxable * 0.45;
-
-  return tax;
+  return MW_TAX.incomeTaxOn(totalIncome - MW_TAX.personalAllowance(totalIncome), false);
 }
 
 /* ===== Side Hustle Tax Calculator ===== */
 function calculateSideHustleTax(employmentIncome, sideIncome, expenses, useTrading, studentLoanPlan) {
-  const tradingAllowance = 1000;
+  const tradingAllowance = MW_TAX.tradingAllowance;
   const deduction = useTrading ? Math.min(tradingAllowance, sideIncome) : expenses;
   const taxableProfit = Math.max(0, sideIncome - deduction);
 
@@ -457,14 +428,7 @@ function calculateSideHustleTax(employmentIncome, sideIncome, expenses, useTradi
   const class2 = 0;
 
   // Class 4 NI on self-employment profits only
-  let class4 = 0;
-  if (taxableProfit > NI_LOWER_PROFITS) {
-    const band1 = Math.min(taxableProfit, NI_UPPER_PROFITS) - NI_LOWER_PROFITS;
-    class4 += Math.max(0, band1) * CLASS4_MAIN_RATE;
-    if (taxableProfit > NI_UPPER_PROFITS) {
-      class4 += (taxableProfit - NI_UPPER_PROFITS) * CLASS4_UPPER_RATE;
-    }
-  }
+  const class4 = MW_TAX.class4NI(taxableProfit);
 
   // Student loan: calculated on total income, subtract what employment already covers
   let studentLoanOnSide = 0;
@@ -689,7 +653,7 @@ function calculate() {
   // Analytics event (bands and labels only; see mwTrack)
   mwTrack('calculate_side_hustle_tax', {
     tool: 'side-hustle-tax',
-    employment_income_band: employmentIncome < 12570 ? 'under_pa' : employmentIncome < 50270 ? 'basic' : employmentIncome < 125140 ? 'higher' : 'additional',
+    employment_income_band: employmentIncome < PERSONAL_ALLOWANCE ? 'under_pa' : employmentIncome < BASIC_RATE_LIMIT ? 'basic' : employmentIncome < HIGHER_RATE_LIMIT ? 'higher' : 'additional',
     side_income_band: sideIncome < 1000 ? 'under_trading' : sideIncome < 5000 ? 'small' : sideIncome < 20000 ? 'medium' : 'large',
     used_trading_allowance: mwBand.yesNo(useTrading),
     student_loan: studentLoanPlan

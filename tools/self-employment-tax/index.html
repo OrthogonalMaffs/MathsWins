@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Self-Employment Tax Calculator UK 2025/26 — Sole Trader Tax | MathsWins</title>
-<meta name="description" content="Calculate your self-employment tax for 2025/26. Enter income and expenses — see income tax, National Insurance, payment on account dates, and how much to set aside each month.">
-<meta property="og:title" content="Self-Employment Tax Calculator UK 2025/26 — Sole Trader Tax | MathsWins">
-<meta property="og:description" content="Calculate your self-employment tax for 2025/26. Enter income and expenses — see income tax, National Insurance, payment on account dates, and how much to set aside each month.">
+<title>Self-Employment Tax Calculator UK 2026/27 — Sole Trader Tax | MathsWins</title>
+<meta name="description" content="Calculate your self-employment tax for 2026/27. Enter income and expenses — see income tax, National Insurance, payment on account dates, and how much to set aside each month.">
+<meta property="og:title" content="Self-Employment Tax Calculator UK 2026/27 — Sole Trader Tax | MathsWins">
+<meta property="og:description" content="Calculate your self-employment tax for 2026/27. Enter income and expenses — see income tax, National Insurance, payment on account dates, and how much to set aside each month.">
 <meta property="og:url" content="https://mathswins.co.uk/tools/self-employment-tax/">
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MathsWins">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Self-Employment Tax Calculator UK 2025/26 — Sole Trader Tax | MathsWins">
-<meta name="twitter:description" content="Calculate your self-employment tax for 2025/26. Enter income and expenses — see income tax, National Insurance, payment on account dates, and how much to set aside each month.">
+<meta name="twitter:title" content="Self-Employment Tax Calculator UK 2026/27 — Sole Trader Tax | MathsWins">
+<meta name="twitter:description" content="Calculate your self-employment tax for 2026/27. Enter income and expenses — see income tax, National Insurance, payment on account dates, and how much to set aside each month.">
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 <link rel="canonical" href="https://mathswins.co.uk/tools/self-employment-tax/">
 <!-- gen:fonts -->
@@ -27,9 +27,9 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Self-Employment Tax Calculator UK 2025/26",
+  "name": "Self-Employment Tax Calculator UK 2026/27",
   "url": "https://mathswins.co.uk/tools/self-employment-tax/",
-  "description": "Calculate your self-employment tax for 2025/26. Enter income and expenses — see income tax, National Insurance, payment on account dates, and how much to set aside each month.",
+  "description": "Calculate your self-employment tax for 2026/27. Enter income and expenses — see income tax, National Insurance, payment on account dates, and how much to set aside each month.",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
   "offers": {
@@ -333,7 +333,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       <div class="fg">
         <label>Business miles driven (per year)</label>
         <input type="number" id="milesDriven" value="0" min="0" step="100" oninput="updateSimplifiedCalc()">
-        <div class="hint">First 10,000 at 45p, then 25p per mile</div>
+        <div class="hint">First 10,000 at 55p, then 25p per mile</div>
       </div>
       <div class="fg">
         <label>Mileage allowance</label>
@@ -391,7 +391,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <p>If your total income exceeds &pound;100,000, your personal allowance is reduced by &pound;1 for every &pound;2 above &pound;100,000. This creates an effective 60% marginal rate between &pound;100,000 and &pound;125,140.</p>
 
   <h3>National Insurance</h3>
-  <p>Class 2 NI is no longer payable: since 6 April 2024, if your profits are at or above the small profits threshold you are treated as having paid it, so the year still counts towards your State Pension. Class 4 NI is 6% on profits between &pound;12,570 and &pound;50,270, then 2% above that.</p>
+  <p>Class 2 NI is no longer payable: since 6 April 2024, if your profits are at or above the small profits threshold (<span data-tax="class2.smallProfitsThreshold">&pound;7,105</span> in 2026/27) you are treated as having paid it, so the year still counts towards your State Pension. Class 4 NI is 6% on profits between &pound;12,570 and &pound;50,270, then 2% above that.</p>
   <div class="formula">Class 4: 6% on &pound;12,570 &ndash; &pound;50,270, 2% above &pound;50,270</div>
 
   <h3>Payment on account</h3>
@@ -463,12 +463,7 @@ function toggleSimplified() {
 
 function updateSimplifiedCalc() {
   const miles = parseFloat(document.getElementById('milesDriven').value) || 0;
-  let mileageAllowance = 0;
-  if (miles <= 10000) {
-    mileageAllowance = miles * 0.45;
-  } else {
-    mileageAllowance = 10000 * 0.45 + (miles - 10000) * 0.25;
-  }
+  const mileageAllowance = mileageAllowanceFor(miles);
   document.getElementById('mileageCalc').textContent = '\u00A3' + mileageAllowance.toFixed(2);
 }
 
@@ -485,27 +480,11 @@ function fmtWhole(n) {
   return '\u00A3' + Math.round(n).toLocaleString('en-GB');
 }
 
-/* ── Tax constants 2025/26 ── */
-const PA = 12570;
-const PA_TAPER_START = 100000;
-const BASIC_LIMIT = 50270;
-const HIGHER_LIMIT = 125140;
-const CLASS4_LOWER = 12570;
-const CLASS4_UPPER = 50270;
-const CLASS4_MAIN = 0.06;
-const CLASS4_ADDITIONAL = 0.02;
+/* ── Tax constants: /assets/tax-rates.js ── */
+/* Tax figures and sums: /assets/tax-rates.js */
+const PA = MW_TAX.incomeTax.personalAllowance;
 
-/* Scottish rates 2025/26 */
-const SCOTTISH_BANDS = [
-  { name: 'Starter', from: 0, to: 2306, rate: 0.19 },
-  { name: 'Basic', from: 2306, to: 13991, rate: 0.20 },
-  { name: 'Intermediate', from: 13991, to: 31092, rate: 0.21 },
-  { name: 'Higher', from: 31092, to: 62430, rate: 0.42 },
-  { name: 'Advanced', from: 62430, to: 112570, rate: 0.45 },
-  { name: 'Top', from: 112570, to: Infinity, rate: 0.48 }
-];
-
-/* Student loan thresholds 2025/26 */
+/* Student loan thresholds */
 const STUDENT_LOANS = {
   plan1: { threshold: MW_TAX.studentLoan.plan1.threshold, rate: MW_TAX.studentLoan.plan1.rate },
   plan2: { threshold: MW_TAX.studentLoan.plan2.threshold, rate: MW_TAX.studentLoan.plan2.rate },
@@ -514,36 +493,19 @@ const STUDENT_LOANS = {
   postgrad: { threshold: MW_TAX.studentLoan.postgrad.threshold, rate: MW_TAX.studentLoan.postgrad.rate }
 };
 
-/* ── Calculate income tax (rUK) ── */
+/* ── Income tax on taxable income: the shared sum ── */
 function calcIncomeTaxRUK(taxableIncome) {
-  if (taxableIncome <= 0) return 0;
-  let tax = 0;
-  // Basic rate band: 0 to (BASIC_LIMIT - PA) = 37,700
-  const basicBand = BASIC_LIMIT - PA;
-  if (taxableIncome <= basicBand) {
-    tax = taxableIncome * 0.20;
-  } else if (taxableIncome <= (HIGHER_LIMIT - PA)) {
-    tax = basicBand * 0.20 + (taxableIncome - basicBand) * 0.40;
-  } else {
-    const higherBand = HIGHER_LIMIT - PA;
-    tax = basicBand * 0.20 + (higherBand - basicBand) * 0.40 + (taxableIncome - higherBand) * 0.45;
-  }
-  return tax;
+  return MW_TAX.incomeTaxOn(taxableIncome, false);
 }
 
-/* ── Calculate income tax (Scotland) ── */
 function calcIncomeTaxScotland(taxableIncome) {
-  if (taxableIncome <= 0) return 0;
-  let tax = 0;
-  let remaining = taxableIncome;
-  for (const band of SCOTTISH_BANDS) {
-    const bandWidth = band.to - band.from;
-    if (remaining <= 0) break;
-    const taxableInBand = Math.min(remaining, bandWidth);
-    tax += taxableInBand * band.rate;
-    remaining -= taxableInBand;
-  }
-  return tax;
+  return MW_TAX.incomeTaxOn(taxableIncome, true);
+}
+
+/* ── Simplified mileage: approved rates from /assets/tax-rates.js ── */
+function mileageAllowanceFor(miles) {
+  const m = MW_TAX.mileage;
+  return Math.min(miles, 10000) * m.carFirst10000 + Math.max(0, miles - 10000) * m.carAfter10000;
 }
 
 /* ── Get total expenses ── */
@@ -559,11 +521,7 @@ function getTotalExpenses() {
       simplified += 312;
     }
     const miles = parseFloat(document.getElementById('milesDriven').value) || 0;
-    if (miles <= 10000) {
-      simplified += miles * 0.45;
-    } else {
-      simplified += 10000 * 0.45 + (miles - 10000) * 0.25;
-    }
+    simplified += mileageAllowanceFor(miles);
   }
 
   return itemised + simplified;
@@ -591,10 +549,7 @@ function calculate() {
   const totalIncome = taxableProfit + otherIncome;
 
   // Personal allowance with taper
-  let personalAllowance = PA;
-  if (totalIncome > PA_TAPER_START) {
-    personalAllowance = Math.max(0, PA - Math.floor((totalIncome - PA_TAPER_START) / 2));
-  }
+  const personalAllowance = MW_TAX.personalAllowance(totalIncome);
 
   const taxableIncome = Math.max(0, totalIncome - personalAllowance);
 
@@ -625,14 +580,7 @@ function calculate() {
   const class2 = 0;
 
   // Class 4 NI — only on self-employment profit
-  let class4 = 0;
-  if (taxableProfit > CLASS4_LOWER) {
-    const class4Basic = Math.min(taxableProfit, CLASS4_UPPER) - CLASS4_LOWER;
-    class4 = class4Basic * CLASS4_MAIN;
-    if (taxableProfit > CLASS4_UPPER) {
-      class4 += (taxableProfit - CLASS4_UPPER) * CLASS4_ADDITIONAL;
-    }
-  }
+  const class4 = MW_TAX.class4NI(taxableProfit);
 
   // Student loan — based on total income
   let studentLoan = 0;

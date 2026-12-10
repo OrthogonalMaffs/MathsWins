@@ -253,6 +253,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </head>
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
+<script src="/assets/tax-rates.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
@@ -399,10 +400,10 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <script>
 const MONTHS = ['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
-const VAT_THRESHOLD = 90000;
+const VAT_THRESHOLD = MW_TAX.vat.registration; // /assets/tax-rates.js
 const AMBER_ZONE = 75000;
 const DEREG_THRESHOLD = 88000;
-const VAT_RATE = 0.20;
+const VAT_RATE = MW_TAX.vat.standardRate;
 
 // Build month inputs
 (function buildMonthGrid() {
@@ -466,7 +467,7 @@ function calculate() {
   if (total >= VAT_THRESHOLD) {
     statusBox.classList.add('red');
     statusLabel.textContent = 'Over threshold \u2014 you need to register for VAT';
-    statusDetail.textContent = 'You are ' + fmt(total - VAT_THRESHOLD) + ' over the \u00A390,000 threshold.';
+    statusDetail.textContent = 'You are ' + fmt(total - VAT_THRESHOLD) + ' over the ' + fmt(VAT_THRESHOLD) + ' threshold.';
   } else if (total >= AMBER_ZONE) {
     statusBox.classList.add('amber');
     statusLabel.textContent = 'Approaching \u2014 ' + fmt(headroom) + ' from the threshold';
@@ -474,7 +475,7 @@ function calculate() {
   } else {
     statusBox.classList.add('green');
     statusLabel.textContent = 'Safe \u2014 you\'re ' + fmt(headroom) + ' below the threshold';
-    statusDetail.textContent = 'Your rolling 12-month turnover is comfortably below \u00A390,000.';
+    statusDetail.textContent = 'Your rolling 12-month turnover is comfortably below ' + fmt(VAT_THRESHOLD) + '.';
   }
 
   // Bar chart
@@ -556,7 +557,7 @@ function drawCumulativeSvg(figures) {
 
   // Threshold line
   svgContent += '<line x1="' + pad.left + '" y1="' + threshY + '" x2="' + (w - pad.right) + '" y2="' + threshY + '" stroke="var(--red)" stroke-width="2" stroke-dasharray="6,4"/>';
-  svgContent += '<text x="' + (pad.left + 4) + '" y="' + (threshY - 6) + '" fill="var(--red)" font-size="10" font-family="Space Mono,monospace">\u00A390,000 threshold</text>';
+  svgContent += '<text x="' + (pad.left + 4) + '" y="' + (threshY - 6) + '" fill="var(--red)" font-size="10" font-family="Space Mono,monospace">' + fmt(VAT_THRESHOLD) + ' threshold</text>';
 
   // Fill area
   let areaPath = 'M' + points[0].x + ',' + (pad.top + plotH);

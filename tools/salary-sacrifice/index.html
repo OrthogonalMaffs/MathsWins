@@ -136,7 +136,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </div>
 <div class="container">
 <div class="panel">
-  <div class="panel-title">Your details (2025/26 tax year)</div>
+  <div class="panel-title">Your details (2026/27 tax year)</div>
   <div class="form-grid">
     <div class="fg"><label>Annual gross salary (£)</label><input type="number" id="salary" value="45000" min="1000" step="500"></div>
     <div class="fg"><label>Monthly sacrifice amount (£)</label><input type="number" id="sacrifice" value="300" min="0" step="10"><div class="hint">Amount redirected from salary to pension</div></div>
@@ -159,46 +159,22 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <script>
 function fmt(n){return '£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
 
-// 2025/26 England/Wales tax bands
-const PA=12570;
-const BANDS_ENG=[{from:0,to:12570,rate:0},{from:12570,to:50270,rate:0.20},{from:50270,to:125140,rate:0.40},{from:125140,to:Infinity,rate:0.45}];
-const BANDS_SCO=[{from:0,to:12570,rate:0},{from:12570,to:14876,rate:0.19},{from:14876,to:26561,rate:0.20},{from:26561,to:43662,rate:0.21},{from:43662,to:75000,rate:0.42},{from:75000,to:125140,rate:0.45},{from:125140,to:Infinity,rate:0.48}];
-
-// NI 2025/26
-const NI_THRESHOLD=12570;
-const NI_UEL=50270;
-const NI_RATE_MAIN=0.08;
-const NI_RATE_UPPER=0.02;
+// Income tax bands: /assets/tax-rates.js
+// Tax figures and sums: /assets/tax-rates.js
+const PA=MW_TAX.incomeTax.personalAllowance;
+const NI_THRESHOLD=MW_TAX.employeeNI.primaryThreshold;
+const NI_UEL=MW_TAX.employeeNI.upperEarningsLimit;
 
 // Student loan thresholds and rates: /assets/tax-rates.js
 const LOAN_THRESHOLDS={plan1:{ threshold: MW_TAX.studentLoan.plan1.threshold, rate: MW_TAX.studentLoan.plan1.rate },plan2:{ threshold: MW_TAX.studentLoan.plan2.threshold, rate: MW_TAX.studentLoan.plan2.rate },plan4:{ threshold: MW_TAX.studentLoan.plan4.threshold, rate: MW_TAX.studentLoan.plan4.rate },plan5:{ threshold: MW_TAX.studentLoan.plan5.threshold, rate: MW_TAX.studentLoan.plan5.rate },pg:{ threshold: MW_TAX.studentLoan.postgrad.threshold, rate: MW_TAX.studentLoan.postgrad.rate }};
 
 function calcTax(income,region){
-  const bands=region==='scotland'?BANDS_SCO:BANDS_ENG;
-  // PA taper above £100k
-  let personalAllowance=PA;
-  if(income>100000) personalAllowance=Math.max(0,PA-(income-100000)/2);
-  let adjustedBands=bands.map(b=>({...b}));
-  adjustedBands[0].to=personalAllowance;
-  if(adjustedBands[1]) adjustedBands[1].from=personalAllowance;
-
-  let tax=0;
-  for(const b of adjustedBands){
-    if(income<=b.from) break;
-    const taxable=Math.min(income,b.to)-b.from;
-    if(taxable>0) tax+=taxable*b.rate;
-  }
-  return tax;
+  const pa=MW_TAX.personalAllowance(income);
+  return MW_TAX.incomeTaxOn(income-pa,region==='scotland');
 }
 
 function calcNI(income){
-  let ni=0;
-  if(income>NI_THRESHOLD){
-    const mainBand=Math.min(income,NI_UEL)-NI_THRESHOLD;
-    ni+=mainBand*NI_RATE_MAIN;
-    if(income>NI_UEL) ni+=(income-NI_UEL)*NI_RATE_UPPER;
-  }
-  return ni;
+  return MW_TAX.employeeNIOn(income);
 }
 
 function calcLoan(income,plan){
@@ -244,8 +220,8 @@ function calculate(){
   const effectiveCost=takeHomeDrop;
   const pensionPerPoundCost=annualSac/takeHomeDrop;
 
-  const marginalRate=salary>50270?0.40:salary>12570?0.20:0;
-  const marginalNI=salary>NI_UEL?0.02:salary>NI_THRESHOLD?0.08:0;
+  const marginalRate=salary>PA+MW_TAX.incomeTax.basicBand?MW_TAX.incomeTax.higher:salary>PA?MW_TAX.incomeTax.basic:0;
+  const marginalNI=salary>NI_UEL?MW_TAX.employeeNI.upper:salary>NI_THRESHOLD?MW_TAX.employeeNI.main:0;
   const combinedMarginal=(marginalRate+marginalNI)*100;
 
   const r=document.getElementById('results');
@@ -299,7 +275,7 @@ Every £1 sacrificed costs you only ${fmt(1-combinedMarginal/100)} in take-home.
 
     <div class="pln">Salary sacrifice is one of the most efficient ways to build a pension because you save both income tax <strong>and</strong> National Insurance. A personal pension contribution only saves you income tax — you've already paid NI. Sacrifice saves both. At your marginal rate, every £100 into your pension costs you only ${fmt((1-combinedMarginal/100)*100)} in lost take-home pay. That's a ${(combinedMarginal).toFixed(0)}% instant "return" before your pension even invests a penny.</div>
 
-    ${salary>=100000&&salary<=125140?`<div class="pln" style="border-left-color:var(--green);color:var(--green);background:var(--green-dim);">You're in the £100k-£125,140 personal allowance taper zone. Your effective marginal rate here is 60%+. Salary sacrifice in this band is exceptionally valuable — every £1 sacrificed costs you less than 40p in take-home. This is covered in detail in our UK Tax Maths course.</div>`:''}
+    ${salary>=MW_TAX.incomeTax.taperFrom&&salary<=MW_TAX.incomeTax.additionalFrom?`<div class="pln" style="border-left-color:var(--green);color:var(--green);background:var(--green-dim);">You're in the £100k-£125,140 personal allowance taper zone. Your effective marginal rate here is 60%+. Salary sacrifice in this band is exceptionally valuable — every £1 sacrificed costs you less than 40p in take-home. This is covered in detail in our UK Tax Maths course.</div>`:''}
   `;
 }
 calculate();

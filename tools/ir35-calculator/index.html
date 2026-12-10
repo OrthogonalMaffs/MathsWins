@@ -368,20 +368,16 @@ function pct(n) {
   return n.toFixed(1) + '%';
 }
 
-// 2025/26 UK tax constants
-const PERSONAL_ALLOWANCE = 12570;
-const PA_TAPER_START = 100000;
+// Tax figures: /assets/tax-rates.js
+/* Tax figures and sums: /assets/tax-rates.js */
+const PERSONAL_ALLOWANCE = MW_TAX.incomeTax.personalAllowance;
 /* Employer NI and dividend figures: /assets/tax-rates.js */
 const EMPLOYER_NI_THRESHOLD = MW_TAX.employerNI.threshold;
 const EMPLOYER_NI_RATE = MW_TAX.employerNI.rate;
-const EMPLOYEE_NI_PT = 12570;  // Primary threshold
-const EMPLOYEE_NI_UEL = 50270; // Upper earnings limit
-const EMPLOYEE_NI_MAIN = 0.08;
-const EMPLOYEE_NI_UPPER = 0.02;
 const DIVIDEND_ALLOWANCE = MW_TAX.dividend.allowance;
-const OPTIMAL_SALARY = 12570;
+const OPTIMAL_SALARY = MW_TAX.incomeTax.personalAllowance; // salary at the personal allowance
 
-// Student loan thresholds and rates 2025/26
+// Student loan thresholds and rates
 const STUDENT_LOANS = {
   none:  { threshold: Infinity, rate: 0 },
   plan1: { threshold: MW_TAX.studentLoan.plan1.threshold, rate: MW_TAX.studentLoan.plan1.rate },
@@ -391,45 +387,17 @@ const STUDENT_LOANS = {
   pg:    { threshold: MW_TAX.studentLoan.postgrad.threshold, rate: MW_TAX.studentLoan.postgrad.rate }
 };
 
-// England/Wales income tax bands
+// Income tax on gross income less the allowance: the shared sum, UK or Scottish bands.
 function englandTax(taxableIncome, personalAllowance) {
-  const bands = [
-    { limit: 37700, rate: 0.20 },
-    { limit: 99730, rate: 0.40 },  // 37700 to 125230 (= 150000 - PA)
-    { limit: Infinity, rate: 0.45 }
-  ];
-  return calcBandedTax(taxableIncome, personalAllowance, bands);
+  return MW_TAX.incomeTaxOn(taxableIncome - personalAllowance, false);
 }
 
-// Scotland income tax bands 2025/26
 function scotlandTax(taxableIncome, personalAllowance) {
-  const bands = [
-    { limit: 2827,  rate: 0.19 },   // Starter
-    { limit: 11962, rate: 0.20 },   // Basic (cumulative to 14789)
-    { limit: 17025, rate: 0.21 },   // Intermediate (cumulative to 31814)
-    { limit: 30537, rate: 0.42 },   // Higher (cumulative to 62351)
-    { limit: 62649, rate: 0.45 },   // Advanced (cumulative to 125000)
-    { limit: Infinity, rate: 0.48 } // Top
-  ];
-  return calcBandedTax(taxableIncome, personalAllowance, bands);
-}
-
-function calcBandedTax(taxableIncome, pa, bands) {
-  let income = Math.max(0, taxableIncome - pa);
-  let tax = 0;
-  for (const band of bands) {
-    const chunk = Math.min(income, band.limit);
-    tax += chunk * band.rate;
-    income -= chunk;
-    if (income <= 0) break;
-  }
-  return tax;
+  return MW_TAX.incomeTaxOn(taxableIncome - personalAllowance, true);
 }
 
 function getPersonalAllowance(income) {
-  if (income <= PA_TAPER_START) return PERSONAL_ALLOWANCE;
-  const reduction = Math.floor((income - PA_TAPER_START) / 2);
-  return Math.max(0, PERSONAL_ALLOWANCE - reduction);
+  return MW_TAX.personalAllowance(income);
 }
 
 function calcStudentLoan(grossSalary, plan) {
@@ -439,43 +407,20 @@ function calcStudentLoan(grossSalary, plan) {
 }
 
 function calcEmployeeNI(grossSalary) {
-  let ni = 0;
-  if (grossSalary > EMPLOYEE_NI_PT) {
-    const mainBand = Math.min(grossSalary, EMPLOYEE_NI_UEL) - EMPLOYEE_NI_PT;
-    ni += Math.max(0, mainBand) * EMPLOYEE_NI_MAIN;
-  }
-  if (grossSalary > EMPLOYEE_NI_UEL) {
-    ni += (grossSalary - EMPLOYEE_NI_UEL) * EMPLOYEE_NI_UPPER;
-  }
-  return ni;
+  return MW_TAX.employeeNIOn(grossSalary);
 }
 
 function calcEmployerNI(grossSalary) {
-  return Math.max(0, (grossSalary - EMPLOYER_NI_THRESHOLD) * EMPLOYER_NI_RATE);
+  return MW_TAX.employerNICost(grossSalary);
 }
 
-// Corporation tax with marginal relief
+// Corporation tax with marginal relief: the shared sum.
 function calcCorpTax(profit) {
-  if (profit <= 50000) return profit * 0.19;
-  if (profit >= 250000) return profit * 0.25;
-  // Marginal relief between 50k and 250k
-  const mainTax = profit * 0.25;
-  const relief = (250000 - profit) * (1 / 400) * (3 / 4); // Standard marginal relief fraction
-  // Simplified: effective rate scales from 19% to 25%
-  // Marginal relief formula: main rate tax - ((upper limit - profit) * fraction * (main rate - small profits rate))
-  const fullTax = profit * 0.25;
-  const marginalRelief = ((250000 - profit) / 200000) * (profit * 0.25 - profit * 0.19);
-  return fullTax - marginalRelief;
+  return MW_TAX.corporationTaxOn(profit);
 }
 
-// More precise marginal relief per HMRC formula
 function calcCorpTaxPrecise(profit) {
-  if (profit <= 0) return 0;
-  if (profit <= 50000) return profit * 0.19;
-  if (profit >= 250000) return profit * 0.25;
-  // HMRC marginal relief: Tax = profit * 25% - (250000 - profit) * 3/200
-  const tax = profit * 0.25 - (250000 - profit) * 3 / 200;
-  return tax;
+  return MW_TAX.corporationTaxOn(profit);
 }
 
 function calcDividendTax(dividends, otherIncome, pa, isScotland) {

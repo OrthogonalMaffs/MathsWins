@@ -40,7 +40,24 @@
     // (after the personal allowance). Dividends use these bands in Scotland too.
     // Source: gov.uk/government/publications/rates-and-allowances-income-tax/
     // income-tax-rates-and-allowances-current-and-past. Checked 10 Dec 2026.
-    incomeTax: { personalAllowance: 12570, basicBand: 37700, additionalFrom: 125140 },
+    // taperFrom: the personal allowance falls by 1 for every 2 of income above it.
+    incomeTax: { personalAllowance: 12570, taperFrom: 100000, basicBand: 37700, additionalFrom: 125140,
+                 basic: 0.20, higher: 0.40, additional: 0.45 },
+
+    // Scottish income tax on earnings, pensions and other non-savings, non-dividend
+    // income, as limits of taxable income (after the personal allowance). gov.uk
+    // gives the same bands as income with a standard allowance: starter to 16,537,
+    // basic to 29,526, intermediate to 43,662, higher to 75,000, advanced to 125,140.
+    // Source: gov.uk/scottish-income-tax and gov.scot/publications/scottish-income-
+    // tax-rates-and-bands/pages/rates-and-bands-2026-to-2027. Checked 10 Dec 2026.
+    scottishIncomeTax: { bands: [
+      { name: 'Starter', to: 3967, rate: 0.19 },
+      { name: 'Basic', to: 16956, rate: 0.20 },
+      { name: 'Intermediate', to: 31092, rate: 0.21 },
+      { name: 'Higher', to: 62430, rate: 0.42 },
+      { name: 'Advanced', to: 125140, rate: 0.45 },
+      { name: 'Top', to: Infinity, rate: 0.48 }
+    ] },
 
     // Dividend tax. Source: gov.uk/government/publications/rates-and-allowances-
     // income-tax/income-tax-rates-and-allowances-current-and-past. Checked 10 Dec 2026.
@@ -54,17 +71,167 @@
     // Employee Class 1 NI: the lower earnings limit (a year above it counts
     // towards the State Pension).
     // Source: gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027. Checked 10 Dec 2026.
-    employeeNI: { lowerEarningsLimit: 6708 },
+    employeeNI: { lowerEarningsLimit: 6708, primaryThreshold: 12570, upperEarningsLimit: 50270, main: 0.08, upper: 0.02 },
+
+    // Self-employed Class 4 National Insurance.
+    // Source: gov.uk/self-employed-national-insurance-rates. Checked 10 Dec 2026.
+    class4: { lowerProfitsLimit: 12570, upperProfitsLimit: 50270, main: 0.06, upper: 0.02 },
+
+    // Corporation tax, financial year from 1 April 2026.
+    // Source: gov.uk/government/publications/rates-and-allowances-corporation-tax.
+    // Checked 10 Dec 2026.
+    corporationTax: { smallRate: 0.19, mainRate: 0.25, lowerLimit: 50000, upperLimit: 250000, fraction: 3 / 200 },
+
+    // VAT. Source: gov.uk/how-vat-works/vat-thresholds. Checked 10 Dec 2026.
+    vat: { registration: 90000, deregistration: 88000, standardRate: 0.20 },
+
+    // Approved mileage rates per business mile (cars and vans rose from 45p on
+    // 6 April 2026). Source: gov.uk/government/publications/rates-and-allowances-
+    // travel-mileage-and-fuel-allowances. Checked 10 Dec 2026.
+    mileage: { carFirst10000: 0.55, carAfter10000: 0.25, motorcycle: 0.24, bicycle: 0.20, passenger: 0.05 },
+
+    // Property purchase taxes on a residential home, by nation. Bands are { from, to, rate% }.
+    // England and Northern Ireland, Stamp Duty Land Tax: rates from 1 April 2025.
+    // Source: gov.uk/stamp-duty-land-tax/residential-property-rates. Checked 10 Dec 2026.
+    // Scotland, LBTT: Source: gov.scot/publications/scottish-budget-2026-2027/pages/4
+    // (Table 2.03, ADS 8% on purchases of 40,000 or more, first-time buyer nil band 175,000).
+    // Checked 10 Dec 2026.
+    // Wales, LTT: main rates from 10 October 2022; higher rates (a separate table, not a
+    // surcharge) from 11 December 2024. Source: gov.wales/land-transaction-tax-rates-and-bands.
+    // Checked 10 Dec 2026.
+    propertyTax: {
+      england: {
+        standard: [
+          { from: 0, to: 125000, rate: 0 }, { from: 125000, to: 250000, rate: 2 },
+          { from: 250000, to: 925000, rate: 5 }, { from: 925000, to: 1500000, rate: 10 },
+          { from: 1500000, to: Infinity, rate: 12 }
+        ],
+        firstTime: { maxPrice: 500000, bands: [ { from: 0, to: 300000, rate: 0 }, { from: 300000, to: 500000, rate: 5 } ] },
+        additionalSurcharge: 5, nonResidentSurcharge: 2
+      },
+      scotland: {
+        standard: [
+          { from: 0, to: 145000, rate: 0 }, { from: 145000, to: 250000, rate: 2 },
+          { from: 250000, to: 325000, rate: 5 }, { from: 325000, to: 750000, rate: 10 },
+          { from: 750000, to: Infinity, rate: 12 }
+        ],
+        firstTime: { maxPrice: Infinity, bands: [
+          { from: 0, to: 175000, rate: 0 }, { from: 175000, to: 250000, rate: 2 },
+          { from: 250000, to: 325000, rate: 5 }, { from: 325000, to: 750000, rate: 10 },
+          { from: 750000, to: Infinity, rate: 12 }
+        ] },
+        additionalSurcharge: 8, additionalMinPrice: 40000
+      },
+      wales: {
+        standard: [
+          { from: 0, to: 225000, rate: 0 }, { from: 225000, to: 400000, rate: 6 },
+          { from: 400000, to: 750000, rate: 7.5 }, { from: 750000, to: 1500000, rate: 10 },
+          { from: 1500000, to: Infinity, rate: 12 }
+        ],
+        firstTime: null,
+        higher: [
+          { from: 0, to: 180000, rate: 5 }, { from: 180000, to: 250000, rate: 8.5 },
+          { from: 250000, to: 400000, rate: 10 }, { from: 400000, to: 750000, rate: 12.5 },
+          { from: 750000, to: 1500000, rate: 15 }, { from: 1500000, to: Infinity, rate: 17 }
+        ]
+      }
+    },
 
     // Self-employed Class 2 National Insurance: no longer payable from 6 April 2024;
     // profits at or above the small profits threshold are treated as paid.
     // Source: gov.uk/hmrc-internal-manuals/national-insurance-manual/nim70300.
     // Checked 10 Dec 2026.
-    class2: { payable: false },
+    // smallProfitsThreshold: at or above it, Class 2 is treated as paid.
+    // Source: gov.uk/self-employed-national-insurance-rates. Checked 10 Dec 2026.
+    class2: { payable: false, smallProfitsThreshold: 7105 },
+
+    // Trading allowance: the first 1,000 of trading income is tax-free, or it can be
+    // deducted instead of expenses. Source: gov.uk/guidance/tax-free-allowances-on-
+    // property-and-trading-income. Checked 10 Dec 2026.
+    tradingAllowance: 1000,
 
     // Child Benefit, weekly. Source: gov.uk/government/publications/rates-and-
     // allowances-tax-credits-child-benefit-and-guardians-allowance. Checked 10 Dec 2026.
-    childBenefit: { eldest: 27.05, other: 17.90 }
+    // High Income Child Benefit Charge: 1% of the benefit for every 200 of adjusted
+    // net income above hicbcFrom, all of it from hicbcTo. Source: gov.uk/child-benefit-tax-charge.
+    // Checked 10 Dec 2026.
+    childBenefit: { eldest: 27.05, other: 17.90, hicbcFrom: 60000, hicbcTo: 80000 }
+  };
+
+  // The sums every tool shares. Each takes yearly amounts in pounds.
+
+  // Personal allowance after the taper: 1 lost for every 2 of adjusted net income
+  // above taperFrom. `base` is a different starting allowance (a tax code), if any.
+  T.personalAllowance = function (adjustedNetIncome, base) {
+    var pa = base == null ? T.incomeTax.personalAllowance : base;
+    var over = Math.max(0, adjustedNetIncome - T.incomeTax.taperFrom);
+    return Math.max(0, pa - Math.floor(over / 2));
+  };
+
+  // Income tax on earnings, pensions and other non-savings, non-dividend income,
+  // given taxable income (after the personal allowance).
+  T.incomeTaxOn = function (taxable, scottish) {
+    var t = Math.max(0, taxable), tax = 0, from = 0;
+    var bands = scottish ? T.scottishIncomeTax.bands : [
+      { to: T.incomeTax.basicBand, rate: T.incomeTax.basic },
+      { to: T.incomeTax.additionalFrom, rate: T.incomeTax.higher },
+      { to: Infinity, rate: T.incomeTax.additional }
+    ];
+    for (var i = 0; i < bands.length && t > from; i++) {
+      tax += (Math.min(t, bands[i].to) - from) * bands[i].rate;
+      from = bands[i].to;
+    }
+    return tax;
+  };
+
+  // Employee Class 1 National Insurance on yearly earnings.
+  T.employeeNIOn = function (earnings) {
+    var n = T.employeeNI, e = Math.max(0, earnings);
+    return Math.max(0, Math.min(e, n.upperEarningsLimit) - n.primaryThreshold) * n.main +
+      Math.max(0, e - n.upperEarningsLimit) * n.upper;
+  };
+
+  // Employer Class 1 National Insurance on yearly earnings.
+  T.employerNICost = function (earnings) {
+    return Math.max(0, earnings - T.employerNI.threshold) * T.employerNI.rate;
+  };
+
+  // Self-employed Class 4 National Insurance on yearly profit.
+  T.class4NI = function (profit) {
+    var c = T.class4, p = Math.max(0, profit);
+    return Math.max(0, Math.min(p, c.upperProfitsLimit) - c.lowerProfitsLimit) * c.main +
+      Math.max(0, p - c.upperProfitsLimit) * c.upper;
+  };
+
+  // Corporation tax on a year's profit, with marginal relief between the limits
+  // (one company, no associated companies).
+  T.corporationTaxOn = function (profit) {
+    var c = T.corporationTax, p = Math.max(0, profit);
+    if (p <= c.lowerLimit) return p * c.smallRate;
+    if (p >= c.upperLimit) return p * c.mainRate;
+    return p * c.mainRate - (c.upperLimit - p) * c.fraction;
+  };
+
+  // Tax on buying a home: nation is 'england', 'scotland' or 'wales'.
+  // opts: firstTime, additional (you will own more than one home), nonResident (England only).
+  T.propertyTaxOn = function (nation, price, opts) {
+    var r = T.propertyTax[nation], o = opts || {}, bands = r.standard, extra = 0;
+    function banded(bs) {
+      var tax = 0;
+      for (var i = 0; i < bs.length; i++) {
+        if (price > bs[i].from) tax += (Math.min(price, bs[i].to) - bs[i].from) * bs[i].rate / 100;
+      }
+      return tax;
+    }
+    if (o.additional) {
+      if (nation === 'wales') bands = r.higher;
+      else if (nation === 'england') extra += price * r.additionalSurcharge / 100;
+      else if (price >= r.additionalMinPrice) extra += price * r.additionalSurcharge / 100;
+    } else if (o.firstTime && r.firstTime && price <= r.firstTime.maxPrice) {
+      bands = r.firstTime.bands;
+    }
+    if (o.nonResident && nation === 'england') extra += price * r.nonResidentSurcharge / 100;
+    return banded(bands) + extra;
   };
 
   // Dividend tax on `dividends`, stacked on top of `otherTaxable` (other income
