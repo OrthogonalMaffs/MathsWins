@@ -299,10 +299,11 @@ async function runRestore(verifyResponse) {
   assert.ok(r.view.includes('Access restored'));
   assert.ok(r.view.includes('href="/academy/lottery/"'));
   assert.ok(r.view.includes('Poker (Basic)'));
-  // Empty name and picture: the bar shows the email and an initial, no <img>.
+  // Empty name and picture: the bar shows the email and the account link. The
+  // Four Signs bar has no avatar, so there is never an <img> to break.
   assert.ok(r.barHtml.includes(EMAIL), 'auth bar shows the email');
-  assert.ok(r.barHtml.includes('>B</div>'), 'auth bar shows an initial');
-  assert.ok(!r.barHtml.includes('<img'), 'no broken avatar image');
+  assert.ok(r.barHtml.includes('href="/account/"'), 'auth bar links to the account page');
+  assert.ok(!r.barHtml.includes('<img'), 'no avatar image');
 }
 
 // 10. Used or expired link: not signed in, nothing stored.

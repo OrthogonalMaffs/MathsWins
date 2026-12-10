@@ -17,10 +17,12 @@
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 <link rel="canonical" href="https://mathswins.co.uk/tools/take-home-pay/">
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/content.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -99,148 +101,101 @@
 }
 </script>
 <style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--sky:#0ea5e9;--sky-dim:rgba(14,165,233,0.10);--green:#2dd4a0;--green-dim:rgba(45,212,160,0.10);--red:#ef5350;--gold:#d4a847;--gold-dim:rgba(212,168,71,0.10);--cyan:#22d3ee;--teal:#0d9488;--teal-dim:rgba(13,148,136,0.10);--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568;--orange:#f97316;--purple:#a855f7;--blue:#3b82f6;}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;}
-.container{max-width:960px;margin:0 auto;padding:2rem 1.25rem 4rem;}
-.nav-bar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--border);margin-bottom:2rem;}
-.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);text-decoration:none;letter-spacing:0.06em;}
-.nav-brand span{color:var(--text-bright);}
-.nav-link{font-size:0.85rem;font-weight:600;color:var(--sky);text-decoration:none;padding:0.4rem 1rem;border:1px solid var(--sky);border-radius:4px;transition:background 0.2s,color 0.2s;}
-.nav-link:hover{background:var(--sky);color:var(--bg);}
-.hero{text-align:center;margin-bottom:2rem;}
-.hero-eyebrow{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:var(--sky);margin-bottom:0.5rem;}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--text-bright);letter-spacing:0.04em;line-height:1.1;margin-bottom:0.75rem;}
-.hero-sub{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--cyan);max-width:620px;margin:0 auto;}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1.25rem;}
-.panel-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);letter-spacing:0.05em;margin-bottom:1rem;}
-.fg{display:flex;flex-direction:column;gap:0.3rem;}
-.fg label{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);}
-.fg input,.fg select{font-family:'DM Mono',monospace;font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;color:var(--text-bright);outline:none;}
-.fg input:focus,.fg select:focus{border-color:var(--sky);}
-.fg .hint{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.78rem;color:var(--muted);}
-.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-.input-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;}
-@media(max-width:600px){.input-grid,.input-grid-3{grid-template-columns:1fr;}}
-.radio-group{display:flex;gap:1rem;align-items:center;padding:0.4rem 0;}
-.radio-group label{font-size:0.85rem;color:var(--text);display:flex;align-items:center;gap:0.4rem;cursor:pointer;text-transform:none;font-weight:400;letter-spacing:0;}
-.radio-group input[type="radio"]{accent-color:var(--sky);width:16px;height:16px;}
-.checkbox-group{display:flex;align-items:center;gap:0.5rem;padding:0.4rem 0;}
-.checkbox-group label{font-size:0.85rem;color:var(--text);cursor:pointer;text-transform:none;font-weight:400;letter-spacing:0;}
-.checkbox-group input[type="checkbox"]{accent-color:var(--sky);width:16px;height:16px;}
-.calc-btn{font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;padding:0.85rem;background:var(--sky);color:#fff;border:none;border-radius:6px;cursor:pointer;width:100%;margin:1.25rem 0 0;transition:background 0.2s;}
-.calc-btn:hover{background:#38bdf8;}
-
-/* Pay period toggle */
-.period-toggle{display:flex;gap:0;border:1px solid var(--border2);border-radius:6px;overflow:hidden;}
-.period-btn{font-family:'Outfit',sans-serif;font-weight:600;font-size:0.8rem;padding:0.5rem 1rem;background:var(--surface2);color:var(--muted);border:none;cursor:pointer;transition:all 0.2s;}
-.period-btn.active{background:var(--sky);color:#fff;}
-@media(max-width:480px){.period-btn{padding:0.5rem 0.6rem;font-size:0.72rem;}}
-
-/* Results */
-.results{display:none;}
-.results.show{display:block;}
-
-/* Hero card */
-.hero-card{background:var(--surface);border:2px solid var(--gold);border-radius:10px;padding:2rem;text-align:center;margin-bottom:1.5rem;}
-.hero-card .big-num{font-family:'DM Mono',monospace;font-size:clamp(2rem,6vw,3rem);font-weight:500;color:var(--gold);}
-.hero-card .equiv{font-family:'DM Mono',monospace;font-size:0.9rem;color:var(--text);margin-top:0.5rem;line-height:1.8;}
-.hero-card .pct-line{font-size:0.88rem;color:var(--muted);margin-top:0.5rem;}
-
-/* Stacked bar */
-.stacked-bar-wrap{margin-bottom:1.5rem;}
-.stacked-bar-label{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:0.5rem;}
-.stacked-bar{display:flex;height:32px;border-radius:6px;overflow:hidden;width:100%;}
-.stacked-bar div{height:100%;transition:width 0.4s ease;}
-.bar-legend{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:0.5rem;}
-.bar-legend-item{font-size:0.72rem;display:flex;align-items:center;gap:4px;color:var(--text);}
-.bar-legend-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
-
-/* Breakdown table */
-.breakdown-table{width:100%;border-collapse:collapse;font-size:0.82rem;margin-bottom:0.5rem;}
-.breakdown-table th{font-family:'Outfit',sans-serif;font-weight:600;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;color:var(--muted);padding:0.6rem 0.5rem;text-align:right;border-bottom:1px solid var(--border);}
-.breakdown-table th:first-child{text-align:left;}
-.breakdown-table td{font-family:'DM Mono',monospace;padding:0.5rem;text-align:right;border-bottom:1px solid var(--border);font-size:0.8rem;color:var(--text);}
-.breakdown-table td:first-child{text-align:left;font-family:'Outfit',sans-serif;font-size:0.85rem;}
-.breakdown-table tr.total-row td{border-top:2px solid var(--border2);font-weight:500;color:var(--text-bright);padding-top:0.75rem;}
-.breakdown-table tr.total-row td:first-child{font-weight:700;}
-
-/* Marginal rate */
-.marginal-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-bottom:1.5rem;}
-.marginal-card .marginal-main{font-size:0.95rem;color:var(--text-bright);margin-bottom:0.5rem;}
-.marginal-card .marginal-main strong{color:var(--cyan);font-family:'DM Mono',monospace;}
-.marginal-card .threshold-warn{font-size:0.85rem;padding:0.6rem 0.8rem;border-radius:6px;margin-top:0.5rem;line-height:1.5;}
-.threshold-warn.info{background:var(--sky-dim);border-left:3px solid var(--sky);color:var(--sky);}
-.threshold-warn.warning{background:rgba(249,115,22,0.1);border-left:3px solid var(--orange);color:var(--orange);}
-.threshold-warn.danger{background:rgba(239,83,80,0.1);border-left:3px solid var(--red);color:var(--red);}
-
-/* Tax saving explorer */
-.explorer{margin-bottom:1.5rem;}
-.explorer-header{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--green);letter-spacing:0.04em;margin-bottom:0.25rem;}
-.explorer-sub{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.85rem;color:var(--muted);margin-bottom:1.25rem;}
-.slider-wrap{margin-bottom:1.5rem;}
-.slider-label{font-size:0.82rem;font-weight:600;color:var(--text-bright);margin-bottom:0.5rem;}
-.slider-val{font-family:'DM Mono',monospace;color:var(--green);font-size:1.1rem;margin-left:0.5rem;}
-input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:6px;background:var(--border2);border-radius:3px;outline:none;margin:0.5rem 0;}
-input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;background:var(--green);border-radius:50%;cursor:pointer;}
-input[type="range"]::-moz-range-thumb{width:20px;height:20px;background:var(--green);border-radius:50%;cursor:pointer;border:none;}
-.explorer-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.25rem;}
-@media(max-width:600px){.explorer-grid{grid-template-columns:1fr;}}
-.explorer-stat{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem;}
-.explorer-stat .es-label{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:0.25rem;}
-.explorer-stat .es-val{font-family:'DM Mono',monospace;font-size:1.05rem;font-weight:500;}
-.explorer-stat .es-val.green{color:var(--green);}
-.explorer-stat .es-val.red{color:var(--red);}
-.explorer-stat .es-val.gold{color:var(--gold);}
-.explorer-stat .es-val.cyan{color:var(--cyan);}
-.explorer-projection{background:var(--green-dim);border:1px solid var(--green);border-radius:10px;padding:1.25rem;text-align:center;margin-bottom:1.25rem;}
-.explorer-projection .proj-big{font-family:'DM Mono',monospace;font-size:1.8rem;font-weight:500;color:var(--green);}
-.explorer-projection .proj-sub{font-size:0.85rem;color:var(--green);margin-top:0.25rem;}
-.explorer-projection .proj-cost{font-size:0.82rem;color:var(--text);margin-top:0.25rem;}
-
-/* Comparison table */
-.compare-table{width:100%;border-collapse:collapse;font-size:0.82rem;margin-bottom:1rem;}
-.compare-table th{font-family:'Outfit',sans-serif;font-weight:600;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;color:var(--muted);padding:0.6rem 0.5rem;text-align:right;border-bottom:1px solid var(--border);}
-.compare-table th:first-child{text-align:left;}
-.compare-table td{font-family:'DM Mono',monospace;padding:0.5rem;text-align:right;border-bottom:1px solid var(--border);font-size:0.8rem;color:var(--text);}
-.compare-table td:first-child{text-align:left;font-family:'Outfit',sans-serif;font-size:0.85rem;}
-.compare-table td.highlight{color:var(--green);font-weight:500;}
-
-/* Disclaimer */
-.disclaimer{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem 1.25rem;font-size:0.78rem;color:var(--muted);line-height:1.6;margin-bottom:1.5rem;}
-.disclaimer strong{color:var(--text);}
-
-/* Educational content */
-.edu-section{margin-top:2rem;}
-.edu-section h2{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);letter-spacing:0.04em;margin-bottom:1rem;}
-.edu-section h3{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--text-bright);letter-spacing:0.04em;margin:1.25rem 0 0.5rem;}
-.edu-section p{font-size:0.92rem;line-height:1.7;margin-bottom:0.75rem;}
-.edu-section .formula{font-family:'DM Mono',monospace;font-size:0.88rem;color:var(--cyan);background:var(--surface2);padding:0.75rem 1rem;border-radius:6px;margin:0.75rem 0;border-left:3px solid var(--cyan);}
-.pln{font-family:'Crimson Pro',serif;font-style:italic;color:var(--cyan);background:rgba(34,211,238,0.08);border-left:3px solid var(--cyan);padding:0.85rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0;font-size:0.92rem;line-height:1.6;}
-
-/* FAQ */
-.faq-section{margin-top:2rem;}
-.faq-section h2{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);letter-spacing:0.04em;margin-bottom:1rem;}
-.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:0.75rem;overflow:hidden;}
-.faq-q{font-family:'Outfit',sans-serif;font-weight:600;font-size:0.92rem;padding:1rem 1.25rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text-bright);transition:background 0.2s;}
-.faq-q:hover{background:var(--surface2);}
-.faq-q::after{content:'+';font-family:'DM Mono',monospace;font-size:1.2rem;color:var(--sky);transition:transform 0.2s;}
-.faq-item.open .faq-q::after{content:'-';}
-.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease;}
-.faq-item.open .faq-a{max-height:500px;padding:0 1.25rem 1rem;}
-.faq-a p{font-size:0.88rem;line-height:1.6;color:var(--text);}
-
-/* CTA */
-.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--sky);border-radius:0 10px 10px 0;padding:1.5rem;margin-top:2rem;}
-.cta-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--sky);letter-spacing:0.04em;margin-bottom:0.5rem;}
-.cta-card p{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.92rem;color:var(--text);line-height:1.5;margin-bottom:0.75rem;}
-.cta-link{font-weight:600;font-size:0.9rem;color:var(--sky);text-decoration:none;}
-.footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border);text-align:center;}
-.footer p{font-size:0.72rem;color:var(--muted);line-height:1.8;}
-.footer a{color:var(--muted);text-decoration:underline;}
-
-/* Error */
-.error-msg{background:rgba(239,83,80,0.1);border:1px solid var(--red);border-radius:6px;padding:0.75rem 1rem;color:var(--red);font-size:0.85rem;margin-bottom:1rem;display:none;}
+.panel{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem}
+.panel-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.792rem;color:var(--text-bright);margin-bottom:1rem}
+.fg{display:flex;flex-direction:column;gap:0.3rem}
+.fg label{font-size:0.875rem;font-weight:600;color:var(--muted)}
+.fg input,.fg select{font-family:var(--fs-mono);font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);color:var(--text-bright);outline:none}
+.fg input:focus,.fg select:focus{border-color:var(--sky)}
+.fg .hint{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted)}
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.input-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+@media(max-width:600px){.input-grid,.input-grid-3{grid-template-columns:1fr}}
+.radio-group{display:flex;gap:1rem;align-items:center;padding:0.4rem 0}
+.radio-group label{font-size:0.952rem;color:var(--text);display:flex;align-items:center;gap:0.4rem;cursor:pointer;text-transform:none;font-weight:400}
+.radio-group input[type="radio"]{accent-color:var(--sky);width:16px;height:16px}
+.checkbox-group{display:flex;align-items:center;gap:0.5rem;padding:0.4rem 0}
+.checkbox-group label{font-size:0.952rem;color:var(--text);cursor:pointer;text-transform:none;font-weight:400}
+.checkbox-group input[type="checkbox"]{accent-color:var(--sky);width:16px;height:16px}
+.calc-btn{font-family:var(--fs-body);font-weight:700;font-size:1rem;padding:0.85rem;background:var(--sky);color:#fff;border:none;cursor:pointer;width:100%;margin:1.25rem 0 0;transition:background 0.2s}
+.calc-btn:hover{background:var(--sky)}
+.period-toggle{display:flex;gap:0;border:1px solid var(--border2);overflow:hidden}
+.period-btn{font-family:var(--fs-body);font-weight:600;font-size:0.896rem;padding:0.5rem 1rem;background:var(--surface2);color:var(--muted);border:none;cursor:pointer;transition:all 0.2s}
+.period-btn.active{background:var(--sky);color:#fff}
+@media(max-width:480px){.period-btn{padding:0.5rem 0.6rem;font-size:0.875rem}}
+.results{display:none}
+.results.show{display:block}
+.hero-card{background:var(--surface);border:2px solid var(--gold);padding:2rem;text-align:center;margin-bottom:1.5rem}
+.hero-card .big-num{font-family:var(--fs-mono);font-size:clamp(2rem,6vw,3rem);font-weight:500;color:var(--gold)}
+.hero-card .equiv{font-family:var(--fs-mono);font-size:1rem;color:var(--text);margin-top:0.5rem;line-height:1.8}
+.hero-card .pct-line{font-size:0.986rem;color:var(--muted);margin-top:0.5rem}
+.stacked-bar-wrap{margin-bottom:1.5rem}
+.stacked-bar-label{font-size:0.875rem;font-weight:600;color:var(--muted);margin-bottom:0.5rem}
+.stacked-bar{display:flex;height:32px;overflow:hidden;width:100%}
+.stacked-bar div{height:100%;transition:width 0.4s ease}
+.bar-legend{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:0.5rem}
+.bar-legend-item{font-size:0.875rem;display:flex;align-items:center;gap:4px;color:var(--text)}
+.bar-legend-dot{width:10px;height:10px;flex-shrink:0}
+.breakdown-table{width:100%;border-collapse:collapse;font-size:0.918rem;margin-bottom:0.5rem}
+.breakdown-table th{font-family:var(--fs-body);font-weight:600;font-size:0.875rem;color:var(--muted);padding:0.6rem 0.5rem;text-align:right;border-bottom:1px solid var(--border)}
+.breakdown-table th:first-child{text-align:left}
+.breakdown-table td{font-family:var(--fs-mono);padding:0.5rem;text-align:right;border-bottom:1px solid var(--border);font-size:0.896rem;color:var(--text)}
+.breakdown-table td:first-child{text-align:left;font-family:var(--fs-body);font-size:0.952rem}
+.breakdown-table tr.total-row td{border-top:2px solid var(--border2);font-weight:500;color:var(--text-bright);padding-top:0.75rem}
+.breakdown-table tr.total-row td:first-child{font-weight:700}
+.marginal-card{background:var(--surface);border:1px solid var(--border);padding:1.25rem;margin-bottom:1.5rem}
+.marginal-card .marginal-main{font-size:1rem;color:var(--text-bright);margin-bottom:0.5rem}
+.marginal-card .marginal-main strong{color:var(--cyan);font-family:var(--fs-mono)}
+.marginal-card .threshold-warn{font-size:0.952rem;padding:0.6rem 0.8rem;margin-top:0.5rem;line-height:1.5}
+.threshold-warn.info{background:var(--sky-dim);border-left:3px solid var(--sky);color:var(--sky)}
+.threshold-warn.warning{background:var(--amber-dim);border-left:3px solid var(--orange);color:var(--orange)}
+.threshold-warn.danger{background:var(--red-dim);border-left:3px solid var(--red);color:var(--red)}
+.explorer{margin-bottom:1.5rem}
+.explorer-header{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.936rem;color:var(--green);margin-bottom:0.25rem}
+.explorer-sub{font-family:var(--fs-body);font-size:0.952rem;color:var(--muted);margin-bottom:1.25rem}
+.slider-wrap{margin-bottom:1.5rem}
+.slider-label{font-size:0.918rem;font-weight:600;color:var(--text-bright);margin-bottom:0.5rem}
+.slider-val{font-family:var(--fs-mono);color:var(--green);font-size:1.1rem;margin-left:0.5rem}
+input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:6px;background:var(--border2);outline:none;margin:0.5rem 0}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;background:var(--green);border-radius:50%;cursor:pointer}
+input[type="range"]::-moz-range-thumb{width:20px;height:20px;background:var(--green);border-radius:50%;cursor:pointer;border:none}
+.explorer-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.25rem}
+@media(max-width:600px){.explorer-grid{grid-template-columns:1fr}}
+.explorer-stat{background:var(--surface2);border:1px solid var(--border);padding:1rem}
+.explorer-stat .es-label{font-size:0.875rem;font-weight:600;color:var(--muted);margin-bottom:0.25rem}
+.explorer-stat .es-val{font-family:var(--fs-mono);font-size:1.05rem;font-weight:500}
+.explorer-stat .es-val.green{color:var(--green)}
+.explorer-stat .es-val.red{color:var(--red)}
+.explorer-stat .es-val.gold{color:var(--gold)}
+.explorer-stat .es-val.cyan{color:var(--cyan)}
+.explorer-projection{background:var(--green-dim);border:1px solid var(--green);padding:1.25rem;text-align:center;margin-bottom:1.25rem}
+.explorer-projection .proj-big{font-family:var(--fs-mono);font-size:1.8rem;font-weight:500;color:var(--green)}
+.explorer-projection .proj-sub{font-size:0.952rem;color:var(--green);margin-top:0.25rem}
+.explorer-projection .proj-cost{font-size:0.918rem;color:var(--text);margin-top:0.25rem}
+.compare-table{width:100%;border-collapse:collapse;font-size:0.918rem;margin-bottom:1rem}
+.compare-table th{font-family:var(--fs-body);font-weight:600;font-size:0.875rem;color:var(--muted);padding:0.6rem 0.5rem;text-align:right;border-bottom:1px solid var(--border)}
+.compare-table th:first-child{text-align:left}
+.compare-table td{font-family:var(--fs-mono);padding:0.5rem;text-align:right;border-bottom:1px solid var(--border);font-size:0.896rem;color:var(--text)}
+.compare-table td:first-child{text-align:left;font-family:var(--fs-body);font-size:0.952rem}
+.compare-table td.highlight{color:var(--green);font-weight:500}
+.disclaimer{background:var(--surface2);border:1px solid var(--border);padding:1rem 1.25rem;font-size:0.875rem;color:var(--muted);line-height:1.6;margin-bottom:1.5rem}
+.disclaimer strong{color:var(--text)}
+.edu-section{margin-top:2rem}
+.edu-section h2{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.01rem;color:var(--text-bright);margin-bottom:1rem}
+.edu-section h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.756rem;color:var(--text-bright);margin:1.25rem 0 0.5rem}
+.edu-section p{font-size:1rem;line-height:1.7;margin-bottom:0.75rem}
+.edu-section .formula{font-family:var(--fs-mono);font-size:0.986rem;color:var(--cyan);background:var(--surface2);padding:0.75rem 1rem;margin:0.75rem 0;border-left:3px solid var(--cyan)}
+.pln{font-family:var(--fs-body);color:var(--cyan);background:var(--cyan-dim);border-left:3px solid var(--cyan);padding:0.85rem 1rem;margin:1rem 0;font-size:1rem;line-height:1.6}
+.faq-q{font-family:var(--fs-body);font-weight:600;font-size:1rem;padding:1rem 1.25rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text-bright);transition:background 0.2s}
+.faq-q:hover{background:var(--surface2)}
+.faq-q::after{content:'+';font-family:var(--fs-mono);font-size:1.2rem;color:var(--sky);transition:transform 0.2s}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease}
+.faq-a p{font-size:0.986rem;line-height:1.6;color:var(--text)}
+.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--sky);padding:1.5rem;margin-top:2rem}
+.cta-card h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.864rem;color:var(--sky);margin-bottom:0.5rem}
+.cta-card p{font-family:var(--fs-body);font-size:1rem;color:var(--text);line-height:1.5;margin-bottom:0.75rem}
+.cta-link{font-weight:600;font-size:1rem;color:var(--sky);text-decoration:none}
+.error-msg{background:var(--red-dim);border:1px solid var(--red);padding:0.75rem 1rem;color:var(--red);font-size:0.952rem;margin-bottom:1rem;display:none}
 </style>
 <!-- gen:analytics -->
 <script>
@@ -300,33 +255,32 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 </head>
-<body>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
-<div class="container">
-<nav class="nav-bar">
-  <a href="/" class="nav-brand">MATHS<span>WINS</span></a>
-  <a href="/everyday/tax/" class="nav-link">UK Tax Maths Course (Free) &rarr;</a>
-</nav>
-<div class="hero">
-  <div class="hero-eyebrow">Free Tool</div>
-  <h1>UK TAKE HOME PAY CALCULATOR</h1>
-  <div class="hero-sub">Enter your salary, see exactly what you take home after tax, NI, pension and student loan &mdash; plus discover how pension contributions could reduce your tax bill.</div>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="−">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>UK take home pay calculator</span></p>
+<h1>UK take home pay calculator</h1>
+<p>Enter your salary, see exactly what you take home after tax, NI, pension and student loan &mdash; plus discover how pension contributions could reduce your tax bill.</p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/tax/">UK Tax Maths Course (Free) &rarr;</a></p>
 </div>
-
+<div class="container">
 <div class="panel">
-  <div class="panel-title">YOUR DETAILS</div>
-  <div class="input-grid" style="margin-bottom:1rem;">
+  <div class="panel-title">Your details</div>
+  <div class="input-grid" style="margin-bottom:1rem">
     <div class="fg">
       <label>Gross annual salary (&pound;)</label>
       <input type="text" id="grossSalary" placeholder="35,000" inputmode="numeric">
     </div>
     <div class="fg">
       <label>Tax code</label>
-      <input type="text" id="taxCode" value="1257L" style="text-transform:uppercase;">
+      <input type="text" id="taxCode" value="1257L" style="">
       <div class="hint">Found on your payslip. 1257L is the standard 2025/26 code</div>
     </div>
   </div>
-  <div class="input-grid" style="margin-bottom:1rem;">
+  <div class="input-grid" style="margin-bottom:1rem">
     <div class="fg">
       <label>Student loan</label>
       <select id="studentLoan">
@@ -345,7 +299,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       <div class="hint">Your contribution only, not employer's</div>
     </div>
   </div>
-  <div style="margin-bottom:1rem;">
+  <div style="margin-bottom:1rem">
     <div class="fg">
       <label>Pension type</label>
       <div class="radio-group">
@@ -354,13 +308,13 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       </div>
     </div>
   </div>
-  <div style="margin-bottom:1rem;">
+  <div style="margin-bottom:1rem">
     <div class="checkbox-group">
       <input type="checkbox" id="isScotland">
       <label for="isScotland">I pay Scottish income tax</label>
     </div>
   </div>
-  <div class="fg" style="margin-bottom:0.5rem;">
+  <div class="fg" style="margin-bottom:0.5rem">
     <label>Pay period</label>
     <div class="period-toggle">
       <button class="period-btn" data-period="annual" onclick="setPeriod('annual')">Annual</button>
@@ -379,12 +333,12 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <!-- Stacked bar -->
   <div class="panel" id="barPanel">
-    <div class="panel-title">WHERE YOUR SALARY GOES</div>
+    <div class="panel-title">Where your salary goes</div>
     <div class="stacked-bar-wrap">
       <div class="stacked-bar" id="stackedBar"></div>
       <div class="bar-legend" id="barLegend"></div>
     </div>
-    <div style="overflow-x:auto;">
+    <div style="overflow-x:auto">
       <table class="breakdown-table" id="breakdownTable"></table>
     </div>
   </div>
@@ -394,15 +348,15 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <!-- Tax Saving Explorer -->
   <div class="panel explorer" id="explorerPanel">
-    <div class="explorer-header">COULD YOU PAY LESS TAX?</div>
+    <div class="explorer-header">Could you pay less tax?</div>
     <div class="explorer-sub">For illustration purposes only &mdash; not financial advice</div>
     <div class="slider-wrap">
       <div class="slider-label">Extra monthly pension contribution: <span class="slider-val" id="sliderVal">&pound;0</span></div>
       <input type="range" id="extraPensionSlider" min="0" max="500" step="10" value="0" oninput="updateExplorer()">
     </div>
     <div class="explorer-grid" id="explorerGrid"></div>
-    <div class="explorer-projection" id="explorerProj" style="display:none;"></div>
-    <div style="overflow-x:auto;">
+    <div class="explorer-projection" id="explorerProj" style="display:none"></div>
+    <div style="overflow-x:auto">
       <table class="compare-table" id="compareTable"></table>
     </div>
     <div class="disclaimer">
@@ -413,7 +367,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <!-- Educational content -->
 <div class="edu-section">
-  <h2>UNDERSTANDING YOUR PAYSLIP</h2>
+  <h2>Understanding your payslip</h2>
 
   <h3>The Journey From Gross to Net</h3>
   <p>Your gross salary is what your employer pays for your role. But before money reaches your bank account, several deductions are taken. Income tax is collected under PAYE (Pay As You Earn), National Insurance funds the state pension and NHS, and any student loan repayment is collected automatically once you earn above the threshold.</p>
@@ -433,9 +387,9 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </div>
 
 <!-- FAQ -->
-<div style="text-align:center;margin:1.5rem 0;padding:1rem;background:rgba(45,212,160,0.06);border:1px solid rgba(45,212,160,0.2);border-radius:8px"><a href="https://www.gov.uk/check-income-tax-current-year" target="_blank" rel="noopener noreferrer" style="color:#2dd4a0;font-weight:600;text-decoration:none;font-size:0.95rem">Check your Income Tax estimate &rarr; GOV.UK</a><div style="font-size:0.7rem;color:#4a5568;margin-top:4px">Opens in a new tab — official UK Government website</div></div>
+<div style="text-align:center;margin:1.5rem 0;padding:1rem;background:var(--green-dim);border:1px solid var(--green-dim)"><a href="https://www.gov.uk/check-income-tax-current-year" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:600;text-decoration:none;font-size:1rem">Check your Income Tax estimate &rarr; GOV.UK</a><div style="font-size:0.875rem;color:var(--muted);margin-top:4px">Opens in a new tab — official UK Government website</div></div>
 <div class="faq-section">
-  <h2>FREQUENTLY ASKED QUESTIONS</h2>
+  <h2>Frequently asked questions</h2>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">How is take-home pay calculated?</div>
     <div class="faq-a"><p>Your employer deducts income tax, National Insurance, pension contributions, and student loan repayments from your gross salary. What's left is your take-home (net) pay. This calculator uses 2025/26 HMRC rates and thresholds.</p></div>
@@ -463,14 +417,11 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </div>
 
 <div class="cta-card">
-  <h3>UK TAX MATHS &mdash; FREE COURSE</h3>
+  <h3>UK tax maths &mdash; free course</h3>
   <p>Understand exactly how income tax, National Insurance, and the personal allowance work. Marginal vs effective rates, the &pound;100k trap, Scottish comparison, and more. Completely free.</p>
   <a href="/everyday/tax/" class="cta-link">Start the free course &rarr;</a>
 </div>
 
-<div class="footer">
-  <p><a href="/">MathsWins</a> &middot; <a href="/tools/">Tools</a> &middot; <a href="/everyday/">Everyday Maths</a><br>&copy; 2026 MathsWins. Not financial advice.<br><a href="/restore/">Restore Access</a></p>
-</div>
 </div>
 
 <script>
@@ -750,7 +701,7 @@ function renderResults(r) {
   const heroCard = document.getElementById('heroCard');
   const pctGross = ((r.takeHome / r.gross) * 100).toFixed(1);
   heroCard.innerHTML = `
-    <div style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);margin-bottom:0.5rem;">${pLabel} Take-Home Pay</div>
+    <div style="font-size:0.75rem;font-weight:600;color:var(--muted);margin-bottom:0.5rem;">${pLabel} Take-Home Pay</div>
     <div class="big-num">${fmt(r.takeHome / d)}</div>
     <div class="equiv">
       ${currentPeriod !== 'annual' ? `${fmtInt(r.takeHome)}/year` : ''}
@@ -948,11 +899,16 @@ document.getElementById('grossSalary').addEventListener('keydown', function(e) {
   }
 });
 </script>
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

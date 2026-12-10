@@ -9,60 +9,51 @@
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
 <link rel="canonical" href="https://mathswins.co.uk/tools/impermanent-loss/">
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/content.css">
 <style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--orange:#f97316;--orange-dim:rgba(249,115,22,0.10);--green:#2dd4a0;--green-dim:rgba(45,212,160,0.10);--red:#ef5350;--red-dim:rgba(239,83,80,0.10);--gold:#d4a847;--cyan:#22d3ee;--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568;}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
-.container{max-width:900px;margin:0 auto;padding:2rem 1.25rem 4rem;}
-.nav-bar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--border);margin-bottom:2rem;}
-.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);text-decoration:none;letter-spacing:0.06em;}.nav-brand span{color:var(--text-bright);}
-.nav-link{font-size:0.85rem;font-weight:600;color:var(--orange);text-decoration:none;padding:0.4rem 1rem;border:1px solid var(--orange);border-radius:4px;}
-.hero{text-align:center;margin-bottom:2rem;}
-.hero-eyebrow{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:var(--orange);margin-bottom:0.5rem;}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--text-bright);letter-spacing:0.04em;line-height:1.1;margin-bottom:0.75rem;}
-.hero-sub{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--cyan);max-width:560px;margin:0 auto;}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1.25rem;}
-.panel-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);letter-spacing:0.05em;margin-bottom:1rem;}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-@media(max-width:600px){.form-grid{grid-template-columns:1fr;}}
-.fg{display:flex;flex-direction:column;gap:0.3rem;}
-.fg label{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);}
-.fg input{font-family:'DM Mono',monospace;font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;color:var(--text-bright);outline:none;}
-.fg input:focus{border-color:var(--orange);}
-.fg .hint{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.75rem;color:var(--muted);}
-.calc-btn{font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;padding:0.85rem;background:var(--orange);color:#fff;border:none;border-radius:6px;cursor:pointer;width:100%;margin:1.25rem 0;}
-.results{display:none;}.results.show{display:block;}
-.il-display{text-align:center;padding:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:1rem;}
-.il-pct{font-family:'DM Mono',monospace;font-size:2.5rem;font-weight:500;}
-.il-neg{color:var(--red);}
-.il-label{font-size:0.85rem;color:var(--muted);margin-top:0.25rem;}
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0;}
-@media(max-width:600px){.compare{grid-template-columns:1fr;}}
-.compare-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;}
-.compare-card.hl{border-color:var(--orange);}
-.cc-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--muted);letter-spacing:0.05em;margin-bottom:0.75rem;}
-.cc-row{display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid var(--border);}
-.cc-row:last-child{border-bottom:none;}
-.cc-val{font-family:'DM Mono',monospace;font-weight:500;font-size:0.95rem;}
-.cc-val.green{color:var(--green);}.cc-val.red{color:var(--red);}.cc-val.bright{color:var(--text-bright);}
-.il-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:0.8rem;}
-.il-table th{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);padding:0.5rem;text-align:left;border-bottom:2px solid var(--border);}
-.il-table td{padding:0.4rem 0.5rem;border-bottom:1px solid var(--border);font-family:'DM Mono',monospace;}
-.il-table .current{background:var(--orange-dim);font-weight:600;}
-.mb{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:1rem;font-family:'DM Mono',monospace;font-size:0.82rem;color:var(--text-bright);line-height:1.7;margin:1rem 0;}
-.pln{font-family:'Crimson Pro',serif;font-style:italic;color:var(--cyan);background:rgba(34,211,238,0.08);border-left:3px solid var(--cyan);padding:0.85rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0;font-size:0.92rem;}
-.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--orange);border-radius:0 10px 10px 0;padding:1.5rem;margin-top:2rem;}
-.cta-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--orange);margin-bottom:0.5rem;}
-.cta-card p{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.92rem;color:var(--text);margin-bottom:0.75rem;}
-.cta-link{font-weight:600;font-size:0.9rem;color:var(--orange);text-decoration:none;}
-.footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border);text-align:center;}
-.footer p{font-size:0.72rem;color:var(--muted);line-height:1.8;}
-.footer a{color:var(--muted);text-decoration:underline;}
+.panel{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem}
+.panel-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.792rem;color:var(--text-bright);margin-bottom:1rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+.fg{display:flex;flex-direction:column;gap:0.3rem}
+.fg label{font-size:0.875rem;font-weight:600;color:var(--muted)}
+.fg input{font-family:var(--fs-mono);font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);color:var(--text-bright);outline:none}
+.fg input:focus{border-color:var(--orange)}
+.fg .hint{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted)}
+.calc-btn{font-family:var(--fs-body);font-weight:700;font-size:1rem;padding:0.85rem;background:var(--orange);color:#fff;border:none;cursor:pointer;width:100%;margin:1.25rem 0}
+.results{display:none}
+.results.show{display:block}
+.il-display{text-align:center;padding:1.5rem;background:var(--surface);border:1px solid var(--border);margin-bottom:1rem}
+.il-pct{font-family:var(--fs-mono);font-size:2.5rem;font-weight:500}
+.il-neg{color:var(--red)}
+.il-label{font-size:0.952rem;color:var(--muted);margin-top:0.25rem}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+@media(max-width:600px){.compare{grid-template-columns:1fr}}
+.compare-card{background:var(--surface);border:1px solid var(--border);padding:1.25rem}
+.compare-card.hl{border-color:var(--orange)}
+.cc-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.72rem;color:var(--muted);margin-bottom:0.75rem}
+.cc-row{display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid var(--border)}
+.cc-row:last-child{border-bottom:none}
+.cc-val{font-family:var(--fs-mono);font-weight:500;font-size:1rem}
+.cc-val.green{color:var(--green)}
+.cc-val.red{color:var(--red)}
+.cc-val.bright{color:var(--text-bright)}
+.il-table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:0.896rem}
+.il-table th{font-size:0.875rem;color:var(--muted);padding:0.5rem;text-align:left;border-bottom:2px solid var(--border)}
+.il-table td{padding:0.4rem 0.5rem;border-bottom:1px solid var(--border);font-family:var(--fs-mono)}
+.il-table .current{background:var(--orange-dim);font-weight:600}
+.mb{background:var(--surface2);border:1px solid var(--border2);padding:1rem;font-family:var(--fs-mono);font-size:0.918rem;color:var(--text-bright);line-height:1.7;margin:1rem 0}
+.pln{font-family:var(--fs-body);color:var(--cyan);background:var(--cyan-dim);border-left:3px solid var(--cyan);padding:0.85rem 1rem;margin:1rem 0;font-size:1rem}
+.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--orange);padding:1.5rem;margin-top:2rem}
+.cta-card h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.864rem;color:var(--orange);margin-bottom:0.5rem}
+.cta-card p{font-family:var(--fs-body);font-size:1rem;color:var(--text);margin-bottom:0.75rem}
+.cta-link{font-weight:600;font-size:1rem;color:var(--orange);text-decoration:none}
 </style>
 <!-- gen:analytics -->
 <script>
@@ -135,21 +126,20 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is impermanent loss?","acceptedAnswer":{"@type":"Answer","text":"When you provide liquidity to a pool and one token's price changes relative to the other, you end up with less value than if you'd just held the tokens. That difference is impermanent loss."}},{"@type":"Question","name":"Why is it called 'impermanent'?","acceptedAnswer":{"@type":"Answer","text":"Because the loss only becomes permanent when you withdraw. If prices return to the original ratio, the loss disappears. In practice, it's usually permanent."}},{"@type":"Question","name":"How much impermanent loss at 2x price change?","acceptedAnswer":{"@type":"Answer","text":"If one token doubles relative to the other, impermanent loss is about 5.7%. At 5x it's 25.5%. The relationship is non-linear."}},{"@type":"Question","name":"Do LP fees offset impermanent loss?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. High-volume pools generate fees that can exceed impermanent loss. Low-volume pools rarely do. Always calculate net return, not just APY."}},{"@type":"Question","name":"How can I reduce impermanent loss?","acceptedAnswer":{"@type":"Answer","text":"Use stablecoin pairs (minimal price divergence), concentrated liquidity ranges, or single-sided staking. Or just hold — impermanent loss affects LPs, not holders."}}]}
 </script>
 </head>
-<body>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
-<div class="container">
-<nav class="nav-bar">
-  <a href="/" class="nav-brand">MATHS<span>WINS</span></a>
-  <a href="/academy/crypto-trading/" class="nav-link">Crypto Trading Maths →</a>
-</nav>
-<div class="hero">
-  <div class="hero-eyebrow">Free Tool</div>
-  <h1>IMPERMANENT LOSS CALCULATOR</h1>
-  <div class="hero-sub">Enter token prices before and after. See exactly how much providing liquidity cost you compared to simply holding — and the fee income needed to break even.</div>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="−">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Impermanent loss calculator</span></p>
+<h1>Impermanent loss calculator</h1>
+<p>Enter token prices before and after. See exactly how much providing liquidity cost you compared to simply holding — and the fee income needed to break even.</p>
+<p class="fs-start"><a class="fs-btn" href="/academy/crypto-trading/">Crypto Trading Maths</a></p>
 </div>
-
+<div class="container">
 <div class="panel">
-  <div class="panel-title">POOL DETAILS</div>
+  <div class="panel-title">Pool details</div>
   <div class="form-grid">
     <div class="fg"><label>Token A price (entry)</label><input type="number" id="priceA1" value="3000" min="0.0001" step="any"><div class="hint">e.g., ETH at time of deposit</div></div>
     <div class="fg"><label>Token A price (now)</label><input type="number" id="priceA2" value="4500" min="0.0001" step="any"></div>
@@ -166,8 +156,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <div class="results" id="results"></div>
 
-<div class="panel" style="margin-top:2rem;">
-  <div class="panel-title">THE FORMULA</div>
+<div class="panel" style="margin-top:2rem">
+  <div class="panel-title">The formula</div>
   <div class="mb">Impermanent Loss = 2√r / (1 + r) - 1
 
 where r = price_ratio (new relative price / old relative price)
@@ -182,14 +172,13 @@ IL is "impermanent" only if price returns to entry level.</div>
 </div>
 
 <div class="cta-card">
-  <h3>CRYPTO TRADING MATHS</h3>
+  <h3>Crypto Trading Maths</h3>
   <p>Module 4 derives impermanent loss from first principles, proves the formula algebraically, and teaches you when LP returns beat holding and when they don't. 10 modules, 126 scenarios. Module 1 free.</p>
   <a href="/academy/crypto-trading/" class="cta-link">Explore the full course →</a>
 </div>
-<div style="margin-top:1rem;padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;">
-  <p style="font-size:0.78rem;color:var(--muted);">This is mathematical education, not financial advice.</p>
+<div style="margin-top:1rem;padding:1rem;background:var(--surface);border:1px solid var(--border)">
+  <p style="font-size:0.875rem;color:var(--muted)">This is mathematical education, not financial advice.</p>
 </div>
-<div class="footer"><p><a href="/">MathsWins</a> · <a href="/tools/">Tools</a> · <a href="/academy/">Academy</a><br>© 2026 MathsWins.<br><a href="/restore/">Restore Access</a></p></div>
 </div>
 
 <script>
@@ -294,23 +283,27 @@ Break-even daily volume: ${fmt(breakEvenVolume)}
 }
 calculate();
 </script>
-<style>.faq-section{max-width:800px;margin:3rem auto;padding:0 1.5rem}.faq-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#e8ecf4;margin-bottom:1.5rem;letter-spacing:.03em}.faq-item{border-bottom:1px solid #161c28;padding:0}.faq-item summary{padding:1rem 0;cursor:pointer;font-weight:600;color:#e8ecf4;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center}.faq-item summary::after{content:'+';color:#d4a847;font-size:1.3rem;font-weight:700;transition:transform 0.2s}.faq-item[open] summary::after{transform:rotate(45deg)}.faq-item p{padding:0 0 1rem;color:#94a3b8;line-height:1.7;font-size:0.95rem}</style>
 <div class="faq-section">
-<h2 class="faq-title">FREQUENTLY ASKED QUESTIONS</h2>
+<h2 class="faq-title">Frequently asked questions</h2>
 <details class="faq-item"><summary>What is impermanent loss?</summary><p>When you provide liquidity to a pool and one token's price changes relative to the other, you end up with less value than if you'd just held the tokens. That difference is impermanent loss.</p></details>
 <details class="faq-item"><summary>Why is it called 'impermanent'?</summary><p>Because the loss only becomes permanent when you withdraw. If prices return to the original ratio, the loss disappears. In practice, it's usually permanent.</p></details>
 <details class="faq-item"><summary>How much impermanent loss at 2x price change?</summary><p>If one token doubles relative to the other, impermanent loss is about 5.7%. At 5x it's 25.5%. The relationship is non-linear.</p></details>
 <details class="faq-item"><summary>Do LP fees offset impermanent loss?</summary><p>Sometimes. High-volume pools generate fees that can exceed impermanent loss. Low-volume pools rarely do. Always calculate net return, not just APY.</p></details>
 <details class="faq-item"><summary>How can I reduce impermanent loss?</summary><p>Use stablecoin pairs (minimal price divergence), concentrated liquidity ranges, or single-sided staking. Or just hold — impermanent loss affects LPs, not holders.</p></details>
 </div>
+</main>
 <!-- gen:crypto-notice -->
-<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>Cryptoassets are not regulated in the UK. Capital at risk.</strong></aside>
+<aside class="mw-notice" role="note"><strong>Cryptoassets are not regulated in the UK. Capital at risk.</strong></aside>
 <!-- /gen:crypto-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

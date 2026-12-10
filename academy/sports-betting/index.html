@@ -4,7 +4,7 @@
   CC: This is complete — ship as-is or split if needed.
 -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,11 +22,13 @@
 {"@context":"https://schema.org","@type":"Course","name":"Sports Betting Maths","description":"16 modules teaching sports betting mathematics: odds, probability, overround, value betting, Poisson modelling, Asian handicaps, exchange maths, and more","provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"},"educationalLevel":"Adult Education","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"Self-paced"}}
 </script>
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/content.css">
 <!-- gen:analytics -->
 <script>
 /* Analytics: nothing is requested from Google until the visitor accepts.
@@ -85,97 +87,110 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#06080c;--surface:#0c0f16;--surface2:#111620;--border:#1a2030;--border2:#242e40;--accent:#2563eb;--accent-dim:rgba(37,99,235,.08);--green-bright:#2dd4a0;--red-bright:#ef5350;--gold:#d4a847;--text:#d8dce4;--text-bright:#f0f2f6;--muted:#5a6478}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
-.outer{max-width:800px;margin:0 auto;padding:0 1rem 2rem}
-.hero{text-align:center;padding:3rem 0 1.5rem;border-bottom:1px solid var(--border)}
-.hero-ey{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:.04em;color:var(--text-bright);line-height:1.1}
-.hero h1 span{color:var(--accent)}
-.hero .tag{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--muted);margin-top:.5rem}
-.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:1.5rem 0}
-.sc{background:var(--surface);padding:.8rem .4rem;text-align:center}
-.sc .sn{font-family:'DM Mono',monospace;font-size:1.3rem;font-weight:500;color:var(--accent)}
-.sc .sl{font-size:.58rem;color:var(--muted);margin-top:.15rem;line-height:1.3}
-.screen{display:none}.screen.active{display:block}
-.mc{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.6rem .8rem;margin-bottom:.3rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:all .12s}
-.mc:hover{border-color:var(--accent);transform:translateX(3px)}
-.mc .mn{font-size:.82rem;font-weight:600}.mc .md{font-size:.65rem;color:var(--muted)}.mc .mq{font-family:'DM Mono',monospace;font-size:.62rem;color:var(--muted)}
-.mc.locked{opacity:.5;pointer-events:none;position:relative}
-.mc.locked::after{content:'\1F512';position:absolute;right:.8rem;top:50%;transform:translateY(-50%);font-size:.9rem}
-.mc.locked:hover{border-color:var(--border);transform:none}
-.unlock-banner{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:1rem;margin:.8rem 0;text-align:center}
-.unlock-banner h4{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:.3rem}
-.unlock-banner p{font-size:.75rem;color:var(--muted);margin-bottom:.5rem}
-.unlock-banner .unlock-btn{display:inline-block;padding:.4rem 1.2rem;border:2px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent);font-family:'DM Mono',monospace;font-size:.72rem;font-weight:500;cursor:pointer;transition:all .15s}
-.unlock-banner .unlock-btn:hover{background:var(--accent);color:#fff}
-.unlock-banner .unlock-price{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--muted);margin-top:.3rem}
-.tier-hdr{display:flex;align-items:center;gap:.5rem;margin:.6rem 0 .3rem}
-.tb{font-family:'DM Mono',monospace;font-size:.58rem;padding:2px 8px;border-radius:5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
-.tb-b{background:rgba(37,99,235,.12);color:var(--accent)}
-.tb-a{background:rgba(212,168,71,.08);color:var(--gold)}
-.tb-m{background:rgba(239,83,80,.1);color:var(--red-bright)}
-.tp{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--muted)}
-.cta{display:block;margin:1rem auto;padding:.55rem 1.5rem;border-radius:8px;font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;border:2px solid var(--accent);background:var(--accent);color:#fff;text-align:center;max-width:300px}
-.bb{display:inline-block;margin:.4rem 0;padding:.3rem .9rem;border:none;border-radius:6px;background:var(--border);color:var(--text);font-family:'Outfit',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer}
-.nb{display:inline-block;margin-top:.3rem;padding:.3rem .9rem;border:none;border-radius:6px;background:var(--accent);color:#fff;font-family:'Outfit',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer}
-.tut{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:.5rem;line-height:1.75;font-size:.85rem}
-.tut h3{color:var(--accent);font-size:.88rem;margin-bottom:.3rem}
+.tb-b{background:var(--blue-dim);color:var(--accent)}
+.tb-a{background:var(--gold-dim);color:var(--gold)}
+.tb-m{background:var(--red-dim);color:var(--red-bright)}
+.nb{display:inline-block;margin-top:.3rem;padding:.3rem .9rem;border:none;background:var(--accent);color:#fff;font-family:var(--fs-body);font-size:0.875rem;font-weight:600;cursor:pointer}
+.tut{background:var(--surface);border:1px solid var(--border);padding:1.1rem;margin-bottom:.5rem;line-height:1.75;font-size:0.952rem}
+.tut h3{color:var(--accent);font-size:0.986rem;margin-bottom:.3rem}
 .tut p{margin-bottom:.4rem}
-.tut .pt{padding:.4rem .7rem;margin:.4rem 0;border-radius:6px;border-left:3px solid var(--accent);background:var(--accent-dim)}
-.tut .dg{padding:.4rem .7rem;margin:.4rem 0;border-radius:6px;border-left:3px solid var(--red-bright);background:rgba(239,83,80,.06);color:var(--red-bright)}
-.tut .mb{font-family:'DM Mono',monospace;background:var(--bg);border-radius:6px;padding:.5rem;margin:.4rem 0;font-size:.78rem;line-height:1.8}
-.tut .mb .pos{color:var(--green-bright)}.tut .mb .neg{color:var(--red-bright)}
-.tut .pln{font-family:'Crimson Pro',serif;font-size:.88rem;color:#0e9aa7;font-style:italic;margin:.3rem 0}
-.disc{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:1rem;margin:1rem 0}
-.disc p{font-family:'Crimson Pro',serif;font-size:.85rem;color:var(--muted);line-height:1.6;font-style:italic;margin-bottom:.3rem}
+.tut .pt{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--accent);background:var(--accent-dim)}
+.tut .dg{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--red-bright);background:var(--red-dim);color:var(--red-bright)}
+.tut .mb{font-family:var(--fs-mono);background:var(--bg);padding:.5rem;margin:.4rem 0;font-size:0.875rem;line-height:1.8}
+.tut .mb .pos{color:var(--green-bright)}
+.tut .mb .neg{color:var(--red-bright)}
+.tut .pln{font-family:var(--fs-body);font-size:0.986rem;color:var(--cyan);margin:.3rem 0}
+.disc{background:var(--surface);border:1px solid var(--border2);padding:1rem;margin:1rem 0}
+.disc p{font-family:var(--fs-body);font-size:0.952rem;color:var(--muted);line-height:1.6;margin-bottom:.3rem}
 .disc p strong{color:var(--accent);font-style:normal}
-/* CALC TOOL */
-.calc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;margin:.5rem 0}
-.calc h3{color:var(--accent);font-size:.82rem;margin-bottom:.4rem}
+.calc{background:var(--surface);border:1px solid var(--border);padding:1rem;margin:.5rem 0}
+.calc h3{color:var(--accent);font-size:0.918rem;margin-bottom:.4rem}
 .calc-row{display:flex;gap:.4rem;align-items:center;margin:.3rem 0;flex-wrap:wrap}
-.calc-row label{font-size:.75rem;color:var(--muted);min-width:100px}
-.calc-row input,.calc-row select{background:var(--bg);border:1px solid var(--border2);border-radius:4px;padding:.3rem .5rem;color:var(--gold);font-family:'DM Mono',monospace;font-size:.8rem;width:100px}
-.calc-result{margin-top:.4rem;padding:.5rem;background:var(--bg);border-radius:6px;font-family:'DM Mono',monospace;font-size:.78rem;line-height:1.8}
-/* SCENARIO PLAYER */
-.sp-hud{display:flex;gap:1rem;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.5rem .8rem;margin-bottom:.5rem;font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted)}
-.sp-hud .sp-stat{text-align:center}.sp-hud .sp-val{font-size:.95rem;font-weight:500;color:var(--accent)}
-.sp-pbar{height:3px;background:var(--border);border-radius:2px;margin:.3rem 0;overflow:hidden}
+.calc-row label{font-size:0.875rem;color:var(--muted);min-width:100px}
+.calc-row input,.calc-row select{background:var(--bg);border:1px solid var(--border2);padding:.3rem .5rem;color:var(--gold);font-family:var(--fs-mono);font-size:0.896rem;width:100px}
+.calc-result{margin-top:.4rem;padding:.5rem;background:var(--bg);font-family:var(--fs-mono);font-size:0.875rem;line-height:1.8}
+.sp-hud{display:flex;gap:1rem;align-items:center;background:var(--surface);border:1px solid var(--border);padding:.5rem .8rem;margin-bottom:.5rem;font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted)}
+.sp-hud .sp-stat{text-align:center}
+.sp-hud .sp-val{font-size:1rem;font-weight:500;color:var(--accent)}
+.sp-pbar{height:3px;background:var(--border);margin:.3rem 0;overflow:hidden}
 .sp-pfill{height:100%;background:var(--accent);transition:width .3s}
-.sp-q{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.1rem;margin-bottom:.5rem}
-.sp-q .sp-qt{font-size:.88rem;line-height:1.6;margin-bottom:.8rem}
-.sp-q input[type=text]{padding:.5rem 1rem;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:6px;font-family:'DM Mono',monospace;font-size:.85rem;width:70%;text-align:center}
-.sp-analysis{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:.5rem;display:none}
+.sp-q{background:var(--surface);border:1px solid var(--border);padding:1.1rem;margin-bottom:.5rem}
+.sp-q .sp-qt{font-size:0.986rem;line-height:1.6;margin-bottom:.8rem}
+.sp-q input[type=text]{padding:.5rem 1rem;background:var(--surface2);color:var(--text);border:1px solid var(--border);font-family:var(--fs-mono);font-size:0.952rem;width:70%;text-align:center}
+.sp-analysis{background:var(--surface);border:1px solid var(--border);padding:1rem;margin-bottom:.5rem;display:none}
 .sp-analysis.show{display:block}
-.sp-analysis .sp-correct{color:var(--green-bright);font-weight:600}.sp-analysis .sp-wrong{color:var(--red-bright);font-weight:600}
-.sp-analysis .sp-detail{font-size:.8rem;color:var(--muted);margin-top:.4rem;line-height:1.6}
-.sp-result{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;text-align:center}
-.sp-result .sp-grade{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--accent);letter-spacing:.04em}
-.sp-result .sp-pct{font-family:'DM Mono',monospace;font-size:1.2rem;color:var(--text-bright)}
-.tut .gd{padding:.4rem .7rem;margin:.4rem 0;border-radius:6px;border-left:3px solid var(--green-bright);background:rgba(45,212,160,.06);color:var(--green-bright)}
+.sp-analysis .sp-correct{color:var(--green-bright);font-weight:600}
+.sp-analysis .sp-wrong{color:var(--red-bright);font-weight:600}
+.sp-analysis .sp-detail{font-size:0.896rem;color:var(--muted);margin-top:.4rem;line-height:1.6}
+.sp-result{background:var(--surface);border:1px solid var(--border);padding:1.5rem;text-align:center}
+.sp-result .sp-grade{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.44rem;color:var(--accent)}
+.sp-result .sp-pct{font-family:var(--fs-mono);font-size:1.2rem;color:var(--text-bright)}
+.tut .gd{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--green-bright);background:var(--green-dim);color:var(--green-bright)}
 .tut h2{color:var(--accent);font-size:1rem;margin-bottom:.5rem}
 .tut ul{margin:.4rem 0 .4rem 1.2rem;color:var(--text)}
 .tut ul li{margin-bottom:.2rem}
-@media(max-width:600px){.hero h1{font-size:2.2rem}.stats-bar{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
-<body>
+<body class="fs fs-page fs-course">
+<a class="fs-skip" href="#main">Skip to content</a>
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-orange" data-sign="×">
+<p class="fs-crumbs"><a href="/academy/">Academy</a><span aria-hidden="true">/</span><span>Sports Betting Maths</span></p>
+<h1>Sports Betting Maths</h1>
+<p>Understand the odds before you place the bet.</p>
+<p class="fs-start"><button type="button" class="fs-btn" onclick="loadMod(0)">Start module 1 for free</button></p>
+</div>
 <div class="outer">
 
 <div id="landing" class="screen active">
-<div class="hero">
-<div class="hero-ey">MathsWins Academy</div>
-<h1>SPORTS BETTING <span>MATHS</span></h1>
-<div class="tag">Understand the odds before you place the bet.</div>
+<section class="fs-buy" aria-labelledby="buy-h">
+<h2 id="buy-h">Choose your access</h2>
+<div id="mw-buy-section">
+<div class="fs-tiers">
+<div class="fs-tier t-paper" data-tier="basic"><span class="fs-tier-name">Basic</span><span class="fs-tier-price" data-price="sports-betting.basic"></span><span class="fs-tier-range" data-tier-range="sports-betting.basic"></span><a class="fs-btn" href="https://buy.stripe.com/00w9AM1MNeWbf3lbv3cwg0y" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="fs-tier t-lime" data-tier="advanced"><span class="fs-tier-name">Advanced</span><span class="fs-tier-price" data-price="sports-betting.advanced"></span><span class="fs-tier-range" data-tier-range="sports-betting.advanced"></span><a class="fs-btn" href="https://buy.stripe.com/eVqcMY6339BR6wPdDbcwg0z" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="fs-tier t-orange" data-tier="master"><span class="fs-tier-name">Master</span><span class="fs-tier-price" data-price="sports-betting.master"></span><span class="fs-tier-range" data-tier-range="sports-betting.master"></span><a class="fs-btn" href="https://buy.stripe.com/5kQ7sEbnn3dtaN5eHfcwg0A" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+<p>One payment, no subscription. A higher tier includes every module of the tiers below it.</p>
+</div>
+<p>Want every course? <a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" rel="noopener">MathsWins Premium</a> opens all of them.</p>
+</section>
+
+<h2 class="fs-band">Basic<span data-price="sports-betting.basic"></span><span data-tier-range="sports-betting.basic"></span></h2>
+<div class="fs-lessons">
+<div class="mc" data-module="1" onclick="loadMod(0)"><span class="mc-n" aria-hidden="true">1</span><span class="mn">How Odds Work</span><span class="md">Fractional, decimal, American. Converting between them. What they actually mean.</span><span class="mq">Tutorial + calc</span></div>
+<div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Implied Probability</span><span class="md">Convert odds to probability. The most important skill in betting.</span><span class="mq">Tutorial + 15</span></div>
+<div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">The Overround</span><span class="md">How bookmakers build in their profit margin on every market.</span><span class="mq">Tutorial + calc</span></div>
+<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Value Betting</span><span class="md">The ONLY way to win long-term. Identifying +EV opportunities.</span><span class="mq">Tutorial + 15</span></div>
+<div class="mc locked" data-module="5" onclick="loadMod(4)"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Why Accumulators Are Terrible</span><span class="md">The maths of compounding house edges. Multi-bet destruction.</span><span class="mq">Tutorial + sim</span></div>
 </div>
 
-<div class="stats-bar">
-<div class="sc"><div class="sn">£14.3bn</div><div class="sl">UK gambling<br>industry revenue 2024</div></div>
-<div class="sc"><div class="sn">95-98%</div><div class="sl">Of recreational bettors<br>lose long-term</div></div>
-<div class="sc"><div class="sn">16</div><div class="sl">Modules from odds<br>to Poisson modelling</div></div>
-<div class="sc"><div class="sn">160+</div><div class="sl">Practice scenarios<br>with worked solutions</div></div>
+<h2 class="fs-band">Advanced<span data-price="sports-betting.advanced"></span><span data-tier-range="sports-betting.advanced"></span></h2>
+<div class="fs-lessons t-lime">
+<div class="mc locked" data-module="6" onclick="loadMod(5)"><span class="mc-n" aria-hidden="true">6</span><span class="mn">Bankroll Management</span><span class="md">Kelly criterion, staking plans, variance. Survive the losing runs.</span><span class="mq">Tutorial</span></div>
+<div class="mc locked" data-module="7" onclick="loadMod(6)"><span class="mc-n" aria-hidden="true">7</span><span class="mn">Building a Model</span><span class="md">Rate your own probabilities. Compare to the market. Find edges.</span><span class="mq">Tutorial</span></div>
+<div class="mc locked" data-module="8" onclick="loadMod(7)"><span class="mc-n" aria-hidden="true">8</span><span class="mn">Market Efficiency & Closing Lines</span><span class="md">The closing line is the most efficient predictor. Can you beat it?</span><span class="mq">Tutorial</span></div>
+<div class="mc locked" data-module="9" onclick="loadMod(8)"><span class="mc-n" aria-hidden="true">9</span><span class="mn">Asian Handicap Mathematics</span><span class="md">Eliminate the draw. Lower overround. Quarter-goal lines decoded.</span><span class="mq">Tutorial + 20 + calc</span></div>
+<div class="mc locked" data-module="10" onclick="loadMod(9)"><span class="mc-n" aria-hidden="true">10</span><span class="mn">HT/FT & Conditional Probability</span><span class="md">Why HT/FT markets carry 15-25% overround. BTTS maths. Correct score traps.</span><span class="mq">Tutorial + 15</span></div>
+<div class="mc locked" data-module="11" onclick="loadMod(10)"><span class="mc-n" aria-hidden="true">11</span><span class="mn">The Poisson Distribution</span><span class="md">Model football goals. Price every market from two numbers. Dixon-Coles correction.</span><span class="mq">Tutorial + 15</span></div>
 </div>
+
+<h2 class="fs-band">Master<span data-price="sports-betting.master"></span><span data-tier-range="sports-betting.master"></span></h2>
+<div class="fs-lessons t-orange">
+<div class="mc locked" data-module="12" onclick="loadMod(11)"><span class="mc-n" aria-hidden="true">12</span><span class="mn">The Mistakes Punters Make</span><span class="md">Quantify every common error in pounds and pence. Favourite-longshot bias. Chasing losses.</span><span class="mq">Tutorial + 15</span></div>
+<div class="mc locked" data-module="13" onclick="loadMod(12)"><span class="mc-n" aria-hidden="true">13</span><span class="mn">Discipline & Selectivity</span><span class="md">Kelly sizing, correlated bets, half-Kelly. Why fewer bets wins more.</span><span class="mq">Tutorial + 15</span></div>
+<div class="mc locked" data-module="14" onclick="loadMod(13)"><span class="mc-n" aria-hidden="true">14</span><span class="mn">Free Bet Mathematics</span><span class="md">SNR vs SR, qualifying bets, lay-off extraction. Maximise every offer.</span><span class="mq">Tutorial + 15</span></div>
+<div class="mc locked" data-module="15" onclick="loadMod(14)"><span class="mc-n" aria-hidden="true">15</span><span class="mn">Exchange Mathematics</span><span class="md">Back, lay, trade. Commission models. Why exchanges beat bookmakers.</span><span class="mq">Tutorial + 15</span></div>
+<div class="mc locked" data-module="16" onclick="loadMod(15)"><span class="mc-n" aria-hidden="true">16</span><span class="mn">In-Play Maths & Live Traps</span><span class="md">Time-adjusted Poisson. Cash-out margins. The speed disadvantage quantified.</span><span class="mq">Tutorial + 15</span></div>
+</div>
+<div class="fs-text">
+
+
+
+
 
 <div class="disc">
 <p>This isn't a tipping service. We don't pick winners. We teach you the <strong>mathematics that bookmakers use to guarantee their profit</strong> — so you understand exactly what you're paying every time you place a bet.</p>
@@ -183,94 +198,15 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 </div>
 
 <div style="margin:1rem 0">
-<div class="tier-hdr"><span class="tb tb-b">Basic</span><span class="tp"><span data-price="sports-betting.basic"></span> — <span data-tier-range="sports-betting.basic"></span></span></div>
-<div class="mc" data-module="1" onclick="loadMod(0)"><div><div class="mn">1. How Odds Work</div><div class="md">Fractional, decimal, American. Converting between them. What they actually mean.</div></div><div class="mq">Tutorial + calc</div></div>
-
-<div id="mw-buy-section" style="margin:1.5rem 0;">
-<h4 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:#e8ecf4;letter-spacing:.03em;margin-bottom:1rem;text-align:center;">CHOOSE YOUR ACCESS</h4>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;">
-
-<div style="background:#0a0d14;border:1px solid #161c28;border-radius:8px;padding:1.25rem;text-align:center;" data-tier="basic">
-<div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#e8ecf4;">BASIC</div>
-<div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:#2563eb;margin:.5rem 0;"><span data-price="sports-betting.basic"></span></div>
-<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;"><span data-tier-range="sports-betting.basic"></span></div>
-<a href="https://buy.stripe.com/00w9AM1MNeWbf3lbv3cwg0y" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:#2563eb;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Basic</a>
-</div>
-
-<div style="background:#0a0d14;border:2px solid #2563eb;border-radius:8px;padding:1.25rem;text-align:center;position:relative;" data-tier="advanced">
-<div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#2563eb;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:.6rem;padding:2px 10px;border-radius:4px;text-transform:uppercase;letter-spacing:.08em;">Most Popular</div>
-<div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#e8ecf4;">ADVANCED</div>
-<div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:#2563eb;margin:.5rem 0;"><span data-price="sports-betting.advanced"></span></div>
-<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;"><span data-tier-range="sports-betting.advanced"></span></div>
-<a href="https://buy.stripe.com/eVqcMY6339BR6wPdDbcwg0z" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:#2563eb;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Advanced</a>
-</div>
-
-<div style="background:#0a0d14;border:1px solid #161c28;border-radius:8px;padding:1.25rem;text-align:center;" data-tier="master">
-<div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#e8ecf4;">MASTER</div>
-<div style="font-family:'DM Mono',monospace;font-size:1.5rem;color:#2563eb;margin:.5rem 0;"><span data-price="sports-betting.master"></span></div>
-<div style="font-size:.8rem;color:#4a5568;margin-bottom:1rem;"><span data-tier-range="sports-betting.master"></span></div>
-<a href="https://buy.stripe.com/5kQ7sEbnn3dtaN5eHfcwg0A" target="_blank" style="display:inline-block;padding:.6rem 1.5rem;background:#2563eb;color:#050709;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;border-radius:6px;text-decoration:none;">Get Master</a>
 </div>
 
 </div>
-<div style="text-align:center;margin-top:.75rem;font-size:.8rem;color:#4a5568;">Lifetime access · Instant delivery · No subscription</div>
+<h2 class="fs-band">More in the Academy</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/poker/"><span class="fs-tile-title">Poker School</span><span class="fs-tile-desc">Pot odds are implied probability by another name. Same maths, different table.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/academy/lottery/"><span class="fs-tile-title">Lottery Maths</span><span class="fs-tile-desc">Accumulators are the lottery of sports betting. The combinatorics explain why.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/academy/trading/"><span class="fs-tile-title">Trading Maths</span><span class="fs-tile-desc">Bookmaker overround and market spread — two names for the same mathematical edge.</span><span class="fs-tile-foot">Open the course</span></a>
 </div>
-
-<div style="text-align:center;margin:1rem 0;padding:.75rem;border:1px solid #161c28;border-radius:6px;background:#0a0d14;">
-<span style="font-family:'Outfit',sans-serif;font-size:.8rem;color:#4a5568;">Want everything? </span>
-<a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.8rem;color:#d4a847;text-decoration:none;">MathsWins Premium →</a>
-</div>
-
-<div class="mc locked" data-module="2" onclick="loadMod(1)"><div><div class="mn">2. Implied Probability</div><div class="md">Convert odds to probability. The most important skill in betting.</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" data-module="3" onclick="loadMod(2)"><div><div class="mn">3. The Overround</div><div class="md">How bookmakers build in their profit margin on every market.</div></div><div class="mq">Tutorial + calc</div></div>
-<div class="mc locked" data-module="4" onclick="loadMod(3)"><div><div class="mn">4. Value Betting</div><div class="md">The ONLY way to win long-term. Identifying +EV opportunities.</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" data-module="5" onclick="loadMod(4)"><div><div class="mn">5. Why Accumulators Are Terrible</div><div class="md">The maths of compounding house edges. Multi-bet destruction.</div></div><div class="mq">Tutorial + sim</div></div>
-
-<div class="tier-hdr"><span class="tb tb-a">Advanced</span><span class="tp"><span data-price="sports-betting.advanced"></span> — <span data-tier-range="sports-betting.advanced"></span></span></div>
-<div class="mc locked" data-module="6" onclick="loadMod(5)"><div><div class="mn">6. Bankroll Management</div><div class="md">Kelly criterion, staking plans, variance. Survive the losing runs.</div></div><div class="mq">Tutorial</div></div>
-<div class="mc locked" data-module="7" onclick="loadMod(6)"><div><div class="mn">7. Building a Model</div><div class="md">Rate your own probabilities. Compare to the market. Find edges.</div></div><div class="mq">Tutorial</div></div>
-<div class="mc locked" data-module="8" onclick="loadMod(7)"><div><div class="mn">8. Market Efficiency & Closing Lines</div><div class="md">The closing line is the most efficient predictor. Can you beat it?</div></div><div class="mq">Tutorial</div></div>
-<div class="mc locked" data-module="9" onclick="loadMod(8)"><div><div class="mn">9. Asian Handicap Mathematics</div><div class="md">Eliminate the draw. Lower overround. Quarter-goal lines decoded.</div></div><div class="mq">Tutorial + 20 + calc</div></div>
-<div class="mc locked" data-module="10" onclick="loadMod(9)"><div><div class="mn">10. HT/FT & Conditional Probability</div><div class="md">Why HT/FT markets carry 15-25% overround. BTTS maths. Correct score traps.</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" data-module="11" onclick="loadMod(10)"><div><div class="mn">11. The Poisson Distribution</div><div class="md">Model football goals. Price every market from two numbers. Dixon-Coles correction.</div></div><div class="mq">Tutorial + 15</div></div>
-
-<div class="tier-hdr"><span class="tb tb-m">Master</span><span class="tp"><span data-price="sports-betting.master"></span> — <span data-tier-range="sports-betting.master"></span></span></div>
-<div class="mc locked" data-module="12" onclick="loadMod(11)"><div><div class="mn">12. The Mistakes Punters Make</div><div class="md">Quantify every common error in pounds and pence. Favourite-longshot bias. Chasing losses.</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" data-module="13" onclick="loadMod(12)"><div><div class="mn">13. Discipline & Selectivity</div><div class="md">Kelly sizing, correlated bets, half-Kelly. Why fewer bets wins more.</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" data-module="14" onclick="loadMod(13)"><div><div class="mn">14. Free Bet Mathematics</div><div class="md">SNR vs SR, qualifying bets, lay-off extraction. Maximise every offer.</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" data-module="15" onclick="loadMod(14)"><div><div class="mn">15. Exchange Mathematics</div><div class="md">Back, lay, trade. Commission models. Why exchanges beat bookmakers.</div></div><div class="mq">Tutorial + 15</div></div>
-<div class="mc locked" data-module="16" onclick="loadMod(15)"><div><div class="mn">16. In-Play Maths & Live Traps</div><div class="md">Time-adjusted Poisson. Cash-out margins. The speed disadvantage quantified.</div></div><div class="mq">Tutorial + 15</div></div>
-</div>
-
-<button class="cta" onclick="loadMod(0)">Try Module 1 Free</button>
-
-<div style="max-width:700px;margin:2rem auto;padding:1.5rem;border-top:1px solid #161c28">
-<div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#4a5568;letter-spacing:.05em;margin-bottom:1rem">YOU MIGHT ALSO LIKE</div>
-<div style="display:flex;gap:1rem;flex-wrap:wrap">
-<a href="/academy/poker/" style="flex:1;min-width:200px;padding:1rem;background:#0a0d14;border:1px solid #161c28;border-radius:8px;text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='#d4a847'" onmouseout="this.style.borderColor='#161c28'">
-<div style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;color:#e8ecf4;margin-bottom:.3rem">Poker School</div>
-<div style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.8rem;color:#4a5568">Same EV framework</div>
-</a>
-</div>
-</div>
-
-<section class="related-courses" style="margin-top:3rem;padding:2rem;background:var(--surface);border:1px solid var(--border);border-radius:10px">
-<h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-bottom:1.5rem;letter-spacing:.05em">EXPLORE THE ACADEMY</h3>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem">
-<a href="/academy/poker/" style="display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid #2dd4a0;border-radius:6px;text-decoration:none;transition:border-color .2s">
-<span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#2dd4a0;display:block;margin-bottom:.25rem">POKER SCHOOL</span>
-<span style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.9rem;color:var(--text);line-height:1.4">Pot odds are implied probability by another name. Same maths, different table.</span>
-</a>
-<a href="/academy/lottery/" style="display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid #facc15;border-radius:6px;text-decoration:none;transition:border-color .2s">
-<span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#facc15;display:block;margin-bottom:.25rem">LOTTERY MATHS</span>
-<span style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.9rem;color:var(--text);line-height:1.4">Accumulators are the lottery of sports betting. The combinatorics explain why.</span>
-</a>
-<a href="/academy/trading/" style="display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid #10b981;border-radius:6px;text-decoration:none;transition:border-color .2s">
-<span style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#10b981;display:block;margin-bottom:.25rem">TRADING MATHS</span>
-<span style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.9rem;color:var(--text);line-height:1.4">Bookmaker overround and market spread — two names for the same mathematical edge.</span>
-</a>
-</div>
-</section>
 </div>
 
 <div id="lesson" class="screen">
@@ -291,8 +227,6 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 </div>
 </div>
 
-<script src="/assets/pricing.js"></script>
-<script src="/auth/mw-auth.js"></script>
 <script>
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
 function backToLanding(){document.getElementById('scenarioArea').style.display='none';document.getElementById('resultArea').style.display='none';show('landing')}
@@ -782,7 +716,7 @@ c.innerHTML=`
 <div class="tut">
   <h2>Module 9: Asian Handicap Mathematics</h2>
 
-  <div class="pt" style="border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem;border-radius:0 6px 6px 0;margin-bottom:1.5rem;">
+  <div class="pt" style="border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem;margin-bottom:1.5rem;">
     Asian handicaps eliminate the draw. That single change reduces the bookmaker's overround from 5-8% to 2-4%. Over hundreds of bets, this difference is worth real money.
   </div>
 
@@ -939,7 +873,7 @@ c.innerHTML=`
 <div class="tut">
   <h2>Module 10: Half-Time/Full-Time & Conditional Probability</h2>
 
-  <div class="pt" style="border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem;border-radius:0 6px 6px 0;margin-bottom:1.5rem;">
+  <div class="pt" style="border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem;margin-bottom:1.5rem;">
     HT/FT markets carry 15-25% overround — three to five times worse than the match result market. The maths explains exactly why, and when (rarely) they can still offer value.
   </div>
 
@@ -1040,7 +974,7 @@ c.innerHTML=`
 <div class="tut">
   <h2>Module 11: The Poisson Distribution</h2>
 
-  <div class="pt" style="border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem;border-radius:0 6px 6px 0;margin-bottom:1.5rem;">
+  <div class="pt" style="border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem;margin-bottom:1.5rem;">
     The Poisson distribution is the foundation of every serious football betting model. With two numbers — each team's expected goals — you can price every market on the match.
   </div>
 
@@ -1181,7 +1115,7 @@ c.innerHTML=`
 <div class="tut">
   <h2>Module 12: The Mistakes the Average Punter Makes</h2>
 
-  <div class="pt" style="border-left:3px solid var(--red-bright);background:rgba(239,83,80,.06);padding:1rem;border-radius:0 6px 6px 0;margin-bottom:1.5rem;">
+  <div class="pt" style="border-left:3px solid var(--red-bright);background:var(--red-dim);padding:1rem;margin-bottom:1.5rem;">
     Every common betting behaviour has a mathematical cost. This module quantifies each one in pounds and pence. No judgement — just numbers.
   </div>
 
@@ -1295,7 +1229,7 @@ c.innerHTML=`
 <div class="tut">
   <h2>Module 13: Discipline, Focus & the Mathematics of Selectivity</h2>
 
-  <div class="pt" style="border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem;border-radius:0 6px 6px 0;margin-bottom:1.5rem;">
+  <div class="pt" style="border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem;margin-bottom:1.5rem;">
     The single most important mathematical principle in profitable betting is selectivity. Betting less, not more. 3 bets at 5% edge beats 30 bets at 0.5% edge.
   </div>
 
@@ -1409,7 +1343,7 @@ c.innerHTML=`
 <div class="tut">
   <h2>Module 14: Free Bet Mathematics</h2>
 
-  <div class="pt" style="border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem;border-radius:0 6px 6px 0;margin-bottom:1.5rem;">
+  <div class="pt" style="border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem;margin-bottom:1.5rem;">
     Bookmakers give away millions in free bets. Most punters waste them on accumulators. The maths of free bet extraction is precise — and the optimal strategy maximises every penny.
   </div>
 
@@ -1528,7 +1462,7 @@ c.innerHTML=`
 <div class="tut">
   <h2>Module 15: Exchange Mathematics</h2>
 
-  <div class="pt" style="border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem;border-radius:0 6px 6px 0;margin-bottom:1.5rem;">
+  <div class="pt" style="border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem;margin-bottom:1.5rem;">
     On an exchange, you bet against other punters, not the bookmaker. The margin drops from 4-8% to 1-3%. That's the single biggest mathematical improvement available to any bettor.
   </div>
 
@@ -1662,7 +1596,7 @@ c.innerHTML=`
 <div class="tut">
   <h2>Module 16: In-Play Mathematics & Live Betting Traps</h2>
 
-  <div class="pt" style="border-left-color:var(--red-bright);background:rgba(239,83,80,0.08);">
+  <div class="pt" style="border-left-color:var(--red-bright);background:var(--red-dim);">
     In-play betting is the fastest-growing segment of the betting industry — and the segment where the bookmaker's mathematical advantage is largest. You are betting against algorithms that reprice faster than you can think.
   </div>
 
@@ -1754,8 +1688,8 @@ By the time you place an in-play bet:
 
   <div class="pt">The mathematical reality of in-play betting for retail punters: higher overround, slower execution, emotional decision-making, and algorithmic opponents. Use in-play for exchange trading and position management — not for new speculative bets.</div>
 
-  <p style="margin-top:1.5rem;padding:1rem;background:rgba(37,99,235,0.08);border-left:3px solid #2563eb;border-radius:0 6px 6px 0;">
-    <strong style="color:#2563eb;">This completes Sports Betting Maths.</strong> Across 16 modules, you've learned: how odds work, implied probability, bookmaker overround, value identification, accumulator traps, market analysis, bankroll management, Asian handicaps, conditional probability, Poisson/Dixon-Coles modelling, common mistakes, discipline and selectivity, free bet extraction, exchange mathematics, and in-play pricing.
+  <p style="margin-top:1.5rem;padding:1rem;background:var(--blue-dim);border-left:3px solid var(--blue);">
+    <strong style="color:var(--blue);">This completes Sports Betting Maths.</strong> Across 16 modules, you've learned: how odds work, implied probability, bookmaker overround, value identification, accumulator traps, market analysis, bankroll management, Asian handicaps, conditional probability, Poisson/Dixon-Coles modelling, common mistakes, discipline and selectivity, free bet extraction, exchange mathematics, and in-play pricing.
   </p>
 
   <div class="dg" style="margin-top:1rem;">
@@ -1799,14 +1733,19 @@ By the time you place an in-play bet:
   c.insertAdjacentHTML('beforeend','<button class="nb" style="margin-top:.5rem" onclick="startScenarios(SCENARIOS_16,\'In-Play Maths\')">Start Practice (15 scenarios)</button>');
 }
 </script>
+</main>
 <!-- gen:gambling-notice -->
-<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
 <!-- /gen:gambling-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

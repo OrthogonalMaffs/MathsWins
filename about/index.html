@@ -16,10 +16,12 @@
 {"@context":"https://schema.org","@type":"AboutPage","name":"About MathsWins","url":"https://mathswins.co.uk/about/","mainEntity":{"@type":"EducationalOrganization","name":"MathsWins","url":"https://mathswins.co.uk","description":"Mathematical education platform teaching probability, expected value, and decision theory through interactive courses, free tools, and games."}}
 </script>
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/content.css">
 <!-- gen:analytics -->
 <script>
 /* Analytics: nothing is requested from Google until the visitor accepts.
@@ -78,87 +80,36 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;
-  --gold:#d4a847;--gold-dim:rgba(212,168,71,.08);
-  --teal:#0d9488;--teal-dim:rgba(13,148,136,.08);
-  --text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568;
-}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;-webkit-font-smoothing:antialiased}
-
-.container{max-width:680px;margin:0 auto;padding:2rem 1.25rem 4rem}
-
-.nav-bar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--border);margin-bottom:2.5rem}
-.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);text-decoration:none;letter-spacing:.06em}
-.nav-brand span{color:var(--text-bright)}
-.nav-link{font-size:.85rem;font-weight:600;color:var(--gold);text-decoration:none;padding:.4rem 1rem;border:1px solid rgba(212,168,71,.3);border-radius:4px;transition:all .2s}
-.nav-link:hover{background:var(--gold-dim);border-color:var(--gold)}
-
-h1{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:.3rem}
-.strapline{color:var(--gold);font-weight:600;font-size:1rem;margin-bottom:2rem}
-
-.bio{font-size:.95rem;line-height:1.8}
+.bio{font-size:1rem;line-height:1.8}
 .bio p{margin-bottom:1rem}
 .bio a{color:var(--gold);text-decoration:none}
 .bio a:hover{text-decoration:underline}
 .bio strong{color:var(--text-bright)}
-
 .credentials{
   background:var(--gold-dim);border-left:3px solid var(--gold);
-  padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1.5rem 0;
-  font-size:.88rem;color:var(--text-bright);line-height:1.6
+  padding:.8rem 1rem;margin:1.5rem 0;
+  font-size:0.986rem;color:var(--text-bright);line-height:1.6
 }
-
-.card{
-  background:var(--surface);border:1px solid var(--border);border-radius:12px;
-  padding:1.5rem 1.8rem;margin:2rem 0
-}
-.card h2{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:.8rem}
-.card ul{list-style:none;padding:0}
-.card li{
-  padding:.4rem 0;padding-left:1.4rem;position:relative;
-  font-size:.9rem;line-height:1.5
-}
-.card li::before{content:'\2713';position:absolute;left:0;color:var(--gold);font-weight:700}
-
-.pillar-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1.5rem 0}
-.pillar{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem}
-.pillar-title{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--gold);letter-spacing:.04em;margin-bottom:.3rem}
-.pillar-desc{font-size:.82rem;color:var(--muted);line-height:1.5}
-.pillar a{color:var(--gold);text-decoration:none;font-weight:600;font-size:.8rem;display:inline-block;margin-top:.4rem}
-.pillar a:hover{text-decoration:underline}
-
-
 .links{display:flex;gap:1rem;flex-wrap:wrap;margin:2rem 0}
 .page-link{
-  padding:.6rem 1.2rem;border-radius:8px;border:1px solid var(--border);
+  padding:.6rem 1.2rem;border:1px solid var(--border);
   background:var(--surface);color:var(--text-bright);text-decoration:none;
-  font-weight:600;font-size:.85rem;transition:all .15s
+  font-weight:600;font-size:0.952rem;transition:all .15s
 }
 .page-link:hover{border-color:var(--gold);color:var(--gold)}
-
-.footer{text-align:center;padding:2rem;font-size:.78rem;color:var(--muted);border-top:1px solid var(--border);margin-top:2rem}
-.footer a{color:var(--muted);text-decoration:none}
-.footer a:hover{color:var(--text)}
-
-@media(max-width:480px){
-  .pillar-grid{grid-template-columns:1fr}
-  h1{font-size:2rem}
-}
 </style>
 </head>
-<body>
+<body class="fs fs-page fs-info">
+<a class="fs-skip" href="#main">Skip to content</a>
+<script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-paper" data-sign="=">
+<h1>About</h1>
+<p>The maths behind every decision.</p>
+</div>
 
 <div class="container">
-
-<nav class="nav-bar">
-  <a href="/" class="nav-brand">MATHS<span>WINS</span></a>
-  <a href="/" class="nav-link">&larr; Home</a>
-</nav>
-
-<h1>ABOUT</h1>
-<div class="strapline">The maths behind every decision.</div>
 
 <div class="bio">
   <p>
@@ -171,22 +122,22 @@ h1{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--text-bright)
 <div class="card">
   <div class="pillar-grid">
     <div class="pillar">
-      <div class="pillar-title">TOOLS</div>
+      <div class="pillar-title">Tools</div>
       <div class="pillar-desc">Free calculators for poker odds, mortgage overpayments, salary sacrifice, betting margins, and more. Every tool explains the maths behind it in plain English.</div>
       <a href="/tools/">Browse tools &rarr;</a>
     </div>
     <div class="pillar">
-      <div class="pillar-title">GAMES</div>
+      <div class="pillar-title">Games</div>
       <div class="pillar-desc">Free skill-based games that test mental arithmetic, pattern recognition, logic, and strategic thinking. No luck required &mdash; just your brain.</div>
       <a href="/#sec-games">Play games &rarr;</a>
     </div>
     <div class="pillar">
-      <div class="pillar-title">ACADEMY</div>
+      <div class="pillar-title">Academy</div>
       <div class="pillar-desc">Paid courses teaching the probability, expected value, and decision theory behind casino games, sports betting, and trading. Not to help you gamble &mdash; to help you understand the numbers before you do. Module 1 of every course is free.</div>
       <a href="/academy/">Explore courses &rarr;</a>
     </div>
     <div class="pillar">
-      <div class="pillar-title">EVERYDAY MATHS</div>
+      <div class="pillar-title">Everyday Maths</div>
       <div class="pillar-desc">Free courses on the mathematics of tax, pensions, compound interest, and other financial decisions that affect everyone.</div>
       <a href="/everyday/">Start learning &rarr;</a>
     </div>
@@ -201,21 +152,20 @@ h1{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--text-bright)
   </p>
 </div>
 
-<p style="text-align:center;font-size:.9rem;color:var(--muted);margin:2rem 0"><strong style="color:var(--text-bright)">Contact:</strong> <a href="mailto:contact@mathswins.co.uk" style="color:var(--gold);text-decoration:none">contact@mathswins.co.uk</a></p>
+<p style="text-align:center;font-size:1rem;color:var(--muted);margin:2rem 0"><strong style="color:var(--text-bright)">Contact:</strong> <a href="mailto:contact@mathswins.co.uk" style="color:var(--gold);text-decoration:none">contact@mathswins.co.uk</a></p>
 
 </div>
 
-<footer class="footer">
-  <p>MathsWins &middot; <a href="/">Home</a> &middot; <a href="/academy/">Academy</a> &middot; <a href="/everyday/">Everyday Maths</a> &middot; <a href="/tools/">Tools</a> &middot; <a href="/about/">About</a> &middot; <a href="mailto:contact@mathswins.co.uk">Contact</a></p>
-  <p style="margin-top:.5rem">Built by a mathematician. <a href="/privacy/">Privacy: we collect only what we need.</a></p>
-  <p style="margin-top:.5rem"><a href="/restore/">Restore Access</a></p>
-</footer>
-
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

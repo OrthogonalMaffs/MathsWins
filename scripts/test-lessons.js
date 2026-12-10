@@ -39,7 +39,7 @@ var check = require('../assets/practice-check.js');
 var ROOT = index.ROOT;
 var read = function (rel) { return fs.readFileSync(path.join(ROOT, rel), 'utf8'); };
 
-var SHARED_SHEETS = ['/assets/fonts/fonts.css', '/assets/maths-box.css', '/assets/cards.css', '/assets/lesson.css'];
+var SHARED_SHEETS = ['/assets/fonts/fonts.css', '/assets/four-signs.css', '/assets/maths-box.css', '/assets/cards.css', '/assets/lesson.css'];
 var BOX_KINDS = ['problem', 'one', 'term', 'met', 'rule', 'example', 'think', 'turn', 'trap', 'mistakes', 'recap', 'card-sheet', 'wonder'];
 // The four-colour deck: spades black, hearts red, diamonds blue, clubs green.
 var SUIT_CANON = { '--suit-s': '#1d2330', '--suit-h': '#c42b2b', '--suit-d': '#1f5fc4', '--suit-c': '#16804a' };

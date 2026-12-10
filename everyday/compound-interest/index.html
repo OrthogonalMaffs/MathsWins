@@ -12,11 +12,13 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://mathswins.co.uk/everyday/compound-interest/">
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/content.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,93 +89,79 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 <style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--sky:#0ea5e9;--sky-dim:rgba(14,165,233,0.1);--green-bright:#2dd4a0;--red-bright:#ef5350;--gold:#d4a847;--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568;--accent:var(--sky);--accent-dim:var(--sky-dim)}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.7;-webkit-font-smoothing:antialiased}
-.container{max-width:860px;margin:0 auto;padding:0 1.5rem}
-header{padding:2rem 0 1rem;border-bottom:1px solid var(--border)}
-.breadcrumb{font-size:.8rem;color:var(--muted);margin-bottom:1rem}
-.breadcrumb a{color:var(--muted);text-decoration:none;transition:color .2s}
-.breadcrumb a:hover{color:var(--accent)}
-.section-label{font-family:'Outfit',sans-serif;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.5rem}
-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,3.5rem);color:var(--text-bright);letter-spacing:.03em;line-height:1.1;margin-bottom:.5rem}
-.subtitle{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.15rem;color:var(--accent);margin-bottom:1.5rem}
-.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:2rem}
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);overflow:hidden;margin-bottom:2rem}
 .stat-cell{background:var(--surface);padding:1rem;text-align:center}
-.stat-num{font-family:'DM Mono',monospace;font-weight:500;font-size:1.5rem;color:var(--accent);display:block}
-.stat-label{font-family:'Outfit',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:.25rem}
-.module-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2.5rem}
-.module-pill{font-family:'Outfit',sans-serif;font-weight:600;font-size:.8rem;padding:.5rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap}
-.module-pill:hover{border-color:var(--accent);color:var(--text)}
-.module-pill.active{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
-.module-content{display:none}.module-content.active{display:block}
+.stat-num{font-family:var(--fs-mono);font-weight:500;font-size:1.5rem;color:var(--accent);display:block}
+.stat-label{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted);margin-top:.25rem}
+.module-content{display:none}
+.module-content.active{display:block}
 .module-header{margin-bottom:2rem}
-.module-header h2{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:.5rem}
-.module-header p{font-family:'Crimson Pro',serif;font-style:italic;color:var(--accent);font-size:1.05rem}
-.tut{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:2rem;margin-bottom:2rem}
-.tut h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:1rem}
-.tut p{margin-bottom:1rem;line-height:1.8}.tut p:last-child{margin-bottom:0}
-.pt{border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem 1.25rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
-.dg{border-left:3px solid var(--red-bright);background:rgba(239,83,80,.08);padding:1rem 1.25rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
-.gd{border-left:3px solid var(--green-bright);background:rgba(45,212,160,.08);padding:1rem 1.25rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
-.mb{font-family:'DM Mono',monospace;font-size:.9rem;background:var(--bg);border:1px solid var(--border2);border-radius:6px;padding:1.25rem 1.5rem;margin:1.5rem 0;line-height:1.9;overflow-x:auto;color:var(--text-bright)}
-.mb .highlight{color:var(--accent);font-weight:500}.mb .result{color:var(--green-bright);font-weight:500}.mb .negative{color:var(--red-bright);font-weight:500}
-.pln{font-family:'Crimson Pro',serif;font-style:italic;color:var(--accent);background:rgba(14,165,233,.05);border-left:2px solid rgba(14,165,233,.3);padding:1rem 1.25rem;border-radius:0 6px 6px 0;margin:1.5rem 0;font-size:1.05rem;line-height:1.7}
-.calc-container{background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:2rem;margin:2rem 0}
-.calc-container h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:.5rem}
-.calc-subtitle{font-family:'Crimson Pro',serif;font-style:italic;color:var(--muted);font-size:.95rem;margin-bottom:1.5rem}
+.module-header h2{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.3rem;color:var(--text-bright);margin-bottom:.5rem}
+.module-header p{font-family:var(--fs-body);color:var(--accent);font-size:1.05rem}
+.pt{border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem 1.25rem;margin:1.5rem 0}
+.dg{border-left:3px solid var(--red-bright);background:var(--red-dim);padding:1rem 1.25rem;margin:1.5rem 0}
+.gd{border-left:3px solid var(--green-bright);background:var(--green-dim);padding:1rem 1.25rem;margin:1.5rem 0}
+.mb{font-family:var(--fs-mono);font-size:1rem;background:var(--bg);border:1px solid var(--border2);padding:1.25rem 1.5rem;margin:1.5rem 0;line-height:1.9;overflow-x:auto;color:var(--text-bright)}
+.mb .highlight{color:var(--accent);font-weight:500}
+.mb .result{color:var(--green-bright);font-weight:500}
+.mb .negative{color:var(--red-bright);font-weight:500}
+.pln{font-family:var(--fs-body);color:var(--accent);background:var(--sky-dim);border-left:2px solid var(--sky-dim);padding:1rem 1.25rem;margin:1.5rem 0;font-size:1.05rem;line-height:1.7}
+.calc-container{background:var(--surface2);border:1px solid var(--border2);padding:2rem;margin:2rem 0}
+.calc-container h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.936rem;color:var(--text-bright);margin-bottom:.5rem}
+.calc-subtitle{font-family:var(--fs-body);color:var(--muted);font-size:1rem;margin-bottom:1.5rem}
 .input-row{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
-.input-row label{font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;color:var(--text);white-space:nowrap;min-width:140px}
-.calc-input{font-family:'DM Mono',monospace;font-size:1.1rem;font-weight:500;color:var(--accent);background:var(--bg);border:1px solid var(--border2);border-radius:6px;padding:.6rem .8rem;width:140px;outline:none;transition:border-color .2s}
+.input-row label{font-family:var(--fs-body);font-weight:600;font-size:0.952rem;color:var(--text);white-space:nowrap;min-width:140px}
+.calc-input{font-family:var(--fs-mono);font-size:1.1rem;font-weight:500;color:var(--accent);background:var(--bg);border:1px solid var(--border2);padding:.6rem .8rem;width:140px;outline:none;transition:border-color .2s}
 .calc-input:focus{border-color:var(--accent)}
-.calc-slider{flex:1;min-width:150px;-webkit-appearance:none;appearance:none;height:6px;background:var(--border2);border-radius:3px;outline:none}
+.calc-slider{flex:1;min-width:150px;-webkit-appearance:none;appearance:none;height:6px;background:var(--border2);outline:none}
 .calc-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--bg)}
 .calc-slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--bg)}
-.calc-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-top:1.5rem}
+.calc-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);overflow:hidden;margin-top:1.5rem}
 .calc-result-cell{background:var(--surface);padding:1rem;text-align:center}
-.calc-result-num{font-family:'DM Mono',monospace;font-weight:500;font-size:1.3rem;display:block}
-.calc-result-label{font-family:'Outfit',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:.25rem}
-.amort-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.8rem}
-.amort-table th{font-family:'Outfit',sans-serif;font-weight:600;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;padding:.5rem;border-bottom:1px solid var(--border2)}
-.amort-table td{font-family:'DM Mono',monospace;padding:.4rem .5rem;border-bottom:1px solid var(--border);font-size:.8rem}
-.amort-table .interest{color:var(--red-bright)}.amort-table .principal{color:var(--green-bright)}
-.disclaimer{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem;margin:3rem 0 2rem;font-size:.85rem;color:var(--muted);line-height:1.7}
-.disclaimer a{color:var(--accent);text-decoration:none}.disclaimer a:hover{text-decoration:underline}
-.related-courses{margin-top:3rem;padding:2rem;background:var(--surface);border:1px solid var(--border);border-radius:10px}
-.related-courses h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);letter-spacing:.05em;margin-bottom:1.5rem}
+.calc-result-num{font-family:var(--fs-mono);font-weight:500;font-size:1.3rem;display:block}
+.calc-result-label{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted);margin-top:.25rem}
+.amort-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.896rem}
+.amort-table th{font-family:var(--fs-body);font-weight:600;font-size:0.875rem;color:var(--muted);text-align:left;padding:.5rem;border-bottom:1px solid var(--border2)}
+.amort-table td{font-family:var(--fs-mono);padding:.4rem .5rem;border-bottom:1px solid var(--border);font-size:0.896rem}
+.amort-table .interest{color:var(--red-bright)}
+.amort-table .principal{color:var(--green-bright)}
+.disclaimer{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin:3rem 0 2rem;font-size:0.952rem;color:var(--muted);line-height:1.7}
+.disclaimer a{color:var(--accent);text-decoration:none}
+.disclaimer a:hover{text-decoration:underline}
+.related-courses{margin-top:3rem;padding:2rem;background:var(--surface);border:1px solid var(--border)}
+.related-courses h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.936rem;color:var(--text-bright);margin-bottom:1.5rem}
 .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
-.related-card{display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;text-decoration:none;transition:border-color .2s}
+.related-card{display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);text-decoration:none;transition:border-color .2s}
 .related-card:hover{border-left-color:#2dd4bf}
-.related-card-title{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--accent);display:block;margin-bottom:.25rem}
-.related-card-hook{font-family:'Crimson Pro',serif;font-style:italic;font-size:.85rem;color:var(--text);line-height:1.4}
-footer{text-align:center;padding:2rem 0;margin-top:2rem;border-top:1px solid var(--border);font-size:.75rem;color:var(--muted)}
-footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--accent)}
-.chart-container{position:relative;margin:1.5rem 0;height:200px;background:var(--bg);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.related-card-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.756rem;color:var(--accent);display:block;margin-bottom:.25rem}
+.related-card-hook{font-family:var(--fs-body);font-size:0.952rem;color:var(--text);line-height:1.4}
+.chart-container{position:relative;margin:1.5rem 0;height:200px;background:var(--bg);border:1px solid var(--border);overflow:hidden}
 .chart-bar-group{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:100%;padding:1rem}
-.chart-bar{border-radius:3px 3px 0 0;min-width:8px;transition:height .4s ease;position:relative}
-.chart-bar-label{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:.6rem;color:var(--muted);white-space:nowrap}
+.chart-bar{min-width:8px;transition:height .4s ease;position:relative}
+.chart-bar-label{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted);white-space:nowrap}
 </style>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MathsWins">
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 </head>
-<body>
+<body class="fs fs-page fs-everyday">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-paper" data-sign="÷">
+<p class="fs-crumbs"><a href="/everyday/">Everyday Maths</a><span aria-hidden="true">/</span><span>Compound interest & debt</span></p>
+<h1>Compound interest & debt</h1>
+<p>The most powerful force in finance — and it works for you or against you. Same maths, opposite outcomes.</p>
+</div>
 <div class="container">
 
-<header>
-  <div class="breadcrumb"><a href="/">MathsWins</a> → <a href="/everyday/">Everyday Maths</a> → Compound Interest</div>
-  <div class="section-label">Everyday Maths — Free</div>
-  <h1>COMPOUND INTEREST & DEBT</h1>
-  <p class="subtitle">The most powerful force in finance — and it works for you or against you. Same maths, opposite outcomes.</p>
-  <div class="stats-bar">
+<div class="stats-bar">
     <div class="stat-cell"><span class="stat-num">£7,800+</span><span class="stat-label">Total cost of £3k on minimums</span></div>
     <div class="stat-cell"><span class="stat-num">28 yrs</span><span class="stat-label">To clear on minimum payments</span></div>
     <div class="stat-cell"><span class="stat-num">72</span><span class="stat-label">The Rule that estimates doubling</span></div>
     <div class="stat-cell"><span class="stat-num">£0</span><span class="stat-label">Cost — Always free</span></div>
   </div>
-</header>
-
 <nav class="module-nav" id="moduleNav">
   <div class="module-pill active" data-module="1">1 · How Compounding Works</div>
   <div class="module-pill" data-module="2">2 · Credit Card Trap</div>
@@ -184,12 +172,12 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
 <!-- MODULE 1 -->
 <div class="module-content active" id="module1">
   <div class="module-header">
-    <h2>MODULE 1: HOW COMPOUNDING WORKS</h2>
+    <h2>Module 1: How compounding works</h2>
     <p>Interest on your interest. The exponential that most people think linearly about.</p>
   </div>
 
   <div class="tut">
-    <h3>SIMPLE VS COMPOUND</h3>
+    <h3>Simple vs compound</h3>
     <p><strong>Simple interest</strong> is calculated only on the original amount. £1,000 at 5% simple interest earns £50 every year, forever. After 10 years you have £1,500.</p>
     <p><strong>Compound interest</strong> is calculated on the original amount <em>plus all the interest already earned</em>. The interest earns interest. After 10 years at 5% compounded annually, you have £1,628.89 — not £1,500.</p>
 
@@ -207,7 +195,7 @@ Difference: <span class="highlight">£128.89</span> — the interest earned on i
   </div>
 
   <div class="tut">
-    <h3>TIME IS THE MULTIPLIER</h3>
+    <h3>Time is the multiplier</h3>
     <p>The power of compound interest isn't the rate — it's the time. Watch what happens to £1,000 at 5% over different periods:</p>
 
     <div class="mb">After 10 years: £1,000 × 1.05^10 = <span class="result">£1,629</span>
@@ -227,7 +215,7 @@ After 50 years: £1,000 × 1.05^50 = <span class="result">£11,467</span></div>
 
   <!-- Compound growth calculator -->
   <div class="calc-container">
-    <h3>COMPOUND GROWTH CALCULATOR</h3>
+    <h3>Compound growth calculator</h3>
     <p class="calc-subtitle">See how your money grows over time with compound interest.</p>
     <div class="input-row">
       <label>Starting amount: £</label>
@@ -254,12 +242,12 @@ After 50 years: £1,000 × 1.05^50 = <span class="result">£11,467</span></div>
 <!-- MODULE 2 -->
 <div class="module-content" id="module2">
   <div class="module-header">
-    <h2>MODULE 2: THE CREDIT CARD TRAP</h2>
+    <h2>Module 2: The credit card trap</h2>
     <p>The same exponential that builds your savings destroys your debt — and minimum payments are designed to keep you in it.</p>
   </div>
 
   <div class="tut">
-    <h3>HOW MINIMUM PAYMENTS WORK</h3>
+    <h3>How minimum payments work</h3>
     <p>Most UK credit cards calculate the minimum payment as the greater of:</p>
     <p>• A percentage of the balance (typically 2–3%), OR<br>• A fixed floor (typically £5–£25)</p>
     <p>Here's the trap: as your balance drops, your minimum payment drops too. You pay less each month, which means more of each payment goes to interest and less to actually reducing the debt. The balance shrinks slower and slower.</p>
@@ -270,7 +258,7 @@ After 50 years: £1,000 × 1.05^50 = <span class="result">£11,467</span></div>
   </div>
 
   <div class="tut">
-    <h3>WORKED EXAMPLE: £3,000 AT 21.9% APR</h3>
+    <h3>Worked example: £3,000 at 21.9% APR</h3>
     <p>Minimum payment = max(2.5% of balance, £5). Let's trace the first few months and see how the interest eats into your payments.</p>
 
     <div class="mb"><span class="highlight">Month 1:</span>
@@ -292,7 +280,7 @@ New balance: <span class="highlight">£2,959.64</span></div>
   </div>
 
   <div class="tut">
-    <h3>FIXED PAYMENTS CHANGE EVERYTHING</h3>
+    <h3>Fixed payments change everything</h3>
     <p>If instead of paying the minimum (which shrinks), you fix your payment at £100/month:</p>
 
     <div class="mb">£3,000 at 21.9% APR:
@@ -314,7 +302,7 @@ Saving (£100 vs min):  <span class="result">25 years and £3,985</span></div>
 
   <!-- Credit card calculator -->
   <div class="calc-container">
-    <h3>CREDIT CARD PAYOFF CALCULATOR</h3>
+    <h3>Credit card payoff calculator</h3>
     <p class="calc-subtitle">See how long your balance will take to clear — and how much extra payments save.</p>
     <div class="input-row">
       <label>Balance: £</label>
@@ -337,12 +325,12 @@ Saving (£100 vs min):  <span class="result">25 years and £3,985</span></div>
 <!-- MODULE 3 -->
 <div class="module-content" id="module3">
   <div class="module-header">
-    <h2>MODULE 3: APR DECODED</h2>
+    <h2>Module 3: APR decoded</h2>
     <p>What the Annual Percentage Rate actually means — and why it's not as simple as it sounds.</p>
   </div>
 
   <div class="tut">
-    <h3>APR VS INTEREST RATE</h3>
+    <h3>APR vs interest rate</h3>
     <p>APR (Annual Percentage Rate) is designed to be a standardised way to compare borrowing costs. It includes the interest rate plus any mandatory fees, expressed as a yearly figure.</p>
     <p>But here's what catches people: credit card interest compounds <em>monthly</em>, not annually. A 21.9% APR doesn't mean you pay 21.9% per year on your balance — it means you pay approximately 1.825% per month, and each month's interest is added to the balance before next month's interest is calculated.</p>
 
@@ -360,7 +348,7 @@ The actual annual cost is <span class="negative">24.2%</span>, not 21.9%.</div>
   </div>
 
   <div class="tut">
-    <h3>COMPARING LOAN COSTS</h3>
+    <h3>Comparing loan costs</h3>
     <p>APR is most useful for comparing like with like. A personal loan at 6.9% APR is cheaper than a credit card at 21.9% APR — that's clear. But APR doesn't capture everything:</p>
 
     <div class="pt">
@@ -386,12 +374,12 @@ Personal loan at 6.9% APR (fixed):  total repaid ≈ <span class="negative">£3,
 <!-- MODULE 4 -->
 <div class="module-content" id="module4">
   <div class="module-header">
-    <h2>MODULE 4: THE RULE OF 72</h2>
+    <h2>Module 4: The Rule of 72</h2>
     <p>A mental shortcut that estimates how long it takes money to double. Or debt to double.</p>
   </div>
 
   <div class="tut">
-    <h3>THE FORMULA</h3>
+    <h3>The formula</h3>
     <p>The Rule of 72 is beautifully simple:</p>
 
     <div class="mb">Years to double ≈ 72 ÷ interest rate
@@ -408,7 +396,7 @@ At 24%: 72 ÷ 24 = <span class="negative">3 years</span> to double</div>
   </div>
 
   <div class="tut">
-    <h3>WHY IT WORKS</h3>
+    <h3>Why it works</h3>
     <p>The exact formula for doubling time is:</p>
 
     <div class="mb">t = ln(2) ÷ ln(1 + r)
@@ -426,7 +414,7 @@ Close enough for mental arithmetic.</div>
   </div>
 
   <div class="tut">
-    <h3>PRACTICAL APPLICATIONS</h3>
+    <h3>Practical applications</h3>
 
     <div class="gd">
       <strong>For savings:</strong> "If my pension grows at 7% per year, it doubles every 10 years. Starting with £50,000 at age 35, that's £100,000 at 45, £200,000 at 55, £400,000 at 65." Three doublings from one mental calculation.
@@ -443,7 +431,7 @@ Close enough for mental arithmetic.</div>
 
   <!-- Rule of 72 calculator -->
   <div class="calc-container">
-    <h3>RULE OF 72 CALCULATOR</h3>
+    <h3>Rule of 72 calculator</h3>
     <p class="calc-subtitle">Enter a rate to see how long it takes to double.</p>
     <div class="input-row">
       <label>Rate: %</label>
@@ -462,28 +450,22 @@ Close enough for mental arithmetic.</div>
 
 <!-- RELATED COURSES -->
 <section class="related-courses">
-  <h3>EXPLORE EVERYDAY MATHS</h3>
+  <h3>Explore Everyday Maths</h3>
   <div class="related-grid">
     <a class="related-card" href="/everyday/tax/">
-      <span class="related-card-title">UK TAX MATHS</span>
+      <span class="related-card-title">UK tax maths</span>
       <span class="related-card-hook">The same marginal thinking applies — understanding which pounds are taxed at which rate is the foundation of smart financial decisions.</span>
     </a>
-    <a class="related-card" href="/everyday/mortgages/" style="border-left-color:#4a5568;">
-      <span class="related-card-title" style="color:var(--muted);">MORTGAGE MATHS — COMING SOON</span>
+    <a class="related-card" href="/everyday/mortgages/" style="border-left-color:var(--muted)">
+      <span class="related-card-title" style="color:var(--muted)">Mortgage maths — coming soon</span>
       <span class="related-card-hook">Your mortgage is compound interest's biggest real-world application. Amortisation, overpayments, and the true cost of term length.</span>
     </a>
-    <a class="related-card" href="/academy/lottery/" style="border-left-color:#facc15;">
-      <span class="related-card-title" style="color:#facc15;">LOTTERY MATHS</span>
+    <a class="related-card" href="/academy/lottery/" style="border-left-color:var(--gold)">
+      <span class="related-card-title" style="color:var(--gold)">Lottery Maths</span>
       <span class="related-card-hook">The same exponential growth that makes compound interest powerful makes lottery spending devastatingly expensive over a lifetime.</span>
     </a>
   </div>
 </section>
-
-<footer>
-  <p>MathsWins · <a href="/">Home</a> · <a href="/everyday/">Everyday Maths</a> · <a href="/academy/">Academy</a> · <a href="/about/">About</a></p>
-  <p style="margin-top:.5rem">Built by a mathematician. <a href="/privacy/">Privacy: we collect only what we need.</a></p>
-<p style="margin-top:.5rem"><a href="/restore/" style="color:var(--muted);text-decoration:none">Restore Access</a></p>
-</footer>
 
 </div>
 
@@ -607,11 +589,16 @@ document.getElementById('r72_slider').addEventListener('input',e=>{document.getE
 // Init
 updateCG();updateCC();updateR72();
 </script>
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

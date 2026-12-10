@@ -115,6 +115,8 @@ assets/
   pricing.js                        # Single source for prices, course data and the access ladder
   og-image.png                      # Social sharing image
   maths-box.css                     # The one rule for how maths boxes (.mb) break lines
+  four-signs.css                    # The Four Signs design: palette, top bar, sign-in pop-up, page components
+  content.css                       # Four Signs for the converted pages: old colour names remapped, shared building blocks
   lesson.css                        # Every style of a lesson page: boxes, colours, locked view
   lesson.js                         # Shows a lesson or its locked view, by asking mwAuth.canOpen
   practice-check.js                 # Marks a practice answer: the one rule, shared with the tests
@@ -134,7 +136,8 @@ scripts/
   build-tool-cards.js               # Tools hub cards and every tool count on tools/index.html, from data/tools.js
   data/tools.js                     # The one list of tools: slug, section, card text. Build-time only
   build-partials.js                 # Writes scripts/partials/ into every page between gen: markers; lints for stray analytics or banner code
-  partials/fonts.html               # The one font set-up
+  partials/fonts.html               # The one font set-up (also links four-signs.css on every page)
+  partials/site-footer.html         # The footer of pages in the Four Signs design (optional gen:site-footer markers)
   partials/analytics.html           # The one analytics snippet; defines mwTrack()
   partials/cookie-banner.html       # The one cookie banner
   test-course-cards.js              # A pricing.js change reaches both pages

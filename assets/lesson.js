@@ -9,7 +9,11 @@
  * Practice: each question (.pq) is built with its answer in a "Show the answer"
  * block, so it works without this script. This adds the input or the option
  * buttons, and Check. Marking is /assets/practice-check.js, which a page with a
- * practice set loads before this file. Nothing is stored.
+ * practice set loads before this file. No answer or score is stored.
+ *
+ * Carry on where you left off: when a module is open this tells
+ * mwAuth.noteModule(), which keeps the note for a signed-in visitor. This file
+ * touches no storage itself.
  */
 (function () {
   'use strict';
@@ -22,6 +26,10 @@
     var open = !!(window.mwAuth && window.mwAuth.canOpen(course, moduleNumber));
     if (open) main.classList.remove('locked');
     else main.classList.add('locked');
+    if (open && typeof window.mwAuth.noteModule === 'function') {
+      var h1 = main.querySelector('h1');
+      window.mwAuth.noteModule(course, moduleNumber, h1 ? h1.textContent.trim() : '');
+    }
   }
 
   // mw-auth restores a stored sign-in when the page has loaded, and tells its

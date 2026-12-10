@@ -22,22 +22,11 @@ var START = '<!-- COURSE-CARDS:START generated from assets/pricing.js by scripts
 var END = '<!-- COURSE-CARDS:END -->';
 
 // One entry per page that shows course cards. `classes` maps the card's parts
-// to that page's CSS; `stats` and `freeLine` are the only layout differences.
+// to CSS classes; `freeLine` is the only difference between the pages.
+var TILE = { card: 'fs-tile', eyebrow: 'fs-tile-meta', title: 'fs-tile-title', desc: 'fs-tile-desc', price: 'fs-tile-foot', free: 'fs-tile-free' };
 var PAGES = [
-  {
-    file: 'index.html',
-    classes: { card: 'academy-card', accent: 'ac-accent', eyebrow: 'ac-eyebrow', title: 'ac-title', desc: 'ac-desc', price: 'ac-price', stats: 'ac-stats', stat: 'ac-stat', num: 'as-num', label: 'as-label' },
-    stats: true,
-    priceInAccent: false,
-    freeLine: null
-  },
-  {
-    file: 'academy/index.html',
-    classes: { card: 'course-card', accent: 'card-accent', eyebrow: 'card-eyebrow', title: 'card-title', desc: 'card-desc', price: 'card-price', free: 'card-free' },
-    stats: false,
-    priceInAccent: true,
-    freeLine: 'Module 1 free — try before you buy'
-  }
+  { file: 'index.html', classes: TILE, stats: false, freeLine: null },
+  { file: 'academy/index.html', classes: TILE, stats: false, freeLine: 'Module 1 free' }
 ];
 
 // Runs pricing.js (a browser script) with a stand-in window and document and
@@ -57,24 +46,31 @@ function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-// The one function that turns a course into a card, for every page.
+// Course names are capitals in pricing.js; a tile shows them in title case.
+function titleCase(t) {
+  return String(t).toLowerCase().replace(/(^|[\s:])([a-z])/g, function (m, pre, ch) { return pre + ch.toUpperCase(); });
+}
+
+// The one function that turns a course into a card, for every page. A card is a
+// Four Signs tile: its colour comes from its place in the grid (/assets/four-signs.css),
+// so the card carries no colour of its own. A page with `stats: true` and stat
+// classes would also show the course's stat block; no page does.
 function renderCard(P, c, page) {
   var k = page.classes;
   var lines = [];
   lines.push('<a href="/academy/' + esc(c.slug) + '/" class="' + k.card + '">');
-  lines.push('<div class="' + k.accent + '" style="background:' + esc(c.accent) + '"></div>');
-  lines.push('<div class="' + k.eyebrow + '" style="color:' + esc(c.accent) + '">' + esc(P.eyebrow(c)) + '</div>');
-  lines.push('<div class="' + k.title + '">' + esc(c.name) + '</div>');
+  lines.push('<div class="' + k.eyebrow + '">' + esc(P.eyebrow(c)) + '</div>');
+  lines.push('<div class="' + k.title + '">' + esc(titleCase(c.name)) + '</div>');
   lines.push('<div class="' + k.desc + '">' + esc(c.desc) + '</div>');
   if (page.stats) {
     lines.push('<div class="' + k.stats + '">');
     c.stats.forEach(function (x) {
-      lines.push('<div class="' + k.stat + '"><div class="' + k.num + '"' + (x.color ? ' style="color:' + esc(x.color) + '"' : '') + '>' + esc(x.num) + '</div><div class="' + k.label + '">' + esc(x.label) + '</div></div>');
+      lines.push('<div class="' + k.stat + '"><div class="' + k.num + '">' + esc(x.num) + '</div><div class="' + k.label + '">' + esc(x.label) + '</div></div>');
     });
     lines.push('</div>');
   }
-  lines.push('<div class="' + k.price + '"' + (page.priceInAccent ? ' style="color:' + esc(c.accent) + '"' : '') + ' data-price="' + esc(c.slug) + '">' + esc(P.label(c.slug)) + '</div>');
   if (page.freeLine) lines.push('<div class="' + k.free + '">' + esc(page.freeLine) + '</div>');
+  lines.push('<div class="' + k.price + '" data-price="' + esc(c.slug) + '">' + esc(P.label(c.slug)) + '</div>');
   lines.push('</a>');
   return lines.join('\n');
 }

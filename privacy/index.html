@@ -12,171 +12,60 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/content.css">
     <style>
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-        :root {
-            --bg: #050709;
-            --surface: #0a0d14;
-            --surface2: #0f1319;
-            --border: #161c28;
-            --border2: #1e2638;
-            --gold: #d4a847;
-            --gold-dim: rgba(212, 168, 71, 0.1);
-            --teal: #2dd4bf;
-            --text: #c8cdd8;
-            --text-bright: #e8ecf4;
-            --muted: #4a5568;
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Outfit', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-            min-height: 100vh;
-        }
-
-        /* NAV */
-        .nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(5, 7, 9, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border);
-            padding: 0.75rem 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .nav-brand {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.5rem;
-            color: var(--gold);
-            text-decoration: none;
-            letter-spacing: 2px;
-        }
-        .nav-links { display: flex; gap: 1.5rem; }
-        .nav-links a {
-            color: var(--muted);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 400;
-            transition: color 0.2s;
-        }
-        .nav-links a:hover { color: var(--text-bright); }
-
-        /* CONTENT */
-        .container {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 3rem 1.5rem 4rem;
-        }
-
-        h1 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 2.5rem;
-            color: var(--gold);
-            letter-spacing: 2px;
-            margin-bottom: 0.25rem;
-        }
-
-        .last-updated {
-            color: var(--muted);
-            font-size: 0.8rem;
-            margin-bottom: 2.5rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid var(--border);
-        }
-
-        /* FLAG: Items Jon needs to review/confirm */
-        .jon-review {
-            background: rgba(212, 168, 71, 0.08);
+.jon-review{
+            background: var(--gold-dim);
             border-left: 3px solid var(--gold);
             padding: 0.75rem 1rem;
             margin: 0.5rem 0 1rem;
-            font-size: 0.85rem;
+            font-size:0.952rem;
             color: var(--gold);
-            border-radius: 0 6px 6px 0;
-            display: none; /* Hidden on live site — visible in source for Jon/CC */
-        }
-
-        h2 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.5rem;
+            display: none}
+h2{
+            font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;
+            font-size:1.08rem;
             color: var(--text-bright);
-            letter-spacing: 1px;
             margin-top: 2.5rem;
-            margin-bottom: 0.75rem;
-        }
-
-        p { margin-bottom: 1rem; }
-
-        .data-table {
+            margin-bottom: 0.75rem}
+p{ margin-bottom: 1rem}
+.data-table{
             width: 100%;
             border-collapse: collapse;
             margin: 1rem 0 1.5rem;
-            font-size: 0.9rem;
-        }
-        .data-table th,
-        .data-table td {
+            font-size:1rem}
+.data-table th,.data-table td{
             text-align: left;
             padding: 0.6rem 0.75rem;
-            border-bottom: 1px solid var(--border);
-        }
-        .data-table th {
+            border-bottom: 1px solid var(--border)}
+.data-table th{
             color: var(--gold);
             font-weight: 600;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .data-table td { color: var(--text); }
-        .data-table tr:last-child td { border-bottom: none; }
-
-        .highlight-box {
+            font-size:0.896rem}
+.data-table td{ color: var(--text)}
+.data-table tr:last-child td{ border-bottom: none}
+.highlight-box{
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 8px;
             padding: 1.25rem;
-            margin: 1.5rem 0;
-        }
-        .highlight-box p:last-child { margin-bottom: 0; }
-
-        a { color: var(--teal); text-decoration: none; }
-        a:hover { text-decoration: underline; }
-
-        ul {
+            margin: 1.5rem 0}
+.highlight-box p:last-child{ margin-bottom: 0}
+a{ color: var(--teal); text-decoration: none}
+a:hover{ text-decoration: underline}
+ul{
             margin: 0.5rem 0 1rem 1.25rem;
-            list-style: disc;
-        }
-        ul li {
+            list-style: disc}
+ul li{
             margin-bottom: 0.4rem;
-            font-size: 0.95rem;
-        }
-
-        .footer {
-            border-top: 1px solid var(--border);
-            padding: 2rem 1.5rem;
-            text-align: center;
-            color: var(--muted);
-            font-size: 0.8rem;
-        }
-
-        @media (max-width: 600px) {
-            h1 { font-size: 2rem; }
-            .container { padding: 2rem 1rem 3rem; }
-            .data-table { font-size: 0.8rem; }
-            .data-table th, .data-table td { padding: 0.5rem; }
-        }
-    </style>
+            font-size:1rem}
+@media (max-width: 600px){.data-table{ font-size:0.896rem}
+.data-table th,.data-table td{ padding: 0.5rem}}
+</style>
 <!-- gen:analytics -->
 <script>
 /* Analytics: nothing is requested from Google until the visitor accepts.
@@ -235,22 +124,18 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 </head>
-<body>
-
-<nav class="nav">
-    <a href="/" class="nav-brand">MathsWins</a>
-    <div class="nav-links">
-        <a href="/tools/">Tools</a>
-        <a href="/games/">Games</a>
-        <a href="/academy/">Academy</a>
-        <a href="/about/">About</a>
-    </div>
-</nav>
+<body class="fs fs-page fs-info">
+<a class="fs-skip" href="#main">Skip to content</a>
+<script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-paper" data-sign="=">
+<h1>Privacy notice</h1>
+</div>
 
 <div class="container">
 
-    <h1>Privacy Notice</h1>
-    <p class="last-updated">Last updated: 7 December 2026</p>
+        <p class="last-updated">Last updated: 9 December 2026</p>
 
     <p>MathsWins is a mathematical education platform. This notice explains what data we collect, why, and what we do with it. No legalese, no hiding behind walls of text.</p>
 
@@ -345,6 +230,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
     <p><strong>Strictly necessary storage.</strong> When you sign in, we keep your sign-in session in your browser's local storage, not in a cookie: a session token valid for 30 days, your name, email address and profile picture, and which courses you own. It keeps you signed in and unlocks what you have bought, and it is removed when you sign out. Your cookie choice is stored the same way. These do not require consent under UK PECR.</p>
 
+    <p><strong>Carry on where you left off.</strong> While you are signed in, your browser also remembers the last course module you opened (the course, the module number and its title), so your account page can offer the way back. It is kept in your browser's local storage, is never sent to us, and is removed when you sign out.</p>
+
     <p><strong>Stripe.</strong> Payments happen on Stripe's own checkout pages, where Stripe sets its own cookies to run the checkout and prevent fraud. Stripe does not set cookies on mathswins.co.uk. See <a href="https://stripe.com/gb/privacy" target="_blank" rel="noopener">Stripe's privacy policy</a>.</p>
 
     <p>We do not use advertising cookies or advertising pixels.</p>
@@ -433,17 +320,16 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 </div>
 
-<footer class="footer">
-    &copy; 2026 MathsWins. All rights reserved. &middot; <a href="/terms/">Terms of Use</a>
-</footer>
-
-
-
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

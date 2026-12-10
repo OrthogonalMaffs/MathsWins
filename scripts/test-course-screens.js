@@ -6,7 +6,8 @@
  * screens must be siblings. This test fails if, on any academy/<course>/index.html:
  *   - an element with class "screen" sits inside another such element;
  *   - the page's <div> opening and closing tags do not balance;
- *   - the page has no screen at all, or a screen that is not a <div>.
+ *   - a module card opens in the page (a <div class="mc">) but the page has no
+ *     screen, or a screen is not a <div>.
  * It reads the HTML outside <script>, <style> and comments. No dependencies.
  *
  * Run from the repo root: node scripts/test-course-screens.js
@@ -84,7 +85,9 @@ function check(source) {
       message: stack.length + ' <div> never closed; the innermost opens here (' + last.name + ')'
     });
   }
-  if (screens === 0) problems.push({ line: 1, message: 'no element with class "screen" found' });
+  // A course whose modules are all lesson pages opens nothing in the page, so it
+  // has no screens. A page with a module card that opens in the page must have one.
+  if (screens === 0 && /<div class="mc\b/.test(html)) problems.push({ line: 1, message: 'no element with class "screen" found' });
   return problems;
 }
 
@@ -113,7 +116,10 @@ function coursePages() {
   if (!check(extraClose).some(function (p) { return /no <div> open/.test(p.message); })) {
     throw new Error('self-check: a stray </div> was not reported');
   }
-  if (!check('<div></div>').some(function (p) { return /no element with class "screen"/.test(p.message); })) {
+  if (check('<a class="mc" data-module="1" href="/academy/x/module-1/"></a>').length) {
+    throw new Error('self-check: a course page whose cards are all links was reported');
+  }
+  if (!check('<div class="mc" data-module="1"></div>').some(function (p) { return /no element with class "screen"/.test(p.message); })) {
     throw new Error('self-check: a page with no screen was not reported');
   }
 })();

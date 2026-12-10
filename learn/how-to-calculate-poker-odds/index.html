@@ -21,275 +21,111 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the Rule of 2 and 4 in poker?","acceptedAnswer":{"@type":"Answer","text":"After the flop, multiply your outs by 4 to estimate your percentage chance of hitting by the river. After the turn, multiply by 2. For example, a flush draw has 9 outs: 9 × 4 = 36% after the flop, 9 × 2 = 18% after the turn. These are approximations — the exact figures are 35.0% and 19.6%."}},{"@type":"Question","name":"How do you calculate pot odds in poker?","acceptedAnswer":{"@type":"Answer","text":"Pot odds = cost to call ÷ (current pot + opponent's bet + your call). If the pot is £30, your opponent bets £10, and you must call £10, your pot odds are £10 ÷ £50 = 20%. If your equity exceeds 20%, calling is mathematically correct."}},{"@type":"Question","name":"How many outs does a flush draw have?","acceptedAnswer":{"@type":"Answer","text":"A flush draw has 9 outs. You hold 2 cards of one suit and the board shows 2 more, so 4 of the 13 cards in that suit are accounted for. That leaves 13 − 4 = 9 unseen cards that complete your flush."}},{"@type":"Question","name":"What is expected value (EV) in poker?","acceptedAnswer":{"@type":"Answer","text":"Expected value is the average amount you win or lose on a decision over the long run. EV = (probability of winning × amount won) − (probability of losing × amount lost). A positive EV decision is profitable over time, even if you lose on any individual hand."}}]}
 </script>
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/content.css">
 <style>
-:root {
-  --bg: #050709;
-  --surface: #0a0d14;
-  --surface2: #0f1319;
-  --border: #161c28;
-  --border2: #1e2638;
-  --green: #2dd4a0;
-  --green-dim: rgba(45,212,160,0.10);
-  --red: #ef5350;
-  --red-dim: rgba(239,83,80,0.10);
-  --blue: #2563eb;
-  --gold: #d4a847;
-  --cyan: #22d3ee;
-  --cyan-dim: rgba(34,211,238,0.10);
-  --text: #c8cdd8;
-  --text-bright: #e8ecf4;
-  --muted: #4a5568;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
-  font-family: 'Outfit', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-.container {
-  max-width: 780px;
-  margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
-}
-
-/* Nav */
-.nav-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 2.5rem;
-}
-.nav-brand {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.4rem;
-  color: var(--gold);
-  text-decoration: none;
-  letter-spacing: 0.06em;
-}
-.nav-brand span { color: var(--text-bright); }
-.nav-link {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--green);
-  text-decoration: none;
-  padding: 0.4rem 1rem;
-  border: 1px solid var(--green);
-  border-radius: 4px;
-  transition: background 0.2s, color 0.2s;
-}
-.nav-link:hover { background: var(--green); color: var(--bg); }
-
-/* Hero */
-.hero {
-  text-align: center;
-  margin-bottom: 2.5rem;
-}
-.hero-eyebrow {
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--green);
-  margin-bottom: 0.5rem;
-}
-.hero h1 {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(2rem, 5vw, 3rem);
+.article-body h2{
+  font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;
+  font-size:1.15rem;
   color: var(--text-bright);
-  letter-spacing: 0.04em;
-  line-height: 1.1;
-  margin-bottom: 0.75rem;
-}
-.hero-sub {
-  font-family: 'Crimson Pro', serif;
-  font-style: italic;
-  font-size: 1.05rem;
-  color: var(--cyan);
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-/* Article body */
-.article-body h2 {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.6rem;
-  color: var(--text-bright);
-  letter-spacing: 0.04em;
-  margin: 2.5rem 0 1rem;
-}
-.article-body h3 {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.2rem;
+  margin: 2.5rem 0 1rem}
+.article-body h3{
+  font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;
+  font-size:0.864rem;
   color: var(--green);
-  letter-spacing: 0.04em;
-  margin: 1.5rem 0 0.75rem;
-}
-.article-body p {
-  font-family: 'Crimson Pro', serif;
+  margin: 1.5rem 0 0.75rem}
+.article-body p{
+  font-family:var(--fs-body);
   font-size: 1.05rem;
   color: var(--text);
   line-height: 1.75;
   margin-bottom: 1rem;
-  max-width: 720px;
-}
-.article-body strong {
-  color: var(--text-bright);
-}
-
-/* Maths box (monospace formula/worked example) */
-.mb {
+  max-width: 720px}
+.article-body strong{
+  color: var(--text-bright)}
+.mb{
   background: var(--surface2);
   border: 1px solid var(--border2);
-  border-radius: 6px;
   padding: 1rem 1.25rem;
-  font-family: 'DM Mono', monospace;
-  font-size: 0.85rem;
+  font-family:var(--fs-mono);
+  font-size:0.952rem;
   color: var(--text-bright);
   line-height: 1.7;
   margin: 1rem 0;
-  overflow-x: auto;
-}
-
-/* Plain English callout */
-.pln {
-  font-family: 'Crimson Pro', serif;
-  font-style: italic;
+  overflow-x: auto}
+.pln{
+  font-family:var(--fs-body);
   color: var(--cyan);
   background: var(--cyan-dim);
   border-left: 3px solid var(--cyan);
   padding: 0.85rem 1.15rem;
-  border-radius: 0 6px 6px 0;
   margin: 1rem 0;
   line-height: 1.6;
-  font-size: 0.95rem;
-}
-
-/* Danger / warning box */
-.danger-box {
-  font-family: 'Crimson Pro', serif;
-  font-style: italic;
+  font-size:1rem}
+.danger-box{
+  font-family:var(--fs-body);
   color: var(--red);
   background: var(--red-dim);
   border-left: 3px solid var(--red);
   padding: 0.85rem 1.15rem;
-  border-radius: 0 6px 6px 0;
   margin: 1rem 0;
   line-height: 1.6;
-  font-size: 0.95rem;
-}
-
-/* Tables */
-.article-body table {
+  font-size:1rem}
+.article-body table{
   width: 100%;
   border-collapse: collapse;
   margin: 1rem 0;
-  font-size: 0.9rem;
-}
-.article-body th {
-  font-family: 'Outfit', sans-serif;
+  font-size:1rem}
+.article-body th{
+  font-family:var(--fs-body);
   font-weight: 600;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size:0.875rem;
   color: var(--muted);
   text-align: left;
   padding: 0.6rem 0.75rem;
-  border-bottom: 2px solid var(--border2);
-}
-.article-body td {
-  font-family: 'DM Mono', monospace;
-  font-size: 0.88rem;
+  border-bottom: 2px solid var(--border2)}
+.article-body td{
+  font-family:var(--fs-mono);
+  font-size:0.986rem;
   color: var(--text-bright);
   padding: 0.55rem 0.75rem;
-  border-bottom: 1px solid var(--border);
-}
-.article-body td:first-child {
-  font-family: 'Outfit', sans-serif;
-  color: var(--text);
-}
-
-/* CTA card */
-.cta-card {
+  border-bottom: 1px solid var(--border)}
+.article-body td:first-child{
+  font-family:var(--fs-body);
+  color: var(--text)}
+.cta-card{
   background: var(--surface);
   border: 1px solid var(--border);
   border-left: 3px solid var(--green);
-  border-radius: 0 10px 10px 0;
   padding: 1.5rem 1.75rem;
-  margin-top: 2.5rem;
-}
-.cta-card h3 {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.2rem;
+  margin-top: 2.5rem}
+.cta-card h3{
+  font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;
+  font-size:0.864rem;
   color: var(--green);
-  letter-spacing: 0.04em;
-  margin-bottom: 0.5rem;
-}
-.cta-card p {
-  font-family: 'Crimson Pro', serif;
-  font-style: italic;
-  font-size: 0.95rem;
+  margin-bottom: 0.5rem}
+.cta-card p{
+  font-family:var(--fs-body);
+  font-size:1rem;
   color: var(--text);
   line-height: 1.5;
-  margin-bottom: 1rem;
-}
-.cta-link {
-  font-family: 'Outfit', sans-serif;
+  margin-bottom: 1rem}
+.cta-link{
+  font-family:var(--fs-body);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size:1rem;
   color: var(--green);
   text-decoration: none;
   border-bottom: 1px solid transparent;
-  transition: border-color 0.2s;
-}
-.cta-link:hover { border-bottom-color: var(--green); }
-
-/* FAQ */
-.faq-section { max-width: 780px; margin: 3rem auto; padding: 0; }
-.faq-title { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: #e8ecf4; margin-bottom: 1.5rem; letter-spacing: .03em; }
-.faq-item { border-bottom: 1px solid #161c28; padding: 0; }
-.faq-item summary { padding: 1rem 0; cursor: pointer; font-weight: 600; color: #e8ecf4; font-size: 1rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-.faq-item summary::after { content: '+'; color: #d4a847; font-size: 1.3rem; font-weight: 700; transition: transform 0.2s; }
-.faq-item[open] summary::after { transform: rotate(45deg); }
-.faq-item p { padding: 0 0 1rem; color: #94a3b8; line-height: 1.7; font-size: 0.95rem; }
-
-/* Footer */
-.footer {
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
-  text-align: center;
-}
-.footer p {
-  font-family: 'Outfit', sans-serif;
-  font-size: 0.75rem;
-  color: var(--muted);
-  line-height: 1.8;
-}
-.footer a {
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-/* Responsive */
-@media (max-width: 600px) {
-  .hero h1 { font-size: 2rem; }
-  .article-body table { font-size: 0.8rem; }
-  .article-body td, .article-body th { padding: 0.45rem 0.5rem; }
-}
+  transition: border-color 0.2s}
+.cta-link:hover{ border-bottom-color: var(--green)}
+@media (max-width: 600px){.article-body table{ font-size:0.896rem}
+.article-body td,.article-body th{ padding: 0.45rem 0.5rem}}
 </style>
 <!-- gen:analytics -->
 <script>
@@ -349,20 +185,18 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 </head>
-<body>
+<body class="fs fs-page fs-article">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
-<div class="container">
-
-<nav class="nav-bar">
-  <a href="/" class="nav-brand">MATHS<span>WINS</span></a>
-  <a href="/tools/poker-odds/" class="nav-link">Poker Odds Calculator →</a>
-</nav>
-
-<div class="hero">
-  <div class="hero-eyebrow">Learn</div>
-  <h1>HOW TO CALCULATE POKER ODDS</h1>
-  <div class="hero-sub">Every poker decision reduces to a single question: is the price right? This guide teaches you the mathematics to answer it.</div>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-violet" data-sign="=">
+<p class="fs-crumbs"><a href="/learn/">Learn</a><span aria-hidden="true">/</span><span>How to calculate poker odds</span></p>
+<h1>How to calculate poker odds</h1>
+<p>Every poker decision reduces to a single question: is the price right? This guide teaches you the mathematics to answer it.</p>
+<p class="fs-start"><a class="fs-btn" href="/tools/poker-odds/">Poker Odds Calculator</a></p>
 </div>
+<div class="container">
 
 <div class="article-body">
 
@@ -375,7 +209,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 
 <!-- 2. PROBABILITY BASICS -->
-<h2>PROBABILITY BASICS — CARDS AND COMBINATIONS</h2>
+<h2>Probability basics — cards and combinations</h2>
 
 <p>A standard deck has 52 cards: 13 ranks (2 through Ace) in each of 4 suits (spades, hearts, diamonds, clubs). Before any cards are dealt, every card is equally likely. The probability of any specific card being dealt is:</p>
 
@@ -391,7 +225,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 
 <!-- 3. COUNTING OUTS -->
-<h2>COUNTING OUTS</h2>
+<h2>Counting outs</h2>
 
 <p>An <strong>out</strong> is any unseen card that completes your draw and (presumably) gives you the winning hand. Counting outs is the first step in every poker odds calculation.</p>
 
@@ -418,7 +252,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 
 <!-- 4. THE RULE OF 2 AND 4 -->
-<h2>THE RULE OF 2 AND 4</h2>
+<h2>The Rule of 2 and 4</h2>
 
 <p>The Rule of 2 and 4 is a mental shortcut that converts outs into an approximate percentage chance of hitting.</p>
 
@@ -447,7 +281,7 @@ After the turn (1 card to come):   Outs x 2 = approximate % equity</div>
 
 
 <!-- 5. POT ODDS -->
-<h2>POT ODDS</h2>
+<h2>Pot odds</h2>
 
 <p>Pot odds tell you how much equity you need to justify calling a bet. The formula is:</p>
 
@@ -456,7 +290,7 @@ After the turn (1 card to come):   Outs x 2 = approximate % equity</div>
 Or equivalently:
 Pot odds = Cost to call / Total pot after your call</div>
 
-<h3>WORKED EXAMPLE</h3>
+<h3>Worked example</h3>
 
 <p>The pot is <strong>£30</strong>. Your opponent bets <strong>£10</strong>. You must call <strong>£10</strong>.</p>
 
@@ -470,7 +304,7 @@ Pot odds = £10 / £50 = 0.20 = 20%</div>
 
 <div class="pln">The decision rule is simple: if your equity is greater than your pot odds, call. If it's less, fold. If it's roughly equal, it's a marginal spot where other factors (position, opponent tendencies, implied odds) tip the balance.</div>
 
-<h3>COMMON POT ODDS BY BET SIZE</h3>
+<h3>Common pot odds by bet size</h3>
 
 <table>
   <thead>
@@ -491,13 +325,13 @@ Pot odds = £10 / £50 = 0.20 = 20%</div>
 
 
 <!-- 6. EXPECTED VALUE -->
-<h2>EXPECTED VALUE</h2>
+<h2>Expected value</h2>
 
 <p>Expected value (EV) puts a monetary figure on a decision. It answers the question: if I made this exact play a thousand times, how much would I gain or lose on average per hand?</p>
 
 <div class="mb">EV = (P(win) x Amount won) - (P(lose) x Amount lost)</div>
 
-<h3>WORKED EXAMPLE — FLUSH DRAW FACING A BET</h3>
+<h3>Worked example — flush draw facing a bet</h3>
 
 <p>You have a flush draw on the flop. The pot is <strong>£60</strong>. Your opponent bets <strong>£20</strong>. You must call £20 to continue.</p>
 
@@ -528,7 +362,7 @@ that's £1,500 left on the table.</div>
 
 
 <!-- 7. IMPLIED ODDS -->
-<h2>IMPLIED ODDS</h2>
+<h2>Implied odds</h2>
 
 <p>Strict pot odds assume no further betting. But poker has multiple streets. If you hit your draw, you'll often win additional bets from your opponent on later streets. This extra money is called <strong>implied odds</strong>.</p>
 
@@ -546,32 +380,32 @@ that's £1,500 left on the table.</div>
 
 
 <!-- CROSS-LINKS -->
-<h2>PUT IT INTO PRACTICE</h2>
+<h2>Put it into practice</h2>
 
-<p>The mathematics on this page covers the fundamentals. To calculate odds for specific hands in real time, use the <a href="/tools/poker-odds/" style="color:var(--green);font-weight:600;text-decoration:none;border-bottom:1px solid var(--green);">Poker Odds Calculator</a> — select your hole cards and the board, and get exact equity from 10,000 Monte Carlo simulations.</p>
+<p>The mathematics on this page covers the fundamentals. To calculate odds for specific hands in real time, use the <a href="/tools/poker-odds/" style="color:var(--green);font-weight:600;text-decoration:none;border-bottom:1px solid var(--green)">Poker Odds Calculator</a> — select your hole cards and the board, and get exact equity from 10,000 Monte Carlo simulations.</p>
 
-<p>To go deeper into every concept covered here — combinatorics, GTO, bet sizing, ICM, bluffing frequency and the Kelly criterion — see the <a href="/academy/poker/" style="color:var(--green);font-weight:600;text-decoration:none;border-bottom:1px solid var(--green);">Poker School</a> (21 modules, Module 1 free).</p>
+<p>To go deeper into every concept covered here — combinatorics, GTO, bet sizing, ICM, bluffing frequency and the Kelly criterion — see the <a href="/academy/poker/" style="color:var(--green);font-weight:600;text-decoration:none;border-bottom:1px solid var(--green)">Poker School</a> (21 modules, Module 1 free).</p>
 
 </div><!-- end article-body -->
 
 
 <!-- CTA -->
 <div class="cta-card">
-  <h3>POKER SCHOOL — 21 MODULES</h3>
+  <h3>Poker School — 21 modules</h3>
   <p>This article gives you the foundations. The Poker School builds on every concept here with interactive tools, live scenarios, and the advanced mathematics that separates break-even players from long-term winners. Module 1 is free.</p>
   <a href="/academy/poker/" class="cta-link">Explore the full course →</a>
 </div>
 
-<div class="cta-card" style="border-left-color: var(--cyan); margin-top: 1.25rem;">
-  <h3 style="color: var(--cyan);">POKER ODDS CALCULATOR</h3>
+<div class="cta-card" style="border-left-color: var(--cyan); margin-top: 1.25rem">
+  <h3 style="color: var(--cyan)">Poker odds calculator</h3>
   <p>Select your cards, see your exact equity. Free, instant, no sign-up required.</p>
-  <a href="/tools/poker-odds/" class="cta-link" style="color: var(--cyan);">Open the calculator →</a>
+  <a href="/tools/poker-odds/" class="cta-link" style="color: var(--cyan)">Open the calculator →</a>
 </div>
 
 
 <!-- FAQ -->
 <div class="faq-section">
-<h2 class="faq-title">FREQUENTLY ASKED QUESTIONS</h2>
+<h2 class="faq-title">Frequently asked questions</h2>
 <details class="faq-item"><summary>What is the Rule of 2 and 4 in poker?</summary><p>After the flop, multiply your outs by 4 to estimate your percentage chance of hitting by the river. After the turn, multiply by 2. For example, a flush draw has 9 outs: 9 x 4 = 36% after the flop, 9 x 2 = 18% after the turn. These are approximations — the exact figures are 35.0% and 19.6%.</p></details>
 <details class="faq-item"><summary>How do you calculate pot odds in poker?</summary><p>Pot odds = cost to call divided by (current pot + opponent's bet + your call). If the pot is £30, your opponent bets £10, and you must call £10, your pot odds are £10 / £50 = 20%. If your equity exceeds 20%, calling is mathematically correct.</p></details>
 <details class="faq-item"><summary>How many outs does a flush draw have?</summary><p>A flush draw has 9 outs. You hold 2 cards of one suit and the board shows 2 more, so 4 of the 13 cards in that suit are accounted for. That leaves 13 minus 4 = 9 unseen cards that complete your flush.</p></details>
@@ -579,21 +413,21 @@ that's £1,500 left on the table.</div>
 </div>
 
 
-<div class="footer">
-  <p>Built by a first-class mathematics graduate with QTS.<br>
-  <a href="/">MathsWins</a> · <a href="/academy/">Academy</a> · <a href="/tools/">Tools</a> · <a href="/games/">Games</a> · <a href="/learn/">Learn</a><br>
-  © 2026 MathsWins. Maths Always Wins.<br><a href="/restore/">Restore Access</a></p>
-</div>
 </div>
 
+</main>
 <!-- gen:gambling-notice -->
-<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
 <!-- /gen:gambling-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

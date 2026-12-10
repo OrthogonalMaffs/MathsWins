@@ -17,10 +17,12 @@
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 <link rel="canonical" href="https://mathswins.co.uk/tools/habit-cost/">
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/content.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,152 +93,103 @@
 }
 </script>
 <style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--sky:#0ea5e9;--sky-dim:rgba(14,165,233,0.10);--green:#2dd4a0;--green-dim:rgba(45,212,160,0.10);--red:#ef5350;--gold:#d4a847;--gold-dim:rgba(212,168,71,0.10);--cyan:#22d3ee;--teal:#0d9488;--teal-dim:rgba(13,148,136,0.10);--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568;}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;}
-.container{max-width:960px;margin:0 auto;padding:2rem 1.25rem 4rem;}
-.nav-bar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--border);margin-bottom:2rem;}
-.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);text-decoration:none;letter-spacing:0.06em;}
-.nav-brand span{color:var(--text-bright);}
-.nav-link{font-size:0.85rem;font-weight:600;color:var(--sky);text-decoration:none;padding:0.4rem 1rem;border:1px solid var(--sky);border-radius:4px;transition:background 0.2s,color 0.2s;}
-.nav-link:hover{background:var(--sky);color:var(--bg);}
-.hero{text-align:center;margin-bottom:2rem;}
-.hero-eyebrow{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:var(--sky);margin-bottom:0.5rem;}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--text-bright);letter-spacing:0.04em;line-height:1.1;margin-bottom:0.75rem;}
-.hero-sub{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--cyan);max-width:620px;margin:0 auto;}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1.25rem;}
-.panel-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);letter-spacing:0.05em;margin-bottom:1rem;}
-.fg{display:flex;flex-direction:column;gap:0.3rem;}
-.fg label{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);}
-.fg input,.fg select{font-family:'DM Mono',monospace;font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;color:var(--text-bright);outline:none;}
-.fg input:focus{border-color:var(--sky);}
-.fg .hint{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.78rem;color:var(--muted);}
-.calc-btn{font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;padding:0.85rem;background:var(--sky);color:#fff;border:none;border-radius:6px;cursor:pointer;width:100%;margin:1.25rem 0 0;transition:background 0.2s;}
-.calc-btn:hover{background:#38bdf8;}
-
-/* Habit preset buttons */
-.habit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;margin-bottom:1.25rem;}
-@media(max-width:500px){.habit-grid{grid-template-columns:repeat(2,1fr);}}
-.habit-btn{font-family:'Outfit',sans-serif;font-weight:600;font-size:0.9rem;padding:0.75rem 0.5rem;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;color:var(--text);cursor:pointer;transition:all 0.2s;text-align:center;}
-.habit-btn:hover{border-color:var(--sky);color:var(--text-bright);}
-.habit-btn.active{border-color:var(--sky);background:var(--sky-dim);color:var(--text-bright);}
-.habit-btn .habit-icon{font-size:1.4rem;display:block;margin-bottom:0.25rem;}
-
-/* Input grid */
-.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-@media(max-width:500px){.input-grid{grid-template-columns:1fr;}}
-.input-or{display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:0.9rem;color:var(--muted);letter-spacing:0.05em;grid-column:1/-1;margin:-0.25rem 0;}
-
-/* Results */
-.results{display:none;}
-.results.show{display:block;}
-
-/* Damage section */
-.damage-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;}
-@media(max-width:500px){.damage-grid{grid-template-columns:1fr;}}
-.damage-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;}
-.damage-card.spent{border-left:3px solid var(--red);}
-.damage-card.opportunity{border-left:3px solid var(--green);}
-.dc-title{font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:0.05em;margin-bottom:0.75rem;}
-.damage-card.spent .dc-title{color:var(--red);}
-.damage-card.opportunity .dc-title{color:var(--green);}
-.dc-row{display:flex;justify-content:space-between;padding:0.35rem 0;border-bottom:1px solid var(--border);}
-.dc-row:last-child{border-bottom:none;}
-.dc-label{font-size:0.82rem;}
-.dc-val{font-family:'DM Mono',monospace;font-weight:500;font-size:0.9rem;}
-.dc-val.bright{color:var(--text-bright);}
-.dc-val.red{color:var(--red);}
-.dc-val.green{color:var(--green);}
-.dc-val.gold{color:var(--gold);}
-
-/* Big number callout */
-.big-callout{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;text-align:center;margin-bottom:1.5rem;}
-.big-callout .big-num{font-family:'DM Mono',monospace;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:500;color:var(--red);margin-bottom:0.25rem;}
-.big-callout .big-label{font-size:0.85rem;color:var(--muted);}
-
-/* Timeline projections */
-.timeline-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-bottom:1.5rem;}
-.timeline-card .tc-title{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--green);letter-spacing:0.05em;margin-bottom:0.75rem;}
-.timeline-card .tc-sub{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.85rem;color:var(--muted);margin-bottom:1rem;}
-.milestone-row{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.6rem;}
-.milestone-label{font-size:0.82rem;min-width:90px;color:var(--text);}
-.milestone-bar-wrap{flex:1;position:relative;height:28px;background:var(--surface2);border-radius:4px;overflow:hidden;}
-.milestone-bar{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;min-width:2px;transition:width 0.6s ease;}
-.milestone-bar span{font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--bg);font-weight:500;white-space:nowrap;}
-.milestone-bar.invested{background:linear-gradient(90deg,var(--green),var(--teal));}
-.milestone-bar.spent{background:var(--red);opacity:0.7;}
-
-/* What could that buy */
-.could-buy{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-bottom:1.5rem;}
-.could-buy .cb-title{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--gold);letter-spacing:0.05em;margin-bottom:1rem;}
-.buy-item{display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0;border-bottom:1px solid var(--border);}
-.buy-item:last-child{border-bottom:none;}
-.buy-icon{font-size:1.3rem;min-width:32px;text-align:center;}
-.buy-text{font-size:0.88rem;color:var(--text);}
-
-/* Chart */
-.chart-panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-bottom:1.5rem;}
-.chart-panel .cp-title{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--text-bright);letter-spacing:0.05em;margin-bottom:0.5rem;}
-.chart-panel .cp-sub{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.82rem;color:var(--muted);margin-bottom:1rem;}
-.chart-container{position:relative;width:100%;height:320px;}
-.chart-container canvas{width:100%!important;height:100%!important;}
-
-/* Reduce section */
-.reduce-panel{background:var(--teal-dim);border:1px solid var(--teal);border-radius:10px;padding:1.25rem;margin-bottom:1.5rem;}
-.reduce-panel .rp-title{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--teal);letter-spacing:0.05em;margin-bottom:0.5rem;}
-.reduce-panel .rp-sub{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.85rem;color:var(--teal);margin-bottom:1rem;}
-.reduce-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-@media(max-width:500px){.reduce-grid{grid-template-columns:1fr;}}
-.reduce-col .rc-head{font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.05em;margin-bottom:0.5rem;}
-.reduce-col .rc-head.full{color:var(--red);}
-.reduce-col .rc-head.half{color:var(--green);}
-.reduce-row{display:flex;justify-content:space-between;padding:0.3rem 0;border-bottom:1px solid rgba(13,148,136,0.2);}
-.reduce-row:last-child{border-bottom:none;}
-.reduce-row .rr-label{font-size:0.78rem;color:var(--text);}
-.reduce-row .rr-val{font-family:'DM Mono',monospace;font-size:0.82rem;font-weight:500;}
-
-/* Per-hour context */
-.hour-panel{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:1.25rem;margin-bottom:1.5rem;}
-.hour-panel .hp-title{font-family:'Bebas Neue',sans-serif;font-size:0.95rem;color:var(--gold);letter-spacing:0.05em;margin-bottom:0.5rem;}
-.hour-panel p{font-size:0.88rem;line-height:1.6;}
-.hour-panel .hp-highlight{font-family:'DM Mono',monospace;color:var(--gold);font-weight:500;}
-
-/* Share */
-.share-panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-bottom:1.5rem;text-align:center;}
-.share-panel .sp-title{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--text-bright);letter-spacing:0.05em;margin-bottom:0.75rem;}
-.share-text{font-family:'DM Mono',monospace;font-size:0.82rem;color:var(--cyan);background:var(--surface2);padding:0.75rem 1rem;border-radius:6px;margin-bottom:1rem;text-align:left;line-height:1.6;}
-.copy-btn{font-family:'Outfit',sans-serif;font-weight:600;font-size:0.85rem;padding:0.6rem 1.5rem;background:transparent;border:1px solid var(--sky);border-radius:6px;color:var(--sky);cursor:pointer;transition:all 0.2s;}
-.copy-btn:hover{background:var(--sky);color:#fff;}
-.copy-btn.copied{background:var(--green);border-color:var(--green);color:var(--bg);}
-
-/* Educational */
-.edu-section{margin-top:2rem;}
-.edu-section h2{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);letter-spacing:0.04em;margin-bottom:1rem;}
-.edu-section h3{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--text-bright);letter-spacing:0.04em;margin:1.25rem 0 0.5rem;}
-.edu-section p{font-size:0.92rem;line-height:1.7;margin-bottom:0.75rem;}
-.edu-section .formula{font-family:'DM Mono',monospace;font-size:0.88rem;color:var(--cyan);background:var(--surface2);padding:0.75rem 1rem;border-radius:6px;margin:0.75rem 0;border-left:3px solid var(--cyan);}
-.pln{font-family:'Crimson Pro',serif;font-style:italic;color:var(--cyan);background:rgba(34,211,238,0.08);border-left:3px solid var(--cyan);padding:0.85rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0;font-size:0.92rem;line-height:1.6;}
-
-/* FAQ */
-.faq-section{margin-top:2rem;}
-.faq-section h2{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);letter-spacing:0.04em;margin-bottom:1rem;}
-.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:0.75rem;overflow:hidden;}
-.faq-q{font-family:'Outfit',sans-serif;font-weight:600;font-size:0.92rem;padding:1rem 1.25rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text-bright);transition:background 0.2s;}
-.faq-q:hover{background:var(--surface2);}
-.faq-q::after{content:'+';font-family:'DM Mono',monospace;font-size:1.2rem;color:var(--sky);transition:transform 0.2s;}
-.faq-item.open .faq-q::after{content:'-';}
-.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease;}
-.faq-item.open .faq-a{max-height:300px;padding:0 1.25rem 1rem;}
-.faq-a p{font-size:0.88rem;line-height:1.6;color:var(--text);}
-
-/* CTA */
-.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--sky);border-radius:0 10px 10px 0;padding:1.5rem;margin-top:2rem;}
-.cta-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--sky);letter-spacing:0.04em;margin-bottom:0.5rem;}
-.cta-card p{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.92rem;color:var(--text);line-height:1.5;margin-bottom:0.75rem;}
-.cta-link{font-weight:600;font-size:0.9rem;color:var(--sky);text-decoration:none;}
-.footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border);text-align:center;}
-.footer p{font-size:0.72rem;color:var(--muted);line-height:1.8;}
-.footer a{color:var(--muted);text-decoration:underline;}
+.panel{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem}
+.panel-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.792rem;color:var(--text-bright);margin-bottom:1rem}
+.fg{display:flex;flex-direction:column;gap:0.3rem}
+.fg label{font-size:0.875rem;font-weight:600;color:var(--muted)}
+.fg input,.fg select{font-family:var(--fs-mono);font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);color:var(--text-bright);outline:none}
+.fg input:focus{border-color:var(--sky)}
+.fg .hint{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted)}
+.calc-btn{font-family:var(--fs-body);font-weight:700;font-size:1rem;padding:0.85rem;background:var(--sky);color:#fff;border:none;cursor:pointer;width:100%;margin:1.25rem 0 0;transition:background 0.2s}
+.calc-btn:hover{background:var(--sky)}
+.habit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;margin-bottom:1.25rem}
+@media(max-width:500px){.habit-grid{grid-template-columns:repeat(2,1fr)}}
+.habit-btn{font-family:var(--fs-body);font-weight:600;font-size:1rem;padding:0.75rem 0.5rem;background:var(--surface2);border:1px solid var(--border2);color:var(--text);cursor:pointer;transition:all 0.2s;text-align:center}
+.habit-btn:hover{border-color:var(--sky);color:var(--text-bright)}
+.habit-btn.active{border-color:var(--sky);background:var(--sky-dim);color:var(--text-bright)}
+.habit-btn .habit-icon{font-size:1.4rem;display:block;margin-bottom:0.25rem}
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:500px){.input-grid{grid-template-columns:1fr}}
+.input-or{display:flex;align-items:center;justify-content:center;font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.648rem;color:var(--muted);grid-column:1/-1;margin:-0.25rem 0}
+.results{display:none}
+.results.show{display:block}
+.damage-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+@media(max-width:500px){.damage-grid{grid-template-columns:1fr}}
+.damage-card{background:var(--surface);border:1px solid var(--border);padding:1.25rem}
+.damage-card.spent{border-left:3px solid var(--red)}
+.damage-card.opportunity{border-left:3px solid var(--green)}
+.dc-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.684rem;margin-bottom:0.75rem}
+.damage-card.spent .dc-title{color:var(--red)}
+.damage-card.opportunity .dc-title{color:var(--green)}
+.dc-row{display:flex;justify-content:space-between;padding:0.35rem 0;border-bottom:1px solid var(--border)}
+.dc-row:last-child{border-bottom:none}
+.dc-label{font-size:0.918rem}
+.dc-val{font-family:var(--fs-mono);font-weight:500;font-size:1rem}
+.dc-val.bright{color:var(--text-bright)}
+.dc-val.red{color:var(--red)}
+.dc-val.green{color:var(--green)}
+.dc-val.gold{color:var(--gold)}
+.big-callout{background:var(--surface);border:1px solid var(--border);padding:1.5rem;text-align:center;margin-bottom:1.5rem}
+.big-callout .big-num{font-family:var(--fs-mono);font-size:clamp(1.6rem,4vw,2.4rem);font-weight:500;color:var(--red);margin-bottom:0.25rem}
+.big-callout .big-label{font-size:0.952rem;color:var(--muted)}
+.timeline-card{background:var(--surface);border:1px solid var(--border);padding:1.25rem;margin-bottom:1.5rem}
+.timeline-card .tc-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.756rem;color:var(--green);margin-bottom:0.75rem}
+.timeline-card .tc-sub{font-family:var(--fs-body);font-size:0.952rem;color:var(--muted);margin-bottom:1rem}
+.milestone-row{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.6rem}
+.milestone-label{font-size:0.918rem;min-width:90px;color:var(--text)}
+.milestone-bar-wrap{flex:1;position:relative;height:28px;background:var(--surface2);overflow:hidden}
+.milestone-bar{height:100%;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;min-width:2px;transition:width 0.6s ease}
+.milestone-bar span{font-family:var(--fs-mono);font-size:0.875rem;color:var(--bg);font-weight:500;white-space:nowrap}
+.milestone-bar.invested{background:var(--surface)}
+.milestone-bar.spent{background:var(--red);opacity:0.7}
+.could-buy{background:var(--surface);border:1px solid var(--border);padding:1.25rem;margin-bottom:1.5rem}
+.could-buy .cb-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.756rem;color:var(--gold);margin-bottom:1rem}
+.buy-item{display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0;border-bottom:1px solid var(--border)}
+.buy-item:last-child{border-bottom:none}
+.buy-icon{font-size:1.3rem;min-width:32px;text-align:center}
+.buy-text{font-size:0.986rem;color:var(--text)}
+.chart-panel{background:var(--surface);border:1px solid var(--border);padding:1.25rem;margin-bottom:1.5rem}
+.chart-panel .cp-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.756rem;color:var(--text-bright);margin-bottom:0.5rem}
+.chart-panel .cp-sub{font-family:var(--fs-body);font-size:0.918rem;color:var(--muted);margin-bottom:1rem}
+.chart-container{position:relative;width:100%;height:320px}
+.chart-container canvas{width:100%!important;height:100%!important}
+.reduce-panel{background:var(--teal-dim);border:1px solid var(--teal);padding:1.25rem;margin-bottom:1.5rem}
+.reduce-panel .rp-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.756rem;color:var(--teal);margin-bottom:0.5rem}
+.reduce-panel .rp-sub{font-family:var(--fs-body);font-size:0.952rem;color:var(--teal);margin-bottom:1rem}
+.reduce-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:500px){.reduce-grid{grid-template-columns:1fr}}
+.reduce-col .rc-head{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.648rem;margin-bottom:0.5rem}
+.reduce-col .rc-head.full{color:var(--red)}
+.reduce-col .rc-head.half{color:var(--green)}
+.reduce-row{display:flex;justify-content:space-between;padding:0.3rem 0;border-bottom:1px solid var(--teal-dim)}
+.reduce-row:last-child{border-bottom:none}
+.reduce-row .rr-label{font-size:0.875rem;color:var(--text)}
+.reduce-row .rr-val{font-family:var(--fs-mono);font-size:0.918rem;font-weight:500}
+.hour-panel{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold);padding:1.25rem;margin-bottom:1.5rem}
+.hour-panel .hp-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.684rem;color:var(--gold);margin-bottom:0.5rem}
+.hour-panel p{font-size:0.986rem;line-height:1.6}
+.hour-panel .hp-highlight{font-family:var(--fs-mono);color:var(--gold);font-weight:500}
+.share-panel{background:var(--surface);border:1px solid var(--border);padding:1.25rem;margin-bottom:1.5rem;text-align:center}
+.share-panel .sp-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.756rem;color:var(--text-bright);margin-bottom:0.75rem}
+.share-text{font-family:var(--fs-mono);font-size:0.918rem;color:var(--cyan);background:var(--surface2);padding:0.75rem 1rem;margin-bottom:1rem;text-align:left;line-height:1.6}
+.copy-btn{font-family:var(--fs-body);font-weight:600;font-size:0.952rem;padding:0.6rem 1.5rem;background:transparent;border:1px solid var(--sky);color:var(--sky);cursor:pointer;transition:all 0.2s}
+.copy-btn:hover{background:var(--sky);color:#fff}
+.copy-btn.copied{background:var(--green);border-color:var(--green);color:#fff}
+.edu-section{margin-top:2rem}
+.edu-section h2{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.01rem;color:var(--text-bright);margin-bottom:1rem}
+.edu-section h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.756rem;color:var(--text-bright);margin:1.25rem 0 0.5rem}
+.edu-section p{font-size:1rem;line-height:1.7;margin-bottom:0.75rem}
+.edu-section .formula{font-family:var(--fs-mono);font-size:0.986rem;color:var(--cyan);background:var(--surface2);padding:0.75rem 1rem;margin:0.75rem 0;border-left:3px solid var(--cyan)}
+.pln{font-family:var(--fs-body);color:var(--cyan);background:var(--cyan-dim);border-left:3px solid var(--cyan);padding:0.85rem 1rem;margin:1rem 0;font-size:1rem;line-height:1.6}
+.faq-q{font-family:var(--fs-body);font-weight:600;font-size:1rem;padding:1rem 1.25rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text-bright);transition:background 0.2s}
+.faq-q:hover{background:var(--surface2)}
+.faq-q::after{content:'+';font-family:var(--fs-mono);font-size:1.2rem;color:var(--sky);transition:transform 0.2s}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease}
+.faq-a p{font-size:0.986rem;line-height:1.6;color:var(--text)}
+.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--sky);padding:1.5rem;margin-top:2rem}
+.cta-card h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.864rem;color:var(--sky);margin-bottom:0.5rem}
+.cta-card p{font-family:var(--fs-body);font-size:1rem;color:var(--text);line-height:1.5;margin-bottom:0.75rem}
+.cta-link{font-weight:600;font-size:1rem;color:var(--sky);text-decoration:none}
 </style>
 <!-- gen:analytics -->
 <script>
@@ -296,21 +249,20 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 </head>
-<body>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
-<div class="container">
-<nav class="nav-bar">
-  <a href="/" class="nav-brand">MATHS<span>WINS</span></a>
-  <a href="/everyday/compound-interest/" class="nav-link">Compound Interest Course (Free) &rarr;</a>
-</nav>
-<div class="hero">
-  <div class="hero-eyebrow">Free Tool</div>
-  <h1>WHAT DOES YOUR HABIT ACTUALLY COST?</h1>
-  <div class="hero-sub">Not a lecture. Just maths.</div>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="−">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>What does your habit actually cost?</span></p>
+<h1>What does your habit actually cost?</h1>
+<p>Not a lecture. Just maths.</p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/compound-interest/">Compound Interest Course (Free) &rarr;</a></p>
 </div>
-
+<div class="container">
 <div class="panel">
-  <div class="panel-title">PICK YOUR HABIT</div>
+  <div class="panel-title">Pick your habit</div>
   <div class="habit-grid">
     <button class="habit-btn" onclick="selectHabit('cigarettes')"><span class="habit-icon">&#x1F6AC;</span>Cigarettes</button>
     <button class="habit-btn" onclick="selectHabit('drinking')"><span class="habit-icon">&#x1F37A;</span>Drinking</button>
@@ -320,7 +272,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <button class="habit-btn" onclick="selectHabit('custom')"><span class="habit-icon">&#x270F;&#xFE0F;</span>Custom</button>
   </div>
 
-  <div class="panel-title">THE NUMBERS</div>
+  <div class="panel-title">The numbers</div>
   <div class="input-grid">
     <div class="fg">
       <label id="dailyLabel">Daily spend (&pound;)</label>
@@ -334,7 +286,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     </div>
   </div>
   <div class="input-or">OR &mdash; FILL IN WHICHEVER YOU PREFER</div>
-  <div class="input-grid" style="margin-top:0.75rem;">
+  <div class="input-grid" style="margin-top:0.75rem">
     <div class="fg">
       <label>Years you've had this habit</label>
       <input type="number" id="yearsHad" value="10" min="0" max="80" step="1">
@@ -346,9 +298,9 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       <div class="hint">S&amp;P 500 average historical return</div>
     </div>
   </div>
-  <div class="fg" style="margin-top:1rem;">
-    <label id="habitNameLabel" style="display:none;">Habit name (for your results)</label>
-    <input type="text" id="habitName" style="display:none;" placeholder="e.g. Lottery tickets">
+  <div class="fg" style="margin-top:1rem">
+    <label id="habitNameLabel" style="display:none">Habit name (for your results)</label>
+    <input type="text" id="habitName" style="display:none" placeholder="e.g. Lottery tickets">
   </div>
   <button class="calc-btn" onclick="calculate()">Show Me The Maths</button>
 </div>
@@ -357,7 +309,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <!-- Educational content -->
 <div class="edu-section">
-  <h2>THE MATHS BEHIND THE NUMBERS</h2>
+  <h2>The maths behind the numbers</h2>
 
   <h3>Compound Growth &mdash; The Eighth Wonder</h3>
   <p>When you invest money regularly, you don't just earn returns on what you put in. You earn returns on your returns. This is compound growth, and it's the reason small daily amounts become enormous sums over time.</p>
@@ -375,7 +327,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <!-- FAQ -->
 <div class="faq-section">
-  <h2>FREQUENTLY ASKED QUESTIONS</h2>
+  <h2>Frequently asked questions</h2>
 
   <div class="faq-item">
     <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How much does smoking cost per year?</div>
@@ -410,10 +362,6 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <a href="/everyday/compound-interest/" class="cta-link">Take the free course &rarr;</a>
 </div>
 
-<div class="footer">
-  <p>&copy; 2026 MathsWins &middot; <a href="/terms/">Terms</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/">Home</a></p>
-  <p>This calculator is for educational purposes only. Investment returns are not guaranteed. Past performance is not indicative of future results.</p>
-</div>
 </div>
 
 <script>
@@ -588,7 +536,7 @@ function renderResults(r, habitName, growthRate, yearsHad) {
       </div>
     </div>
     <div class="milestone-row" style="margin-bottom:0.9rem;">
-      <span class="milestone-label" style="font-size:0.72rem;color:var(--muted);">spent</span>
+      <span class="milestone-label" style="font-size:0.72rem;color:#55525c;">spent</span>
       <div class="milestone-bar-wrap">
         <div class="milestone-bar spent" style="width:${spentPct}%"><span>${fmtShort(spent)}</span></div>
       </div>
@@ -638,15 +586,15 @@ function renderResults(r, habitName, growthRate, yearsHad) {
     <div class="reduce-grid">
       <div class="reduce-col">
         <div class="rc-head full">CURRENT (${fmt(r.daily)}/DAY)</div>
-        <div class="reduce-row"><span class="rr-label">Annual</span><span class="rr-val" style="color:var(--red)">${fmtShort(r.annual)}</span></div>
-        <div class="reduce-row"><span class="rr-label">10yr invested</span><span class="rr-val" style="color:var(--red)">${fmtShort(r.projections[10])}</span></div>
-        <div class="reduce-row"><span class="rr-label">20yr invested</span><span class="rr-val" style="color:var(--red)">${fmtShort(r.projections[20])}</span></div>
+        <div class="reduce-row"><span class="rr-label">Annual</span><span class="rr-val" style="color:#a32015">${fmtShort(r.annual)}</span></div>
+        <div class="reduce-row"><span class="rr-label">10yr invested</span><span class="rr-val" style="color:#a32015">${fmtShort(r.projections[10])}</span></div>
+        <div class="reduce-row"><span class="rr-label">20yr invested</span><span class="rr-val" style="color:#a32015">${fmtShort(r.projections[20])}</span></div>
       </div>
       <div class="reduce-col">
         <div class="rc-head half">HALVED (${fmt(halfDaily)}/DAY)</div>
-        <div class="reduce-row"><span class="rr-label">You still enjoy</span><span class="rr-val" style="color:var(--teal)">${fmtShort(halfResult.annual)}/yr</span></div>
-        <div class="reduce-row"><span class="rr-label">You save (10yr)</span><span class="rr-val" style="color:var(--green)">${fmtShort(r.projections[10] / 2)}</span></div>
-        <div class="reduce-row"><span class="rr-label">You save (20yr)</span><span class="rr-val" style="color:var(--green)">${fmtShort(r.projections[20] / 2)}</span></div>
+        <div class="reduce-row"><span class="rr-label">You still enjoy</span><span class="rr-val" style="color:#5425f5">${fmtShort(halfResult.annual)}/yr</span></div>
+        <div class="reduce-row"><span class="rr-label">You save (10yr)</span><span class="rr-val" style="color:#0a5a30">${fmtShort(r.projections[10] / 2)}</span></div>
+        <div class="reduce-row"><span class="rr-label">You save (20yr)</span><span class="rr-val" style="color:#0a5a30">${fmtShort(r.projections[20] / 2)}</span></div>
       </div>
     </div>
   </div>`;
@@ -715,7 +663,7 @@ function drawChart(r, growthRate) {
   function yPos(val) { return padT + ch - (val / maxY) * ch; }
 
   // Grid lines
-  ctx.strokeStyle = '#161c28';
+  ctx.strokeStyle = '#181719';
   ctx.lineWidth = 1;
   const gridSteps = 5;
   for (let i = 0; i <= gridSteps; i++) {
@@ -726,8 +674,8 @@ function drawChart(r, growthRate) {
     ctx.lineTo(w - padR, y);
     ctx.stroke();
 
-    ctx.fillStyle = '#4a5568';
-    ctx.font = '11px "DM Mono", monospace';
+    ctx.fillStyle = '#55525c';
+    ctx.font = '11px "Space Mono", monospace';
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
     if (val >= 1000000) {
@@ -740,7 +688,7 @@ function drawChart(r, growthRate) {
   }
 
   // X-axis labels
-  ctx.fillStyle = '#4a5568';
+  ctx.fillStyle = '#55525c';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'top';
   for (const yr of [0, 5, 10, 15, 20, 25, 30, 35, 40]) {
@@ -760,12 +708,12 @@ function drawChart(r, growthRate) {
     ctx.lineTo(x, y);
   }
   ctx.closePath();
-  ctx.fillStyle = 'rgba(45, 212, 160, 0.08)';
+  ctx.fillStyle = '#e8f8b4';
   ctx.fill();
 
   // Cumulative spend line (straight, red)
   ctx.beginPath();
-  ctx.strokeStyle = '#ef5350';
+  ctx.strokeStyle = '#a32015';
   ctx.lineWidth = 2;
   for (let i = 0; i <= 40; i++) {
     const x = xPos(points[i].year);
@@ -776,7 +724,7 @@ function drawChart(r, growthRate) {
 
   // Invested value line (exponential curve, green)
   ctx.beginPath();
-  ctx.strokeStyle = '#2dd4a0';
+  ctx.strokeStyle = '#0a5a30';
   ctx.lineWidth = 2.5;
   for (let i = 0; i <= 40; i++) {
     const x = xPos(points[i].year);
@@ -787,17 +735,17 @@ function drawChart(r, growthRate) {
 
   // Legend
   const legY = padT + 8;
-  ctx.fillStyle = '#2dd4a0';
+  ctx.fillStyle = '#0a5a30';
   ctx.fillRect(padL + 10, legY, 14, 3);
-  ctx.fillStyle = '#c8cdd8';
+  ctx.fillStyle = '#181719';
   ctx.font = '11px "Outfit", sans-serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillText('Invested value', padL + 30, legY + 2);
 
-  ctx.fillStyle = '#ef5350';
+  ctx.fillStyle = '#a32015';
   ctx.fillRect(padL + 140, legY, 14, 3);
-  ctx.fillStyle = '#c8cdd8';
+  ctx.fillStyle = '#181719';
   ctx.fillText('Cumulative spend', padL + 160, legY + 2);
 
   // "Compound growth" label in the gap area
@@ -805,7 +753,7 @@ function drawChart(r, growthRate) {
   const gapInvested = points[gapYear].invested;
   const gapSpent = points[gapYear].spent;
   const gapMid = (gapInvested + gapSpent) / 2;
-  ctx.fillStyle = 'rgba(45,212,160,0.5)';
+  ctx.fillStyle = '#0a5a30';
   ctx.font = '600 12px "Outfit", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('Compound growth', xPos(gapYear), yPos(gapMid));
@@ -828,11 +776,16 @@ window.addEventListener('resize', () => {
   }
 });
 </script>
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

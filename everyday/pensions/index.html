@@ -12,11 +12,13 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://mathswins.co.uk/everyday/pensions/">
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/content.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Course","name":"Pension Maths","description":"How pension tax relief works, compound growth over decades, the 25% tax-free lump sum, and shopping around at retirement.","provider":{"@type":"EducationalOrganization","name":"MathsWins","url":"https://mathswins.co.uk"},"educationalLevel":"Adult Education","isAccessibleForFree":true,"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"Self-paced"}}
 </script>
@@ -78,96 +80,85 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 <style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--sky:#0ea5e9;--sky-dim:rgba(14,165,233,0.1);--green-bright:#2dd4a0;--red-bright:#ef5350;--gold:#d4a847;--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568;--accent:var(--sky);--accent-dim:var(--sky-dim)}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.7;-webkit-font-smoothing:antialiased}
-.container{max-width:860px;margin:0 auto;padding:0 1.5rem}
-header{padding:2rem 0 1rem;border-bottom:1px solid var(--border)}
-.breadcrumb{font-size:.8rem;color:var(--muted);margin-bottom:1rem}.breadcrumb a{color:var(--muted);text-decoration:none}.breadcrumb a:hover{color:var(--accent)}
-.section-label{font-family:'Outfit',sans-serif;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.5rem}
-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,3.5rem);color:var(--text-bright);letter-spacing:.03em;line-height:1.1;margin-bottom:.5rem}
-.subtitle{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.15rem;color:var(--accent);margin-bottom:1.5rem}
-.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:2rem}
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);overflow:hidden;margin-bottom:2rem}
 .stat-cell{background:var(--surface);padding:1rem;text-align:center}
-.stat-num{font-family:'DM Mono',monospace;font-weight:500;font-size:1.5rem;color:var(--accent);display:block}
-.stat-label{font-family:'Outfit',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:.25rem}
-.module-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2.5rem}
-.module-pill{font-family:'Outfit',sans-serif;font-weight:600;font-size:.8rem;padding:.5rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap}
-.module-pill:hover{border-color:var(--accent);color:var(--text)}
-.module-pill.active{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
-.module-content{display:none}.module-content.active{display:block}
+.stat-num{font-family:var(--fs-mono);font-weight:500;font-size:1.5rem;color:var(--accent);display:block}
+.stat-label{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted);margin-top:.25rem}
+.module-content{display:none}
+.module-content.active{display:block}
 .module-header{margin-bottom:2rem}
-.module-header h2{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:.5rem}
-.module-header p{font-family:'Crimson Pro',serif;font-style:italic;color:var(--accent);font-size:1.05rem}
-.tut{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:2rem;margin-bottom:2rem}
-.tut h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:1rem}
-.tut p{margin-bottom:1rem;line-height:1.8}.tut p:last-child{margin-bottom:0}
-.pt{border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem 1.25rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
-.dg{border-left:3px solid var(--red-bright);background:rgba(239,83,80,.08);padding:1rem 1.25rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
-.gd{border-left:3px solid var(--green-bright);background:rgba(45,212,160,.08);padding:1rem 1.25rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
-.mb{font-family:'DM Mono',monospace;font-size:.9rem;background:var(--bg);border:1px solid var(--border2);border-radius:6px;padding:1.25rem 1.5rem;margin:1.5rem 0;line-height:1.9;overflow-x:auto;color:var(--text-bright)}
-.mb .highlight{color:var(--accent);font-weight:500}.mb .result{color:var(--green-bright);font-weight:500}.mb .negative{color:var(--red-bright);font-weight:500}
-.pln{font-family:'Crimson Pro',serif;font-style:italic;color:var(--accent);background:rgba(14,165,233,.05);border-left:2px solid rgba(14,165,233,.3);padding:1rem 1.25rem;border-radius:0 6px 6px 0;margin:1.5rem 0;font-size:1.05rem;line-height:1.7}
-.calc-container{background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:2rem;margin:2rem 0}
-.calc-container h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:.5rem}
-.calc-subtitle{font-family:'Crimson Pro',serif;font-style:italic;color:var(--muted);font-size:.95rem;margin-bottom:1.5rem}
+.module-header h2{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.3rem;color:var(--text-bright);margin-bottom:.5rem}
+.module-header p{font-family:var(--fs-body);color:var(--accent);font-size:1.05rem}
+.pt{border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem 1.25rem;margin:1.5rem 0}
+.dg{border-left:3px solid var(--red-bright);background:var(--red-dim);padding:1rem 1.25rem;margin:1.5rem 0}
+.gd{border-left:3px solid var(--green-bright);background:var(--green-dim);padding:1rem 1.25rem;margin:1.5rem 0}
+.mb{font-family:var(--fs-mono);font-size:1rem;background:var(--bg);border:1px solid var(--border2);padding:1.25rem 1.5rem;margin:1.5rem 0;line-height:1.9;overflow-x:auto;color:var(--text-bright)}
+.mb .highlight{color:var(--accent);font-weight:500}
+.mb .result{color:var(--green-bright);font-weight:500}
+.mb .negative{color:var(--red-bright);font-weight:500}
+.pln{font-family:var(--fs-body);color:var(--accent);background:var(--sky-dim);border-left:2px solid var(--sky-dim);padding:1rem 1.25rem;margin:1.5rem 0;font-size:1.05rem;line-height:1.7}
+.calc-container{background:var(--surface2);border:1px solid var(--border2);padding:2rem;margin:2rem 0}
+.calc-container h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.936rem;color:var(--text-bright);margin-bottom:.5rem}
+.calc-subtitle{font-family:var(--fs-body);color:var(--muted);font-size:1rem;margin-bottom:1.5rem}
 .input-row{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
-.input-row label{font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;color:var(--text);white-space:nowrap;min-width:180px}
-.calc-input{font-family:'DM Mono',monospace;font-size:1.1rem;font-weight:500;color:var(--accent);background:var(--bg);border:1px solid var(--border2);border-radius:6px;padding:.6rem .8rem;width:120px;outline:none;transition:border-color .2s}
+.input-row label{font-family:var(--fs-body);font-weight:600;font-size:0.952rem;color:var(--text);white-space:nowrap;min-width:180px}
+.calc-input{font-family:var(--fs-mono);font-size:1.1rem;font-weight:500;color:var(--accent);background:var(--bg);border:1px solid var(--border2);padding:.6rem .8rem;width:120px;outline:none;transition:border-color .2s}
 .calc-input:focus{border-color:var(--accent)}
-.calc-slider{flex:1;min-width:150px;-webkit-appearance:none;appearance:none;height:6px;background:var(--border2);border-radius:3px;outline:none}
+.calc-slider{flex:1;min-width:150px;-webkit-appearance:none;appearance:none;height:6px;background:var(--border2);outline:none}
 .calc-slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--bg)}
 .calc-slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--bg)}
-.calc-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-top:1.5rem}
+.calc-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);overflow:hidden;margin-top:1.5rem}
 .calc-result-cell{background:var(--surface);padding:1rem;text-align:center}
-.calc-result-num{font-family:'DM Mono',monospace;font-weight:500;font-size:1.2rem;display:block}
-.calc-result-label{font-family:'Outfit',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:.25rem}
+.calc-result-num{font-family:var(--fs-mono);font-weight:500;font-size:1.2rem;display:block}
+.calc-result-label{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted);margin-top:.25rem}
 .comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0}
 @media(max-width:500px){.comparison-grid{grid-template-columns:1fr}}
-.comparison-col{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:1.25rem}
-.comparison-col h4{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);margin-bottom:.75rem;text-align:center}
-.comparison-row{display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid var(--border);font-size:.8rem}
+.comparison-col{background:var(--bg);border:1px solid var(--border);padding:1.25rem}
+.comparison-col h4{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.792rem;color:var(--text-bright);margin-bottom:.75rem;text-align:center}
+.comparison-row{display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid var(--border);font-size:0.896rem}
 .comparison-row:last-child{border-bottom:none}
-.comparison-label{font-family:'Outfit',sans-serif;color:var(--muted)}
-.comparison-value{font-family:'DM Mono',monospace;font-weight:500;color:var(--text-bright)}
-.comparison-value.accent{color:var(--accent)}.comparison-value.negative{color:var(--red-bright)}.comparison-value.positive{color:var(--green-bright)}
-.link-box{display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;text-decoration:none;margin:1rem 0;transition:border-color .2s}
+.comparison-label{font-family:var(--fs-body);color:var(--muted)}
+.comparison-value{font-family:var(--fs-mono);font-weight:500;color:var(--text-bright)}
+.comparison-value.accent{color:var(--accent)}
+.comparison-value.negative{color:var(--red-bright)}
+.comparison-value.positive{color:var(--green-bright)}
+.link-box{display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);text-decoration:none;margin:1rem 0;transition:border-color .2s}
 .link-box:hover{border-left-color:#2dd4bf}
-.link-box-title{font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;color:var(--accent);display:block;margin-bottom:.25rem}
-.link-box-desc{font-family:'Crimson Pro',serif;font-style:italic;font-size:.85rem;color:var(--text)}
-.disclaimer{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem;margin:3rem 0 2rem;font-size:.85rem;color:var(--muted);line-height:1.7}
-.disclaimer a{color:var(--accent);text-decoration:none}.disclaimer a:hover{text-decoration:underline}
-.related-courses{margin-top:3rem;padding:2rem;background:var(--surface);border:1px solid var(--border);border-radius:10px}
-.related-courses h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);letter-spacing:.05em;margin-bottom:1.5rem}
+.link-box-title{font-family:var(--fs-body);font-weight:600;font-size:0.952rem;color:var(--accent);display:block;margin-bottom:.25rem}
+.link-box-desc{font-family:var(--fs-body);font-size:0.952rem;color:var(--text)}
+.disclaimer{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin:3rem 0 2rem;font-size:0.952rem;color:var(--muted);line-height:1.7}
+.disclaimer a{color:var(--accent);text-decoration:none}
+.disclaimer a:hover{text-decoration:underline}
+.related-courses{margin-top:3rem;padding:2rem;background:var(--surface);border:1px solid var(--border)}
+.related-courses h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.936rem;color:var(--text-bright);margin-bottom:1.5rem}
 .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
-.related-card{display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;text-decoration:none;transition:border-color .2s}
+.related-card{display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);text-decoration:none;transition:border-color .2s}
 .related-card:hover{border-left-color:#2dd4bf}
-.related-card-title{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--accent);display:block;margin-bottom:.25rem}
-.related-card-hook{font-family:'Crimson Pro',serif;font-style:italic;font-size:.85rem;color:var(--text);line-height:1.4}
-footer{text-align:center;padding:2rem 0;margin-top:2rem;border-top:1px solid var(--border);font-size:.75rem;color:var(--muted)}
-footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--accent)}
+.related-card-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.756rem;color:var(--accent);display:block;margin-bottom:.25rem}
+.related-card-hook{font-family:var(--fs-body);font-size:0.952rem;color:var(--text);line-height:1.4}
 </style>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MathsWins">
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 </head>
-<body>
+<body class="fs fs-page fs-everyday">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-paper" data-sign="÷">
+<p class="fs-crumbs"><a href="/everyday/">Everyday Maths</a><span aria-hidden="true">/</span><span>Pension maths</span></p>
+<h1>Pension maths</h1>
+<p>Tax relief, compound growth, and the retirement choices that nobody explains properly.</p>
+</div>
 <div class="container">
 
-<header>
-  <div class="breadcrumb"><a href="/">MathsWins</a> → <a href="/everyday/">Everyday Maths</a> → Pensions</div>
-  <div class="section-label">Everyday Maths — Free</div>
-  <h1>PENSION MATHS</h1>
-  <p class="subtitle">Tax relief, compound growth, and the retirement choices that nobody explains properly.</p>
-  <div class="stats-bar">
+<div class="stats-bar">
     <div class="stat-cell"><span class="stat-num">62%</span><span class="stat-label">Max effective tax relief</span></div>
     <div class="stat-cell"><span class="stat-num">2×</span><span class="stat-label">Starting 10 years earlier</span></div>
     <div class="stat-cell"><span class="stat-num">25%</span><span class="stat-label">Tax-free lump sum</span></div>
     <div class="stat-cell"><span class="stat-num">£0</span><span class="stat-label">Cost — Always free</span></div>
   </div>
-</header>
-
 <nav class="module-nav" id="moduleNav">
   <div class="module-pill active" data-module="1">1 · Tax Relief</div>
   <div class="module-pill" data-module="2">2 · Compound Growth</div>
@@ -178,12 +169,12 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
 <!-- MODULE 1: TAX RELIEF -->
 <div class="module-content active" id="module1">
   <div class="module-header">
-    <h2>MODULE 1: HOW PENSION TAX RELIEF WORKS</h2>
+    <h2>Module 1: How pension tax relief works</h2>
     <p>The government pays you to save for retirement. The maths of how much depends on your tax band.</p>
   </div>
 
   <div class="tut">
-    <h3>THE BASIC PRINCIPLE</h3>
+    <h3>The basic principle</h3>
     <p>When you put money into a pension, the government gives you back the income tax you paid on that money. This is called tax relief. It's the single biggest incentive in the UK tax system, and millions of people either don't understand it or don't claim all of it.</p>
 
     <div class="pt">
@@ -192,7 +183,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
   </div>
 
   <div class="tut">
-    <h3>TAX RELIEF BY BAND</h3>
+    <h3>Tax relief by band</h3>
     <p>The amount of relief depends on your marginal tax rate — the rate you pay on the next pound you earn. This links directly to the tax bands covered in our <a href="/everyday/tax/" style="color:var(--accent)">UK Tax Maths</a> course.</p>
 
     <div class="mb">You contribute £100 to your pension. True cost by tax band:
@@ -216,7 +207,7 @@ Provider claims 20% + you claim 20% via self-assessment
   </div>
 
   <div class="tut">
-    <h3>EMPLOYER MATCHING — THE GUARANTEED 100% RETURN</h3>
+    <h3>Employer matching — the guaranteed 100% return</h3>
     <p>Most workplace pension schemes include employer contributions. Under auto-enrolment, the minimum is 3% from your employer plus 5% from you (8% total). Many employers offer to match additional contributions.</p>
 
     <div class="mb">Example: You earn £35,000. Employer matches up to 5%.
@@ -241,7 +232,7 @@ Effective return: <span class="result">200%</span> — your £1,312.50 became £
   </div>
 
   <div class="tut">
-    <h3>THE ANNUAL ALLOWANCE</h3>
+    <h3>The annual allowance</h3>
     <p>You can contribute up to <strong>£60,000</strong> per year into pensions and receive tax relief (2025/26). This includes both your contributions and your employer's. If you haven't used your full allowance in previous years, you can carry forward unused allowance from the last 3 years.</p>
 
     <div class="pt">
@@ -253,12 +244,12 @@ Effective return: <span class="result">200%</span> — your £1,312.50 became £
 <!-- MODULE 2: COMPOUND GROWTH -->
 <div class="module-content" id="module2">
   <div class="module-header">
-    <h2>MODULE 2: THE POWER OF STARTING EARLY</h2>
+    <h2>Module 2: The power of starting early</h2>
     <p>Time is the most valuable asset in pension mathematics. Ten years makes a bigger difference than you think.</p>
   </div>
 
   <div class="tut">
-    <h3>THE TALE OF TWO SAVERS</h3>
+    <h3>The tale of two savers</h3>
     <p>Alice starts contributing £200/month to her pension at age 25. Bob starts at age 35 with the same £200/month. Both invest at 5% annual growth. Both retire at 65.</p>
 
     <div class="comparison-grid" id="twoSavers"></div>
@@ -269,7 +260,7 @@ Effective return: <span class="result">200%</span> — your £1,312.50 became £
   </div>
 
   <div class="tut">
-    <h3>INCLUDING TAX RELIEF AND EMPLOYER MATCHING</h3>
+    <h3>Including tax relief and employer matching</h3>
     <p>The comparison above uses raw contributions. In reality, tax relief and employer matching turbocharge the numbers.</p>
 
     <div class="mb">Alice, age 25, earning £35,000, contributing 5% with employer match:
@@ -302,7 +293,7 @@ Growth multiple: <span class="result">9.5×</span></div>
 
   <!-- Pension growth calculator -->
   <div class="calc-container">
-    <h3>PENSION GROWTH CALCULATOR</h3>
+    <h3>Pension growth calculator</h3>
     <p class="calc-subtitle">See how your pension pot grows with contributions, employer matching, and compound interest.</p>
     <div class="input-row">
       <label>Current age:</label>
@@ -331,7 +322,7 @@ Growth multiple: <span class="result">9.5×</span></div>
     </div>
     <div class="input-row">
       <label>Your tax band:</label>
-      <select id="p_band" style="font-family:'Outfit',sans-serif;font-size:.9rem;padding:.5rem .8rem;background:var(--bg);color:var(--accent);border:1px solid var(--border2);border-radius:6px;">
+      <select id="p_band" style="font-family:var(--fs-body);font-size:1rem;padding:.5rem .8rem;background:var(--bg);color:var(--accent);border:1px solid var(--border2)">
         <option value="0.20">Basic (20%)</option>
         <option value="0.40">Higher (40%)</option>
         <option value="0.45">Additional (45%)</option>
@@ -345,12 +336,12 @@ Growth multiple: <span class="result">9.5×</span></div>
 <!-- MODULE 3: 25% TAX-FREE LUMP SUM -->
 <div class="module-content" id="module3">
   <div class="module-header">
-    <h2>MODULE 3: THE 25% TAX-FREE LUMP SUM</h2>
+    <h2>Module 3: The 25% tax-free lump sum</h2>
     <p>One of the most valuable features of UK pensions — and one of the least understood.</p>
   </div>
 
   <div class="tut">
-    <h3>HOW IT WORKS</h3>
+    <h3>How it works</h3>
     <p>When you access your pension (from age 55, rising to 57 from April 2028), you can take up to <strong>25% of your pot as a tax-free lump sum</strong>. No income tax. No National Insurance. Just cash in your account.</p>
 
     <div class="mb">Pension pot: <span class="highlight">£200,000</span>
@@ -368,7 +359,7 @@ Pots above this: 25% on the first £1,073,100, then taxed on the rest.</div>
   </div>
 
   <div class="tut">
-    <h3>STRATEGIES FOR THE LUMP SUM</h3>
+    <h3>Strategies for the lump sum</h3>
     <p>You don't have to take the full 25% at once. You have options:</p>
 
     <div class="gd">
@@ -407,12 +398,12 @@ Three years of tax-free income totalling <span class="result">£87,710</span>
 <!-- MODULE 4: SHOPPING AROUND -->
 <div class="module-content" id="module4">
   <div class="module-header">
-    <h2>MODULE 4: SHOPPING AROUND AT RETIREMENT</h2>
+    <h2>Module 4: Shopping around at retirement</h2>
     <p>Your pension provider's first offer is almost never the best. The Open Market Option exists for a reason.</p>
   </div>
 
   <div class="tut">
-    <h3>THE OPEN MARKET OPTION</h3>
+    <h3>The open market option</h3>
     <p>When you're ready to turn your pension pot into income, your provider will send you a quote. This might be for an annuity (a guaranteed income for life) or their own drawdown product. Here's what most people don't realise:</p>
 
     <div class="dg">
@@ -437,7 +428,7 @@ Over 25 years: <span class="result">£17,500</span></div>
   </div>
 
   <div class="tut">
-    <h3>ENHANCED ANNUITIES — MORE MONEY FOR WORSE HEALTH</h3>
+    <h3>Enhanced annuities — more money for worse health</h3>
     <p>If you have any health conditions — even common ones like high blood pressure, diabetes, or a history of smoking — you may qualify for an <strong>enhanced annuity</strong>. These pay more because the provider expects to pay out for a shorter period.</p>
 
     <div class="mb">£100,000 pot, age 65:
@@ -453,7 +444,7 @@ Extra income: <span class="result">£700–£1,400/year</span></div>
   </div>
 
   <div class="tut">
-    <h3>ANNUITY VS DRAWDOWN — THE MATHS</h3>
+    <h3>Annuity vs drawdown — the maths</h3>
     <p>You have two main choices for turning your pot into income:</p>
 
     <p><strong>Annuity:</strong> You hand your pot (or part of it) to an insurance company. They guarantee you a fixed income for life. You never run out of money, but you lose control of the pot. If you die early, the money is gone (unless you've added protection features, which reduce your income).</p>
@@ -484,7 +475,7 @@ On death: remaining pot passes to beneficiaries</div>
   </div>
 
   <div class="tut">
-    <h3>FREE GOVERNMENT GUIDANCE</h3>
+    <h3>Free government guidance</h3>
     <div class="pt">
       <strong>Pension Wise</strong> (part of MoneyHelper) offers free, impartial guidance appointments to anyone aged 50 or over with a defined contribution pension. They explain your options, the tax implications, and what to watch out for. They won't recommend specific products — for that you need a financial adviser — but they'll make sure you understand what you're choosing between.<br><br>
       Book free: <a href="https://www.moneyhelper.org.uk/en/pensions-and-retirement/pension-wise" style="color:var(--accent)" target="_blank" rel="noopener">moneyhelper.org.uk/pension-wise</a> or call <strong>0800 138 3944</strong>
@@ -500,28 +491,22 @@ On death: remaining pot passes to beneficiaries</div>
 
 <!-- RELATED COURSES -->
 <section class="related-courses">
-  <h3>EXPLORE EVERYDAY MATHS</h3>
+  <h3>Explore Everyday Maths</h3>
   <div class="related-grid">
     <a class="related-card" href="/everyday/tax/">
-      <span class="related-card-title">UK TAX MATHS</span>
+      <span class="related-card-title">UK tax maths</span>
       <span class="related-card-hook">Tax relief is calculated from your marginal rate. Understanding how tax bands work is essential for maximising your pension contributions.</span>
     </a>
     <a class="related-card" href="/everyday/compound-interest/">
-      <span class="related-card-title">COMPOUND INTEREST & DEBT</span>
+      <span class="related-card-title">Compound interest & debt</span>
       <span class="related-card-hook">The same exponential growth that powers your pension pot also makes debt expensive. Same maths, opposite direction.</span>
     </a>
-    <a class="related-card" href="/academy/blackjack/" style="border-left-color:#d4a847;">
-      <span class="related-card-title" style="color:#d4a847;">BLACKJACK ACADEMY</span>
+    <a class="related-card" href="/academy/blackjack/" style="border-left-color:var(--gold)">
+      <span class="related-card-title" style="color:var(--gold)">Blackjack Academy</span>
       <span class="related-card-hook">Variance in investment returns and variance in card games follow the same mathematical laws. Understanding both makes you a better decision-maker.</span>
     </a>
   </div>
 </section>
-
-<footer>
-  <p>MathsWins · <a href="/">Home</a> · <a href="/everyday/">Everyday Maths</a> · <a href="/academy/">Academy</a> · <a href="/about/">About</a></p>
-  <p style="margin-top:.5rem">Built by a mathematician. <a href="/privacy/">Privacy: we collect only what we need.</a></p>
-<p style="margin-top:.5rem"><a href="/restore/" style="color:var(--muted);text-decoration:none">Restore Access</a></p>
-</footer>
 
 </div>
 
@@ -620,11 +605,16 @@ document.getElementById('p_growth_slider').addEventListener('input',e=>{document
 buildTwoSavers();
 updatePension();
 </script>
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

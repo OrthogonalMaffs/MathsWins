@@ -38,7 +38,7 @@ MaffsGames (maffsgames.co.uk) is Jon's free schools site. Separate domain, repo,
 | Hosting | GitHub Pages, repo OrthogonalMaffs/MathsWins, branch `main` |
 | DNS | IONOS |
 | Build step | No runtime build. scripts/ generates static course cards from pricing.js into index.html and academy/index.html, and the tools hub cards and counts from scripts/data/tools.js, and the analytics snippet and cookie banner from scripts/partials/ into every page; a GitHub Action ("Tests and generated HTML") fails any PR where the committed HTML differs from the generator's output, a page carries analytics or banner code of its own, or any test file in `cloudflare-worker/` or `scripts/` fails (tests take course data from pricing.js; they hold none of their own). Run `node scripts/build.js` after editing pricing.js or a partial. Single-file HTML pages; course modules may be separate `.js` files. Pages builds with Jekyll; _config.yml excludes *.md, docs/, scripts/ and cloudflare-worker/ so only the site is published (guarded by test-publish-scope.js). |
-| Fonts | DM Mono, Bebas Neue, Crimson Pro, Outfit (plus Inter on six games), self-hosted in `/assets/fonts/` |
+| Fonts | Four Signs: Unbounded, Instrument Sans, Space Mono. Old look: DM Mono, Bebas Neue, Crimson Pro, Outfit (plus Inter on six games). All self-hosted in `/assets/fonts/` |
 | Maths rendering | KaTeX 0.16.9, self-hosted in `/assets/katex/0.16.9/`, where needed |
 | Payments | Stripe Payment Links (GBP) |
 | Prices | `/assets/pricing.js`: single source for every displayed price, the homepage course cards and the course count |
@@ -110,20 +110,28 @@ To change a price: **any new Stripe price must be added to `PRICE_MAP` in `worke
 
 ## Design System
 
-Dark theme only. `--bg #050709`, `--surface #0a0d14`, `--surface2 #0f1319`, `--border #161c28`, `--border2 #1e2638`, `--gold #d4a847`, `--teal #0d9488`, `--green-bright #2dd4a0`, `--red-bright #ef5350`, `--text #c8cdd8`, `--text-bright #e8ecf4`, `--muted #4a5568`, plus the course accents above.
+**Four Signs (decided 9 Dec 2026; rollout in progress).** The site is moving from the dark theme to the Four Signs design. Jon dropped the dark-only rule on 9 Dec 2026.
 
-| Font | Use |
-|---|---|
-| Bebas Neue | Headlines, titles, wordmark |
-| DM Mono | Numbers, stats, calculations |
-| Crimson Pro | Prose; `.pln` always italic |
-| Outfit | UI, buttons, navigation |
-
-Components: stats bar · `.mb` maths box · `.pln` plain-English translation · `.pt` key point · `.dg` danger · `.gd` positive.
+- **Shared layer:** `/assets/four-signs.css`, linked on every page by the fonts partial. It holds the palette as variables (`--fs-ink #181719`, `--fs-paper #faf8ee`, `--fs-cream #fbf4df`, `--fs-violet #5425f5`, `--fs-lime #ccff37`, `--fs-orange #ff694a`), the top bar and sign-in pop-up that `auth/mw-auth.js` adds to every page, and every page component. A page in the new design has `<body class="fs">`.
+- **Fonts:** Unbounded 800 (headings, wordmark, buttons), Instrument Sans (body), Space Mono (receipts, maths boxes, small labels). Self-hosted. The old families' files are still in `/assets/fonts/` and `fonts.css` (the playing cards use Inter); the rest can be removed once nothing references them.
+- **The signs are the menu:** + Games, × Academy, ÷ Everyday, − Tools, = Learn.
+- **Layout:** colour blocks with 2px ink gaps. The home page is the boldest; lessons read on warm cream with colour only where it means something (lime = the point to keep or a way in, orange = Academy and warnings, violet = your move). A receipt (white paper, mono type, torn edges, hard shadow) is used for worked sums (every `.mb`) and for what a buyer owns (the account page).
+- **Every page is converted (9 Dec 2026)**, except the QF closure notice. Two routes:
+  - **Rebuilt by hand:** home, Academy hub, Poker School course page, account, restore, and the Poker lesson pages (from the lesson builder). These have no `<style>` block.
+  - **Converted from the old dark pages:** the other ten course pages, Everyday Maths, Tools, Learn, the seven games, About, Privacy, Terms. Each has `<body class="fs fs-page …">` and links `/assets/content.css`, which gives the old colour names (`--surface`, `--gold`, `--green` …) Four Signs values and draws the shared building blocks (panel, form field, button, maths box as a receipt, plain-English line, table, FAQ, tiles). Each of these pages keeps a `<style>` block for the layout that is its own (a results grid, a chart, a game board); it names no old colour or font. The old chrome (page nav, hero, footer) is gone: the top bar comes from `mw-auth.js`, the header is the shared `.fs-head`, the footer is the `site-footer` partial.
+  - The ten course pages have the same landing as Poker School (header, "Choose your access", numbered module tiles by tier, "More in the Academy"); their modules still open inside the page.
+- **About and Privacy now load `mw-auth.js`** (for the top bar), like every other page.
+- **Removed with the redesign:** the stat blocks on course cards (`stats` in `pricing.js` is no longer shown anywhere), the home page's hero counts and "0% Guesswork", the Poker course page's win-rate bar and "90% of recreational players" comparison, and the figures bar at the top of the other ten course landings. The Everyday Maths and tool pages keep their figures bars (tax thresholds and the like).
+- **Cookie banner:** Accept and Decline are now equal buttons. The compliance notices carry no styles of their own.
+- **Headings:** the rule is sentence case. It is applied on the rebuilt pages and the tool titles in `scripts/data/tools.js`, but not yet across the converted pages: at merge (PR #34) about 125 headings are still typed in capitals and about 213 in title case, mostly in the in-page course modules and the tools (e.g. every Options module title). The CSS that used to show headings in capitals is gone, so these now show as typed. The list by page is in PR #34; fixing it is a separate contract.
+- **Carry on where you left off (decided 9 Dec 2026):** a lesson page tells `mwAuth.noteModule()` which module is open; `mw-auth.js` keeps it for a signed-in visitor, in that browser only (`mw_resume`: course, module number, title). The account page offers the way back if the module is still open to them; sign-out removes the note. It covers lesson pages, so Poker School today and each course as it is rebuilt. The privacy page describes it.
+- **Wording:** "module", not "lesson", for a numbered part of a course (decided 9 Dec 2026). Applied to the Poker School course page; the 21 Poker module pages still say "lesson" (e.g. "By the end of this lesson", "taught in the lesson above"), from `scripts/data/lessons/poker/`. The list is in PR #34; fixing it is a separate contract.
+- **Sign-in (decided 9 Dec 2026):** unchanged. Google is the way in for new visitors; the emailed link serves existing buyers. Email as a full sign-in is held back.
+- **Home page:** the Everyday, Tools, Learn and About tabs are gone; the board links to those sections' own pages. Games and the course tiles stay on the home page.
 
 Rules: every mathematical claim shown in a `.mb`; every `.mb` has a `.pln`; no marketing language; every tool usable by someone who has never seen the terminology; all navigation uses crawlable `<a>` tags.
 
-**Lesson layer (8 Dec 2026).** Lesson pages (`/academy/<course>/module-N/`) are built from content files to one standard, `.claude/rules/lesson-standard.md`, and styled only by two shared stylesheets: `/assets/lesson.css` (every box type, one colour each, including "You might be wondering"; a calmer dark palette than the rest of the site; Inter for prose, Outfit for headings, DM Mono for maths) and `/assets/cards.css` (playing cards). Cards use a fixed four-colour deck: ♠ black, ♥ red, ♦ blue, ♣ green. A lesson page defines no colour of its own. A lesson may end with a practice block: number or choice questions written in its content file, with every answer computed by the builder or a fixed option (never free text), and marked in the browser by one shared checker, `/assets/practice-check.js`. The palette and fonts above still describe every other page; bringing them into line is a later contract.
+**Lesson layer (8 Dec 2026).** Lesson pages (`/academy/<course>/module-N/`) are built from content files to one standard, `.claude/rules/lesson-standard.md`, and styled only by shared stylesheets: `/assets/four-signs.css` (palette and fonts), `/assets/lesson.css` (every box type, including "You might be wondering"; a cream reading surface, with maths boxes drawn as receipts) and `/assets/cards.css` (playing cards). Cards use a fixed four-colour deck: ♠ black, ♥ red, ♦ blue, ♣ green. A lesson page defines no colour of its own. A lesson may end with a practice block: number or choice questions written in its content file, with every answer computed by the builder or a fixed option (never free text), and marked in the browser by one shared checker, `/assets/practice-check.js`. The palette and fonts above still describe every other page; bringing them into line is a later contract.
 
 **Tone:** confident, mathematical, zero-bullshit. Educational, not gambling.
 
@@ -155,7 +163,7 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 [ ] Canonical URL exact (https, trailing slash)
 [ ] <title> < 60 chars incl. "| MathsWins"; meta description < 155 chars
 [ ] OG + twitter:card tags
-[ ] Fonts loaded; dark theme; works at 375px
+[ ] Fonts loaded; Four Signs design (`<body class="fs">`; no old colour or font named in the page); works at 375px
 [ ] Internal links are <a> tags and resolve
 [ ] Prices come from pricing.js (no hardcoded prices); JSON-LD offers match
 [ ] Compliance notices for the content type

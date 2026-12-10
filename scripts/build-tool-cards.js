@@ -48,13 +48,13 @@ function esc(s) {
 // The one function that turns a tool into a card.
 function renderCard(t) {
   var cats = [t.section].concat(t.alsoIn || []).join(' ');
+  // A card is a tile: its colour comes from its place in the grid (/assets/content.css).
   return '<a href="/tools/' + esc(t.slug) + '/" class="tool-card" data-cats="' + esc(cats) + '">' +
-    '<div class="card-accent" style="background:' + esc(t.accent) + '"></div>' +
-    '<div class="card-icon">' + esc(t.icon) + '</div>' +
+    '<div class="card-meta"><span class="card-course">' + esc(t.course) + '</span>' +
+    (t.badge === 'New' ? '<span class="card-badge badge-new">New</span>' : '') + '</div>' +
     '<div class="card-title">' + esc(t.title) + '</div>' +
     '<div class="card-desc">' + esc(t.desc) + '</div>' +
-    '<div class="card-meta"><span class="card-course" style="color:' + esc(t.accent) + '">' + esc(t.course) + '</span>' +
-    '<span class="card-badge badge-' + esc(String(t.badge).toLowerCase()) + '">' + esc(t.badge) + '</span></div></a>';
+    '<div class="card-go">Open the tool</div></a>';
 }
 
 function renderSection(data, section) {

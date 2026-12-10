@@ -17,10 +17,12 @@
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 <link rel="canonical" href="https://mathswins.co.uk/tools/savings-goal/">
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/content.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,128 +93,89 @@
 }
 </script>
 <style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--sky:#0ea5e9;--sky-dim:rgba(14,165,233,0.10);--green:#2dd4a0;--green-dim:rgba(45,212,160,0.10);--red:#ef5350;--gold:#d4a847;--gold-dim:rgba(212,168,71,0.10);--cyan:#22d3ee;--teal:#0d9488;--teal-dim:rgba(13,148,136,0.10);--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568;}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;}
-.container{max-width:960px;margin:0 auto;padding:2rem 1.25rem 4rem;}
-.nav-bar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--border);margin-bottom:2rem;}
-.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);text-decoration:none;letter-spacing:0.06em;}
-.nav-brand span{color:var(--text-bright);}
-.nav-link{font-size:0.85rem;font-weight:600;color:var(--sky);text-decoration:none;padding:0.4rem 1rem;border:1px solid var(--sky);border-radius:4px;transition:background 0.2s,color 0.2s;}
-.nav-link:hover{background:var(--sky);color:var(--bg);}
-.hero{text-align:center;margin-bottom:2rem;}
-.hero-eyebrow{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:var(--sky);margin-bottom:0.5rem;}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--text-bright);letter-spacing:0.04em;line-height:1.1;margin-bottom:0.75rem;}
-.hero-sub{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--cyan);max-width:620px;margin:0 auto;}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1.25rem;}
-.panel-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);letter-spacing:0.05em;margin-bottom:1rem;}
-.fg{display:flex;flex-direction:column;gap:0.3rem;margin-bottom:0.75rem;}
-.fg label{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);}
-.fg input,.fg select{font-family:'DM Mono',monospace;font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;color:var(--text-bright);outline:none;}
-.fg input:focus{border-color:var(--sky);}
-.fg .hint{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.78rem;color:var(--muted);}
-.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1.25rem;}
-@media(max-width:600px){.input-grid{grid-template-columns:1fr;}}
-.calc-btn{font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;padding:0.85rem;background:var(--gold);color:#fff;border:none;border-radius:6px;cursor:pointer;width:100%;margin:0.5rem 0 0;transition:background 0.2s;}
-.calc-btn:hover{background:#e0b84e;}
-
-/* Mode toggle */
-.mode-toggle{display:flex;gap:0;margin-bottom:1.25rem;}
-.mode-btn{flex:1;font-family:'Outfit',sans-serif;font-weight:600;font-size:0.88rem;padding:0.75rem 1rem;background:var(--surface2);border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all 0.2s;text-align:center;}
-.mode-btn:first-child{border-radius:6px 0 0 6px;}
-.mode-btn:last-child{border-radius:0 6px 6px 0;}
-.mode-btn.active{background:var(--gold-dim);color:var(--gold);border-color:var(--gold);}
-
-/* Results */
-.results{display:none;}
-.results.show{display:block;}
-.result-hero{background:var(--surface);border:1px solid var(--gold);border-radius:10px;padding:1.75rem;text-align:center;margin-bottom:1.5rem;}
-.result-hero .big-number{font-family:'DM Mono',monospace;font-size:clamp(2rem,6vw,3rem);font-weight:500;color:var(--gold);line-height:1.2;}
-.result-hero .result-label{font-size:0.95rem;color:var(--text);margin-top:0.5rem;line-height:1.6;}
-.result-hero .result-label strong{color:var(--text-bright);}
-
-/* Progress bar */
-.progress-section{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1.5rem;}
-.progress-section .panel-title{margin-bottom:0.75rem;}
-.progress-track{position:relative;width:100%;height:32px;background:var(--surface2);border-radius:6px;overflow:visible;margin-bottom:0.5rem;}
-.progress-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold),#e0b84e);transition:width 0.8s ease;position:relative;}
-.milestone-markers{position:relative;width:100%;height:28px;}
-.milestone{position:absolute;transform:translateX(-50%);text-align:center;}
-.milestone .marker{width:2px;height:10px;background:var(--cyan);margin:0 auto 2px;}
-.milestone .mlabel{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--cyan);white-space:nowrap;}
-.progress-labels{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--muted);margin-top:0.25rem;}
-.month-bars{display:flex;gap:1px;align-items:flex-end;height:80px;margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--border);}
-.month-bar{flex:1;min-width:0;background:var(--gold);border-radius:2px 2px 0 0;opacity:0.7;transition:opacity 0.15s;}
-.month-bar:hover{opacity:1;}
-.month-bar.milestone-bar{background:var(--cyan);opacity:0.9;}
-.bar-labels{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--muted);margin-top:4px;}
-
-/* What-if slider */
-.whatif-section{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1.5rem;}
-.whatif-section .panel-title{margin-bottom:0.5rem;}
-.slider-row{display:flex;align-items:center;gap:1rem;margin-bottom:0.75rem;}
-.slider-row input[type="range"]{flex:1;accent-color:var(--gold);height:6px;cursor:pointer;}
-.slider-val{font-family:'DM Mono',monospace;font-size:1.1rem;color:var(--gold);min-width:80px;text-align:right;}
-.whatif-result{font-size:0.95rem;color:var(--text);line-height:1.6;text-align:center;padding:0.75rem;background:var(--surface2);border-radius:6px;}
-.whatif-result strong{color:var(--text-bright);}
-.whatif-result .gold{color:var(--gold);font-family:'DM Mono',monospace;}
-
-/* Motivation */
-.motivation-section{background:var(--green-dim);border:1px solid var(--green);border-radius:10px;padding:1.5rem;margin-bottom:1.5rem;text-align:center;}
-.motivation-section .panel-title{color:var(--green);margin-bottom:0.75rem;}
-.motivation-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1rem;}
-@media(max-width:600px){.motivation-row{grid-template-columns:1fr;}}
-.motivation-card{background:rgba(0,0,0,0.2);border-radius:8px;padding:1rem;}
-.motivation-card .mc-period{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--green);margin-bottom:0.25rem;}
-.motivation-card .mc-amount{font-family:'DM Mono',monospace;font-size:1.4rem;font-weight:500;color:var(--text-bright);}
-.motivation-card .mc-interest{font-size:0.72rem;color:var(--muted);margin-top:0.15rem;}
-.motivation-tag{font-family:'Crimson Pro',serif;font-style:italic;font-size:1rem;color:var(--green);margin-top:0.25rem;}
-
-/* Breakdown table */
-.breakdown-section{margin-bottom:1.5rem;}
-.breakdown-toggle{font-family:'Outfit',sans-serif;font-weight:600;font-size:0.82rem;padding:0.6rem 1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:var(--sky);cursor:pointer;width:100%;text-align:center;transition:background 0.2s;}
-.breakdown-toggle:hover{background:var(--sky-dim);}
-.breakdown-content{max-height:0;overflow:hidden;transition:max-height 0.3s ease;}
-.breakdown-content.open{max-height:none;}
-.breakdown-table{width:100%;border-collapse:collapse;font-size:0.78rem;margin-top:0.5rem;}
-.breakdown-table th{font-family:'Outfit',sans-serif;font-weight:600;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;color:var(--muted);padding:0.6rem 0.5rem;text-align:right;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface);}
-.breakdown-table th:first-child{text-align:left;}
-.breakdown-table td{font-family:'DM Mono',monospace;padding:0.4rem 0.5rem;text-align:right;border-bottom:1px solid var(--border);font-size:0.75rem;color:var(--text);}
-.breakdown-table td:first-child{text-align:left;font-family:'Outfit',sans-serif;font-size:0.78rem;}
-.breakdown-table tr.milestone-row td{color:var(--cyan);font-weight:500;}
-.breakdown-table-wrap{max-height:500px;overflow-y:auto;overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0 0 10px 10px;padding:0 1rem;}
-.breakdown-table-wrap::-webkit-scrollbar{width:6px;}
-.breakdown-table-wrap::-webkit-scrollbar-track{background:var(--surface2);}
-.breakdown-table-wrap::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
-
-/* Educational */
-.edu-section{margin-top:2rem;}
-.edu-section h2{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);letter-spacing:0.04em;margin-bottom:1rem;}
-.edu-section h3{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--text-bright);letter-spacing:0.04em;margin:1.25rem 0 0.5rem;}
-.edu-section p{font-size:0.92rem;line-height:1.7;margin-bottom:0.75rem;}
-.edu-section .formula{font-family:'DM Mono',monospace;font-size:0.88rem;color:var(--cyan);background:var(--surface2);padding:0.75rem 1rem;border-radius:6px;margin:0.75rem 0;border-left:3px solid var(--cyan);}
-.pln{font-family:'Crimson Pro',serif;font-style:italic;color:var(--cyan);background:rgba(34,211,238,0.08);border-left:3px solid var(--cyan);padding:0.85rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0;font-size:0.92rem;line-height:1.6;}
-
-/* FAQ */
-.faq-section{margin-top:2rem;}
-.faq-section h2{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);letter-spacing:0.04em;margin-bottom:1rem;}
-.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:0.75rem;overflow:hidden;}
-.faq-q{font-family:'Outfit',sans-serif;font-weight:600;font-size:0.92rem;padding:1rem 1.25rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text-bright);transition:background 0.2s;}
-.faq-q:hover{background:var(--surface2);}
-.faq-q::after{content:'+';font-family:'DM Mono',monospace;font-size:1.2rem;color:var(--sky);transition:transform 0.2s;}
-.faq-item.open .faq-q::after{content:'-';}
-.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease;}
-.faq-item.open .faq-a{max-height:300px;padding:0 1.25rem 1rem;}
-.faq-a p{font-size:0.88rem;line-height:1.6;color:var(--text);}
-
-/* CTA */
-.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--sky);border-radius:0 10px 10px 0;padding:1.5rem;margin-top:2rem;}
-.cta-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--sky);letter-spacing:0.04em;margin-bottom:0.5rem;}
-.cta-card p{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.92rem;color:var(--text);line-height:1.5;margin-bottom:0.75rem;}
-.cta-link{font-weight:600;font-size:0.9rem;color:var(--sky);text-decoration:none;}
-.footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border);text-align:center;}
-.footer p{font-size:0.72rem;color:var(--muted);line-height:1.8;}
-.footer a{color:var(--muted);text-decoration:underline;}
+.panel{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem}
+.panel-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.792rem;color:var(--text-bright);margin-bottom:1rem}
+.fg{display:flex;flex-direction:column;gap:0.3rem;margin-bottom:0.75rem}
+.fg label{font-size:0.875rem;font-weight:600;color:var(--muted)}
+.fg input,.fg select{font-family:var(--fs-mono);font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);color:var(--text-bright);outline:none}
+.fg input:focus{border-color:var(--sky)}
+.fg .hint{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted)}
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 1.25rem}
+@media(max-width:600px){.input-grid{grid-template-columns:1fr}}
+.calc-btn{font-family:var(--fs-body);font-weight:700;font-size:1rem;padding:0.85rem;background:var(--gold);color:#fff;border:none;cursor:pointer;width:100%;margin:0.5rem 0 0;transition:background 0.2s}
+.calc-btn:hover{background:#e0b84e}
+.mode-toggle{display:flex;gap:0;margin-bottom:1.25rem}
+.mode-btn{flex:1;font-family:var(--fs-body);font-weight:600;font-size:0.986rem;padding:0.75rem 1rem;background:var(--surface2);border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all 0.2s;text-align:center}
+.mode-btn:first-child{}
+.mode-btn:last-child{}
+.mode-btn.active{background:var(--gold-dim);color:var(--gold);border-color:var(--gold)}
+.results{display:none}
+.results.show{display:block}
+.result-hero{background:var(--surface);border:1px solid var(--gold);padding:1.75rem;text-align:center;margin-bottom:1.5rem}
+.result-hero .big-number{font-family:var(--fs-mono);font-size:clamp(2rem,6vw,3rem);font-weight:500;color:var(--gold);line-height:1.2}
+.result-hero .result-label{font-size:1rem;color:var(--text);margin-top:0.5rem;line-height:1.6}
+.result-hero .result-label strong{color:var(--text-bright)}
+.progress-section{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1.5rem}
+.progress-section .panel-title{margin-bottom:0.75rem}
+.progress-track{position:relative;width:100%;height:32px;background:var(--surface2);overflow:visible;margin-bottom:0.5rem}
+.progress-fill{height:100%;background:var(--surface);transition:width 0.8s ease;position:relative}
+.milestone-markers{position:relative;width:100%;height:28px}
+.milestone{position:absolute;transform:translateX(-50%);text-align:center}
+.milestone .marker{width:2px;height:10px;background:var(--cyan);margin:0 auto 2px}
+.milestone .mlabel{font-family:var(--fs-mono);font-size:0.875rem;color:var(--cyan);white-space:nowrap}
+.progress-labels{display:flex;justify-content:space-between;font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted);margin-top:0.25rem}
+.month-bars{display:flex;gap:1px;align-items:flex-end;height:80px;margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--border)}
+.month-bar{flex:1;min-width:0;background:var(--gold);opacity:0.7;transition:opacity 0.15s}
+.month-bar:hover{opacity:1}
+.month-bar.milestone-bar{background:var(--cyan);opacity:0.9}
+.bar-labels{display:flex;justify-content:space-between;font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted);margin-top:4px}
+.whatif-section{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1.5rem}
+.whatif-section .panel-title{margin-bottom:0.5rem}
+.slider-row{display:flex;align-items:center;gap:1rem;margin-bottom:0.75rem}
+.slider-row input[type="range"]{flex:1;accent-color:var(--gold);height:6px;cursor:pointer}
+.slider-val{font-family:var(--fs-mono);font-size:1.1rem;color:var(--gold);min-width:80px;text-align:right}
+.whatif-result{font-size:1rem;color:var(--text);line-height:1.6;text-align:center;padding:0.75rem;background:var(--surface2)}
+.whatif-result strong{color:var(--text-bright)}
+.whatif-result .gold{color:var(--gold);font-family:var(--fs-mono)}
+.motivation-section{background:var(--green-dim);border:1px solid var(--green);padding:1.5rem;margin-bottom:1.5rem;text-align:center}
+.motivation-section .panel-title{color:var(--green);margin-bottom:0.75rem}
+.motivation-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1rem}
+@media(max-width:600px){.motivation-row{grid-template-columns:1fr}}
+.motivation-card{background:var(--surface2);padding:1rem}
+.motivation-card .mc-period{font-size:0.875rem;font-weight:600;color:var(--green);margin-bottom:0.25rem}
+.motivation-card .mc-amount{font-family:var(--fs-mono);font-size:1.4rem;font-weight:500;color:var(--text-bright)}
+.motivation-card .mc-interest{font-size:0.875rem;color:var(--muted);margin-top:0.15rem}
+.motivation-tag{font-family:var(--fs-body);font-size:1rem;color:var(--green);margin-top:0.25rem}
+.breakdown-section{margin-bottom:1.5rem}
+.breakdown-toggle{font-family:var(--fs-body);font-weight:600;font-size:0.918rem;padding:0.6rem 1.25rem;background:var(--surface);border:1px solid var(--border);color:var(--sky);cursor:pointer;width:100%;text-align:center;transition:background 0.2s}
+.breakdown-toggle:hover{background:var(--sky-dim)}
+.breakdown-content{max-height:0;overflow:hidden;transition:max-height 0.3s ease}
+.breakdown-content.open{max-height:none}
+.breakdown-table{width:100%;border-collapse:collapse;font-size:0.875rem;margin-top:0.5rem}
+.breakdown-table th{font-family:var(--fs-body);font-weight:600;font-size:0.875rem;color:var(--muted);padding:0.6rem 0.5rem;text-align:right;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface)}
+.breakdown-table th:first-child{text-align:left}
+.breakdown-table td{font-family:var(--fs-mono);padding:0.4rem 0.5rem;text-align:right;border-bottom:1px solid var(--border);font-size:0.875rem;color:var(--text)}
+.breakdown-table td:first-child{text-align:left;font-family:var(--fs-body);font-size:0.875rem}
+.breakdown-table tr.milestone-row td{color:var(--cyan);font-weight:500}
+.breakdown-table-wrap{max-height:500px;overflow-y:auto;overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-top:none;padding:0 1rem}
+.breakdown-table-wrap::-webkit-scrollbar{width:6px}
+.breakdown-table-wrap::-webkit-scrollbar-track{background:var(--surface2)}
+.breakdown-table-wrap::-webkit-scrollbar-thumb{background:var(--border2)}
+.edu-section{margin-top:2rem}
+.edu-section h2{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.01rem;color:var(--text-bright);margin-bottom:1rem}
+.edu-section h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.756rem;color:var(--text-bright);margin:1.25rem 0 0.5rem}
+.edu-section p{font-size:1rem;line-height:1.7;margin-bottom:0.75rem}
+.edu-section .formula{font-family:var(--fs-mono);font-size:0.986rem;color:var(--cyan);background:var(--surface2);padding:0.75rem 1rem;margin:0.75rem 0;border-left:3px solid var(--cyan)}
+.pln{font-family:var(--fs-body);color:var(--cyan);background:var(--cyan-dim);border-left:3px solid var(--cyan);padding:0.85rem 1rem;margin:1rem 0;font-size:1rem;line-height:1.6}
+.faq-q{font-family:var(--fs-body);font-weight:600;font-size:1rem;padding:1rem 1.25rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text-bright);transition:background 0.2s}
+.faq-q:hover{background:var(--surface2)}
+.faq-q::after{content:'+';font-family:var(--fs-mono);font-size:1.2rem;color:var(--sky);transition:transform 0.2s}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease}
+.faq-a p{font-size:0.986rem;line-height:1.6;color:var(--text)}
+.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--sky);padding:1.5rem;margin-top:2rem}
+.cta-card h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.864rem;color:var(--sky);margin-bottom:0.5rem}
+.cta-card p{font-family:var(--fs-body);font-size:1rem;color:var(--text);line-height:1.5;margin-bottom:0.75rem}
+.cta-link{font-weight:600;font-size:1rem;color:var(--sky);text-decoration:none}
 </style>
 <!-- gen:analytics -->
 <script>
@@ -272,19 +235,18 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 </head>
-<body>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
-<div class="container">
-<nav class="nav-bar">
-  <a href="/" class="nav-brand">MATHS<span>WINS</span></a>
-  <a href="/everyday/compound-interest/" class="nav-link">Compound Interest Course (Free) &rarr;</a>
-</nav>
-<div class="hero">
-  <div class="hero-eyebrow">Free Tool</div>
-  <h1>SAVINGS GOAL CALCULATOR</h1>
-  <div class="hero-sub">Set a target and find out exactly how much to save each month &mdash; or enter your budget and see when you will reach your goal. The maths of building something real.</div>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="−">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Savings goal calculator</span></p>
+<h1>Savings goal calculator</h1>
+<p>Set a target and find out exactly how much to save each month &mdash; or enter your budget and see when you will reach your goal. The maths of building something real.</p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/compound-interest/">Compound Interest Course (Free) &rarr;</a></p>
 </div>
-
+<div class="container">
 <!-- Mode Toggle -->
 <div class="panel">
   <div class="mode-toggle">
@@ -294,7 +256,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <!-- Mode 1: I have a goal -->
   <div id="goalInputs">
-    <div class="panel-title">YOUR SAVINGS TARGET</div>
+    <div class="panel-title">Your savings target</div>
     <div class="input-grid">
       <div class="fg">
         <label>Target amount (&pound;)</label>
@@ -323,8 +285,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   </div>
 
   <!-- Mode 2: I can save this much -->
-  <div id="budgetInputs" style="display:none;">
-    <div class="panel-title">YOUR MONTHLY BUDGET</div>
+  <div id="budgetInputs" style="display:none">
+    <div class="panel-title">Your monthly budget</div>
     <div class="input-grid">
       <div class="fg">
         <label>Monthly saving (&pound;)</label>
@@ -356,7 +318,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <!-- Progress bar -->
   <div class="progress-section" id="progressSection">
-    <div class="panel-title">GROWTH OVER TIME</div>
+    <div class="panel-title">Growth over time</div>
     <div class="progress-track">
       <div class="progress-fill" id="progressFill" style="width:0%"></div>
     </div>
@@ -368,9 +330,9 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <!-- What-if slider -->
   <div class="whatif-section" id="whatifSection">
-    <div class="panel-title">WHAT IF?</div>
+    <div class="panel-title">What if?</div>
     <div class="slider-row">
-      <span style="font-size:0.8rem;color:var(--muted);">&pound;</span>
+      <span style="font-size:0.896rem;color:var(--muted)">&pound;</span>
       <input type="range" id="whatifSlider" min="10" max="2000" step="10" value="200">
       <div class="slider-val" id="whatifVal">&pound;200</div>
     </div>
@@ -379,7 +341,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <!-- Motivation -->
   <div class="motivation-section" id="motivationSection">
-    <div class="panel-title">YOU ARE BUILDING SOMETHING REAL</div>
+    <div class="panel-title">You are building something real</div>
     <div class="motivation-row" id="motivationRow"></div>
     <div class="motivation-tag" id="motivationTag"></div>
   </div>
@@ -397,7 +359,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <!-- Educational content -->
 <div class="edu-section">
-  <h2>THE MATHS OF SAVING</h2>
+  <h2>The maths of saving</h2>
 
   <h3>Simple vs Compound Growth</h3>
   <p>If you save &pound;200 per month with no interest, after 5 years you have &pound;12,000. Simple enough. But with compound interest, your savings earn interest, and then that interest earns interest. This is the most powerful force in personal finance.</p>
@@ -419,7 +381,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <!-- FAQ -->
 <div class="faq-section">
-  <h2>FREQUENTLY ASKED QUESTIONS</h2>
+  <h2>Frequently asked questions</h2>
 
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">How much should I save each month?</div>
@@ -438,7 +400,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">Should I save or pay off debt first?</div>
-    <div class="faq-a"><p>If your debt charges more interest than your savings earn (which is almost always the case), paying off debt first is mathematically better. However, most financial advisers recommend keeping a small emergency fund of &pound;1,000 before aggressively paying down debt. Use our <a href="/tools/debt-snowball/" style="color:var(--sky);">Debt Snowball Calculator</a> to optimise your debt payoff strategy.</p></div>
+    <div class="faq-a"><p>If your debt charges more interest than your savings earn (which is almost always the case), paying off debt first is mathematically better. However, most financial advisers recommend keeping a small emergency fund of &pound;1,000 before aggressively paying down debt. Use our <a href="/tools/debt-snowball/" style="color:var(--sky)">Debt Snowball Calculator</a> to optimise your debt payoff strategy.</p></div>
   </div>
 
   <div class="faq-item">
@@ -449,15 +411,11 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <!-- CTA -->
 <div class="cta-card">
-  <h3>UNDERSTAND THE MATHS BEHIND YOUR MONEY</h3>
+  <h3>Understand the maths behind your money</h3>
   <p>This calculator gives you the numbers. Our free Compound Interest course gives you the understanding. Learn the maths that banks use &mdash; and use it for yourself.</p>
   <a href="/everyday/compound-interest/" class="cta-link">Compound Interest &amp; Debt Course (Free) &rarr;</a>
 </div>
 
-<footer class="footer">
-  <p>&copy; 2025-2026 MathsWins &middot; <a href="/">Home</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/privacy/">Privacy</a> &middot; contact@mathswins.co.uk</p>
-  <p>Educational tool only. Not financial advice.</p>
-</footer>
 </div>
 
 <script>
@@ -870,11 +828,16 @@ function toggleFaq(el) {
   document.getElementById('goalDate').setAttribute('min', iso);
 })();
 </script>
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

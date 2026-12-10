@@ -366,8 +366,8 @@ function tool(spec, r) {
 function buyPanel(course, courseName, links) {
   var tiers = Object.keys(course.tiers);
   var out = '<section class="lesson-buy">\n' +
-    '<h3>Unlock this lesson</h3>\n' +
-    '<p>This lesson is part of ' + esc(courseName) + '. Module 1 is free.</p>\n' +
+    '<h3>Unlock this module</h3>\n' +
+    '<p>This module is part of ' + esc(courseName) + '. Module 1 is free.</p>\n' +
     '<div id="mw-buy-section">\n<div class="tiers">\n';
   tiers.forEach(function (tier) {
     var key = course.slug + '.' + tier;
@@ -438,7 +438,7 @@ function render(lesson, entry, ctx) {
     return '<h2><span class="num">' + (i + 1) + '</span>' + r.fill(s.title) + '</h2>\n' + r.blocks(s.body);
   }).join('\n\n');
 
-  var body = '<body class="lesson-page">\n' +
+  var body = '<body class="lesson-page fs">\n' +
     '<!-- Built by scripts/build-lessons.js from ' + path.relative(ROOT, entry.source).split(path.sep).join('/') + '. Do not edit by hand. -->\n' +
     '<main class="lesson' + (free ? '' : ' locked') + '" data-course="' + entry.course + '" data-module="' + entry.module + '">\n\n' +
     '<div class="kicker"><a href="/academy/' + entry.course + '/">' + esc(courseName) + '</a> · Module ' + entry.module + '</div>\n' +

@@ -9,58 +9,49 @@
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
 <link rel="canonical" href="https://mathswins.co.uk/tools/accumulator-calculator/">
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/content.css">
 <style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--blue:#2563eb;--blue-dim:rgba(37,99,235,0.12);--green:#2dd4a0;--green-dim:rgba(45,212,160,0.10);--red:#ef5350;--red-dim:rgba(239,83,80,0.10);--gold:#d4a847;--cyan:#22d3ee;--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568;}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
-.container{max-width:900px;margin:0 auto;padding:2rem 1.25rem 4rem;}
-.nav-bar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--border);margin-bottom:2rem;}
-.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);text-decoration:none;letter-spacing:0.06em;}.nav-brand span{color:var(--text-bright);}
-.nav-link{font-size:0.85rem;font-weight:600;color:var(--blue);text-decoration:none;padding:0.4rem 1rem;border:1px solid var(--blue);border-radius:4px;}
-.hero{text-align:center;margin-bottom:2rem;}
-.hero-eyebrow{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:var(--blue);margin-bottom:0.5rem;}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--text-bright);letter-spacing:0.04em;line-height:1.1;margin-bottom:0.75rem;}
-.hero-sub{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--cyan);max-width:560px;margin:0 auto;}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1.25rem;}
-.panel-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);letter-spacing:0.05em;margin-bottom:1rem;}
-.leg-row{display:flex;gap:0.5rem;align-items:center;margin-bottom:0.5rem;flex-wrap:wrap;}
-.leg-row input{font-family:'DM Mono',monospace;font-size:0.95rem;padding:0.5rem 0.7rem;background:var(--surface2);border:1px solid var(--border2);border-radius:5px;color:var(--text-bright);outline:none;width:160px;}
-.leg-row input:focus{border-color:var(--blue);}
-.leg-row input.odds{width:90px;}
-.leg-num{font-family:'DM Mono',monospace;font-size:0.8rem;color:var(--muted);min-width:24px;}
-.leg-remove{background:none;border:1px solid var(--border2);border-radius:4px;color:var(--red);font-size:0.8rem;padding:0.35rem 0.6rem;cursor:pointer;}
-.leg-remove:hover{border-color:var(--red);}
-.btn-row{display:flex;gap:0.5rem;margin-top:0.75rem;}
-.btn-add{font-size:0.82rem;font-weight:600;padding:0.5rem 1rem;background:var(--surface2);border:1px solid var(--border2);border-radius:5px;color:var(--text);cursor:pointer;}
-.btn-add:hover{border-color:var(--blue);color:var(--blue);}
-.fg{display:flex;flex-direction:column;gap:0.3rem;margin-top:1rem;}
-.fg label{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);}
-.fg input{font-family:'DM Mono',monospace;font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;color:var(--text-bright);outline:none;width:150px;}
-.calc-btn{font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;padding:0.85rem;background:var(--blue);color:#fff;border:none;border-radius:6px;cursor:pointer;width:100%;margin:1.25rem 0;}
-.results{display:none;}.results.show{display:block;}
-.result-row{display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);}
-.result-row:last-child{border-bottom:none;}
-.result-label{font-size:0.9rem;}
-.result-value{font-family:'DM Mono',monospace;font-weight:500;font-size:1rem;}
-.rv-green{color:var(--green);}.rv-red{color:var(--red);}.rv-bright{color:var(--text-bright);}
-.warn-box{background:var(--red-dim);border:1px solid var(--red);border-radius:8px;padding:1rem;margin:1rem 0;font-family:'Crimson Pro',serif;font-style:italic;font-size:0.92rem;color:var(--red);line-height:1.6;}
-.mb{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:1rem;font-family:'DM Mono',monospace;font-size:0.82rem;color:var(--text-bright);line-height:1.7;margin:1rem 0;}
-.pln{font-family:'Crimson Pro',serif;font-style:italic;color:var(--cyan);background:rgba(34,211,238,0.08);border-left:3px solid var(--cyan);padding:0.85rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0;font-size:0.92rem;}
-.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:0 10px 10px 0;padding:1.5rem;margin-top:2rem;}
-.cta-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--blue);margin-bottom:0.5rem;}
-.cta-card p{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.92rem;color:var(--text);margin-bottom:0.75rem;}
-.cta-link{font-weight:600;font-size:0.9rem;color:var(--blue);text-decoration:none;}
-.rg{margin-top:1.5rem;padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;}
-.rg p{font-size:0.78rem;color:var(--muted);line-height:1.7;}
-.rg strong{color:var(--text);}
-.footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border);text-align:center;}
-.footer p{font-size:0.72rem;color:var(--muted);line-height:1.8;}
-.footer a{color:var(--muted);text-decoration:underline;}
+.panel{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem}
+.panel-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.792rem;color:var(--text-bright);margin-bottom:1rem}
+.leg-row{display:flex;gap:0.5rem;align-items:center;margin-bottom:0.5rem;flex-wrap:wrap}
+.leg-row input{font-family:var(--fs-mono);font-size:1rem;padding:0.5rem 0.7rem;background:var(--surface2);border:1px solid var(--border2);color:var(--text-bright);outline:none;width:160px}
+.leg-row input:focus{border-color:var(--blue)}
+.leg-row input.odds{width:90px}
+.leg-num{font-family:var(--fs-mono);font-size:0.896rem;color:var(--muted);min-width:24px}
+.leg-remove{background:none;border:1px solid var(--border2);color:var(--red);font-size:0.896rem;padding:0.35rem 0.6rem;cursor:pointer}
+.leg-remove:hover{border-color:var(--red)}
+.btn-row{display:flex;gap:0.5rem;margin-top:0.75rem}
+.btn-add{font-size:0.918rem;font-weight:600;padding:0.5rem 1rem;background:var(--surface2);border:1px solid var(--border2);color:var(--text);cursor:pointer}
+.btn-add:hover{border-color:var(--blue);color:var(--blue)}
+.fg{display:flex;flex-direction:column;gap:0.3rem;margin-top:1rem}
+.fg label{font-size:0.875rem;font-weight:600;color:var(--muted)}
+.fg input{font-family:var(--fs-mono);font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);color:var(--text-bright);outline:none;width:150px}
+.calc-btn{font-family:var(--fs-body);font-weight:700;font-size:1rem;padding:0.85rem;background:var(--blue);color:#fff;border:none;cursor:pointer;width:100%;margin:1.25rem 0}
+.results{display:none}
+.results.show{display:block}
+.result-row{display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border)}
+.result-row:last-child{border-bottom:none}
+.result-label{font-size:1rem}
+.result-value{font-family:var(--fs-mono);font-weight:500;font-size:1rem}
+.rv-green{color:var(--green)}
+.rv-red{color:var(--red)}
+.rv-bright{color:var(--text-bright)}
+.warn-box{background:var(--red-dim);border:1px solid var(--red);padding:1rem;margin:1rem 0;font-family:var(--fs-body);font-size:1rem;color:var(--red);line-height:1.6}
+.mb{background:var(--surface2);border:1px solid var(--border2);padding:1rem;font-family:var(--fs-mono);font-size:0.918rem;color:var(--text-bright);line-height:1.7;margin:1rem 0}
+.pln{font-family:var(--fs-body);color:var(--cyan);background:var(--cyan-dim);border-left:3px solid var(--cyan);padding:0.85rem 1rem;margin:1rem 0;font-size:1rem}
+.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--blue);padding:1.5rem;margin-top:2rem}
+.cta-card h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.864rem;color:var(--blue);margin-bottom:0.5rem}
+.cta-card p{font-family:var(--fs-body);font-size:1rem;color:var(--text);margin-bottom:0.75rem}
+.cta-link{font-weight:600;font-size:1rem;color:var(--blue);text-decoration:none}
+.rg{margin-top:1.5rem;padding:1rem;background:var(--surface);border:1px solid var(--border)}
+.rg p{font-size:0.875rem;color:var(--muted);line-height:1.7}
+.rg strong{color:var(--text)}
 </style>
 <!-- gen:analytics -->
 <script>
@@ -133,28 +124,27 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are accumulator odds calculated?","acceptedAnswer":{"@type":"Answer","text":"Multiply the decimal odds of each selection together. Three selections at 2.0, 1.5, and 3.0 give combined odds of 9.0."}},{"@type":"Question","name":"What's the true probability of my acca winning?","acceptedAnswer":{"@type":"Answer","text":"Convert each selection's implied probability (1/decimal odds) and multiply them together. A 5-fold at evens each: (0.5)^5 = 3.1% chance."}},{"@type":"Question","name":"Why do bookmakers love accumulators?","acceptedAnswer":{"@type":"Answer","text":"The overround (bookmaker margin) compounds with each leg. A 5% edge per leg becomes a 23% edge on a 5-fold. The more legs, the worse value for you."}},{"@type":"Question","name":"Are accumulators good value?","acceptedAnswer":{"@type":"Answer","text":"Almost never. The compounding overround makes them the worst value bet in any bookmaker's shop. Single bets or doubles offer far better expected value."}},{"@type":"Question","name":"What is an each-way accumulator?","acceptedAnswer":{"@type":"Answer","text":"Two accumulators in one: a win acca and a place acca. If one selection wins but doesn't place... actually they all must place. Complex and usually poor value."}}]}
 </script>
 </head>
-<body>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
-<div class="container">
-<nav class="nav-bar">
-  <a href="/" class="nav-brand">MATHS<span>WINS</span></a>
-  <a href="/academy/sports-betting/" class="nav-link">Sports Betting Maths →</a>
-</nav>
-<div class="hero">
-  <div class="hero-eyebrow">Free Tool</div>
-  <h1>ACCUMULATOR CALCULATOR</h1>
-  <div class="hero-sub">Enter your selections. See the combined odds, the true probability, the overround cost, and exactly how much the bookmaker makes from your acca.</div>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="−">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Accumulator calculator</span></p>
+<h1>Accumulator calculator</h1>
+<p>Enter your selections. See the combined odds, the true probability, the overround cost, and exactly how much the bookmaker makes from your acca.</p>
+<p class="fs-start"><a class="fs-btn" href="/academy/sports-betting/">Sports Betting Maths</a></p>
 </div>
-
+<div class="container">
 <div class="panel">
-  <div class="panel-title">YOUR SELECTIONS</div>
+  <div class="panel-title">Your selections</div>
   <div id="legs"></div>
   <div class="btn-row">
     <button class="btn-add" onclick="addLeg()">+ Add Selection</button>
     <button class="btn-add" onclick="clearLegs()">Clear All</button>
   </div>
   <div class="fg"><label>Stake (£)</label><input type="number" id="stake" value="10" min="0.01" step="0.50"></div>
-  <div class="fg"><label>Estimated overround per leg (%)</label><input type="number" id="overround" value="5" min="0" max="20" step="0.5"><div style="font-family:'Crimson Pro',serif;font-style:italic;font-size:0.75rem;color:var(--muted);">Typical: 4-6% for match result markets</div></div>
+  <div class="fg"><label>Estimated overround per leg (%)</label><input type="number" id="overround" value="5" min="0" max="20" step="0.5"><div style="font-family:var(--fs-body);font-size:0.875rem;color:var(--muted)">Typical: 4-6% for match result markets</div></div>
   <button class="calc-btn" onclick="calculate()">Calculate Accumulator</button>
 </div>
 
@@ -165,12 +155,11 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </div>
 
 <div class="cta-card">
-  <h3>SPORTS BETTING MATHS — 16 MODULES</h3>
+  <h3>Sports Betting Maths — 16 modules</h3>
   <p>This calculator shows you the cost of an accumulator. Module 5 of the Sports Betting course explains WHY accumulators are the bookmaker's favourite bet — and what the mathematics says you should do instead. 165+ scenarios. Module 1 free.</p>
   <a href="/academy/sports-betting/" class="cta-link">Explore the full course →</a>
 </div>
 
-<div class="footer"><p><a href="/">MathsWins</a> · <a href="/tools/">Tools</a> · <a href="/academy/">Academy</a><br>© 2026 MathsWins. Maths Always Wins.<br><a href="/restore/">Restore Access</a></p></div>
 </div>
 
 <script>
@@ -231,7 +220,7 @@ function calculate(){
   r.classList.add('show');
 
   r.innerHTML=`
-    <div style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--text-bright);letter-spacing:0.05em;margin-bottom:1rem;">${n}-FOLD ACCUMULATOR</div>
+    <div style="font-family:var(--fs-display);font-weight:800;font-size:1.2rem;color:var(--text-bright);margin-bottom:1rem;">${n}-FOLD ACCUMULATOR</div>
     <div class="result-row"><span class="result-label">Combined odds</span><span class="result-value rv-bright">${combinedOdds.toFixed(2)}</span></div>
     <div class="result-row"><span class="result-label">Stake</span><span class="result-value rv-bright">${fmt(stake)}</span></div>
     <div class="result-row"><span class="result-label">Potential return</span><span class="result-value rv-green">${fmt(potentialReturn)}</span></div>
@@ -270,23 +259,27 @@ This is why bookmakers promote accumulators.</div>
 render();
 calculate();
 </script>
-<style>.faq-section{max-width:800px;margin:3rem auto;padding:0 1.5rem}.faq-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#e8ecf4;margin-bottom:1.5rem;letter-spacing:.03em}.faq-item{border-bottom:1px solid #161c28;padding:0}.faq-item summary{padding:1rem 0;cursor:pointer;font-weight:600;color:#e8ecf4;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center}.faq-item summary::after{content:'+';color:#d4a847;font-size:1.3rem;font-weight:700;transition:transform 0.2s}.faq-item[open] summary::after{transform:rotate(45deg)}.faq-item p{padding:0 0 1rem;color:#94a3b8;line-height:1.7;font-size:0.95rem}</style>
 <div class="faq-section">
-<h2 class="faq-title">FREQUENTLY ASKED QUESTIONS</h2>
+<h2 class="faq-title">Frequently asked questions</h2>
 <details class="faq-item"><summary>How are accumulator odds calculated?</summary><p>Multiply the decimal odds of each selection together. Three selections at 2.0, 1.5, and 3.0 give combined odds of 9.0.</p></details>
 <details class="faq-item"><summary>What's the true probability of my acca winning?</summary><p>Convert each selection's implied probability (1/decimal odds) and multiply them together. A 5-fold at evens each: (0.5)^5 = 3.1% chance.</p></details>
 <details class="faq-item"><summary>Why do bookmakers love accumulators?</summary><p>The overround (bookmaker margin) compounds with each leg. A 5% edge per leg becomes a 23% edge on a 5-fold. The more legs, the worse value for you.</p></details>
 <details class="faq-item"><summary>Are accumulators good value?</summary><p>Almost never. The compounding overround makes them the worst value bet in any bookmaker's shop. Single bets or doubles offer far better expected value.</p></details>
 <details class="faq-item"><summary>What is an each-way accumulator?</summary><p>Two accumulators in one: a win acca and a place acca. If one selection wins but doesn't place... actually they all must place. Complex and usually poor value.</p></details>
 </div>
+</main>
 <!-- gen:gambling-notice -->
-<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
 <!-- /gen:gambling-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

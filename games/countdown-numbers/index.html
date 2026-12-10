@@ -11,10 +11,12 @@
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
 <link rel="canonical" href="https://mathswins.co.uk/games/countdown-numbers/">
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/content.css">
 <!-- gen:analytics -->
 <script>
 /* Analytics: nothing is requested from Google until the visitor accepts.
@@ -73,100 +75,75 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 <style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--gold:#d4a847;--teal:#0d9488;--teal-bright:#2dd4bf;--green-bright:#2dd4a0;--red-bright:#ef5350;--sky:#0ea5e9;--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem}
 .game-container{max-width:600px;width:100%}
-header{text-align:center;margin-bottom:2rem}
-.back-link{font-size:.8rem;color:var(--muted);text-decoration:none;display:block;margin-bottom:1rem}.back-link:hover{color:var(--teal-bright)}
-h1{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--text-bright);letter-spacing:.04em}
-.tagline{font-size:.85rem;color:var(--muted);margin-top:.25rem}
-
-/* Target display */
+.back-link{font-size:0.896rem;color:var(--muted);text-decoration:none;display:block;margin-bottom:1rem}
+.back-link:hover{color:var(--teal-bright)}
+.tagline{font-size:0.952rem;color:var(--muted);margin-top:.25rem}
 .target-display{text-align:center;margin:1.5rem 0}
-.target-label{font-family:'Outfit',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
-.target-num{font-family:'DM Mono',monospace;font-size:4rem;font-weight:500;color:var(--gold);line-height:1.1}
-
-/* Timer */
-.timer-text{font-family:'DM Mono',monospace;font-size:1.2rem;text-align:center;color:var(--text-bright);margin:.75rem 0}
-
-/* Number tiles */
+.target-label{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted)}
+.target-num{font-family:var(--fs-mono);font-size:4rem;font-weight:500;color:var(--gold);line-height:1.1}
+.timer-text{font-family:var(--fs-mono);font-size:1.2rem;text-align:center;color:var(--text-bright);margin:.75rem 0}
 .tiles{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:1.5rem 0}
-.tile{font-family:'DM Mono',monospace;font-size:1.4rem;font-weight:500;width:70px;height:56px;display:flex;align-items:center;justify-content:center;background:var(--surface);border:2px solid var(--border2);border-radius:8px;color:var(--text-bright);user-select:none}
-
-/* Expression input */
+.tile{font-family:var(--fs-mono);font-size:1.4rem;font-weight:500;width:70px;height:56px;display:flex;align-items:center;justify-content:center;background:var(--surface);border:2px solid var(--border2);color:var(--text-bright);user-select:none}
 .expr-area{margin:1.5rem 0}
-.expr-input{font-family:'DM Mono',monospace;font-size:1.3rem;width:100%;padding:.75rem 1rem;background:var(--surface);border:2px solid var(--border2);border-radius:8px;color:var(--text-bright);outline:none;text-align:center}
+.expr-input{font-family:var(--fs-mono);font-size:1.3rem;width:100%;padding:.75rem 1rem;background:var(--surface);border:2px solid var(--border2);color:var(--text-bright);outline:none;text-align:center}
 .expr-input:focus{border-color:var(--teal-bright)}
-.expr-input::placeholder{color:var(--muted);font-size:.95rem}
-.expr-hint{font-size:.75rem;color:var(--muted);text-align:center;margin-top:.5rem}
-.expr-result{font-family:'DM Mono',monospace;font-size:1.3rem;text-align:center;padding:.75rem;margin-top:.75rem;border-radius:8px;display:none}
-.expr-result.valid{display:block;background:rgba(45,212,160,.08);border:1px solid rgba(45,212,160,.25);color:var(--teal-bright)}
-.expr-result.exact{display:block;background:rgba(45,212,160,.15);border:1px solid rgba(45,212,160,.4);color:var(--green-bright)}
-.expr-result.error{display:block;background:rgba(239,83,80,.08);border:1px solid rgba(239,83,80,.2);color:var(--red-bright);font-size:.9rem}
-
-/* Working area */
-.working{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin:1.5rem 0;min-height:120px}
-.working-title{font-family:'Outfit',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:.75rem}
-.step{font-family:'DM Mono',monospace;font-size:1rem;padding:.35rem 0;color:var(--text-bright);display:flex;align-items:center;gap:.5rem}
+.expr-input::placeholder{color:var(--muted);font-size:1rem}
+.expr-hint{font-size:0.875rem;color:var(--muted);text-align:center;margin-top:.5rem}
+.expr-result{font-family:var(--fs-mono);font-size:1.3rem;text-align:center;padding:.75rem;margin-top:.75rem;display:none}
+.expr-result.valid{display:block;background:var(--green-dim);border:1px solid var(--green-dim);color:var(--teal-bright)}
+.expr-result.exact{display:block;background:var(--green-dim);border:1px solid var(--green);color:var(--green-bright)}
+.expr-result.error{display:block;background:var(--red-dim);border:1px solid var(--red-dim);color:var(--red-bright);font-size:1rem}
+.working{background:var(--surface);border:1px solid var(--border);padding:1.25rem;margin:1.5rem 0;min-height:120px}
+.working-title{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted);margin-bottom:.75rem}
+.step{font-family:var(--fs-mono);font-size:1rem;padding:.35rem 0;color:var(--text-bright);display:flex;align-items:center;gap:.5rem}
 .step .step-result{color:var(--teal-bright)}
-.step .undo-step{font-size:.7rem;color:var(--red-bright);cursor:pointer;opacity:.5;margin-left:auto}.step .undo-step:hover{opacity:1}
-
-/* Result display */
-.result-display{text-align:center;padding:1rem;margin:1rem 0;border-radius:8px;display:none}
-.result-display.exact{background:rgba(45,212,160,.1);border:1px solid rgba(45,212,160,.3)}
-.result-display.close{background:rgba(212,168,71,.1);border:1px solid rgba(212,168,71,.3)}
-.result-display.miss{background:rgba(239,83,80,.08);border:1px solid rgba(239,83,80,.2)}
-.result-label{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.03em}
-.result-score{font-family:'DM Mono',monospace;font-size:1.1rem;margin-top:.25rem}
-
-/* Controls */
+.step .undo-step{font-size:0.875rem;color:var(--red-bright);cursor:pointer;opacity:.5;margin-left:auto}
+.step .undo-step:hover{opacity:1}
+.result-display{text-align:center;padding:1rem;margin:1rem 0;display:none}
+.result-display.exact{background:var(--green-dim);border:1px solid var(--green-dim)}
+.result-display.close{background:var(--gold-dim);border:1px solid var(--gold-dim)}
+.result-display.miss{background:var(--red-dim);border:1px solid var(--red-dim)}
+.result-label{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.08rem}
+.result-score{font-family:var(--fs-mono);font-size:1.1rem;margin-top:.25rem}
 .controls{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin:1.5rem 0}
-.btn{font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;padding:.65rem 1.5rem;border:none;border-radius:6px;cursor:pointer;transition:all .15s}
-.btn-primary{background:var(--teal-bright);color:var(--bg)}.btn-primary:hover{opacity:.85}
-.btn-secondary{background:var(--surface);border:1px solid var(--border);color:var(--text)}.btn-secondary:hover{border-color:var(--teal-bright)}
-.btn-danger{background:var(--surface);border:1px solid var(--red-bright);color:var(--red-bright)}.btn-danger:hover{background:rgba(239,83,80,.1)}
-
-/* Setup screen */
+.btn-primary{background:var(--teal-bright);color:var(--bg)}
+.btn-primary:hover{opacity:.85}
+.btn-danger{background:var(--surface);border:1px solid var(--red-bright);color:var(--red-bright)}
+.btn-danger:hover{background:var(--red-dim)}
 .setup{text-align:center}
-.setup h2{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--text-bright);margin-bottom:1rem}
+.setup h2{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.08rem;color:var(--text-bright);margin-bottom:1rem}
 .large-select{display:flex;gap:.5rem;justify-content:center;margin:1rem 0}
-.large-opt{font-family:'DM Mono',monospace;font-size:1.2rem;width:48px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--surface);border:2px solid var(--border2);border-radius:8px;color:var(--text);cursor:pointer;transition:all .15s}
+.large-opt{font-family:var(--fs-mono);font-size:1.2rem;width:48px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--surface);border:2px solid var(--border2);color:var(--text);cursor:pointer;transition:all .15s}
 .large-opt:hover{border-color:var(--teal-bright)}
-.large-opt.selected{border-color:var(--gold);color:var(--gold);background:rgba(212,168,71,.1)}
-
-/* Solution display */
-.solution{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:1.25rem;margin:1rem 0}
-.solution-title{font-family:'Outfit',sans-serif;font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:.5rem}
-.solution-step{font-family:'DM Mono',monospace;font-size:.95rem;padding:.25rem 0;color:var(--teal-bright)}
-.no-solution{font-family:'Outfit',sans-serif;font-size:.9rem;color:var(--muted);font-style:italic}
-
-/* Stats */
-.stats{display:flex;gap:1.5rem;justify-content:center;margin:1rem 0;font-size:.8rem;color:var(--muted)}
+.large-opt.selected{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+.solution{background:var(--surface2);border:1px solid var(--border2);padding:1.25rem;margin:1rem 0}
+.solution-title{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted);margin-bottom:.5rem}
+.solution-step{font-family:var(--fs-mono);font-size:1rem;padding:.25rem 0;color:var(--teal-bright)}
+.no-solution{font-family:var(--fs-body);font-size:1rem;color:var(--muted);font-style:italic}
+.stats{display:flex;gap:1.5rem;justify-content:center;margin:1rem 0;font-size:0.896rem;color:var(--muted)}
 .stat-item{text-align:center}
-.stat-val{font-family:'DM Mono',monospace;font-size:1.1rem;color:var(--text-bright);display:block}
-
-footer{margin-top:2rem;text-align:center;font-size:.7rem;color:var(--muted)}
-footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--teal-bright)}
+.stat-val{font-family:var(--fs-mono);font-size:1.1rem;color:var(--text-bright);display:block}
 </style>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MathsWins">
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 </head>
-<body>
+<body class="fs fs-page fs-game">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-lime" data-sign="+">
+<p class="fs-crumbs"><a href="/#games">Games</a><span aria-hidden="true">/</span><span>Countdown Numbers</span></p>
+<h1>Countdown Numbers</h1>
+</div>
 <div class="game-container">
-
-<header>
-  <a href="/" class="back-link">← MathsWins</a>
-  <h1>COUNTDOWN NUMBERS</h1>
-  <p class="tagline">Six numbers. One target. Pure arithmetic.</p>
-</header>
 
 <!-- SETUP SCREEN -->
 <div id="setupScreen" class="setup">
-  <h2>HOW MANY LARGE NUMBERS?</h2>
-  <p style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">Large: 25, 50, 75, 100 — Small: 1–10 (two of each)</p>
+  <h2>How many large numbers?</h2>
+  <p style="font-size:0.952rem;color:var(--muted);margin-bottom:1rem">Large: 25, 50, 75, 100 — Small: 1–10 (two of each)</p>
   <div class="large-select">
     <div class="large-opt" data-large="0" onclick="setLarge(0)">0</div>
     <div class="large-opt selected" data-large="1" onclick="setLarge(1)">1</div>
@@ -174,7 +151,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--teal
     <div class="large-opt" data-large="3" onclick="setLarge(3)">3</div>
     <div class="large-opt" data-large="4" onclick="setLarge(4)">4</div>
   </div>
-  <button class="btn btn-primary" onclick="startGame()" style="margin-top:1rem;font-size:1rem;padding:.8rem 2.5rem">START GAME</button>
+  <button class="btn btn-primary" onclick="startGame()" style="margin-top:1rem;font-size:1rem;padding:.8rem 2.5rem">Start game</button>
   
   <div class="stats" id="lifetimeStats" style="margin-top:2rem">
     <div class="stat-item"><span class="stat-val" id="sGames">0</span>Games</div>
@@ -187,7 +164,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--teal
 <!-- GAME SCREEN -->
 <div id="gameScreen" style="display:none">
   <div class="target-display">
-    <div class="target-label">TARGET</div>
+    <div class="target-label">Target</div>
     <div class="target-num" id="targetNum">---</div>
   </div>
 
@@ -217,10 +194,6 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--teal
 </div>
 
 </div>
-
-<footer>
-  <p><a href="/">MathsWins</a> · <a href="/games/">Games</a> · Free · No data collected</p>
-</footer>
 
 <script>
 // Game state
@@ -620,11 +593,16 @@ document.getElementById('exprInput').addEventListener('keydown', function(e) {
 // Init
 updateStatsDisplay();
 </script>
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

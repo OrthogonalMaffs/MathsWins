@@ -12,11 +12,13 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://mathswins.co.uk/tools/student-loan/">
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/content.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"UK Student Loan Repayment Calculator","url":"https://mathswins.co.uk/tools/student-loan/","description":"Calculate your UK student loan repayments across all plans with 2025/26 thresholds.","provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"operatingSystem":"Web Browser"}
 </script>
@@ -81,119 +83,121 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 <style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--sky:#0ea5e9;--sky-dim:rgba(14,165,233,0.1);--green-bright:#2dd4a0;--red-bright:#ef5350;--gold:#d4a847;--purple:#7c3aed;--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568;--accent:var(--sky);--accent-dim:var(--sky-dim)}
-*{margin:0;padding:0;box-sizing:border-box}body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.7;-webkit-font-smoothing:antialiased}.container{max-width:860px;margin:0 auto;padding:0 1.5rem}
-header{padding:2rem 0 1rem;border-bottom:1px solid var(--border)}
-.breadcrumb{font-size:.8rem;color:var(--muted);margin-bottom:1rem}.breadcrumb a{color:var(--muted);text-decoration:none}.breadcrumb a:hover{color:var(--accent)}
-.section-label{font-family:'Outfit',sans-serif;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:.5rem}
-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,3.5rem);color:var(--text-bright);letter-spacing:.03em;line-height:1.1;margin-bottom:.5rem}
-.subtitle{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.15rem;color:var(--accent);margin-bottom:1.5rem}
-.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:2rem}
-.stat-cell{background:var(--surface);padding:1rem;text-align:center}.stat-num{font-family:'DM Mono',monospace;font-weight:500;font-size:1.4rem;color:var(--accent);display:block}.stat-label{font-family:'Outfit',sans-serif;font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:.25rem}
-.tut{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:2rem;margin-bottom:2rem}
-.tut h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:1rem}
-.tut p{margin-bottom:1rem;line-height:1.8}.tut p:last-child{margin-bottom:0}
-.pt{border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem 1.25rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
-.dg{border-left:3px solid var(--red-bright);background:rgba(239,83,80,.08);padding:1rem 1.25rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
-.gd{border-left:3px solid var(--green-bright);background:rgba(45,212,160,.08);padding:1rem 1.25rem;border-radius:0 6px 6px 0;margin:1.5rem 0}
-.mb{font-family:'DM Mono',monospace;font-size:.9rem;background:var(--bg);border:1px solid var(--border2);border-radius:6px;padding:1.25rem 1.5rem;margin:1.5rem 0;line-height:1.9;overflow-x:auto;color:var(--text-bright)}
-.mb .highlight{color:var(--accent);font-weight:500}.mb .result{color:var(--green-bright);font-weight:500}.mb .negative{color:var(--red-bright);font-weight:500}
-.pln{font-family:'Crimson Pro',serif;font-style:italic;color:var(--accent);background:rgba(14,165,233,.05);border-left:2px solid rgba(14,165,233,.3);padding:1rem 1.25rem;border-radius:0 6px 6px 0;margin:1.5rem 0;font-size:1.05rem;line-height:1.7}
-.calc-container{background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:2rem;margin:2rem 0}
-.calc-container h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);letter-spacing:.03em;margin-bottom:.5rem}
-.calc-subtitle{font-family:'Crimson Pro',serif;font-style:italic;color:var(--muted);font-size:.95rem;margin-bottom:1.5rem}
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);overflow:hidden;margin-bottom:2rem}
+.stat-cell{background:var(--surface);padding:1rem;text-align:center}
+.stat-num{font-family:var(--fs-mono);font-weight:500;font-size:1.4rem;color:var(--accent);display:block}
+.stat-label{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted);margin-top:.25rem}
+.tut{background:var(--surface);border:1px solid var(--border);padding:2rem;margin-bottom:2rem}
+.tut h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.936rem;color:var(--text-bright);margin-bottom:1rem}
+.tut p{margin-bottom:1rem;line-height:1.8}
+.tut p:last-child{margin-bottom:0}
+.pt{border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem 1.25rem;margin:1.5rem 0}
+.dg{border-left:3px solid var(--red-bright);background:var(--red-dim);padding:1rem 1.25rem;margin:1.5rem 0}
+.gd{border-left:3px solid var(--green-bright);background:var(--green-dim);padding:1rem 1.25rem;margin:1.5rem 0}
+.mb{font-family:var(--fs-mono);font-size:1rem;background:var(--bg);border:1px solid var(--border2);padding:1.25rem 1.5rem;margin:1.5rem 0;line-height:1.9;overflow-x:auto;color:var(--text-bright)}
+.mb .highlight{color:var(--accent);font-weight:500}
+.mb .result{color:var(--green-bright);font-weight:500}
+.mb .negative{color:var(--red-bright);font-weight:500}
+.pln{font-family:var(--fs-body);color:var(--accent);background:var(--sky-dim);border-left:2px solid var(--sky-dim);padding:1rem 1.25rem;margin:1.5rem 0;font-size:1.05rem;line-height:1.7}
+.calc-container{background:var(--surface2);border:1px solid var(--border2);padding:2rem;margin:2rem 0}
+.calc-container h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.936rem;color:var(--text-bright);margin-bottom:.5rem}
+.calc-subtitle{font-family:var(--fs-body);color:var(--muted);font-size:1rem;margin-bottom:1.5rem}
 .input-row{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
-.input-row label{font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;color:var(--text);white-space:nowrap;min-width:170px}
-.calc-input{font-family:'DM Mono',monospace;font-size:1.1rem;font-weight:500;color:var(--accent);background:var(--bg);border:1px solid var(--border2);border-radius:6px;padding:.6rem .8rem;width:130px;outline:none}.calc-input:focus{border-color:var(--accent)}
-.calc-slider{flex:1;min-width:120px;-webkit-appearance:none;appearance:none;height:6px;background:var(--border2);border-radius:3px;outline:none}
+.input-row label{font-family:var(--fs-body);font-weight:600;font-size:0.952rem;color:var(--text);white-space:nowrap;min-width:170px}
+.calc-input{font-family:var(--fs-mono);font-size:1.1rem;font-weight:500;color:var(--accent);background:var(--bg);border:1px solid var(--border2);padding:.6rem .8rem;width:130px;outline:none}
+.calc-input:focus{border-color:var(--accent)}
+.calc-slider{flex:1;min-width:120px;-webkit-appearance:none;appearance:none;height:6px;background:var(--border2);outline:none}
 .calc-slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--bg)}
 .calc-slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid var(--bg)}
-select.calc-select{font-family:'Outfit',sans-serif;font-size:.9rem;padding:.6rem .8rem;background:var(--bg);color:var(--accent);border:1px solid var(--border2);border-radius:6px;outline:none}
-.calc-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-top:1.5rem}
+select.calc-select{font-family:var(--fs-body);font-size:1rem;padding:.6rem .8rem;background:var(--bg);color:var(--accent);border:1px solid var(--border2);outline:none}
+.calc-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);overflow:hidden;margin-top:1.5rem}
 .calc-result-cell{background:var(--surface);padding:1rem;text-align:center}
-.calc-result-num{font-family:'DM Mono',monospace;font-weight:500;font-size:1.15rem;display:block}
-.calc-result-label{font-family:'Outfit',sans-serif;font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:.25rem}
-.verdict{margin-top:1.5rem;padding:1.5rem;border-radius:8px;text-align:center}
-.verdict h4{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.03em;margin-bottom:.5rem}
-.verdict p{font-family:'Crimson Pro',serif;font-style:italic;font-size:1rem;line-height:1.6}
-.verdict.written-off{background:rgba(14,165,233,.08);border:1px solid rgba(14,165,233,.2)}
+.calc-result-num{font-family:var(--fs-mono);font-weight:500;font-size:1.15rem;display:block}
+.calc-result-label{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted);margin-top:.25rem}
+.verdict{margin-top:1.5rem;padding:1.5rem;text-align:center}
+.verdict h4{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.01rem;margin-bottom:.5rem}
+.verdict p{font-family:var(--fs-body);font-size:1rem;line-height:1.6}
+.verdict.written-off{background:var(--sky-dim);border:1px solid var(--sky-dim)}
 .verdict.written-off h4{color:var(--accent)}
-.verdict.paid-off{background:rgba(45,212,160,.08);border:1px solid rgba(45,212,160,.2)}
+.verdict.paid-off{background:var(--green-dim);border:1px solid var(--green-dim)}
 .verdict.paid-off h4{color:var(--green-bright)}
 .plan-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin:1.5rem 0}
-.plan-card{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:1.25rem;cursor:pointer;transition:all .2s}
-.plan-card:hover{border-color:var(--accent)}.plan-card.selected{border-color:var(--accent);background:var(--accent-dim)}
-.plan-card h4{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);margin-bottom:.5rem}
-.plan-card p{font-size:.8rem;color:var(--muted);line-height:1.5;margin:0}
-.plan-card .plan-detail{font-family:'DM Mono',monospace;font-size:.8rem;color:var(--accent);margin-top:.5rem}
-.year-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.75rem;max-height:300px;overflow-y:auto;display:block}
+.plan-card{background:var(--bg);border:1px solid var(--border);padding:1.25rem;cursor:pointer;transition:all .2s}
+.plan-card:hover{border-color:var(--accent)}
+.plan-card.selected{border-color:var(--accent);background:var(--accent-dim)}
+.plan-card h4{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.792rem;color:var(--text-bright);margin-bottom:.5rem}
+.plan-card p{font-size:0.896rem;color:var(--muted);line-height:1.5;margin:0}
+.plan-card .plan-detail{font-family:var(--fs-mono);font-size:0.896rem;color:var(--accent);margin-top:.5rem}
+.year-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.875rem;max-height:300px;overflow-y:auto;display:block}
 .year-table thead{position:sticky;top:0}
-.year-table th{font-family:'Outfit',sans-serif;font-weight:600;font-size:.65rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:right;padding:.4rem;border-bottom:1px solid var(--border2);background:var(--surface2)}
+.year-table th{font-family:var(--fs-body);font-weight:600;font-size:0.875rem;color:var(--muted);text-align:right;padding:.4rem;border-bottom:1px solid var(--border2);background:var(--surface2)}
 .year-table th:first-child{text-align:left}
-.year-table td{font-family:'DM Mono',monospace;padding:.35rem .4rem;border-bottom:1px solid var(--border);text-align:right;font-size:.7rem}
-.year-table td:first-child{text-align:left;font-family:'Outfit',sans-serif;color:var(--text-bright)}
-.year-table .interest-col{color:var(--red-bright)}.year-table .repay-col{color:var(--green-bright)}.year-table .balance-col{color:var(--text)}
-.disclaimer{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem;margin:3rem 0 2rem;font-size:.85rem;color:var(--muted);line-height:1.7}
-.disclaimer a{color:var(--accent);text-decoration:none}.disclaimer a:hover{text-decoration:underline}
-.related-courses{margin-top:3rem;padding:2rem;background:var(--surface);border:1px solid var(--border);border-radius:10px}
-.related-courses h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);letter-spacing:.05em;margin-bottom:1.5rem}
+.year-table td{font-family:var(--fs-mono);padding:.35rem .4rem;border-bottom:1px solid var(--border);text-align:right;font-size:0.875rem}
+.year-table td:first-child{text-align:left;font-family:var(--fs-body);color:var(--text-bright)}
+.year-table .interest-col{color:var(--red-bright)}
+.year-table .repay-col{color:var(--green-bright)}
+.year-table .balance-col{color:var(--text)}
+.disclaimer{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin:3rem 0 2rem;font-size:0.952rem;color:var(--muted);line-height:1.7}
+.disclaimer a{color:var(--accent);text-decoration:none}
+.disclaimer a:hover{text-decoration:underline}
+.related-courses{margin-top:3rem;padding:2rem;background:var(--surface);border:1px solid var(--border)}
+.related-courses h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.936rem;color:var(--text-bright);margin-bottom:1.5rem}
 .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
-.related-card{display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:6px;text-decoration:none;transition:border-color .2s}
+.related-card{display:block;padding:1rem 1.25rem;background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--accent);text-decoration:none;transition:border-color .2s}
 .related-card:hover{border-left-color:#2dd4bf}
-.related-card-title{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--accent);display:block;margin-bottom:.25rem}
-.related-card-hook{font-family:'Crimson Pro',serif;font-style:italic;font-size:.85rem;color:var(--text);line-height:1.4}
-footer{text-align:center;padding:2rem 0;margin-top:2rem;border-top:1px solid var(--border);font-size:.75rem;color:var(--muted)}
-footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--accent)}
+.related-card-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.756rem;color:var(--accent);display:block;margin-bottom:.25rem}
+.related-card-hook{font-family:var(--fs-body);font-size:0.952rem;color:var(--text);line-height:1.4}
 </style>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MathsWins">
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 </head>
-<body>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="−">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>UK student loan calculator</span></p>
+<h1>UK student loan calculator</h1>
+<p>Will you ever actually pay it off? The maths tells you — and the answer might surprise you.</p>
+</div>
 <div class="container">
 
-<header>
-  <div class="breadcrumb"><a href="/">MathsWins</a> → <a href="/tools/">Tools</a> → Student Loan Calculator</div>
-  <div class="section-label">Free Tool — No sign-up</div>
-  <h1>UK STUDENT LOAN CALCULATOR</h1>
-  <p class="subtitle">Will you ever actually pay it off? The maths tells you — and the answer might surprise you.</p>
-  <div class="stats-bar">
+<div class="stats-bar">
     <div class="stat-cell"><span class="stat-num">5</span><span class="stat-label">Active UK plans</span></div>
     <div class="stat-cell"><span class="stat-num">83%</span><span class="stat-label">Plan 2 borrowers won't repay in full</span></div>
     <div class="stat-cell"><span class="stat-num">40 yrs</span><span class="stat-label">Plan 5 write-off period</span></div>
     <div class="stat-cell"><span class="stat-num">£0</span><span class="stat-label">Cost — Always free</span></div>
   </div>
-</header>
-
 <!-- PLAN SELECTION -->
 <div class="tut">
-  <h3>STEP 1: SELECT YOUR PLAN</h3>
+  <h3>Step 1: Select your Plan</h3>
   <p>Your plan depends on when and where you started studying — not where you live now. If you're unsure, check your payslip (codes 01, 02, 04, 05, or PGL) or log into your <a href="https://www.gov.uk/sign-in-to-manage-your-student-loan-balance" style="color:var(--accent)" target="_blank" rel="noopener">Student Loans Company account</a>.</p>
 
   <div class="plan-cards" id="planCards">
     <div class="plan-card selected" data-plan="plan2" onclick="selectPlan('plan2')">
-      <h4>PLAN 2</h4>
+      <h4>Plan 2</h4>
       <p>England/Wales, started Sept 2012 – July 2023. Most common plan.</p>
       <div class="plan-detail">Threshold: £28,470 | Rate: 9% | Write-off: 30 years</div>
     </div>
     <div class="plan-card" data-plan="plan1" onclick="selectPlan('plan1')">
-      <h4>PLAN 1</h4>
+      <h4>Plan 1</h4>
       <p>England/Wales, started before Sept 2012. Also NI students.</p>
       <div class="plan-detail">Threshold: £26,065 | Rate: 9% | Write-off: 25 years</div>
     </div>
     <div class="plan-card" data-plan="plan5" onclick="selectPlan('plan5')">
-      <h4>PLAN 5</h4>
+      <h4>Plan 5</h4>
       <p>England, started from Aug 2023. The newest plan.</p>
       <div class="plan-detail">Threshold: £25,000 | Rate: 9% | Write-off: 40 years</div>
     </div>
     <div class="plan-card" data-plan="plan4" onclick="selectPlan('plan4')">
-      <h4>PLAN 4 (SCOTLAND)</h4>
+      <h4>Plan 4 (Scotland)</h4>
       <p>Scotland, started from 1998.</p>
       <div class="plan-detail">Threshold: £32,745 | Rate: 9% | Write-off: 30 years</div>
     </div>
     <div class="plan-card" data-plan="postgrad" onclick="selectPlan('postgrad')">
-      <h4>POSTGRADUATE</h4>
+      <h4>Postgraduate</h4>
       <p>Master's/PhD from 2016+, England/Wales.</p>
       <div class="plan-detail">Threshold: £21,000 | Rate: 6% | Write-off: 30 years</div>
     </div>
@@ -202,7 +206,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
 
 <!-- CALCULATOR -->
 <div class="calc-container" id="mainCalc">
-  <h3>STEP 2: ENTER YOUR DETAILS</h3>
+  <h3>Step 2: Enter your details</h3>
   <p class="calc-subtitle">We calculate everything — monthly repayment, total cost, and whether you'll clear the balance or hit the write-off date first.</p>
 
   <div class="input-row">
@@ -222,7 +226,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
   <div class="input-row">
     <label>Interest rate: %</label>
     <input type="text" class="calc-input" id="sl_interest" value="5.5" style="width:70px">
-    <span style="font-size:.75rem;color:var(--muted)">(Plan 2: currently RPI to RPI+3%, approx 3.2%–6.2%)</span>
+    <span style="font-size:0.875rem;color:var(--muted)">(Plan 2: currently RPI to RPI+3%, approx 3.2%–6.2%)</span>
   </div>
 
   <div class="calc-results" id="sl_results"></div>
@@ -231,12 +235,12 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
   <div id="sl_verdict"></div>
 
   <!-- Year by year -->
-  <div id="sl_schedule" style="margin-top:1.5rem;"></div>
+  <div id="sl_schedule" style="margin-top:1.5rem"></div>
 </div>
 
 <!-- HOW IT WORKS -->
 <div class="tut">
-  <h3>HOW STUDENT LOAN REPAYMENT ACTUALLY WORKS</h3>
+  <h3>How student loan repayment actually works</h3>
   <p>Your student loan is not like a mortgage or a credit card. It behaves like a graduate tax with an expiry date. Understanding this changes how you think about it.</p>
 
   <div class="pt">
@@ -253,7 +257,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
 </div>
 
 <div class="tut">
-  <h3>THE KEY QUESTION: SHOULD YOU OVERPAY?</h3>
+  <h3>The key question: Should you overpay?</h3>
   <p>This depends entirely on whether you'll clear the balance before the write-off date. Use the calculator above to find out.</p>
 
   <div class="mb"><span class="highlight">If your loan will be written off:</span>
@@ -276,7 +280,7 @@ But compare the interest rate to your alternatives.
 </div>
 
 <div class="tut">
-  <h3>COMBINED MARGINAL RATES</h3>
+  <h3>Combined marginal rates</h3>
   <p>A student loan repayment stacks on top of income tax and NI. Your actual marginal rate on each extra pound earned:</p>
 
   <div class="mb">Basic rate taxpayer + Plan 2:
@@ -296,16 +300,16 @@ Higher rate + Plan 2 + Postgraduate:
   </div>
 </div>
 
-<div style="max-width:700px;margin:2rem auto;padding:1.5rem;border-top:1px solid #161c28">
-<div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:#4a5568;letter-spacing:.05em;margin-bottom:1rem">YOU MIGHT ALSO LIKE</div>
+<div style="max-width:700px;margin:2rem auto;padding:1.5rem;border-top:1px solid var(--border)">
+<div style="font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.792rem;color:var(--muted);margin-bottom:1rem">YOU MIGHT ALSO LIKE</div>
 <div style="display:flex;gap:1rem;flex-wrap:wrap">
-<a href="/everyday/tax/" style="flex:1;min-width:200px;padding:1rem;background:#0a0d14;border:1px solid #161c28;border-radius:8px;text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='#d4a847'" onmouseout="this.style.borderColor='#161c28'">
-<div style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;color:#e8ecf4;margin-bottom:.3rem">UK Tax Maths</div>
-<div style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.8rem;color:#4a5568">Understand marginal rates</div>
+<a href="/everyday/tax/" style="flex:1;min-width:200px;padding:1rem;background:var(--surface);border:1px solid var(--border);text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='#d4a847'" onmouseout="this.style.borderColor='#161c28'">
+<div style="font-family:var(--fs-body);font-weight:600;font-size:0.952rem;color:var(--text-bright);margin-bottom:.3rem">UK Tax Maths</div>
+<div style="font-family:var(--fs-body);font-size:0.896rem;color:var(--muted)">Understand marginal rates</div>
 </a>
-<a href="/everyday/compound-interest/" style="flex:1;min-width:200px;padding:1rem;background:#0a0d14;border:1px solid #161c28;border-radius:8px;text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='#d4a847'" onmouseout="this.style.borderColor='#161c28'">
-<div style="font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;color:#e8ecf4;margin-bottom:.3rem">Compound Interest & Debt</div>
-<div style="font-family:'Crimson Pro',serif;font-style:italic;font-size:.8rem;color:#4a5568">The same maths powers loans</div>
+<a href="/everyday/compound-interest/" style="flex:1;min-width:200px;padding:1rem;background:var(--surface);border:1px solid var(--border);text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='#d4a847'" onmouseout="this.style.borderColor='#161c28'">
+<div style="font-family:var(--fs-body);font-weight:600;font-size:0.952rem;color:var(--text-bright);margin-bottom:.3rem">Compound Interest & Debt</div>
+<div style="font-family:var(--fs-body);font-size:0.896rem;color:var(--muted)">The same maths powers loans</div>
 </a>
 </div>
 </div>
@@ -318,27 +322,22 @@ Higher rate + Plan 2 + Postgraduate:
 
 <!-- RELATED -->
 <section class="related-courses">
-  <h3>EXPLORE EVERYDAY MATHS</h3>
+  <h3>Explore Everyday Maths</h3>
   <div class="related-grid">
     <a class="related-card" href="/everyday/tax/">
-      <span class="related-card-title">UK TAX MATHS</span>
+      <span class="related-card-title">UK tax maths</span>
       <span class="related-card-hook">Student loan repayments stack on top of income tax and NI. Understanding all three together shows your real marginal rate.</span>
     </a>
     <a class="related-card" href="/everyday/compound-interest/">
-      <span class="related-card-title">COMPOUND INTEREST & DEBT</span>
+      <span class="related-card-title">Compound interest & debt</span>
       <span class="related-card-hook">Student loan interest compounds — but unlike credit card debt, there's a write-off date. Same maths, different outcome.</span>
     </a>
     <a class="related-card" href="/everyday/pensions/">
-      <span class="related-card-title">PENSION MATHS</span>
+      <span class="related-card-title">Pension maths</span>
       <span class="related-card-hook">Pension contributions reduce your taxable income — and can reduce your student loan repayments too. The maths of salary sacrifice applies to both.</span>
     </a>
   </div>
 </section>
-
-<footer>
-  <p>MathsWins · <a href="/">Home</a> · <a href="/tools/">All Tools</a> · <a href="/academy/">Academy</a> · <a href="/everyday/">Everyday Maths</a></p>
-  <p style="margin-top:.5rem">Built by a mathematician. <a href="/privacy/">Privacy: we collect only what we need.</a> <a href="/restore/">Restore Access</a></p>
-</footer>
 
 </div>
 
@@ -462,21 +461,25 @@ document.getElementById('sl_balance_s').addEventListener('input',e=>{document.ge
 // Init
 calculate();
 </script>
-<style>.faq-section{max-width:800px;margin:3rem auto;padding:0 1.5rem}.faq-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:#e8ecf4;margin-bottom:1.5rem;letter-spacing:.03em}.faq-item{border-bottom:1px solid #161c28;padding:0}.faq-item summary{padding:1rem 0;cursor:pointer;font-weight:600;color:#e8ecf4;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center}.faq-item summary::after{content:'+';color:#d4a847;font-size:1.3rem;font-weight:700;transition:transform 0.2s}.faq-item[open] summary::after{transform:rotate(45deg)}.faq-item p{padding:0 0 1rem;color:#94a3b8;line-height:1.7;font-size:0.95rem}</style>
-<div style="text-align:center;margin:1.5rem 0;padding:1rem;background:rgba(45,212,160,0.06);border:1px solid rgba(45,212,160,0.2);border-radius:8px"><a href="https://www.gov.uk/repaying-your-student-loan" target="_blank" rel="noopener noreferrer" style="color:#2dd4a0;font-weight:600;text-decoration:none;font-size:0.95rem">Check your student loan balance &rarr; GOV.UK</a><div style="font-size:0.7rem;color:#4a5568;margin-top:4px">Opens in a new tab — official UK Government website</div></div>
+<div style="text-align:center;margin:1.5rem 0;padding:1rem;background:var(--green-dim);border:1px solid var(--green-dim)"><a href="https://www.gov.uk/repaying-your-student-loan" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:600;text-decoration:none;font-size:1rem">Check your student loan balance &rarr; GOV.UK</a><div style="font-size:0.875rem;color:var(--muted);margin-top:4px">Opens in a new tab — official UK Government website</div></div>
 <div class="faq-section">
-<h2 class="faq-title">FREQUENTLY ASKED QUESTIONS</h2>
+<h2 class="faq-title">Frequently asked questions</h2>
 <details class="faq-item"><summary>How much will I repay on my student loan?</summary><p>Depends on your plan. Plan 2 threshold is £27,295 (2025/26). You repay 9% of everything above that.</p></details>
 <details class="faq-item"><summary>Will my student loan be written off?</summary><p>Plan 2 loans are written off after 30 years. Plan 1 after 25 years. Plan 5 after 40 years. Most graduates never repay in full.</p></details>
 <details class="faq-item"><summary>Should I overpay my student loan?</summary><p>Usually not. At 9% above threshold, it works like a graduate tax. Unless you'll repay in full before write-off, overpaying loses money.</p></details>
 <details class="faq-item"><summary>How does student loan interest work?</summary><p>Plan 2: RPI + up to 3% while studying, then RPI to RPI+3% based on income. The rate doesn't matter if the loan is written off.</p></details>
 <details class="faq-item"><summary>Can I have two student loans at once?</summary><p>Yes. Undergraduate (Plan 2/5) and Postgraduate Loan repay simultaneously — 9% + 6% = 15% above the thresholds.</p></details>
 </div>
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

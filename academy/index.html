@@ -14,9 +14,10 @@
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
 <link rel="canonical" href="https://mathswins.co.uk/academy/">
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CollectionPage","name":"Maths Always Wins Academy","description":"Interactive courses teaching probability, expected value, and decision theory behind games of chance.","provider":{"@type":"EducationalOrganization","name":"MathsWins","url":"https://mathswins.co.uk"}}
@@ -78,199 +79,133 @@ function mwTrack(eventName,params){
 if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
-<style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--gold:#d4a847;--gold-dim:rgba(212,168,71,0.08);--green:#2dd4a0;--red:#ef5350;--blue:#2563eb;--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-weight:400;line-height:1.7;-webkit-font-smoothing:antialiased}
-.container{max-width:900px;margin:0 auto;padding:0 1.5rem}
-header{padding:3rem 0 2rem;text-align:center;border-bottom:1px solid var(--border);margin-bottom:2rem}
-.breadcrumb{font-size:.8rem;color:var(--muted);margin-bottom:1.5rem}
-.breadcrumb a{color:var(--muted);text-decoration:none}.breadcrumb a:hover{color:var(--gold)}
-.section-label{font-family:'Outfit',sans-serif;font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);margin-bottom:.75rem}
-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,7vw,4rem);color:var(--text-bright);letter-spacing:.03em;line-height:1.05;margin-bottom:.75rem}
-.subtitle{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.15rem;color:var(--gold);max-width:600px;margin:0 auto 2rem}
-
-.all-access{background:var(--gold-dim);border:2px solid var(--gold);border-radius:12px;padding:2rem;text-align:center;margin-bottom:3rem}
-.all-access h2{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--gold);letter-spacing:.03em;margin-bottom:.5rem}
-.all-access p{font-family:'Crimson Pro',serif;font-style:italic;color:var(--text);font-size:1rem;margin-bottom:.5rem}
-.all-access .price{font-family:'DM Mono',monospace;font-size:2rem;font-weight:500;color:var(--gold);margin:.75rem 0}
-.all-access .save{font-family:'Outfit',sans-serif;font-size:.8rem;color:var(--muted);margin-bottom:1rem}
-.all-access .buy-btn{display:inline-block;padding:.75rem 2.5rem;background:var(--gold);color:var(--bg);font-family:'Outfit',sans-serif;font-weight:600;font-size:1rem;border-radius:6px;text-decoration:none;letter-spacing:.03em;transition:opacity .2s}
-.all-access .buy-btn:hover{opacity:.9}
-.all-access .detail{font-size:.75rem;color:var(--muted);margin-top:.75rem}
-
-.courses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-bottom:3rem}
-.course-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:all .15s;text-decoration:none;display:block;position:relative;overflow:hidden}
-.course-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
-.card-accent{position:absolute;top:0;left:0;right:0;height:3px}
-.card-eyebrow{font-family:'DM Mono',monospace;font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem}
-.card-title{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);letter-spacing:.03em;line-height:1.1;margin-bottom:.4rem}
-.card-desc{font-size:.78rem;color:var(--muted);line-height:1.5;margin-bottom:.75rem}
-.card-price{font-family:'DM Mono',monospace;font-size:.8rem;margin-bottom:.3rem}
-.card-free{font-size:.7rem;color:var(--green)}
-
-.disclaimer{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem;margin:2rem 0;font-size:.85rem;color:var(--muted);line-height:1.7}
-.disclaimer a{color:var(--gold);text-decoration:none}
-.everyday-link{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:2rem;text-align:center;margin-bottom:2rem}
-.everyday-link h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text-bright);margin-bottom:.75rem}
-.everyday-link p{font-family:'Crimson Pro',serif;font-style:italic;color:var(--text);font-size:.95rem;margin-bottom:1rem;max-width:500px;margin-left:auto;margin-right:auto}
-.everyday-link a{display:inline-block;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;padding:.7rem 2rem;background:transparent;border:1px solid #0ea5e9;border-radius:6px;color:#0ea5e9;text-decoration:none;transition:all .2s}
-.everyday-link a:hover{background:rgba(14,165,233,.1)}
-footer{text-align:center;padding:2rem 0;border-top:1px solid var(--border);font-size:.75rem;color:var(--muted)}
-footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold)}
-</style>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MathsWins">
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 </head>
-<body>
+<body class="fs">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/assets/pricing.js"></script>
 <script src="/auth/mw-auth.js"></script>
-<div class="container">
+<div class="fs-site">
+<main id="main">
 
-<header>
-<div class="breadcrumb"><a href="/">MathsWins</a> → Academy</div>
-<div class="section-label">Maths Always Wins</div>
-<h1>THE ACADEMY</h1>
-<p class="subtitle">Understand the mathematics before you play. Not gambling — education.</p>
-</header>
-
-<!-- MATHSWINS PREMIUM -->
-<div class="all-access" id="mw-premium-section">
-<h2>MATHSWINS PREMIUM</h2>
-<p>Every academy course. Every standalone course. Every tool. Every future release.</p>
-<div style="display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin:1.5rem 0 1rem">
-<div style="flex:1;min-width:220px;max-width:300px;border:1px solid var(--border);border-radius:8px;padding:1.2rem;text-align:center">
-<div style="font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem">Annual</div>
-<div class="price" style="margin:0"><span data-price="annual"></span><span style="font-size:.7rem;color:var(--muted)">/year</span></div>
-<a href="https://buy.stripe.com/4gMcMY4YZdS7bR9gPncwg0n" target="_blank" class="buy-btn" style="margin-top:.8rem;font-size:.85rem">Get Annual — <span data-price="annual"></span>/yr</a>
-</div>
-<div style="flex:1;min-width:220px;max-width:300px;border:2px solid var(--gold);border-radius:8px;padding:1.2rem;text-align:center;position:relative">
-<div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--gold);color:#050709;font-size:.6rem;font-weight:700;padding:2px 10px;border-radius:4px;text-transform:uppercase;letter-spacing:.08em">Best Value</div>
-<div style="font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem">Lifetime</div>
-<div class="price" style="margin:0" data-price="lifetime"></div>
-<a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" class="buy-btn" style="margin-top:.8rem;font-size:.85rem">Get Lifetime — <span data-price="lifetime"></span></a>
-</div>
-</div>
-<div class="save">All courses · All tools · All future releases</div>
-<div style="font-size:.75rem;color:var(--muted);margin-top:.5rem;">Not sure yet? Individual courses available from <span data-price="course-min"></span></div>
+<div class="fs-head t-orange" data-sign="×">
+<h1>The Academy</h1>
+<p>Understand the mathematics before you play. Education, not gambling.</p>
+<p>The first module of every course is free. Single courses start at <span data-price="course-min"></span>.</p>
 </div>
 
-<!-- COURSES -->
-<div class="courses-grid">
+<section class="fs-upgrade t-violet" aria-labelledby="premium-h">
+<h2 id="premium-h">MathsWins Premium</h2>
+<p>Every Academy course, every tool and every future release.</p>
+<p>Annual: <span data-price="annual"></span> a year. Lifetime: <span data-price="lifetime"></span>, paid once.</p>
+<div class="fs-premium" id="mw-premium-section">
+<div class="fs-acc-actions">
+<a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" rel="noopener" class="fs-btn">Get Lifetime: <span data-price="lifetime"></span></a>
+<a href="https://buy.stripe.com/4gMcMY4YZdS7bR9gPncwg0n" target="_blank" rel="noopener" class="fs-btn quiet">Get Annual: <span data-price="annual"></span> a year</a>
+</div>
+</div>
+</section>
+
+<h2 class="fs-band">Courses</h2>
+<div class="fs-tiles">
 <!-- COURSE-CARDS:START generated from assets/pricing.js by scripts/build-course-cards.js; do not edit by hand -->
-<a href="/academy/blackjack/" class="course-card">
-<div class="card-accent" style="background:var(--gold)"></div>
-<div class="card-eyebrow" style="color:var(--gold)">11 Modules · 3 Tiers</div>
-<div class="card-title">BLACKJACK ACADEMY</div>
-<div class="card-desc">Basic strategy, splitting, insurance maths, card counting theory, 10,000-hand simulations, session replay with EV analysis. Every decision has a mathematically correct answer — learn them all.</div>
-<div class="card-price" style="color:var(--gold)" data-price="blackjack">From £6.99</div>
-<div class="card-free">Module 1 free — try before you buy</div>
+<a href="/academy/blackjack/" class="fs-tile">
+<div class="fs-tile-meta">11 Modules · 3 Tiers</div>
+<div class="fs-tile-title">Blackjack Academy</div>
+<div class="fs-tile-desc">Basic strategy, splitting, insurance maths, card counting theory, 10,000-hand simulations, session replay with EV analysis. Every decision has a mathematically correct answer — learn them all.</div>
+<div class="fs-tile-free">Module 1 free</div>
+<div class="fs-tile-foot" data-price="blackjack">From £6.99</div>
 </a>
-<a href="/academy/poker/" class="course-card">
-<div class="card-accent" style="background:var(--green)"></div>
-<div class="card-eyebrow" style="color:var(--green)">21 Modules · 4 Tiers</div>
-<div class="card-title">POKER SCHOOL</div>
-<div class="card-desc">Pot odds, equity vs range, GTO, ICM, Nash push/fold, bankroll and Kelly. 21 modules. The house doesn't play against you: it takes a fee, and your edge comes from your opponents' mistakes.</div>
-<div class="card-price" style="color:var(--green)" data-price="poker">From £6.99</div>
-<div class="card-free">Module 1 free — try before you buy</div>
+<a href="/academy/poker/" class="fs-tile">
+<div class="fs-tile-meta">21 Modules · 4 Tiers</div>
+<div class="fs-tile-title">Poker School</div>
+<div class="fs-tile-desc">Pot odds, equity vs range, GTO, ICM, Nash push/fold, bankroll and Kelly. 21 modules. The house doesn't play against you: it takes a fee, and your edge comes from your opponents' mistakes.</div>
+<div class="fs-tile-free">Module 1 free</div>
+<div class="fs-tile-foot" data-price="poker">From £6.99</div>
 </a>
-<a href="/academy/sports-betting/" class="course-card">
-<div class="card-accent" style="background:var(--blue)"></div>
-<div class="card-eyebrow" style="color:var(--blue)">16 Modules · 3 Tiers</div>
-<div class="card-title">SPORTS BETTING MATHS</div>
-<div class="card-desc">Implied probability, overround, value betting, Asian handicaps, Poisson models, free bets, exchange and in-play maths. Why most bettors lose — and the arithmetic behind it.</div>
-<div class="card-price" style="color:var(--blue)" data-price="sports-betting">From £6.99</div>
-<div class="card-free">Module 1 free — try before you buy</div>
+<a href="/academy/sports-betting/" class="fs-tile">
+<div class="fs-tile-meta">16 Modules · 3 Tiers</div>
+<div class="fs-tile-title">Sports Betting Maths</div>
+<div class="fs-tile-desc">Implied probability, overround, value betting, Asian handicaps, Poisson models, free bets, exchange and in-play maths. Why most bettors lose — and the arithmetic behind it.</div>
+<div class="fs-tile-free">Module 1 free</div>
+<div class="fs-tile-foot" data-price="sports-betting">From £6.99</div>
 </a>
-<a href="/academy/roulette/" class="course-card">
-<div class="card-accent" style="background:var(--red)"></div>
-<div class="card-eyebrow" style="color:var(--red)">5 Modules · Single Tier</div>
-<div class="card-title">ROULETTE REALITY CHECK</div>
-<div class="card-desc">Every system fails. We prove it with 100,000-spin simulations. Martingale, Fibonacci, D'Alembert — all demolished with pure mathematics.</div>
-<div class="card-price" style="color:var(--red)" data-price="roulette">£3.99</div>
-<div class="card-free">Module 1 free — try before you buy</div>
+<a href="/academy/roulette/" class="fs-tile">
+<div class="fs-tile-meta">5 Modules · Single Tier</div>
+<div class="fs-tile-title">Roulette Reality Check</div>
+<div class="fs-tile-desc">Every system fails. We prove it with 100,000-spin simulations. Martingale, Fibonacci, D'Alembert — all demolished with pure mathematics.</div>
+<div class="fs-tile-free">Module 1 free</div>
+<div class="fs-tile-foot" data-price="roulette">£3.99</div>
 </a>
-<a href="/academy/craps/" class="course-card">
-<div class="card-accent" style="background:var(--gold)"></div>
-<div class="card-eyebrow" style="color:var(--gold)">5 Modules · Single Tier</div>
-<div class="card-title">CRAPS DECODED</div>
-<div class="card-desc">The most intimidating game in the casino has the best AND worst bets, inches apart. The odds bet has 0% house edge — the only fair bet in any casino.</div>
-<div class="card-price" style="color:var(--gold)" data-price="craps">£3.99</div>
-<div class="card-free">Module 1 free — try before you buy</div>
+<a href="/academy/craps/" class="fs-tile">
+<div class="fs-tile-meta">5 Modules · Single Tier</div>
+<div class="fs-tile-title">Craps Decoded</div>
+<div class="fs-tile-desc">The most intimidating game in the casino has the best AND worst bets, inches apart. The odds bet has 0% house edge — the only fair bet in any casino.</div>
+<div class="fs-tile-free">Module 1 free</div>
+<div class="fs-tile-foot" data-price="craps">£3.99</div>
 </a>
-<a href="/academy/slots/" class="course-card">
-<div class="card-accent" style="background:#e040fb"></div>
-<div class="card-eyebrow" style="color:#e040fb">7 Modules · Single Tier</div>
-<div class="card-title">SLOTS: THE UGLY TRUTH</div>
-<div class="card-desc">RTP doesn't mean what you think. Near misses are programmed. Bonus features are priced in. We run 1,000 spins live and watch the maths do its thing.</div>
-<div class="card-price" style="color:#e040fb" data-price="slots">£1.99</div>
-<div class="card-free">Module 1 free — try before you buy</div>
+<a href="/academy/slots/" class="fs-tile">
+<div class="fs-tile-meta">7 Modules · Single Tier</div>
+<div class="fs-tile-title">Slots: The Ugly Truth</div>
+<div class="fs-tile-desc">RTP doesn't mean what you think. Near misses are programmed. Bonus features are priced in. We run 1,000 spins live and watch the maths do its thing.</div>
+<div class="fs-tile-free">Module 1 free</div>
+<div class="fs-tile-foot" data-price="slots">£1.99</div>
 </a>
-<a href="/academy/lottery/" class="course-card">
-<div class="card-accent" style="background:#facc15"></div>
-<div class="card-eyebrow" style="color:#facc15">6 Modules · Single Tier</div>
-<div class="card-title">LOTTERY MATHS</div>
-<div class="card-desc">Two rounds, 6 from 59: the combinatorics, the value of a £2 line, why lucky numbers are nonsense, Must Be Won rolldowns, the lifetime cost, and Powerball's 30-year jackpot.</div>
-<div class="card-price" style="color:#facc15" data-price="lottery">£1.99</div>
-<div class="card-free">Module 1 free — try before you buy</div>
+<a href="/academy/lottery/" class="fs-tile">
+<div class="fs-tile-meta">6 Modules · Single Tier</div>
+<div class="fs-tile-title">Lottery Maths</div>
+<div class="fs-tile-desc">Two rounds, 6 from 59: the combinatorics, the value of a £2 line, why lucky numbers are nonsense, Must Be Won rolldowns, the lifetime cost, and Powerball's 30-year jackpot.</div>
+<div class="fs-tile-free">Module 1 free</div>
+<div class="fs-tile-foot" data-price="lottery">£1.99</div>
 </a>
-<a href="/academy/baccarat/" class="course-card">
-<div class="card-accent" style="background:#b8860b"></div>
-<div class="card-eyebrow" style="color:#b8860b">4 Modules · Single Tier</div>
-<div class="card-title">BACCARAT BREAKDOWN</div>
-<div class="card-desc">The game with no decisions to make — and the casino still wins. Player, Banker, Tie: the full probability breakdown. Why the scorecard is a trap.</div>
-<div class="card-price" style="color:#b8860b" data-price="baccarat">£1.99</div>
-<div class="card-free">Module 1 free — try before you buy</div>
+<a href="/academy/baccarat/" class="fs-tile">
+<div class="fs-tile-meta">4 Modules · Single Tier</div>
+<div class="fs-tile-title">Baccarat Breakdown</div>
+<div class="fs-tile-desc">The game with no decisions to make — and the casino still wins. Player, Banker, Tie: the full probability breakdown. Why the scorecard is a trap.</div>
+<div class="fs-tile-free">Module 1 free</div>
+<div class="fs-tile-foot" data-price="baccarat">£1.99</div>
 </a>
-<a href="/academy/trading/" class="course-card">
-<div class="card-accent" style="background:#10b981"></div>
-<div class="card-eyebrow" style="color:#10b981">6 Modules · 2 Tiers</div>
-<div class="card-title">TRADING MATHS</div>
-<div class="card-desc">Why most traders lose, risk/reward ratios, position sizing, Kelly criterion, survivorship bias, and the variance that kills accounts. The maths behind the charts.</div>
-<div class="card-price" style="color:#10b981" data-price="trading">From £6.99</div>
-<div class="card-free">Module 1 free — try before you buy</div>
+<a href="/academy/trading/" class="fs-tile">
+<div class="fs-tile-meta">6 Modules · 2 Tiers</div>
+<div class="fs-tile-title">Trading Maths</div>
+<div class="fs-tile-desc">Why most traders lose, risk/reward ratios, position sizing, Kelly criterion, survivorship bias, and the variance that kills accounts. The maths behind the charts.</div>
+<div class="fs-tile-free">Module 1 free</div>
+<div class="fs-tile-foot" data-price="trading">From £6.99</div>
 </a>
-<a href="/academy/crypto-trading/" class="course-card">
-<div class="card-accent" style="background:#f97316"></div>
-<div class="card-eyebrow" style="color:#f97316">10 Modules · 3 Tiers</div>
-<div class="card-title">CRYPTO TRADING MATHS</div>
-<div class="card-desc">Volatility, leverage, AMMs, impermanent loss, funding rates, MEV, and risk management — the mathematics behind every crypto trade.</div>
-<div class="card-price" style="color:#f97316" data-price="crypto-trading">From £9.99</div>
-<div class="card-free">Module 1 free — try before you buy</div>
+<a href="/academy/crypto-trading/" class="fs-tile">
+<div class="fs-tile-meta">10 Modules · 3 Tiers</div>
+<div class="fs-tile-title">Crypto Trading Maths</div>
+<div class="fs-tile-desc">Volatility, leverage, AMMs, impermanent loss, funding rates, MEV, and risk management — the mathematics behind every crypto trade.</div>
+<div class="fs-tile-free">Module 1 free</div>
+<div class="fs-tile-foot" data-price="crypto-trading">From £9.99</div>
 </a>
-<a href="/academy/options/" class="course-card">
-<div class="card-accent" style="background:#06b6d4"></div>
-<div class="card-eyebrow" style="color:#06b6d4">10 Modules · 3 Tiers</div>
-<div class="card-title">OPTIONS MATHS</div>
-<div class="card-desc">Black-Scholes, the Greeks, implied volatility, and multi-leg strategies — explained from first principles.</div>
-<div class="card-price" style="color:#06b6d4" data-price="options">From £9.99</div>
-<div class="card-free">Module 1 free — try before you buy</div>
+<a href="/academy/options/" class="fs-tile">
+<div class="fs-tile-meta">10 Modules · 3 Tiers</div>
+<div class="fs-tile-title">Options Maths</div>
+<div class="fs-tile-desc">Black-Scholes, the Greeks, implied volatility, and multi-leg strategies — explained from first principles.</div>
+<div class="fs-tile-free">Module 1 free</div>
+<div class="fs-tile-foot" data-price="options">From £9.99</div>
 </a>
 <!-- COURSE-CARDS:END -->
 </div>
 
-<!-- EVERYDAY LINK -->
-<div class="everyday-link">
-<h3>LOOKING FOR FREE MATHS COURSES?</h3>
-<p>Tax, mortgages, pensions, compound interest, inflation, and probability — the calculations behind the decisions that matter most. Always free.</p>
-<a href="/everyday/">Explore Everyday Maths →</a>
+<div class="fs-text">
+<h2>These courses teach mathematics, not gambling strategy</h2>
+<p>For most games the mathematical reality is that the house has an edge. Our courses prove it.</p>
+<h2>Looking for free maths courses?</h2>
+<p>Tax, mortgages, pensions, compound interest, inflation and probability: the calculations behind everyday money decisions. <a href="/everyday/">Explore Everyday Maths</a>.</p>
+<p>Already bought a course? <a href="/restore/">Restore your access on this device</a>.</p>
 </div>
 
-<!-- DISCLAIMER -->
-<div class="disclaimer">
-<strong>These courses teach mathematics, not gambling strategy.</strong> The mathematical reality for most games is that the house has an edge — our courses prove this.<br><br>
-<a href="/terms/">Terms of Use</a> &middot; <a href="/privacy/">Privacy</a> · <a href="mailto:contact@mathswins.co.uk">Contact</a>
-</div>
-
-<div style="background:var(--gold-dim);border:1px solid var(--gold);border-radius:8px;padding:1.25rem;text-align:center;margin:2rem 0">
-<p style="font-family:'Crimson Pro',serif;font-style:italic;color:var(--text);font-size:.95rem">Already bought a course? <a href="/restore/" style="color:var(--gold);font-family:'Outfit',sans-serif;font-weight:600;font-style:normal">Restore your access on this device &rarr;</a></p>
-</div>
-<footer>
-<p>MathsWins · <a href="/">Home</a> · <a href="/everyday/">Everyday Maths</a> · <a href="/academy/">Academy</a> · <a href="/about/">About</a></p>
-<p style="margin-top:.5rem">Built by a mathematician. <a href="/privacy/">Privacy: we collect only what we need.</a></p>
-</footer>
-
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
 </div>
 
 <script>
@@ -287,7 +222,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
       banner=document.createElement('div');
       banner.id='mw-premium-active';
       banner.className=offer.className;
-      banner.innerHTML='<h2>MATHSWINS PREMIUM — ACTIVE</h2><p style="color:#2dd4a0;font-family:Crimson Pro,serif;font-style:italic;">You have access to all courses, tools, and future releases.</p>';
+      banner.innerHTML='<h2>Premium is active</h2><p>Every course is open to you, with every tool and every future release.</p>';
       offer.parentNode.insertBefore(banner,offer);
     }
     if(banner)banner.style.display=active?'':'none';
@@ -297,14 +232,11 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--gold
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',update);else update();
 })();
 </script>
-<!-- gen:gambling-notice -->
-<aside class="mw-notice" role="note" style="margin:2rem auto;max-width:900px;padding:.9rem 1.1rem;border:1px solid var(--border,#2a2f3a);border-radius:8px;font-size:.85rem;line-height:1.6;color:var(--text,#c8cdd8)"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133" style="color:inherit;text-decoration:underline">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener" style="color:inherit;text-decoration:underline">GamCare</a>.</aside>
-<!-- /gen:gambling-notice -->
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

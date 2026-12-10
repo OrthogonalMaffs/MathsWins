@@ -25,17 +25,21 @@ The purchase endpoints (`/auth/refresh-purchases`, `/auth/upgrade-credit`, `/str
 - CORS allows only the site's own origins (`ALLOWED_ORIGINS`).
 
 ## Browser side — `auth/mw-auth.js`
-- Loaded on every page except About, Privacy and the QF closure notice. It adds the fixed auth bar at the top and renders the Google Identity Services sign-in button.
+- Loaded on every page except the QF closure notice. It adds the site's top bar (`<header id="mw-auth-bar">`: the wordmark, the main navigation, and either "Sign in" or the signed-in email, "My account" and "Sign out"). The bar is in the page flow, not fixed. Its styles are in `/assets/four-signs.css`; the script injects none.
+- "Sign in" opens a pop-up (`<dialog id="mw-signin">`) with two ways in: Google's own button, drawn by Google Identity Services inside the pop-up and nowhere else, and "Email me a link", which posts the address to `/request` exactly as the restore page does. The emailed link only reaches an address that has purchases, so a new visitor signs in with Google. `mwAuth.openSignIn()` opens the pop-up from a page.
+- The signed-out bar and the buy-button gate are drawn at page load, without waiting for Google's script. A gated buy section shows "Sign in to buy", which opens the pop-up.
 - It calls the Worker at the address in `API_BASE` (which address, and why: PROJECT.md §Technical Stack).
 - On sign-in it calls `/auth/google`, stores the session token in localStorage as `mw_session` and the user as `mw_user`, applies the Worker's purchase list (see `payment-config.md`), and reloads the page.
 - On each page load it restores the user from `mw_user`, then checks the session with `/auth/session`.
 - **Only an HTTP 401 signs the user out.** Any other failure (5xx, network) keeps the session and what was last known. A 401 sign-out notifies auth listeners.
-- Public API for sign-in state: `mwAuth.getUser()`, `mwAuth.isSignedIn()`, `mwAuth.signOut()`, `mwAuth.setSessionFromResponse(data)`, `mwAuth.onAuthChange(fn)` (calls `fn(user)` at once and on every change).
+- Public API for sign-in state: `mwAuth.getUser()`, `mwAuth.isSignedIn()`, `mwAuth.signOut()`, `mwAuth.openSignIn()`, `mwAuth.setSessionFromResponse(data)`, `mwAuth.onAuthChange(fn)` (calls `fn(user)` at once and on every change).
 
 ## Restore page — `/restore/`
-- Offers Google sign-in, and a magic link as the fallback.
+- Offers a "Sign in" button, which opens the shared pop-up, and a magic link by email.
 - The email form posts to `/request`. The emailed link opens `/restore/?token=…`; the page sends the token to `/verify` and hands the response to `mwAuth.setSessionFromResponse()`, so the user ends up signed in exactly as with Google.
 
 ## Account page — `/account/`
 - Signed out: a sign-in prompt and nothing else.
-- Signed in: profile card (avatar, name, email, membership badge), then the purchase sections described in `payment-config.md`.
+- Signed out: the prompt's button opens the shared pop-up.
+- "Carry on where you left off": a lesson page calls `mwAuth.noteModule(slug, n, title)` when a module is open; `mw-auth.js` keeps the note for a signed-in visitor (`mw_resume`, this browser only) and removes it when the session ends. The account page asks `mwAuth.lastModule()`, which returns it only for a real module that `canOpen()` still allows. Neither page touches storage itself.
+- Signed in: the email signed in with, beside a receipt of what is owned (each course and its tier, and the number of modules open, counted from `pricing.js`), then the purchase sections described in `payment-config.md`. Every price on the page comes from `pricing.js` or from the Worker's upgrade-credit answer.

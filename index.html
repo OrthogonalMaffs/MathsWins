@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,9 +16,10 @@
 {"@context":"https://schema.org","@type":"EducationalOrganization","name":"MathsWins","url":"https://mathswins.co.uk","description":"Mathematical education platform teaching probability, expected value, and decision theory through interactive courses and free games.","founder":{"@type":"Person","name":"Jon","jobTitle":"Mathematician & Educator"}}
 </script>
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
 <!-- gen:analytics -->
 <script>
@@ -77,601 +78,131 @@ function mwTrack(eventName,params){
 if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;
-  --navy:#1a2744;--gold:#d4a847;--gold-dim:rgba(212,168,71,.06);--gold-glow:rgba(212,168,71,.12);
-  --teal:#0d9488;--teal-bright:#2dd4bf;--teal-dim:rgba(13,148,136,.08);
-  --green:#2dd4a0;--red:#ef5350;--blue:#2563eb;--purple:#7c3aed;
-  --text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568;--muted2:#2d3748;
-}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.outer{max-width:900px;margin:0 auto;padding:0 1.25rem}
-
-/* ════════════════════════════════════
-   HERO
-   ════════════════════════════════════ */
-.hero{text-align:center;padding:4rem 0 2.5rem;position:relative}
-.hero::after{content:'';position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent)}
-
-.logo-mark{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:1rem}
-.logo-m{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--text-bright);line-height:1;position:relative}
-.logo-plus{color:var(--gold);font-size:1.8rem;position:absolute;left:2px;bottom:6px;font-weight:300}
-.logo-equals{position:absolute;right:-2px;top:8px;display:flex;flex-direction:column;gap:3px}
-.logo-equals span{display:block;width:10px;height:2px;background:var(--teal)}
-.logo-text{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:.05em;color:var(--text-bright)}
-.logo-text span{color:var(--gold)}
-
-h1.site-title{font-family:'Bebas Neue',sans-serif;font-size:3.8rem;letter-spacing:.03em;color:var(--text-bright);line-height:1;margin-bottom:.3rem}
-h1.site-title span.w{color:var(--gold)}
-
-.tagline{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.1rem;color:var(--muted);max-width:500px;margin:0 auto;line-height:1.5}
-
-.hero-sub{display:flex;justify-content:center;gap:2rem;margin-top:1.5rem;flex-wrap:wrap}
-.hero-stat{text-align:center}
-.hero-stat .hs-num{font-family:'DM Mono',monospace;font-size:1.6rem;font-weight:500;color:var(--gold)}
-.hero-stat .hs-label{font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:.1rem}
-
-/* ════════════════════════════════════
-   NAV PILLS
-   ════════════════════════════════════ */
-.nav{display:flex;justify-content:center;gap:.4rem;margin:2rem 0 1.5rem;flex-wrap:wrap}
-.nav-pill{padding:.4rem 1.2rem;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--muted);font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .15s;letter-spacing:.02em}
-.nav-pill:hover{border-color:var(--gold);color:var(--text)}
-.nav-pill.active{border-color:var(--gold);background:var(--gold-dim);color:var(--gold)}
-
-/* ════════════════════════════════════
-   SECTIONS
-   ════════════════════════════════════ */
-.section{display:none;animation:fadeUp .3s ease-out}
-.section.active{display:block}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-
-.section-header{margin-bottom:1rem;text-align:center}
-.section-header h2{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.04em;color:var(--text-bright)}
-.section-header p{font-family:'Crimson Pro',serif;font-size:.88rem;color:var(--muted);font-style:italic;margin-top:.2rem}
-
-/* ════════════════════════════════════
-   GAME CARDS
-   ════════════════════════════════════ */
-.game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.6rem}
-a.game-card,a.academy-card{text-decoration:none;color:inherit;display:block}
-.game-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem;transition:all .15s;cursor:pointer;position:relative;overflow:hidden}
-.game-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
-.game-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px}
-.game-card.cat-puzzle::before{background:var(--gold)}
-.game-card.cat-number::before{background:var(--teal)}
-.game-card.cat-strategy::before{background:var(--blue)}
-.game-card.cat-logic::before{background:var(--purple)}
-.gc-title{font-size:.88rem;font-weight:700;color:var(--text-bright);margin-bottom:.15rem}
-.gc-desc{font-size:.7rem;color:var(--muted);line-height:1.4}
-.gc-tags{display:flex;gap:.3rem;margin-top:.4rem;flex-wrap:wrap}
-.gc-tag{font-family:'DM Mono',monospace;font-size:.5rem;padding:1px 6px;border-radius:4px;background:var(--border);color:var(--muted);letter-spacing:.03em}
-.gc-tag.free{background:rgba(45,212,160,.08);color:var(--green)}
-.gc-tag.competitive{background:rgba(212,168,71,.08);color:var(--gold)}
-
-/* ════════════════════════════════════
-   ACADEMY CARDS
-   ════════════════════════════════════ */
-.academy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.8rem}
-.academy-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem;transition:all .15s;cursor:pointer;position:relative;overflow:hidden}
-.academy-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.4)}
-.ac-accent{position:absolute;top:0;left:0;right:0;height:3px}
-.ac-bj .ac-accent{background:var(--gold)}
-.ac-pk .ac-accent{background:var(--green)}
-.ac-rl .ac-accent{background:var(--red)}
-.ac-sb .ac-accent{background:var(--blue)}
-.ac-cr .ac-accent{background:var(--gold)}
-.ac-sl .ac-accent{background:#e040fb}
-.ac-lt .ac-accent{background:#facc15}
-.ac-bc .ac-accent{background:#b8860b}
-.ac-tr .ac-accent{background:#10b981}
-
-.ac-eyebrow{font-family:'DM Mono',monospace;font-size:.55rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.4rem}
-.ac-bj .ac-eyebrow{color:var(--gold)}
-.ac-pk .ac-eyebrow{color:var(--green)}
-.ac-rl .ac-eyebrow{color:var(--red)}
-.ac-sb .ac-eyebrow{color:var(--blue)}
-.ac-cr .ac-eyebrow{color:var(--gold)}
-.ac-sl .ac-eyebrow{color:#e040fb}
-.ac-lt .ac-eyebrow{color:#facc15}
-.ac-bc .ac-eyebrow{color:#b8860b}
-.ac-tr .ac-eyebrow{color:#10b981}
-.ac-tx .ac-accent{background:#0ea5e9}
-.ac-tx .ac-eyebrow{color:#0ea5e9}
-
-.ac-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);letter-spacing:.03em;line-height:1.1;margin-bottom:.3rem}
-.ac-desc{font-size:.75rem;color:var(--muted);line-height:1.5;margin-bottom:.5rem}
-.ac-stats{display:flex;gap:.8rem;flex-wrap:wrap}
-.ac-stat{text-align:center}
-.ac-stat .as-num{font-family:'DM Mono',monospace;font-size:.82rem;font-weight:500}
-.ac-stat .as-label{font-size:.5rem;color:var(--muted);text-transform:uppercase}
-.ac-price{margin-top:.5rem;font-family:'DM Mono',monospace;font-size:.68rem;color:var(--muted)}
-
-/* ════════════════════════════════════
-   ABOUT SECTION
-   ════════════════════════════════════ */
-.about-content{max-width:600px;margin:0 auto}
-.about-content p{font-family:'Crimson Pro',serif;font-size:.92rem;color:var(--muted);line-height:1.7;margin-bottom:.8rem}
-.about-content p strong{color:var(--text-bright);font-style:normal}
-.about-content a{color:var(--gold);text-decoration:none}
-.about-content a:hover{text-decoration:underline}
-
-/* ════════════════════════════════════
-   FOOTER
-   ════════════════════════════════════ */
-.footer{text-align:center;padding:2rem 0;margin-top:2rem;border-top:1px solid var(--border)}
-.footer p{font-size:.68rem;color:var(--muted2);line-height:1.6}
-.footer a{color:var(--muted);text-decoration:none}
-.footer a:hover{color:var(--gold)}
-
-@media(max-width:600px){
-  h1.site-title{font-size:2.6rem}
-  .hero-sub{gap:1rem}
-  .game-grid{grid-template-columns:1fr}
-  .academy-grid{grid-template-columns:1fr}
-}
-</style>
 </head>
-<body>
+<body class="fs">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/assets/pricing.js"></script>
 <script src="/auth/mw-auth.js"></script>
-<div class="outer">
+<div class="fs-site">
+<main id="main">
 
-<!-- ═══════════════════════════════════ HERO ═══════════════════════════════════ -->
-<div class="hero">
-<h1 class="site-title">MATHS<span class="w">WINS</span></h1>
-<div class="tagline">The maths behind every decision — finance, tax, property, and games of chance.</div>
-
-<div class="hero-sub">
-<div class="hero-stat"><div class="hs-num" id="hs-games"></div><div class="hs-label">Free games</div></div>
-<div class="hero-stat"><div class="hs-num" id="hs-courses"></div><div class="hs-label">Academy courses</div></div>
-<div class="hero-stat"><div class="hs-num">0%</div><div class="hs-label">Guesswork</div></div>
+<div class="fs-board">
+<div class="fs-intro">
+<h1><span>Maths</span><span>wins.</span></h1>
+<p>The maths behind every decision: finance, tax, property and games of chance.</p>
 </div>
-</div>
-
-<!-- ═══════════════════════════════════ NAV ═══════════════════════════════════ -->
-<div class="nav">
-<button class="nav-pill active" onclick="showSection('games')">Games</button>
-<button class="nav-pill" onclick="showSection('academy')">Academy</button>
-<button class="nav-pill" onclick="showSection('everyday')">Everyday</button>
-<button class="nav-pill" onclick="showSection('tools')">Tools</button>
-<button class="nav-pill" onclick="showSection('learn')">Learn</button>
-<button class="nav-pill" onclick="showSection('about')">About</button>
+<a class="fs-sign t-lime" href="#games"><span class="fs-sign-mark" aria-hidden="true">+</span><span class="fs-sign-copy"><strong>Add a puzzle to your day.</strong><span>Free games for quick thinking, logic and strategy.</span><span class="fs-sign-go">Play the games</span></span></a>
+<a class="fs-sign t-orange" href="/academy/"><span class="fs-sign-mark" aria-hidden="true">×</span><span class="fs-sign-copy"><strong>Multiply what you know.</strong><span>Courses on the maths behind games of chance and markets.</span><span class="fs-sign-go">Explore the Academy</span></span></a>
+<a class="fs-sign t-paper" href="/everyday/"><span class="fs-sign-mark" aria-hidden="true">÷</span><span class="fs-sign-copy"><strong>Divide the bill properly.</strong><span>Tax, mortgages, pensions and the numbers that affect your money.</span><span class="fs-sign-go">Explore Everyday Maths</span></span></a>
+<a class="fs-sign t-ink" href="/tools/"><span class="fs-sign-mark" aria-hidden="true">−</span><span class="fs-sign-copy"><strong>Take away the guesswork.</strong><span>Free calculators for the decisions where the numbers matter.</span><span class="fs-sign-go">Open the tools</span></span></a>
+<a class="fs-sign t-violet" href="/learn/"><span class="fs-sign-mark" aria-hidden="true">=</span><span class="fs-sign-copy"><strong>What it all comes to.</strong><span>Free articles explaining the maths behind real decisions.</span><span class="fs-sign-go">Read the articles</span></span></a>
 </div>
 
-<!-- ═══════════════════════════════════ GAMES ═══════════════════════════════════ -->
-<div id="sec-games" class="section active">
-<div class="section-header">
-<h2>GAMES</h2>
-<p>Skill-based. No luck. No guessing. Pure mathematical thinking.</p>
+<section id="games" aria-labelledby="games-h">
+<div class="fs-head t-lime" data-sign="+">
+<h2 id="games-h">Games</h2>
+<p>Skill, not luck: arithmetic, logic and strategy. All free.</p>
 </div>
-
-<div class="game-grid">
-<a href="games/countdown-numbers/" class="game-card cat-puzzle">
-<div class="gc-title">Countdown Numbers</div>
-<div class="gc-desc">Six cards. One target. Make it using +, −, ×, ÷. Same cards for everyone — pure arithmetic skill.</div>
-<div class="gc-tags"><span class="gc-tag free">Free</span><span class="gc-tag competitive">Competitive</span><span class="gc-tag">Arithmetic</span></div>
-</a>
-
-
-
-<a href="games/sudoku-duel/" class="game-card cat-strategy">
-<div class="gc-title">Sudoku Duel</div>
-<div class="gc-desc">Head-to-head Sudoku. Same puzzle, race to finish. Speed + logic.</div>
-<div class="gc-tags"><span class="gc-tag free">Free</span><span class="gc-tag competitive">VS</span><span class="gc-tag">Logic</span></div>
-</a>
-
-
-
-
-
-<a href="games/towers-of-hanoi/" class="game-card cat-logic">
-<div class="gc-title">Towers of Hanoi</div>
-<div class="gc-desc">The classic recursion puzzle. Move the stack. Minimum moves = 2ⁿ − 1.</div>
-<div class="gc-tags"><span class="gc-tag free">Free</span><span class="gc-tag">Logic</span></div>
-</a>
-
-<a href="games/cryptarithmetic-club/" class="game-card cat-puzzle">
-<div class="gc-title">Cryptarithmetic Club</div>
-<div class="gc-desc">SEND + MORE = MONEY. Replace letters with digits. Pure deduction.</div>
-<div class="gc-tags"><span class="gc-tag free">Free</span><span class="gc-tag">Deduction</span></div>
-</a>
-
-<a href="games/memory-matrix/" class="game-card cat-logic">
-<div class="gc-title">Memory Matrix</div>
-<div class="gc-desc">Remember the grid pattern. Reproduce it. Scales until your brain melts.</div>
-<div class="gc-tags"><span class="gc-tag free">Free</span><span class="gc-tag">Memory</span></div>
-</a>
-
-<a href="games/dont-press-it/" class="game-card cat-strategy">
-<div class="gc-title">Don't Press It</div>
-<div class="gc-desc">The button multiplies your score. But press too many times and you lose everything. When do you stop?</div>
-<div class="gc-tags"><span class="gc-tag free">Free</span><span class="gc-tag">Risk</span><span class="gc-tag">Expected Value</span></div>
-</a>
-
-<a href="games/rps-vs-machine/" class="game-card cat-strategy">
-<div class="gc-title">RPS vs Machine</div>
-<div class="gc-desc">Rock Paper Scissors against a pattern-learning AI. Can you be random enough to beat it?</div>
-<div class="gc-tags"><span class="gc-tag free">Free</span><span class="gc-tag">Game Theory</span></div>
-</a>
+<div class="fs-tiles">
+<a class="fs-tile" href="/games/countdown-numbers/"><span class="fs-tile-meta">Competitive, Arithmetic</span><span class="fs-tile-title">Countdown Numbers</span><span class="fs-tile-desc">Six cards. One target. Make it using +, −, ×, ÷. Same cards for everyone — pure arithmetic skill.</span><span class="fs-tile-foot">Play, free</span></a>
+<a class="fs-tile" href="/games/sudoku-duel/"><span class="fs-tile-meta">VS, Logic</span><span class="fs-tile-title">Sudoku Duel</span><span class="fs-tile-desc">Head-to-head Sudoku. Same puzzle, race to finish. Speed + logic.</span><span class="fs-tile-foot">Play, free</span></a>
+<a class="fs-tile" href="/games/towers-of-hanoi/"><span class="fs-tile-meta">Logic</span><span class="fs-tile-title">Towers of Hanoi</span><span class="fs-tile-desc">The classic recursion puzzle. Move the stack. Minimum moves = 2ⁿ − 1.</span><span class="fs-tile-foot">Play, free</span></a>
+<a class="fs-tile" href="/games/cryptarithmetic-club/"><span class="fs-tile-meta">Deduction</span><span class="fs-tile-title">Cryptarithmetic Club</span><span class="fs-tile-desc">SEND + MORE = MONEY. Replace letters with digits. Pure deduction.</span><span class="fs-tile-foot">Play, free</span></a>
+<a class="fs-tile" href="/games/memory-matrix/"><span class="fs-tile-meta">Memory</span><span class="fs-tile-title">Memory Matrix</span><span class="fs-tile-desc">Remember the grid pattern. Reproduce it. Scales until your brain melts.</span><span class="fs-tile-foot">Play, free</span></a>
+<a class="fs-tile" href="/games/dont-press-it/"><span class="fs-tile-meta">Risk, Expected Value</span><span class="fs-tile-title">Don't Press It</span><span class="fs-tile-desc">The button multiplies your score. But press too many times and you lose everything. When do you stop?</span><span class="fs-tile-foot">Play, free</span></a>
+<a class="fs-tile" href="/games/rps-vs-machine/"><span class="fs-tile-meta">Game Theory</span><span class="fs-tile-title">RPS vs Machine</span><span class="fs-tile-desc">Rock Paper Scissors against a pattern-learning AI. Can you be random enough to beat it?</span><span class="fs-tile-foot">Play, free</span></a>
 </div>
-</div>
+</section>
 
-<!-- ═══════════════════════════════════ ACADEMY ═══════════════════════════════════ -->
-<div id="sec-academy" class="section">
-<div class="section-header">
-<h2>MATHS ALWAYS WINS — ACADEMY</h2>
-<p>Understand the mathematics before you play. Not gambling — education.</p>
-<a href="/academy/" style="display:inline-block;margin-top:.75rem;font-family:'Outfit',sans-serif;font-weight:600;font-size:.8rem;color:var(--gold);text-decoration:none;border:1px solid var(--gold);padding:.4rem 1.2rem;border-radius:4px;">View Full Academy & Premium →</a>
+<section id="academy" aria-labelledby="academy-h">
+<div class="fs-head t-orange" data-sign="×">
+<h2 id="academy-h">The Academy</h2>
+<p>Understand the mathematics before you play. Education, not gambling.</p>
+<p>The first module of every course is free.</p>
+<p class="fs-start"><a class="fs-btn" href="/academy/">Open the Academy</a></p>
 </div>
-
-<div class="academy-grid" id="academy-grid">
+<div class="fs-tiles" id="academy-grid">
 <!-- COURSE-CARDS:START generated from assets/pricing.js by scripts/build-course-cards.js; do not edit by hand -->
-<a href="/academy/blackjack/" class="academy-card">
-<div class="ac-accent" style="background:var(--gold)"></div>
-<div class="ac-eyebrow" style="color:var(--gold)">11 Modules · 3 Tiers</div>
-<div class="ac-title">BLACKJACK ACADEMY</div>
-<div class="ac-desc">Basic strategy, splitting, insurance maths, card counting theory, 10,000-hand simulations, session replay with EV analysis. Every decision has a mathematically correct answer — learn them all.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num">78+</div><div class="as-label">Scenarios</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--gold)">−0.5%</div><div class="as-label">Optimal edge</div></div>
-<div class="ac-stat"><div class="as-num">5</div><div class="as-label">Interactive tools</div></div>
-</div>
-<div class="ac-price" data-price="blackjack">From £6.99</div>
+<a href="/academy/blackjack/" class="fs-tile">
+<div class="fs-tile-meta">11 Modules · 3 Tiers</div>
+<div class="fs-tile-title">Blackjack Academy</div>
+<div class="fs-tile-desc">Basic strategy, splitting, insurance maths, card counting theory, 10,000-hand simulations, session replay with EV analysis. Every decision has a mathematically correct answer — learn them all.</div>
+<div class="fs-tile-foot" data-price="blackjack">From £6.99</div>
 </a>
-<a href="/academy/poker/" class="academy-card">
-<div class="ac-accent" style="background:var(--green)"></div>
-<div class="ac-eyebrow" style="color:var(--green)">21 Modules · 4 Tiers</div>
-<div class="ac-title">POKER SCHOOL</div>
-<div class="ac-desc">Pot odds, equity vs range, GTO, ICM, Nash push/fold, bankroll and Kelly. 21 modules. The house doesn't play against you: it takes a fee, and your edge comes from your opponents' mistakes.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num">21</div><div class="as-label">Modules</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Module 1</div></div>
-<div class="ac-stat"><div class="as-num">4</div><div class="as-label">Tiers</div></div>
-</div>
-<div class="ac-price" data-price="poker">From £6.99</div>
+<a href="/academy/poker/" class="fs-tile">
+<div class="fs-tile-meta">21 Modules · 4 Tiers</div>
+<div class="fs-tile-title">Poker School</div>
+<div class="fs-tile-desc">Pot odds, equity vs range, GTO, ICM, Nash push/fold, bankroll and Kelly. 21 modules. The house doesn't play against you: it takes a fee, and your edge comes from your opponents' mistakes.</div>
+<div class="fs-tile-foot" data-price="poker">From £6.99</div>
 </a>
-<a href="/academy/sports-betting/" class="academy-card">
-<div class="ac-accent" style="background:var(--blue)"></div>
-<div class="ac-eyebrow" style="color:var(--blue)">16 Modules · 3 Tiers</div>
-<div class="ac-title">SPORTS BETTING MATHS</div>
-<div class="ac-desc">Implied probability, overround, value betting, Asian handicaps, Poisson models, free bets, exchange and in-play maths. Why most bettors lose — and the arithmetic behind it.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num">95%</div><div class="as-label">Of bettors lose</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--blue)">5-20%</div><div class="as-label">Bookie margin</div></div>
-<div class="ac-stat"><div class="as-num">7</div><div class="as-label">Live calculators</div></div>
-</div>
-<div class="ac-price" data-price="sports-betting">From £6.99</div>
+<a href="/academy/sports-betting/" class="fs-tile">
+<div class="fs-tile-meta">16 Modules · 3 Tiers</div>
+<div class="fs-tile-title">Sports Betting Maths</div>
+<div class="fs-tile-desc">Implied probability, overround, value betting, Asian handicaps, Poisson models, free bets, exchange and in-play maths. Why most bettors lose — and the arithmetic behind it.</div>
+<div class="fs-tile-foot" data-price="sports-betting">From £6.99</div>
 </a>
-<a href="/academy/roulette/" class="academy-card">
-<div class="ac-accent" style="background:var(--red)"></div>
-<div class="ac-eyebrow" style="color:var(--red)">5 Modules · Single Tier</div>
-<div class="ac-title">ROULETTE REALITY CHECK</div>
-<div class="ac-desc">Every system fails. We prove it with 100,000-spin simulations. Martingale, Fibonacci, D'Alembert — all demolished with pure mathematics.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:var(--red)">2.70%</div><div class="as-label">House edge</div></div>
-<div class="ac-stat"><div class="as-num">0</div><div class="as-label">Systems that work</div></div>
-<div class="ac-stat"><div class="as-num">100k</div><div class="as-label">Simulated spins</div></div>
-</div>
-<div class="ac-price" data-price="roulette">£3.99</div>
+<a href="/academy/roulette/" class="fs-tile">
+<div class="fs-tile-meta">5 Modules · Single Tier</div>
+<div class="fs-tile-title">Roulette Reality Check</div>
+<div class="fs-tile-desc">Every system fails. We prove it with 100,000-spin simulations. Martingale, Fibonacci, D'Alembert — all demolished with pure mathematics.</div>
+<div class="fs-tile-foot" data-price="roulette">£3.99</div>
 </a>
-<a href="/academy/craps/" class="academy-card">
-<div class="ac-accent" style="background:var(--gold)"></div>
-<div class="ac-eyebrow" style="color:var(--gold)">5 Modules · Single Tier</div>
-<div class="ac-title">CRAPS DECODED</div>
-<div class="ac-desc">The most intimidating game in the casino has the best AND worst bets, inches apart. The odds bet has 0% house edge — the only fair bet in any casino.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">0%</div><div class="as-label">Odds bet edge</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--red)">16.67%</div><div class="as-label">&quot;Any 7&quot; edge</div></div>
-<div class="ac-stat"><div class="as-num">36</div><div class="as-label">Dice outcomes</div></div>
-</div>
-<div class="ac-price" data-price="craps">£3.99</div>
+<a href="/academy/craps/" class="fs-tile">
+<div class="fs-tile-meta">5 Modules · Single Tier</div>
+<div class="fs-tile-title">Craps Decoded</div>
+<div class="fs-tile-desc">The most intimidating game in the casino has the best AND worst bets, inches apart. The odds bet has 0% house edge — the only fair bet in any casino.</div>
+<div class="fs-tile-foot" data-price="craps">£3.99</div>
 </a>
-<a href="/academy/slots/" class="academy-card">
-<div class="ac-accent" style="background:#e040fb"></div>
-<div class="ac-eyebrow" style="color:#e040fb">7 Modules · Single Tier</div>
-<div class="ac-title">SLOTS: THE UGLY TRUTH</div>
-<div class="ac-desc">RTP doesn't mean what you think. Near misses are programmed. Bonus features are priced in. We run 1,000 spins live and watch the maths do its thing.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:#e040fb">2-15%</div><div class="as-label">House edge</div></div>
-<div class="ac-stat"><div class="as-num">0</div><div class="as-label">Strategies</div></div>
-<div class="ac-stat"><div class="as-num">1k</div><div class="as-label">Live sim spins</div></div>
-</div>
-<div class="ac-price" data-price="slots">£1.99</div>
+<a href="/academy/slots/" class="fs-tile">
+<div class="fs-tile-meta">7 Modules · Single Tier</div>
+<div class="fs-tile-title">Slots: The Ugly Truth</div>
+<div class="fs-tile-desc">RTP doesn't mean what you think. Near misses are programmed. Bonus features are priced in. We run 1,000 spins live and watch the maths do its thing.</div>
+<div class="fs-tile-foot" data-price="slots">£1.99</div>
 </a>
-<a href="/academy/lottery/" class="academy-card">
-<div class="ac-accent" style="background:#facc15"></div>
-<div class="ac-eyebrow" style="color:#facc15">6 Modules · Single Tier</div>
-<div class="ac-title">LOTTERY MATHS</div>
-<div class="ac-desc">Two rounds, 6 from 59: the combinatorics, the value of a £2 line, why lucky numbers are nonsense, Must Be Won rolldowns, the lifetime cost, and Powerball's 30-year jackpot.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:#facc15">1 in 22.5m</div><div class="as-label">Jackpot odds per line</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--red)">−55%</div><div class="as-label">Expected return</div></div>
-<div class="ac-stat"><div class="as-num">£5,200</div><div class="as-label">50-year cost</div></div>
-</div>
-<div class="ac-price" data-price="lottery">£1.99</div>
+<a href="/academy/lottery/" class="fs-tile">
+<div class="fs-tile-meta">6 Modules · Single Tier</div>
+<div class="fs-tile-title">Lottery Maths</div>
+<div class="fs-tile-desc">Two rounds, 6 from 59: the combinatorics, the value of a £2 line, why lucky numbers are nonsense, Must Be Won rolldowns, the lifetime cost, and Powerball's 30-year jackpot.</div>
+<div class="fs-tile-foot" data-price="lottery">£1.99</div>
 </a>
-<a href="/academy/baccarat/" class="academy-card">
-<div class="ac-accent" style="background:#b8860b"></div>
-<div class="ac-eyebrow" style="color:#b8860b">4 Modules · Single Tier</div>
-<div class="ac-title">BACCARAT BREAKDOWN</div>
-<div class="ac-desc">The game with no decisions to make — and the casino still wins. Player, Banker, Tie: the full probability breakdown. Why the scorecard is a trap.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:#b8860b">1.06%</div><div class="as-label">Banker edge</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--red)">14.36%</div><div class="as-label">Tie edge</div></div>
-<div class="ac-stat"><div class="as-num">0</div><div class="as-label">Decisions</div></div>
-</div>
-<div class="ac-price" data-price="baccarat">£1.99</div>
+<a href="/academy/baccarat/" class="fs-tile">
+<div class="fs-tile-meta">4 Modules · Single Tier</div>
+<div class="fs-tile-title">Baccarat Breakdown</div>
+<div class="fs-tile-desc">The game with no decisions to make — and the casino still wins. Player, Banker, Tie: the full probability breakdown. Why the scorecard is a trap.</div>
+<div class="fs-tile-foot" data-price="baccarat">£1.99</div>
 </a>
-<a href="/academy/trading/" class="academy-card">
-<div class="ac-accent" style="background:#10b981"></div>
-<div class="ac-eyebrow" style="color:#10b981">6 Modules · 2 Tiers</div>
-<div class="ac-title">TRADING MATHS</div>
-<div class="ac-desc">Why most traders lose, risk/reward ratios, position sizing, Kelly criterion, survivorship bias, and the variance that kills accounts. The maths behind the charts.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:var(--red)">80%</div><div class="as-label">Of traders lose</div></div>
-<div class="ac-stat"><div class="as-num" style="color:#10b981">1-2%</div><div class="as-label">Risk per trade</div></div>
-<div class="ac-stat"><div class="as-num">6</div><div class="as-label">Core concepts</div></div>
-</div>
-<div class="ac-price" data-price="trading">From £6.99</div>
+<a href="/academy/trading/" class="fs-tile">
+<div class="fs-tile-meta">6 Modules · 2 Tiers</div>
+<div class="fs-tile-title">Trading Maths</div>
+<div class="fs-tile-desc">Why most traders lose, risk/reward ratios, position sizing, Kelly criterion, survivorship bias, and the variance that kills accounts. The maths behind the charts.</div>
+<div class="fs-tile-foot" data-price="trading">From £6.99</div>
 </a>
-<a href="/academy/crypto-trading/" class="academy-card">
-<div class="ac-accent" style="background:#f97316"></div>
-<div class="ac-eyebrow" style="color:#f97316">10 Modules · 3 Tiers</div>
-<div class="ac-title">CRYPTO TRADING MATHS</div>
-<div class="ac-desc">Volatility, leverage, AMMs, impermanent loss, funding rates, MEV, and risk management — the mathematics behind every crypto trade.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num">129</div><div class="as-label">Scenarios</div></div>
-<div class="ac-stat"><div class="as-num">10</div><div class="as-label">Interactive tools</div></div>
-<div class="ac-stat"><div class="as-num" style="color:#f97316">$2T+</div><div class="as-label">Market</div></div>
-</div>
-<div class="ac-price" data-price="crypto-trading">From £9.99</div>
+<a href="/academy/crypto-trading/" class="fs-tile">
+<div class="fs-tile-meta">10 Modules · 3 Tiers</div>
+<div class="fs-tile-title">Crypto Trading Maths</div>
+<div class="fs-tile-desc">Volatility, leverage, AMMs, impermanent loss, funding rates, MEV, and risk management — the mathematics behind every crypto trade.</div>
+<div class="fs-tile-foot" data-price="crypto-trading">From £9.99</div>
 </a>
-<a href="/academy/options/" class="academy-card">
-<div class="ac-accent" style="background:#06b6d4"></div>
-<div class="ac-eyebrow" style="color:#06b6d4">10 Modules · 3 Tiers</div>
-<div class="ac-title">OPTIONS MATHS</div>
-<div class="ac-desc">Black-Scholes, the Greeks, implied volatility, and multi-leg strategies — explained from first principles.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num">120</div><div class="as-label">Scenarios</div></div>
-<div class="ac-stat"><div class="as-num">10</div><div class="as-label">Interactive tools</div></div>
-<div class="ac-stat"><div class="as-num" style="color:#06b6d4">Free</div><div class="as-label">Module 1</div></div>
-</div>
-<div class="ac-price" data-price="options">From £9.99</div>
+<a href="/academy/options/" class="fs-tile">
+<div class="fs-tile-meta">10 Modules · 3 Tiers</div>
+<div class="fs-tile-title">Options Maths</div>
+<div class="fs-tile-desc">Black-Scholes, the Greeks, implied volatility, and multi-leg strategies — explained from first principles.</div>
+<div class="fs-tile-foot" data-price="options">From £9.99</div>
 </a>
 <!-- COURSE-CARDS:END -->
 </div>
+</section>
 
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
 </div>
-
-<!-- ═══════════════════════════════════ EVERYDAY ═══════════════════════════════════ -->
-<div id="sec-everyday" class="section">
-<div class="section-header">
-<h2>THE NUMBERS THEY SHOULD HAVE TAUGHT YOU — EVERYDAY MATHS</h2>
-<p>Free mathematical education for real life. No paywall. No sign-up. Just the calculations.</p>
-</div>
-
-<div class="academy-grid">
-<a href="everyday/tax/" class="academy-card ac-tx">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">5 Modules · Free</div>
-<div class="ac-title">UK TAX MATHS</div>
-<div class="ac-desc">How income tax actually works. Marginal vs effective rates, why earning £50,271 doesn't mean 40% on everything, the hidden 60% trap between £100k–£125k, and Scotland's different bands. Live calculators included.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:#0ea5e9">60%</div><div class="as-label">Hidden trap rate</div></div>
-<div class="ac-stat"><div class="as-num">5</div><div class="as-label">Live calculators</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Always</div></div>
-</div>
-</a>
-
-<a href="everyday/compound-interest/" class="academy-card ac-tx">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">4 Modules · Free</div>
-<div class="ac-title">COMPOUND INTEREST & DEBT</div>
-<div class="ac-desc">Why minimum payments on a £3,000 card cost over £7,800. How compound interest builds savings and destroys debt — same maths, opposite outcomes. The Rule of 72, APR decoded, and live calculators.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:#0ea5e9">£7,800+</div><div class="as-label">Cost of £3k on minimums</div></div>
-<div class="ac-stat"><div class="as-num">4</div><div class="as-label">Live calculators</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Always</div></div>
-</div>
-</a>
-
-<a href="everyday/mortgages/" class="academy-card ac-tx">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">5 Modules · Free</div>
-<div class="ac-title">MORTGAGE MATHS</div>
-<div class="ac-desc">67% of your first payment is interest. Amortisation explained, overpayment savings, fixed vs variable, and the real cost of term length. Full calculator with year-by-year breakdown.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:#0ea5e9">£133k</div><div class="as-label">Interest on £200k/25yr</div></div>
-<div class="ac-stat"><div class="as-num">5</div><div class="as-label">Modules</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Always</div></div>
-</div>
-</a>
-
-<a href="everyday/pensions/" class="academy-card ac-tx">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">4 Modules · Free</div>
-<div class="ac-title">PENSION MATHS</div>
-<div class="ac-desc">Tax relief up to 62% effective. Why starting at 25 vs 35 nearly doubles your pot. The 25% tax-free lump sum, annuity vs drawdown, and the Open Market Option. With pension growth calculator.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:#0ea5e9">62%</div><div class="as-label">Max effective relief</div></div>
-<div class="ac-stat"><div class="as-num">4</div><div class="as-label">Modules</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Always</div></div>
-</div>
-</a>
-
-<a href="everyday/inflation/" class="academy-card ac-tx">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">3 Modules · Free</div>
-<div class="ac-title">INFLATION & REAL RETURNS</div>
-<div class="ac-desc">Your 4% savings account at 3.5% inflation grows at 0.5% in real terms. Purchasing power erosion, nominal vs real returns, and shrinkflation maths. With interactive calculators.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:#0ea5e9">0.5%</div><div class="as-label">Real return at 4% − 3.5%</div></div>
-<div class="ac-stat"><div class="as-num">3</div><div class="as-label">Modules</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Always</div></div>
-</div>
-</a>
-
-<a href="everyday/probability/" class="academy-card ac-tx">
-<div class="ac-accent"></div>
-<div class="ac-eyebrow">4 Modules · Free</div>
-<div class="ac-title">EVERYDAY PROBABILITY</div>
-<div class="ac-desc">A 99% accurate test doesn't mean 99% chance you're ill. Conditional probability, Bayes' theorem, the Monty Hall problem, and the birthday paradox. With interactive Monty Hall game.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:#0ea5e9">~9%</div><div class="as-label">Actual chance with 99% test</div></div>
-<div class="ac-stat"><div class="as-num">4</div><div class="as-label">Modules</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Always</div></div>
-</div>
-</a>
-</div>
-<p style="text-align:center;margin-top:1.2rem"><a href="/everyday/" style="color:#0ea5e9;font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;text-decoration:none;letter-spacing:.02em">See all Everyday Maths courses →</a></p>
-</div>
-
-<!-- ═══════════════════════════════════ TOOLS ═══════════════════════════════════ -->
-<div id="sec-tools" class="section">
-<div class="section-header">
-<h2>FREE CALCULATORS — MATHSWINS TOOLS</h2>
-<p>The maths behind the courses, available as free calculators. No sign-up. No paywall.</p>
-<a href="/tools/" style="display:inline-block;margin-top:.75rem;font-family:'Outfit',sans-serif;font-weight:600;font-size:.8rem;color:var(--gold);text-decoration:none;border:1px solid var(--gold);padding:.4rem 1.2rem;border-radius:4px;">View All Tools →</a>
-</div>
-
-<div class="academy-grid">
-<a href="tools/poker-odds/" class="academy-card" style="cursor:pointer">
-<div class="ac-accent" style="background:var(--blue)"></div>
-<div class="ac-eyebrow" style="color:var(--blue)">Betting · Free</div>
-<div class="ac-title">POKER ODDS CALCULATOR</div>
-<div class="ac-desc">Enter your hand and the board. 10,000 Monte Carlo simulations give you exact equity, pot odds, and break-even call percentage.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:var(--blue)">10,000</div><div class="as-label">Simulations</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Always</div></div>
-</div>
-</a>
-
-<a href="tools/free-bet-calculator/" class="academy-card" style="cursor:pointer">
-<div class="ac-accent" style="background:var(--green)"></div>
-<div class="ac-eyebrow" style="color:var(--green)">Betting · Free</div>
-<div class="ac-title">FREE BET CALCULATOR</div>
-<div class="ac-desc">Calculate the true value of any free bet. SNR/SR valuations, qualifying bet costs, exchange lay-off strategy for guaranteed profit.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">3</div><div class="as-label">Calculators</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Always</div></div>
-</div>
-</a>
-
-<a href="tools/mortgage-overpayment/" class="academy-card" style="cursor:pointer">
-<div class="ac-accent" style="background:#0ea5e9"></div>
-<div class="ac-eyebrow" style="color:#0ea5e9">Finance · Free</div>
-<div class="ac-title">MORTGAGE OVERPAYMENT CALCULATOR</div>
-<div class="ac-desc">See how overpayments reduce your term and total interest. Side-by-side comparison with year-by-year breakdown.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:#0ea5e9">£</div><div class="as-label">Savings shown</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Always</div></div>
-</div>
-</a>
-
-<a href="tools/salary-sacrifice/" class="academy-card" style="cursor:pointer">
-<div class="ac-accent" style="background:#0ea5e9"></div>
-<div class="ac-eyebrow" style="color:#0ea5e9">Finance · Free</div>
-<div class="ac-title">SALARY SACRIFICE CALCULATOR</div>
-<div class="ac-desc">See your tax and NI saving from salary sacrifice. Includes the £100k personal allowance trap and student loan impact.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:#0ea5e9">2025/26</div><div class="as-label">Tax year</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Always</div></div>
-</div>
-</a>
-
-<a href="tools/compound-interest/" class="academy-card" style="cursor:pointer">
-<div class="ac-accent" style="background:#0ea5e9"></div>
-<div class="ac-eyebrow" style="color:#0ea5e9">Finance · Free</div>
-<div class="ac-title">COMPOUND INTEREST CALCULATOR</div>
-<div class="ac-desc">See how compound interest grows savings or destroys debt. Monthly contributions, tax rates, and the Rule of 72.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:#0ea5e9">72</div><div class="as-label">Rule of</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Always</div></div>
-</div>
-</a>
-
-<a href="tools/" class="academy-card" style="cursor:pointer">
-<div class="ac-accent" style="background:var(--gold)"></div>
-<div class="ac-eyebrow" style="color:var(--gold)">+ 4 More Tools</div>
-<div class="ac-title">VIEW ALL 9 TOOLS</div>
-<div class="ac-desc">Accumulator Calculator, Student Loan, Impermanent Loss, Crypto Liquidation — all free, all live.</div>
-<div class="ac-stats">
-<div class="ac-stat"><div class="as-num" style="color:var(--gold)">9</div><div class="as-label">Total tools</div></div>
-<div class="ac-stat"><div class="as-num" style="color:var(--green)">Free</div><div class="as-label">Always</div></div>
-</div>
-</a>
-</div>
-</div>
-
-<!-- ═══════════════════════════════════ LEARN ═══════════════════════════════════ -->
-<div id="sec-learn" class="section">
-<div class="section-header">
-<h2>LEARN</h2>
-<p>Free articles explaining the maths behind real decisions</p>
-</div>
-<div class="card-grid" style="max-width:700px;margin:0 auto">
-<a href="/learn/how-to-calculate-poker-odds/" class="ac-card" style="text-decoration:none">
-<div class="ac-eyebrow" style="color:var(--gold)">Poker</div>
-<div class="ac-title">How to Calculate Poker Odds</div>
-<div class="ac-desc">Outs, pot odds, implied odds, and the maths behind every call and fold.</div>
-</a>
-<a href="/learn/salary-sacrifice-explained/" class="ac-card" style="text-decoration:none">
-<div class="ac-eyebrow" style="color:#0ea5e9">Finance</div>
-<div class="ac-title">Salary Sacrifice Explained</div>
-<div class="ac-desc">How salary sacrifice works, when it saves you money, and the pension maths behind it.</div>
-</a>
-<a href="/learn/overround-explained/" class="ac-card" style="text-decoration:none">
-<div class="ac-eyebrow" style="color:var(--gold)">Betting</div>
-<div class="ac-title">Overround Explained</div>
-<div class="ac-desc">What the overround is, how bookmakers build their margin, and what it means for your bets.</div>
-</a>
-</div>
-<p style="text-align:center;margin-top:1.2rem"><a href="/learn/" style="color:var(--gold);font-family:'Outfit',sans-serif;font-weight:600;font-size:.85rem;text-decoration:none;letter-spacing:.02em">View all articles →</a></p>
-</div>
-
-<!-- ═══════════════════════════════════ ABOUT ═══════════════════════════════════ -->
-<div id="sec-about" class="section">
-<div class="section-header">
-<h2>ABOUT</h2>
-</div>
-<div class="about-content">
-<p><strong>MathsWins</strong> is built on a simple premise: in every game of skill, chance, or strategy, the person who understands the mathematics has the advantage.</p>
-<p>Our free games test mental arithmetic, pattern recognition, logic, and strategic thinking. No luck required — just your brain.</p>
-<p>Our <strong>Maths Always Wins</strong> academy teaches the probability, expected value, and decision theory behind casino games and sports betting. Not to help you gamble — to help you <strong>understand the numbers before you do</strong>.</p>
-<p>We also build <strong>free maths games for UK schools</strong> at <a href="https://maffsgames.co.uk/schools/" target="_blank">maffsgames.co.uk</a> — curriculum-aligned, no sign-up, no data collected, used in classrooms across the country.</p>
-<p style="font-size:.8rem;margin-top:1.5rem"><strong>Contact:</strong> <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p>
-</div>
-</div>
-
-<!-- ═══════════════════════════════════ FOOTER ═══════════════════════════════════ -->
-<div class="footer">
-<p>
-MathsWins<br>
-<a href="/privacy/">Privacy: we collect only what we need</a> · <a href="mailto:contact@mathswins.co.uk">Contact</a> · <a href="/restore/">Restore Access</a>
-</p>
-</div>
-
-</div>
-
-<script>
-// Hero counts: games = cards rendered in the Games section; courses = entries in the course table (/assets/pricing.js).
-document.getElementById('hs-games').textContent=document.querySelectorAll('#sec-games .game-card').length;
-document.getElementById('hs-courses').textContent=window.MW_PRICES?MW_PRICES.courseCount:'';
-function showSection(id){
-  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-  document.getElementById('sec-'+id).classList.add('active');
-  document.querySelectorAll('.nav-pill').forEach(p=>p.classList.remove('active'));
-  event.target.classList.add('active');
-}
-</script>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

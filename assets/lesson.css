@@ -1,6 +1,5 @@
-/* MathsWins lesson styles: one set of building blocks for every lesson, so each course
- * looks and teaches the same way. Dark, but low glare: no pure black, no pure white,
- * one colour per kind of box, monospace only for maths.
+/* MathsWins lesson styles, Four Signs design: one set of building blocks for every lesson, so each
+ * course looks and teaches the same way. A cream reading surface; colour only where it means something.
  *
  * Blocks (all inside <main class="lesson">):
  *   .problem    the opening problem          .term       a new word, defined before use
@@ -14,155 +13,124 @@
  *   .practice   the practice set             .pq         one practice question
  *   .tool       the calculator a lesson may end with (/assets/lesson-tools.js)
  *
- * A lesson page defines no colours of its own: every colour is a variable here
- * or in cards.css. The page is built by scripts/build-lessons.js; the teaching
- * standard is .claude/rules/lesson-standard.md.
+ * What the colours mean: lime = the point to keep (the one-sentence version, recaps, a right answer);
+ * orange = a warning (traps, why it matters, a wrong answer); violet = your move (terms to learn,
+ * questions, buttons). A maths box is a receipt: white paper, mono type, torn edges. --zig is the
+ * colour behind a receipt, so its torn edge matches the box it sits in.
+ *
+ * A lesson page defines no colours of its own: every colour is a variable in /assets/four-signs.css
+ * or in cards.css. How a maths box breaks its lines is /assets/maths-box.css and nowhere else. The page
+ * is built by scripts/build-lessons.js; the teaching standard is .claude/rules/lesson-standard.md.
  */
-.lesson-page{
-  --bg:#151920; --surface:#1c212a; --surface2:#232a35; --border:#303846;
-  --text:#d9dee5; --muted:#9aa4b1; --head:#eef1f5;
-  --accent:#4fbf98;                       /* the course colour: Poker */
-  --c-term:#7fa6d9; --c-rule:#a0a9b6; --c-one:#d9a54a; --c-why:#d9a54a;
-  --c-ex:#6fbf8e; --c-think:#ab96d8; --c-turn:#5fb4b4; --c-trap:#d98585; --c-met:#7fb0c9; --c-wonder:#b7c75e;
-  --on-accent:#10161d;                    /* text on an accent-coloured button */
-  background:var(--bg); color:var(--text);
-}
-.lesson-page body, body.lesson-page{margin:0;background:var(--bg);color:var(--text)}
-.lesson{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem;
-  font-family:'Inter',system-ui,sans-serif;font-size:1.0625rem;line-height:1.7}
-.lesson p{margin:.75rem 0}
-.lesson strong{color:var(--head);font-weight:600}
-.lesson h1{font-family:'Outfit',sans-serif;font-weight:600;font-size:2rem;line-height:1.2;color:var(--head);margin:.5rem 0 .25rem}
-.lesson a{color:var(--accent)}
-.lesson .kicker a{color:inherit;text-decoration:none}
-.lesson .kicker{font-family:'Outfit',sans-serif;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:1rem}
-.lesson .sub{color:var(--muted);margin:.25rem 0 1.5rem}
-.lesson h2{font-family:'Outfit',sans-serif;font-weight:600;font-size:1.45rem;color:var(--head);margin:3rem 0 .5rem;
-  padding-top:1.25rem;border-top:1px solid var(--border)}
-.lesson h2 .num{display:inline-block;min-width:1.8rem;height:1.8rem;line-height:1.8rem;text-align:center;border-radius:50%;
-  background:var(--surface2);color:var(--accent);font-size:1rem;margin-right:.6rem;vertical-align:.1rem}
-.lesson h3{font-family:'Outfit',sans-serif;font-weight:600;font-size:1.12rem;color:var(--head);margin:1.75rem 0 .4rem}
-.lesson ul,.lesson ol{padding-left:1.3rem}
-.lesson li{margin:.3rem 0}
-
-/* Every box shares one shape; the left edge colour says what kind of box it is. */
-.lesson .box{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--c-rule);
-  border-radius:8px;padding:.85rem 1.1rem;margin:1.1rem 0}
+.lesson-page{--c-wonder:#3d1fc0}   /* "You might be wondering" has its own colour */
+body.lesson-page{background:var(--fs-cream);color:var(--fs-ink);font:1.125rem/1.65 var(--fs-body)}
+.lesson{max-width:46rem;margin:0 auto;padding:clamp(24px,4vw,56px) clamp(16px,4vw,28px) 4rem}
+.lesson p{margin:.8rem 0}
+.lesson h1,.lesson h2,.lesson h3{overflow-wrap:anywhere;font-family:var(--fs-display);font-weight:800;letter-spacing:-.03em;line-height:1.06;margin:0}
+.lesson .kicker{font-weight:700;font-size:1rem}
+.lesson h1{font-size:clamp(2.2rem,7vw,4.6rem);letter-spacing:-.04em;margin:.6rem 0 .5rem}
+.lesson .sub{font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.4;font-weight:600;margin:0 0 1.6rem;padding-bottom:1.6rem;border-bottom:3px solid var(--fs-ink)}
+.lesson h2{font-size:clamp(1.45rem,3.2vw,2.1rem);margin:3.6rem 0 1rem;padding-top:1.4rem;border-top:3px solid var(--fs-ink);display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.lesson h2 .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;background:var(--fs-ink);color:var(--fs-lime);font-size:1.25rem}
+.lesson h3{font-size:1.15rem;letter-spacing:-.01em;margin:2rem 0 .6rem}
+.lesson ul,.lesson ol{padding-left:1.3rem}.lesson li{margin:.35rem 0}
+.lesson .outcomes li::marker{color:var(--fs-violet)}
+/* boxes */
+.lesson .box{--zig:var(--fs-cream);border:2px solid var(--fs-ink);padding:1rem 1.15rem;margin:1.3rem 0}
 .lesson .box > :first-child{margin-top:0}.lesson .box > :last-child{margin-bottom:0}
-.lesson .tag{display:block;font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.09em;
-  text-transform:uppercase;margin-bottom:.35rem;color:var(--c-rule)}
-.lesson .problem{border-left-color:var(--accent)}         .lesson .problem .tag{color:var(--accent)}
-.lesson .term{border-left-color:var(--c-term)}            .lesson .term .tag{color:var(--c-term)}
-.lesson .term dfn{font-style:normal;font-weight:600;color:var(--head)}
-.lesson .met{border-left-color:var(--c-met)}              .lesson .met .tag{color:var(--c-met)}
-.lesson .rule{border-left-color:var(--c-rule)}
-.lesson .one{background:#1d2638;border-left-color:var(--c-one)} .lesson .one .tag{color:var(--c-one)}
-.lesson .one p{color:var(--head);font-weight:500}
-.lesson .why{background:transparent;border:none;border-left:3px solid var(--c-why);border-radius:0;padding:.2rem 0 .2rem .9rem;color:var(--muted)}
-.lesson .why .tag{display:inline;color:var(--c-why);margin-right:.5rem}
-.lesson .example{border-left-color:var(--c-ex)}           .lesson .example .tag{color:var(--c-ex)}
-.lesson .think{border-left-color:var(--c-think)}          .lesson .think .tag{color:var(--c-think)}
-.lesson .think p{font-style:italic}
-.lesson .turn{border-left-color:var(--c-turn)}            .lesson .turn .tag{color:var(--c-turn)}
-.lesson .trap{border-left-color:var(--c-trap)}            .lesson .trap .tag{color:var(--c-trap)}
-.lesson .recap{border-left-color:var(--accent)}           .lesson .recap .tag{color:var(--accent)}
-.lesson .recap ol{margin:.25rem 0}
-.lesson .wonder{border-left-color:var(--c-wonder)}        .lesson .wonder .tag{color:var(--c-wonder)}
-.lesson .wonder .q{color:var(--head);font-weight:600}
-.lesson .mistakes .wrong{color:var(--c-trap)} .lesson .mistakes .right{color:var(--c-ex)}
-.lesson .mistakes li{margin:.6rem 0}
-
-/* Maths: monospace, set apart, always followed by a plain-English line. */
-.lesson .mb{font-family:'DM Mono',monospace;font-size:.95rem;line-height:1.75;background:var(--surface2);
-  border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;margin:1rem 0 .4rem;color:var(--head);overflow-x:auto}
-.lesson .mb .hl{color:var(--c-one)}
-.lesson .pln{color:var(--muted);font-size:.98rem;margin:.2rem 0 1rem;padding-left:.9rem;border-left:2px solid var(--border)}
-
-/* Tables: wide ones scroll inside their own box, never the page */
-.lesson .tw{overflow-x:auto;margin:1rem 0}
-.lesson .tw table{margin:0}
-.lesson table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.97rem}
-.lesson th,.lesson td{border-bottom:1px solid var(--border);padding:.45rem .6rem;text-align:left}
-.lesson th{font-family:'Outfit',sans-serif;font-weight:600;color:var(--muted);font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
-.lesson td.n,.lesson th.n{text-align:right;font-family:'DM Mono',monospace}
-
-/* The poker table: who holds what */
-.lesson .felt{background:#173a2c;border:1px solid #24553f;border-radius:10px;padding:.9rem 1rem;margin:1rem 0}
+.lesson .tag{display:inline-block;font:800 .72rem/1.2 var(--fs-display);letter-spacing:0;background:var(--fs-ink);color:var(--fs-cream);padding:5px 8px;margin:0 0 .6rem}
+.lesson .box > .tag{display:table}
+.lesson .problem{--zig:var(--fs-ink);background:var(--fs-ink);color:var(--fs-paper);border-color:var(--fs-ink)}.lesson .problem .tag{background:var(--fs-lime);color:var(--fs-ink)}
+.lesson .one{--zig:var(--fs-lime);background:var(--fs-lime);font-size:1.2rem;font-weight:700;line-height:1.4}
+.lesson .term .tag,.lesson .turn .tag,.lesson .pq .tag{background:var(--fs-violet);color:#fff}
+.lesson .term dfn{font-style:normal;font-weight:700;background:linear-gradient(transparent 62%,var(--fs-lime) 0)}
+.lesson .why{border:0;border-left:8px solid var(--fs-orange);padding:.2rem 0 .2rem 1rem;font-weight:600}
+.lesson .why .tag{display:inline-block;background:var(--fs-orange);color:var(--fs-ink);margin:0 .6rem 0 0}
+.lesson .example .tag{background:var(--fs-orange);color:var(--fs-ink)}
+.lesson .think{--zig:var(--fs-violet);background:var(--fs-violet);color:#fff;border-color:var(--fs-violet)}.lesson .think .tag{background:var(--fs-lime);color:var(--fs-ink)}.lesson .think p{font-style:italic}
+.lesson .trap{border:4px solid var(--fs-orange)}.lesson .trap .tag{background:var(--fs-orange);color:var(--fs-ink)}
+.lesson .recap{--zig:var(--fs-lime);background:var(--fs-lime)}.lesson .recap ol{margin:.2rem 0}
+.lesson .wonder{border-style:dashed;border-color:var(--c-wonder)}.lesson .wonder .tag{background:var(--c-wonder);color:#fff}.lesson .wonder .q{font-weight:700}
+.lesson .met{background:var(--fs-white)}
+.lesson .rule{border-width:4px}
+.lesson .mistakes .wrong{color:var(--fs-bad);font-weight:700}.lesson .mistakes .right{color:var(--fs-good);font-weight:700}.lesson .mistakes li{margin:.7rem 0}
+.lesson .card-sheet{--zig:var(--fs-ink);background:var(--fs-ink);color:var(--fs-paper)}.lesson .card-sheet .tag{background:var(--fs-lime);color:var(--fs-ink)}
+/* the receipt */
+.lesson .mb{font:1rem/1.7 var(--fs-mono);overflow-x:auto;color:var(--fs-ink);margin:1.4rem 0 .9rem;padding:1.5rem 1.2rem 1.5rem;box-shadow:8px 10px 0 var(--fs-ink);
+  background:linear-gradient(135deg,var(--zig) 7px,transparent 0) left top/14px 14px repeat-x,linear-gradient(225deg,var(--zig) 7px,transparent 0) left top/14px 14px repeat-x,linear-gradient(45deg,var(--zig) 7px,transparent 0) left bottom/14px 14px repeat-x,linear-gradient(315deg,var(--zig) 7px,transparent 0) left bottom/14px 14px repeat-x,#fff}
+.lesson .problem .mb,.lesson .think .mb,.lesson .card-sheet .mb{box-shadow:8px 10px 0 var(--fs-lime)}
+.lesson .mb .hl{background:var(--fs-lime);font-weight:700;padding:0 .2em}
+.lesson .pln{border-left:8px solid var(--fs-violet);padding:.15rem 0 .15rem 1rem;margin:1.1rem 0 1.5rem;font-weight:600}
+/* tables */
+.lesson .tw{overflow-x:auto;margin:1.2rem 0}.lesson .tw table{margin:0}
+.lesson table{border-collapse:collapse;width:100%;margin:1.2rem 0;font-size:1rem}
+.lesson th,.lesson td{border-bottom:1px solid var(--fs-ink);padding:.5rem .6rem;text-align:left}
+.lesson th{font:800 .7rem/1.3 var(--fs-display);border-bottom:3px solid var(--fs-ink);vertical-align:bottom}
+.lesson td.n,.lesson th.n{text-align:right}.lesson td.n{font-family:var(--fs-mono)}
+/* the table felt */
+.lesson .felt{background:var(--fs-ink);color:var(--fs-paper);padding:1rem 1.1rem;margin:1.2rem 0}
+.lesson .problem .felt{background:#2b2930}
 .lesson .felt .row{display:flex;align-items:center;flex-wrap:wrap;margin:.25rem 0}
-.lesson .felt .money{display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:.5rem;font-family:'DM Mono',monospace;font-size:.92rem;color:#e6efe9}
-.lesson .felt .money span b{color:#f3d58a;font-weight:500}
-.lesson .felt .row .pc ~ .pc-label{margin-left:1rem}      /* a second label on the same row */
-
-/* Questions with answers you reveal yourself */
-.lesson details{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:.5rem .85rem;margin:.6rem 0}
-.lesson summary{cursor:pointer;color:var(--c-turn);font-weight:500}
-.lesson details[open] summary{margin-bottom:.4rem}
-
-/* Practice: questions the learner answers; lesson.js adds the form and marks it */
-.lesson .tally{font-family:'DM Mono',monospace;font-size:.95rem;color:var(--muted)}
-.lesson .pq{border-left-color:var(--c-turn)}
-.lesson .pq.right{border-left-color:var(--c-ex)}          .lesson .pq.right .pq-result{color:var(--c-ex)}
-.lesson .pq.wrong{border-left-color:var(--c-trap)}        .lesson .pq.wrong .pq-result{color:var(--c-trap)}
-.lesson .pq-form,.lesson .pq-options{display:flex;flex-wrap:wrap;gap:.5rem}
-.lesson .pq-form{margin:.6rem 0}
-.lesson .pq-options{flex:1 1 100%}
-.lesson .pq-input,.lesson .pq-option,.lesson .pq-check{font-size:1rem;line-height:1.4;padding:.5rem .9rem;border-radius:6px;border:1px solid var(--border);max-width:100%}
-.lesson .pq-input{flex:1 1 8rem;min-width:0;max-width:14rem;font-family:'DM Mono',monospace;background:var(--surface2);color:var(--head)}
-.lesson .pq-option,.lesson .pq-check{font-family:'Outfit',sans-serif;font-weight:600;cursor:pointer}
-.lesson .pq-option{background:var(--surface2);color:var(--head);text-align:left}
-.lesson .pq-option[aria-pressed="true"]{border-color:var(--c-turn);color:var(--c-turn)}
-.lesson .pq-check{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.lesson .pq-input:focus-visible,.lesson .pq-option:focus-visible,.lesson .pq-check:focus-visible{outline:2px solid var(--c-turn);outline-offset:2px}
-.lesson .pq-result{font-weight:600}
-.lesson .pq-result:empty{display:none}
-
-/* Tool: a calculator at the end of a lesson; lesson-tools.js fills .tool-ui */
-.lesson .tool{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:.25rem 1.1rem 1rem;margin:2.5rem 0}
-.lesson .tool h2{border-top:none;margin-top:.75rem;padding-top:0}
-.lesson .tool-form{display:flex;flex-direction:column;gap:.75rem;margin:1rem 0}
-.lesson .tool-field label{display:block;font-family:'Outfit',sans-serif;font-weight:600;color:var(--head)}
-.lesson .tool-help{font-size:.9rem;color:var(--muted);margin:.15rem 0 .35rem}
-.lesson .tool-input{width:100%;box-sizing:border-box;font-family:'DM Mono',monospace;font-size:1rem;padding:.5rem .75rem;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--head)}
+.lesson .felt .row .pc ~ .pc-label{margin-left:1rem}
+.lesson .felt .pc-label{font-weight:600;font-size:.95rem}
+.lesson .felt .money{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.7rem;font:800 .85rem/1.2 var(--fs-display)}
+.lesson .felt .money span{background:var(--fs-paper);color:var(--fs-ink);padding:8px 10px}.lesson .felt .money span b{font-weight:800}
+.lesson-page .pc{font-family:var(--fs-body);font-weight:700;border-radius:3px}.lesson-page .pc-lg{box-shadow:none;border-radius:6px}
+/* answers */
+.lesson details{border:2px solid var(--fs-ink);padding:.6rem .9rem;margin:.8rem 0;background:transparent}
+.lesson .problem details,.lesson .think details{border-color:currentColor}
+.lesson summary{cursor:pointer;font:800 .85rem/1.4 var(--fs-display);padding:4px 0}
+.lesson details[open] summary{margin-bottom:.5rem}
+/* roadmap: number tiles */
+.lesson .roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:2px;background:var(--fs-ink);border:2px solid var(--fs-ink);margin:1rem 0}
+.lesson .roadmap div{background:var(--fs-white);padding:.8rem .9rem;font-weight:600;font-size:1rem;line-height:1.3}
+.lesson .roadmap b{display:block;font:800 1.9rem/1 var(--fs-display);margin-bottom:.4rem}
+/* practice */
+.lesson .tally{display:inline-block;font:700 1rem/1.3 var(--fs-mono);background:var(--fs-ink);color:var(--fs-lime);padding:8px 12px}
+.lesson .pq.right{--zig:var(--fs-lime);background:var(--fs-lime)}
+.lesson .pq.wrong{border:4px solid var(--fs-orange)}
+.lesson .pq-q{font-weight:600}
+.lesson .pq-form,.lesson .pq-options{display:flex;flex-wrap:wrap;gap:.6rem}.lesson .pq-form{margin:.8rem 0}.lesson .pq-options{flex:1 1 100%}
+.lesson .pq-input,.lesson .pq-option,.lesson .pq-check,.lesson .tool-input,.lesson .tool-mode,.lesson .tool-go{font-size:1rem;line-height:1.3;padding:.75rem 1rem;border:2px solid var(--fs-ink);border-radius:0;max-width:100%;min-height:48px}
+.lesson .pq-input,.lesson .tool-input{font:700 1rem/1.3 var(--fs-mono);background:#fff;color:var(--fs-ink)}
+.lesson .pq-input{flex:1 1 8rem;min-width:0;max-width:14rem}
+.lesson .pq-option,.lesson .pq-check,.lesson .tool-mode,.lesson .tool-go{font:800 .85rem/1.3 var(--fs-display);cursor:pointer}
+.lesson .pq-option,.lesson .tool-mode{background:var(--fs-white);color:var(--fs-ink);text-align:left}
+.lesson .pq-option[aria-pressed="true"],.lesson .tool-mode[aria-pressed="true"]{background:var(--fs-ink);color:var(--fs-lime)}
+.lesson .pq-check,.lesson .tool-go{background:var(--fs-violet);border-color:var(--fs-violet);color:#fff}
+.lesson .pq-check:hover,.lesson .tool-go:hover{background:var(--fs-ink);border-color:var(--fs-ink)}
+.lesson .pq-result{font-weight:700}.lesson .pq-result:empty{display:none}
+/* the calculator */
+.lesson .tool{background:var(--fs-white);border:2px solid var(--fs-ink);box-shadow:10px 12px 0 var(--fs-violet);padding:.4rem 1.2rem 1.2rem;margin:3rem 0}
+.lesson .tool h2{border-top:0;margin-top:1rem;padding-top:0}
+.lesson .tool-form{display:flex;flex-direction:column;gap:.9rem;margin:1rem 0}
+.lesson .tool-field label{display:block;font-weight:700}
+.lesson .tool-help{font-size:.95rem;margin:.15rem 0 .4rem}
+.lesson .tool-input{width:100%}
 .lesson .tool-modes{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-.lesson .tool-mode,.lesson .tool-go{font-family:'Outfit',sans-serif;font-weight:600;font-size:1rem;padding:.5rem .9rem;border-radius:6px;border:1px solid var(--border);cursor:pointer}
-.lesson .tool-mode{background:var(--surface2);color:var(--head);text-align:left}
-.lesson .tool-mode[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
-.lesson .tool-go{align-self:flex-start;background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.lesson .tool-go:disabled{opacity:.6;cursor:wait}
-.lesson .tool-input:focus-visible,.lesson .tool-mode:focus-visible,.lesson .tool-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.lesson .tool-error{color:var(--c-trap);font-weight:600}
-/* Typed text is repeated back in messages: a long unbroken word must wrap, not widen the page. */
+.lesson .tool-go{align-self:flex-start}.lesson .tool-go:disabled{opacity:.6;cursor:wait}
+.lesson .tool-error{color:var(--fs-bad);font-weight:700}
 .lesson .tool-error,.lesson .tool-out p{overflow-wrap:anywhere}
-.lesson .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
-.lesson .tool-grid .tool-input{min-width:0}
-/* A deal table can have six rows of seven-figure stacks: on a phone, tighter */
-@media (max-width:400px){.lesson .tool .tw table{font-size:.7rem}.lesson .tool .tw th,.lesson .tool .tw td{padding:.3rem .15rem}.lesson .tool .tw th{letter-spacing:0}}
-
-.lesson .outcomes li::marker{color:var(--accent)}
-.lesson .roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.6rem;margin:1rem 0}
-.lesson .roadmap div{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.6rem .75rem;font-size:.92rem}
-.lesson .roadmap b{display:block;color:var(--accent);font-family:'Outfit',sans-serif;font-size:.8rem}
-.lesson .card-sheet{border-left-color:var(--c-one)} .lesson .card-sheet .tag{color:var(--c-one)}
-.lesson .next{margin-top:2.5rem;color:var(--muted)}
-
+.lesson .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.lesson .tool-grid .tool-input{min-width:0}
+.lesson .tool .mb{--zig:var(--fs-white)}
+/* way out */
+.lesson .next{margin-top:3rem;background:var(--fs-lime);padding:1.1rem 1.2rem;font-weight:700;border:2px solid var(--fs-ink)}
 /* A module the visitor cannot open: the title, the roadmap, "by the end you can"
  * and the buy panel show; everything marked .paid is hidden. /assets/lesson.js
  * removes .locked when mwAuth.canOpen() allows the module. */
 .lesson.locked .paid{display:none}
 .lesson:not(.locked) .lesson-buy{display:none}
-.lesson .lesson-buy{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--c-one);
-  border-radius:8px;padding:.85rem 1.1rem 1rem;margin:2rem 0}
+.lesson .lesson-buy{border:2px solid var(--fs-ink);background:var(--fs-white);box-shadow:10px 12px 0 var(--fs-violet);padding:1.1rem 1.2rem 1.2rem;margin:2.4rem 0}
 .lesson .lesson-buy h3{margin-top:0}
-.lesson .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.6rem;margin:1rem 0 .5rem}
-.lesson .tier{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.8rem .6rem;text-align:center}
-.lesson .tier .name{font-family:'Outfit',sans-serif;font-weight:600;font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;color:var(--head)}
-.lesson .tier .price{font-family:'DM Mono',monospace;font-size:1.3rem;color:var(--accent);margin:.3rem 0 .1rem}
-.lesson .tier .range{font-size:.82rem;color:var(--muted);margin-bottom:.7rem}
-.lesson .tier a.buy{display:inline-block;padding:.5rem 1rem;background:var(--accent);color:var(--on-accent);
-  font-family:'Outfit',sans-serif;font-weight:600;font-size:.88rem;border-radius:6px;text-decoration:none}
-.lesson .lesson-buy .more{font-size:.92rem;margin-bottom:0}
-@media (max-width:600px){.lesson{font-size:1rem;padding:1rem .9rem 3rem}.lesson h1{font-size:1.6rem}.lesson .mb{font-size:.68rem;padding:.7rem .7rem}.lesson table{font-size:.85rem}.lesson th,.lesson td{padding:.4rem .35rem}}
-/* Narrow phones: tables keep each row to a few lines. */
-@media (max-width:400px){.lesson table{font-size:.78rem}.lesson th,.lesson td{padding:.35rem .25rem}}
-/* Phones up to 400px: give the maths the width back. A maths box then holds 38 characters a line at 320px (35 inside an answer); test-lessons.js keeps every line within that. */
-@media (max-width:400px){.lesson{padding-left:.6rem;padding-right:.6rem}.lesson .box{padding-left:.7rem;padding-right:.7rem}.lesson .mb{font-size:.65rem;padding:.6rem .5rem}.lesson details{padding-left:.5rem;padding-right:.5rem}}
+.lesson .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:2px;background:var(--fs-ink);border:2px solid var(--fs-ink);margin:1rem 0 .6rem}
+.lesson .tier{background:var(--fs-paper);padding:.9rem .8rem 1rem;display:flex;flex-direction:column;gap:.2rem;align-items:flex-start}
+.lesson .tier:nth-child(4n+2){background:var(--fs-lime)}.lesson .tier:nth-child(4n+3){background:var(--fs-orange)}
+.lesson .tier .name{font:800 .85rem/1.2 var(--fs-display)}
+.lesson .tier .price{font:800 1.5rem/1.2 var(--fs-display);letter-spacing:-.03em}
+.lesson .tier .range{font-size:.9rem;font-weight:600;margin-bottom:.7rem}
+.lesson .tier a.buy{display:inline-block;margin-top:auto;padding:.75rem 1rem;background:var(--fs-ink);color:var(--fs-paper);font:800 .8rem/1.2 var(--fs-display);text-decoration:none;min-height:44px}
+.lesson .tier a.buy:hover{background:var(--fs-violet);color:#fff}
+.lesson .lesson-buy .more{font-size:.95rem;margin-bottom:0}
+@media (max-width:600px){body.lesson-page{font-size:1.0625rem}.lesson .mb{font-size:.7rem;padding:1.3rem .7rem;box-shadow:6px 7px 0 var(--fs-ink)}.lesson table{font-size:.88rem}.lesson th,.lesson td{padding:.4rem .35rem}.lesson .box{padding:.85rem .8rem}.lesson h2 .num{width:2.2rem;height:2.2rem;font-size:1.05rem}}
+@media (max-width:400px){.lesson h1{font-size:1.75rem}.lesson h2{font-size:1.25rem}.lesson{padding-left:12px;padding-right:12px}.lesson .box{padding-left:.65rem;padding-right:.65rem}.lesson .mb{font-size:.64rem;padding-left:.5rem;padding-right:.5rem}.lesson details{padding-left:.5rem;padding-right:.5rem}.lesson table{font-size:.8rem}.lesson th,.lesson td{padding:.35rem .25rem}.lesson .tool .tw table{font-size:.7rem}.lesson .tool .tw th,.lesson .tool .tw td{padding:.3rem .15rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

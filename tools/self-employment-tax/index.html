@@ -17,10 +17,12 @@
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 <link rel="canonical" href="https://mathswins.co.uk/tools/self-employment-tax/">
 <!-- gen:fonts -->
-<link rel="preload" href="/assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
 <!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/content.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -99,130 +101,87 @@
 }
 </script>
 <style>
-:root{--bg:#050709;--surface:#0a0d14;--surface2:#0f1319;--border:#161c28;--border2:#1e2638;--sky:#0ea5e9;--sky-dim:rgba(14,165,233,0.10);--green:#2dd4a0;--green-dim:rgba(45,212,160,0.10);--red:#ef5350;--gold:#d4a847;--gold-dim:rgba(212,168,71,0.10);--cyan:#22d3ee;--teal:#0d9488;--teal-dim:rgba(13,148,136,0.10);--text:#c8cdd8;--text-bright:#e8ecf4;--muted:#4a5568;}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;}
-.container{max-width:960px;margin:0 auto;padding:2rem 1.25rem 4rem;}
-.nav-bar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--border);margin-bottom:2rem;}
-.nav-brand{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);text-decoration:none;letter-spacing:0.06em;}
-.nav-brand span{color:var(--text-bright);}
-.nav-link{font-size:0.85rem;font-weight:600;color:var(--sky);text-decoration:none;padding:0.4rem 1rem;border:1px solid var(--sky);border-radius:4px;transition:background 0.2s,color 0.2s;}
-.nav-link:hover{background:var(--sky);color:var(--bg);}
-.hero{text-align:center;margin-bottom:2rem;}
-.hero-eyebrow{font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.15em;color:var(--sky);margin-bottom:0.5rem;}
-.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);color:var(--text-bright);letter-spacing:0.04em;line-height:1.1;margin-bottom:0.75rem;}
-.hero-sub{font-family:'Crimson Pro',serif;font-style:italic;font-size:1.05rem;color:var(--cyan);max-width:620px;margin:0 auto;}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1.25rem;}
-.panel-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--text-bright);letter-spacing:0.05em;margin-bottom:1rem;}
-.fg{display:flex;flex-direction:column;gap:0.3rem;margin-bottom:0.75rem;}
-.fg label{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);}
-.fg input,.fg select{font-family:'DM Mono',monospace;font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;color:var(--text-bright);outline:none;}
-.fg input:focus,.fg select:focus{border-color:var(--sky);}
-.fg .hint{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.78rem;color:var(--muted);}
-.calc-btn{font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;padding:0.85rem;background:var(--sky);color:#fff;border:none;border-radius:6px;cursor:pointer;width:100%;margin:1.25rem 0 0;transition:background 0.2s;}
-.calc-btn:hover{background:#38bdf8;}
-.results{display:none;}
-.results.show{display:block;}
-
-/* Input grid */
-.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem 1.25rem;}
-@media(max-width:600px){.input-grid{grid-template-columns:1fr;}}
-.input-grid .fg{margin-bottom:0;}
-.full-width{grid-column:1/-1;}
-
-/* Expenses collapsible */
-.expense-toggle{font-family:'Outfit',sans-serif;font-weight:600;font-size:0.88rem;padding:0.75rem 1rem;background:var(--surface2);border:1px solid var(--border2);border-radius:6px;color:var(--text-bright);cursor:pointer;display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:0.75rem;transition:background 0.2s;}
-.expense-toggle:hover{background:var(--border);}
-.expense-toggle::after{content:'+';font-family:'DM Mono',monospace;font-size:1.2rem;color:var(--sky);transition:transform 0.2s;}
-.expense-toggle.open::after{content:'-';}
-.expense-body{max-height:0;overflow:hidden;transition:max-height 0.3s ease;}
-.expense-body.open{max-height:800px;}
-.expense-total{font-family:'DM Mono',monospace;font-size:0.85rem;color:var(--gold);margin-left:auto;padding-left:1rem;}
-
-/* Simplified expenses */
-.simplified-section{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;padding:1rem;margin-bottom:0.75rem;display:none;}
-.simplified-section.show{display:block;}
-.check-row{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.75rem;}
-.check-row input[type="checkbox"]{accent-color:var(--gold);width:16px;height:16px;cursor:pointer;}
-.check-row label{font-size:0.85rem;color:var(--text-bright);cursor:pointer;}
-.mileage-calc{font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--cyan);margin-top:0.25rem;}
-
-/* Summary cards */
-.summary-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem;}
-@media(max-width:800px){.summary-cards{grid-template-columns:1fr 1fr;}}
-@media(max-width:500px){.summary-cards{grid-template-columns:1fr;}}
-.summary-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;text-align:center;}
-.summary-card.profit{border-top:3px solid var(--sky);}
-.summary-card.tax{border-top:3px solid var(--red);}
-.summary-card.setaside{border-top:3px solid var(--gold);}
-.summary-card.keep{border-top:3px solid var(--green);}
-.sc-title{font-family:'Bebas Neue',sans-serif;font-size:0.9rem;letter-spacing:0.05em;margin-bottom:0.5rem;}
-.summary-card.profit .sc-title{color:var(--sky);}
-.summary-card.tax .sc-title{color:var(--red);}
-.summary-card.setaside .sc-title{color:var(--gold);}
-.summary-card.keep .sc-title{color:var(--green);}
-.sc-value{font-family:'DM Mono',monospace;font-size:1.6rem;font-weight:500;}
-.summary-card.profit .sc-value{color:var(--text-bright);}
-.summary-card.tax .sc-value{color:var(--red);}
-.summary-card.setaside .sc-value{color:var(--gold);}
-.summary-card.keep .sc-value{color:var(--green);}
-
-/* Breakdown table */
-.breakdown-panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1.5rem;}
-.breakdown-row{display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);font-size:0.88rem;}
-.breakdown-row:last-child{border-bottom:none;}
-.breakdown-row.section-gap{margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--border2);}
-.breakdown-row.total-row{border-top:2px solid var(--border2);margin-top:0.5rem;padding-top:0.75rem;font-weight:600;}
-.br-label{color:var(--text);}
-.br-value{font-family:'DM Mono',monospace;font-weight:500;color:var(--text-bright);}
-.br-value.negative{color:var(--red);}
-.br-value.green{color:var(--green);}
-.br-value.gold{color:var(--gold);}
-.br-value.sky{color:var(--sky);}
-.br-dim{color:var(--muted);font-size:0.78rem;margin-left:0.5rem;}
-
-/* Payment on Account box */
-.poa-box{background:var(--gold-dim);border:1px solid var(--gold);border-radius:10px;padding:1.25rem;margin-bottom:1.5rem;}
-.poa-box h3{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--gold);letter-spacing:0.04em;margin-bottom:0.75rem;}
-.poa-row{display:flex;justify-content:space-between;padding:0.4rem 0;font-size:0.85rem;}
-.poa-date{color:var(--text);}
-.poa-amount{font-family:'DM Mono',monospace;font-weight:500;color:var(--gold);}
-.poa-note{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.85rem;color:var(--text);margin-top:0.75rem;line-height:1.6;}
-
-/* Educational content */
-.edu-section{margin-top:2rem;}
-.edu-section h2{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);letter-spacing:0.04em;margin-bottom:1rem;}
-.edu-section h3{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--text-bright);letter-spacing:0.04em;margin:1.25rem 0 0.5rem;}
-.edu-section p{font-size:0.92rem;line-height:1.7;margin-bottom:0.75rem;}
-.edu-section .formula{font-family:'DM Mono',monospace;font-size:0.88rem;color:var(--cyan);background:var(--surface2);padding:0.75rem 1rem;border-radius:6px;margin:0.75rem 0;border-left:3px solid var(--cyan);}
-.pln{font-family:'Crimson Pro',serif;font-style:italic;color:var(--cyan);background:rgba(34,211,238,0.08);border-left:3px solid var(--cyan);padding:0.85rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0;font-size:0.92rem;line-height:1.6;}
-
-/* FAQ */
-.faq-section{margin-top:2rem;}
-.faq-section h2{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--text-bright);letter-spacing:0.04em;margin-bottom:1rem;}
-.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:0.75rem;overflow:hidden;}
-.faq-q{font-family:'Outfit',sans-serif;font-weight:600;font-size:0.92rem;padding:1rem 1.25rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text-bright);transition:background 0.2s;}
-.faq-q:hover{background:var(--surface2);}
-.faq-q::after{content:'+';font-family:'DM Mono',monospace;font-size:1.2rem;color:var(--sky);transition:transform 0.2s;}
-.faq-item.open .faq-q::after{content:'-';}
-.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease;}
-.faq-item.open .faq-a{max-height:300px;padding:0 1.25rem 1rem;}
-.faq-a p{font-size:0.88rem;line-height:1.6;color:var(--text);}
-
-/* CTA */
-.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--sky);border-radius:0 10px 10px 0;padding:1.5rem;margin-top:2rem;}
-.cta-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--sky);letter-spacing:0.04em;margin-bottom:0.5rem;}
-.cta-card p{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.92rem;color:var(--text);line-height:1.5;margin-bottom:0.75rem;}
-.cta-link{font-weight:600;font-size:0.9rem;color:var(--sky);text-decoration:none;}
-.footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border);text-align:center;}
-.footer p{font-size:0.72rem;color:var(--muted);line-height:1.8;}
-.footer a{color:var(--muted);text-decoration:underline;}
-
-/* Error message */
-.error-msg{background:rgba(239,83,80,0.1);border:1px solid var(--red);border-radius:6px;padding:0.75rem 1rem;color:var(--red);font-size:0.85rem;margin-bottom:1rem;display:none;}
-
-/* Scotland note */
-.scotland-note{font-family:'Crimson Pro',serif;font-style:italic;font-size:0.82rem;color:var(--cyan);margin-top:0.25rem;}
+.panel{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem}
+.panel-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.792rem;color:var(--text-bright);margin-bottom:1rem}
+.fg{display:flex;flex-direction:column;gap:0.3rem;margin-bottom:0.75rem}
+.fg label{font-size:0.875rem;font-weight:600;color:var(--muted)}
+.fg input,.fg select{font-family:var(--fs-mono);font-size:1rem;padding:0.6rem 0.8rem;background:var(--surface2);border:1px solid var(--border2);color:var(--text-bright);outline:none}
+.fg input:focus,.fg select:focus{border-color:var(--sky)}
+.fg .hint{font-family:var(--fs-body);font-size:0.875rem;color:var(--muted)}
+.calc-btn{font-family:var(--fs-body);font-weight:700;font-size:1rem;padding:0.85rem;background:var(--sky);color:#fff;border:none;cursor:pointer;width:100%;margin:1.25rem 0 0;transition:background 0.2s}
+.calc-btn:hover{background:var(--sky)}
+.results{display:none}
+.results.show{display:block}
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem 1.25rem}
+@media(max-width:600px){.input-grid{grid-template-columns:1fr}}
+.input-grid .fg{margin-bottom:0}
+.full-width{grid-column:1/-1}
+.expense-toggle{font-family:var(--fs-body);font-weight:600;font-size:0.986rem;padding:0.75rem 1rem;background:var(--surface2);border:1px solid var(--border2);color:var(--text-bright);cursor:pointer;display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:0.75rem;transition:background 0.2s}
+.expense-toggle:hover{background:var(--border)}
+.expense-toggle::after{content:'+';font-family:var(--fs-mono);font-size:1.2rem;color:var(--sky);transition:transform 0.2s}
+.expense-toggle.open::after{content:'-'}
+.expense-body{max-height:0;overflow:hidden;transition:max-height 0.3s ease}
+.expense-body.open{max-height:800px}
+.expense-total{font-family:var(--fs-mono);font-size:0.952rem;color:var(--gold);margin-left:auto;padding-left:1rem}
+.simplified-section{background:var(--surface2);border:1px solid var(--border2);padding:1rem;margin-bottom:0.75rem;display:none}
+.simplified-section.show{display:block}
+.check-row{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.75rem}
+.check-row input[type="checkbox"]{accent-color:var(--gold);width:16px;height:16px;cursor:pointer}
+.check-row label{font-size:0.952rem;color:var(--text-bright);cursor:pointer}
+.mileage-calc{font-family:var(--fs-mono);font-size:0.875rem;color:var(--cyan);margin-top:0.25rem}
+.summary-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+@media(max-width:800px){.summary-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.summary-cards{grid-template-columns:1fr}}
+.summary-card{background:var(--surface);border:1px solid var(--border);padding:1.25rem;text-align:center}
+.summary-card.profit{border-top:3px solid var(--sky)}
+.summary-card.tax{border-top:3px solid var(--red)}
+.summary-card.setaside{border-top:3px solid var(--gold)}
+.summary-card.keep{border-top:3px solid var(--green)}
+.sc-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.648rem;margin-bottom:0.5rem}
+.summary-card.profit .sc-title{color:var(--sky)}
+.summary-card.tax .sc-title{color:var(--red)}
+.summary-card.setaside .sc-title{color:var(--gold)}
+.summary-card.keep .sc-title{color:var(--green)}
+.sc-value{font-family:var(--fs-mono);font-size:1.6rem;font-weight:500}
+.summary-card.profit .sc-value{color:var(--text-bright)}
+.summary-card.tax .sc-value{color:var(--red)}
+.summary-card.setaside .sc-value{color:var(--gold)}
+.summary-card.keep .sc-value{color:var(--green)}
+.breakdown-panel{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1.5rem}
+.breakdown-row{display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--border);font-size:0.986rem}
+.breakdown-row:last-child{border-bottom:none}
+.breakdown-row.section-gap{margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--border2)}
+.breakdown-row.total-row{border-top:2px solid var(--border2);margin-top:0.5rem;padding-top:0.75rem;font-weight:600}
+.br-label{color:var(--text)}
+.br-value{font-family:var(--fs-mono);font-weight:500;color:var(--text-bright)}
+.br-value.negative{color:var(--red)}
+.br-value.green{color:var(--green)}
+.br-value.gold{color:var(--gold)}
+.br-value.sky{color:var(--sky)}
+.br-dim{color:var(--muted);font-size:0.875rem;margin-left:0.5rem}
+.poa-box{background:var(--gold-dim);border:1px solid var(--gold);padding:1.25rem;margin-bottom:1.5rem}
+.poa-box h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.756rem;color:var(--gold);margin-bottom:0.75rem}
+.poa-row{display:flex;justify-content:space-between;padding:0.4rem 0;font-size:0.952rem}
+.poa-date{color:var(--text)}
+.poa-amount{font-family:var(--fs-mono);font-weight:500;color:var(--gold)}
+.poa-note{font-family:var(--fs-body);font-size:0.952rem;color:var(--text);margin-top:0.75rem;line-height:1.6}
+.edu-section{margin-top:2rem}
+.edu-section h2{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.01rem;color:var(--text-bright);margin-bottom:1rem}
+.edu-section h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.756rem;color:var(--text-bright);margin:1.25rem 0 0.5rem}
+.edu-section p{font-size:1rem;line-height:1.7;margin-bottom:0.75rem}
+.edu-section .formula{font-family:var(--fs-mono);font-size:0.986rem;color:var(--cyan);background:var(--surface2);padding:0.75rem 1rem;margin:0.75rem 0;border-left:3px solid var(--cyan)}
+.pln{font-family:var(--fs-body);color:var(--cyan);background:var(--cyan-dim);border-left:3px solid var(--cyan);padding:0.85rem 1rem;margin:1rem 0;font-size:1rem;line-height:1.6}
+.faq-q{font-family:var(--fs-body);font-weight:600;font-size:1rem;padding:1rem 1.25rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--text-bright);transition:background 0.2s}
+.faq-q:hover{background:var(--surface2)}
+.faq-q::after{content:'+';font-family:var(--fs-mono);font-size:1.2rem;color:var(--sky);transition:transform 0.2s}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease}
+.faq-a p{font-size:0.986rem;line-height:1.6;color:var(--text)}
+.cta-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--sky);padding:1.5rem;margin-top:2rem}
+.cta-card h3{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.864rem;color:var(--sky);margin-bottom:0.5rem}
+.cta-card p{font-family:var(--fs-body);font-size:1rem;color:var(--text);line-height:1.5;margin-bottom:0.75rem}
+.cta-link{font-weight:600;font-size:1rem;color:var(--sky);text-decoration:none}
+.error-msg{background:var(--red-dim);border:1px solid var(--red);padding:0.75rem 1rem;color:var(--red);font-size:0.952rem;margin-bottom:1rem;display:none}
+.scotland-note{font-family:var(--fs-body);font-size:0.918rem;color:var(--cyan);margin-top:0.25rem}
 </style>
 <!-- gen:analytics -->
 <script>
@@ -282,22 +241,21 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 </head>
-<body>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
 <script src="/auth/mw-auth.js"></script>
-<div class="container">
-<nav class="nav-bar">
-  <a href="/" class="nav-brand">MATHS<span>WINS</span></a>
-  <a href="/everyday/tax/" class="nav-link">UK Tax Maths Course (Free) &rarr;</a>
-</nav>
-<div class="hero">
-  <div class="hero-eyebrow">Free Tool</div>
-  <h1>SELF-EMPLOYMENT TAX CALCULATOR</h1>
-  <div class="hero-sub">Enter your income and expenses &mdash; get your complete tax breakdown, NI contributions, payment on account schedule, and exactly how much to set aside each month.</div>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="−">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Self-employment tax calculator</span></p>
+<h1>Self-employment tax calculator</h1>
+<p>Enter your income and expenses &mdash; get your complete tax breakdown, NI contributions, payment on account schedule, and exactly how much to set aside each month.</p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/tax/">UK Tax Maths Course (Free) &rarr;</a></p>
 </div>
-
+<div class="container">
 <!-- Income panel -->
 <div class="panel">
-  <div class="panel-title">YOUR INCOME</div>
+  <div class="panel-title">Your income</div>
   <div class="input-grid">
     <div class="fg">
       <label>Total income / turnover (&pound;)</label>
@@ -314,7 +272,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <!-- Expenses panel -->
 <div class="panel">
-  <div class="panel-title">YOUR EXPENSES</div>
+  <div class="panel-title">Your expenses</div>
   <button class="expense-toggle" id="expenseToggle" onclick="toggleExpenses()">
     <span>Itemised expenses</span>
     <span class="expense-total" id="expenseTotalLabel">&pound;0</span>
@@ -366,7 +324,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <div class="simplified-section" id="simplifiedSection">
     <div class="input-grid">
       <div class="fg full-width">
-        <div class="check-row" style="margin-bottom:0;">
+        <div class="check-row" style="margin-bottom:0">
           <input type="checkbox" id="useHomeOffice" onchange="updateSimplifiedCalc()">
           <label for="useHomeOffice">Home office flat rate (&pound;6/week = &pound;312/year)</label>
         </div>
@@ -386,7 +344,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <!-- Options panel -->
 <div class="panel">
-  <div class="panel-title">OPTIONS</div>
+  <div class="panel-title">Options</div>
   <div class="input-grid">
     <div class="fg">
       <label>Student loan</label>
@@ -400,7 +358,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       </select>
     </div>
     <div class="fg">
-      <div class="check-row" style="margin-top:1.6rem;">
+      <div class="check-row" style="margin-top:1.6rem">
         <input type="checkbox" id="isScotland">
         <label for="isScotland">I live in Scotland</label>
       </div>
@@ -421,7 +379,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <!-- Educational content -->
 <div class="edu-section">
-  <h2>HOW SELF-EMPLOYMENT TAX WORKS</h2>
+  <h2>How self-employment tax works</h2>
 
   <h3>The Three Taxes You Pay</h3>
   <p>As a sole trader, your profit (turnover minus expenses) is subject to three separate taxes: income tax, Class 2 National Insurance, and Class 4 National Insurance. Each has different thresholds and rates.</p>
@@ -442,9 +400,9 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </div>
 
 <!-- FAQ -->
-<div style="text-align:center;margin:1.5rem 0;padding:1rem;background:rgba(45,212,160,0.06);border:1px solid rgba(45,212,160,0.2);border-radius:8px"><a href="https://www.gov.uk/register-for-self-assessment" target="_blank" rel="noopener noreferrer" style="color:#2dd4a0;font-weight:600;text-decoration:none;font-size:0.95rem">Register for Self Assessment &rarr; GOV.UK</a><div style="font-size:0.7rem;color:#4a5568;margin-top:4px">Opens in a new tab — official UK Government website</div></div>
+<div style="text-align:center;margin:1.5rem 0;padding:1rem;background:var(--green-dim);border:1px solid var(--green-dim)"><a href="https://www.gov.uk/register-for-self-assessment" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:600;text-decoration:none;font-size:1rem">Register for Self Assessment &rarr; GOV.UK</a><div style="font-size:0.875rem;color:var(--muted);margin-top:4px">Opens in a new tab — official UK Government website</div></div>
 <div class="faq-section">
-  <h2>FREQUENTLY ASKED QUESTIONS</h2>
+  <h2>Frequently asked questions</h2>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">How much tax do I pay as self-employed?</div>
     <div class="faq-a"><p>Income tax on profits above &pound;12,570, plus Class 2 NI (&pound;3.45/week) and Class 4 NI (6% then 2%). Total is typically 29&ndash;42% depending on profit level.</p></div>
@@ -472,14 +430,11 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </div>
 
 <div class="cta-card">
-  <h3>UK TAX MATHS &mdash; FREE COURSE</h3>
+  <h3>UK tax maths &mdash; free course</h3>
   <p>Go deeper into marginal vs effective rates, the &pound;100k trap, Scotland comparison, deductions, and fiscal drag. Five modules, completely free.</p>
   <a href="/everyday/tax/" class="cta-link">Start the free course &rarr;</a>
 </div>
 
-<div class="footer">
-  <p><a href="/">MathsWins</a> &middot; <a href="/tools/">Tools</a> &middot; <a href="/everyday/">Everyday Maths</a><br>&copy; 2026 MathsWins. Not financial advice.<br><a href="/restore/">Restore Access</a></p>
-</div>
 </div>
 
 <script>
@@ -767,11 +722,16 @@ function calculate() {
   document.getElementById('summaryCards').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 </script>
+</main>
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
 <!-- gen:cookie-banner -->
-<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#0c1628;border-top:1px solid #14263d;padding:14px 24px;z-index:99999;font-family:'Outfit',system-ui,sans-serif;font-size:13px;color:#94a3b8;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
-<span>We use cookies for analytics to improve your experience. No personal data is sold or shared. <a href="/privacy/" style="color:#d4a847;text-decoration:none">Privacy</a></span>
-<button onclick="acceptCookies()" style="background:#d4a847;color:#050709;border:none;padding:8px 20px;border-radius:4px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">Accept</button>
-<button onclick="declineCookies()" style="background:transparent;color:#64748b;border:1px solid #14263d;padding:8px 20px;border-radius:4px;font-size:13px;cursor:pointer;font-family:inherit">Decline</button>
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
 </div>
 <script>
 function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}

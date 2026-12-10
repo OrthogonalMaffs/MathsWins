@@ -1,0 +1,179 @@
+/* MathsWins content pages in the Four Signs design: tools, Learn articles, Everyday Maths courses,
+ * the information pages, and the modules that open inside a course page.
+ *
+ * These pages were written for the old dark theme. Each keeps a <style> block for the layout that
+ * is its own (a results grid, a chart, a game board); everything shared is here:
+ *   1. the old colour names (--surface, --gold, --green ...) given Four Signs values, so a page's
+ *      own rules draw in the new palette without naming a colour;
+ *   2. the building blocks the pages share (panel, form field, button, maths box, plain-English
+ *      line, table, FAQ), drawn the Four Signs way.
+ * A page takes this by <body class="fs fs-page">. Palette and fonts: /assets/four-signs.css.
+ */
+.fs-page{--bg:var(--fs-paper);--surface:var(--fs-white);--surface2:#f1ecd6;--surface3:#e9e3c8;--border:var(--fs-ink);--border2:var(--fs-ink);--border-dim:#b9b4a0;
+  --text:var(--fs-ink);--text-bright:var(--fs-ink);--muted:#55525c;--body:var(--fs-ink);--ink:var(--fs-ink);
+  --gold:var(--fs-violet);--gold-warm:var(--fs-violet);--accent:var(--fs-violet);--sky:var(--fs-violet);--cyan:var(--fs-violet);--blue:var(--fs-violet);--purple:var(--fs-violet);--teal:var(--fs-violet);--navy:var(--fs-ink);
+  --green:var(--fs-good);--green-bright:var(--fs-good);--red:var(--fs-bad);--red-bright:var(--fs-bad);--danger:var(--fs-bad);--amber:#8f3a00;--orange:#8f3a00;
+  --gold-dim:#e9e3ff;--accent-dim:#e9e3ff;--sky-dim:#e9e3ff;--cyan-dim:#e9e3ff;--blue-dim:#e9e3ff;--purple-dim:#e9e3ff;--teal-dim:#e9e3ff;
+  --green-dim:#e8f8b4;--red-dim:#ffe0d6;--amber-dim:#ffe7c2;--orange-dim:#ffe7c2;--accent-glow:transparent;--zig:var(--fs-paper)}
+body.fs-page{background:var(--fs-ink);color:var(--fs-ink);font:1.0625rem/1.6 var(--fs-body)}
+.fs-page .fs-site{background:var(--fs-paper)}
+body.fs-page .container,body.fs-page .fs-body{max-width:60rem;margin:0 auto;padding:clamp(24px,4vw,48px) var(--fs-edge) clamp(32px,5vw,64px)}
+body.fs-page .container p,body.fs-page .container li{line-height:1.6}
+body.fs-page .container a{color:var(--fs-ink);text-decoration:underline;text-underline-offset:3px}
+body.fs-page .container h2,body.fs-page .container h3,body.fs-page .container h4{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;line-height:1.12;color:var(--fs-ink)}
+body.fs-page .container h2{font-size:clamp(1.25rem,2.4vw,1.8rem);margin:2rem 0 .8rem}
+body.fs-page .container h3{font-size:clamp(1.05rem,1.8vw,1.3rem);margin:1.4rem 0 .6rem}
+body.fs-page strong{color:inherit}
+
+/* Panels and forms */
+body.fs-page .panel,body.fs-page .calc-container,body.fs-page .card{background:var(--fs-white);border:2px solid var(--fs-ink);padding:clamp(16px,2.6vw,26px);margin:0 0 1.25rem}
+body.fs-page .panel-title,body.fs-page .calc-title{font:800 1.05rem/1.2 var(--fs-display);letter-spacing:-.02em;color:var(--fs-ink);margin:0 0 1rem}
+body.fs-page .fg label,body.fs-page label{font-size:.95rem;font-weight:700;color:var(--fs-ink)}
+body.fs-page input[type=text],body.fs-page input[type=number],body.fs-page input[type=email],body.fs-page input:not([type]),body.fs-page select,body.fs-page textarea{font:600 1.05rem/1.2 var(--fs-mono);padding:.7rem .8rem;background:var(--fs-white);border:2px solid var(--fs-ink);color:var(--fs-ink);border-radius:0;min-height:44px;max-width:100%}
+body.fs-page input:focus,body.fs-page select:focus,body.fs-page textarea:focus{outline:3px solid var(--fs-violet);outline-offset:2px;border-color:var(--fs-ink)}
+body.fs-page input[type=range]{accent-color:var(--fs-violet)}
+body.fs-page input[type=checkbox],body.fs-page input[type=radio]{accent-color:var(--fs-violet);width:1.15rem;height:1.15rem}
+body.fs-page .hint,body.fs-page .calc-subtitle{font-size:.92rem;color:var(--muted)}
+body.fs-page .calc-btn,body.fs-page .btn-gold,body.fs-page .cta{display:inline-block;width:auto;font:800 .95rem/1.2 var(--fs-display);padding:16px 24px;background:var(--fs-ink);color:var(--fs-paper);border:0;cursor:pointer;min-height:48px;text-decoration:none;margin:1.1rem 0}
+body.fs-page .calc-btn:hover,body.fs-page .btn-gold:hover,body.fs-page .cta:hover{background:var(--fs-violet);color:#fff}
+body.fs-page .error-msg{color:var(--fs-bad);font-weight:700}
+
+/* Maths: a maths box is a receipt; its plain-English line carries the violet bar */
+body.fs-page .mb,body.fs-page .formula{font:1rem/1.6 var(--fs-mono);color:var(--fs-ink);border:0;padding:1.5rem 1.2rem;margin:1.4rem 0;overflow-x:auto;box-shadow:8px 9px 0 var(--fs-ink);text-align:left;
+  background:linear-gradient(135deg,var(--zig) 8px,transparent 0) left top/16px 16px repeat-x,linear-gradient(225deg,var(--zig) 8px,transparent 0) left top/16px 16px repeat-x,linear-gradient(45deg,var(--zig) 8px,transparent 0) left bottom/16px 16px repeat-x,linear-gradient(315deg,var(--zig) 8px,transparent 0) left bottom/16px 16px repeat-x,var(--fs-white)}
+body.fs-page .panel .mb,body.fs-page .panel .formula,body.fs-page .calc-container .mb{--zig:var(--fs-white);border:2px solid var(--fs-ink);box-shadow:none;background:var(--surface2)}
+body.fs-page .pln{font:1rem/1.55 var(--fs-body);font-style:normal;color:var(--fs-ink);background:var(--fs-white);border:0;border-left:8px solid var(--fs-violet);padding:.85rem 1rem;margin:1rem 0}
+body.fs-page .pt,body.fs-page .gd,body.fs-page .dg,body.fs-page .callout,body.fs-page .highlight-box,body.fs-page .warning-box,body.fs-page .danger-box{font-style:normal;color:var(--fs-ink);border:2px solid var(--fs-ink);padding:.9rem 1rem;margin:1.1rem 0;background:var(--fs-white)}
+body.fs-page .pt,body.fs-page .gd{border-left:12px solid var(--fs-lime)}
+body.fs-page .dg,body.fs-page .warning-box,body.fs-page .danger-box{border-left:12px solid var(--fs-orange)}
+body.fs-page .worked{background:var(--fs-white);border:2px solid var(--fs-ink);padding:1rem 1.1rem;margin:1.1rem 0}
+
+/* Tables */
+body.fs-page table{border-collapse:collapse;width:100%;font-size:.95rem}
+body.fs-page th{font-weight:700;text-align:left;border-bottom:2px solid var(--fs-ink);padding:.55rem .6rem;color:var(--fs-ink);background:transparent}
+body.fs-page td{border-bottom:1px solid var(--border-dim);padding:.5rem .6rem;color:var(--fs-ink)}
+
+/* Signposts to other parts of the site */
+body.fs-page .cta-card,body.fs-page .cross-link,body.fs-page .link-box{background:var(--fs-lime);border:2px solid var(--fs-ink);padding:1.2rem 1.3rem;margin:2rem 0 0;color:var(--fs-ink)}
+body.fs-page .cta-card h3{font:800 1.15rem/1.2 var(--fs-display);color:var(--fs-ink);margin:0 0 .5rem}
+body.fs-page .cta-card p{font-style:normal;color:var(--fs-ink);margin:0 0 .75rem}
+body.fs-page .cta-link{font-weight:700;color:var(--fs-ink);text-decoration:underline;text-underline-offset:4px}
+body.fs-page .fs-smallprint{font-size:.95rem;margin:2rem 0 0;max-width:70ch}
+
+/* Frequently asked questions */
+body.fs-page .faq-section{max-width:60rem;margin:0 auto;padding:0 var(--fs-edge) clamp(32px,5vw,64px)}
+body.fs-page .faq-title,body.fs-page .faq-section h2{font:800 clamp(1.25rem,2.4vw,1.8rem)/1.12 var(--fs-display);letter-spacing:-.02em;color:var(--fs-ink);margin:0 0 1rem}
+body.fs-page .faq-item{border:0;border-top:2px solid var(--fs-ink);padding:0}
+body.fs-page .faq-item:last-of-type{border-bottom:2px solid var(--fs-ink)}
+body.fs-page .faq-item summary,body.fs-page .faq-q{padding:1rem 0;cursor:pointer;font-weight:700;color:var(--fs-ink);font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+body.fs-page .faq-item summary::-webkit-details-marker{display:none}
+body.fs-page .faq-item summary::after{content:'+';font:800 1.3rem/1 var(--fs-display);color:var(--fs-violet)}
+body.fs-page .faq-item[open] summary::after{content:'−'}
+body.fs-page .faq-item p,body.fs-page .faq-a{padding:0 0 1rem;color:var(--fs-ink);line-height:1.6;font-size:1rem;max-width:70ch}
+
+/* Figures bar: a row of facts, as tiles */
+body.fs-page .stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:2px;background:var(--fs-ink);border:2px solid var(--fs-ink);margin:0 0 2rem;padding:0}
+body.fs-page .stats-bar > *{background:var(--fs-white);padding:1rem;border:0;text-align:left}
+body.fs-page .stat-num,body.fs-page .sn{font:800 1.5rem/1.15 var(--fs-display);letter-spacing:-.03em;color:var(--fs-ink)}
+body.fs-page .stat-label,body.fs-page .sl{font-size:.9rem;color:var(--fs-ink);margin-top:.3rem}
+@media(max-width:600px){body.fs-page .mb,body.fs-page .formula{font-size:.82rem;padding:1.3rem .8rem}}
+body.fs-page .fg,body.fs-page .input-row > *{min-width:0}
+body.fs-page .fg input,body.fs-page .fg select{width:100%}
+@media(max-width:700px){body.fs-page table{display:block;overflow-x:auto;max-width:100%}}
+
+/* Tools hub: filters and tool tiles */
+body.fs-page .filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1rem}
+body.fs-page .filter-btn{font:700 .95rem/1.2 var(--fs-body);padding:10px 14px;background:var(--fs-white);color:var(--fs-ink);border:2px solid var(--fs-ink);cursor:pointer;min-height:44px}
+body.fs-page .filter-btn.active,body.fs-page .filter-btn:hover{background:var(--fs-ink);color:var(--fs-paper)}
+body.fs-page .tool-count{font:.9rem/1.4 var(--fs-mono);color:var(--fs-ink);margin:0 0 1.4rem}
+body.fs-page .category-label{font:800 1.15rem/1.2 var(--fs-display);letter-spacing:-.02em;color:var(--fs-ink);margin:2rem 0 .8rem;border:0;padding:0}
+body.fs-page .tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px;background:var(--fs-ink);border:2px solid var(--fs-ink)}
+body.fs-page .tool-card{display:flex;flex-direction:column;gap:10px;padding:18px;min-height:210px;background:var(--fs-paper);color:var(--fs-ink);text-decoration:none!important;border:0;overflow-wrap:anywhere}
+body.fs-page .tools-grid > .tool-card:nth-child(4n+2){background:var(--fs-lime)}body.fs-page .tools-grid > .tool-card:nth-child(4n+3){background:var(--fs-orange)}body.fs-page .tools-grid > .tool-card:nth-child(4n+4){background:var(--fs-violet);color:#fff}
+body.fs-page .tool-card.hidden,body.fs-page .section-group.hidden{display:none}
+body.fs-page .tool-card .card-meta{display:flex;justify-content:space-between;gap:8px;font:.8rem/1.35 var(--fs-mono);color:inherit}
+body.fs-page .tool-card .card-course,body.fs-page .tool-card .card-badge{color:inherit;background:none;border:0;padding:0;font:inherit}
+body.fs-page .tool-card .card-badge{font-weight:700}
+body.fs-page .tool-card .card-title{font:800 1.1rem/1.15 var(--fs-display);letter-spacing:-.02em;color:inherit}
+body.fs-page .tool-card .card-desc{font:1rem/1.45 var(--fs-body);color:inherit}
+body.fs-page .tool-card .card-go{margin-top:auto;font-weight:700;border-top:2px solid currentColor;padding-top:8px;color:inherit}
+body.fs-page a.tool-card:hover .card-title{text-decoration:underline;text-underline-offset:5px}
+.fs-wide .container{max-width:var(--fs-wide)}
+body.fs-page .cta-btn{display:inline-block;font:800 .9rem/1.2 var(--fs-display);padding:14px 20px;background:var(--fs-ink);color:var(--fs-paper)!important;text-decoration:none!important;border:0}
+body.fs-page .pillar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;background:var(--fs-ink);border:2px solid var(--fs-ink);margin:1.5rem 0}
+body.fs-page .pillar{background:var(--fs-white);padding:1.1rem}
+body.fs-page .pillar:nth-child(4n+2){background:var(--fs-lime)}body.fs-page .pillar:nth-child(4n+3){background:var(--fs-orange)}
+body.fs-page .pillar-title{font:800 1.05rem/1.2 var(--fs-display);margin:0 0 .4rem}
+.fs-info .container{max-width:52rem}
+.fs-info .container h2{margin-top:2.2rem}
+body.fs-page .pillar-title,body.fs-page .pillar-desc{color:var(--fs-ink)}
+body.fs-page code{font-family:var(--fs-mono);font-size:.95em}
+
+/* Hubs: Learn articles and Everyday Maths courses as tiles */
+body.fs-page .articles,body.fs-page .courses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px;background:var(--fs-ink);border:2px solid var(--fs-ink);margin:0 0 1.5rem}
+body.fs-page .article-card,body.fs-page .course-card{display:flex;flex-direction:column;gap:10px;padding:20px;min-height:220px;background:var(--fs-paper);color:var(--fs-ink);text-decoration:none!important;border:0;margin:0}
+body.fs-page .articles > a:nth-of-type(4n+2),body.fs-page .courses-grid > a:nth-of-type(4n+2){background:var(--fs-lime)}
+body.fs-page .articles > a:nth-of-type(4n+3),body.fs-page .courses-grid > a:nth-of-type(4n+3){background:var(--fs-orange)}
+body.fs-page .articles > a:nth-of-type(4n+4),body.fs-page .courses-grid > a:nth-of-type(4n+4){background:var(--fs-violet);color:#fff}
+body.fs-page .article-card *,body.fs-page .course-card *{color:inherit!important;background:none;border-color:currentColor}
+body.fs-page .article-card h3,body.fs-page .course-card .card-title{font:800 1.2rem/1.15 var(--fs-display);letter-spacing:-.02em;margin:0}
+body.fs-page .article-card p,body.fs-page .course-card .card-description{font:1rem/1.45 var(--fs-body);margin:0}
+body.fs-page .card-eyebrow,body.fs-page .topic-label{font:.82rem/1.35 var(--fs-mono)}
+body.fs-page .articles .topic-label{grid-column:1/-1;background:var(--fs-ink);color:var(--fs-paper);padding:14px 20px;font:800 1rem/1.2 var(--fs-display);margin:0}
+body.fs-page .read-more{margin-top:auto;font-weight:700;border-top:2px solid currentColor;padding-top:8px}
+body.fs-page .card-stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:auto;border-top:2px solid currentColor;padding-top:8px}
+body.fs-page .card-stat-num{font:700 1rem/1.2 var(--fs-mono);display:block}body.fs-page .card-stat-label{font-size:.85rem}
+body.fs-page .card-tags{display:flex;flex-wrap:wrap;gap:6px}body.fs-page .card-tags .tag{font:.8rem/1.3 var(--fs-mono);border:1px solid currentColor;padding:1px 6px}
+body.fs-page .hub-links{display:flex;flex-wrap:wrap;gap:10px;margin:1.5rem 0 0}
+body.fs-page .hub-link,body.fs-page .academy-btn{display:inline-block;font:800 .85rem/1.2 var(--fs-display);padding:13px 18px;border:2px solid var(--fs-ink);color:var(--fs-ink);text-decoration:none!important;background:transparent}
+body.fs-page .hub-link:hover,body.fs-page .academy-btn:hover{background:var(--fs-ink);color:var(--fs-paper)}
+body.fs-page .academy-link{background:var(--fs-orange);border:2px solid var(--fs-ink);padding:1.3rem;margin:1.5rem 0;text-align:left}
+body.fs-page .academy-link h3{margin:0 0 .5rem}
+body.fs-page .disclaimer{border:2px solid var(--fs-ink);background:var(--fs-white);padding:1rem 1.1rem;margin:1.5rem 0;font-size:.95rem;color:var(--fs-ink);text-align:left}
+body.fs-page .module-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.5rem}
+body.fs-page .module-pill{font:700 .95rem/1.2 var(--fs-body);padding:10px 14px;background:var(--fs-white);color:var(--fs-ink);border:2px solid var(--fs-ink);cursor:pointer;min-height:44px}
+body.fs-page .module-pill.active{background:var(--fs-violet);color:#fff}
+body.fs-page .tut{background:var(--fs-white);border:2px solid var(--fs-ink);padding:clamp(16px,2.6vw,26px);margin:0 0 1.25rem}
+.fs-everyday .container,.fs-article .container{max-width:52rem}
+.fs-everyday.fs-hub .container,.fs-article.fs-hub .container{max-width:var(--fs-wide)}
+
+/* Games: the old game palette names, in Four Signs values, and the shared game furniture */
+.fs-game{--ink:var(--fs-white);--navy:var(--fs-paper);--navy-mid:var(--fs-white);--navy-light:#f1ecd6;--body:var(--fs-ink);--gold-warm:var(--fs-ink);--gold-dim:#b9a8ff;--teal:var(--fs-good);--teal-bright:var(--fs-good);--teal-dim:#e8f8b4;--success:var(--fs-good);--warn:#8f3a00;--border-dim:#b9b4a0}
+.fs-game main{display:flex;flex-direction:column;align-items:center}
+.fs-game .fs-head{align-self:stretch}
+/* A game is played, not read: a short header keeps the board on the first screen */
+.fs-game .fs-head{padding:clamp(18px,2.6vw,32px) var(--fs-edge)}
+.fs-game .fs-head h1{font-size:clamp(1.8rem,4vw,3.2rem);margin-bottom:.2em}
+.fs-game .fs-head p{font-size:clamp(.98rem,1.3vw,1.1rem)}
+.fs-game .fs-head[data-sign]::after{font-size:clamp(6rem,12vw,11rem)}
+.fs-game .page,.fs-game .game-container{margin:0 auto;padding-top:clamp(20px,3vw,40px)}
+.fs-game .btn,.fs-game button.btn{font:800 .9rem/1.2 var(--fs-display);padding:14px 20px;border:2px solid var(--fs-ink);background:var(--fs-ink);color:var(--fs-paper);cursor:pointer;min-height:48px}
+.fs-game .btn:hover{background:var(--fs-violet);border-color:var(--fs-violet);color:#fff}
+.fs-game .btn-ghost,.fs-game .btn-secondary{background:transparent;color:var(--fs-ink)}
+.fs-game .btn-teal{background:var(--fs-lime);color:var(--fs-ink)}
+.fs-game .btn:disabled{opacity:.45;cursor:default}
+.fs-game .status-bar{background:var(--fs-white);border:2px solid var(--fs-ink)}
+.fs-game .si-val{font:700 1.15rem/1.2 var(--fs-mono);color:var(--fs-ink)}
+.fs-game .si-lbl{font:.8rem/1.3 var(--fs-body);color:var(--fs-ink)}
+.fs-game .modal-overlay{background:rgba(24,23,25,.6)}
+.fs-game .modal{background:var(--fs-white);border:2px solid var(--fs-ink);box-shadow:10px 12px 0 var(--fs-violet)}
+.fs-game .lb-section{background:var(--fs-white);border:2px solid var(--fs-ink)}
+.fs-game .lb-title{font:800 1rem/1.2 var(--fs-display);color:var(--fs-ink)}
+.fs-game .msg{font-weight:700}
+
+/* Course pages whose modules open in the page. Screens: the landing, a module, its results. */
+body.fs-course .screen{display:none}body.fs-course .screen.active{display:block}
+body.fs-course .fs-site:has(.screen.active:not(#landing)) .fs-head{display:none}
+body.fs-course .screen:not(#landing){max-width:52rem;margin:0 auto;padding:clamp(24px,4vw,48px) var(--fs-edge) clamp(32px,5vw,64px)}
+body.fs-course div.mc{cursor:pointer}
+body.fs-course .mc.locked .mq::after{content:" · locked"}
+body.fs-course .bb{font:800 .85rem/1.2 var(--fs-display);padding:13px 18px;border:2px solid var(--fs-ink);background:transparent;color:var(--fs-ink);cursor:pointer;margin:1.5rem 0 0;min-height:48px}
+body.fs-course .bb:hover{background:var(--fs-ink);color:var(--fs-paper)}
+body.fs-course .screen h2:not(.fs-band),body.fs-course .screen h3,body.fs-course .les-title{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;line-height:1.12;color:var(--fs-ink)}
+body.fs-course .screen:not(#landing) h2,body.fs-course .les-title{font-size:clamp(1.5rem,3.4vw,2.4rem);margin:0 0 1rem}
+body.fs-course .screen:not(#landing) h3{font-size:clamp(1.1rem,2vw,1.4rem);margin:1.6rem 0 .6rem}
+body.fs-course .screen:not(#landing) p,body.fs-course .screen:not(#landing) li{line-height:1.65;font-size:1.0625rem}
+body.fs-course .fs-text .proof,body.fs-course .fs-text .disc{margin:0 0 1.2rem;padding:0;border:0;background:none;max-width:70ch}
+body.fs-course button{font-family:var(--fs-body)}
+/* The four-colour deck on a light page (as /assets/cards.css): spades black, hearts red, diamonds blue, clubs green */
+body.fs-page{--suit-spade:#181719;--suit-heart:#c8102e;--suit-diamond:#1d4ed8;--suit-club:#0a5a30}

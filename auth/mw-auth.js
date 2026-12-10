@@ -2,7 +2,7 @@
  * MathsWins Auth Module
  * Include on any page: <script src="/auth/mw-auth.js"></script>
  *
- * Renders a fixed top bar with Google Sign-In / user info.
+ * Draws the top bar (the site menu, Sign in or My account) and the sign-in pop-up.
  * Gates purchases behind login — buy buttons become "Sign in to purchase".
  * Manages session JWT + localStorage access flags.
  * Decides all course access: mwAuth.canOpen(slug, moduleNumber), from the
@@ -49,6 +49,7 @@
 
   function clearSession() {
     try {
+      localStorage.removeItem('mw_resume');   // the "carry on where you left off" note written by /assets/lesson.js
       localStorage.removeItem(SESSION_KEY);
       localStorage.removeItem(USER_KEY);
     } catch (e) { /* ignore */ }
@@ -274,11 +275,12 @@
   // ---------------------------------------------------------------------------
 
   function handleGoogleCredential(response) {
+    closeSignIn();
     // Show loading state in the bar
     var bar = document.getElementById('mw-auth-bar');
     if (bar) {
       var inner = bar.querySelector('.mw-auth-inner');
-      if (inner) inner.innerHTML = '<span style="color:#d4a847;font-size:.8rem;">Signing in...</span>';
+      if (inner) inner.textContent = 'Signing in\u2026';
     }
 
     apiPost('/auth/google', { credential: response.credential })
@@ -342,6 +344,33 @@
   }
 
   // ---------------------------------------------------------------------------
+  // Carry on where you left off
+  // A lesson page calls noteModule() when a signed-in visitor has a module open;
+  // the note (course, module number, title) stays in this browser as mw_resume
+  // and is removed with the session. lastModule() gives it back only if it
+  // names a real module that is still open to the visitor.
+  // ---------------------------------------------------------------------------
+
+  function noteModule(slug, n, title) {
+    if (!currentUser || !canOpen(slug, n)) return;
+    try {
+      localStorage.setItem('mw_resume', JSON.stringify({ course: String(slug), module: Number(n), title: String(title || '').slice(0, 120) }));
+    } catch (e) { /* ignore */ }
+  }
+
+  function lastModule() {
+    if (!currentUser) return null;
+    var note = null;
+    try { note = JSON.parse(localStorage.getItem('mw_resume') || 'null'); } catch (e) { return null; }
+    if (!note || typeof note.course !== 'string') return null;
+    var MP = window.MW_PRICES;
+    var course = MP && MP.course ? MP.course(note.course) : null;
+    var n = Number(note.module);
+    if (!course || n !== Math.floor(n) || n < 1 || n > course.modules || !canOpen(course.slug, n)) return null;
+    return { course: course.slug, module: n, title: typeof note.title === 'string' ? note.title.slice(0, 120) : '' };
+  }
+
+  // ---------------------------------------------------------------------------
   // Refresh purchases
   // ---------------------------------------------------------------------------
 
@@ -370,42 +399,98 @@
   }
 
   // ---------------------------------------------------------------------------
-  // UI — fixed top bar
+  // UI: the top bar and the sign-in pop-up. Their styles are in
+  // /assets/four-signs.css (#mw-auth-bar, #mw-signin), not here.
   // ---------------------------------------------------------------------------
 
-  function injectStyles() {
-    if (document.getElementById('mw-auth-styles')) return;
-    var style = document.createElement('style');
-    style.id = 'mw-auth-styles';
-    style.textContent =
-      '#mw-auth-bar{position:fixed;top:0;left:0;right:0;z-index:99999;background:#0a0d14;border-bottom:1px solid #1e2638;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 1rem;font-family:Outfit,sans-serif;}' +
-      '#mw-auth-bar .mw-auth-brand{color:#d4a847;font-family:"Bebas Neue",sans-serif;font-size:1.1rem;letter-spacing:.04em;text-decoration:none;}' +
-      '#mw-auth-bar .mw-auth-inner{display:flex;align-items:center;gap:8px;}' +
-      '#mw-auth-bar .mw-auth-name{color:#e8ecf4;font-weight:600;font-size:.8rem;}' +
-      '#mw-auth-bar .mw-auth-signout{background:none;border:none;color:#4a5568;font-family:Outfit,sans-serif;font-size:.7rem;cursor:pointer;padding:0;}' +
-      '#mw-auth-bar .mw-auth-signout:hover{color:#d4a847;}' +
-      '#mw-auth-bar .mw-auth-signin-prompt{color:#4a5568;font-size:.8rem;display:flex;align-items:center;gap:8px;}' +
-      '#mw-auth-bar .mw-auth-account-link{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;background:transparent;border:1px solid #d4a847;border-radius:6px;color:#d4a847;font-family:Outfit,sans-serif;font-weight:600;font-size:.8rem;text-decoration:none;transition:background .2s,color .2s;cursor:pointer;white-space:nowrap;}' +
-      '#mw-auth-bar .mw-auth-account-link:hover{background:#d4a847;color:#050709;}' +
-      '#mw-auth-bar .mw-auth-account-link svg{width:16px;height:16px;fill:currentColor;}' +
-      'body{padding-top:44px !important;}' +
-      '.mw-buy-signin-gate{text-align:center;padding:1rem;background:rgba(212,168,71,.06);border:1px solid rgba(212,168,71,.2);border-radius:8px;margin:.5rem 0;}' +
-      '.mw-buy-signin-gate p{font-size:.85rem;color:#c8cdd8;margin-bottom:.75rem;}' +
-      '.mw-buy-signin-gate .mw-gate-btn{display:inline-block;padding:.5rem 1.5rem;background:#d4a847;color:#050709;font-family:Outfit,sans-serif;font-weight:700;font-size:.85rem;border:none;border-radius:6px;cursor:pointer;letter-spacing:.02em;}' +
-      '.mw-buy-signin-gate .mw-gate-btn:hover{opacity:.9;}';
-    document.head.appendChild(style);
-  }
+  var NAV = [
+    { href: '/#games', sign: '+', text: 'Games', match: /^\/games\// },
+    { href: '/academy/', sign: '×', text: 'Academy', match: /^\/academy\// },
+    { href: '/everyday/', sign: '÷', text: 'Everyday', match: /^\/everyday\// },
+    { href: '/tools/', sign: '−', text: 'Tools', match: /^\/tools\// },
+    { href: '/learn/', sign: '=', text: 'Learn', match: /^\/learn\// },
+    { href: '/about/', sign: '', text: 'About', match: /^\/about\// }
+  ];
 
   function createAuthBar() {
     if (document.getElementById('mw-auth-bar')) return;
-    injectStyles();
 
-    var bar = document.createElement('div');
+    var bar = document.createElement('header');
     bar.id = 'mw-auth-bar';
+    var path = window.location.pathname;
     bar.innerHTML =
-      '<a href="/" class="mw-auth-brand">MATHSWINS</a>' +
-      '<div class="mw-auth-inner"></div>';
+      '<a href="/" class="mw-auth-brand">Maths<b>Wins</b></a>' +
+      '<nav aria-label="Main navigation">' +
+        NAV.map(function (n) {
+          return '<a href="' + n.href + '"' + (n.match.test(path) ? ' aria-current="true"' : '') + '>' +
+            (n.sign ? '<span class="mw-sign" aria-hidden="true">' + n.sign + '</span>' : '') + n.text + '</a>';
+        }).join('') +
+        '<span class="mw-auth-inner"></span>' +
+      '</nav>';
     document.body.insertBefore(bar, document.body.firstChild);
+  }
+
+  // The sign-in pop-up: Google's own button (its rules require it, with its
+  // logo), and the emailed link for someone who has already bought. It opens
+  // over whatever page the visitor is on. The emailed link is the same request
+  // the /restore/ page makes, so it reaches only an address with purchases.
+  function createSignInDialog() {
+    var dialog = document.getElementById('mw-signin');
+    if (dialog) return dialog;
+    dialog = document.createElement('dialog');
+    dialog.id = 'mw-signin';
+    dialog.setAttribute('aria-labelledby', 'mw-signin-title');
+    dialog.innerHTML =
+      '<div class="mw-si-head">' +
+        '<div><h2 id="mw-signin-title">Sign in</h2><p>Sign in once and your courses follow you to any device.</p></div>' +
+        '<button class="mw-si-close" type="button" aria-label="Close sign in">×</button>' +
+      '</div>' +
+      '<div class="mw-si-way lime">' +
+        '<h3>Use your Google account</h3>' +
+        '<p>New here, or buying a course? This is the way in.</p>' +
+        '<div id="mw-g-signin-btn"></div>' +
+      '</div>' +
+      '<div class="mw-si-way">' +
+        '<h3>Already bought? Email me a link</h3>' +
+        '<p>No password. We send a link to the address you paid with; open it and you’re in.</p>' +
+        '<form novalidate><label for="mw-si-email">Your email address' +
+          '<input id="mw-si-email" name="email" type="email" inputmode="email" autocomplete="email"></label>' +
+          '<button class="mw-si-send" type="submit">Send the link</button></form>' +
+        '<output id="mw-si-result" for="mw-si-email" aria-live="polite"></output>' +
+        '<p class="mw-si-more"><a href="/privacy/">What we keep, and why</a></p>' +
+      '</div>';
+    document.body.appendChild(dialog);
+
+    dialog.querySelector('.mw-si-close').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
+    var form = dialog.querySelector('form'), email = dialog.querySelector('#mw-si-email');
+    var send = dialog.querySelector('.mw-si-send'), result = dialog.querySelector('#mw-si-result');
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var address = email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) { result.textContent = 'That doesn’t look like an email address. Check it and try again.'; return; }
+      send.disabled = true; result.textContent = 'Sending…';
+      apiPost('/request', { email: address }).then(function () {
+        result.textContent = 'If that email has purchases, we’ve sent an access link. Check your inbox.';
+      }, function () {
+        result.textContent = 'Something went wrong. Please check your connection and try again.';
+      }).then(function () { send.disabled = false; });
+    });
+    return dialog;
+  }
+
+  function openSignIn() {
+    if (currentUser) return;
+    var dialog = createSignInDialog();
+    if (dialog.open) return;
+    dialog.querySelector('#mw-si-result').textContent = '';
+    if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', '');
+    renderGoogleButton();
+  }
+
+  function closeSignIn() {
+    var dialog = document.getElementById('mw-signin');
+    if (dialog && dialog.open) dialog.close();
   }
 
   function updateUI() {
@@ -417,35 +502,20 @@
     if (!inner) return;
 
     if (currentUser) {
-      // Signed in — show user info
-      var initial = (currentUser.name || currentUser.email || '?').charAt(0).toUpperCase();
-      var pic = currentUser.picture
-        ? '<img src="' + currentUser.picture + '" style="width:28px;height:28px;border-radius:50%;border:2px solid #d4a847;" referrerpolicy="no-referrer" alt="">'
-        : '<div style="width:28px;height:28px;border-radius:50%;background:#d4a847;color:#050709;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;">' + initial + '</div>';
-
+      closeSignIn();
       inner.innerHTML =
-        '<a href="/account/" style="display:flex;align-items:center;gap:8px;text-decoration:none;">' +
-          pic +
-          '<div>' +
-            '<div class="mw-auth-name">' + escapeHtml(currentUser.name || currentUser.email) + '</div>' +
-            '<span style="font-size:.65rem;color:#4a5568;">My Account</span>' +
-          '</div>' +
-        '</a>' +
-        '<button class="mw-auth-signout" id="mw-signout-btn" style="margin-left:4px;">Sign out</button>';
-
+        '<span class="mw-auth-name">' + escapeHtml(currentUser.name || currentUser.email) + '</span>' +
+        '<a href="/account/" class="mw-auth-account-link">My account</a>' +
+        '<button class="mw-auth-signout" id="mw-signout-btn" type="button">Sign out</button>';
       document.getElementById('mw-signout-btn').addEventListener('click', signOut);
 
       // Show buy buttons (user is signed in)
       showBuyButtons();
       updateBuySection();
     } else {
-      // Not signed in — show Google button only (My Account appears after sign-in)
-      inner.innerHTML =
-        '<div class="mw-auth-signin-prompt">' +
-          '<div id="mw-g-signin-btn"></div>' +
-        '</div>';
-
-      if (gisLoaded) renderGoogleButton();
+      inner.innerHTML = '<button class="mw-auth-signin" id="mw-signin-btn" type="button" aria-haspopup="dialog">Sign in</button>';
+      var signInBtn = document.getElementById('mw-signin-btn');
+      if (signInBtn) signInBtn.addEventListener('click', openSignIn);
 
       // Gate buy buttons behind login
       gateBuyButtons();
@@ -453,16 +523,24 @@
     }
   }
 
+  // Google's button is drawn only inside the pop-up, and only by Google's own script.
   function renderGoogleButton() {
     var btnContainer = document.getElementById('mw-g-signin-btn');
-    if (!btnContainer || !window.google || !window.google.accounts) return;
+    if (!btnContainer) return;
+    if (!window.google || !window.google.accounts) {
+      // Google's script has not loaded (slow connection, or a content blocker).
+      btnContainer.textContent = 'Google sign-in has not loaded. Check your connection or content blocker, then reload the page.';
+      return;
+    }
+    btnContainer.textContent = '';
 
     google.accounts.id.renderButton(btnContainer, {
       type: 'standard',
-      shape: 'pill',
-      theme: 'filled_black',
-      size: 'medium',
-      text: 'signin',
+      shape: 'rectangular',
+      theme: 'outline',
+      size: 'large',
+      text: 'continue_with',
+      width: 280,
     });
   }
 
@@ -481,24 +559,11 @@
 
     section.innerHTML =
       '<div class="mw-buy-signin-gate">' +
-        '<p>Sign in with Google to unlock purchases</p>' +
-        '<div id="' + gateBtnId + '"></div>' +
+        '<p>Sign in to buy. It takes one click, and your purchase follows you to any device.</p>' +
+        '<button type="button" class="mw-gate-btn" id="' + gateBtnId + '">Sign in to buy</button>' +
       '</div>';
-
-    // Render a Google button inside the gate too
-    if (gisLoaded && window.google && window.google.accounts) {
-      var gateBtn = document.getElementById(gateBtnId);
-      if (gateBtn) {
-        google.accounts.id.renderButton(gateBtn, {
-          type: 'standard',
-          shape: 'pill',
-          theme: 'filled_black',
-          size: 'large',
-          text: 'signin_with',
-          width: 280,
-        });
-      }
-    }
+    var gateBtn = document.getElementById(gateBtnId);
+    if (gateBtn) gateBtn.addEventListener('click', openSignIn);
   }
 
   function gateBuyButtons() {
@@ -549,7 +614,6 @@
       if (covered && !label) {
         label = document.createElement('div');
         label.className = 'mw-owned-label';
-        label.style.cssText = 'display:inline-block;padding:.6rem 1.5rem;border:1px solid #2dd4a0;border-radius:6px;color:#2dd4a0;font-family:Outfit,sans-serif;font-weight:600;font-size:.85rem;';
         box.appendChild(label);
       }
       if (label) {
@@ -645,6 +709,9 @@
       });
       // Re-render UI now that GIS is ready
       updateUI();
+      // If the pop-up was opened before Google's script arrived, draw its button now.
+      var dialog = document.getElementById('mw-signin');
+      if (dialog && dialog.open) renderGoogleButton();
     };
     document.head.appendChild(script);
   }
@@ -663,8 +730,7 @@
     note.id = 'mw-payment-notice';
     note.setAttribute('role', 'status');
     note.textContent = text || CHECKOUT_NOTICE;
-    note.style.cssText = 'margin:1rem auto;max-width:40rem;padding:.8rem 1rem;border:1px solid #d4a847;border-radius:8px;' +
-      'background:rgba(212,168,71,.08);color:#e8eaf0;font-family:Outfit,system-ui,sans-serif;font-size:.85rem;line-height:1.5;text-align:center';
+    note.className = 'mw-payment-notice';   // styled in /assets/four-signs.css
     // Sit just before the buy section, so mw-auth's sign-in gate (which rewrites
     // the section's contents) leaves the notice in place.
     var ids = ['mw-buy-section', 'mw-premium-section'];
@@ -710,6 +776,9 @@
     createAuthBar();
     loadGoogleGIS();
     restoreSession();
+    // Draw the signed-out bar and gate the buy buttons now, without waiting for
+    // Google's script: it may be slow or blocked, and the emailed link needs no Google.
+    if (!currentUser) updateUI();
     applyModuleLocks();
     handleCheckoutReturn();
   }
@@ -735,6 +804,9 @@
     getTier: getTier,
     hasAccess: hasAccess,
     signOut: signOut,
+    openSignIn: openSignIn,
+    noteModule: noteModule,
+    lastModule: lastModule,
     setSessionFromResponse: setSessionFromResponse,
     refreshPurchases: refreshPurchases,
     onAuthChange: function (fn) {

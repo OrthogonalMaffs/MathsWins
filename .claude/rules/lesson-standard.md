@@ -78,7 +78,7 @@ A lesson may end with a calculator: `tool: { name, intro }`. It is built after t
 
 ## Design
 - `lesson.css` and `cards.css` are the shared layer. A lesson page has no `<style>` block, no `style` attribute, no colour and no CSS variable of its own. A new kind of box is a new class and colour in `lesson.css`, added to the box list in `build-lessons.js` and `test-lessons.js`.
-- One colour per kind of box; the left edge and the tag carry it. `--accent` is the course colour.
+- Colours come from `/assets/four-signs.css` and mean something: lime marks the point to keep (the one-sentence version, recaps, a right answer), orange a warning (traps, why it matters, a wrong answer), violet the learner's move (terms, questions, buttons). A maths box is drawn as a receipt.
 - Cards use a four-colour deck, fixed in `cards.css`: spades black, hearts red, diamonds blue, clubs green. Write `[[Ah]]` for a small card in text; a `felt` block draws a hand. No page sets a suit colour.
 
 ## Access
