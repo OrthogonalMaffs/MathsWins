@@ -243,18 +243,18 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Emergency fund calculator</span></p>
 <h1>Emergency fund calculator</h1>
 <p>How long could you survive without income? Enter your monthly expenses, see your targets, and find out exactly how long it takes to build your safety net.</p>
-<p class="fs-start"><a class="fs-btn" href="/everyday/compound-interest/">Compound Interest Course (Free) &rarr;</a></p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/compound-interest/">Compound interest course (free) &rarr;</a></p>
 </div>
 <div class="container">
 <div class="panel">
   <div class="panel-title">Monthly essential expenses</div>
   <div class="expense-grid">
     <div class="fg">
-      <label>Rent / Mortgage (&pound;)</label>
+      <label>Rent / mortgage (&pound;)</label>
       <input type="number" id="rent" min="0" step="10" placeholder="850">
     </div>
     <div class="fg">
-      <label>Council Tax (&pound;)</label>
+      <label>Council tax (&pound;)</label>
       <input type="number" id="councilTax" min="0" step="10" placeholder="150">
     </div>
     <div class="fg">
@@ -277,29 +277,29 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       <div class="hint">Life, home, contents</div>
     </div>
     <div class="fg">
-      <label>Minimum Debt Payments (&pound;)</label>
+      <label>Minimum debt payments (&pound;)</label>
       <input type="number" id="debtPayments" min="0" step="10" placeholder="0">
       <div class="hint">Credit cards, loans &mdash; minimums only</div>
     </div>
     <div class="fg">
-      <label>Other Essentials (&pound;)</label>
+      <label>Other essentials (&pound;)</label>
       <input type="number" id="otherEssentials" min="0" step="10" placeholder="100">
       <div class="hint">Phone, childcare, prescriptions, etc.</div>
     </div>
   </div>
   <div class="savings-row">
     <div class="fg" style="margin-bottom:0">
-      <label>Current Emergency Savings (&pound;)</label>
+      <label>Current emergency savings (&pound;)</label>
       <input type="number" id="currentSavings" min="0" step="100" value="0" placeholder="0">
       <div class="hint">What you have set aside right now</div>
     </div>
     <div class="fg" style="margin-bottom:0">
-      <label>Monthly Amount You Can Save (&pound;)</label>
+      <label>Monthly amount you can save (&pound;)</label>
       <input type="number" id="monthlySaving" min="0" step="10" placeholder="200">
       <div class="hint">After all expenses and debt payments</div>
     </div>
   </div>
-  <button class="calc-btn" onclick="calculate()">Calculate My Emergency Fund</button>
+  <button class="calc-btn" onclick="calculate()">Calculate my emergency fund</button>
 </div>
 
 <div class="results" id="results">
@@ -346,7 +346,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <h3>The arithmetic is simple &mdash; the discipline is not</h3>
   <p>Your emergency fund target is just multiplication:</p>
-  <div class="formula">Target = Monthly essential expenses &times; Number of months</div>
+  <div class="formula">Target = monthly essential expenses &times; number of months</div>
   <p>The hard part is not the calculation &mdash; it is the consistency of saving. Which is exactly why knowing your number matters. A vague goal of "save more" fails. A specific target of "&pound;7,200 for six months" gives you something concrete to track.</p>
 
   <h3>Where to keep it</h3>
@@ -392,7 +392,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="cta-card" style="border-left-color:var(--gold);margin-top:1rem">
   <h3>Debt snowball calculator &mdash; free tool</h3>
   <p>Already have debt? Compare snowball and avalanche methods side by side. See exactly how much money and time each strategy saves.</p>
-  <a href="/tools/debt-snowball/" class="cta-link" style="color:var(--gold)">Try the Debt Snowball Calculator &rarr;</a>
+  <a href="/tools/debt-snowball/" class="cta-link" style="color:var(--gold)">Try the debt snowball calculator &rarr;</a>
 </div>
 
 </div>
@@ -477,7 +477,7 @@ function calculate() {
     }
 
     cardsHTML += '<div class="target-card' + (reached ? ' reached' : '') + '">';
-    if (reached) cardsHTML += '<div class="tc-badge">REACHED</div>';
+    if (reached) cardsHTML += '<div class="tc-badge">Reached</div>';
     cardsHTML += '<div class="tc-title">' + t.label.toUpperCase() + '</div>';
     cardsHTML += '<div class="tc-row"><span class="tc-label">Target</span><span class="tc-val bright">&pound;' + fmt(target) + '</span></div>';
     cardsHTML += '<div class="tc-row"><span class="tc-label">Still needed</span><span class="tc-val ' + (needed > 0 ? 'sky' : 'green') + '">&pound;' + fmt(needed) + '</span></div>';

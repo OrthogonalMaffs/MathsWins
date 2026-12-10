@@ -253,7 +253,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Pension gap calculator</span></p>
 <h1>Pension gap calculator</h1>
 <p>Enter your age, salary, and contributions &mdash; see your projected pension pot, retirement income, and exactly how much more you need to save.</p>
-<p class="fs-start"><a class="fs-btn" href="/everyday/pensions/">Pension Maths Course (Free) &rarr;</a></p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/pensions/">Pension maths course (free) &rarr;</a></p>
 </div>
 <div class="container">
 <div class="panel">
@@ -318,7 +318,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <h4>Starting at 25 vs starting at 35 &mdash; &pound;100/month</h4>
     <table>
       <thead>
-        <tr><th>Scenario</th><th>Monthly</th><th>Years</th><th>Total Contributed</th><th>Pot at 67 (5% growth)</th></tr>
+        <tr><th>Scenario</th><th>Monthly</th><th>Years</th><th>Total contributed</th><th>Pot at 67 (5% growth)</th></tr>
       </thead>
       <tbody>
         <tr><td>Start at 25</td><td>&pound;100</td><td>42</td><td>&pound;50,400</td><td class="highlight">&pound;163,240</td></tr>
@@ -589,7 +589,7 @@ function calculate() {
   resultsEl.innerHTML = `
     <div class="summary-cards">
       <div class="summary-card">
-        <div class="sc-label">Projected Pot at ${r.retirementAge}</div>
+        <div class="sc-label">Projected pot at ${r.retirementAge}</div>
         <div class="sc-value sc-gold">${fmt(r.finalPot)}</div>
       </div>
       <div class="summary-card">
@@ -602,7 +602,7 @@ function calculate() {
         <div class="sc-value sc-sky">${fmt(salary)}/year</div>
       </div>
       <div class="summary-card">
-        <div class="sc-label">The Gap</div>
+        <div class="sc-label">The gap</div>
         <div class="sc-value ${gapClass}">${gapText}</div>
         ${hasGap ? '<div class="sc-sub">Shortfall vs current salary</div>' : '<div class="sc-sub">Income exceeds current salary</div>'}
       </div>

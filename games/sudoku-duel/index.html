@@ -274,7 +274,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div class="timer-start-area" id="timer-start-area">
     <span class="timer-hint">Study the board. Start the timer when you're ready to solve.</span>
-    <button class="btn btn-gold" onclick="startTimer()" style="flex-shrink:0">Start Timer</button>
+    <button class="btn btn-gold" onclick="startTimer()" style="flex-shrink:0">Start timer</button>
   </div>
 
   <div class="board-wrap">
@@ -297,7 +297,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div class="lb-section">
     <div class="lb-header">
-      <span class="lb-title">Today's Leaderboard</span>
+      <span class="lb-title">Today's leaderboard</span>
       <button class="btn btn-ghost" style="padding:0.3rem 0.7rem;font-size:0.875rem" onclick="renderLB('')">Refresh</button>
     </div>
     <div class="lb-body" id="lb-out"><div class="lb-empty">No scores yet — be the first.</div></div>
@@ -320,7 +320,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     </div>
     <div class="modal-acts">
       <button class="btn btn-ghost" onclick="shareResult()">Share</button>
-      <button class="btn btn-gold" id="modal-submit-btn" onclick="submitToLB()">Submit Score</button>
+      <button class="btn btn-gold" id="modal-submit-btn" onclick="submitToLB()">Submit score</button>
     </div>
   </div>
 </div>
@@ -535,7 +535,7 @@ function undoMove() {
 function toggleNotes() {
   notesMode = !notesMode;
   const btn = document.getElementById('notes-btn');
-  btn.textContent = notesMode ? '✎ Notes ON' : '✎ Notes';
+  btn.textContent = notesMode ? '✎ Notes on' : '✎ Notes';
   btn.classList.toggle('active', notesMode);
 }
 
@@ -640,7 +640,7 @@ function endGame(won) {
 
 function showModal(won, secs) {
   document.getElementById('modal').classList.remove('hidden');
-  document.getElementById('modal-result').textContent = won ? 'Board Solved!' : 'Hard Luck.';
+  document.getElementById('modal-result').textContent = won ? 'Board solved!' : 'Hard luck.';
   document.getElementById('modal-result').className = 'modal-result '+(won?'win':'lose');
   document.getElementById('modal-sub').textContent = won ? 'Mathematical precision.' : 'Better luck tomorrow.';
 

@@ -256,7 +256,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Rent vs buy calculator</span></p>
 <h1>Rent vs buy calculator</h1>
 <p>The big life question, answered with maths. Enter your numbers and see the true cost of renting versus buying over 5&ndash;25 years &mdash; including every hidden cost most people miss.</p>
-<p class="fs-start"><a class="fs-btn" href="/everyday/mortgages/">Mortgage Maths Course (Free) &rarr;</a></p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/mortgages/">Mortgage maths course (free) &rarr;</a></p>
 </div>
 <div class="container">
 <div class="panel">
@@ -324,7 +324,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       </div>
     </div>
   </div>
-  <button class="calc-btn" onclick="calculate()">Compare Rent vs Buy</button>
+  <button class="calc-btn" onclick="calculate()">Compare rent vs buy</button>
 </div>
 
 <div class="results" id="results"></div>
@@ -347,7 +347,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <p>Early mortgage payments are almost entirely interest. On a &pound;270,000 mortgage at 5%, your first month&rsquo;s payment of &pound;1,578 includes &pound;1,125 of interest and only &pound;453 of principal. It takes years before the majority of each payment goes toward the actual debt.</p>
   <div class="formula">Monthly payment = P &times; r &times; (1 + r)^n / ((1 + r)^n &minus; 1)<br>where P = loan, r = monthly rate, n = total months</div>
 
-  <h3>Stamp Duty</h3>
+  <h3>Stamp duty</h3>
   <p>UK stamp duty (SDLT) applies in bands: 0% up to &pound;125,000, then 2% on the next &pound;125,000, 5% on &pound;250,001&ndash;&pound;925,000, and so on. On a &pound;300,000 property, stamp duty is &pound;2,500. This is a sunk cost &mdash; it never comes back.</p>
 
   <div class="pln">Buying is not always better. If rent is low relative to the property price, investing the deposit can outperform property equity. This calculator shows your specific numbers &mdash; not generalisations, not rules of thumb, just the maths.</div>
@@ -641,7 +641,7 @@ function calculate() {
   html += '<div class="breakdown-section"><h3>Year-by-year breakdown</h3><div class="breakdown-grid">';
 
   // Renting table
-  html += '<div class="breakdown-panel"><div class="breakdown-table-wrap"><table class="breakdown-table"><thead><tr><th>Year</th><th>Monthly Rent</th><th>Cum. Rent</th><th>Deposit Value</th><th>Net Position</th></tr></thead><tbody>';
+  html += '<div class="breakdown-panel"><div class="breakdown-table-wrap"><table class="breakdown-table"><thead><tr><th>Year</th><th>Monthly rent</th><th>Cum. Rent</th><th>Deposit value</th><th>Net position</th></tr></thead><tbody>';
   let rentForTable = rent;
   for (const d of yearlyData) {
     const monthRent = (d.year === 1) ? rent : rentForTable;
@@ -652,7 +652,7 @@ function calculate() {
   html += '</tbody></table></div></div>';
 
   // Buying table
-  html += '<div class="breakdown-panel"><div class="breakdown-table-wrap"><table class="breakdown-table"><thead><tr><th>Year</th><th>Property Value</th><th>Mortgage Left</th><th>Equity</th><th>Net Position</th></tr></thead><tbody>';
+  html += '<div class="breakdown-panel"><div class="breakdown-table-wrap"><table class="breakdown-table"><thead><tr><th>Year</th><th>Property value</th><th>Mortgage left</th><th>Equity</th><th>Net position</th></tr></thead><tbody>';
   for (const d of yearlyData) {
     html += `<tr><td>Year ${d.year}</td><td>${fmt(d.propertyValue)}</td><td style="color:var(--red);">${fmt(d.mortgageBalance)}</td><td style="color:var(--cyan);">${fmt(d.equity)}</td><td style="color:${d.buyNet >= 0 ? 'var(--green)' : 'var(--red)'};">${fmt(d.buyNet)}</td></tr>`;
   }

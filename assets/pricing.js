@@ -56,7 +56,7 @@
     {
       slug: 'craps', name: "CRAPS DECODED", accent: 'var(--gold)', modules: 5,
       tiers: { full: 3.99 },
-      desc: "The most intimidating game in the casino has the best AND worst bets, inches apart. The odds bet has 0% house edge — the only fair bet in any casino.",
+      desc: "The most intimidating game in the casino has the best and worst bets, inches apart. The odds bet has 0% house edge — the only fair bet in any casino.",
       stats: [{ num: "0%", label: "Odds bet edge", color: "var(--green)" }, { num: "16.67%", label: "\"Any 7\" edge", color: "var(--red)" }, { num: "36", label: "Dice outcomes" }]
     },
     {
@@ -130,7 +130,7 @@
 
   function eyebrow(c) {
     var n = tierCount(c);
-    return c.modules + ' Modules \u00b7 ' + (n > 1 ? n + ' Tiers' : 'Single Tier');
+    return c.modules + ' modules \u00b7 ' + (n > 1 ? n + ' tiers' : 'Single tier');
   }
 
   // Stored flag value -> highest module it opens, for one course.

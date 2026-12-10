@@ -148,7 +148,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </div>
 <div class="container">
 <div class="stats-bar"><div class="stat-cell"><span class="stat-num">~9%</span><span class="stat-label">Actual chance with "99% accurate" test</span></div><div class="stat-cell"><span class="stat-num">2/3</span><span class="stat-label">You should switch (Monty Hall)</span></div><div class="stat-cell"><span class="stat-num">23</span><span class="stat-label">People for 50% birthday match</span></div><div class="stat-cell"><span class="stat-num">£0</span><span class="stat-label">Cost — always free</span></div></div>
-<nav class="module-nav" id="moduleNav"><div class="module-pill active" data-module="1">1 · Base Rates</div><div class="module-pill" data-module="2">2 · Bayes' Theorem</div><div class="module-pill" data-module="3">3 · Monty Hall</div><div class="module-pill" data-module="4">4 · Birthday Problem</div></nav>
+<nav class="module-nav" id="moduleNav"><div class="module-pill active" data-module="1">1 · Base rates</div><div class="module-pill" data-module="2">2 · Bayes' Theorem</div><div class="module-pill" data-module="3">3 · Monty Hall</div><div class="module-pill" data-module="4">4 · Birthday Problem</div></nav>
 
 <div class="mc active" id="module1"><div class="mh"><h2>Module 1: Base rate neglect</h2><p>The most common probability error in medicine, law, and everyday life.</p></div>
 <div class="tut"><h3>The medical test problem</h3><p>A disease affects 1 in 1,000 people. A test is 99% accurate. You test positive. What's the probability you actually have the disease?</p><p>Most people say 99%. The answer is approximately <strong>9%</strong>.</p><div class="dg"><strong>This isn't a trick.</strong> It's a genuine failure of human intuition. Almost everyone — including many doctors — gets this wrong.</div></div>
@@ -187,7 +187,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="mc" id="module4"><div class="mh"><h2>Module 4: The birthday problem</h2><p>How many people for a 50% chance two share a birthday? Just 23.</p></div>
 <div class="tut"><h3>The maths</h3>
 <div class="mb">P(no match among n people) =<br>365/365 × 364/365 × ... × (365−n+1)/365<br><br>n=23: P(match) = <span class="result">50.7%</span><br>n=30: <span class="result">70.6%</span> | n=50: <span class="result">97.0%</span> | n=70: <span class="result">99.9%</span></div>
-<div class="pln">People expect ~183 (half of 365). The answer is 23. You're not looking for someone with YOUR birthday — you're looking for ANY pair. With 23 people there are 253 possible pairs. That's 253 chances for a match.</div>
+<div class="pln">People expect ~183 (half of 365). The answer is 23. You're not looking for someone with <strong>your</strong> birthday — you're looking for <strong>any</strong> pair. With 23 people there are 253 possible pairs. That's 253 chances for a match.</div>
 <div class="pt"><strong>The principle:</strong> When there are many opportunities for a match, probability rises much faster than intuition suggests. This applies to hash collisions in computing, coincidences in life, and why "unlikely" events happen more often than you'd expect.</div></div>
 <div class="cc"><h3>Birthday calculator</h3><p class="cs">How many people for a given probability?</p>
 <div class="ir"><label>People in the room:</label><input type="text" class="ci" id="bd_n" value="23" style="width:70px"><input type="range" class="sl" id="bd_s" min="2" max="100" value="23"></div>

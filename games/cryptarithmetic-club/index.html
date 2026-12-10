@@ -226,20 +226,20 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <div class="digit-palette" id="digit-palette"></div>
 
   <div class="hint-row">
-    <button class="btn btn-teal" id="hint-btn" onclick="revealHint()" disabled>Reveal One Letter (−150 pts)</button>
+    <button class="btn btn-teal" id="hint-btn" onclick="revealHint()" disabled>Reveal one letter (−150 pts)</button>
     <span class="hint-cost" id="hint-cost">3 hints remaining</span>
   </div>
 
   <div class="check-result" id="check-result"></div>
 
   <div class="controls">
-    <button class="btn btn-ghost" onclick="clearAll()">Clear All</button>
+    <button class="btn btn-ghost" onclick="clearAll()">Clear all</button>
     <button class="btn btn-ghost" id="skip-btn" onclick="skipPuzzle()">Skip</button>
     <button class="btn btn-gold" id="check-btn" onclick="checkAnswer()">Check</button>
   </div>
 
   <div class="progress-row" id="progress-row"></div>
-  <button class="btn btn-ghost" id="start-btn" onclick="startGame()" style="width:100%">Start Game</button>
+  <button class="btn btn-ghost" id="start-btn" onclick="startGame()" style="width:100%">Start game</button>
 
   <div class="lb-section">
     <div class="lb-header"><span class="lb-title">Leaderboard</span></div>
@@ -256,8 +256,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       <input class="name-input" id="name-input" type="text" maxlength="20" placeholder="Anonymous">
     </div>
     <div class="modal-acts">
-      <button class="btn btn-ghost" onclick="resetGame()">Play Again</button>
-      <button class="btn btn-gold" onclick="submitToLB()">Submit Score</button>
+      <button class="btn btn-ghost" onclick="resetGame()">Play again</button>
+      <button class="btn btn-gold" onclick="submitToLB()">Submit score</button>
     </div>
   </div>
 </div>
@@ -580,7 +580,7 @@ function endGame(){
   gameActive=false;clearTimeout(qTimer);cancelAnimationFrame(animFrame);
   setTimeout(()=>{
     document.getElementById('modal').classList.remove('hidden');
-    const v=solved>=6?'Master Cryptanalyst':solved>=4?'Skilled Solver':solved>=2?'Getting There':'Try Again';
+    const v=solved>=6?'Master Cryptanalyst':solved>=4?'Skilled solver':solved>=2?'Getting there':'Try again';
     document.getElementById('modal-result').textContent=v;
     document.getElementById('modal-score').innerHTML=`
       <div class="ms-item"><span class="ms-val">${score.toLocaleString()}</span><span class="ms-lbl">Score</span></div>
@@ -594,7 +594,7 @@ function endGame(){
 function resetGame(){
   document.getElementById('modal').classList.add('hidden');
   document.getElementById('start-btn').style.display='block';
-  document.getElementById('start-btn').textContent='Play Again';
+  document.getElementById('start-btn').textContent='Play again';
   document.getElementById('eq-display').textContent='Loading…';
   document.getElementById('assignment-grid').innerHTML='';
   document.getElementById('check-result').style.display='none';

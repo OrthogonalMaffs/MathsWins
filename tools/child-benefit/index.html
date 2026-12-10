@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Child Benefit Calculator UK — HICBC & NI Credits | MathsWins</title>
-<meta name="description" content="Should you claim Child Benefit? Calculate the High Income Child Benefit Charge, see how much you keep, and why you should ALWAYS claim for National Insurance credits.">
+<meta name="description" content="Should you claim Child Benefit? Calculate the High Income Child Benefit Charge, see how much you keep, and why you should always claim for National Insurance credits.">
 <meta property="og:title" content="Child Benefit Calculator UK — HICBC & NI Credits | MathsWins">
-<meta property="og:description" content="Calculate the High Income Child Benefit Charge, see how much you keep, and why you should ALWAYS claim for National Insurance credits.">
+<meta property="og:description" content="Calculate the High Income Child Benefit Charge, see how much you keep, and why you should always claim for National Insurance credits.">
 <meta property="og:url" content="https://mathswins.co.uk/tools/child-benefit/">
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MathsWins">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Child Benefit Calculator UK — HICBC & NI Credits | MathsWins">
-<meta name="twitter:description" content="Calculate the High Income Child Benefit Charge and see why you should ALWAYS claim.">
+<meta name="twitter:description" content="Calculate the High Income Child Benefit Charge and see why you should always claim.">
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 <link rel="canonical" href="https://mathswins.co.uk/tools/child-benefit/">
 <!-- gen:fonts -->
@@ -29,7 +29,7 @@
   "@type": "WebApplication",
   "name": "Child Benefit Calculator UK",
   "url": "https://mathswins.co.uk/tools/child-benefit/",
-  "description": "Should you claim Child Benefit? Calculate the High Income Child Benefit Charge, see how much you keep, and why you should ALWAYS claim for National Insurance credits.",
+  "description": "Should you claim Child Benefit? Calculate the High Income Child Benefit Charge, see how much you keep, and why you should always claim for National Insurance credits.",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
   "offers": {
@@ -230,7 +230,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Child Benefit calculator</span></p>
 <h1>Child Benefit calculator</h1>
 <p>Should you claim Child Benefit? See exactly how much you keep after the High Income Charge &mdash; and why you should always claim, even if every penny is clawed back.</p>
-<p class="fs-start"><a class="fs-btn" href="/everyday/tax/">UK Tax Maths (Free) &rarr;</a></p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/tax/">UK tax maths (free) &rarr;</a></p>
 </div>
 <div class="container">
 <div class="panel">
@@ -323,7 +323,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="cta-card">
   <h3>Understand the tax system</h3>
   <p>Our free UK Tax Maths course covers marginal rates, the &pound;100k personal allowance trap, Scottish tax differences, and more &mdash; all explained with clear mathematics.</p>
-  <a href="/everyday/tax/" class="cta-link">UK Tax Maths &mdash; Free Course &rarr;</a>
+  <a href="/everyday/tax/" class="cta-link">UK tax maths &mdash; free course &rarr;</a>
 </div>
 
 </div>
@@ -421,7 +421,7 @@ function calculate() {
     html += '<div class="result-row"><span class="result-label">Clawback rate</span><span class="result-val">1% per &pound;200 over &pound;60k</span></div>';
     html += '<div class="result-row"><span class="result-label">Clawback</span><span class="result-val red">' + clawbackPct + '% of benefit = ' + fmt(clawbackAmount) + '</span></div>';
     if (clawbackPct < 100) {
-      html += '<div class="result-row"><span class="result-label"><strong>You KEEP</strong></span><span class="result-val green"><strong>' + fmt(keepAmount) + ' per year</strong></span></div>';
+      html += '<div class="result-row"><span class="result-label"><strong>You keep</strong></span><span class="result-val green"><strong>' + fmt(keepAmount) + ' per year</strong></span></div>';
     }
     html += '</div>';
   }
@@ -432,13 +432,13 @@ function calculate() {
   } else if (clawbackPct < 100) {
     html += '<div class="verdict-box partial"><div class="big">You keep ' + fmt(keepAmount) + '/year</div><div class="sub">' + clawbackPct + '% clawed back &mdash; ' + fmt(clawbackAmount) + ' repaid via Self Assessment</div></div>';
   } else {
-    html += '<div class="verdict-box clawed"><div class="big">100% clawed back</div><div class="sub">The entire ' + fmt(totalBenefit) + ' is repaid via Self Assessment &mdash; but STILL claim it for NI credits</div></div>';
+    html += '<div class="verdict-box clawed"><div class="big">100% clawed back</div><div class="sub">The entire ' + fmt(totalBenefit) + ' is repaid via Self Assessment &mdash; but <strong>still</strong> claim it for NI credits</div></div>';
   }
 
   // NI credits warning (always shown)
   html += '<div class="warning-box">';
   html += '<h4>National Insurance credits &mdash; do not skip this</h4>';
-  html += '<p>Even if your benefit is fully clawed back, the non-working parent <strong>MUST</strong> claim Child Benefit to get National Insurance credits. Without these credits, they could lose years of State Pension entitlement (worth approximately <strong>&pound;329 per missing year, every year of retirement</strong>). Always claim, even if you opt out of payments.</p>';
+  html += '<p>Even if your benefit is fully clawed back, the non-working parent <strong>must</strong> claim Child Benefit to get National Insurance credits. Without these credits, they could lose years of State Pension entitlement (worth approximately <strong>&pound;329 per missing year, every year of retirement</strong>). Always claim, even if you opt out of payments.</p>';
   html += '</div>';
 
   // Pension sacrifice section

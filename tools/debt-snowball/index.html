@@ -285,7 +285,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Debt snowball calculator</span></p>
 <h1>Debt snowball calculator</h1>
 <p>Enter your debts, choose a strategy, and see exactly when you'll be debt-free. Snowball vs avalanche &mdash; side by side, with the maths that matters.</p>
-<p class="fs-start"><a class="fs-btn" href="/everyday/compound-interest/">Compound Interest Course (Free) &rarr;</a></p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/compound-interest/">Compound interest course (free) &rarr;</a></p>
 </div>
 <div class="container">
 <div class="panel">
@@ -303,7 +303,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     </div>
   </div>
   <div class="error-msg" id="errorMsg"></div>
-  <button class="calc-btn" onclick="calculate()">Calculate Payoff Plan</button>
+  <button class="calc-btn" onclick="calculate()">Calculate payoff plan</button>
 </div>
 
 <div class="results" id="results"></div>
@@ -330,17 +330,17 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <h4>Worked example: Three debts, &pound;200/month extra</h4>
     <table>
       <thead>
-        <tr><th>Debt</th><th>Balance</th><th>APR</th><th>Min Payment</th></tr>
+        <tr><th>Debt</th><th>Balance</th><th>APR</th><th>Min payment</th></tr>
       </thead>
       <tbody>
-        <tr><td>Store Card</td><td>&pound;800</td><td>29.9%</td><td>&pound;25</td></tr>
-        <tr><td>Credit Card</td><td>&pound;4,200</td><td>22.9%</td><td>&pound;85</td></tr>
-        <tr><td>Car Loan</td><td>&pound;8,500</td><td>6.9%</td><td>&pound;180</td></tr>
+        <tr><td>Store card</td><td>&pound;800</td><td>29.9%</td><td>&pound;25</td></tr>
+        <tr><td>Credit card</td><td>&pound;4,200</td><td>22.9%</td><td>&pound;85</td></tr>
+        <tr><td>Car loan</td><td>&pound;8,500</td><td>6.9%</td><td>&pound;180</td></tr>
       </tbody>
     </table>
-    <p><strong>Snowball order:</strong> Store Card (&pound;800) &rarr; Credit Card (&pound;4,200) &rarr; Car Loan (&pound;8,500)</p>
+    <p><strong>Snowball order:</strong> store card (&pound;800) &rarr; credit card (&pound;4,200) &rarr; car loan (&pound;8,500)</p>
     <p>The store card is gone in about 4 months. That frees up &pound;225/month for the credit card, which clears in roughly 15 more months. Then &pound;490/month hits the car loan.</p>
-    <p><strong>Avalanche order:</strong> Store Card (29.9%) &rarr; Credit Card (22.9%) &rarr; Car Loan (6.9%)</p>
+    <p><strong>Avalanche order:</strong> store card (29.9%) &rarr; credit card (22.9%) &rarr; car loan (6.9%)</p>
     <p>In this case, snowball and avalanche happen to agree &mdash; the smallest balance also has the highest APR. When they disagree, avalanche saves more money but snowball delivers the first payoff sooner.</p>
   </div>
 
@@ -403,7 +403,7 @@ function addDebtRow(name, balance, apr, minPay) {
   row.className = 'debt-row';
   row.id = 'debt-' + id;
   row.innerHTML = `
-    <div class="fg"><label>Debt name</label><input type="text" id="name-${id}" value="${name || ''}" placeholder="e.g. Credit Card"></div>
+    <div class="fg"><label>Debt name</label><input type="text" id="name-${id}" value="${name || ''}" placeholder="e.g. credit card"></div>
     <div class="fg"><label>Balance (&pound;)</label><input type="number" id="bal-${id}" value="${balance || ''}" min="1" step="100" placeholder="5000"></div>
     <div class="fg"><label>APR (%)</label><input type="number" id="apr-${id}" value="${apr || ''}" min="0" max="100" step="0.1" placeholder="22.9"></div>
     <div class="fg"><label>Min payment (&pound;/mo)</label><input type="number" id="min-${id}" value="${minPay || ''}" min="1" step="5" placeholder="85"></div>
@@ -690,8 +690,8 @@ function calculate() {
   const maxTimelineMonths = Math.max(snowball.months, avalanche.months);
 
   html += `<div class="timeline-grid">`;
-  html += buildTimeline('Snowball Payoff Timeline', 'snowball-title', snowball, maxTimelineMonths, colourMap);
-  html += buildTimeline('Avalanche Payoff Timeline', 'avalanche-title', avalanche, maxTimelineMonths, colourMap);
+  html += buildTimeline('Snowball payoff timeline', 'snowball-title', snowball, maxTimelineMonths, colourMap);
+  html += buildTimeline('Avalanche payoff timeline', 'avalanche-title', avalanche, maxTimelineMonths, colourMap);
   html += `</div>`;
 
   // Monthly breakdown
@@ -794,9 +794,9 @@ function toggleFaq(el) {
 }
 
 // Initialise with 3 rows
-addDebtRow('Credit Card', '', '', '');
-addDebtRow('Car Loan', '', '', '');
-addDebtRow('Store Card', '', '', '');
+addDebtRow('Credit card', '', '', '');
+addDebtRow('Car loan', '', '', '');
+addDebtRow('Store card', '', '', '');
 </script>
 </main>
 <!-- gen:site-footer -->

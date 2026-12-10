@@ -45,8 +45,8 @@ var P2 = gen.loadPrices(edited);
 gen.PAGES.forEach(function (page) {
   var html = fs.readFileSync(path.join(ROOT, page.file), 'utf8');
   var next = gen.applyToHtml(html, P2, page);
-  assert.ok(block(next).indexOf('97 Modules') !== -1, page.file + ': new module count shown');
-  assert.strictEqual(block(next).indexOf(lottery.modules + ' Modules · Single Tier'), -1, page.file + ': old lottery module count gone');
+  assert.ok(block(next).indexOf('97 modules') !== -1, page.file + ': new module count shown');
+  assert.strictEqual(block(next).indexOf(lottery.modules + ' modules · Single tier'), -1, page.file + ': old lottery module count gone');
   assert.strictEqual(block(next).indexOf('TEST-STAT-1') !== -1, page.stats, page.file + ': stat shown only where the page shows stats');
   assert.strictEqual(outside(next), outside(html), page.file + ': nothing outside the generated block changed');
 });

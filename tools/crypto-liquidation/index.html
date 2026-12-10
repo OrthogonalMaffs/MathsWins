@@ -147,7 +147,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <div class="fg"><label>Daily volatility (%)</label><input type="number" id="vol" value="3.5" min="0.1" max="50" step="0.1"><div style="font-family:var(--fs-body);font-size:0.875rem;color:var(--muted)">BTC: ~3.5%, ETH: ~4.5%, alts: 5-10%</div></div>
     <div class="fg"><label>Funding rate (%/8hr)</label><input type="number" id="funding" value="0.01" min="-0.5" max="0.5" step="0.001"></div>
   </div>
-  <button class="calc-btn" onclick="calculate()">Calculate Risk</button>
+  <button class="calc-btn" onclick="calculate()">Calculate risk</button>
 </div>
 
 <div class="results" id="results"></div>
@@ -262,7 +262,7 @@ function calculate(){
     <div class="panel" style="margin-top:1rem;">
       <div class="panel-title">Leverage comparison (${vol}% daily vol, 30-day horizon)</div>
       <table class="lev-table">
-        <thead><tr><th>Leverage</th><th>Liq Price</th><th>Distance</th><th>P(liq, 30d)</th></tr></thead>
+        <thead><tr><th>Leverage</th><th>Liq price</th><th>Distance</th><th>P(liq, 30d)</th></tr></thead>
         <tbody>${tableRows}</tbody>
       </table>
       <div class="pln">Higher leverage = closer liquidation = higher probability of total loss. At ${vol}% daily volatility, even 5× leverage has a significant liquidation probability within a month. The table shows the mathematical reality for every leverage level.</div>

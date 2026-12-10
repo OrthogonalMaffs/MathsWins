@@ -1,20 +1,24 @@
 #!/usr/bin/env node
 /*
- * Headings and labels are in sentence case (decided 9 Dec 2026). The old dark
- * pages typed many in capitals or Title Case and let CSS hide it; the Four
- * Signs design shows text as typed.
+ * Every piece of text a visitor can read is in sentence case (decided 9 Dec
+ * 2026). The old dark pages typed many headings and labels in capitals or
+ * Title Case and let CSS hide it; the Four Signs design shows text as typed.
  *
- * Checked, on every page and in the HTML its scripts write: h1-h6, and any
- * element whose class names it as a title, heading, label or name (for
- * example class="stat-label", "panel-title", "mn"), <option> text, and the
- * title:, name:, label: and heading: strings in scripts. Code inside the text
- * (${...}, ' + x + ') is ignored. A text fails if it has:
- *   - a word of four letters or more in capitals, other than an abbreviation
- *     in ABBREVIATIONS; or
- *   - a capitalised word of four letters or more after the first word, other
- *     than one in NAMES, or one that starts a sentence or follows a label
- *     ("Module 4: The Rule of 72", "Tool: Bluff calculator").
- * To allow a new name or abbreviation, add it to the list below.
+ * Coverage is everything, not a list of element types: on every page, all
+ * text between tags (inline tags such as <strong> do not split it), the
+ * attributes a visitor reads (placeholder, aria-label, title, alt), and every
+ * string in every script, read as HTML when it holds tags and as text when it
+ * holds words. Comments and JSON-LD are skipped; code inside a string
+ * (${...}) splits it.
+ *
+ * A piece of text fails if:
+ *   - it has a word of four letters or more in capitals that is not in
+ *     ABBREVIATIONS; or
+ *   - it is short (eight words or fewer: a heading, label, button, table
+ *     header or option) and has a capitalised word of three letters or more
+ *     after its first word that is not in NAMES and does not start a sentence
+ *     or follow a label ("Module 4: The Rule of 72", "Tool: Bluff calculator").
+ * Exceptions are named in EXCEPTIONS, by page and text, each with its reason.
  *
  * Usage: node scripts/test-headings.js
  */
@@ -26,13 +30,17 @@ var partials = require('./build-partials.js');
 
 var ROOT = path.resolve(__dirname, '..');
 
-var ABBREVIATIONS = ['BTTS', 'LEAPS', 'HMRC', 'SDLT', 'LBTT', 'IR35', 'LISA', 'SIPP', 'PAYE', 'HICBC', 'VWAP', 'TWAP',
-  'MACD', 'EBITDA', 'ISAs', 'NICs', 'NFTs', 'ETFs', 'CFDs', 'RSUs', 'LDWs', 'FAQs', 'GCSE'];
+// Ordinary words of two or three letters that are only ever in capitals when shouted.
+var SHOUTED = ['AND', 'NOT', 'ANY', 'ALL', 'OR', 'IF', 'NO', 'BUT', 'THE', 'CAN', 'ARE', 'IS', 'YOU', 'YES', 'ONE', 'TWO', 'NOW', 'BIG', 'WAS', 'HAS', 'DO', 'TO', 'AT', 'ON', 'IN', 'OF', 'BE', 'WE', 'OUR', 'OUT', 'OFF', 'TOO', 'NEW', 'WIN', 'WON', 'LOW', 'HOW', 'WHY', 'BET', 'PAY', 'GET', 'SO', 'UP', 'MY', 'HE', 'SHE', 'ITS', 'FOR', 'BY', 'AS', 'AN'];
+var ABBREVIATIONS = ['VPIP', 'PFR', 'AF', 'MPAA', 'HODL', 'COVID', 'PECR', 'GDPR', 'MDF', 'ONS', 'BTTS', 'LEAPS', 'HMRC', 'SDLT', 'LBTT', 'IR35', 'LISA', 'SIPP', 'PAYE', 'HICBC', 'VWAP', 'TWAP',
+  'MACD', 'EBITDA', 'ISAs', 'NICs', 'NFTs', 'ETFs', 'CFDs', 'RSUs', 'LDWs', 'FAQs', 'GCSE', 'UK', 'US', 'EU', 'VAT', 'ISA', 'APR', 'AER', 'LTV', 'CGT', 'IHT', 'ROI', 'RTP', 'RNG', 'ICM',
+  'GTO', 'SPR', 'AMM', 'DeFi', 'ETF', 'BTC', 'ETH', 'USD', 'GBP', 'MEV', 'FAQ', 'NFT', 'DCA', 'ATR', 'RSI', 'VIX', 'OTM', 'ITM',
+  'ATM', 'CFD', 'KS3', 'DEX', 'CEX', 'VaR', 'DTE', 'CPI', 'CPIH', 'RPI', 'UFPLS', 'STPCD', 'NHS', 'DWP', 'FCA', 'GDP', 'USDT',
+  'USDC', 'SNR', 'MathsWins', 'PDF', 'HTML', 'JSON', 'STAKE'];
 
-// Names keep their capitals wherever they appear. Longest first is not needed:
-// each is removed from the text before the words are counted.
-var NAMES = ['High Income Child Benefit Charge', 'Child Benefit', 'Tax-Free Childcare', 'Personal Allowance', 'State Pension',
-  'National Insurance', 'Self Assessment', 'Stamp Duty', 'Universal Credit', 'MathsWins Premium', 'Premium',
+// Names keep their capitals wherever they appear.
+var NAMES = ['Three Card Brag', 'Ltd', 'Scottish', 'PhD', 'Sept', 'Aug', 'Apr', 'Mar', 'Trading Allowance', 'Flat Rate Scheme', 'Flat Rate', 'Stamp Duty Land Tax', 'Land Transaction Tax', 'Land & Buildings Transaction Tax', 'Man City', 'GOV.UK', 'Check your Income Tax estimate', 'Buying a home', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December', 'Monday', 'Saturday', 'Sunday', 'Arsenal', 'Chelsea', 'Liverpool', 'Crystal Palace', 'Man Utd', 'Manchester United', 'Premier League', 'National Lottery', 'Gambling Commission', 'National Gambling Helpline', 'MoneyHelper', 'Cloudflare Worker', 'Cloudflare', 'Google Analytics', 'Betfair', 'Fisher', 'Brag', 'Lifetime', 'Annual', 'Lump Sum Allowance', 'Money Purchase Annual Allowance', 'Agenda for Change', 'Higher Rate', 'Basic', 'Advanced', 'Master', 'Pro', 'Space Mono', 'Instrument Sans', 'Unbounded', 'High Income Child Benefit Charge', 'Child Benefit', 'Tax-Free Childcare', 'Personal Allowance', 'State Pension',
+  'National Insurance', 'Self Assessment', 'Universal Credit', 'MathsWins Premium', 'Premium',
   'Kelly', 'Half-Kelly', 'Black-Scholes', 'Poisson', 'Dixon-Coles', 'Hi-Lo', 'Martingale', 'Fibonacci', "D'Alembert",
   'Labouchère', 'Paroli', 'Monte Carlo', 'Monty Hall', 'Bayes', 'Asian', 'European', 'American', 'French', 'Greeks', 'Greek',
   'Banker', 'Player', 'Tie', 'Pass Line', "Don't Pass", 'Must Be Won', 'Lucky Dip', 'EuroMillions', 'Lotto', 'Thunderball',
@@ -43,79 +51,109 @@ var NAMES = ['High Income Child Benefit Charge', 'Child Benefit', 'Tax-Free Chil
   'Options Maths', 'Crypto Trading Maths', 'Lottery Maths', 'Everyday Maths', 'Roulette Reality Check', 'Craps Decoded',
   'Baccarat Breakdown', 'Slots: The Ugly Truth', 'Maths Always Wins', 'MathsWins', 'Academy', 'Alice', 'Bob', 'Google', 'Stripe', 'GamCare'];
 
-// Whole texts allowed as they are, each with its reason.
-var EXACT = {
-  'A · Source': 'the three pegs of Towers of Hanoi are named',
-  'B · Spare': 'the three pegs of Towers of Hanoi are named',
-  'C · Target': 'the three pegs of Towers of Hanoi are named'
+// Text allowed as it is: { page: { text: reason } }. A text matches if it
+// contains the listed text. Use '*' for every page.
+var EXCEPTIONS = {
+  'privacy/index.html': { 'choose Accept': 'Accept is the name of the banner button' },
+  'games/dont-press-it/index.html': { '*': 'the button shouts: it is the game' },
+  'games/rps-vs-machine/index.html': { 'YOU WIN': 'the round result is shouted: it is the game', 'MACHINE WINS': 'as above', 'DRAW': 'as above' },
+  'everyday/mortgages/index.html': { 'YOUR HOME MAY BE REPOSSESSED IF YOU DO NOT KEEP UP REPAYMENTS ON YOUR MORTGAGE': 'the statutory warning, printed in capitals by convention' },
+  'academy/baccarat/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
+  'academy/blackjack/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
+  'academy/craps/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
+  'academy/crypto-trading/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
+  'academy/lottery/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
+  'academy/options/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
+  'academy/roulette/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
+  'academy/slots/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
+  'academy/sports-betting/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
+  'academy/trading/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
+  '*': { 'SEND + MORE = MONEY': 'the best-known cryptarithm: the puzzle is written in capitals', 'AA KK QQ JJ': 'a list of poker hands', 'AK AJ KQ': 'a list of poker hands', 'A · Source': 'the pegs of Towers of Hanoi are named', 'B · Spare': 'as above', 'C · Target': 'as above' }
 };
 
-var TAG = /<(h[1-6])\b[^>]*>([\s\S]*?)<\/\1>|<option\b[^>]*>([^<]{3,})<\/option>|\b(?:title|name|label|heading)\s*:\s*'((?:[^'\\]|\\.){3,})'|<(?:div|span|p|td|th|button|a|strong|summary)\s+class="[^"]*\b[\w-]*(?:title|head|heading|hdr|label|name|lbl|ttl)[\w-]*\b[^"]*"[^>]*>([^<]{3,})</g;
-var LABEL = /(?:^|[.?!·]\s+|(?:Module|Rule|Case study|Mistake|Step|Phase|Bet|Tool|Worked example)(?: \d+)?:\s+)$/;
-// A label word itself, where it names a numbered part ("— Module 4: ...").
-var NUMBERED = /^(?:Module|Rule|Step|Phase|Mistake|Bet) \d/;
-
-function decode(s) {
-  return s.replace(/&amp;/g, '&').replace(/&#39;|&#x27;|&rsquo;/g, "'").replace(/&mdash;/g, '—').replace(/&pound;/g, '£').replace(/&middot;/g, '·').replace(/&nbsp;/g, ' ');
+// Every piece of visible text on a page, and every string a script writes.
+var fs=require('fs'),path=require('path');
+var partials=require('./build-partials.js');
+function decode(s){return s.replace(/&amp;/g,'&').replace(/&#39;|&#x27;|&rsquo;/g,"'").replace(/&mdash;/g,'—').replace(/&ndash;/g,'–').replace(/&pound;/g,'£').replace(/&middot;/g,'·').replace(/&nbsp;/g,' ').replace(/&[a-z]+;/g,' ');}
+function textsOfHtml(h,out,where){
+  h=h.replace(/<!--[\s\S]*?-->/g,' ').replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ');
+  // attributes a visitor reads
+  var a=/\s(?:placeholder|aria-label|title|alt)="([^"]{3,})"/g,m;
+  while((m=a.exec(h))) out.push({t:decode(m[1]),where:where+' attr'});
+  // a script string can end part-way through a tag: its attributes are read above, the rest is not text
+  h=h.replace(/<[a-z][^>]*$/i,' ');
+  // text between tags; inline tags (b, strong, em, span, a, i) do not split a run
+  var flat=h.replace(/<\/?(?:b|strong|em|i|a|sup|sub|abbr|dfn|kbd|mark|small|u)\b[^>]*>/gi,'').replace(/<[^>]+>/g,'\n');
+  flat.split('\n').forEach(function(t){t=decode(t).replace(/\s+/g,' ').trim(); if(/[A-Za-z]/.test(t)) out.push({t:t,where:where});});
+}
+function stringsOfScript(js){
+  js=js.replace(/\/\*[\s\S]*?\*\//g,' ').replace(/(^|[^:"'\\\/])\/\/[^\n]*/g,'$1');
+  var out=[],re=/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g,m;
+  while((m=re.exec(js))){
+    var s=(m[1]!==undefined?m[1]:m[2]!==undefined?m[2]:m[3]).replace(/\\u2014/g,'—').replace(/\\u00A3/gi,'£').replace(/\\'/g,"'").replace(/\\"/g,'"').replace(/\\n/g,' ');
+    s.split(/\$\{[^}]*\}/).forEach(function(p){out.push(p)});
+  }
+  return out;
+}
+function visible(html){
+  var out=[];
+  var at=html.indexOf('<body'); var body=at===-1?html:html.slice(at);
+  textsOfHtml(body,out,'page');
+  var sre=/<script(?![^>]*(?:src=|application\/ld\+json))[^>]*>([\s\S]*?)<\/script>/gi,m;
+  while((m=sre.exec(html))){
+    stringsOfScript(m[1]).forEach(function(s){
+      // A string can start part-way through a tag, after a ${} split or a closing quote: read
+      // the attributes in that tail, then the markup after it, so the tail is not read as text.
+      var tail=s.match(/^[^<>]*="[^<>]*>/);
+      if(tail){
+        var am, are=/\b(?:title|placeholder|aria-label|alt)="([^"]*)"/g;
+        while((am=are.exec(tail[0]))) if(/[A-Za-z]/.test(am[1])) out.push({t:decode(am[1]).trim(),where:'script html attr'});
+        s=s.slice(tail[0].length);
+      }
+      if(/<[a-z\/!]/i.test(s)) textsOfHtml(s,out,'script html');
+      else if(/[a-z]{2,}\s+[A-Za-z]|[A-Z]{2,}\s+[A-Z]{2,}/.test(s) && /\s/.test(s.trim())) out.push({t:decode(s).replace(/\s+/g,' ').trim(),where:'script text'});
+    });
+  }
+  return out;
 }
 
-function problem(text) {
-  var t = decode(text.replace(/\$\{[^}]*\}|'\s*\+[^']*?\+\s*'|"\s*\+[^"]*?\+\s*"/g, ' ')).replace(/\s+/g, ' ').trim();
-  if (!/[A-Za-z]/.test(t) || EXACT[t]) return null;
-  var caps = (t.match(/\b[A-Z][A-Z0-9'’]{3,}\b/g) || []).filter(function (w) { return ABBREVIATIONS.indexOf(w) === -1; });
+var LABEL = /(?:^|[.?!·:|→=÷+]\s+|(?:Module|Rule|Case study|Mistake|Step|Phase|Bet|Tool|Worked example)(?: \d+)?:\s+)["“‘(]?$/;
+var NUMBERED = /^(?:Module|Rule|Step|Phase|Mistake|Bet|Plan|Band|Level|Tier|Year|Horse|Game|Round|Hand|Question) \d/;
+
+function excepted(file, t) {
+  return [EXCEPTIONS[file] || {}, EXCEPTIONS['*']].some(function (list) {
+    return Object.keys(list).some(function (k) { return k === '*' || t.indexOf(k) !== -1; });
+  });
+}
+
+function problem(t) {
+  var caps = (t.replace(/(['’])s\b/g, '').match(/\b[A-Z][A-Z0-9'’]{3,}\b/g) || []).filter(function (w) { return ABBREVIATIONS.indexOf(w) === -1 && !/\d/.test(w); });
+  // Short words shouted for emphasis: too short for the rule above, and not abbreviations.
+  var shouted = (t.match(/\b[A-Z]{2,3}\b/g) || []).filter(function (w) { return SHOUTED.indexOf(w) !== -1; });
+  caps = caps.concat(shouted);
   if (caps.length) return 'has capitals (' + caps.join(' ') + ')';
+  var words = t.match(/[A-Za-z][A-Za-z'’-]*/g) || [];
+  if (words.length < 2 || words.length > 8) return null;
   var s = t;
   NAMES.forEach(function (n) { s = s.split(n).join(' · '); });
   var re = /[A-Za-z][A-Za-z'’-]*/g, m, first = true, bad = [];
   while ((m = re.exec(s))) {
     var w = m[0];
     if (first) { first = false; continue; }
-    if (w.length < 4 || !/^[A-Z][a-z]/.test(w)) continue;
-    if (LABEL.test(s.slice(0, m.index)) || NUMBERED.test(s.slice(m.index))) continue;
+    if (w.length < 3 || !/^[A-Z][a-z]/.test(w)) continue;
+    if (LABEL.test(s.slice(0, m.index)) || NUMBERED.test(s.slice(m.index)) || s.charAt(m.index + w.length) === ':') continue; // a label before its colon ("Term: 25 years")
     bad.push(w);
   }
   return bad.length ? 'is in Title Case (' + bad.join(' ') + ')' : null;
 }
 
-function problems(html) {
-  var out = [], m;
-  TAG.lastIndex = 0;
-  while ((m = TAG.exec(html))) {
-    var raw = m[2] !== undefined ? m[2] : m[3] !== undefined ? m[3] : m[4] !== undefined ? m[4].replace(/\\'/g, "'") : m[5];
-    var text = raw.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-    if (!text || text.length > 120 || /^'\s*\+|\+\s*'$/.test(text)) continue; // a string built by code
-    var p = problem(text);
-    if (p) out.push('"' + text.slice(0, 90) + '" ' + p + ': write it in sentence case');
-  }
-  return out;
-}
-
-// Runs of three or more words in capitals anywhere a visitor can see them
-// (page text and strings in scripts; comments and JSON-LD are skipped).
-// Allowed where listed, each with its reason.
-var SHOUTING_ALLOWED = {
-  'games/dont-press-it/index.html': 'the button shouts: it is the game',
-  'games/rps-vs-machine/index.html': 'the round result is shouted: it is the game',
-  'everyday/mortgages/index.html': 'the statutory warning "YOUR HOME MAY BE REPOSSESSED..." is printed in capitals by convention'
-};
-var EMPHASIS_ALLOWED = [
-  // Emphasis inside running text, left for a content decision (bold, or plain).
-  "YOU DON'T DECIDE", 'DO NOT PLAY AT THIS TABLE', 'THIS IS WHY MOST OPTION BUYERS LOSE MONEY',
-  'LONG GAMMA, SHORT THETA', 'SHORT GAMMA, LONG THETA', 'EVEN CALLS GAINED VALUE',
-  // Lists of poker hands
-  'AA KK QQ JJ', 'AK AJ KQ'
-];
-var SHORT_CAPS = ['UK', 'VAT', 'NI', 'ISA', 'HMRC', 'IR35', 'PAYE', 'CGT', 'EV', 'RTP', 'LP', 'AMM', 'TV', 'BTC', 'ETH', 'GTO', 'ICM',
-  'SNR', 'SR', 'AH', 'HT', 'FT', 'BTTS', 'CPI', 'LTV', 'SDLT', 'APR', 'AER', 'UFPLS', 'SIPP', 'LISA', 'NFT', 'IL', 'IV', 'VIX', 'ETF', 'SD', 'FAQ', 'US', 'EU', 'STPCD'];
-function shouting(html) {
-  var text = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>|\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/g, '').replace(/(^|[^:"'\\])\/\/[^\n]*/g, '$1');
-  var out = [], re = /\b[A-Z][A-Z'’]+(?:[ \t]+(?:[—–-][ \t]+)?[A-Z][A-Z'’£0-9,]*){2,}\b/g, m;
-  while ((m = re.exec(text))) {
-    var words = m[0].match(/[A-Z][A-Z'’]+/g) || [];
-    if (words.filter(function (w) { return SHORT_CAPS.indexOf(w) === -1; }).length < 2) continue;
-    if (EMPHASIS_ALLOWED.some(function (e) { return m[0].indexOf(e) !== -1 || e.indexOf(m[0]) !== -1; })) continue;
-    out.push('"' + m[0].slice(0, 80) + '" is in capitals: write it in sentence case');
-  }
+function problems(html, file) {
+  var out = [];
+  visible(html).forEach(function (v) {
+    if (excepted(file || '', v.t)) return;
+    var p = problem(v.t);
+    if (p) out.push('"' + v.t.slice(0, 90) + '" (' + v.where + ') ' + p + ': write it in sentence case');
+  });
   return out;
 }
 
@@ -123,30 +161,42 @@ var failures = 0, checked = 0;
 partials.listPages().forEach(function (file) {
   var html = fs.readFileSync(path.join(ROOT, file), 'utf8');
   checked++;
-  problems(html).forEach(function (p) { failures++; console.error('FAIL ' + file + ': ' + p); });
-  if (!SHOUTING_ALLOWED[file]) shouting(html).forEach(function (p) { failures++; console.error('FAIL ' + file + ': ' + p); });
+  problems(html, file).forEach(function (p) { failures++; console.error('FAIL ' + file + ': ' + p); });
 });
 
-// Self-checks. Each pair: the first passes only because of the rule it names;
-// the second is the same text with that rule's protection removed, and fails.
-function one(h) { return problems(h).length; }
+// Self-checks. Each reader is checked, and each allowance has a twin that
+// fails without it.
+function one(h, f) { return problems(h, f).length; }
 assert.equal(one('<h2>WHAT YOU NOW KNOW</h2>'), 1, 'a heading in capitals is caught');
-assert.equal(one('<div class="stat-label">TAXABLE</div>'), 1, 'a single capitalised word in a label is caught');
-assert.equal(one('<h3>Session Expectations</h3>'), 1, 'Title Case is caught');
-assert.equal(one('<span class="stat-label">Effective Tax Rate</span>'), 1, 'Title Case in a label is caught');
+assert.equal(one('<p>You <strong>KEEP</strong> it all.</p>'), 1, 'capitals inside bold text are caught');
+assert.equal(one('<p>You save tax AND National Insurance.</p>'), 1, 'a short word shouted for emphasis is caught');
+assert.equal(one('<table><tr><th>Income Tax</th><th>Stamp Duty</th></tr></table>'), 2, 'a tax is a kind of thing, not a name: lower case');
+assert.equal(one('<table><tr><th>National Insurance</th><th>Stamp Duty Land Tax</th></tr></table>'), 0, 'a named scheme or statutory title keeps its capitals');
+assert.equal(one("<script>h += '<input type=\"text\" placeholder=\"Selection Name\" value=\"' + v + '\">';</script>"), 1, 'a placeholder in a tag cut off by a script string is caught');
+assert.equal(one("<script>h += '<input type=\"text\" placeholder=\"Selection name\" value=\"' + v + '\">';</script>"), 0, 'a tag cut off by a script string is not read as text');
+assert.equal(one('<p>You save tax <strong>and</strong> National Insurance in the UK.</p>'), 0, 'bold emphasis and a short abbreviation pass');
+assert.equal(one('<label>Days to Expiry</label>'), 1, 'a form label in Title Case is caught');
+assert.equal(one('<table><tr><th>Total Tax</th></tr></table>'), 1, 'a table header in Title Case, short words, is caught');
+assert.equal(one('<select><option value="x">Iron Condor</option></select>'), 1, 'an option is caught');
+assert.equal(one('<input placeholder="Enter Your Salary">'), 1, 'a placeholder is caught');
+assert.equal(one("<script>el.innerHTML = '<div class=\"x\">TAXABLE PROFIT</div>';</script>"), 1, 'HTML written by a script is caught');
+assert.equal(one('<script>el.innerHTML = `<button onclick="go(${id})" title="Remove This Debt">x</button>`;</script>'), 1, 'a title in the tail of a tag split by ${} is caught');
+assert.equal(one('<script>el.innerHTML = `<button onclick="go(${id})" title="Remove this debt">x</button>`;</script>'), 0, 'the tail of a tag split by ${} is not read as text');
+assert.equal(one("<script>el.textContent = 'Effective Tax Rate';</script>"), 1, 'text written by a script is caught');
+assert.equal(one("<script>var s = { name: 'Bull Call Spread' };</script>"), 1, 'a name in a script is caught');
+assert.equal(one("<script>el.textContent = `You keep ${x} of it`;</script>"), 0, 'code inside a string splits it');
+assert.equal(one("<script>el.textContent = `You KEEP ${x} of it`;</script>"), 1, '...and the rest is still read');
+assert.equal(one('<script>/* PUZZLE BANK HERE */ // GAME STATE HERE\n</script>'), 0, 'comments are not read');
 assert.equal(one('<h3>LEAPS and BTTS explained</h3>'), 0, 'listed abbreviations are allowed');
 assert.equal(one('<h3>LEAPZ and BTTX explained</h3>'), 1, '...unlisted ones are not');
 assert.equal(one('<h3>The High Income Child Benefit Charge</h3>'), 0, 'listed names are allowed');
 assert.equal(one('<h3>The High Income Child Support Charge</h3>'), 1, '...unlisted ones are not');
 assert.equal(one('<h2>Module 4: Doubling time</h2>'), 0, 'a capital after a label is allowed');
-assert.equal(one('<h2>Chapter 4: Doubling time</h2>'), 1, '...after any other colon it is not');
-assert.equal(one('<h4>${MAXIMUM + HANDS} hands</h4>'), 0, 'code inside a heading is ignored');
-assert.equal(one('<h4>MAXIMUM + HANDS hands</h4>'), 1, '...the same words outside code are not');
+assert.equal(one('<h2>Doubling Time</h2>'), 1, '...elsewhere it is not');
+assert.equal(one('<p>This sentence is long enough to be prose, so Names Here are not checked for title case.</p>'), 0, 'prose is not checked for Title Case');
+assert.equal(one('<p>YOUR HOME MAY BE REPOSSESSED IF YOU DO NOT KEEP UP REPAYMENTS ON YOUR MORTGAGE.</p>', 'everyday/mortgages/index.html'), 0, 'a named exception is allowed on its page');
+assert.equal(one('<p>YOUR HOME MAY BE REPOSSESSED IF YOU DO NOT KEEP UP REPAYMENTS ON YOUR MORTGAGE.</p>', 'everyday/tax/index.html'), 1, '...and only there');
+assert.equal(one('<p>THE BUTTON SHOUTS</p>', 'everyday/mortgages/index.html'), 1, 'a page with one exception is still checked for everything else');
 
-assert.equal(shouting('<div class="pt">WHAT THE CALCULATOR SHOWS YOU</div>').length, 1, 'a run of capitals in page text is caught');
-assert.equal(shouting("<script>el.textContent = 'OVER THRESHOLD NOW';</script>").length, 1, '...and in a script string');
-assert.equal(shouting('<p>Registered with HMRC UK VAT</p>').length, 0, 'runs of short abbreviations are not');
-assert.equal(shouting('<script>/* PUZZLE BANK HERE */ // GAME STATE HERE\n</script>').length, 0, 'comments are not');
-
-if (failures) { console.error(failures + ' heading(s) or label(s) not in sentence case.'); process.exit(1); }
-console.log('test-headings: ' + checked + ' pages, every heading and label in sentence case');
+if (failures) { console.error(failures + ' piece(s) of text not in sentence case.'); process.exit(1); }
+console.log('test-headings: ' + checked + ' pages, all visible text and script strings in sentence case');

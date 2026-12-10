@@ -244,7 +244,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Savings goal calculator</span></p>
 <h1>Savings goal calculator</h1>
 <p>Set a target and find out exactly how much to save each month &mdash; or enter your budget and see when you will reach your goal. The maths of building something real.</p>
-<p class="fs-start"><a class="fs-btn" href="/everyday/compound-interest/">Compound Interest Course (Free) &rarr;</a></p>
+<p class="fs-start"><a class="fs-btn" href="/everyday/compound-interest/">Compound interest course (free) &rarr;</a></p>
 </div>
 <div class="container">
 <!-- Mode Toggle -->
@@ -413,7 +413,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="cta-card">
   <h3>Understand the maths behind your money</h3>
   <p>This calculator gives you the numbers. Our free Compound Interest course gives you the understanding. Learn the maths that banks use &mdash; and use it for yourself.</p>
-  <a href="/everyday/compound-interest/" class="cta-link">Compound Interest &amp; Debt Course (Free) &rarr;</a>
+  <a href="/everyday/compound-interest/" class="cta-link">Compound interest &amp; debt course (free) &rarr;</a>
 </div>
 
 </div>
@@ -779,7 +779,7 @@ function renderBreakdown(schedule, target) {
   const m100 = schedule.findIndex(s => s.balance >= target);
   const milestones = new Set([m25, m50, m75, m100].filter(i => i >= 0));
 
-  let html = `<thead><tr><th style="text-align:left;">Month</th><th>Deposit</th><th>Interest</th><th>Total Interest</th><th>Balance</th></tr></thead><tbody>`;
+  let html = `<thead><tr><th style="text-align:left;">Month</th><th>Deposit</th><th>Interest</th><th>Total interest</th><th>Balance</th></tr></thead><tbody>`;
 
   schedule.forEach((s, i) => {
     const cls = milestones.has(i) ? ' class="milestone-row"' : '';
