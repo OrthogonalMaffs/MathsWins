@@ -70,7 +70,7 @@ var results = {
 module.exports = {
   course: 'poker',
   module: 3,
-  title: 'Position and Pre-flop',
+  title: 'Position and pre-flop',
   sub: 'Why the same two cards are worth less in some seats than others.',
   description: 'Poker position explained with numbers: what the blinds cost, why more players behind you means more danger, and how to count a range.',
   next: 'Next: Module 4, where the flop arrives and you learn what it usually gives you.',

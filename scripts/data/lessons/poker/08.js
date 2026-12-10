@@ -57,7 +57,7 @@ var results = {
 module.exports = {
   course: 'poker',
   module: 8,
-  title: 'Opponent Profiling',
+  title: 'Opponent profiling',
   sub: 'Measuring how an opponent plays, and how little a few hands can tell you.',
   description: 'Poker opponent profiling with numbers: VPIP, PFR and aggression, how many hands a stat needs to mean anything, and the arithmetic of exploiting it.',
   next: 'Next: Module 9, where you see why a balanced strategy is the safe starting point against players you can\'t yet read.',

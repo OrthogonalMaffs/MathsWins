@@ -338,10 +338,10 @@ function endGame(){
     const v=elapsed>180?'You Are Built Different.':elapsed>90?'Impressive Restraint.':elapsed>30?'You Tried.':'Classic.';
     document.getElementById('modal-result').textContent='YOU PRESSED IT.';
     document.getElementById('modal-score').innerHTML=`
-      <div class="ms-item"><span class="ms-val">${score.toLocaleString()}</span><span class="ms-lbl">Final Score</span></div>
+      <div class="ms-item"><span class="ms-val">${score.toLocaleString()}</span><span class="ms-lbl">Final score</span></div>
       <div class="ms-item"><span class="ms-val">${timeStr}</span><span class="ms-lbl">Survived</span></div>
       <div class="ms-item"><span class="ms-val" style="font-size:0.7rem">${v}</span><span class="ms-lbl">Verdict</span></div>
-      <div class="ms-item"><span class="ms-val">1</span><span class="ms-lbl">Buttons Pressed</span></div>
+      <div class="ms-item"><span class="ms-val">1</span><span class="ms-lbl">Buttons pressed</span></div>
     `;
   },600);
 }

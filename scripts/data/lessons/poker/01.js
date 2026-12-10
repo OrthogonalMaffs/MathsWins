@@ -115,7 +115,7 @@ types.forEach(function (t) {
 module.exports = {
   course: 'poker',
   module: 1,
-  title: 'Hand Rankings',
+  title: 'Hand rankings',
   sub: 'Which hand beats which, why, and what your two cards are really worth.',
   description: 'Poker hand rankings and why rarer hands win, best five of seven, kickers and split pots, and how often you are dealt each starting hand.',
   next: 'Next: Module 2, where you work out whether a call is worth its price.',

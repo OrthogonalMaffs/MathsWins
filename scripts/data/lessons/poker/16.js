@@ -78,7 +78,7 @@ var results = {
 module.exports = {
   course: 'poker',
   module: 16,
-  title: 'Advanced Bet Sizing',
+  title: 'Advanced bet sizing',
   sub: 'Planning bets across the flop, turn and river so the money goes in when you want it to.',
   description: 'Bet sizing across streets: stack-to-pot ratio, how a called bet grows the pot, and the geometric bet size that gets a whole stack in by the river.',
   next: 'Next: Module 17, leaving balanced play to exploit the mistakes a particular opponent makes.',

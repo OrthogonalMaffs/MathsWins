@@ -92,7 +92,7 @@ var MONEY = { pot: 'pot', bet: 'bet' };
 module.exports = {
   course: 'poker',
   module: 2,
-  title: 'Pot Odds and Outs',
+  title: 'Pot odds and outs',
   sub: 'How to tell, with arithmetic, whether a call is worth it.',
   description: 'How to tell, with arithmetic, whether a poker call is worth it: counting outs, the Rule of 2 and 4, pot odds and expected value.',
   next: 'Next: Module 3, where your seat at the table changes how much information you have before you decide.',

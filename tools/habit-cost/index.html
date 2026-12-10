@@ -285,7 +285,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       <div class="hint">Enter either daily or weekly &mdash; we'll convert</div>
     </div>
   </div>
-  <div class="input-or">OR &mdash; FILL IN WHICHEVER YOU PREFER</div>
+  <div class="input-or">Or &mdash; fill in whichever you prefer</div>
   <div class="input-grid" style="margin-top:0.75rem">
     <div class="fg">
       <label>Years you've had this habit</label>
@@ -311,15 +311,15 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="edu-section">
   <h2>The maths behind the numbers</h2>
 
-  <h3>Compound Growth &mdash; The Eighth Wonder</h3>
+  <h3>Compound growth &mdash; the eighth wonder</h3>
   <p>When you invest money regularly, you don't just earn returns on what you put in. You earn returns on your returns. This is compound growth, and it's the reason small daily amounts become enormous sums over time.</p>
   <div class="formula">FV = PMT &times; ((1 + r)<sup>n</sup> &minus; 1) / r</div>
   <p>Where <strong>FV</strong> is the future value, <strong>PMT</strong> is your regular monthly contribution, <strong>r</strong> is the monthly interest rate, and <strong>n</strong> is the total number of months.</p>
 
-  <h3>Opportunity Cost</h3>
+  <h3>Opportunity cost</h3>
   <p>Opportunity cost is what you give up by choosing one thing over another. When you spend &pound;14 on cigarettes, the cost isn't just &pound;14. It's &pound;14 plus everything that &pound;14 could have become if invested. Over decades, that's the difference between a habit and a house deposit.</p>
 
-  <h3>Why Daily Amounts Feel Small But Aren't</h3>
+  <h3>Why daily amounts feel small but aren't</h3>
   <p>Our brains are terrible at intuiting exponential growth. &pound;4 a day feels like nothing. &pound;1,460 a year feels manageable. &pound;147,000 over 30 years feels impossible. But it's the same money &mdash; just viewed through a wider lens. This calculator exists to widen that lens.</p>
 
   <div class="pln">We're not your doctor, your mum, or your conscience. We just think you should see the numbers at least once. What you do with them is entirely up to you.</div>
@@ -507,14 +507,14 @@ function renderResults(r, habitName, growthRate, yearsHad) {
   // Damage grid
   const damageHtml = `<div class="damage-grid">
     <div class="damage-card spent">
-      <div class="dc-title">THE DAMAGE</div>
+      <div class="dc-title">The damage</div>
       <div class="dc-row"><span class="dc-label">Daily cost</span><span class="dc-val red">${fmt(r.daily)}</span></div>
       <div class="dc-row"><span class="dc-label">Monthly cost</span><span class="dc-val red">${fmtShort(r.monthly)}</span></div>
       <div class="dc-row"><span class="dc-label">Annual cost</span><span class="dc-val red">${fmtShort(r.annual)}</span></div>
       ${yearsHad > 0 ? `<div class="dc-row"><span class="dc-label">Already spent (${yearsHad}yr${yearsHad !== 1 ? 's' : ''})</span><span class="dc-val red">${fmtShort(r.alreadySpent)}</span></div>` : ''}
     </div>
     <div class="damage-card opportunity">
-      <div class="dc-title">IF INVESTED AT ${growthRate}%</div>
+      <div class="dc-title">If invested at ${growthRate}%</div>
       <div class="dc-row"><span class="dc-label">After 1 year</span><span class="dc-val green">${fmtShort(r.projections[1])}</span></div>
       <div class="dc-row"><span class="dc-label">After 10 years</span><span class="dc-val green">${fmtShort(r.projections[10])}</span></div>
       <div class="dc-row"><span class="dc-label">After 20 years</span><span class="dc-val green">${fmtShort(r.projections[20])}</span></div>
@@ -544,7 +544,7 @@ function renderResults(r, habitName, growthRate, yearsHad) {
   }).join('');
 
   const timelineHtml = `<div class="timeline-card">
-    <div class="tc-title">THE OPPORTUNITY COST</div>
+    <div class="tc-title">The opportunity cost</div>
     <div class="tc-sub">If you invested ${fmt(r.daily)}/day instead at ${growthRate}% growth:</div>
     ${milestonesHtml}
   </div>`;
@@ -564,13 +564,13 @@ function renderResults(r, habitName, growthRate, yearsHad) {
   buyItems += `<div class="buy-item"><span class="buy-icon">&#x1F4B0;</span><span class="buy-text">${fmtShort(tenYr)} just sitting there, being yours</span></div>`;
 
   const couldBuyHtml = `<div class="could-buy">
-    <div class="cb-title">${fmtShort(tenYr)} AFTER 10 YEARS COULD BE:</div>
+    <div class="cb-title">${fmtShort(tenYr)} after 10 years could be:</div>
     ${buyItems}
   </div>`;
 
   // Chart
   const chartHtml = `<div class="chart-panel">
-    <div class="cp-title">COMPOUND GROWTH VS CUMULATIVE SPEND</div>
+    <div class="cp-title">Compound growth vs cumulative spend</div>
     <div class="cp-sub">The gap between the lines is compound growth &mdash; this is the visual that makes people share it.</div>
     <div class="chart-container"><canvas id="growthChart"></canvas></div>
   </div>`;
@@ -581,17 +581,17 @@ function renderResults(r, habitName, growthRate, yearsHad) {
   const savings20yr = r.projections[20] - halfResult.projections[20];
 
   const reduceHtml = `<div class="reduce-panel">
-    <div class="rp-title">CUT IN HALF? HERE'S WHAT THAT LOOKS LIKE</div>
+    <div class="rp-title">Cut in half? Here's what that looks like</div>
     <div class="rp-sub">Reduce, don't quit. Even halving your spend changes the maths dramatically.</div>
     <div class="reduce-grid">
       <div class="reduce-col">
-        <div class="rc-head full">CURRENT (${fmt(r.daily)}/DAY)</div>
+        <div class="rc-head full">Current (${fmt(r.daily)}/day)</div>
         <div class="reduce-row"><span class="rr-label">Annual</span><span class="rr-val" style="color:#a32015">${fmtShort(r.annual)}</span></div>
         <div class="reduce-row"><span class="rr-label">10yr invested</span><span class="rr-val" style="color:#a32015">${fmtShort(r.projections[10])}</span></div>
         <div class="reduce-row"><span class="rr-label">20yr invested</span><span class="rr-val" style="color:#a32015">${fmtShort(r.projections[20])}</span></div>
       </div>
       <div class="reduce-col">
-        <div class="rc-head half">HALVED (${fmt(halfDaily)}/DAY)</div>
+        <div class="rc-head half">Halved (${fmt(halfDaily)}/day)</div>
         <div class="reduce-row"><span class="rr-label">You still enjoy</span><span class="rr-val" style="color:#5425f5">${fmtShort(halfResult.annual)}/yr</span></div>
         <div class="reduce-row"><span class="rr-label">You save (10yr)</span><span class="rr-val" style="color:#0a5a30">${fmtShort(r.projections[10] / 2)}</span></div>
         <div class="reduce-row"><span class="rr-label">You save (20yr)</span><span class="rr-val" style="color:#0a5a30">${fmtShort(r.projections[20] / 2)}</span></div>
@@ -605,7 +605,7 @@ function renderResults(r, habitName, growthRate, yearsHad) {
   const hoursPerYear = (r.annual / hourlyAfterTax);
 
   const hourHtml = `<div class="hour-panel">
-    <div class="hp-title">WHAT THIS COSTS IN YOUR TIME</div>
+    <div class="hp-title">What this costs in your time</div>
     <p>At the average UK salary (&pound;35,000), you earn roughly &pound;17/hour after tax. Your ${fmt(r.daily)}/day ${habitName.toLowerCase()} habit costs you <span class="hp-highlight">${Math.round(minutesPerDay)} minutes of work every day</span> &mdash; <span class="hp-highlight">${Math.round(hoursPerYear)} hours per year</span>.</p>
   </div>`;
 
@@ -613,7 +613,7 @@ function renderResults(r, habitName, growthRate, yearsHad) {
   const shareText = `My ${habitName.toLowerCase()} costs \u00A3${Math.round(r.annual).toLocaleString('en-GB')}/year. Invested at ${growthRate}%, that's \u00A3${Math.round(r.projections[20]).toLocaleString('en-GB')} in 20 years. Just the maths. mathswins.co.uk/tools/habit-cost/`;
 
   const shareHtml = `<div class="share-panel">
-    <div class="sp-title">SHARE YOUR RESULT</div>
+    <div class="sp-title">Share your result</div>
     <div class="share-text" id="shareText">${shareText}</div>
     <button class="copy-btn" onclick="copyShare()">Copy to clipboard</button>
   </div>`;

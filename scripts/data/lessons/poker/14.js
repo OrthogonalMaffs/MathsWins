@@ -108,7 +108,7 @@ var results = {
 module.exports = {
   course: 'poker',
   module: 14,
-  title: 'Bubble Pressure',
+  title: 'Bubble pressure',
   sub: 'Near the prizes, the same all-in costs each player a different amount. The bubble factor measures it.',
   description: 'Bubble factor worked out with ICM: what an all-in risks and gains for each stack near the money, and why the second stack folds strong hands.',
   next: 'Next: Module 15, how often to bluff: the fold rate a bluff needs, and how many bluffs a bet size allows.',

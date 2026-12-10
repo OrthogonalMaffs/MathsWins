@@ -75,7 +75,7 @@ var results = {
 module.exports = {
   course: 'poker',
   module: 20,
-  title: 'Tilt and Discipline',
+  title: 'Tilt and discipline',
   sub: 'What your worst play costs you, when to stop, and why the table you choose matters more than how you play it.',
   description: 'Tilt in numbers: what playing badly part of the time does to a win rate, why past losses don\'t change the next hand, and when to stop.',
   next: 'Next: Module 21, bluffing in practice: semi-bluffs, pots with several players, and the player who goes all-in every hand.',

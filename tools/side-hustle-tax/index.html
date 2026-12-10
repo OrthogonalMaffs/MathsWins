@@ -303,21 +303,21 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="edu-section">
   <h2>How side hustle tax actually works</h2>
 
-  <h3>Your Side Income Sits on Top</h3>
+  <h3>Your side income sits on top</h3>
   <p>For tax purposes, your side hustle profit is added on top of your employment income. This means it is taxed at whatever your highest marginal rate happens to be &mdash; not from zero. If your salary already uses up your Personal Allowance and basic rate band, every pound of side income is taxed at 40% or even 45%.</p>
 
-  <h3>The Marginal Rate Trap</h3>
+  <h3>The marginal rate trap</h3>
   <p>Many people assume side income is taxed separately at 20%. It is not. Your total income determines your tax band, and side income fills up from wherever your salary left off. A basic rate taxpayer earning &pound;45,000 has &pound;5,270 of basic rate band remaining. Any side income beyond that crosses into the 40% higher rate band.</p>
   <div class="formula">Marginal tax on side income = Total tax WITH side income &minus; Total tax WITHOUT side income</div>
 
-  <h3>The &pound;100k Personal Allowance Trap</h3>
+  <h3>The &pound;100k Personal Allowance trap</h3>
   <p>If your combined income crosses &pound;100,000, you lose &pound;1 of Personal Allowance for every &pound;2 over &pound;100k. This creates an effective 60% tax rate on income between &pound;100,000 and &pound;125,140. A side hustle pushing you into this zone can be devastatingly expensive in tax.</p>
   <div class="formula">Effective rate between &pound;100k&ndash;&pound;125,140 = 40% income tax + 20% PA clawback = 60%</div>
 
-  <h3>National Insurance &mdash; The One People Forget</h3>
+  <h3>National Insurance &mdash; the one people forget</h3>
   <p>Self-employment profits above &pound;12,570 attract both Class 2 NI (&pound;3.45/week flat) and Class 4 NI (6% on profits between &pound;12,570 and &pound;50,270, then 2% above that). This is on top of income tax and is separate from the NI your employer deducts from your salary.</p>
 
-  <h3>Payment on Account</h3>
+  <h3>Payment on account</h3>
   <p>After your first Self Assessment, HMRC demands advance payments. In January and July, you pay 50% of your previous year's tax bill as an advance for the current year. This catches many first-time side hustlers off guard &mdash; your first January bill can be 150% of what you expected.</p>
 
   <div class="worked">
@@ -577,22 +577,22 @@ function calculate() {
   // Summary cards
   html += '<div class="summary-cards">';
   html += '<div class="summary-card tax-card">';
-  html += '<div class="sc-label">Tax on Side Income</div>';
+  html += '<div class="sc-label">Tax on side income</div>';
   html += '<div class="sc-big red">' + fmt(result.totalTax) + '</div>';
   html += '</div>';
   html += '<div class="summary-card rate-card">';
-  html += '<div class="sc-label">Effective Tax Rate</div>';
+  html += '<div class="sc-label">Effective tax rate</div>';
   html += '<div class="sc-big sky">' + result.effectiveRate.toFixed(1) + '%</div>';
   html += '</div>';
   html += '<div class="summary-card keep-card">';
-  html += '<div class="sc-label">You Keep</div>';
+  html += '<div class="sc-label">You keep</div>';
   html += '<div class="sc-big green">' + fmt(result.takeHome) + '</div>';
   html += '</div>';
   html += '</div>';
 
   // Detailed breakdown
   html += '<div class="breakdown-panel">';
-  html += '<div class="panel-title">DETAILED BREAKDOWN &mdash; ' + TAX_YEAR + ' TAX YEAR</div>';
+  html += '<div class="panel-title">Detailed breakdown &mdash; ' + TAX_YEAR + ' tax year</div>';
 
   html += '<div class="bk-row"><span class="bk-label">Side hustle gross income</span><span class="bk-val">' + fmt(result.sideIncome) + '</span></div>';
   html += '<div class="bk-row"><span class="bk-label">Less ' + result.deductionLabel.toLowerCase() + '</span><span class="bk-val muted">-' + fmt(result.deduction) + '</span></div>';
@@ -644,7 +644,7 @@ function calculate() {
 
   if (result.underTradingAllowance) {
     callouts += '<div class="callout success">';
-    callouts += '<div class="callout-title">DID YOU KNOW?</div>';
+    callouts += '<div class="callout-title">Did you know?</div>';
     callouts += '<p>Your side income is under &pound;1,000 &mdash; the Trading Allowance means you don\'t need to report this to HMRC at all. No Self Assessment required.</p>';
     callouts += '</div>';
   }
@@ -653,14 +653,14 @@ function calculate() {
     const roomInBasic = Math.max(0, BASIC_RATE_LIMIT - employmentIncome);
     const inHigher = Math.max(0, result.taxableProfit - roomInBasic);
     callouts += '<div class="callout gold-callout">';
-    callouts += '<div class="callout-title">DID YOU KNOW?</div>';
+    callouts += '<div class="callout-title">Did you know?</div>';
     callouts += '<p>Your side income pushes you into the <strong>40% tax band</strong>. The first ' + fmtShort(roomInBasic) + ' of your side profit is taxed at 20%, but the remaining ' + fmtShort(inHigher) + ' is taxed at 40%.</p>';
     callouts += '</div>';
   }
 
   if (result.crossesPATaper) {
     callouts += '<div class="callout warning">';
-    callouts += '<div class="callout-title">WARNING: PERSONAL ALLOWANCE TRAP</div>';
+    callouts += '<div class="callout-title">Warning: Personal Allowance trap</div>';
     callouts += '<p>Your combined income exceeds &pound;100,000, triggering the Personal Allowance taper. You lose &pound;1 of Personal Allowance for every &pound;2 over &pound;100k. This creates an <strong>effective 60% tax rate</strong> on income between &pound;100,000 and &pound;125,140. This is the most punishing tax zone in the UK system.</p>';
     callouts += '</div>';
   }
@@ -668,7 +668,7 @@ function calculate() {
   // Payment on account warning if tax is significant
   if (result.totalTax > 1000) {
     callouts += '<div class="callout info">';
-    callouts += '<div class="callout-title">PAYMENT ON ACCOUNT</div>';
+    callouts += '<div class="callout-title">Payment on account</div>';
     callouts += '<p>Because your Self Assessment tax bill exceeds &pound;1,000, HMRC will require <strong>Payments on Account</strong>. After your first year, you\'ll pay 50% of your bill in advance in January and July. Your first January bill could be up to ' + fmt(result.totalTax * 1.5) + ' (current year + 50% advance).</p>';
     callouts += '</div>';
   }
@@ -676,7 +676,7 @@ function calculate() {
   // Self Assessment reminder
   if (result.taxableProfit > 0 && !result.underTradingAllowance) {
     callouts += '<div class="callout info">';
-    callouts += '<div class="callout-title">SELF ASSESSMENT REQUIRED</div>';
+    callouts += '<div class="callout-title">Self Assessment required</div>';
     callouts += '<p>You must register for Self Assessment by 5 October after the tax year ends, and file your return online by 31 January. Late registration and filing both carry automatic penalties.</p>';
     callouts += '</div>';
   }

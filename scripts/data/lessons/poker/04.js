@@ -90,7 +90,7 @@ var results = {
 module.exports = {
   course: 'poker',
   module: 4,
-  title: 'Post-flop Fundamentals',
+  title: 'Post-flop fundamentals',
   sub: 'What the flop usually gives you, and the price of a bluff.',
   description: 'What the poker flop usually gives you, counted exactly: pairs, sets and flush draws, wet and dry boards, and how often a bluff must work.',
   next: 'Next: Module 5, where you stop guessing one hand and work out your chances against everything an opponent might hold.',

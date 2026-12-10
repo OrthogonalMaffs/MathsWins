@@ -697,7 +697,7 @@ The bookmaker's edge is 27.6% &mdash; not 25%.</div>
     }
 
     // Build output
-    let html = `<div class="results-title">MARKET ANALYSIS</div>`;
+    let html = `<div class="results-title">Market analysis</div>`;
     html += `<div class="result-row"><span class="result-label">Total implied probability</span><span class="result-value ${totalImplied <= 103 ? 'positive' : totalImplied <= 106 ? 'accent' : 'negative'}">${totalImplied.toFixed(2)}%</span></div>`;
     html += `<div class="result-row"><span class="result-label">Overround</span><span class="result-value ${overround <= 3 ? 'positive' : overround <= 6 ? 'accent' : 'negative'}">${overround.toFixed(2)}%</span></div>`;
     html += `<div class="result-row"><span class="result-label">Expected payout per &pound;1</span><span class="result-value ${payoutPerPound >= 0.97 ? 'positive' : payoutPerPound >= 0.94 ? 'neutral' : 'negative'}">&pound;${payoutPerPound.toFixed(3)}</span></div>`;

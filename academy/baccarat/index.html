@@ -99,8 +99,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="fs-site">
 <main id="main">
 <div class="fs-head t-orange" data-sign="×">
-<p class="fs-crumbs"><a href="/academy/">Academy</a><span aria-hidden="true">/</span><span>Baccarat breakdown</span></p>
-<h1>Baccarat breakdown</h1>
+<p class="fs-crumbs"><a href="/academy/">Academy</a><span aria-hidden="true">/</span><span>Baccarat Breakdown</span></p>
+<h1>Baccarat Breakdown</h1>
 <p>Three bets. One correct answer. The simplest maths in the casino.</p>
 <p class="fs-start"><button type="button" class="fs-btn" onclick="loadMod(0)">Start module 1 for free</button></p>
 </div>
@@ -118,10 +118,10 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <h2 class="fs-band">Modules</h2>
 <div class="fs-lessons">
-<div class="mc" data-module="1" onclick="loadMod(0)"><span class="mc-n" aria-hidden="true">1</span><span class="mn">How Baccarat Works</span><span class="md">The rules, the draw table, and why you make zero decisions.</span></div>
-<div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">The Three Bets — Analysed</span><span class="md">Player, Banker, Tie. The full probability breakdown.</span></div>
-<div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">The Commission Trap</span><span class="md">Banker pays 5% commission. Is it still the best bet? Yes. Here's why.</span></div>
-<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Scorecards & Pattern Tracking</span><span class="md">The casino gives you a card to track results. They WANT you to track patterns. Here's why.</span></div>
+<div class="mc" data-module="1" onclick="loadMod(0)"><span class="mc-n" aria-hidden="true">1</span><span class="mn">How baccarat works</span><span class="md">The rules, the draw table, and why you make zero decisions.</span></div>
+<div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">The three bets — analysed</span><span class="md">Player, Banker, Tie. The full probability breakdown.</span></div>
+<div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">The commission trap</span><span class="md">Banker pays 5% commission. Is it still the best bet? Yes. Here's why.</span></div>
+<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Scorecards & pattern tracking</span><span class="md">The casino gives you a card to track results. They WANT you to track patterns. Here's why.</span></div>
 </div>
 <div class="fs-text">
 
@@ -157,7 +157,7 @@ function loadMod(i){if(window.mwAuth&&!mwAuth.canOpen('baccarat',i+1))return;sho
 
 function modHow(c){c.innerHTML=`
 <div class="tut">
-<h3>How Baccarat Works</h3>
+<h3>How baccarat works</h3>
 <p>Baccarat is the simplest table game in the casino. You make one decision (Player, Banker, or Tie), then cards are dealt according to fixed rules. You have NO further decisions. The game plays itself.</p>
 
 <div class="mb"><strong>Card values:</strong>
@@ -180,7 +180,7 @@ Best hand: 9 ("natural nine")</div>
 
 function modBets(c){c.innerHTML=`
 <div class="tut">
-<h3>The Three Bets — Full Probability Breakdown</h3>
+<h3>The three bets — full probability breakdown</h3>
 
 <div class="mb"><strong>Using an 8-deck shoe:</strong>
 
@@ -192,7 +192,7 @@ Total: 100% ✓</div>
 
 <div class="pt">Banker wins more often than Player. This is because of the draw rules — Banker acts second and its draw decision depends on what the Player drew. This gives Banker a slight information advantage, similar to the dealer's advantage in blackjack.</div>
 
-<h3>Bet 1: Banker (Best Bet)</h3>
+<h3>Bet 1: Banker (best bet)</h3>
 <div class="mb">Pays: 1:1 minus 5% commission (so you get 0.95:1)
 P(win): 45.86%
 P(lose): 44.62% (ties push — you get your bet back)
@@ -200,7 +200,7 @@ P(lose): 44.62% (ties push — you get your bet back)
 EV = (0.4586 × 0.95) − (0.4462 × 1) = 0.4357 − 0.4462 = <span class="neg">−0.0106</span>
 House edge: <span class="neg">1.06%</span></div>
 
-<h3>Bet 2: Player (Second Best)</h3>
+<h3>Bet 2: Player (second best)</h3>
 <div class="mb">Pays: 1:1 (no commission)
 P(win): 44.62%
 P(lose): 45.86%
@@ -208,7 +208,7 @@ P(lose): 45.86%
 EV = (0.4462 × 1) − (0.4586 × 1) = <span class="neg">−0.0124</span>
 House edge: <span class="neg">1.24%</span></div>
 
-<h3>Bet 3: Tie (THE TRAP)</h3>
+<h3>Bet 3: Tie (the trap)</h3>
 <div class="mb">Pays: 8:1
 P(win): 9.52%
 P(lose): 90.48%
@@ -223,7 +223,7 @@ House edge: <span class="neg">14.36%</span></div>
 
 function modComm(c){c.innerHTML=`
 <div class="tut">
-<h3>The Commission Trap — And Why Banker Is Still Best</h3>
+<h3>The commission trap — and why Banker is still best</h3>
 <p>"But Banker charges 5% commission! Surely Player is better because there's no commission?"</p>
 
 <div class="pt">No. The commission exists BECAUSE Banker wins more often. Without commission, Banker would be a +EV bet (the player would have the edge). The 5% commission is exactly calibrated to give the casino a thin margin while still making Banker the best bet.</div>
@@ -257,7 +257,7 @@ This changes the house edge to approximately <span class="neg">1.46%</span> — 
 
 function modScore(c){c.innerHTML=`
 <div class="tut">
-<h3>Scorecards: The Casino Wants You To Track Patterns</h3>
+<h3>Scorecards: the casino wants you to track patterns</h3>
 <p>Every baccarat table provides scorecards and pens. Electronic displays show the history of results — "Big Road," "Bead Plate," "Big Eye Boy." The casino actively encourages you to track patterns.</p>
 
 <div class="dg">Why would the casino help you find patterns that could beat them? Because patterns DON'T exist. And tracking them keeps you at the table longer.</div>

@@ -333,17 +333,17 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="edu-section">
   <h2>How the maths works</h2>
 
-  <h3>The True Cost of Renting</h3>
+  <h3>The true cost of renting</h3>
   <p>Rent is not just &pound;X per month. Rent escalates. At 3% annual increases, &pound;1,200/month becomes &pound;1,619/month after 10 years and &pound;2,184/month after 20 years. The total rent paid over 25 years at these rates is over &pound;437,000 &mdash; none of which builds equity.</p>
   <p>But a renter who invests the deposit they would have used to buy is not standing still. A &pound;30,000 deposit invested at 7% annual return compounds to &pound;162,637 after 25 years. That is the opportunity cost a buyer gives up.</p>
 
-  <h3>The True Cost of Buying</h3>
+  <h3>The true cost of buying</h3>
   <p>Buying involves costs that go far beyond the mortgage payment:</p>
   <div class="formula">Total cost = Mortgage payments + Stamp duty + Maintenance &minus; Property value growth</div>
   <p>On a &pound;270,000 mortgage at 5% over 25 years, you pay &pound;473,486 in total &mdash; that is &pound;203,486 in interest alone. Add 1% annual maintenance on a property growing at 3% per year, plus stamp duty of &pound;2,500 on a &pound;300,000 property, and the true outlay is enormous.</p>
   <p>However, the buyer builds equity. After 25 years the mortgage is gone, and if the house grew at 3% per year the property is worth &pound;627,892. That equity is the buyer&rsquo;s return.</p>
 
-  <h3>Mortgage Amortisation</h3>
+  <h3>Mortgage amortisation</h3>
   <p>Early mortgage payments are almost entirely interest. On a &pound;270,000 mortgage at 5%, your first month&rsquo;s payment of &pound;1,578 includes &pound;1,125 of interest and only &pound;453 of principal. It takes years before the majority of each payment goes toward the actual debt.</p>
   <div class="formula">Monthly payment = P &times; r &times; (1 + r)^n / ((1 + r)^n &minus; 1)<br>where P = loan, r = monthly rate, n = total months</div>
 
@@ -592,7 +592,7 @@ function calculate() {
 
   // Renting card
   html += `<div class="result-card renting">
-    <div class="rc-title">RENTING</div>
+    <div class="rc-title">Renting</div>
     <div class="rc-row"><span class="rc-label">Total rent paid</span><span class="rc-val red">${fmt(final.cumRent)}</span></div>
     <div class="rc-row"><span class="rc-label">Deposit invested value</span><span class="rc-val green">${fmt(final.depositInvested)}</span></div>
     <div class="rc-row net"><span class="rc-label">Net position</span><span class="rc-val ${final.rentNet >= 0 ? 'green' : 'red'}">${fmt(final.rentNet)}</span></div>
@@ -600,7 +600,7 @@ function calculate() {
 
   // Buying card
   html += `<div class="result-card buying">
-    <div class="rc-title">BUYING</div>
+    <div class="rc-title">Buying</div>
     <div class="rc-row"><span class="rc-label">Total mortgage payments</span><span class="rc-val red">${fmt(final.cumMortgage)}</span></div>
     <div class="rc-row"><span class="rc-label">Total maintenance</span><span class="rc-val red">${fmt(final.cumMaintenance)}</span></div>
     <div class="rc-row"><span class="rc-label">Stamp duty</span><span class="rc-val red">${fmt(stampDuty)}</span></div>
@@ -617,7 +617,7 @@ function calculate() {
   // Year-by-year chart
   const maxVal = Math.max(...yearlyData.map(d => Math.max(Math.abs(d.rentNet), Math.abs(d.buyNet))));
 
-  html += '<div class="chart-section"><h3>YEAR-BY-YEAR NET POSITION</h3><div class="chart-panel">';
+  html += '<div class="chart-section"><h3>Year-by-year net position</h3><div class="chart-panel">';
   for (const d of yearlyData) {
     const rentW = maxVal > 0 ? Math.abs(d.rentNet) / maxVal * 100 : 0;
     const buyW = maxVal > 0 ? Math.abs(d.buyNet) / maxVal * 100 : 0;
@@ -638,7 +638,7 @@ function calculate() {
   html += '</div></div>';
 
   // Breakdown tables
-  html += '<div class="breakdown-section"><h3>YEAR-BY-YEAR BREAKDOWN</h3><div class="breakdown-grid">';
+  html += '<div class="breakdown-section"><h3>Year-by-year breakdown</h3><div class="breakdown-grid">';
 
   // Renting table
   html += '<div class="breakdown-panel"><div class="breakdown-table-wrap"><table class="breakdown-table"><thead><tr><th>Year</th><th>Monthly Rent</th><th>Cum. Rent</th><th>Deposit Value</th><th>Net Position</th></tr></thead><tbody>';

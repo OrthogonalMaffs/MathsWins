@@ -59,7 +59,7 @@ var results = {
 module.exports = {
   course: 'poker',
   module: 6,
-  title: 'Implied Odds',
+  title: 'Implied odds',
   sub: 'When the money you might win later changes what a call is worth now.',
   description: 'Poker implied odds worked out: how much more you must win later to justify a call, the stack that caps it, and when hitting still loses.',
   next: 'Next: Module 7, where you choose the size of your own bets and see what each size asks of your opponent.',

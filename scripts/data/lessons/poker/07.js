@@ -61,7 +61,7 @@ var results = {
 module.exports = {
   course: 'poker',
   module: 7,
-  title: 'Bet Sizing',
+  title: 'Bet sizing',
   sub: 'What each size of bet asks of your opponent, and of you.',
   description: 'Poker bet sizing worked out: the price a bet gives a caller, how often a bluff must work, balanced value and bluffs, and sizing value bets.',
   next: 'Next: Module 8, where you estimate how a particular opponent plays, and how much a few hands can really tell you.',

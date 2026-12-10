@@ -76,7 +76,7 @@ var results = {
 module.exports = {
   course: 'poker',
   module: 15,
-  title: 'Bluffing Frequency',
+  title: 'Bluffing frequency',
   sub: 'How often a bluff must work, how many bluffs a bet size allows, and which hands to bluff with.',
   description: 'Bluffing worked out: the fold rate a bluff needs for any bet size, how many bluffs balance your value bets, and choosing bluffs by the cards they block.',
   next: 'Next: Module 16, planning bet sizes across the flop, turn and river.',

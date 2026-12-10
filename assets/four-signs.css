@@ -226,3 +226,8 @@ body.fs{margin:0;background:var(--fs-ink);color:var(--fs-ink);font:1.0625rem/1.5
 .fs .fs-split h2{font-size:clamp(1.2rem,2.2vw,1.8rem);margin:0 0 .7rem}
 .fs .fs-split p{max-width:44ch;margin:0 0 1rem}
 @media(max-width:800px){.fs .fs-split{grid-template-columns:1fr}}
+
+/* "Page not found" (/404.html): the five signs, without the home page's name block */
+.fs .fs-board-404 .fs-sign,.fs .fs-board-404 .fs-sign:nth-of-type(n+3){grid-column:span 4}
+.fs .fs-board-404 .fs-sign:nth-of-type(-n+2){grid-column:span 6}
+@media(max-width:1050px) and (min-width:661px){.fs .fs-board-404 .fs-sign,.fs .fs-board-404 .fs-sign:nth-of-type(n+3),.fs .fs-board-404 .fs-sign:nth-of-type(-n+2){grid-column:span 6}.fs .fs-board-404 .fs-sign:last-child{grid-column:span 12}}

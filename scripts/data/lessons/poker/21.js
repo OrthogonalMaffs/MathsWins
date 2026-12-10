@@ -118,7 +118,7 @@ var results = {
 module.exports = {
   course: 'poker',
   module: 21,
-  title: 'Bluffing in Practice',
+  title: 'Bluffing in practice',
   sub: 'Bluffs that can still win when called, why crowds kill bluffs, and how to stand up to the player who shoves every hand.',
   description: 'Bluffing in practice: the semi-bluff worked out, why bluffs fail against several players, the price of calling an all-in bully, and Three Card Brag odds.',
   next: 'That is the end of Poker School. The tools in Modules 11 to 21 are there to use with your own hands and numbers.',

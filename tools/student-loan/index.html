@@ -168,11 +168,11 @@ select.calc-select{font-family:var(--fs-body);font-size:1rem;padding:.6rem .8rem
     <div class="stat-cell"><span class="stat-num">5</span><span class="stat-label">Active UK plans</span></div>
     <div class="stat-cell"><span class="stat-num">83%</span><span class="stat-label">Plan 2 borrowers won't repay in full</span></div>
     <div class="stat-cell"><span class="stat-num">40 yrs</span><span class="stat-label">Plan 5 write-off period</span></div>
-    <div class="stat-cell"><span class="stat-num">£0</span><span class="stat-label">Cost — Always free</span></div>
+    <div class="stat-cell"><span class="stat-num">£0</span><span class="stat-label">Cost — always free</span></div>
   </div>
 <!-- PLAN SELECTION -->
 <div class="tut">
-  <h3>Step 1: Select your Plan</h3>
+  <h3>Step 1: Select your plan</h3>
   <p>Your plan depends on when and where you started studying — not where you live now. If you're unsure, check your payslip (codes 01, 02, 04, 05, or PGL) or log into your <a href="https://www.gov.uk/sign-in-to-manage-your-student-loan-balance" style="color:var(--accent)" target="_blank" rel="noopener">Student Loans Company account</a>.</p>
 
   <div class="plan-cards" id="planCards">
@@ -257,7 +257,7 @@ select.calc-select{font-family:var(--fs-body);font-size:1rem;padding:.6rem .8rem
 </div>
 
 <div class="tut">
-  <h3>The key question: Should you overpay?</h3>
+  <h3>The key question: should you overpay?</h3>
   <p>This depends entirely on whether you'll clear the balance before the write-off date. Use the calculator above to find out.</p>
 
   <div class="mb"><span class="highlight">If your loan will be written off:</span>
@@ -301,7 +301,7 @@ Higher rate + Plan 2 + Postgraduate:
 </div>
 
 <div style="max-width:700px;margin:2rem auto;padding:1.5rem;border-top:1px solid var(--border)">
-<div style="font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.792rem;color:var(--muted);margin-bottom:1rem">YOU MIGHT ALSO LIKE</div>
+<div style="font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:0.792rem;color:var(--muted);margin-bottom:1rem">You might also like</div>
 <div style="display:flex;gap:1rem;flex-wrap:wrap">
 <a href="/everyday/tax/" style="flex:1;min-width:200px;padding:1rem;background:var(--surface);border:1px solid var(--border);text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='#d4a847'" onmouseout="this.style.borderColor='#161c28'">
 <div style="font-family:var(--fs-body);font-weight:600;font-size:0.952rem;color:var(--text-bright);margin-bottom:.3rem">UK Tax Maths</div>
@@ -425,12 +425,12 @@ function calculate(){
   let verdictHTML;
   if(writtenOff){
     verdictHTML=`<div class="verdict written-off">
-      <h4>YOUR LOAN WILL BE WRITTEN OFF</h4>
+      <h4>Your loan will be written off</h4>
       <p>Based on these assumptions, you won't clear the balance before the ${plan.writeOff}-year write-off. You'll repay £${fmt(totalRepaid)} of the original £${fmt(startBalance)} balance. The remaining £${fmt(amountWrittenOff)} is cancelled. <strong>Do not overpay</strong> — any extra payments are money you would never have had to repay.</p>
     </div>`;
   } else {
     verdictHTML=`<div class="verdict paid-off">
-      <h4>YOU'LL CLEAR THIS IN ${clearedYear} YEARS</h4>
+      <h4>You'll clear this in ${clearedYear} years</h4>
       <p>Based on these assumptions, you'll repay the full balance in ${clearedYear} years — ${plan.writeOff-clearedYear} years before the write-off date. Total repaid: £${fmt(totalRepaid)}, of which £${fmt(totalInterest)} was interest. Overpaying could reduce the interest portion if the rate exceeds your savings rate.</p>
     </div>`;
   }

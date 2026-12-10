@@ -369,18 +369,18 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="edu-section">
   <h2>Understanding your payslip</h2>
 
-  <h3>The Journey From Gross to Net</h3>
+  <h3>The journey from gross to net</h3>
   <p>Your gross salary is what your employer pays for your role. But before money reaches your bank account, several deductions are taken. Income tax is collected under PAYE (Pay As You Earn), National Insurance funds the state pension and NHS, and any student loan repayment is collected automatically once you earn above the threshold.</p>
 
-  <h3>Why Marginal Rates Matter More Than Average Rates</h3>
+  <h3>Why marginal rates matter more than average rates</h3>
   <p>Your <em>average</em> tax rate is total tax divided by total income. Your <em>marginal</em> rate is the tax on your next pound of income. This distinction matters because it tells you how much of a pay rise you actually keep. A 40% taxpayer getting a &pound;1,000 raise keeps &pound;520 after tax and NI &mdash; not the &pound;780 that the average rate might suggest.</p>
   <div class="formula">Marginal rate = Income tax rate + NI rate + Student loan rate on your next &pound;1</div>
 
-  <h3>The Pension Contribution Trick</h3>
+  <h3>The pension contribution trick</h3>
   <p>Every &pound;1 you put into a pension costs you less than &pound;1 from your pocket. With salary sacrifice, a basic-rate taxpayer putting in &pound;100 only loses &pound;72 from their take-home pay (they save &pound;20 income tax + &pound;8 NI). A higher-rate taxpayer loses only &pound;58 for the same &pound;100 pension contribution.</p>
   <p>This is mathematics, not a loophole. The government deliberately incentivises pension saving through tax relief.</p>
 
-  <h3>Why the &pound;100k Trap Exists</h3>
+  <h3>Why the &pound;100k trap exists</h3>
   <p>The personal allowance (&pound;12,570 of tax-free income) is withdrawn at a rate of &pound;1 for every &pound;2 earned above &pound;100,000. Between &pound;100,000 and &pound;125,140, you effectively pay 60% tax on each additional pound (40% income tax + 20% from lost allowance). Pension contributions can bring your adjusted income below &pound;100,000, restoring your full personal allowance. The maths can be striking: a &pound;1,000 pension contribution in this band could save &pound;600 in tax.</p>
 
   <div class="pln">Understanding your marginal rate is the single most useful piece of financial mathematics you can learn. It determines the real cost of pension contributions, the real value of a pay rise, and whether you are near a threshold worth optimising around.</div>
@@ -714,13 +714,13 @@ function renderResults(r) {
 
   // Stacked bar
   const parts = [
-    { label: 'Take Home', value: r.takeHome, color: 'var(--green)' },
-    { label: 'Income Tax', value: r.incomeTax, color: 'var(--red)' },
+    { label: 'Take home', value: r.takeHome, color: 'var(--green)' },
+    { label: 'Income tax', value: r.incomeTax, color: 'var(--red)' },
     { label: 'National Insurance', value: r.nationalInsurance, color: 'var(--orange)' },
     { label: `Pension (${r.pensionPct}%)`, value: r.pensionAmount, color: 'var(--blue)' }
   ];
   if (r.studentLoan > 0) {
-    parts.push({ label: 'Student Loan', value: r.studentLoan, color: 'var(--purple)' });
+    parts.push({ label: 'Student loan', value: r.studentLoan, color: 'var(--purple)' });
   }
 
   const bar = document.getElementById('stackedBar');

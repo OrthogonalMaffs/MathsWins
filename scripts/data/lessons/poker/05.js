@@ -71,7 +71,7 @@ var results = {
 module.exports = {
   course: 'poker',
   module: 5,
-  title: 'Equity vs Range',
+  title: 'Equity vs range',
   sub: 'Stop guessing their one hand. Work out your chances against all of them.',
   description: 'Poker equity against a range, counted exactly: combinations, blockers, and why your chance against a range is a weighted average.',
   next: 'Next: Module 6, where money you might win later changes what a call is worth now.',
