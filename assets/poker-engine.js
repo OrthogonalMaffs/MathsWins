@@ -1,14 +1,21 @@
 /* MathsWins poker engine: the one place poker hands are read, ranked and counted.
  *
- * Used by the lesson tools (/assets/lesson-tools.js) in the browser, and by
+ * Used by the poker tools (/assets/poker-tools.js) in the browser, and by
  * scripts/test-poker-engine.js in Node, which checks it against independent
- * counts. No DOM, no storage, no network.
+ * counts. No DOM, no storage, no network. Every figure is rounded by the one
+ * rule in /assets/tool-numbers.js (nearest, decimals, shownSoThat), which this
+ * file reads and scripts/test-tool-numbers.js checks.
  *
  * Cards are numbers 0..51: rank = c >> 2 (0 is a two, 12 an ace), suit = c & 3
  * (spades, hearts, diamonds, clubs).
  */
 (function (root) {
   'use strict';
+
+  // The rounding rule (nearest, decimals, shownSoThat) is /assets/tool-numbers.js,
+  // shared by every course: loaded before this file in the browser, required in Node.
+  var N = typeof module === 'object' && module.exports ? require('./tool-numbers.js') : root.mwNumbers;
+  var nearest = N.nearest, decimals = N.decimals, shownSoThat = N.shownSoThat;
 
   var RANKS = '23456789TJQKA', SUITS = 'shdc';
   var SUIT_SIGNS = { '♠': 's', '♥': 'h', '♦': 'd', '♣': 'c' };
@@ -212,18 +219,6 @@
   // The step a short-stack sum is shown in: whole chips for tournament-sized
   // blinds, tenths or hundredths when the blinds are small (0.5 and 1 big blinds).
   function chipUnit(sb) { return sb >= 100 ? 1 : sb >= 10 ? 0.1 : 0.01; }
-  // Rounding for display, done one way everywhere: halves go away from zero, as
-  // a person rounds, and the tiny extra undoes binary error (31.65 is stored as
-  // 31.649999...). toFixed alone would give 31.6 where the working gives 31.7.
-  function nearest(x) { return (x < 0 ? -1 : 1) * Math.round(Math.abs(x) + 1e-6); }
-  // x to `places` decimal places, as text: decimals(31.65, 1) is "31.7".
-  function decimals(x, places) {
-    // Past a thousand million million million, toFixed turns to "1e+21": write the digits out instead.
-    if (!isFinite(x)) return String(x);   // nothing to round; callers never show it
-    if (Math.abs(x) >= 1e21) return (x < 0 ? '-' : '') + BigInt(Math.abs(x)).toString() + (places ? '.' + new Array(places + 1).join('0') : '');
-    var scale = Math.pow(10, places), n = nearest(x * scale) / scale;
-    return (n === 0 ? 0 : n).toFixed(places);
-  }
   function roundTo(x, unit) { return nearest(x / unit) * unit; }
 
   // All amounts in chips; stack is the smaller of the two stacks before the blinds.
@@ -406,15 +401,6 @@
   function winRateMargin(sd, hands) { return Z95 * sd / Math.sqrt(hands / 100); }
   function handsForMargin(sd, margin) { return Math.pow(Z95 * sd / margin, 2) * 100; }
 
-  // A figure shown with enough decimal places (at least `least`) that working
-  // done from the figure as shown still gives the answer shown: `same` is given
-  // the shown figure as a number and says whether it does.
-  function shownSoThat(value, least, same) {
-    var places = least;
-    while (places < 12 && !same(Number(decimals(value, places)))) places++;
-    return decimals(value, places);
-  }
-
   // Rounds each share to a whole `unit` (1 for pounds, 0.01 for pence) so that
   // the rounded shares still add up to `total`: the largest remainders get the
   // spare units. This is how a deal is paid out.
@@ -433,15 +419,14 @@
     evaluate: evaluate, category: category,
     range: range, kindName: kindName, combosOfKind: combosOfKind, combos: combos,
     generator: generator, equity: equity,
-    shove: shove, callShove: callShove, allInPrice: allInPrice, mixedRate: mixedRate, breakEvenShare: breakEvenShare, chipUnit: chipUnit, roundTo: roundTo, decimals: decimals,
+    shove: shove, callShove: callShove, allInPrice: allInPrice, mixedRate: mixedRate, breakEvenShare: breakEvenShare, chipUnit: chipUnit, roundTo: roundTo,
     chipChop: chipChop, floorChop: floorChop, icm: icm, roundToTotal: roundToTotal,
     icmWithBusts: icmWithBusts, allIn: allIn,
     bet: bet, bluffValue: bluffValue, geometric: geometric,
     betCount: betCount, callValue: callValue,
     normalBelow: normalBelow, Z95: Z95, fallChance: fallChance, fallPower: fallPower,
     kellyBankroll: kellyBankroll, bankrollFor: bankrollFor, kellyShare: kellyShare,
-    resultsAfter: resultsAfter, winRateMargin: winRateMargin, handsForMargin: handsForMargin,
-    shownSoThat: shownSoThat
+    resultsAfter: resultsAfter, winRateMargin: winRateMargin, handsForMargin: handsForMargin
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwPoker = api;

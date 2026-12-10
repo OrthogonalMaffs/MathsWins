@@ -1,0 +1,96 @@
+# Sports Betting rebuild: audit and module plan
+
+Written by PC, 10 December 2026, against `main` at d7ef93a. For Jon to approve. No contract is written until he does.
+
+Sources read: the live course page (`academy/sports-betting/index.html`, all 16 modules and 120 practice questions), the eight archived drafts (`docs/archive/sports-betting-modules/`), `.claude/rules/lesson-standard.md`, `assets/pricing.js`, and the three free betting tools. Every figure called wrong below was worked out again independently (Python, exact Poisson sums and a run-length calculation), not by reading the course's own working.
+
+---
+
+## 1. Verdict
+
+The course can't be ported as it is. It has to be rewritten from the maths up, as Poker was. It has errors of direction, not just rounding, and two of them are in the paid Basic tier. The archived drafts are near copies of the live Modules 9–16 with the same errors and some answers that contradict their own working (draft 10: answer 29.7%, working 27.3%). They are not a better base. Use neither as the source; use them only as a topic list.
+
+## 2. Errors found (verified)
+
+### Basic tier
+- **Module 5, accumulators: the margin is applied the wrong way round.** It takes "true probability ≈ 52.5%" for a price of 2.00. A true chance above the implied 50% makes the bet favourable to the bettor. Every figure after that inherits the mistake. The "4-fold: implied 6.25%, true 7.6%" and "10-fold: implied 0.098%, true 0.17%" lines describe bets that *beat* the bookmaker. The £1 10-fold story doesn't hold together: odds of 1,024 paying £500, then 588 losing bets. Correct at a 5% margin per leg: return per £1 is 0.952 (single), 0.823 (4-fold), 0.614 (10-fold), i.e. losses of 4.8p, 17.7p and 38.6p.
+- **Module 3, overround:** "for every £100 wagered across all outcomes, the bookmaker keeps £5 regardless" is true only on a book balanced in proportion to the prices. It also mixes up overround and margin: a 104.7% book is a 4.5% margin, not 4.8%.
+- **Cards for Modules 2 and 4 say "Tutorial + 15"**, but neither module has any questions.
+
+### Advanced tier
+- **Module 6, bankroll:** "a 55% strike rate bettor can easily lose 20 bets in a row" and "15 in a row (statistically normal)". In 1,000 bets at a 55% strike rate the chance of a run of 15 or more losses is 0.34%, and of 20 or more is 0.006%. (A run of 10 or more: 17%.)
+- **Module 10, HT/FT:** the nine-cell grid sums to **71.8%**, not 100%. Draw/Home is worked out from a 0–0 half-time only, needing "home ≥1 and away 0 in the second half", which leaves out 1–1 at half-time and 2–1 second halves. At the same rates (1.5 and 1.1) the true figure is 14.4%, not 8.3%, so the claim of "nearly 10 points of margin" on 5.50 is wrong (18.2% against 14.4%).
+- **Module 10, correct score:** 1–0 is shown as 12.1% (true 11.1%), 1–1 as 10.9% (12.3%), 0–0 as 6.7% (7.4%) and 2–1 as 9.8% (9.2%).
+- **Module 11, Dixon–Coles direction:** says 1–0 and 0–1 are *more* likely than Poisson. With ρ = −0.13 they are *less* likely (τ = 1 + λρ < 1). It also calls τ the parameter; ρ is the parameter and τ the adjustment. "Gets you 85% of the way there" has no source.
+- **Module 11 questions:** for equal rates of 1.3, the answer given is 34.6 / 30.8 / 34.6; the true figures are 36.8 / 26.4 / 36.8. Under 2.5 at a total of 1.5 is given as ~72%; it is 80.9% (and "bivariate Poisson" is the wrong term).
+- **Module 8, closing lines:** "if no bookmaker has limited you in a year, you don't have an edge" (no source; stake size alone decides whether you're noticed). "Exchanges can't limit you" is not true either: Betfair charges an Expert Fee of 20–40% to its most profitable customers (it replaced the Premium Charge on 6 January 2025).
+
+### Master tier
+- **Module 12, mistakes, contradicts Module 5:** a 5-fold at 2.00 is paid at 25 instead of 32, giving "39p lost per £1" (true 21.6p), "£203 a year" (true ≈ £112), and "a 10-fold costs 63p" (true 38.6p). Question 12.2 gives the answer £0.52, its working says £0.38, and the true figure is £0.71. Question 12.14: £1,260 should be ≈ £770. Question 12.15: £0.77 should be £0.86.
+- **Module 12, three bookmakers:** the overrounds are given as 4.2%, 5.8% and 5.1%; they are 4.8%, 7.7% and 7.6%.
+- **Module 13, Kelly:** quarter-Kelly's chance of halving before doubling is given as 1/81; it is 1/129 (full Kelly 1/3 and half Kelly 1/9 are right). Question 13.15 treats a 3% edge at 2.00 as p = 53%; it is 51.5%, so half-Kelly is £15, not £30. Question 13.6 claims "same total outlay" for £300 and £240. The Strategy A/B comparison uses different stakes and claims "less variance" without showing it.
+- **Module 14, free bets:** the SNR value (odds − 1)/odds and "SR is worth face value at any odds" both leave out the bookmaker's margin. Question 14.6 says a 10-fold has the same value as a single; 14.15 says never use one on an acca. The offer questions present sign-up offers as "monthly income £350" and "annual value £546".
+- **Module 15, exchanges:** the example exchange back prices (2.92 / 3.55 / 2.72) sum to 99.2%. That is an arbitrage, not "≈1% overround". "No account restrictions for winning" is wrong (Expert Fee). "Trading isn't gambling" is wrong: the opening back is a bet, and the lay only locks a profit after the price has moved your way.
+- **Module 16, in-play:** at 35 minutes, 1–0, the course says "~78%"; the true figure is 81.7%. Question 16.1: 38.5% should be 36.2%. Question 16.15: "42–45%" should be 32.1%. "Back pre-match, lay in-play: this is arbitrage, not gambling" is wrong for the same reason as Module 15.
+
+### Unsourced figures (cut, or find a source and cite it in-page)
+Overround ranges (5–8% football, 15–20% racing, 15–25% HT/FT, 20–40% correct score, 6–12% in-play), the favourite–longshot table ("research across millions of bets"), the ±3% / ±8% / ±15% "knowledge-level error", r ≈ 0.08 for possession and goals ("50,000+ passages"), 96.5% of corners, 76% of penalties, data-feed delays, "fastest-growing segment", retention rates by offer type, "bookmakers give away millions", and "the simplest model is better than the best gut feeling".
+
+### Advice and marketing lines (break the standing rules)
+"The ONLY way to win long-term" (and Module 14 itself contradicts it), "use exchanges for every regular bet", "if it's above 6%, the bookmaker is taking too much", "half-Kelly is the standard professional approach", "Every successful bettor in history understood this material", "Being limited is the ultimate compliment".
+
+### Card and catalogue claims
+The `pricing.js` stats are "95% of bettors lose" (no source), "5–20% bookie margin" (no source) and "7 live calculators" (the page has 8, and the "Tutorial + sim" on Module 5 has no simulator). The description ends "Why most bettors lose". The handover also lists "£14.3bn". **Recommendation:** use the stats Poker uses (modules, free Module 1, tiers) and cut the claims.
+
+### Current facts (checked 10 December 2026)
+- Remote betting duty: a new 25% General Betting Duty rate for remote betting from 1 April 2027, up from 15%; remote bets on UK horse racing stay at 15%. Source: GOV.UK, *Gambling duty changes* (https://www.gov.uk/government/publications/changes-to-gambling-duties/gambling-duty-changes). Goes in Module 2, where the margin is explained.
+- Betfair: commission on net market winnings at the market base rate (5% headline for UK sports). Expert Fee in place of the Premium Charge since 6 January 2025. Smarkets: 2% standard. To be checked again against each exchange's own help pages when Module 13 is written; third-party pages are not enough for the module's citation.
+
+---
+
+## 3. Recommended module plan
+
+**Held:** 16 modules and tiers 5 / 11 / 16, so `pricing.js`, the Stripe descriptions and the Worker's unlock ladder don't change. **Changed:** the order (Poisson now comes before everything that uses it; the old course used it in Modules 7 and 10 before teaching it in 11), and two pairs of duplicates merged (Modules 1 and 2 both taught implied probability; Modules 6 and 13 both taught Kelly).
+
+**Existing buyers keep every topic they paid for in the same tier.** Basic still holds odds, implied probability, overround, value and accumulators. Advanced still holds bankroll and Kelly, model building, closing lines, Asian handicaps, HT/FT and Poisson. Master still holds discipline, free bets, exchanges and in-play. The topics of "The mistakes punters make" move to the modules they belong to (see the end of the table).
+
+| New | Tier | Module | From old | Tool |
+|---|---|---|---|---|
+| 1 | Free | Odds and the probability inside them | 1 + 2 | Odds converter |
+| 2 | Basic | The overround and the bookmaker's margin | 3 (fixed), duty fact | Overround calculator |
+| 3 | Basic | Taking the margin out: fair probabilities and the favourite–longshot bias | 3, 12 (new maths) | Margin remover |
+| 4 | Basic | Expected value and value betting | 4 | (none) |
+| 5 | Basic | Accumulators: how the margin compounds | 5 (rebuilt), 12 | Acca margin calculator |
+| 6 | Advanced | Goals and the Poisson distribution, and building a ratings model | 11 + 7 | Poisson match modeller |
+| 7 | Advanced | Markets from the score grid: over/under, BTTS, correct score | 10, 11 | (6's tool, more outputs) |
+| 8 | Advanced | Half-time/full-time and conditional probability | 10 (rebuilt) | HT/FT grid |
+| 9 | Advanced | Asian handicaps | 9 (fixed) | Settlement calculator |
+| 10 | Advanced | Staking: Kelly, bankroll and losing runs | 6, 12 (chasing) | Kelly and run-length calculator |
+| 11 | Advanced | Is the edge real? Closing-line value and sample size | 8, 12 (gambler's fallacy) | Sample-size calculator |
+| 12 | Master | Fractional Kelly, correlated bets and selectivity | 13 | Multi-bet Kelly |
+| 13 | Master | Exchanges: back, lay and commission | 15 (fixed) | Exchange calculator |
+| 14 | Master | Free bets and offers: what they are really worth | 14 (rebuilt) | Free bet and lay calculator |
+| 15 | Master | Hedging and cash-out | 15, 16 | Hedge and cash-out pricer |
+| 16 | Master | In-play: pricing a match as the clock runs | 16 (fixed) | In-play modeller |
+
+Where old Module 12 goes: accumulator costs → 5; favourite–longshot bias → 3; chasing losses → 10; gambler's fallacy → 11; shopping for the lowest overround → 2; betting outside your knowledge → 4 and 12.
+
+**Alternative, if Jon wants the old capstone kept:** keep "The mistakes punters make" as Module 15, costing each mistake in pounds as a recap of the course, and fold hedging and cash-out into 13 and 16. PC recommends against this: a recap module repeats taught material, and you asked for these topics in March as part of the course, which the plan keeps.
+
+## 4. New maths the old course lacked
+- Removing the margin properly (Module 3): proportional normalisation, and why it misprices longshots when the bias exists. Cited research on the favourite–longshot bias.
+- How many bets before a record means anything (Module 11): standard error of a win rate and of a return on stake; how long a losing run is normal at a given strike rate.
+- Pricing a cash-out against an exchange hedge (Module 15).
+
+## 5. How it gets built
+- **One betting engine, built once and tested:** `/assets/betting-engine.js` (odds conversion, book percentage and margin, margin removal, EV, acca compounding, Poisson grid with Dixon–Coles, HT/FT, Asian handicap settlement, Kelly and fractional Kelly, run lengths, exchange and free-bet sums), checked by `scripts/test-betting-engine.js` against independent counts, as `poker-engine.js` is.
+- **Class check, for a later contract (not this rebuild):** the same betting arithmetic is written separately in at least four places: the course page and the free tools `accumulator-calculator`, `overround` and `free-bet-calculator`. The free-bet tool has the same margin-free valuation as Module 14. Once the engine exists, the tools move onto it. That is a separate contract, because it touches pages outside the course.
+- **Assumption sentences:** the twelve in `ASSUMPTIONS` are poker-only. Sports Betting needs its own, added to the table under the standard. Likely ones: goals follow a Poisson distribution and the two teams' goals are independent; the scoring rate is the same throughout the match; the bookmaker's margin is spread in proportion to the prices; each bet is settled independently. Final wording comes with the Module 1 and Module 6 contracts.
+- **Every real-world figure cited in-page** (PROJECT.md §Content Currency).
+- **Order:** (1) engine plus Module 1 as the pilot, on the free module; (2) Modules 2–4; (3) 5–7; (4) 8–10; (5) 11–13; (6) 14–16, then take `sports-betting` off the exemption list in `scripts/test-headings.js` and correct the card stats and description.
+
+## 6. Decisions for Jon
+1. Approve the 16-module plan in section 3, or the alternative.
+2. **Offers (Module 14):** PC recommends teaching how to value an offer and the lay-off maths, and cutting the "monthly income" and sign-up-farming questions. An 18+ education site describing offers as income sits badly with the gambling-harm notice on the same page. Bookmakers' terms also usually allow them to restrict accounts that only take offers.
+3. Card stats and description: replace the unsourced claims with course facts, as in section 2.
+4. The archived drafts: leave them in `docs/archive` (PC's recommendation; they cost nothing) or delete them once the rebuild ships.

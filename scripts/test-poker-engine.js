@@ -191,11 +191,6 @@ for (var gp2 = 1; gp2 <= 100; gp2++) for (var gs2 = 1; gs2 <= 150; gs2++) for (v
   var sh = P.geometric(c[0], c[1], c[2]).shown;
   check(tenthsFromShown(sh.growth) === BigInt(sh.fraction.replace(/[.%]/g, '')), 'sizing tie ' + c.join('/') + ': ' + sh.growth + ' gives ' + sh.fraction);
 });
-check(P.decimals(31.65, 1) === '31.7' && P.decimals(194.95, 1) === '195.0' && P.decimals(1.25, 1) === '1.3' && P.decimals(0.125, 2) === '0.13', 'halves round up, as a person rounds');
-check(P.decimals(-0.04, 1) === '0.0' && P.decimals(-2.25, 1) === '-2.3' && P.decimals(2.449999, 1) === '2.4' && P.decimals(1234.5, 0) === '1235', 'rounding: signs, near-halves and whole numbers');
-check(P.decimals(1e22, 1) === '10000000000000000000000.0' && P.decimals(-4e21, 0) === '-4000000000000000000000' && P.decimals(1e20, 2) === '100000000000000000000.00', 'huge figures are written out in digits, never as 1e+22');
-check(P.shownSoThat(1e22, 1, function () { return true; }) === '10000000000000000000000.0', 'a huge figure can still be shown');
-check(P.decimals(Infinity, 2) === 'Infinity' && P.decimals(NaN, 1) === 'NaN' && P.shownSoThat(0.001, 1, function (x) { return P.decimals(1000 / x, 0) === '1000000'; }) === '0.001', 'a figure with no value does not stop the search for enough decimal places');
 check(P.roundTo(-530.5, 1) === -531 && P.roundTo(0.125, 0.01).toFixed(2) === '0.13', 'roundTo rounds halves away from zero');
 check(!shownBad.length, 'sizing: the shown fraction follows from the shown multiplier: ' + shownBad.length + ' failed, e.g. ' + shownBad[0]);
 check(P.geometric(20, 60, 3).shown.fraction === '45.6%', 'pot 20, stack 60, three streets: 45.6%, shown multiplier ' + P.geometric(20, 60, 3).shown.growth);
@@ -248,7 +243,6 @@ near(ra.lossChance, 0.2660, 0.0001, 'Module 19: 26.6% behind after 10,000 hands'
 near(P.resultsAfter(5, 80, 100000).lossChance, 0.0241, 0.0001, 'Module 19: 2.4% behind after 100,000 hands');
 near(P.winRateMargin(80, 10000), 15.68, 1e-9, 'Module 19: margin 15.68'); near(P.handsForMargin(80, 2), 614656, 1e-6, 'Module 19: 614,656 hands');
 near(P.winRateMargin(80, P.handsForMargin(80, 2)), 2, 1e-9, 'the hands for a margin give that margin');
-check(P.shownSoThat(1.63299316, 4, function (g) { return P.decimals((g - 1) / 2 * 100, 1) === '31.6'; }) === '1.63299', 'a figure is shown with enough places for its working');
 
 // 5d. Tilt (Module 20), and the ranking, semi-bluffs and all-in price of Module 21.
 near(P.mixedRate(8, -15, 0.3), 1.1, 1e-12, 'Module 20: real win rate +1.1'); near(P.breakEvenShare(8, -15), 8 / 23, 1e-12, 'Module 20: break-even tilt share 34.8%');

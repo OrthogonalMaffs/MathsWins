@@ -193,6 +193,13 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 3. One page per module, at `/academy/<course>/module-N/`, built from a content file.
 4. Rollout is module by module: a module moves to its own page when its lesson is rewritten; until then it stays in the course page.
 
+**10 Dec 2026, Sports Betting rebuild** (audit and plan: `docs/audits/sports-betting.md`):
+1. The course is rewritten from the maths up as 16 lesson pages; the live text and the archived drafts are a topic list, not a source. The audit found wrong figures in every tier, including Module 5's margin applied the wrong way round.
+2. 16 modules and tiers 5 / 11 / 16 are unchanged. New order: 1 Odds and the probability inside them (free); 2 The overround and the bookmaker's margin; 3 Taking the margin out: fair probabilities and the favourite–longshot bias; 4 Expected value and value betting; 5 Accumulators: how the margin compounds; 6 Goals and the Poisson distribution, and building a ratings model; 7 Markets from the score grid: over/under, BTTS, correct score; 8 Half-time/full-time and conditional probability; 9 Asian handicaps; 10 Staking: Kelly, bankroll and losing runs; 11 Is the edge real? Closing-line value and sample size; 12 Fractional Kelly, correlated bets and selectivity; 13 Exchanges: back, lay and commission; 14 Free bets and offers: what they are really worth; 15 Hedging and cash-out; 16 In-play: pricing a match as the clock runs. Every topic an existing buyer paid for stays in the same tier.
+3. Offers are taught as valuing an offer and the lay-off maths; no question presents offers as income.
+4. When the course ships, its card stats and description are course facts, as Poker's are; "95% of bettors lose", "5–20% bookie margin" and "7 live calculators" go.
+5. The archived drafts stay in docs/archive/sports-betting-modules/.
+
 ---
 
 ## Open Items
@@ -217,7 +224,7 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 
 ## Roadmap (agreed 7 Dec 2026)
 
-**Now, in order:** (1) teaching rewrite, **Poker rebuild done 9 Dec 2026**: the lesson standard, the lesson builder, shared lesson.css and cards.css, all 21 Poker modules live on their own pages with practice sets, Modules 11–21 with tools on the shared engine, and the old in-page engine removed from the Poker course page. Next: Sports Betting and Lottery, to the same standard; (2) SEO and site quality; (3) content currency (Slots stake limits, Sports Betting duty); (4) Horse Racing Maths, then Premium Bonds (free).
+**Now, in order:** (1) teaching rewrite, **Poker rebuild done 9 Dec 2026**: the lesson standard, the lesson builder, shared lesson.css and cards.css, all 21 Poker modules live on their own pages with practice sets, Modules 11–21 with tools on the shared engine, and the old in-page engine removed from the Poker course page. Next: Sports Betting (plan approved 10 Dec 2026, §Decisions; step 0, a course-neutral tool layer, in this PR), then Lottery, to the same standard; (2) SEO and site quality; (3) content currency (Slots stake limits, Sports Betting duty); (4) Horse Racing Maths, then Premium Bonds (free).
 
 **Done 7 Dec 2026:** static course cards (PR #2), consent-first analytics + accurate privacy notice (PR #3). Self-hosted fonts and KaTeX (PR #4). PRs #8–#14: facts in PROJECT.md only (#8); SEO audit script (#9); shared .mb rule (#10); generated sitemap (#11); Poker Module 21 (#12); Poker lessons visible again (#13); generated compliance notices (#14).
 
