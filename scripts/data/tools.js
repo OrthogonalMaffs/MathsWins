@@ -28,7 +28,7 @@ var TOOLS = [
     desc: "All 5 plan types. Year-by-year repayment breakdown, write-off analysis, marginal rates, and total cost comparison.",
     course: "→ Tax maths" },
   { slug: "stamp-duty", section: "popular", alsoIn: ['home-family'], icon: "🏡", accent: 'var(--gold)', badge: 'New',
-    title: "Stamp Duty calculator",
+    title: "Stamp duty calculator",
     desc: "Enter property price. First-time buyer relief, additional property surcharge, Scotland LBTT, Wales LTT. Instant and accurate.",
     course: "→ Mortgage maths" },
   { slug: "pension-gap", section: "popular", icon: "🏖️", accent: 'var(--gold)', badge: 'New',

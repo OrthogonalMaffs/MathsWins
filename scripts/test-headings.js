@@ -40,7 +40,7 @@ var ABBREVIATIONS = ['VPIP', 'PFR', 'AF', 'MPAA', 'HODL', 'COVID', 'PECR', 'GDPR
 
 // Names keep their capitals wherever they appear.
 var NAMES = ['Three Card Brag', 'Ltd', 'Scottish', 'PhD', 'Sept', 'Aug', 'Apr', 'Mar', 'Trading Allowance', 'Flat Rate Scheme', 'Flat Rate', 'Stamp Duty Land Tax', 'Land Transaction Tax', 'Land & Buildings Transaction Tax', 'Man City', 'GOV.UK', 'Check your Income Tax estimate', 'Buying a home', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December', 'Monday', 'Saturday', 'Sunday', 'Arsenal', 'Chelsea', 'Liverpool', 'Crystal Palace', 'Man Utd', 'Manchester United', 'Premier League', 'National Lottery', 'Gambling Commission', 'National Gambling Helpline', 'MoneyHelper', 'Cloudflare Worker', 'Cloudflare', 'Google Analytics', 'Betfair', 'Fisher', 'Brag', 'Lifetime', 'Annual', 'Lump Sum Allowance', 'Money Purchase Annual Allowance', 'Agenda for Change', 'Higher Rate', 'Basic', 'Advanced', 'Master', 'Pro', 'Space Mono', 'Instrument Sans', 'Unbounded', 'High Income Child Benefit Charge', 'Child Benefit', 'Tax-Free Childcare', 'Personal Allowance', 'State Pension',
-  'National Insurance', 'Self Assessment', 'Stamp Duty', 'Universal Credit', 'MathsWins Premium', 'Premium',
+  'National Insurance', 'Self Assessment', 'Universal Credit', 'MathsWins Premium', 'Premium',
   'Kelly', 'Half-Kelly', 'Black-Scholes', 'Poisson', 'Dixon-Coles', 'Hi-Lo', 'Martingale', 'Fibonacci', "D'Alembert",
   'Labouchère', 'Paroli', 'Monte Carlo', 'Monty Hall', 'Bayes', 'Asian', 'European', 'American', 'French', 'Greeks', 'Greek',
   'Banker', 'Player', 'Tie', 'Pass Line', "Don't Pass", 'Must Be Won', 'Lucky Dip', 'EuroMillions', 'Lotto', 'Thunderball',
@@ -170,6 +170,8 @@ function one(h, f) { return problems(h, f).length; }
 assert.equal(one('<h2>WHAT YOU NOW KNOW</h2>'), 1, 'a heading in capitals is caught');
 assert.equal(one('<p>You <strong>KEEP</strong> it all.</p>'), 1, 'capitals inside bold text are caught');
 assert.equal(one('<p>You save tax AND National Insurance.</p>'), 1, 'a short word shouted for emphasis is caught');
+assert.equal(one('<table><tr><th>Income Tax</th><th>Stamp Duty</th></tr></table>'), 2, 'a tax is a kind of thing, not a name: lower case');
+assert.equal(one('<table><tr><th>National Insurance</th><th>Stamp Duty Land Tax</th></tr></table>'), 0, 'a named scheme or statutory title keeps its capitals');
 assert.equal(one("<script>h += '<input type=\"text\" placeholder=\"Selection Name\" value=\"' + v + '\">';</script>"), 1, 'a placeholder in a tag cut off by a script string is caught');
 assert.equal(one("<script>h += '<input type=\"text\" placeholder=\"Selection name\" value=\"' + v + '\">';</script>"), 0, 'a tag cut off by a script string is not read as text');
 assert.equal(one('<p>You save tax <strong>and</strong> National Insurance in the UK.</p>'), 0, 'bold emphasis and a short abbreviation pass');
