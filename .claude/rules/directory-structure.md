@@ -21,8 +21,8 @@ docs/                               # Not part of the site; not published
 
 auth/
   mw-auth.js                        # Shared sign-in and access module (see auth-flow.md, payment-config.md)
-account/index.html                  # My Account: profile, owned and available courses, upgrade banner
-restore/index.html                  # Restore access: Google sign-in or emailed magic link
+account/index.html                  # My Account: profile, owned and available courses, upgrade banner (noindex)
+restore/index.html                  # Restore access: Google sign-in or emailed magic link (noindex)
 cloudflare-worker/
   worker.js                         # The Worker: sign-in, purchases, upgrade credit, Stripe webhook. Deployed by Jon via the dashboard
   test-access-ladder.mjs            # Tier ladder, canOpen, reconciliation, each course page's structure, and who sees each lesson page
@@ -151,6 +151,8 @@ scripts/
   test-lessons.js                   # Every lesson page matches its content file and the lesson standard
   test-headings.js                  # No heading or module tile name is typed in capitals
   test-tax-rates.js                 # Tools read tax figures from tax-rates.js; no page types one or shows an earlier year's
+  test-seo.js                       # Every indexable page has a short title, description, canonical, Open Graph tags; JSON-LD parses and course prices match; one h1; no broken links
+  audit-seo.js                      # The full SEO report (node scripts/audit-seo.js); test-seo.js uses its readers
   test-poker-engine.js              # /assets/poker-engine.js against independent counts, a separate evaluator, a simulation and the lessons' own figures
   test-publish-scope.js             # _config.yml excludes every internal file and nothing the site loads or the sitemap lists
 ```

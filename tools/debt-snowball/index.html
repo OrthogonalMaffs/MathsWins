@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Debt Snowball Calculator UK — Snowball vs Avalanche Comparison | MathsWins</title>
-<meta name="description" content="Compare debt snowball and avalanche methods. See exactly how much money and time you'll save. Enter your debts, add extra payments, get your personalised payoff plan.">
-<meta property="og:title" content="Debt Snowball Calculator UK — Snowball vs Avalanche Comparison | MathsWins">
+<title>Debt snowball vs avalanche calculator UK | MathsWins</title>
+<meta name="description" content="Compare the debt snowball and avalanche methods. Enter your debts and any extra payments to see the time and money each saves, and your payoff plan.">
+<meta property="og:title" content="Debt snowball vs avalanche calculator UK">
 <meta property="og:description" content="Compare debt snowball and avalanche methods. See exactly how much money and time you'll save with your personalised payoff plan.">
 <meta property="og:url" content="https://mathswins.co.uk/tools/debt-snowball/">
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MathsWins">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Debt Snowball Calculator UK — Snowball vs Avalanche Comparison | MathsWins">
+<meta name="twitter:title" content="Debt snowball vs avalanche calculator UK">
 <meta name="twitter:description" content="Compare debt snowball and avalanche methods. See exactly how much money and time you'll save.">
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 <link rel="canonical" href="https://mathswins.co.uk/tools/debt-snowball/">
@@ -757,7 +757,7 @@ function buildBreakdownTable(result, debts) {
       if (rec) {
         const isPaidOff = rec.remaining <= 0.005;
         html += `<td${isPaidOff ? ' style="color:var(--green);"' : ''}>${fmt(rec.payment)}</td>`;
-        html += `<td${isPaidOff ? ' style="color:var(--green);font-weight:500;"' : ''}>${isPaidOff ? 'PAID OFF' : fmt(rec.remaining)}</td>`;
+        html += `<td${isPaidOff ? ' style="color:var(--green);font-weight:500;"' : ''}>${isPaidOff ? 'Paid off' : fmt(rec.remaining)}</td>`;
       } else {
         html += `<td style="color:var(--muted);">-</td><td style="color:var(--muted);">-</td>`;
       }
