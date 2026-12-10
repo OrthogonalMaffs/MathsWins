@@ -71,9 +71,9 @@ var EXCEPTIONS = {
   '*': { 'SEND + MORE = MONEY': 'the best-known cryptarithm: the puzzle is written in capitals', 'AA KK QQ JJ': 'a list of poker hands', 'AK AJ KQ': 'a list of poker hands', 'A · Source': 'the pegs of Towers of Hanoi are named', 'B · Spare': 'as above', 'C · Target': 'as above' }
 };
 
-// Prototype: every piece of visible text on a page, and every string a script writes.
+// Every piece of visible text on a page, and every string a script writes.
 var fs=require('fs'),path=require('path');
-var partials=require('/home/claude/mw/scripts/build-partials.js');
+var partials=require('./build-partials.js');
 function decode(s){return s.replace(/&amp;/g,'&').replace(/&#39;|&#x27;|&rsquo;/g,"'").replace(/&mdash;/g,'—').replace(/&ndash;/g,'–').replace(/&pound;/g,'£').replace(/&middot;/g,'·').replace(/&nbsp;/g,' ').replace(/&[a-z]+;/g,' ');}
 function textsOfHtml(h,out,where){
   h=h.replace(/<!--[\s\S]*?-->/g,' ').replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,' ');
