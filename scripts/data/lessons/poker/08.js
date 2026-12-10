@@ -70,7 +70,7 @@ module.exports = {
   problem: [
     'You\'ve watched a player for {{dealt}} hands. They\'ve put money in before the flop in {{played}} of them, mostly by calling.',
     'Your friend says: "That\'s {{vpip}} of hands. Classic calling station: never bluff them, bet every good hand." Assume every hand you saw was dealt fairly, and nothing else is known about them.',
-    'How sure can you be that this player really plays that many hands? Most people say "pretty sure, I\'ve watched for half an hour". By the end of this lesson you\'ll put a number on it. (It\'s in section 4.)'
+    'How sure can you be that this player really plays that many hands? Most people say "pretty sure, I\'ve watched for half an hour". By the end of this module you\'ll put a number on it. (It\'s in section 4.)'
   ],
   one: 'Count what opponents do, then ask how much those counts can really tell you, and only bet on the differences you can trust.',
   outcomes: [

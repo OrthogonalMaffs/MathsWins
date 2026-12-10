@@ -102,10 +102,10 @@ module.exports = {
       title: 'A winner can still go broke',
       body: [
         { term: '<dfn>Bankroll</dfn>: money set aside only for poker.' },
-        { term: '<dfn>Buy-in</dfn>: what you sit down with. In this lesson, {{buyIn}} big blinds.' },
+        { term: '<dfn>Buy-in</dfn>: what you sit down with. In this module, {{buyIn}} big blinds.' },
         { term: '<dfn>Win rate</dfn>: your average result, in big blinds per {{buyIn}} hands.' },
         { term: '<dfn>Standard deviation</dfn>: the typical size of the swing around that average, over the same {{buyIn}} hands. About two results in three land within one standard deviation of the average.' },
-        'In this lesson we assume a win rate of {{wr}} and a standard deviation of {{sd}} big blinds per {{buyIn}} hands. Check the size of each:',
+        'In this module we assume a win rate of {{wr}} and a standard deviation of {{sd}} big blinds per {{buyIn}} hands. Check the size of each:',
         { mb: [
           'Average per {{buyIn}} hands:  +{{wr}}',
           'Typical swing:  {{sd}}',

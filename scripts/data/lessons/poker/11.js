@@ -97,7 +97,7 @@ module.exports = {
     'Last card dealt. You hold ace-king, and you have two pair: kings and sevens, ace kicker.',
     { felt: { hand: 'river' } },
     'Your opponent bets the pot. Assume that when they bet like this they hold one of these: a hand that beats you (77, K7, 99, 22 or K9), or a missed spade draw (Q♠J♠, J♠T♠, T♠8♠, A♠Q♠, A♠J♠ or A♠T♠), and nothing else.',
-    'Call or fold? "They could be bluffing" isn\'t an answer: by the end of this lesson you\'ll count exactly how often they are. (It\'s in section 4.)'
+    'Call or fold? "They could be bluffing" isn\'t an answer: by the end of this module you\'ll count exactly how often they are. (It\'s in section 4.)'
   ],
   one: 'Count the ways each hand can be dealt, take away the cards you can see, and compare the hands that beat you with the ones that don\'t.',
   outcomes: [
@@ -217,7 +217,7 @@ module.exports = {
           summary: 'Show the answers, and how to think them through',
           questions: [
             {
-              q: 'The board is T♠ 7♥ 2♦. How many combinations of TT can your opponent hold?',
+              q: 'You hold 5♣ 5♦. The board is T♠ 7♥ 2♦. How many combinations of TT can your opponent hold?',
               verdict: '{{pAA1}}.',
               a: 'Three tens are left: 3 × 2 ÷ 2 = {{pAA1}}.',
               think: '"One ten gone: half the pairs."'
@@ -271,10 +271,10 @@ module.exports = {
     { q: 'How many combinations of pocket aces are there before the flop?', answer: 'pair', explain: 'Four aces, choose two: 4 × 3 ÷ 2 = {{pair}}.' },
     { q: 'How many combinations of ace-king are there before the flop, suited and offsuit together?', answer: 'unpaired', explain: 'Four aces times four kings: {{unpaired}} ({{suited}} suited, {{offsuit}} offsuit).' },
     { q: 'How many combinations of 8♣7♣-type hands, eight-seven suited, are there before the flop?', answer: 'p87s', explain: 'One per suit: {{p87s}}.' },
-    { q: 'The board is A♠ 8♦ 3♣. How many combinations of AA can your opponent hold?', answer: 'pAA1', explain: 'Three aces left: 3 × 2 ÷ 2 = {{pAA1}}.' },
-    { q: 'The board is K♥ Q♦ 5♠. How many combinations of king-queen suited can your opponent hold?', answer: 'pKQs', explain: 'K♥ and Q♦ are gone, so hearts and diamonds can\'t make it suited: spades and clubs are left, {{pKQs}}.' },
-    { q: 'The board is J♠ J♥ 4♦. How many combinations of JJ can your opponent hold?', answer: 'pJJ2', explain: 'Two jacks left: one way to hold both, {{pJJ2}}.' },
-    { q: 'The board is A♠ K♦ 8♣. How many combinations of ace-king can your opponent hold?', answer: 'pAKboard', explain: 'Three aces and three kings left: 3 × 3 = {{pAKboard}}.' },
+    { q: 'You hold Q♣ J♣. The board is A♠ 8♦ 3♣. How many combinations of AA can your opponent hold?', answer: 'pAA1', explain: 'Three aces left: 3 × 2 ÷ 2 = {{pAA1}}.' },
+    { q: 'You hold 9♦ 9♣. The board is K♥ Q♦ 5♠. How many combinations of king-queen suited can your opponent hold?', answer: 'pKQs', explain: 'K♥ and Q♦ are gone, so hearts and diamonds can\'t make it suited: spades and clubs are left, {{pKQs}}.' },
+    { q: 'You hold A♣ K♣. The board is J♠ J♥ 4♦. How many combinations of JJ can your opponent hold?', answer: 'pJJ2', explain: 'Two jacks left: one way to hold both, {{pJJ2}}.' },
+    { q: 'You hold Q♥ Q♦. The board is A♠ K♦ 8♣. How many combinations of ace-king can your opponent hold?', answer: 'pAKboard', explain: 'Three aces and three kings left: 3 × 3 = {{pAKboard}}.' },
     { q: 'You hold A♥ K♥ on Q♠ J♦ 3♣. How many combinations of ace-king can your opponent hold?', answer: 'akHeld', explain: '{{aLeft}} aces × {{kLeftHeld}} kings = {{akHeld}}.' },
     { q: 'You hold K♥ K♦. The board is K♠ J♥ 7♦. How many combinations of KJ can your opponent hold?', answer: 'pKJ', explain: 'One king left × three jacks left = {{pKJ}}.' },
     { q: 'You hold T♥ 9♥. The board is A♠ K♥ Q♦ J♣. How many combinations of T9 can your opponent hold?', answer: 'pT9', explain: 'Three tens and three nines left: 3 × 3 = {{pT9}}.' },

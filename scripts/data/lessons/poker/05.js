@@ -85,7 +85,7 @@ module.exports = {
     'You hold a pair of jacks. A careful player moves all their chips in before the flop.',
     { felt: { rows: [[{ label: 'You', cards: ['Js', 'Jh'] }]] } },
     'You decide, from how they play, that they hold one of these: <strong>queens, kings, aces or ace-king</strong>, and nothing else. Calling costs {{call|gbp}}, and the pot will then be {{potAfter|gbp}}, so you need to win {{need}} of the time.',
-    'Call or fold? Many players say "it\'s probably ace-king, call", or "I\'m behind three of the four hands, fold". By the end of this lesson you\'ll work out your exact chance. (It\'s in section 4.)'
+    'Call or fold? Many players say "it\'s probably ace-king, call", or "I\'m behind three of the four hands, fold". By the end of this module you\'ll work out your exact chance. (It\'s in section 4.)'
   ],
   one: 'Count how many ways each hand in their range can be dealt, then average your chances against them, weighting each hand by its count.',
   outcomes: [
@@ -283,6 +283,6 @@ module.exports = {
     { q: 'Their range is 12 combinations you beat 70% of the time and 6 combinations you beat 20% of the time. What is your equity against the range?', assumes: [], answer: 'p5eq', explain: '(12 × 0.7 + 6 × 0.2) ÷ 18 = (8.4 + 1.2) ÷ 18 = {{p5eq}}.' },
     { q: 'Calling costs £25, and the pot will then be £100. What equity do you need?', assumes: ['noMoreBetting'], answer: 'p5need', explain: '£25 ÷ £100 = {{p5need}}.' },
     { q: 'Your equity against their range is 45%. Calling costs £50, and the pot will then be £120. What does calling make on average?', assumes: ['noMoreBetting'], answer: 'p5ev', explain: '0.45 × £120 − £50 = £54 − £50 = {{p5ev}}.' },
-    { q: 'The lesson\'s range was queens, kings, aces and ace-king. Is your equity against it the plain average of your equity against the four hands?', assumes: [], options: ['Yes', 'No: weight each by its combinations'], answer: 'No: weight each by its combinations', explain: 'Ace-king is {{akCombos}} of the {{rangeCombos}} combinations, not one hand in four. The plain average gives {{naive}}; weighting by combinations gives {{rangeEq}}.' }
+    { q: 'The module\'s range was queens, kings, aces and ace-king. Is your equity against it the plain average of your equity against the four hands?', assumes: [], options: ['Yes', 'No: weight each by its combinations'], answer: 'No: weight each by its combinations', explain: 'Ace-king is {{akCombos}} of the {{rangeCombos}} combinations, not one hand in four. The plain average gives {{naive}}; weighting by combinations gives {{rangeEq}}.' }
   ]
 };

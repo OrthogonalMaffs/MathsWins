@@ -73,7 +73,7 @@ module.exports = {
     'Your opponent raises before the flop. You hold a small pair.',
     { felt: { rows: [[{ label: 'You', cards: ['4s', '4d'] }]] } },
     'There\'s {{middle|gbp}} in the middle and it costs {{call|gbp}} to call. You\'re hoping to flop a third four, a set, which would very likely win a big pot. Assume you\'ll fold on the flop whenever it doesn\'t come, losing nothing more.',
-    'Module 2 says compare your chance with the price. You\'ll flop a set about one time in eight-and-a-half; the price needs better than one in four. Fold? Many players call anyway, "for the set". By the end of this lesson you\'ll know exactly what has to be true for that call to make money. (It\'s in section 4.)'
+    'Module 2 says compare your chance with the price. You\'ll flop a set about one time in eight-and-a-half; the price needs better than one in four. Fold? Many players call anyway, "for the set". By the end of this module you\'ll know exactly what has to be true for that call to make money. (It\'s in section 4.)'
   ],
   one: 'If hitting your hand wins you more money later, a call can be worth it even when the pot alone says fold, but only if that money is really there.',
   outcomes: [
@@ -247,6 +247,6 @@ module.exports = {
     { q: 'Small pair, £20 in the middle, £5 to call. How much more must you win, on average, each time you hit?', assumes: ['foldOnMiss'], answer: 'p6later', explain: 'You miss {{noSet}} flops for every {{setFlops}} you hit, at £5 a time: {{noSet}} × £5 ÷ {{setFlops}} = {{p6miss}} per hit. £20 of that is already in the middle: {{p6miss}} − £20 = {{p6later}}.' },
     { q: 'Same call, but your opponent has only £12 left to bet. Can the call pay?', assumes: ['foldOnMiss'], options: ['Yes', 'No'], answer: 'No', explain: 'You need {{p6later}} more each time you hit, and there is only £12 to win.' },
     { q: 'Flush draw on the turn: {{flushOuts}} outs, {{unseenTurn}} unseen cards. There is £40 in the middle, and it costs £20 to call. How much more must you win on the river, on average, when you hit?', assumes: ['foldOnMiss'], answer: 'p6fl', explain: '{{missTurn}} misses × £20 ÷ {{flushOuts}} hits = {{q3miss}} per hit. {{q3miss}} − £40 = {{p6fl}}.' },
-    { q: 'Which hand has reverse implied odds?', assumes: [], options: ['One that often improves but is still second best', 'One that rarely hits but wins a big pot when it does'], answer: 'One that often improves but is still second best', explain: 'It keeps paying after it hits. In the lesson, ace-jack that pairs its ace against ace-king wins only {{ajHitEq}} of the time.' }
+    { q: 'Which hand has reverse implied odds?', assumes: [], options: ['One that often improves but is still second best', 'One that rarely hits but wins a big pot when it does'], answer: 'One that often improves but is still second best', explain: 'It keeps paying after it hits. In the module, ace-jack that pairs its ace against ace-king wins only {{ajHitEq}} of the time.' }
   ]
 };

@@ -84,7 +84,7 @@ module.exports = {
     'Six players at the table. You look down at king-jack.',
     { felt: { rows: [[{ label: 'You', cards: ['Ks', 'Jd'] }]] } },
     'In one hand you\'re the first to act, with five players still to come after you. In another you\'re the last to act before the blinds, with two still to come. Nobody has bet yet either time.',
-    'Same cards. Should it matter where you sit? Most players say no: "king-jack is king-jack". By the end of this lesson you\'ll put a number on how much it matters. (It\'s in section 5.)'
+    'Same cards. Should it matter where you sit? Most players say no: "king-jack is king-jack". By the end of this module you\'ll put a number on how much it matters. (It\'s in section 5.)'
   ],
   one: 'Every player still to act after you is another chance that someone holds a better hand, and the players who act last see the most before they decide.',
   outcomes: [
@@ -100,7 +100,7 @@ module.exports = {
       title: 'The seats at the table',
       body: [
         'Six players sit round the table. A marker moves one place to the left after every hand, so everyone takes every seat in turn.',
-        { term: '<dfn>The blinds</dfn>: two forced bets made before any cards are dealt, so there\'s always something to play for. The <strong>small blind</strong> (SB) puts in half a big blind; the <strong>big blind</strong> (BB) puts in one. In this lesson the big blind is {{bb|gbp}} and the small blind {{sb|gbp}}.' },
+        { term: '<dfn>The blinds</dfn>: two forced bets made before any cards are dealt, so there\'s always something to play for. The <strong>small blind</strong> (SB) puts in half a big blind; the <strong>big blind</strong> (BB) puts in one. In this module the big blind is {{bb|gbp}} and the small blind {{sb|gbp}}.' },
         { term: '<dfn>The button</dfn> (BTN): the seat with the marker, just to the right of the small blind. After the flop, the button acts last.' },
         { term: '<dfn>Position</dfn>: where you sit relative to the others, and so when you act. Acting after an opponent is being <strong>in position</strong> on them; acting before them is being <strong>out of position</strong>.' },
         'Before the flop, the first to act is the player to the left of the big blind, then round to the left. The seats have names:',
@@ -295,7 +295,7 @@ module.exports = {
     { q: 'You hold two cards. How many different two-card hands can one opponent hold?', answer: 'oppDeals', explain: '{{rest}} cards are left: {{rest}} × {{restLess}} ÷ 2 = {{oppDeals}}.' },
     { q: 'You hold K♠ J♦. How many combinations of ace-king can one opponent hold?', answer: 'badAK', explain: 'Four aces × three kings left = {{badAK}}.' },
     { q: 'You hold K♠ J♦. How many combinations of a pair of kings can one opponent hold?', answer: 'badKK', explain: 'Three kings left, choose two: 3 × 2 ÷ 2 = {{badKK}}.' },
-    { q: 'You hold K♠ J♦ with one player still to act. What is the chance they hold one of the lesson\'s seven better hands?', answer: 'badShare', explain: '{{bad}} combinations out of {{oppDeals}}: {{bad}} ÷ {{oppDeals}} = {{badShare}}.' },
+    { q: 'You hold K♠ J♦ with one player still to act. What is the chance they hold one of the module\'s seven better hands?', answer: 'badShare', explain: '{{bad}} combinations out of {{oppDeals}}: {{bad}} ÷ {{oppDeals}} = {{badShare}}.' },
     { q: 'A player raises only with jacks or better, or ace-king. How many combinations is that, before you look at your own cards?', answer: 'p3range', explain: 'Four pairs at 6 each, plus 4 suited and 12 offsuit ace-kings: 24 + 4 + 12 = {{p3range}}.' },
     { q: 'What share of all starting hands is that range?', answer: 'p3share', explain: '{{p3range}} ÷ {{deals}} = {{p3share}}.' },
     { q: 'You hold K♠ J♦ at a six-player table. In which seat is it more likely that someone still to act holds a better hand?', options: ['First to act, five behind', 'On the button, two behind'], answer: 'First to act, five behind', explain: 'Each player behind is another chance of a better hand: about {{behind5|pct1}} with five behind, {{behind2|pct1}} with two.' }

@@ -217,7 +217,9 @@ var ASSUMPTIONS = {
   polarised: 'Your bets are either the best hand or a bluff, and a hand that calls beats only your bluffs.',
   foldOnMiss: 'You fold if you miss.',
   sameShare: 'You bet the same share of the pot on each street.',
-  separately: 'Each opponent decides separately.'
+  separately: 'Each opponent decides separately.',
+  chipChance: 'Each player\'s chance of finishing first is their share of the chips.',
+  eachCalled: 'Every bet is called.'
 };
 var ASSUMPTION_ORDER = Object.keys(ASSUMPTIONS);
 
@@ -387,7 +389,7 @@ function tool(spec, r) {
     '<h2>Tool: ' + TOOLS[spec.name].title + '</h2>\n' +
     '<p>' + r.fill(spec.intro) + '</p>\n' +
     '<div class="tool-ui"></div>\n' +
-    '<noscript><p>This tool needs JavaScript. Everything it works out is taught in the lesson above.</p></noscript>\n' +
+    '<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>\n' +
     '</section>';
 }
 

@@ -374,6 +374,18 @@ function styleProblems(html, partials) {
   return out;
 }
 
+// A numbered part of a course is a module, never a lesson (decided 9 Dec 2026).
+// Checked in what a visitor reads: the page text, without scripts, styles,
+// comments or markup.
+function wordingProblems(html) {
+  var body = html.slice(html.indexOf('<body'));
+  var text = body.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ');
+  var out = [];
+  var re = /\blessons?\b/gi, m;
+  while ((m = re.exec(text))) out.push('the page says "' + text.slice(Math.max(0, m.index - 30), m.index + 30).replace(/\s+/g, ' ').trim() + '": a numbered part of a course is a module');
+  return out;
+}
+
 // ---------------------------------------------------------------------------
 // 6. Partials, notices and the head
 // ---------------------------------------------------------------------------
@@ -1126,12 +1138,15 @@ lessons.forEach(function (entry) {
   toolProblems(lesson, html).forEach(fail);
   if (lesson.tool) toolsBuilt.push(lesson.tool.name);
   styleProblems(html, partials).forEach(fail);
+  wordingProblems(html).forEach(fail);
   pageProblems(html, entry, partials, sitemap).forEach(fail);
   (html.match(/<div class="box ([\w-]+)">/g) || []).forEach(function (b) { boxesSeen[/box ([\w-]+)/.exec(b)[1]] = true; });
 
   // The checks bite on this very page.
   var broken = function (from, to) { assert.ok(html.indexOf(from) !== -1, 'fixture text present: ' + from); return html.replace(from, to); };
   assert.ok(styleProblems(broken('<main class="lesson', '<main style="color:#fff" class="lesson'), partials).length >= 2, 'an inline colour is caught');
+  assert.ok(wordingProblems(broken('</h1>', '</h1><p>By the end of this lesson you will know.</p>')).length === 1, '"lesson" in page text is caught');
+  assert.equal(wordingProblems(html).length, 0, 'class names and scripts that say lesson are not page text');
   assert.ok(styleProblems(broken('</head>', '<style>.lesson{--accent:red}</style></head>'), partials).length >= 2, 'a page-level variable is caught');
   assert.ok(pageProblems(broken(partialsGen.open('cookie-banner'), '<!-- gone -->'), entry, partials, sitemap).length >= 1, 'a missing partial is caught');
   var firstMb = /<div class="mb">[\s\S]*?<\/div>/.exec(html);

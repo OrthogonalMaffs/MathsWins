@@ -70,7 +70,7 @@ module.exports = {
   problem: [
     'Last card dealt, {{pot|gbp}} in the middle. You bet the pot, {{potB|gbp}}, whenever you hold the best hand.',
     'Your opponent is strong and watches everything you do. If you only ever bet good hands, they\'ll fold every time you bet. If you bluff a lot, they\'ll call every time.',
-    'Assume your bets are either the best hand or a bluff, nothing in between. How often should you bluff so they can\'t gain whatever they do? Most players say "now and then" or "about half". By the end of this lesson you\'ll have the exact share, and see what it costs a caller who guesses wrong. (It\'s in section 4.)'
+    'Assume your bets are either the best hand or a bluff, nothing in between. How often should you bluff so they can\'t gain whatever they do? Most players say "now and then" or "about half". By the end of this module you\'ll have the exact share, and see what it costs a caller who guesses wrong. (It\'s in section 4.)'
   ],
   one: 'A balanced strategy mixes bluffs and value bets, and calls and folds, in exactly the proportions the bet size sets, so no opponent can profit by adjusting to it.',
   outcomes: [

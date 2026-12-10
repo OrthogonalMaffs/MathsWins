@@ -52,7 +52,9 @@ Rules:
 - Each answer sits in a "Show the answer" block, which works without JavaScript. `lesson.js` adds the input or the buttons, and the tally. Nothing is stored.
 
 ## Assumptions
-What a question's sum takes for granted is stated in one of nine standard sentences, never in the question's own words. A practice or Your-turn question names them in `assumes: [keys]`; the builder writes the sentences, in the order below, after the question text. An unknown key, or keys out of order, is a build error. The sentences are `ASSUMPTIONS` in `build-lessons.js`:
+A numbered part of a course is a **module** in everything a visitor reads ("by the end of this module"), never a lesson. `test-lessons.js` checks the page text. Code, file names and class names keep "lesson".
+
+What a question's sum takes for granted is stated in one of eleven standard sentences, never in the question's own words. A practice or Your-turn question names them in `assumes: [keys]`; the builder writes the sentences, in the order below, after the question text. An unknown key, or keys out of order, is a build error. The sentences are `ASSUMPTIONS` in `build-lessons.js`:
 - `lastCard`: This is the last card, with none to come.
 - `noMoreBetting`: There is no more betting after this call.
 - `neverRaises`: Your opponent never raises.
@@ -62,6 +64,8 @@ What a question's sum takes for granted is stated in one of nine standard senten
 - `foldOnMiss`: You fold if you miss.
 - `sameShare`: You bet the same share of the pot on each street.
 - `separately`: Each opponent decides separately.
+- `chipChance`: Each player's chance of finishing first is their share of the chips.
+- `eachCalled`: Every bet is called.
 
 A question whose sum uses a fold, call, equity or raise figure must carry `assumes:`. The figures are listed by name in `RELIES_ON` in `test-lessons.js`; add a new one there. `assumes: []` is allowed only for a question in `EMPTY_ASSUMES`, with the reason no sentence applies (an all-in call, say). If a question needs an assumption none of the sentences states, add a sentence to the table and this list; do not write it into the question.
 

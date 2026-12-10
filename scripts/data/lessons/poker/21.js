@@ -321,7 +321,7 @@ module.exports = {
     {
       title: 'Putting it together',
       body: [
-        'Every decision in this lesson is the same sum from a different seat: what you win when they fold, plus what you win or lose when they don\'t.',
+        'Every decision in this module is the same sum from a different seat: what you win when they fold, plus what you win or lose when they don\'t.',
         { turn: {
           summary: 'Show the answers, and how to think them through',
           questions: [
