@@ -184,4 +184,21 @@ try {
   assert.ok(breaks(sample.replace('</body>', '<script src="/assets/pricing.js"></script></body>')), 'the helpline number in a loaded script is caught');
 } finally { fs.readFileSync = readFile; }
 
+// The tab icon: one MathsWins favicon, from the fonts partial, on every page that
+// carries it; no page has an icon of its own, and nothing points at MaffsGames files.
+var ICON = '<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">';
+assert.ok(partials.fonts.indexOf(ICON) !== -1, 'the fonts partial carries the MathsWins favicon');
+function iconProblems(html) {
+  var out = [], outside = html.replace(/<!-- gen:fonts -->[\s\S]*?<!-- \/gen:fonts -->/, '');
+  if (/<link[^>]+rel=["'](?:shortcut )?icon["']/i.test(outside)) out.push('has an icon link of its own');
+  if (/schools\/assets\//.test(html)) out.push('points at a MaffsGames file (schools/assets/)');
+  return out;
+}
+pages.forEach(function (p) {
+  iconProblems(fs.readFileSync(path.join(ROOT, p), 'utf8')).forEach(function (m) { assert.fail(p + ' ' + m); });
+});
+assert.strictEqual(iconProblems('<head><!-- gen:fonts -->' + ICON + '<!-- /gen:fonts --></head>').length, 0, 'the partial\'s icon passes');
+assert.strictEqual(iconProblems('<head><link rel="icon" href="../../schools/assets/favicon.svg"></head>').length, 2, 'a stray MaffsGames icon is caught twice over');
+assert.ok(fs.existsSync(path.join(ROOT, 'assets/mathswins-favicon.svg')), 'the favicon file exists');
+
 console.log('partials: all checks passed on ' + pages.length + ' pages');
