@@ -155,6 +155,8 @@ Each notice is a generated partial (`scripts/partials/*-notice.html`). Which pag
 
 Roles, workflow, engineering ethos, the seven-field task contract and CC rules live in the **project instructions**, not here. This document holds facts; the instructions hold process.
 
+Squash-merged branches are deleted after merge; GitHub's auto-delete-head-branches setting is on.
+
 ---
 
 ## Deployment Checklist (every page)
