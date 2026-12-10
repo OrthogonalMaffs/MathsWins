@@ -69,6 +69,7 @@ var results = {
   qAlpha: { is: 'qBet / (qPot + qBet)', as: 'pct1' },
   qBluffs: { is: 'qValue * qBet / (qPot + qBet)', as: 'int' },
   qEv: { is: 'qFold * qPot - (1 - qFold) * qBet', as: 'gbpSigned' },
+  qCall: { is: 'whole - qFold', as: 'pct0' },
   qShare: { is: 'qBet / (qPot + qBet + qBet)', as: 'pct1' }
 };
 
@@ -229,20 +230,23 @@ module.exports = {
           questions: [
             {
               q: 'You bluff {{qBet|gbp}} into {{qPot|gbp}}. How often must they fold for it to break even?',
+              assumes: ['loseWhenCalled'],
               verdict: '{{qAlpha}}.',
               a: '{{qBet|gbp}} ÷ ({{qPot|gbp}} + {{qBet|gbp}}) = {{qBet|gbp}} ÷ {{qAfter}} = {{qAlpha}}.',
               think: '"Half pot: I risk one to win two, so one fold in three."'
             },
             {
               q: 'You have {{qValue}} value combinations and bet {{qBet|gbp}} into {{qPot|gbp}}. How many bluffs balance them?',
+              assumes: ['lastCard', 'polarised'],
               verdict: '{{qBluffs}}.',
               a: '{{qValue}} × {{qBet|gbp}} ÷ {{qAfter}} = {{qBluffs}}.',
               think: '"Half pot allows one bluff for every three value hands."'
             },
             {
               q: 'They fold {{qFold|pct0}} of the time to that bet. What is each bluff worth?',
+              assumes: ['loseWhenCalled'],
               verdict: '{{qEv}}.',
-              a: '{{qFold|pct0}} × {{qPot|gbp}} − {{qFold|pct0}} × {{qBet|gbp}} = {{qEv}}.',
+              a: '{{qFold|pct0}} × {{qPot|gbp}} − {{qCall|pct0}} × {{qBet|gbp}} = {{qEv}}.',
               think: '"They fold more than a third, so it should be a profit."'
             }
           ]
@@ -280,20 +284,20 @@ module.exports = {
   tool: { name: 'bluff', intro: 'Type the pot and your bet; it shows the fold rate a bluff needs and how many bluffs balance your value bets, as in sections 1 and 2.' },
 
   practice: [
-    { q: 'You bluff {{potB|gbp}} into {{pot|gbp}}, and you lose the bet whenever they call. How often must they fold for the bluff to break even?', answer: 'alphaPot', explain: '{{potB|gbp}} ÷ {{potAfterPot}} = {{alphaPot}}.' },
-    { q: 'The same kind of bluff, {{halfB|gbp}} into {{pot|gbp}}. How often must they fold?', answer: 'alphaHalf', explain: '{{halfB|gbp}} ÷ {{potAfterHalf}} = {{alphaHalf}}.' },
-    { q: 'The same kind of bluff again, {{overB|gbp}} into {{pot|gbp}}. How often must they fold?', answer: 'alphaOver', explain: '{{overB|gbp}} ÷ {{potAfterOver}} = {{alphaOver}}.' },
-    { q: 'They fold {{foldsOften|pct0}} of the time to a {{potB|gbp}} bluff into {{pot|gbp}}, and you lose the bet whenever they call. What is each bluff worth, in pounds?', answer: 'evOften', explain: '{{foldsOften|pct0}} × {{pot|gbp}} − {{stay}} × {{potB|gbp}} = {{evOften}}.' },
-    { q: 'They fold only {{foldsRarely|pct0}} of the time to the same bluff. What is each bluff worth, in pounds?', answer: 'evRarely', explain: '{{foldsRarely|pct0}} × {{pot|gbp}} − {{stayRarely}} × {{potB|gbp}} = {{evRarely}}.' },
-    { q: 'Against the player who folds {{foldsRarely|pct0}}, how many of your missed draws should you bluff with?', options: ['All of them', 'The balanced number', 'None'], answer: 'None', explain: 'Each bluff loses {{evRarely|gbpAbs}} on average. Balance is for opponents you can\'t read.' },
-    { q: 'On the last card your bets are either the best hand or a bluff, and their calling hand beats only your bluffs. For a pot-sized bet, what share of your bets should be bluffs to be balanced?', answer: 'sharePot', explain: '{{potB|gbp}} ÷ ({{pot|gbp}} + {{potB|gbp}} + {{potB|gbp}}) = {{sharePot}}.' },
-    { q: 'On the same terms, you have {{value}} value combinations and bet the pot. How many bluff combinations balance them?', answer: 'bluffsPot', explain: '{{value}} × {{potB|gbp}} ÷ {{potAfterPot}} = {{bluffsPot}}.' },
-    { q: 'The same {{value}} value combinations, betting half the pot ({{halfB|gbp}} into {{pot|gbp}}). How many bluffs?', answer: 'bluffsHalf', explain: '{{value}} × {{halfB|gbp}} ÷ {{potAfterHalf}} = {{bluffsHalf}}.' },
-    { q: 'The same {{value}} value combinations, betting twice the pot. How many bluffs?', answer: 'bluffsOver', explain: '{{value}} × {{overB|gbp}} ÷ {{potAfterOver}} = {{bluffsOver}}.' },
-    { q: 'Which bet size lets you bluff with the most hands while staying balanced?', options: ['Half pot', 'Pot', 'Twice pot'], answer: 'Twice pot', explain: 'Bluff share grows with the bet: {{shareHalf}}, {{sharePot}}, {{shareOver}}.' },
+    { q: 'You bluff {{potB|gbp}} into {{pot|gbp}}. How often must they fold for the bluff to break even?', assumes: ['loseWhenCalled'], answer: 'alphaPot', explain: '{{potB|gbp}} ÷ {{potAfterPot}} = {{alphaPot}}.' },
+    { q: 'You bluff {{halfB|gbp}} into {{pot|gbp}}. How often must they fold?', assumes: ['loseWhenCalled'], answer: 'alphaHalf', explain: '{{halfB|gbp}} ÷ {{potAfterHalf}} = {{alphaHalf}}.' },
+    { q: 'You bluff {{overB|gbp}} into {{pot|gbp}}. How often must they fold?', assumes: ['loseWhenCalled'], answer: 'alphaOver', explain: '{{overB|gbp}} ÷ {{potAfterOver}} = {{alphaOver}}.' },
+    { q: 'They fold {{foldsOften|pct0}} of the time to a {{potB|gbp}} bluff into {{pot|gbp}}. What is each bluff worth, in pounds?', assumes: ['loseWhenCalled'], answer: 'evOften', explain: '{{foldsOften|pct0}} × {{pot|gbp}} − {{stay}} × {{potB|gbp}} = {{evOften}}.' },
+    { q: 'They fold only {{foldsRarely|pct0}} of the time to the same bluff. What is each bluff worth, in pounds?', assumes: ['loseWhenCalled'], answer: 'evRarely', explain: '{{foldsRarely|pct0}} × {{pot|gbp}} − {{stayRarely}} × {{potB|gbp}} = {{evRarely}}.' },
+    { q: 'Against the player who folds {{foldsRarely|pct0}}, how many of your missed draws should you bluff with?', assumes: ['loseWhenCalled'], options: ['All of them', 'The balanced number', 'None'], answer: 'None', explain: 'Each bluff loses {{evRarely|gbpAbs}} on average. Balance is for opponents you can\'t read.' },
+    { q: 'For a pot-sized bet, what share of your bets should be bluffs to be balanced?', assumes: ['lastCard', 'polarised'], answer: 'sharePot', explain: '{{potB|gbp}} ÷ ({{pot|gbp}} + {{potB|gbp}} + {{potB|gbp}}) = {{sharePot}}.' },
+    { q: 'You have {{value}} value combinations and bet the pot. How many bluff combinations balance them?', assumes: ['lastCard', 'polarised'], answer: 'bluffsPot', explain: '{{value}} × {{potB|gbp}} ÷ {{potAfterPot}} = {{bluffsPot}}.' },
+    { q: 'The same {{value}} value combinations, betting half the pot ({{halfB|gbp}} into {{pot|gbp}}). How many bluffs?', assumes: ['lastCard', 'polarised'], answer: 'bluffsHalf', explain: '{{value}} × {{halfB|gbp}} ÷ {{potAfterHalf}} = {{bluffsHalf}}.' },
+    { q: 'The same {{value}} value combinations, betting twice the pot. How many bluffs?', assumes: ['lastCard', 'polarised'], answer: 'bluffsOver', explain: '{{value}} × {{overB|gbp}} ÷ {{potAfterOver}} = {{bluffsOver}}.' },
+    { q: 'Which bet size lets you bluff with the most hands while staying balanced?', assumes: ['lastCard', 'polarised'], options: ['Half pot', 'Pot', 'Twice pot'], answer: 'Twice pot', explain: 'Bluff share grows with the bet: {{shareHalf}}, {{sharePot}}, {{shareOver}}.' },
     { q: 'Three spades are on the board. With no spade in your hand, how many flush combinations can your opponent hold?', answer: 'flushes', explain: '{{flushLeft}} spades left: {{flushLeft}} × ({{flushLeft}} − 1) ÷ 2 = {{flushes}}.' },
     { q: 'You hold one spade. How many flush combinations can they hold now?', answer: 'flushesYou', explain: '{{flushLeftYou}} spades left: {{flushLeftYou}} × ({{flushLeftYou}} − 1) ÷ 2 = {{flushesYou}}.' },
     { q: 'The board is K♠ 9♠ 4♠ 7♦ 2♣. You can bluff with one of two hands. Which is the better bluff?', options: ['A♠ 5♦', '8♦ 6♦'], answer: 'A♠ 5♦', explain: 'The ace of spades removes every ace-high flush from their hands, so they fold more often.' },
-    { q: 'On the last card your bets are either the best hand or a bluff, and their calling hand beats only your bluffs. You have {{qValue}} value combinations and bet {{qBet|gbp}} into {{qPot|gbp}}. How many bluffs balance them?', answer: 'qBluffs', explain: '{{qValue}} × {{qBet|gbp}} ÷ {{qAfter}} = {{qBluffs}}.' }
+    { q: 'You have {{qValue}} value combinations and bet {{qBet|gbp}} into {{qPot|gbp}}. How many bluffs balance them?', assumes: ['lastCard', 'polarised'], answer: 'qBluffs', explain: '{{qValue}} × {{qBet|gbp}} ÷ {{qAfter}} = {{qBluffs}}.' }
   ]
 };

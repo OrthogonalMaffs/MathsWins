@@ -223,12 +223,14 @@ module.exports = {
           questions: [
             {
               q: 'Both stacks are {{big|count}} chips, blinds {{sb|count}} and {{bb|count}}. The small blind shoves. What share of the time must your hand win to call from the big blind?',
+              assumes: [],
               verdict: '{{pNeedBig}}.',
               a: 'You call {{big|count}} − {{bb|count}} into a pot of {{big|count}} + {{big|count}}.',
               think: '"Bigger stacks: the blind I\'ve posted matters less, so the price climbs towards half."'
             },
             {
               q: 'With {{stack|count}} chips each, the small blind shoves any two cards. You hold queen-nine suited, which wins {{eqQ9|pct1}} against a random hand. What is calling worth?',
+              assumes: [],
               verdict: '{{pCalledQ9}} chips.',
               a: '{{eqQ9|pct1}} × {{potAll|count}} − {{toCall|count}} = {{pCalledQ9}}.',
               think: '"Win share of the whole pot, minus what I put in now."'
@@ -269,18 +271,18 @@ module.exports = {
     { q: 'Blinds {{sb|count}} and {{bb|count}}, no antes. How many chips are in the middle before anyone acts?', answer: 'dead', explain: '{{sb|count}} + {{bb|count}} = {{dead|count}}.' },
     { q: 'You hold seven-six suited. How many combinations of any pair can the big blind hold?', answer: 'pairsC', explain: '{{ranks}} pairs × {{pairWays}}, minus three each for sevens and sixes: {{pairsC}}.' },
     { q: 'You hold seven-six suited. How many combinations of any ace can the big blind hold (ace-ace aside)?', answer: 'acesC', explain: '{{aceRanks}} ranks × {{offWays}}, minus four each for ace-seven and ace-six: {{acesC}}.' },
-    { q: 'Against the calling range 22+, any ace, KT+, what share of the time does the big blind fold when you hold seven-six suited?', answer: 'foldP', explain: '{{folders}} of {{deals|count}} = {{foldP}}.' },
-    { q: 'Called, seven-six suited wins {{eq76|pct1}} of a {{potAll|count}} pot, having put in {{stack|count}}. What is being called worth, in chips?', answer: 'calledEv', explain: '{{eq76|pct1}} × {{potAll|count}} − {{stack|count}} = {{calledEv}}.' },
-    { q: 'What is the shove with seven-six suited worth, in chips, against that calling range?', answer: 'shoveEv', explain: '{{folders}} ÷ {{deals|count}} × {{stealEv}} + {{callers}} ÷ {{deals|count}} × ({{calledEv}}) = {{foldPart}} + ({{callPart}}) = {{shoveEv}}.' },
-    { q: 'Shove seven-six suited, or fold?', options: ['Shove', 'Fold'], answer: 'Shove', explain: 'Shoving is worth {{shoveEv}}; folding is worth {{foldEv}}.' },
-    { q: 'What is the shove with seven-deuce worth, in chips, against the same range?', answer: 'shoveEv72', explain: '{{folders}} ÷ {{deals|count}} × {{stealEv}} + {{callers}} ÷ {{deals|count}} × ({{calledEv72}}) = {{foldPart}} + ({{callPart72}}) = {{shoveEv72}}.' },
-    { q: 'Against the same range, shove seven-deuce or fold?', options: ['Shove', 'Fold'], answer: 'Shove', explain: '{{shoveEv72}} beats {{foldEv}}: the fold rate carries it.' },
-    { q: 'What fold rate does seven-six suited need for a shove to beat folding?', answer: 'needFold', explain: 'Solve f × {{bb|count}} + (1 − f) × ({{calledEv}}) = {{foldEv}}: f = {{needFold}}.' },
+    { q: 'Against the calling range 22+, any ace, KT+, what share of the time does the big blind fold when you hold seven-six suited?', assumes: [], answer: 'foldP', explain: '{{folders}} of {{deals|count}} = {{foldP}}.' },
+    { q: 'Called, seven-six suited wins {{eq76|pct1}} of a {{potAll|count}} pot, having put in {{stack|count}}. What is being called worth, in chips?', assumes: [], answer: 'calledEv', explain: '{{eq76|pct1}} × {{potAll|count}} − {{stack|count}} = {{calledEv}}.' },
+    { q: 'What is the shove with seven-six suited worth, in chips, against that calling range?', assumes: [], answer: 'shoveEv', explain: '{{folders}} ÷ {{deals|count}} × {{stealEv}} + {{callers}} ÷ {{deals|count}} × ({{calledEv}}) = {{foldPart}} + ({{callPart}}) = {{shoveEv}}.' },
+    { q: 'Shove seven-six suited, or fold?', assumes: [], options: ['Shove', 'Fold'], answer: 'Shove', explain: 'Shoving is worth {{shoveEv}}; folding is worth {{foldEv}}.' },
+    { q: 'What is the shove with seven-deuce worth, in chips, against the same range?', assumes: [], answer: 'shoveEv72', explain: '{{folders}} ÷ {{deals|count}} × {{stealEv}} + {{callers}} ÷ {{deals|count}} × ({{calledEv72}}) = {{foldPart}} + ({{callPart72}}) = {{shoveEv72}}.' },
+    { q: 'Against the same range, shove seven-deuce or fold?', assumes: [], options: ['Shove', 'Fold'], answer: 'Shove', explain: '{{shoveEv72}} beats {{foldEv}}: the fold rate carries it.' },
+    { q: 'What fold rate does seven-six suited need for a shove to beat folding?', assumes: [], answer: 'needFold', explain: 'Solve f × {{bb|count}} + (1 − f) × ({{calledEv}}) = {{foldEv}}: f = {{needFold}}.' },
     { q: 'The small blind shoves {{stack|count}}; you posted {{bb|count}} in the big blind. How many chips must you put in to call?', answer: 'toCall', explain: '{{stack|count}} − {{bb|count}} = {{toCall|count}}.' },
-    { q: 'What share of the time must your hand win for that call to pay?', answer: 'need', explain: '{{toCall|count}} ÷ {{potAll|count}} = {{need}}.' },
-    { q: 'Against a small blind shoving any two cards, you hold ten-five offsuit ({{eqT5|pct1}}). Call or fold?', options: ['Call', 'Fold'], answer: 'Fold', explain: '{{eqT5|pct1}} is below the {{need}} you need.' },
-    { q: 'Against the same shove, ace-jack offsuit wins {{eqAJ|pct1}}. What is calling worth, in chips?', answer: 'pCallAJ', explain: '{{eqAJ|pct1}} × {{potAll|count}} − {{toCall|count}} = {{pCallAJ}}.' },
-    { q: 'Seven-deuce offsuit wins {{eq72any|pct1}} against a random hand. What is calling that shove with it worth, in chips?', answer: 'pCall72', explain: '{{eq72any|pct1}} × {{potAll|count}} − {{toCall|count}} = {{pCall72}}: a fold.' },
-    { q: 'Stacks of {{big|count}} each, same blinds. What share must you win to call a small-blind shove from the big blind?', answer: 'pNeedBig', explain: '({{big|count}} − {{bb|count}}) ÷ ({{big|count}} + {{big|count}}) = {{pNeedBig}}.' }
+    { q: 'What share of the time must your hand win for that call to pay?', assumes: [], answer: 'need', explain: '{{toCall|count}} ÷ {{potAll|count}} = {{need}}.' },
+    { q: 'Against a small blind shoving any two cards, you hold ten-five offsuit ({{eqT5|pct1}}). Call or fold?', assumes: [], options: ['Call', 'Fold'], answer: 'Fold', explain: '{{eqT5|pct1}} is below the {{need}} you need.' },
+    { q: 'Against the same shove, ace-jack offsuit wins {{eqAJ|pct1}}. What is calling worth, in chips?', assumes: [], answer: 'pCallAJ', explain: '{{eqAJ|pct1}} × {{potAll|count}} − {{toCall|count}} = {{pCallAJ}}.' },
+    { q: 'Seven-deuce offsuit wins {{eq72any|pct1}} against a random hand. What is calling that shove with it worth, in chips?', assumes: [], answer: 'pCall72', explain: '{{eq72any|pct1}} × {{potAll|count}} − {{toCall|count}} = {{pCall72}}: a fold.' },
+    { q: 'Stacks of {{big|count}} each, same blinds. What share must you win to call a small-blind shove from the big blind?', assumes: [], answer: 'pNeedBig', explain: '({{big|count}} − {{bb|count}}) ÷ ({{big|count}} + {{big|count}}) = {{pNeedBig}}.' }
   ]
 };

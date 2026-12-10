@@ -242,6 +242,7 @@ module.exports = {
             },
             {
               q: 'So what do you bet on each of the two streets?',
+              assumes: ['sameShare'],
               verdict: '{{qB1}}, then {{qB2}}.',
               a: 'Growing {{qTimes}} times in two streets means doubling twice: half the pot each time. {{qB1}} into {{qPot|gbp}}, then {{qB2}} into {{qPot2}}.',
               think: '"Two times two is four, and half pot doubles."'
@@ -292,9 +293,9 @@ module.exports = {
     { q: 'Pot {{pot|gbp}}, stacks {{stack2|gbp}}, two streets left. How many times must the pot grow?', answer: 'times2', explain: '{{finalPot2}} ÷ {{pot|gbp}} = {{times2}}.' },
     { q: 'For that, which equal bet on both streets?', options: ['Half the pot', 'The pot', 'Twice the pot'], answer: 'The pot', explain: 'A pot-sized bet triples the pot: {{perStreet2}} × {{perStreet2}} = {{check2}}.' },
     { q: 'Pot {{pot|gbp}}, stacks {{deep|gbp}}. You bet half the pot on three streets and are called each time. How much do you have left, in pounds?', answer: 'left', explain: 'You bet {{b1}} + {{b2}} + {{b3}} = {{total3}}, leaving {{left}}.' },
-    { q: 'On the river you hold the best hand, so you win whenever you are called, and your opponent never raises. A {{midB|gbp}} bet is called {{callsMid|pct0}} of the time. What does it earn on average, in pounds?', answer: 'evMid', explain: '{{callsMid|pct0}} × {{midB|gbp}} = {{evMid}}.' },
-    { q: 'On the same terms, a {{bigB|gbp}} bet is called {{callsBig|pct0}} of the time. What does it earn on average, in pounds?', answer: 'evBig', explain: '{{callsBig|pct0}} × {{bigB|gbp}} = {{evBig}}.' },
-    { q: 'With those call rates, which bet earns more with the best hand?', options: ['The pot-sized bet', 'The double-pot bet'], answer: 'The pot-sized bet', explain: '{{evMid}} beats {{evBig}}.' },
+    { q: 'A {{midB|gbp}} bet is called {{callsMid|pct0}} of the time. What does it earn on average, in pounds?', assumes: ['lastCard', 'neverRaises', 'winWhenCalled'], answer: 'evMid', explain: '{{callsMid|pct0}} × {{midB|gbp}} = {{evMid}}.' },
+    { q: 'A {{bigB|gbp}} bet is called {{callsBig|pct0}} of the time. What does it earn on average, in pounds?', assumes: ['lastCard', 'neverRaises', 'winWhenCalled'], answer: 'evBig', explain: '{{callsBig|pct0}} × {{bigB|gbp}} = {{evBig}}.' },
+    { q: 'With those call rates, which bet earns more?', assumes: ['lastCard', 'neverRaises', 'winWhenCalled'], options: ['The pot-sized bet', 'The double-pot bet'], answer: 'The pot-sized bet', explain: '{{evMid}} beats {{evBig}}.' },
     { q: 'Pot {{qPot|gbp}}, stacks {{qStack|gbp}}, two streets left. What is the first bet with geometric sizing, in pounds?', answer: 'qB1', explain: 'The pot must grow {{qTimes}} times: half pot twice. Half of {{qPot|gbp}} is {{qB1}}.' }
   ]
 };

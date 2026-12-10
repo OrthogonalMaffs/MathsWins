@@ -192,18 +192,21 @@ module.exports = {
           questions: [
             {
               q: 'You hold a small pair. It costs {{q1call|gbp}} to call, with {{q1middle|gbp}} in the middle. How much more must you win when you flop a set?',
+              assumes: ['foldOnMiss'],
               verdict: 'About {{q1setNeed}}.',
               a: '{{noSet}} × {{q1call|gbp}} ÷ {{setFlops}} = {{q1miss}}; take away the {{q1middle|gbp}} already in: {{q1setNeed}}.',
               think: '"Same seven-and-a-half to one. Five times seven and a half is thirty-seven fifty, less the fifteen: about twenty-two."'
             },
             {
               q: 'Same spot, but your opponent has only {{q2stack|gbp}} left after calling. Should you call?',
+              assumes: ['foldOnMiss'],
               verdict: 'No.',
               a: 'You need about {{q1setNeed}} later, but you can win at most {{q2stack|gbp}} more: the effective stack caps your implied odds.',
               think: '"They can\'t pay me what I need. Fold."'
             },
             {
               q: 'On the turn you have a flush draw ({{flushOuts}} outs, {{unseenTurn}} unseen). It costs {{q3call|gbp}} with {{q3middle|gbp}} in the middle. How much more must you win on the river when it comes?',
+              assumes: ['foldOnMiss'],
               verdict: 'About {{q3later}}.',
               a: '{{missTurn}} × {{q3call|gbp}} ÷ {{flushOuts}} = {{q3miss}}; less the {{q3middle|gbp}} in the middle: {{q3later}}.',
               think: '"About four to one against. Four twenties is eighty, a bit more; take off sixty: twenty-odd pounds."'
@@ -239,11 +242,11 @@ module.exports = {
     }
   ],
   practice: [
-    { q: 'There is £30 in the middle and it costs £10 to call. On pot odds alone, how often must you win?', answer: 'p6need', explain: '£10 ÷ (£30 + £10) = {{p6need}}.' },
+    { q: 'There is £30 in the middle and it costs £10 to call. On pot odds alone, how often must you win?', assumes: ['noMoreBetting'], answer: 'p6need', explain: '£10 ÷ (£30 + £10) = {{p6need}}.' },
     { q: 'You hold a pocket pair. What is the chance that the flop brings at least one more card of your rank?', answer: 'setPct', explain: '{{setFlops}} of the {{flops}} flops do: {{setFlops}} ÷ {{flops}} = {{setPct}}.' },
-    { q: 'Small pair, £20 in the middle, £5 to call, and you fold whenever you miss. How much more must you win, on average, each time you hit?', answer: 'p6later', explain: 'You miss {{noSet}} flops for every {{setFlops}} you hit, at £5 a time: {{noSet}} × £5 ÷ {{setFlops}} = {{p6miss}} per hit. £20 of that is already in the middle: {{p6miss}} − £20 = {{p6later}}.' },
-    { q: 'Same call, but your opponent has only £12 left to bet. Can the call pay?', options: ['Yes', 'No'], answer: 'No', explain: 'You need {{p6later}} more each time you hit, and there is only £12 to win.' },
-    { q: 'Flush draw on the turn: {{flushOuts}} outs, {{unseenTurn}} unseen cards. There is £40 in the middle, it costs £20 to call, and you fold if you miss. How much more must you win on the river, on average, when you hit?', answer: 'p6fl', explain: '{{missTurn}} misses × £20 ÷ {{flushOuts}} hits = {{q3miss}} per hit. {{q3miss}} − £40 = {{p6fl}}.' },
-    { q: 'Which hand has reverse implied odds?', options: ['One that often improves but is still second best', 'One that rarely hits but wins a big pot when it does'], answer: 'One that often improves but is still second best', explain: 'It keeps paying after it hits. In the lesson, ace-jack that pairs its ace against ace-king wins only {{ajHitEq}} of the time.' }
+    { q: 'Small pair, £20 in the middle, £5 to call. How much more must you win, on average, each time you hit?', assumes: ['foldOnMiss'], answer: 'p6later', explain: 'You miss {{noSet}} flops for every {{setFlops}} you hit, at £5 a time: {{noSet}} × £5 ÷ {{setFlops}} = {{p6miss}} per hit. £20 of that is already in the middle: {{p6miss}} − £20 = {{p6later}}.' },
+    { q: 'Same call, but your opponent has only £12 left to bet. Can the call pay?', assumes: ['foldOnMiss'], options: ['Yes', 'No'], answer: 'No', explain: 'You need {{p6later}} more each time you hit, and there is only £12 to win.' },
+    { q: 'Flush draw on the turn: {{flushOuts}} outs, {{unseenTurn}} unseen cards. There is £40 in the middle, and it costs £20 to call. How much more must you win on the river, on average, when you hit?', assumes: ['foldOnMiss'], answer: 'p6fl', explain: '{{missTurn}} misses × £20 ÷ {{flushOuts}} hits = {{q3miss}} per hit. {{q3miss}} − £40 = {{p6fl}}.' },
+    { q: 'Which hand has reverse implied odds?', assumes: [], options: ['One that often improves but is still second best', 'One that rarely hits but wins a big pot when it does'], answer: 'One that often improves but is still second best', explain: 'It keeps paying after it hits. In the lesson, ace-jack that pairs its ace against ace-king wins only {{ajHitEq}} of the time.' }
   ]
 };

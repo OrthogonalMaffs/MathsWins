@@ -201,6 +201,38 @@ function fill(text, nums) {
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
 // ---------------------------------------------------------------------------
+// Assumptions: the one wording of each, shared by every question
+// ---------------------------------------------------------------------------
+
+// What a question's sum takes for granted. A practice or Your-turn question
+// names the ones it relies on (assumes: [keys], in this order) and the builder
+// writes them, word for word, after the question. scripts/test-lessons.js
+// says which questions must name them.
+var ASSUMPTIONS = {
+  lastCard: 'This is the last card, with none to come.',
+  noMoreBetting: 'There is no more betting after this call.',
+  neverRaises: 'Your opponent never raises.',
+  winWhenCalled: 'You win whenever you are called.',
+  loseWhenCalled: 'You lose the bet whenever you are called.',
+  polarised: 'Your bets are either the best hand or a bluff, and a hand that calls beats only your bluffs.',
+  foldOnMiss: 'You fold if you miss.',
+  sameShare: 'You bet the same share of the pot on each street.',
+  separately: 'Each opponent decides separately.'
+};
+var ASSUMPTION_ORDER = Object.keys(ASSUMPTIONS);
+
+// The question as shown: its own text, then the sentences it names.
+function withAssumptions(text, keys, where) {
+  if (keys === undefined) return text;
+  if (!Array.isArray(keys)) throw new Error(where + ': assumes must be a list of assumption names');
+  keys.forEach(function (k, i) {
+    if (!Object.prototype.hasOwnProperty.call(ASSUMPTIONS, k)) throw new Error(where + ': unknown assumption "' + k + '"; the assumptions are ' + ASSUMPTION_ORDER.join(', '));
+    if (i && ASSUMPTION_ORDER.indexOf(k) <= ASSUMPTION_ORDER.indexOf(keys[i - 1])) throw new Error(where + ': list assumptions once each, in the order ' + ASSUMPTION_ORDER.join(', '));
+  });
+  return keys.length ? text + ' ' + keys.map(function (k) { return ASSUMPTIONS[k]; }).join(' ') : text;
+}
+
+// ---------------------------------------------------------------------------
 // Blocks
 // ---------------------------------------------------------------------------
 
@@ -265,7 +297,7 @@ function renderer(lesson, nums) {
       case 'turn':
         var qs = b.turn.questions;
         return box('turn', TAGS.turn,
-          qs.map(function (q, i) { return '<p><strong>Q' + (i + 1) + '.</strong> ' + f(q.q) + '</p>'; }).join('\n') + '\n' +
+          qs.map(function (q, i) { return '<p><strong>Q' + (i + 1) + '.</strong> ' + withAssumptions(f(q.q), q.assumes, 'Your turn Q' + (i + 1)) + '</p>'; }).join('\n') + '\n' +
           '<details><summary>' + f(b.turn.summary) + '</summary>\n' +
           qs.map(function (q, i) {
             if (!q.verdict || !q.a || !q.think) throw new Error('Your turn Q' + (i + 1) + ' needs a verdict, an answer and the thinking');
@@ -301,7 +333,7 @@ function practice(items, nums, r) {
     '<p class="tally">0 of ' + items.length + ' correct</p>\n' +
     items.map(function (item, i) {
       var where = 'practice question ' + (i + 1);
-      Object.keys(item).forEach(function (k) { if (['q', 'options', 'answer', 'explain'].indexOf(k) === -1) throw new Error(where + ': unknown field "' + k + '"'); });
+      Object.keys(item).forEach(function (k) { if (['q', 'assumes', 'options', 'answer', 'explain'].indexOf(k) === -1) throw new Error(where + ': unknown field "' + k + '"'); });
       if (!item.q || !item.answer || !item.explain || !item.explain.length) throw new Error(where + ' needs a question, an answer and an explanation');
       var attrs, shown;
       if (item.options) {
@@ -317,7 +349,7 @@ function practice(items, nums, r) {
         shown = FORMATS[format](nums.values[item.answer]);
       }
       return '<div class="box pq"' + attrs + '>\n' +
-        '<p class="pq-q"><strong>' + (i + 1) + '.</strong> ' + r.fill(item.q) + '</p>\n' +
+        '<p class="pq-q"><strong>' + (i + 1) + '.</strong> ' + withAssumptions(r.fill(item.q), item.assumes, where) + '</p>\n' +
         '<details><summary>Show the answer</summary>\n' +
         '<p class="pq-answer"><strong>' + shown + '</strong></p>\n' +
         r.blocks([].concat(item.explain)) + '\n</details>\n</div>';
@@ -510,6 +542,6 @@ function main(argv) {
   return 0;
 }
 
-module.exports = { render: render, compute: compute, evaluate: evaluate, fill: fill, card: card, context: context, load: load, tierLinks: tierLinks, titleCase: titleCase, FORMATS: FORMATS, FUNCTIONS: FUNCTIONS, TOKEN: TOKEN, TAGS: TAGS, TOOLS: TOOLS };
+module.exports = { render: render, compute: compute, evaluate: evaluate, fill: fill, card: card, context: context, load: load, tierLinks: tierLinks, titleCase: titleCase, FORMATS: FORMATS, FUNCTIONS: FUNCTIONS, ASSUMPTIONS: ASSUMPTIONS, withAssumptions: withAssumptions, TOKEN: TOKEN, TAGS: TAGS, TOOLS: TOOLS };
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));

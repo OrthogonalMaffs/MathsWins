@@ -222,6 +222,7 @@ module.exports = {
             },
             {
               q: 'You bluff {{bet|gbp}} into {{pot|gbp}} against a player who folds {{foldsStation|pct0}} of the time. What does it earn on average?',
+              assumes: ['loseWhenCalled'],
               verdict: '{{evBluffStation}}.',
               a: '{{foldsStation|dec3}} × {{pot|gbp}} − {{missStation}} × {{bet|gbp}} = {{evBluffStation}}. They needed to fold {{foldNeed}}.',
               think: '"Two pounds won, eight lost. Don\'t bluff this player."'
@@ -262,9 +263,9 @@ module.exports = {
     { q: 'The same player raises before the flop in 9 of the 50 hands. What share is that?', answer: 'p8pfr', explain: '9 ÷ 50 = {{p8pfr}}.' },
     { q: 'After the flop a player has bet or raised 10 times and called 4 times. How many bets or raises do they make per call?', answer: 'p8af', explain: '10 ÷ 4 = {{p8af}}.' },
     { q: 'You have seen a player put money in on {{played}} of {{dealt}} hands. Is that enough to be sure they play far more hands than a typical {{trueRate|pct0}} player?', options: ['Yes', 'No'], answer: 'No', explain: 'Over {{n30}} hands a player who truly plays {{trueRate|pct0}} of them shows anything from {{r30lo}} to {{r30hi}}, 95 times in 100. Over {{n1000|count}} hands the range narrows to {{r1000lo}} to {{r1000hi}}.' },
-    { q: 'The pot is £20 and you bluff £10. This player folds 25% of the time, and you lose the bet whenever they call. What does the bluff make on average?', answer: 'p8bluff', explain: '0.25 × £20 − 0.75 × £10 = £5 − £7.50 = {{p8bluff}}.' },
-    { q: 'The same £10 bluff into £20, against a player who folds 60% of the time. You still lose the bet whenever they call. What does it make on average?', answer: 'p8bluffTight', explain: '0.6 × £20 − 0.4 × £10 = £12 − £4 = {{p8bluffTight}}.' },
-    { q: 'You bet £15 with the best hand, so you win whenever you are called, and your opponent never raises. A worse hand calls 60% of the time. What does the bet earn on average?', answer: 'p8value', explain: '0.6 × £15 = {{p8value}}.' },
+    { q: 'The pot is £20 and you bluff £10. This player folds 25% of the time. What does the bluff make on average?', assumes: ['loseWhenCalled'], answer: 'p8bluff', explain: '0.25 × £20 − 0.75 × £10 = £5 − £7.50 = {{p8bluff}}.' },
+    { q: 'The same £10 bluff into £20, against a player who folds 60% of the time. What does it make on average?', assumes: ['loseWhenCalled'], answer: 'p8bluffTight', explain: '0.6 × £20 − 0.4 × £10 = £12 − £4 = {{p8bluffTight}}.' },
+    { q: 'You bet £15, and a worse hand calls 60% of the time. What does the bet earn on average?', assumes: ['neverRaises', 'winWhenCalled'], answer: 'p8value', explain: '0.6 × £15 = {{p8value}}.' },
     { q: 'Against a player who calls far too often, what should change?', options: ['Bluff less, and bet your good hands more', 'Bluff more, because they call with weak hands'], answer: 'Bluff less, and bet your good hands more', explain: 'A bluff needs folds and this player doesn\'t fold; a value bet needs calls from worse hands and this player supplies them.' }
   ]
 };

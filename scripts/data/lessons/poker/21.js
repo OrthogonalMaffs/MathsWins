@@ -327,18 +327,21 @@ module.exports = {
           questions: [
             {
               q: 'The flush draw from section 1, but they fold {{qFold|pct0}} of the time. What is the {{bet|gbp}} bet worth?',
+              assumes: ['noMoreBetting'],
               verdict: '{{qBet}}.',
               a: '{{qFold|pct0}} × {{pot|gbp}} + {{qStay}} × ({{winsDraw}} ÷ {{boards}} × {{potIfCalled}} − {{bet|gbp}}) = {{qBet}}.',
               think: '"More folds, more of the pot won outright."'
             },
             {
               q: 'Two opponents each fold {{foldEach|pct0}} of the time. How often do both fold?',
+              assumes: ['separately'],
               verdict: '{{fold2}}.',
               a: '{{foldEach|pct0}} × {{foldEach|pct0}} = {{fold2}}.',
               think: '"Both must fold, so multiply."'
             },
             {
               q: 'The same all-in from the button, but with {{qStack}} big blinds each. What equity do you need to call from the big blind?',
+              assumes: [],
               verdict: '{{qNeed}}.',
               a: '({{qStack}} − {{bbPost}}) ÷ ({{qStack}} + {{qStack}} + {{sb|dec1}}) = {{qToCall}} ÷ {{qPot}} = {{qNeed}}.',
               think: '"Shorter stacks: my posted blind is a bigger part of the pot, so the price drops."'
@@ -378,20 +381,20 @@ module.exports = {
   tool: { name: 'bully', intro: 'Type your hand, the stacks and the range the other player shoves; it works out the equity you need and the equity you have, as in section 3.' },
 
   practice: [
-    { q: 'A flush draw wins {{winsDraw}} of the {{boards}} ways the last two cards can fall. What is its equity?', answer: 'eqDraw', explain: '{{winsDraw}} ÷ {{boards}} = {{eqDraw}}.' },
+    { q: 'A flush draw wins {{winsDraw}} of the {{boards}} ways the last two cards can fall. What is its equity?', assumes: [], answer: 'eqDraw', explain: '{{winsDraw}} ÷ {{boards}} = {{eqDraw}}.' },
     { q: 'You bet {{bet|gbp}} into {{pot|gbp}} and are called. How big is the pot, in pounds?', answer: 'potIfCalled', explain: '{{pot|gbp}} + {{bet|gbp}} + {{bet|gbp}} = {{potIfCalled}}.' },
-    { q: 'With the flush draw, what is the bet worth when it is called, in pounds, if there is no more betting?', answer: 'calledDraw', explain: '{{winsDraw}} ÷ {{boards}} × {{potIfCalled}} − {{bet|gbp}} = {{calledDraw}}.' },
-    { q: 'They fold {{foldsHere|pct0}} of the time. What is the bet with the flush draw worth overall, in pounds?', answer: 'betDraw', explain: '{{foldsHere|pct0}} × {{pot|gbp}} + {{stay}} × ({{winsDraw}} ÷ {{boards}} × {{potIfCalled}} − {{bet|gbp}}) = {{betDraw}}.' },
-    { q: 'What is checking the flush draw worth, in pounds, if both cards come for nothing?', answer: 'checkDraw', explain: '{{winsDraw}} ÷ {{boards}} × {{pot|gbp}} = {{checkDraw}}.' },
-    { q: 'What fold rate does the flush draw need for betting to beat checking?', answer: 'needDraw', explain: 'Set the bet equal to the check and solve for the fold rate: {{needDraw}}.' },
-    { q: 'At a {{foldsHere|pct0}} fold rate, which is the better bluff with two cards to come?', options: ['The flush draw', 'Four-three with nothing'], answer: 'The flush draw', explain: 'Its bet gains {{drawGain}} over checking; the four-three\'s loses {{airLoss}}.' },
-    { q: 'Each of two opponents folds {{foldEach|pct0}} of the time, separately. How often do both fold?', answer: 'fold2', explain: '{{foldEach|pct0}} × {{foldEach|pct0}} = {{fold2}}.' },
-    { q: 'And each of three?', answer: 'fold3', explain: '{{foldEach|pct0}} × {{foldEach|pct0}} × {{foldEach|pct0}} = {{fold3}}.' },
-    { q: 'A pot-sized bluff that loses whenever it is called needs {{potBluffNeeds|pct0}} folds. Against three such players, does it pay?', options: ['Yes', 'No'], answer: 'No', explain: 'All three fold only {{fold3}} of the time.' },
-    { q: 'With {{stack}} big blinds each, what share of the time must a shove from the button get folds, if it is a pure bluff that always loses when called?', answer: 'bullyNeeds', explain: '{{stack}} ÷ ({{stack}} + {{blinds}}) = {{bullyNeeds}}.' },
-    { q: 'In the big blind, facing that shove, what equity do you need to call?', answer: 'need', explain: '{{toCall}} ÷ {{finalPot}} = {{need}}.' },
-    { q: 'King-jack offsuit has {{eqKJ|pct1}} against the best 40% of hands. Call or fold?', options: ['Call', 'Fold'], answer: 'Call', explain: '{{eqKJ|pct1}} is above the {{need}} needed.' },
-    { q: 'Queen-ten suited has {{eqQT|pct1}}. Call or fold?', options: ['Call', 'Fold'], answer: 'Fold', explain: '{{eqQT|pct1}} is below the {{need}} needed.' },
+    { q: 'With the flush draw, what is the bet worth when it is called, in pounds?', assumes: ['noMoreBetting'], answer: 'calledDraw', explain: '{{winsDraw}} ÷ {{boards}} × {{potIfCalled}} − {{bet|gbp}} = {{calledDraw}}.' },
+    { q: 'They fold {{foldsHere|pct0}} of the time. What is the bet with the flush draw worth overall, in pounds?', assumes: ['noMoreBetting'], answer: 'betDraw', explain: '{{foldsHere|pct0}} × {{pot|gbp}} + {{stay}} × ({{winsDraw}} ÷ {{boards}} × {{potIfCalled}} − {{bet|gbp}}) = {{betDraw}}.' },
+    { q: 'What is checking the flush draw worth, in pounds, if both cards come for nothing?', assumes: [], answer: 'checkDraw', explain: '{{winsDraw}} ÷ {{boards}} × {{pot|gbp}} = {{checkDraw}}.' },
+    { q: 'What fold rate does the flush draw need for betting to beat checking?', assumes: ['noMoreBetting'], answer: 'needDraw', explain: 'Set the bet equal to the check and solve for the fold rate: {{needDraw}}.' },
+    { q: 'At a {{foldsHere|pct0}} fold rate, which is the better bluff with two cards to come?', assumes: ['noMoreBetting'], options: ['The flush draw', 'Four-three with nothing'], answer: 'The flush draw', explain: 'Its bet gains {{drawGain}} over checking; the four-three\'s loses {{airLoss}}.' },
+    { q: 'Each of two opponents folds {{foldEach|pct0}} of the time. How often do both fold?', assumes: ['separately'], answer: 'fold2', explain: '{{foldEach|pct0}} × {{foldEach|pct0}} = {{fold2}}.' },
+    { q: 'And each of three?', assumes: ['separately'], answer: 'fold3', explain: '{{foldEach|pct0}} × {{foldEach|pct0}} × {{foldEach|pct0}} = {{fold3}}.' },
+    { q: 'A pot-sized bluff needs {{potBluffNeeds|pct0}} folds. Against three such players, does it pay?', assumes: ['loseWhenCalled', 'separately'], options: ['Yes', 'No'], answer: 'No', explain: 'All three fold only {{fold3}} of the time.' },
+    { q: 'With {{stack}} big blinds each, what share of the time must a shove from the button get folds, if it is a pure bluff?', assumes: ['loseWhenCalled'], answer: 'bullyNeeds', explain: '{{stack}} ÷ ({{stack}} + {{blinds}}) = {{bullyNeeds}}.' },
+    { q: 'In the big blind, facing that shove, what equity do you need to call?', assumes: [], answer: 'need', explain: '{{toCall}} ÷ {{finalPot}} = {{need}}.' },
+    { q: 'King-jack offsuit has {{eqKJ|pct1}} against the best 40% of hands. Call or fold?', assumes: [], options: ['Call', 'Fold'], answer: 'Call', explain: '{{eqKJ|pct1}} is above the {{need}} needed.' },
+    { q: 'Queen-ten suited has {{eqQT|pct1}}. Call or fold?', assumes: [], options: ['Call', 'Fold'], answer: 'Fold', explain: '{{eqQT|pct1}} is below the {{need}} needed.' },
     { q: 'How many three-card hands are there in Three Card Brag?', answer: 'deals', explain: '{{deck}} × {{deckLess1}} × {{deckLess2}} ÷ {{six}} = {{deals}}.' },
     { q: 'In Brag, which is rarer?', options: ['A prial (three of a kind)', 'A running flush'], answer: 'A running flush', explain: '{{runFlush}} running flushes against {{prial}} prials, though the prial ranks higher.' }
   ]

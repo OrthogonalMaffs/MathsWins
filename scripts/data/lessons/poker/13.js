@@ -348,11 +348,11 @@ module.exports = {
     { q: 'Three players with equal stacks; prizes {{p1|gbp}}, {{p2|gbp}}, {{p3|gbp}}. What does each receive in an ICM chop?', answer: 'pEqual', explain: '{{pool}} ÷ {{players}} = {{pEqual}}.' },
     { q: 'A satellite: six left, five equal seats worth {{seat|gbp}}, equal stacks. What is folding worth, in pounds?', answer: 'foldVal', explain: '{{seats}} ÷ {{left}} × {{seat|gbp}} = {{foldVal}}.' },
     { q: 'Same satellite. You call an all-in and it\'s a coin flip. How much is that worth, in pounds?', answer: 'flipVal', explain: '{{seat|gbp}} ÷ {{halves}} = {{flipVal}}: {{flipLoss}} less than folding.' },
-    { q: 'Same satellite, against a shove with any two cards. Call or fold with pocket kings?', options: ['Call', 'Fold'], answer: 'Fold', explain: 'Kings are worth {{kkVal}} of a seat if you call, below the {{foldSeat}} for folding.' },
+    { q: 'Same satellite, against a shove with any two cards. Call or fold with pocket kings?', assumes: [], options: ['Call', 'Fold'], answer: 'Fold', explain: 'Kings are worth {{kkVal}} of a seat if you call, below the {{foldSeat}} for folding.' },
     { q: 'A {{buyIn|gbp}} PKO: {{poolPart|gbp}} to the prize pool, {{bounty|gbp}} bounty, {{startStack|count}} starting chips. How many chips is £1 of prize money worth?', answer: 'chipsPerPound', explain: '{{startStack|count}} ÷ {{poolPart|gbp}} = {{chipsPerPound}}.' },
     { q: 'Same PKO. How many chips is knocking out a player on a starting bounty worth?', answer: 'koChips', explain: '{{koCash}} × {{chipsPerPound}} = {{koChips}}.' },
-    { q: 'In the king-nine example, what share must you win to call without counting the bounty?', answer: 'needPlain', explain: '{{toCall}} ÷ {{potChips}} = {{needPlain}}.' },
-    { q: 'And counting the bounty?', answer: 'needKo', explain: '{{toCall}} ÷ ({{potChips}} + {{koChips}}) = {{needKo}}.' },
-    { q: 'King-nine wins {{eqK9|pct1}} against that shove. Counting the bounty, call or fold?', options: ['Call', 'Fold'], answer: 'Call', explain: '{{eqK9|pct1}} is above the {{needKo}} needed once the bounty is counted.' }
+    { q: 'In the king-nine example, what share must you win to call without counting the bounty?', assumes: [], answer: 'needPlain', explain: '{{toCall}} ÷ {{potChips}} = {{needPlain}}.' },
+    { q: 'And counting the bounty?', assumes: [], answer: 'needKo', explain: '{{toCall}} ÷ ({{potChips}} + {{koChips}}) = {{needKo}}.' },
+    { q: 'King-nine wins {{eqK9|pct1}} against that shove. Counting the bounty, call or fold?', assumes: [], options: ['Call', 'Fold'], answer: 'Call', explain: '{{eqK9|pct1}} is above the {{needKo}} needed once the bounty is counted.' }
   ]
 };

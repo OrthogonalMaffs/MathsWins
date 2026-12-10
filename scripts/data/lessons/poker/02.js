@@ -322,18 +322,21 @@ module.exports = {
           questions: [
             {
               q: 'On the turn you have an open-ended straight draw (8 outs). Pot {{q1pot|gbp}}, your opponent bets {{q1bet|gbp}}. Call or fold?',
+              assumes: ['noMoreBetting'],
               verdict: 'Fold.',
               a: 'You have {{strOuts}} ÷ {{unseenTurn}} = {{strOne}}. You need {{q1bet|gbp}} ÷ ({{q1pot|gbp}} + {{q1bet|gbp}} + {{q1bet|gbp}}) = {{q1need}}. {{strOne}} is less than {{q1need}}.',
               think: '"Half-pot bet again, so I need a quarter. Eight outs times two is 16. Not enough."'
             },
             {
               q: 'On the turn you have a flush draw. Pot {{pot|gbp}}, your opponent bets {{smallBet|gbp}}. What do you need, what do you have, and what do you do?',
+              assumes: ['noMoreBetting'],
               verdict: 'Call.',
               a: 'You need {{smallBet|gbp}} ÷ {{smallFinal}} = {{smallNeed}}; you have {{hit}}.',
               think: '"A small bet is a cheap price. 18-ish beats 14. Call."'
             },
             {
-              q: 'On the flop you have a flush draw. Pot {{pot|gbp}}, your opponent goes all-in for {{bet|gbp}}, so there\'s no more betting. Call or fold?',
+              q: 'On the flop you have a flush draw. Pot {{pot|gbp}}, your opponent goes all-in for {{bet|gbp}}. Call or fold?',
+              assumes: ['noMoreBetting'],
               verdict: 'Call.',
               a: 'All-in means you\'ll see both cards, so use two cards: {{hitTwo}}. You need {{bet|gbp}} ÷ {{finalPot}} = {{need}}.',
               think: '"Nobody can bet again, so ×4 is allowed: about 36%, exactly 35%. That beats 25% easily."'
@@ -379,9 +382,9 @@ module.exports = {
 
   practice: [
     { q: 'Flush draw on the turn, one card to come. What\'s your chance of hitting?', answer: 'hit', explain: '{{flushOuts}} outs ÷ {{unseenTurn}} unseen cards = {{hit}}.' },
-    { q: 'Pot {{pot|gbp}}, your opponent bets {{bet|gbp}}, and there is no more betting after your call. What share of the time do you need to win to call?', answer: 'need', explain: '{{bet|gbp}} ÷ ({{pot|gbp}} + {{bet|gbp}} + {{bet|gbp}}) = {{need}}.' },
+    { q: 'Pot {{pot|gbp}}, your opponent bets {{bet|gbp}}. What share of the time do you need to win to call?', assumes: ['noMoreBetting'], answer: 'need', explain: '{{bet|gbp}} ÷ ({{pot|gbp}} + {{bet|gbp}} + {{bet|gbp}}) = {{need}}.' },
     { q: 'Flush draw plus open-ended straight draw: how many outs?', answer: 'comboOuts', explain: '{{flushOuts}} spades plus {{sideOuts}} non-spade fives and tens: {{comboOuts}}. Two cards are in both lists, so they count once.' },
-    { q: 'The opening problem: call or fold?', options: ['Call', 'Fold'], answer: 'Fold', explain: 'You hit {{hit}}, but the price needs {{need}}.' },
-    { q: 'The opening problem: what does calling make on average?', answer: 'ev', explain: '{{flushOuts}}/{{unseenTurn}} × {{inMiddle}} − {{missRiver}}/{{unseenTurn}} × {{bet|gbp}} = {{ev}}.' }
+    { q: 'The opening problem: call or fold?', assumes: ['noMoreBetting'], options: ['Call', 'Fold'], answer: 'Fold', explain: 'You hit {{hit}}, but the price needs {{need}}.' },
+    { q: 'The opening problem: what does calling make on average?', assumes: ['noMoreBetting'], answer: 'ev', explain: '{{flushOuts}}/{{unseenTurn}} × {{inMiddle}} − {{missRiver}}/{{unseenTurn}} × {{bet|gbp}} = {{ev}}.' }
   ]
 };

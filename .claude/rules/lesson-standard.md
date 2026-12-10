@@ -51,6 +51,20 @@ Rules:
 - A number is right when the true value, rounded to the decimal places the learner typed, is what they typed (33.3% accepts 33.3 and 33, not 30), and the sign matches. Nought is right only when the answer is nought: 0.2% does not accept 0. The whole rule is in `practice-check.js`, with its tests in `test-lessons.js`; no lesson marks an answer itself.
 - Each answer sits in a "Show the answer" block, which works without JavaScript. `lesson.js` adds the input or the buttons, and the tally. Nothing is stored.
 
+## Assumptions
+What a question's sum takes for granted is stated in one of nine standard sentences, never in the question's own words. A practice or Your-turn question names them in `assumes: [keys]`; the builder writes the sentences, in the order below, after the question text. An unknown key, or keys out of order, is a build error. The sentences are `ASSUMPTIONS` in `build-lessons.js`:
+- `lastCard`: This is the last card, with none to come.
+- `noMoreBetting`: There is no more betting after this call.
+- `neverRaises`: Your opponent never raises.
+- `winWhenCalled`: You win whenever you are called.
+- `loseWhenCalled`: You lose the bet whenever you are called.
+- `polarised`: Your bets are either the best hand or a bluff, and a hand that calls beats only your bluffs.
+- `foldOnMiss`: You fold if you miss.
+- `sameShare`: You bet the same share of the pot on each street.
+- `separately`: Each opponent decides separately.
+
+A question whose sum uses a fold, call, equity or raise figure must carry `assumes:`. The figures are listed by name in `RELIES_ON` in `test-lessons.js`; add a new one there. `assumes: []` is allowed only for a question in `EMPTY_ASSUMES`, with the reason no sentence applies (an all-in call, say). If a question needs an assumption none of the sentences states, add a sentence to the table and this list; do not write it into the question.
+
 ## Tool
 A lesson may end with a calculator: `tool: { name, intro }`. It is built after the practice set, inside `.paid`, headed "Tool: <title>", with `intro` (one line on what it works out) and an empty `.tool-ui` that `/assets/lesson-tools.js` fills. Without JavaScript it says so.
 
@@ -73,6 +87,8 @@ A lesson may end with a calculator: `tool: { name, intro }`. It is built after t
 - Results quoted in prose and tables use the same `{{ }}` names, so they follow a changed input. Numbers that are wording ("one time in five") are typed.
 - The test works every result out a second time, with its own code, and compares it with the page.
 - **Displayed working must reproduce the displayed answer:** never multiply rounded figures to get an exact result; show fractions or carry enough digits. The test works each line of working out again from the numbers it shows, not from the values behind them, and fails if that does not round to the result shown, at the result's own precision. It also checks a shown comparison (`19.6% < 25.0%`). For the test to see it, keep a piece of working on one line, and start a line that carries the sum on with `=`. A line with words in the sum (`eq × (pot + bet)`) is a formula, not working, and is not checked. The same check runs on the sums written in a practice explanation and in a Your-turn answer.
+- **Working must add up at any figures, not only at today's.** The test works every piece of working written with named figures out again with each input moved by one step of the precision it is shown at (1 for a whole number, 0.01 for a whole percentage; 7% for an input never shown), one input at a time, and fails if it no longer gives the result. This catches working that is right by coincidence, such as a fold rate of 50% standing in for the call rate. Inputs that are constants of the arithmetic (`whole`, `two`, `half` and the like, `CONSTANTS` in the test) do not move. Working that adds up as shown but only at today's figures, because it works from rounded figures, is listed in `NUDGE_ONLY`; the list may only shrink.
+- **New working uses named figures only.** A number typed by hand in the working of a practice explanation or a Your-turn answer fails the test unless it is in `TYPED_FIGURES`, which holds the typed figures there today, question by question; the list may only shrink.
 - **A maths-box line fits a 320px phone:** at most 38 characters as shown (35 inside a "Show the answer" block), measured with the lesson stylesheet. A longer sum goes on a label line followed by lines that start with `=`. `test-lessons.js` checks every line.
 - Maths box source conventions (plain lines, no `<br>`): CLAUDE.md, Building pages.
 
