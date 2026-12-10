@@ -212,7 +212,7 @@ var ASSUMPTIONS = {
   lastCard: 'This is the last card, with none to come.',
   noMoreBetting: 'There is no more betting after this call.',
   neverRaises: 'Your opponent never raises.',
-  winWhenCalled: 'You hold the best hand, so you win whenever you are called.',
+  winWhenCalled: 'You win whenever you are called.',
   loseWhenCalled: 'You lose the bet whenever you are called.',
   polarised: 'Your bets are either the best hand or a bluff, and a hand that calls beats only your bluffs.',
   foldOnMiss: 'You fold if you miss.',
