@@ -268,7 +268,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       </div>
       <span class="si-lbl">Mistakes (3 max)</span>
     </div>
-    <div class="si"><span class="si-val" id="sv-h">0</span><span class="si-lbl">Hints Used</span></div>
+    <div class="si"><span class="si-val" id="sv-h">0</span><span class="si-lbl">Hints used</span></div>
     <div class="si"><span class="si-val" id="sv-s">—</span><span class="si-lbl">Est. Score</span></div>
   </div>
 
@@ -646,10 +646,10 @@ function showModal(won, secs) {
 
   const m=Math.floor(secs/60), s=secs%60;
   document.getElementById('modal-score').innerHTML = `
-    <div class="ms-item"><span class="ms-val">${finalScore.toLocaleString()}</span><span class="ms-lbl">Final Score</span></div>
+    <div class="ms-item"><span class="ms-val">${finalScore.toLocaleString()}</span><span class="ms-lbl">Final score</span></div>
     <div class="ms-item"><span class="ms-val">${m}:${s.toString().padStart(2,'0')}</span><span class="ms-lbl">Time</span></div>
     <div class="ms-item"><span class="ms-val">${mistakes}/${MAX_MISTAKES}</span><span class="ms-lbl">Mistakes</span></div>
-    <div class="ms-item"><span class="ms-val">${hintsUsed}</span><span class="ms-lbl">Hints Used</span></div>
+    <div class="ms-item"><span class="ms-val">${hintsUsed}</span><span class="ms-lbl">Hints used</span></div>
   `;
 
   if (!won) {

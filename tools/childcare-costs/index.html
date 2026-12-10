@@ -600,9 +600,9 @@ function renderResults(r) {
 
   // Summary cards
   html += '<div class="summary-cards">';
-  html += '<div class="summary-card cost"><div class="sc-title">ANNUAL CHILDCARE COST</div><div class="sc-value bright">' + fmt(r.totalAnnualCost) + '</div></div>';
-  html += '<div class="summary-card topup"><div class="sc-title">GOVERNMENT TOP-UP</div><div class="sc-value green">' + fmt(r.totalTopUp) + '</div></div>';
-  html += '<div class="summary-card youpay"><div class="sc-title">YOU ACTUALLY PAY</div><div class="sc-value sky">' + fmt(r.youPay) + '</div></div>';
+  html += '<div class="summary-card cost"><div class="sc-title">Annual childcare cost</div><div class="sc-value bright">' + fmt(r.totalAnnualCost) + '</div></div>';
+  html += '<div class="summary-card topup"><div class="sc-title">Government top-up</div><div class="sc-value green">' + fmt(r.totalTopUp) + '</div></div>';
+  html += '<div class="summary-card youpay"><div class="sc-title">You actually pay</div><div class="sc-value sky">' + fmt(r.youPay) + '</div></div>';
   html += '</div>';
 
   // Visual breakdown (only if eligible and top-up > 0)
@@ -630,7 +630,7 @@ function renderResults(r) {
     }
     html += '<span class="label">You pay:</span> <span class="val">' + fmt(youPortion) + '</span><br>';
     html += '<span class="label">Government pays:</span> <span class="val green">' + fmt(govPortion) + '</span><br>';
-    html += '<span class="label">YOU SAVE:</span> <span class="val green">' + fmt(r.totalTopUp + r.totalFreeHoursValue) + '</span>';
+    html += '<span class="label">You save:</span> <span class="val green">' + fmt(r.totalTopUp + r.totalFreeHoursValue) + '</span>';
     html += '<div class="max-note">Maximum: &pound;2,000 per child per year (&pound;500 per quarter)</div>';
     html += '</div></div>';
   }

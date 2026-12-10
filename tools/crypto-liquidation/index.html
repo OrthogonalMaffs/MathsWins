@@ -233,7 +233,7 @@ function calculate(){
   r.innerHTML=`
     <div class="liq-display">
       <div class="liq-price">${fmt(liqPrice)}</div>
-      <div class="liq-label">Liquidation Price (${dir.toUpperCase()} ${lev}×)</div>
+      <div class="liq-label">Liquidation price (${dir.toUpperCase()} ${lev}×)</div>
       <div class="liq-dist">${distPct.toFixed(1)}% from entry</div>
     </div>
 
@@ -260,7 +260,7 @@ function calculate(){
     </div>
 
     <div class="panel" style="margin-top:1rem;">
-      <div class="panel-title">LEVERAGE COMPARISON (${vol}% daily vol, 30-day horizon)</div>
+      <div class="panel-title">Leverage comparison (${vol}% daily vol, 30-day horizon)</div>
       <table class="lev-table">
         <thead><tr><th>Leverage</th><th>Liq Price</th><th>Distance</th><th>P(liq, 30d)</th></tr></thead>
         <tbody>${tableRows}</tbody>

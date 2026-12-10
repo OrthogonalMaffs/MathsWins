@@ -394,9 +394,9 @@ function endGame(){
     document.getElementById('modal-result').textContent=v;
     document.getElementById('modal-score').innerHTML=`
       <div class="ms-item"><span class="ms-val">${score.toLocaleString()}</span><span class="ms-lbl">Score</span></div>
-      <div class="ms-item"><span class="ms-val">${maxRound}</span><span class="ms-lbl">Rounds Survived</span></div>
-      <div class="ms-item"><span class="ms-val">${gridSize(Math.max(1,maxRound))}×${gridSize(Math.max(1,maxRound))}</span><span class="ms-lbl">Largest Grid</span></div>
-      <div class="ms-item"><span class="ms-val">${gridSize(Math.max(1,maxRound))**2}</span><span class="ms-lbl">Most Digits</span></div>
+      <div class="ms-item"><span class="ms-val">${maxRound}</span><span class="ms-lbl">Rounds survived</span></div>
+      <div class="ms-item"><span class="ms-val">${gridSize(Math.max(1,maxRound))}×${gridSize(Math.max(1,maxRound))}</span><span class="ms-lbl">Largest grid</span></div>
+      <div class="ms-item"><span class="ms-val">${gridSize(Math.max(1,maxRound))**2}</span><span class="ms-lbl">Most digits</span></div>
     `;
   },400);
 }

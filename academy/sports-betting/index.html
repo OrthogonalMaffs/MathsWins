@@ -816,7 +816,7 @@ A quarter-goal move killed a 9% edge.</div>
   // Tool: Asian Handicap Calculator
   function calcHalfResult(gd,line,stake,odds){var adj=gd+line;if(adj>0)return stake*odds;if(adj===0)return stake;return 0}
   renderTool(c,{
-    name:'Asian Handicap Calculator',
+    name:'Asian handicap calculator',
     inputs:[
       {id:'ah-line',label:'Handicap line',type:'select',options:['+2','+1.75','+1.5','+1.25','+1','+0.75','+0.5','+0.25','0','-0.25','-0.5','-0.75','-1','-1.25','-1.5','-1.75','-2','-2.25','-2.5']},
       {id:'ah-odds',label:'Odds (decimal)',type:'number',default:1.95,step:0.01},
@@ -1066,7 +1066,7 @@ This means:
 
   // Poisson calculator tool
   renderTool(c,{
-    name:'Poisson Match Modeller',
+    name:'Poisson match modeller',
     inputs:[
       {id:'pm-lh',label:'Home xG (λ)',type:'number',default:1.80,step:0.05},
       {id:'pm-la',label:'Away xG (λ)',type:'number',default:0.90,step:0.05}
@@ -1420,7 +1420,7 @@ Guaranteed: ~£15.14 regardless of result.</div>
 
   // Free bet calculator
   renderTool(c,{
-    name:'Free Bet Calculator',
+    name:'Free bet calculator',
     inputs:[
       {id:'fb-face',label:'Free bet face value (£)',type:'number',default:20,step:1},
       {id:'fb-odds',label:'Odds (decimal)',type:'number',default:5.00,step:0.1},
@@ -1547,7 +1547,7 @@ Exchange advantages:
 
   // Exchange calculator
   renderTool(c,{
-    name:'Exchange Calculator',
+    name:'Exchange calculator',
     inputs:[
       {id:'ex-type',label:'Action',type:'select',options:['Back','Lay']},
       {id:'ex-odds',label:'Odds',type:'number',default:2.50,step:0.01},
@@ -1699,7 +1699,7 @@ By the time you place an in-play bet:
 
   // In-Play Odds Modeller
   renderTool(c,{
-    name:'In-Play Odds Modeller',
+    name:'In-play odds modeller',
     inputs:[
       {id:'ip-lh',label:'Home xG (per 90)',type:'number',default:1.50,step:0.05},
       {id:'ip-la',label:'Away xG (per 90)',type:'number',default:1.10,step:0.05},

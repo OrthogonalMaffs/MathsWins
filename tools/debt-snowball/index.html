@@ -639,7 +639,7 @@ function calculate() {
 
   // Current path
   html += `<div class="summary-card current">
-    <div class="sc-title">CURRENT PATH</div>
+    <div class="sc-title">Current path</div>
     <div class="sc-row"><span class="sc-label">Total debt</span><span class="sc-val bright">${fmt(totalDebt)}</span></div>
     <div class="sc-row"><span class="sc-label">Total interest</span><span class="sc-val red">${fmt(current.totalInterest)}</span></div>
     <div class="sc-row"><span class="sc-label">Debt-free by</span><span class="sc-val bright">${payoffDate(current.months)}</span></div>
@@ -648,7 +648,7 @@ function calculate() {
 
   // Snowball
   html += `<div class="summary-card snowball">
-    <div class="sc-title">SNOWBALL METHOD</div>
+    <div class="sc-title">Snowball method</div>
     <div class="sc-row"><span class="sc-label">Total interest</span><span class="sc-val ${extraPayment > 0 ? 'gold' : 'bright'}">${fmt(snowball.totalInterest)}</span></div>
     <div class="sc-row"><span class="sc-label">Debt-free by</span><span class="sc-val ${extraPayment > 0 ? 'gold' : 'bright'}">${payoffDate(snowball.months)}</span></div>
     <div class="sc-row"><span class="sc-label">Time to clear</span><span class="sc-val ${extraPayment > 0 ? 'gold' : 'bright'}">${monthsToText(snowball.months)}</span></div>
@@ -658,7 +658,7 @@ function calculate() {
 
   // Avalanche
   html += `<div class="summary-card avalanche">
-    <div class="sc-title">AVALANCHE METHOD</div>
+    <div class="sc-title">Avalanche method</div>
     <div class="sc-row"><span class="sc-label">Total interest</span><span class="sc-val ${extraPayment > 0 ? 'teal' : 'bright'}">${fmt(avalanche.totalInterest)}</span></div>
     <div class="sc-row"><span class="sc-label">Debt-free by</span><span class="sc-val ${extraPayment > 0 ? 'teal' : 'bright'}">${payoffDate(avalanche.months)}</span></div>
     <div class="sc-row"><span class="sc-label">Time to clear</span><span class="sc-val ${extraPayment > 0 ? 'teal' : 'bright'}">${monthsToText(avalanche.months)}</span></div>

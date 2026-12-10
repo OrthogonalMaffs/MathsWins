@@ -575,11 +575,11 @@ function showSolution() {
   var area = document.getElementById('solutionArea');
 
   if (solution && solution.length > 0) {
-    area.innerHTML = '<div class="solution"><div class="solution-title">ONE POSSIBLE SOLUTION</div>' +
+    area.innerHTML = '<div class="solution"><div class="solution-title">One possible solution</div>' +
       solution.map(function(s) { return '<div class="solution-step">' + s.a + ' ' + s.op + ' ' + s.b + ' = ' + s.result + '</div>'; }).join('') +
       '</div>';
   } else if (solution && solution.length === 0) {
-    area.innerHTML = '<div class="solution"><div class="solution-title">SOLUTION</div><div class="solution-step">' + G.target + ' is one of your numbers!</div></div>';
+    area.innerHTML = '<div class="solution"><div class="solution-title">Solution</div><div class="solution-step">' + G.target + ' is one of your numbers!</div></div>';
   } else {
     area.innerHTML = '<div class="solution"><div class="no-solution">No exact solution exists for this combination.</div></div>';
   }

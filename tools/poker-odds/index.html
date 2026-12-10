@@ -547,7 +547,7 @@ function calculate(){
     const res=document.getElementById('results');
     res.classList.add('show');
     res.innerHTML=`
-      <div class="results-title">YOUR RESULTS</div>
+      <div class="results-title">Your results</div>
       <div class="hand-summary">
         <div class="hand-group"><span class="hand-group-label">You</span>${miniCards(heroCards)}</div>
         <span class="vs-text">VS</span>
@@ -571,7 +571,7 @@ function calculate(){
         <span style="color:var(--red);">Lose ${losePct.toFixed(1)}%</span>
       </div>
 
-      <div style="font-family:var(--fs-display);font-weight:800;font-size:1rem;color:var(--text-bright);margin-bottom:0.75rem;">WHAT DOES THIS MEAN IN MONEY?</div>
+      <div style="font-family:var(--fs-display);font-weight:800;font-size:1rem;color:var(--text-bright);margin-bottom:0.75rem;">What does this mean in money?</div>
 
       <div style="background:var(--surface2);border:1px solid var(--border2);padding:1.25rem;margin-bottom:1rem;">
         <div style="font-size:0.9rem;color:var(--text-bright);margin-bottom:0.75rem;font-weight:600;">If the pot is <span style="font-family:var(--fs-mono);color:var(--green);">$${exPot}</span>:</div>
@@ -585,7 +585,7 @@ function calculate(){
         <div style="font-family:var(--fs-body);font-size:0.85rem;color:var(--cyan);margin-top:0.5rem;">If someone bets less than $${maxCall100} into a $${exPot100} pot, calling makes money over time. More than that, let it go.</div>
       </div>
 
-      <div style="font-family:var(--fs-display);font-weight:800;font-size:1rem;color:var(--text-bright);margin:1.25rem 0 0.75rem;">THE MATHS BEHIND IT</div>
+      <div style="font-family:var(--fs-display);font-weight:800;font-size:1rem;color:var(--text-bright);margin:1.25rem 0 0.75rem;">The maths behind it</div>
 
       <div class="result-row">
         <span class="result-label">Your equity <span style="font-size:0.75rem;color:var(--muted);">(your share of the pot based on your chance of winning)</span></span>

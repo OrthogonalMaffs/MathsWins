@@ -577,22 +577,22 @@ function calculate() {
   // Summary cards
   html += '<div class="summary-cards">';
   html += '<div class="summary-card tax-card">';
-  html += '<div class="sc-label">Tax on Side Income</div>';
+  html += '<div class="sc-label">Tax on side income</div>';
   html += '<div class="sc-big red">' + fmt(result.totalTax) + '</div>';
   html += '</div>';
   html += '<div class="summary-card rate-card">';
-  html += '<div class="sc-label">Effective Tax Rate</div>';
+  html += '<div class="sc-label">Effective tax rate</div>';
   html += '<div class="sc-big sky">' + result.effectiveRate.toFixed(1) + '%</div>';
   html += '</div>';
   html += '<div class="summary-card keep-card">';
-  html += '<div class="sc-label">You Keep</div>';
+  html += '<div class="sc-label">You keep</div>';
   html += '<div class="sc-big green">' + fmt(result.takeHome) + '</div>';
   html += '</div>';
   html += '</div>';
 
   // Detailed breakdown
   html += '<div class="breakdown-panel">';
-  html += '<div class="panel-title">DETAILED BREAKDOWN &mdash; ' + TAX_YEAR + ' TAX YEAR</div>';
+  html += '<div class="panel-title">Detailed breakdown &mdash; ' + TAX_YEAR + ' tax year</div>';
 
   html += '<div class="bk-row"><span class="bk-label">Side hustle gross income</span><span class="bk-val">' + fmt(result.sideIncome) + '</span></div>';
   html += '<div class="bk-row"><span class="bk-label">Less ' + result.deductionLabel.toLowerCase() + '</span><span class="bk-val muted">-' + fmt(result.deduction) + '</span></div>';
@@ -644,7 +644,7 @@ function calculate() {
 
   if (result.underTradingAllowance) {
     callouts += '<div class="callout success">';
-    callouts += '<div class="callout-title">DID YOU KNOW?</div>';
+    callouts += '<div class="callout-title">Did you know?</div>';
     callouts += '<p>Your side income is under &pound;1,000 &mdash; the Trading Allowance means you don\'t need to report this to HMRC at all. No Self Assessment required.</p>';
     callouts += '</div>';
   }
@@ -653,14 +653,14 @@ function calculate() {
     const roomInBasic = Math.max(0, BASIC_RATE_LIMIT - employmentIncome);
     const inHigher = Math.max(0, result.taxableProfit - roomInBasic);
     callouts += '<div class="callout gold-callout">';
-    callouts += '<div class="callout-title">DID YOU KNOW?</div>';
+    callouts += '<div class="callout-title">Did you know?</div>';
     callouts += '<p>Your side income pushes you into the <strong>40% tax band</strong>. The first ' + fmtShort(roomInBasic) + ' of your side profit is taxed at 20%, but the remaining ' + fmtShort(inHigher) + ' is taxed at 40%.</p>';
     callouts += '</div>';
   }
 
   if (result.crossesPATaper) {
     callouts += '<div class="callout warning">';
-    callouts += '<div class="callout-title">WARNING: PERSONAL ALLOWANCE TRAP</div>';
+    callouts += '<div class="callout-title">Warning: Personal Allowance trap</div>';
     callouts += '<p>Your combined income exceeds &pound;100,000, triggering the Personal Allowance taper. You lose &pound;1 of Personal Allowance for every &pound;2 over &pound;100k. This creates an <strong>effective 60% tax rate</strong> on income between &pound;100,000 and &pound;125,140. This is the most punishing tax zone in the UK system.</p>';
     callouts += '</div>';
   }
@@ -668,7 +668,7 @@ function calculate() {
   // Payment on account warning if tax is significant
   if (result.totalTax > 1000) {
     callouts += '<div class="callout info">';
-    callouts += '<div class="callout-title">PAYMENT ON ACCOUNT</div>';
+    callouts += '<div class="callout-title">Payment on account</div>';
     callouts += '<p>Because your Self Assessment tax bill exceeds &pound;1,000, HMRC will require <strong>Payments on Account</strong>. After your first year, you\'ll pay 50% of your bill in advance in January and July. Your first January bill could be up to ' + fmt(result.totalTax * 1.5) + ' (current year + 50% advance).</p>';
     callouts += '</div>';
   }
@@ -676,7 +676,7 @@ function calculate() {
   // Self Assessment reminder
   if (result.taxableProfit > 0 && !result.underTradingAllowance) {
     callouts += '<div class="callout info">';
-    callouts += '<div class="callout-title">SELF ASSESSMENT REQUIRED</div>';
+    callouts += '<div class="callout-title">Self Assessment required</div>';
     callouts += '<p>You must register for Self Assessment by 5 October after the tax year ends, and file your return online by 31 January. Late registration and filing both carry automatic penalties.</p>';
     callouts += '</div>';
   }

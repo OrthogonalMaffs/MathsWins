@@ -940,7 +940,7 @@ That's a £510 swing — for an expected loss of just £10.
   <span>Blackjack pays</span>
   <select id="rc_bj" onchange="calcRules()" style="background:var(--bg);color:var(--gold);border:1px solid var(--border);padding:2px 6px;font-family:var(--fs-mono);font-size:.75rem">
     <option value="3:2" selected>3:2 — standard</option>
-    <option value="6:5">6:5 — AVOID this table</option>
+    <option value="6:5">6:5 — avoid this table</option>
   </select>
 </label>
 
@@ -1412,7 +1412,7 @@ function loadSpeed() {
     
     document.getElementById('tutArea').innerHTML = `
       <div class="tut" style="text-align:center">
-        <h3>Speed Drill — ${label}</h3>
+        <h3>Speed drill — ${label}</h3>
         <p style="font-size:.78rem;color:var(--muted)">Cards flash at ${spd/1000}s intervals. Every ${checkInterval} cards, you'll be asked for the running count. ${label === 'Beginner' ? 'Take your time — accuracy matters more than speed.' : label === 'Elite' ? 'This is professional speed. Good luck.' : 'Focus.'}</p>
         <div class="cnt-card" id="drillCardArea"></div>
         <div style="font-family:var(--fs-mono);font-size:1.2rem;margin:.3rem 0" id="drillCardCount">Cards: 0</div>

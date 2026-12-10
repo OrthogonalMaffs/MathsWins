@@ -173,7 +173,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <div class="si"><span class="si-val" id="sv-round">0</span><span class="si-lbl">Rounds</span></div>
     <div class="si"><span class="si-val" id="sv-w">0</span><span class="si-lbl">Wins</span></div>
     <div class="si"><span class="si-val" id="sv-l">0</span><span class="si-lbl">Losses</span></div>
-    <div class="si"><span class="si-val" id="sv-wr">—</span><span class="si-lbl">Win Rate</span></div>
+    <div class="si"><span class="si-val" id="sv-wr">—</span><span class="si-lbl">Win rate</span></div>
   </div>
 
   <div class="arena">
@@ -213,7 +213,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <button class="btn btn-ghost" onclick="resetGame()">Reset</button>
 
   <div class="lb-section">
-    <div class="lb-header"><span class="lb-title">Leaderboard — Win Rate (min. 20 rounds)</span></div>
+    <div class="lb-header"><span class="lb-title">Leaderboard — win rate (min. 20 rounds)</span></div>
     <div class="lb-body" id="lb-out"><div class="lb-empty">No entries yet.</div></div>
   </div>
 </div>
@@ -363,7 +363,7 @@ function endGame(){
   const v=wr>=60?'Unpredictable.':wr>=50?'Competitive.':wr>=40?'Readable.':'Transparent.';
   document.getElementById('modal-result').textContent=v;
   document.getElementById('modal-score').innerHTML=`
-    <div class="ms-item"><span class="ms-val">${wr}%</span><span class="ms-lbl">Win Rate</span></div>
+    <div class="ms-item"><span class="ms-val">${wr}%</span><span class="ms-lbl">Win rate</span></div>
     <div class="ms-item"><span class="ms-val">${total}</span><span class="ms-lbl">Rounds</span></div>
     <div class="ms-item"><span class="ms-val">${wins}</span><span class="ms-lbl">Wins</span></div>
     <div class="ms-item"><span class="ms-val">${losses}</span><span class="ms-lbl">Losses</span></div>

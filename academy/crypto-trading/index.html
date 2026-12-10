@@ -341,7 +341,7 @@ TOOLS.c1 = {
     html += '<label>Est. Slippage (%)</label><input type="number" id="cc-slip" value="0.10" min="0" max="10" step="0.01">';
     html += '<label>Pool TVL (USD)</label><input type="number" id="cc-pool" value="1000000" min="1000" step="1000">';
     html += '</div><div class="tool-output"><div class="to-head">Results</div><div id="cc-out"></div>';
-    html += '<div class="to-head" style="margin-top:1rem;">Chain Comparison</div><div id="cc-comp"></div>';
+    html += '<div class="to-head" style="margin-top:1rem;">Chain comparison</div><div id="cc-comp"></div>';
     html += '</div></div></div>';
     container.innerHTML = html;
 
@@ -570,7 +570,7 @@ TOOLS.c5 = {
     html += '<label>Leverage (&times;)</label><input type="number" id="fr-lev" value="5" min="1">';
     html += '<label>Funding Rate (%/8hr)</label><input type="number" id="fr-rate" value="0.01" step="0.001">';
     html += '<label>Holding Period (days)</label><input type="number" id="fr-days" value="30" min="1">';
-    html += '<label>Strategy</label><select id="fr-dir"><option value="pay">Long (paying funding)</option><option value="recv">Short (receiving funding)</option><option value="carry">Cash &amp; Carry (delta-neutral)</option></select>';
+    html += '<label>Strategy</label><select id="fr-dir"><option value="pay">Long (paying funding)</option><option value="recv">Short (receiving funding)</option><option value="carry">Cash &amp; carry (delta-neutral)</option></select>';
     html += '</div><div class="tool-output"><div class="to-head">Results</div><div id="fr-out"></div></div></div></div>';
     container.innerHTML = html;
 
@@ -593,7 +593,7 @@ TOOLS.c5 = {
         var spotCap=pos;
         var totalCap=spotCap+margin;
         var yield_pct=(annual/totalCap*100);
-        o+='<div class="to-line" style="margin-top:.5rem;color:var(--accent);font-size:1.1rem;">Cash &amp; Carry</div>';
+        o+='<div class="to-line" style="margin-top:.5rem;color:var(--accent);font-size:1.1rem;">Cash &amp; carry</div>';
         o+='<div class="to-line">Spot leg: $'+spotCap.toLocaleString()+'</div>';
         o+='<div class="to-line">Short margin: $'+margin.toLocaleString()+'</div>';
         o+='<div class="to-line">Total capital: $'+totalCap.toLocaleString()+'</div>';
@@ -692,7 +692,7 @@ TOOLS.c7 = {
     html += '<label>Contract Verified?</label><select id="rp-ver"><option value="2">Yes + audited</option><option value="1">Yes, not audited</option><option value="0" selected>No</option></select>';
     html += '<label>Token Age (days)</label><input type="number" id="rp-age" value="7" min="0">';
     html += '<label>Sell Tax (%)</label><input type="number" id="rp-tax" value="0" min="0">';
-    html += '</div><div class="tool-output"><div class="to-head">Risk Assessment</div><div id="rp-out"></div></div></div></div>';
+    html += '</div><div class="tool-output"><div class="to-head">Risk assessment</div><div id="rp-out"></div></div></div></div>';
     container.innerHTML = html;
 
     function calc(){

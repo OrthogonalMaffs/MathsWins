@@ -209,7 +209,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <div class="si"><span class="si-val" id="sv-q">1/8</span><span class="si-lbl">Puzzle</span></div>
     <div class="si"><span class="si-val" id="sv-score">0</span><span class="si-lbl">Score</span></div>
     <div class="si"><span class="si-val" id="sv-solved">0</span><span class="si-lbl">Solved</span></div>
-    <div class="si"><span class="si-val" id="sv-hints">3</span><span class="si-lbl">Hints Left</span></div>
+    <div class="si"><span class="si-val" id="sv-hints">3</span><span class="si-lbl">Hints left</span></div>
   </div>
 
   <div class="puzzle-card" id="puzzle-card">
@@ -585,7 +585,7 @@ function endGame(){
     document.getElementById('modal-score').innerHTML=`
       <div class="ms-item"><span class="ms-val">${score.toLocaleString()}</span><span class="ms-lbl">Score</span></div>
       <div class="ms-item"><span class="ms-val">${solved}/${ROUNDS}</span><span class="ms-lbl">Solved</span></div>
-      <div class="ms-item"><span class="ms-val">${MAX_HINTS-hintsLeft}</span><span class="ms-lbl">Hints Used</span></div>
+      <div class="ms-item"><span class="ms-val">${MAX_HINTS-hintsLeft}</span><span class="ms-lbl">Hints used</span></div>
       <div class="ms-item"><span class="ms-val">${Math.round(solved/ROUNDS*100)}%</span><span class="ms-lbl">Accuracy</span></div>
     `;
   },600);

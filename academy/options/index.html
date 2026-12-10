@@ -739,10 +739,10 @@ Coming in Module 3:
             <div>
               <label style="font-family:var(--fs-body);font-size:0.8rem;color:#55525c;">Type</label>
               <select id="pdb-type" style="width:100%;padding:0.35rem;background:#f1ecd6;color:#181719;border:1px solid #181719;font-family:var(--fs-mono);margin:0.2rem 0;">
-                <option value="long_call">Buy Call</option>
-                <option value="long_put">Buy Put</option>
-                <option value="short_call">Sell Call</option>
-                <option value="short_put">Sell Put</option>
+                <option value="long_call">Buy call</option>
+                <option value="long_put">Buy put</option>
+                <option value="short_call">Sell call</option>
+                <option value="short_put">Sell put</option>
               </select>
               <label style="font-family:var(--fs-body);font-size:0.8rem;color:#55525c;margin-top:0.5rem;display:block;">Strike (£)</label>
               <input type="number" id="pdb-strike" value="100" style="width:100%;padding:0.35rem;background:#f1ecd6;color:#181719;border:1px solid #181719;font-family:var(--fs-mono);margin:0.2rem 0;">
@@ -2240,7 +2240,7 @@ const OPTIONS_MODULE_5 = {
         Delta has three interpretations. All three are useful. All three come from the same number.
       </p>
 
-      <div class="mb">THREE MEANINGS OF DELTA
+      <div class="mb">Three meanings of delta
 
 1. SENSITIVITY: How much the option price moves per £1 share move.
    Delta = 0.60 → option gains £0.60 when share rises £1.
@@ -2305,7 +2305,7 @@ Share goes from £100 to £105 (rises £5):
         Delta isn't fixed. It changes based on three things:
       </p>
 
-      <div class="mb">1. WHERE THE SHARE PRICE IS RELATIVE TO STRIKE
+      <div class="mb">1. Where the share price is relative to strike
 
    Share well below strike (deep OTM): Δ ≈ 0
      Option will almost certainly expire worthless.
@@ -2319,7 +2319,7 @@ Share goes from £100 to £105 (rises £5):
      Option will almost certainly finish ITM.
      It moves essentially pound-for-pound with the share.
 
-2. TIME TO EXPIRY
+2. Time to expiry
 
    More time: delta curve is GRADUAL (smooth S-shape)
      Even OTM options have decent delta because
@@ -2602,7 +2602,7 @@ const OPTIONS_MODULE_6 = {
       </p>
 
       <div style="background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.25);padding:1.25rem;margin-bottom:1.5rem;">
-        <div style="font-family:var(--fs-display);font-weight:800;font-size:1rem;color:#5425f5;margin-bottom:0.75rem;">JARGON BUSTER — ALL FOUR GREEKS</div>
+        <div style="font-family:var(--fs-display);font-weight:800;font-size:1rem;color:#5425f5;margin-bottom:0.75rem;">Jargon buster — all four Greeks</div>
         <div style="font-family:var(--fs-body);font-size:0.95rem;color:#181719;line-height:1.8;">
           <strong style="color:#181719;">Gamma (Γ):</strong> How fast delta changes. If delta is speed, gamma is acceleration. Tells you how unstable your hedge is.<br>
           <strong style="color:#181719;">Theta (Θ):</strong> How much value you lose each day from time passing. The daily "rent" you pay for holding an option. Always negative for buyers.<br>
@@ -3564,15 +3564,15 @@ Low IV, buy premium    │  Long straddle / calls   │  +ν, −Θ</div>
             <div>
               <label style="font-family:var(--fs-body);font-size:0.75rem;color:#55525c;">Strategy</label>
               <select id="sb-strat" style="width:100%;padding:0.35rem;background:#f1ecd6;color:#181719;border:1px solid #181719;font-family:var(--fs-mono);margin:0.2rem 0;">
-                <option value="long_call">Long Call</option>
-                <option value="long_put">Long Put</option>
-                <option value="covered_call">Covered Call</option>
-                <option value="protective_put">Protective Put</option>
-                <option value="bull_call_spread">Bull Call Spread</option>
-                <option value="bear_put_spread">Bear Put Spread</option>
-                <option value="long_straddle" selected>Long Straddle</option>
-                <option value="long_strangle">Long Strangle</option>
-                <option value="iron_condor">Iron Condor</option>
+                <option value="long_call">Long call</option>
+                <option value="long_put">Long put</option>
+                <option value="covered_call">Covered call</option>
+                <option value="protective_put">Protective put</option>
+                <option value="bull_call_spread">Bull call spread</option>
+                <option value="bear_put_spread">Bear put spread</option>
+                <option value="long_straddle" selected>Long straddle</option>
+                <option value="long_strangle">Long strangle</option>
+                <option value="iron_condor">Iron condor</option>
               </select>
               <label style="font-family:var(--fs-body);font-size:0.75rem;color:#55525c;margin-top:0.4rem;display:block;">Share Price (£)</label>
               <input type="number" id="sb-s" value="100" style="width:100%;padding:0.3rem;background:#f1ecd6;color:#181719;border:1px solid #181719;font-family:var(--fs-mono);margin:0.2rem 0;">
@@ -3587,15 +3587,15 @@ Low IV, buy premium    │  Long straddle / calls   │  +ν, −Θ</div>
         </div>`;
 
       const strategies = {
-        long_call: {name:'Long Call',legs:[{type:'call',strike:0,side:1}]},
-        long_put: {name:'Long Put',legs:[{type:'put',strike:0,side:1}]},
-        covered_call: {name:'Covered Call',legs:[{type:'shares',qty:100},{type:'call',strike:5,side:-1}]},
-        protective_put: {name:'Protective Put',legs:[{type:'shares',qty:100},{type:'put',strike:-5,side:1}]},
-        bull_call_spread: {name:'Bull Call Spread',legs:[{type:'call',strike:0,side:1},{type:'call',strike:10,side:-1}]},
-        bear_put_spread: {name:'Bear Put Spread',legs:[{type:'put',strike:0,side:1},{type:'put',strike:-10,side:-1}]},
-        long_straddle: {name:'Long Straddle',legs:[{type:'call',strike:0,side:1},{type:'put',strike:0,side:1}]},
-        long_strangle: {name:'Long Strangle',legs:[{type:'call',strike:5,side:1},{type:'put',strike:-5,side:1}]},
-        iron_condor: {name:'Iron Condor',legs:[{type:'put',strike:-10,side:-1},{type:'put',strike:-15,side:1},{type:'call',strike:10,side:-1},{type:'call',strike:15,side:1}]}
+        long_call: {name:'Long call',legs:[{type:'call',strike:0,side:1}]},
+        long_put: {name:'Long put',legs:[{type:'put',strike:0,side:1}]},
+        covered_call: {name:'Covered call',legs:[{type:'shares',qty:100},{type:'call',strike:5,side:-1}]},
+        protective_put: {name:'Protective put',legs:[{type:'shares',qty:100},{type:'put',strike:-5,side:1}]},
+        bull_call_spread: {name:'Bull call spread',legs:[{type:'call',strike:0,side:1},{type:'call',strike:10,side:-1}]},
+        bear_put_spread: {name:'Bear put spread',legs:[{type:'put',strike:0,side:1},{type:'put',strike:-10,side:-1}]},
+        long_straddle: {name:'Long straddle',legs:[{type:'call',strike:0,side:1},{type:'put',strike:0,side:1}]},
+        long_strangle: {name:'Long strangle',legs:[{type:'call',strike:5,side:1},{type:'put',strike:-5,side:1}]},
+        iron_condor: {name:'Iron condor',legs:[{type:'put',strike:-10,side:-1},{type:'put',strike:-15,side:1},{type:'call',strike:10,side:-1},{type:'call',strike:15,side:1}]}
       };
 
       function bsPrice(S,K,T,r,vol,isCall){
@@ -4402,10 +4402,10 @@ You can now:
             <div>
               <label style="font-family:var(--fs-body);font-size:0.75rem;color:#55525c;">Position Type</label>
               <select id="sa-type" style="width:100%;padding:0.3rem;background:#f1ecd6;color:#181719;border:1px solid #181719;font-family:var(--fs-mono);margin:0.2rem 0;">
-                <option value="long_call">Long Call</option><option value="long_put">Long Put</option>
-                <option value="short_call">Short Call</option><option value="short_put">Short Put</option>
-                <option value="bull_spread">Bull Call Spread</option><option value="iron_condor">Iron Condor</option>
-                <option value="straddle">Long Straddle</option>
+                <option value="long_call">Long call</option><option value="long_put">Long put</option>
+                <option value="short_call">Short call</option><option value="short_put">Short put</option>
+                <option value="bull_spread">Bull call spread</option><option value="iron_condor">Iron condor</option>
+                <option value="straddle">Long straddle</option>
               </select>
               <label style="font-family:var(--fs-body);font-size:0.75rem;color:#55525c;margin-top:0.3rem;display:block;">Current Share Price (£)</label>
               <input type="number" id="sa-s" value="100" style="width:100%;padding:0.3rem;background:#f1ecd6;color:#181719;border:1px solid #181719;font-family:var(--fs-mono);margin:0.2rem 0;">
@@ -4644,7 +4644,7 @@ Scenario C: House prices drop to \u00a3250,000
       <h3 style="font-family:var(--fs-display);font-weight:800;font-size:1.5rem;color:#181719;margin-top:2.5rem;">Call options</h3>
 
       <div style="background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.25);padding:1.25rem;margin-bottom:1.5rem;">
-        <div style="font-family:var(--fs-display);font-weight:800;font-size:1rem;color:#5425f5;margin-bottom:0.75rem;">JARGON BUSTER &mdash; TERMS IN THIS SECTION</div>
+        <div style="font-family:var(--fs-display);font-weight:800;font-size:1rem;color:#5425f5;margin-bottom:0.75rem;">Jargon buster &mdash; terms in this section</div>
         <div style="font-family:var(--fs-body);font-size:0.95rem;color:#181719;line-height:1.8;">
           <strong style="color:#181719;">Call option:</strong> The right (not obligation) to BUY something at a fixed price by a certain date. Like the house example above.<br>
           <strong style="color:#181719;">Underlying:</strong> The thing you have the right to buy. A share, an index, a commodity &mdash; whatever the option is based on.<br>
@@ -5081,7 +5081,7 @@ TOOLS.om1 = {
   id: 'payoff-calc',
   title: 'Option payoff calculator',
   render: function(container) {
-    container.innerHTML = '<div style="background:#fffdf5;border:1px solid #181719;padding:1.5rem;margin:1.5rem 0;"><h3 style="font-family:var(--fs-display);font-weight:800;font-size:1.3rem;color:#5425f5;margin-bottom:1rem;">Option payoff calculator</h3><p style="font-family:var(--fs-body);font-size:0.95rem;color:#181719;margin-bottom:1rem;line-height:1.6;">Enter the details of your option and the share price at expiry. The calculator shows your payoff and profit.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;"><div><label style="font-family:var(--fs-body);font-size:0.8rem;color:#55525c;">Option Type</label><select id="op-type" style="width:100%;padding:0.4rem;background:#f1ecd6;color:#181719;border:1px solid #181719;font-family:var(--fs-mono);margin:0.3rem 0;"><option value="call">Call (right to BUY)</option><option value="put">Put (right to SELL)</option></select><label style="font-family:var(--fs-body);font-size:0.8rem;color:#55525c;margin-top:0.5rem;display:block;">Strike Price (\u00a3)</label><input type="number" id="op-strike" value="100" style="width:100%;padding:0.4rem;background:#f1ecd6;color:#181719;border:1px solid #181719;font-family:var(--fs-mono);margin:0.3rem 0;"><label style="font-family:var(--fs-body);font-size:0.8rem;color:#55525c;margin-top:0.5rem;display:block;">Premium Paid (\u00a3)</label><input type="number" id="op-premium" value="4" step="0.5" style="width:100%;padding:0.4rem;background:#f1ecd6;color:#181719;border:1px solid #181719;font-family:var(--fs-mono);margin:0.3rem 0;"><label style="font-family:var(--fs-body);font-size:0.8rem;color:#55525c;margin-top:0.5rem;display:block;">Share Price at Expiry (\u00a3)</label><input type="range" id="op-price" min="50" max="150" value="100" style="width:100%;margin:0.3rem 0;"><div id="op-price-display" style="font-family:var(--fs-mono);color:#181719;text-align:center;font-size:1.2rem;">\u00a3100</div></div><div style="background:#f1ecd6;border:1px solid #181719;padding:1.25rem;"><div id="op-output" style="font-family:var(--fs-mono);font-size:0.95rem;color:#181719;line-height:2.2;"></div><canvas id="op-chart" width="300" height="180" style="width:100%;margin-top:1rem;"></canvas></div></div></div>';
+    container.innerHTML = '<div style="background:#fffdf5;border:1px solid #181719;padding:1.5rem;margin:1.5rem 0;"><h3 style="font-family:var(--fs-display);font-weight:800;font-size:1.3rem;color:#5425f5;margin-bottom:1rem;">Option payoff calculator</h3><p style="font-family:var(--fs-body);font-size:0.95rem;color:#181719;margin-bottom:1rem;line-height:1.6;">Enter the details of your option and the share price at expiry. The calculator shows your payoff and profit.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;"><div><label style="font-family:var(--fs-body);font-size:0.8rem;color:#55525c;">Option Type</label><select id="op-type" style="width:100%;padding:0.4rem;background:#f1ecd6;color:#181719;border:1px solid #181719;font-family:var(--fs-mono);margin:0.3rem 0;"><option value="call">Call (right to buy)</option><option value="put">Put (right to sell)</option></select><label style="font-family:var(--fs-body);font-size:0.8rem;color:#55525c;margin-top:0.5rem;display:block;">Strike Price (\u00a3)</label><input type="number" id="op-strike" value="100" style="width:100%;padding:0.4rem;background:#f1ecd6;color:#181719;border:1px solid #181719;font-family:var(--fs-mono);margin:0.3rem 0;"><label style="font-family:var(--fs-body);font-size:0.8rem;color:#55525c;margin-top:0.5rem;display:block;">Premium Paid (\u00a3)</label><input type="number" id="op-premium" value="4" step="0.5" style="width:100%;padding:0.4rem;background:#f1ecd6;color:#181719;border:1px solid #181719;font-family:var(--fs-mono);margin:0.3rem 0;"><label style="font-family:var(--fs-body);font-size:0.8rem;color:#55525c;margin-top:0.5rem;display:block;">Share Price at Expiry (\u00a3)</label><input type="range" id="op-price" min="50" max="150" value="100" style="width:100%;margin:0.3rem 0;"><div id="op-price-display" style="font-family:var(--fs-mono);color:#181719;text-align:center;font-size:1.2rem;">\u00a3100</div></div><div style="background:#f1ecd6;border:1px solid #181719;padding:1.25rem;"><div id="op-output" style="font-family:var(--fs-mono);font-size:0.95rem;color:#181719;line-height:2.2;"></div><canvas id="op-chart" width="300" height="180" style="width:100%;margin-top:1rem;"></canvas></div></div></div>';
 
     function calc() {
       var type = document.getElementById('op-type').value;

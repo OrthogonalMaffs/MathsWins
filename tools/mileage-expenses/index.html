@@ -561,9 +561,9 @@ function calculate() {
 
   // Summary cards
   html += '<div class="summary-cards">';
-  html += '<div class="summary-card total"><div class="sc-label">Total Claimable</div><div class="sc-big gold">' + fmt(totalClaimable) + '</div><div class="sc-sub">Annual expense deductions</div></div>';
-  html += '<div class="summary-card tax"><div class="sc-label">Tax You Save</div><div class="sc-big green">' + fmt(totalSaved) + '</div><div class="sc-sub">Income tax + Class 4 NI</div></div>';
-  html += '<div class="summary-card monthly"><div class="sc-label">Monthly Saving</div><div class="sc-big sky">' + fmt(monthlySaved) + '</div><div class="sc-sub">Back in your pocket each month</div></div>';
+  html += '<div class="summary-card total"><div class="sc-label">Total claimable</div><div class="sc-big gold">' + fmt(totalClaimable) + '</div><div class="sc-sub">Annual expense deductions</div></div>';
+  html += '<div class="summary-card tax"><div class="sc-label">Tax you save</div><div class="sc-big green">' + fmt(totalSaved) + '</div><div class="sc-sub">Income tax + Class 4 NI</div></div>';
+  html += '<div class="summary-card monthly"><div class="sc-label">Monthly saving</div><div class="sc-big sky">' + fmt(monthlySaved) + '</div><div class="sc-sub">Back in your pocket each month</div></div>';
   html += '</div>';
 
   // Full breakdown
@@ -571,26 +571,26 @@ function calculate() {
 
   // Mileage section
   if (miles > 0) {
-    html += '<div class="bk-section"><div class="bk-heading">MILEAGE</div>';
+    html += '<div class="bk-section"><div class="bk-heading">Mileage</div>';
     html += '<div class="bk-row"><span class="bk-desc">' + mileageDesc + '</span><span class="bk-val">' + fmt(mileageClaim) + '</span></div>';
     html += '</div>';
   }
 
   // Home office section
-  html += '<div class="bk-section"><div class="bk-heading">HOME OFFICE</div>';
+  html += '<div class="bk-section"><div class="bk-heading">Home office</div>';
   html += '<div class="bk-row"><span class="bk-desc">' + homeDesc + '</span><span class="bk-val">' + fmt(homeClaim) + '</span></div>';
   html += '</div>';
 
   // Phone section
   if (phoneBill > 0) {
-    html += '<div class="bk-section"><div class="bk-heading">PHONE</div>';
+    html += '<div class="bk-section"><div class="bk-heading">Phone</div>';
     html += '<div class="bk-row"><span class="bk-desc">' + phoneDesc + '</span><span class="bk-val">' + fmt(phoneClaim) + '</span></div>';
     html += '</div>';
   }
 
   // Other expenses section
   if (otherTotal > 0) {
-    html += '<div class="bk-section"><div class="bk-heading">OTHER EXPENSES</div>';
+    html += '<div class="bk-section"><div class="bk-heading">Other expenses</div>';
     if (insurance > 0) html += '<div class="bk-row"><span class="bk-desc">Professional insurance</span><span class="bk-val">' + fmt(insurance) + '</span></div>';
     if (accountant > 0) html += '<div class="bk-row"><span class="bk-desc">Accountant fees</span><span class="bk-val">' + fmt(accountant) + '</span></div>';
     if (software > 0) html += '<div class="bk-row"><span class="bk-desc">Software &amp; subscriptions</span><span class="bk-val">' + fmt(software) + '</span></div>';
@@ -603,10 +603,10 @@ function calculate() {
   }
 
   // Grand total
-  html += '<div class="bk-section"><div class="bk-grand"><span class="bk-desc">TOTAL CLAIMABLE EXPENSES</span><span class="bk-val">' + fmt(totalClaimable) + '</span></div></div>';
+  html += '<div class="bk-section"><div class="bk-grand"><span class="bk-desc">Total claimable expenses</span><span class="bk-val">' + fmt(totalClaimable) + '</span></div></div>';
 
   // Tax saving breakdown
-  html += '<div class="bk-section"><div class="bk-heading">TAX SAVING (at ' + taxRate + '% + ' + niRate + '% NI)</div>';
+  html += '<div class="bk-section"><div class="bk-heading">Tax saving (at ' + taxRate + '% + ' + niRate + '% NI)</div>';
   html += '<div class="bk-saving-row"><span class="bk-desc">Income tax saved</span><span class="bk-val">' + fmt(incomeTaxSaved) + '</span></div>';
   html += '<div class="bk-saving-row"><span class="bk-desc">Class 4 NI saved</span><span class="bk-val">' + fmt(niSaved) + '</span></div>';
   html += '<div class="bk-total"><span class="bk-desc">Total saved</span><span class="bk-val" style="color:var(--green);">' + fmt(totalSaved) + '</span></div>';

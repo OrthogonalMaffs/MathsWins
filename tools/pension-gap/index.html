@@ -336,7 +336,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <p>The full new state pension is &pound;11,502 per year (2025/26). It provides a baseline &mdash; but it replaces only about 33% of the average UK salary. Think of it as the foundation, not the whole building. Your private pension needs to fill the gap between the state pension and the income you actually want in retirement.</p>
 
   <div class="worked">
-    <h4>Worked example: 30-YEAR-OLD on &pound;35,000</h4>
+    <h4>Worked example: 30-year-old on &pound;35,000</h4>
     <table>
       <thead>
         <tr><th>Input</th><th>Value</th></tr>
@@ -556,7 +556,7 @@ function calculate() {
 
     gapHTML = `
     <div class="gap-section">
-      <div class="gap-title">CLOSE THE GAP</div>
+      <div class="gap-title">Close the gap</div>
       <div class="gap-row">
         <span class="gap-target">To replace <strong>100%</strong> of salary</span>
         <span class="gap-answer">${target100 <= 100 ? 'Increase your contribution to ' + fmtPct(target100) : 'Not achievable with contributions alone'}</span>
@@ -577,7 +577,7 @@ function calculate() {
     const extra50Impact = calculateExtraImpact(age, retirementAge, 50, growthRate);
     gapHTML = `
     <div class="gap-section">
-      <div class="gap-title">YOU ARE ON TRACK</div>
+      <div class="gap-title">You are on track</div>
       <p style="font-size:0.92rem;line-height:1.6;margin-bottom:0.75rem;">Your projected retirement income exceeds your current salary. You are in a strong position. Consider whether you want to retire earlier, or build a larger buffer for unexpected costs.</p>
       <div class="gap-extra">
         Every extra <span class="big">&pound;50/month</span> adds <span class="big">${fmt(extra50Impact)}</span> to your pot at retirement
@@ -593,12 +593,12 @@ function calculate() {
         <div class="sc-value sc-gold">${fmt(r.finalPot)}</div>
       </div>
       <div class="summary-card">
-        <div class="sc-label">Annual Retirement Income</div>
+        <div class="sc-label">Annual retirement income</div>
         <div class="sc-value sc-green">${fmt(r.annualIncome)}/year</div>
         <div class="sc-sub">4% withdrawal + state pension</div>
       </div>
       <div class="summary-card">
-        <div class="sc-label">Current Salary</div>
+        <div class="sc-label">Current salary</div>
         <div class="sc-value sc-sky">${fmt(salary)}/year</div>
       </div>
       <div class="summary-card">
@@ -609,7 +609,7 @@ function calculate() {
     </div>
 
     <div class="chart-section">
-      <div class="chart-title">PENSION POT GROWTH &mdash; AGE ${age} TO ${retirementAge}</div>
+      <div class="chart-title">Pension pot growth &mdash; age ${age} to ${retirementAge}</div>
       <div class="chart-wrap">${chartBars}</div>
       <div class="chart-labels">${chartLabels}</div>
     </div>

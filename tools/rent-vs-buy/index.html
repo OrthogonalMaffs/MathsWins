@@ -592,7 +592,7 @@ function calculate() {
 
   // Renting card
   html += `<div class="result-card renting">
-    <div class="rc-title">RENTING</div>
+    <div class="rc-title">Renting</div>
     <div class="rc-row"><span class="rc-label">Total rent paid</span><span class="rc-val red">${fmt(final.cumRent)}</span></div>
     <div class="rc-row"><span class="rc-label">Deposit invested value</span><span class="rc-val green">${fmt(final.depositInvested)}</span></div>
     <div class="rc-row net"><span class="rc-label">Net position</span><span class="rc-val ${final.rentNet >= 0 ? 'green' : 'red'}">${fmt(final.rentNet)}</span></div>
@@ -600,7 +600,7 @@ function calculate() {
 
   // Buying card
   html += `<div class="result-card buying">
-    <div class="rc-title">BUYING</div>
+    <div class="rc-title">Buying</div>
     <div class="rc-row"><span class="rc-label">Total mortgage payments</span><span class="rc-val red">${fmt(final.cumMortgage)}</span></div>
     <div class="rc-row"><span class="rc-label">Total maintenance</span><span class="rc-val red">${fmt(final.cumMaintenance)}</span></div>
     <div class="rc-row"><span class="rc-label">Stamp duty</span><span class="rc-val red">${fmt(stampDuty)}</span></div>

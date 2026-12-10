@@ -625,7 +625,7 @@ function compare() {
   resultsEl.innerHTML = `
     <div class="result-cards">
       <div class="result-card inside">
-        <div class="rc-title">INSIDE IR35 (UMBRELLA)</div>
+        <div class="rc-title">Inside IR35 (umbrella)</div>
         <div class="rc-row"><span class="rc-label">Gross income</span><span class="rc-val bright">${fmt(inside.gross)}</span></div>
         <div class="rc-row"><span class="rc-label indent">Umbrella margin (5%)</span><span class="rc-val red">-${fmt(inside.umbrellaMargin)}</span></div>
         <div class="rc-row"><span class="rc-label indent">Employer NI (13.8%)</span><span class="rc-val red">-${fmt(inside.employerNI)}</span></div>
@@ -638,7 +638,7 @@ function compare() {
         <div class="rc-row"><span class="rc-label">Effective rate</span><span class="rc-val red">${pct(inside.effectiveRate)}</span></div>
       </div>
       <div class="result-card outside">
-        <div class="rc-title">OUTSIDE IR35 (LTD COMPANY)</div>
+        <div class="rc-title">Outside IR35 (Ltd company)</div>
         <div class="rc-row"><span class="rc-label">Gross income</span><span class="rc-val bright">${fmt(outside.gross)}</span></div>
         <div class="rc-row"><span class="rc-label indent">Less expenses</span><span class="rc-val red">-${fmt(outside.expenses)}</span></div>
         <div class="rc-row"><span class="rc-label indent">Corporation tax</span><span class="rc-val red">-${fmt(outside.corpTax)}</span></div>

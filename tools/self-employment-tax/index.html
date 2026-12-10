@@ -661,19 +661,19 @@ function calculate() {
   // ── Render summary cards ──
   document.getElementById('summaryCards').innerHTML = `
     <div class="summary-card profit">
-      <div class="sc-title">TAXABLE PROFIT</div>
+      <div class="sc-title">Taxable profit</div>
       <div class="sc-value">${fmtWhole(taxableProfit)}</div>
     </div>
     <div class="summary-card tax">
-      <div class="sc-title">TOTAL TAX BILL</div>
+      <div class="sc-title">Total tax bill</div>
       <div class="sc-value">${fmtWhole(totalTax)}</div>
     </div>
     <div class="summary-card setaside">
-      <div class="sc-title">SET ASIDE MONTHLY</div>
+      <div class="sc-title">Set aside monthly</div>
       <div class="sc-value">${fmtWhole(setAsideMonthly)}</div>
     </div>
     <div class="summary-card keep">
-      <div class="sc-title">YOU KEEP</div>
+      <div class="sc-title">You keep</div>
       <div class="sc-value">${fmtWhole(youKeepAnnual)}</div>
     </div>
   `;

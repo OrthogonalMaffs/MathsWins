@@ -374,7 +374,7 @@ function calculate() {
   </div>`;
 
   // Breakdown
-  html += `<div class="breakdown-panel"><h3>BREAKDOWN</h3>`;
+  html += `<div class="breakdown-panel"><h3>Breakdown</h3>`;
   html += `<div class="bk-row"><span class="bk-label">Income replacement (${years} year${years !== 1 ? 's' : ''})</span><span class="bk-val">${fmt(incomeReplacement)}</span></div>`;
   html += `<div class="bk-row"><span class="bk-label">Outstanding mortgage</span><span class="bk-val">${fmt(mortgage)}</span></div>`;
   html += `<div class="bk-row"><span class="bk-label">Other debts</span><span class="bk-val">${fmt(otherDebts)}</span></div>`;
@@ -390,7 +390,7 @@ function calculate() {
     html += `<div class="bk-row deduction"><span class="bk-label">Less: partner's income (${years}yr)</span><span class="bk-val">-${fmt(partnerContribution)}</span></div>`;
   }
 
-  html += `<div class="bk-row sep total"><span class="bk-label">COVER NEEDED</span><span class="bk-val">${fmt(rawCover)}</span></div>`;
+  html += `<div class="bk-row sep total"><span class="bk-label">Cover needed</span><span class="bk-val">${fmt(rawCover)}</span></div>`;
   if (roundedCover !== rawCover) {
     html += `<div class="bk-row total"><span class="bk-label">Rounded up</span><span class="bk-val">${fmt(roundedCover)}</span></div>`;
   }

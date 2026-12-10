@@ -465,15 +465,15 @@ function calculate() {
   statusBox.className = 'status-box';
   if (total >= VAT_THRESHOLD) {
     statusBox.classList.add('red');
-    statusLabel.textContent = 'OVER THRESHOLD \u2014 YOU NEED TO REGISTER FOR VAT';
+    statusLabel.textContent = 'Over threshold \u2014 you need to register for VAT';
     statusDetail.textContent = 'You are ' + fmt(total - VAT_THRESHOLD) + ' over the \u00A390,000 threshold.';
   } else if (total >= AMBER_ZONE) {
     statusBox.classList.add('amber');
-    statusLabel.textContent = 'APPROACHING \u2014 ' + fmt(headroom) + ' FROM THE THRESHOLD';
+    statusLabel.textContent = 'Approaching \u2014 ' + fmt(headroom) + ' from the threshold';
     statusDetail.textContent = 'You are within \u00A315,000 of the VAT registration threshold. Start planning now.';
   } else {
     statusBox.classList.add('green');
-    statusLabel.textContent = 'SAFE \u2014 YOU\'RE ' + fmt(headroom) + ' BELOW THE THRESHOLD';
+    statusLabel.textContent = 'Safe \u2014 you\'re ' + fmt(headroom) + ' below the threshold';
     statusDetail.textContent = 'Your rolling 12-month turnover is comfortably below \u00A390,000.';
   }
 

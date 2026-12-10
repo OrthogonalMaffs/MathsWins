@@ -243,19 +243,19 @@ function calculate(){
   res.innerHTML=`
     <div class="il-display">
       <div class="il-pct il-neg">${ilPct.toFixed(2)}%</div>
-      <div class="il-label">Impermanent Loss · Price ratio: ${r.toFixed(3)}</div>
+      <div class="il-label">Impermanent loss · price ratio: ${r.toFixed(3)}</div>
     </div>
 
     <div class="compare">
       <div class="compare-card">
-        <div class="cc-title">IF YOU JUST HELD</div>
+        <div class="cc-title">If you just held</div>
         <div class="cc-row"><span>Token A value</span><span class="cc-val bright">${fmt(tokenA_qty*pA2)}</span></div>
         <div class="cc-row"><span>Token B value</span><span class="cc-val bright">${fmt(tokenB_qty*pB2)}</span></div>
         <div class="cc-row"><span>Total value</span><span class="cc-val ${holdReturn>=0?'green':'red'}">${fmt(holdValue)}</span></div>
         <div class="cc-row"><span>Return</span><span class="cc-val ${holdReturn>=0?'green':'red'}">${fmt(holdReturn)} (${(holdReturn/dep*100).toFixed(1)}%)</span></div>
       </div>
       <div class="compare-card hl">
-        <div class="cc-title" style="color:var(--orange);">LP POSITION</div>
+        <div class="cc-title" style="color:var(--orange);">LP position</div>
         <div class="cc-row"><span>LP value (after IL)</span><span class="cc-val bright">${fmt(lpValue)}</span></div>
         <div class="cc-row"><span>IL cost</span><span class="cc-val red">-${fmt(ilDollar)}</span></div>
         <div class="cc-row"><span>Fee income (${days}d)</span><span class="cc-val green">+${fmt(totalFees)}</span></div>

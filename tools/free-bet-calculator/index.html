@@ -353,8 +353,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <!-- Panel 1: Free Bet Value -->
   <div class="panel active" id="panel-value">
     <div class="toggle-row">
-      <button class="toggle-opt active" data-type="SNR">SNR (Stake Not Returned)</button>
-      <button class="toggle-opt" data-type="SR">SR (Stake Returned)</button>
+      <button class="toggle-opt active" data-type="SNR">SNR (stake not returned)</button>
+      <button class="toggle-opt" data-type="SR">SR (stake returned)</button>
     </div>
     <div class="form-grid">
       <div class="form-group">
@@ -389,8 +389,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       <div class="form-group">
         <label class="form-label">Free bet type</label>
         <select id="q-type">
-          <option value="SNR">SNR (Stake Not Returned)</option>
-          <option value="SR">SR (Stake Returned)</option>
+          <option value="SNR">SNR (stake not returned)</option>
+          <option value="SR">SR (stake returned)</option>
         </select>
       </div>
       <div class="form-group">
@@ -421,8 +421,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       <div class="form-group">
         <label class="form-label">Free bet type</label>
         <select id="l-type">
-          <option value="SNR">SNR (Stake Not Returned)</option>
-          <option value="SR">SR (Stake Returned)</option>
+          <option value="SNR">SNR (stake not returned)</option>
+          <option value="SR">SR (stake returned)</option>
         </select>
       </div>
       <div class="form-group">
@@ -587,7 +587,7 @@ Slight difference due to commission — both outcomes profitable.</div>
     const winProfit = betType === 'SNR' ? fv * (odds - 1) : fv * odds;
     const winProb = 1 / odds;
 
-    let html = `<div class="results-title">FREE BET VALUE</div>`;
+    let html = `<div class="results-title">Free bet value</div>`;
     html += buildRow('Free bet face value', fmt(fv), 'neutral');
     html += buildRow('Type', betType === 'SNR' ? 'Stake Not Returned' : 'Stake Returned', 'accent');
     html += buildRow('Odds', odds.toFixed(2), 'neutral');
@@ -647,7 +647,7 @@ Slight difference due to commission — both outcomes profitable.</div>
     const retention = netProfit / fbVal;
 
     const r = document.getElementById('results-qualifying');
-    let html = `<div class="results-title">FULL OFFER ANALYSIS</div>`;
+    let html = `<div class="results-title">Full offer analysis</div>`;
 
     html += `<div style="font-family:var(--fs-body);font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;">Qualifying Bet</div>`;
     html += buildRow('Qualifying stake', fmt(stake), 'neutral');
@@ -721,7 +721,7 @@ Slight difference due to commission — both outcomes profitable.</div>
     const retention = avgProfit / fv;
 
     const r = document.getElementById('results-layoff');
-    let html = `<div class="results-title">GUARANTEED PROFIT CALCULATION</div>`;
+    let html = `<div class="results-title">Guaranteed profit calculation</div>`;
 
     html += buildRow('Free bet value', fmt(fv), 'neutral');
     html += buildRow('Type', type === 'SNR' ? 'Stake Not Returned' : 'Stake Returned', 'accent');
