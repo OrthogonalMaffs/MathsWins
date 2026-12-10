@@ -624,7 +624,7 @@
     var form = el('form', 'tool-form');
     form.appendChild(el('p', 'tool-help', 'A cash game you keep playing at the same stakes, never moving down or adding money, with a win rate that is true and steady. Win rate and standard deviation are in big blinds per 100 hands.'));
     var wr = field(form, 'Win rate', '5', 'Big blinds won per 100 hands, on average.');
-    var sd = field(form, 'Standard deviation', '80', 'The typical swing over 100 hands. If you don\'t know yours, 80 is the figure this lesson assumes.');
+    var sd = field(form, 'Standard deviation', '80', 'The typical swing over 100 hands. If you don\'t know yours, 80 is the figure this module assumes.');
     var buyIns = field(form, 'Bankroll, in buy-ins', '10');
     var size = field(form, 'Big blinds in a buy-in', '100');
     button(form, 'Work it out');
@@ -665,7 +665,7 @@
     var form = el('form', 'tool-form');
     form.appendChild(el('p', 'tool-help', 'Cash-game results over many hands, which follow the normal curve closely. Tournament results do not. Win rates and the standard deviation are in big blinds per 100 hands.'));
     var wr = field(form, 'True win rate', '5', 'What the player really averages. It can be negative.');
-    var sd = field(form, 'Standard deviation', '80', 'The typical swing over 100 hands. If you don\'t know yours, 80 is the figure this lesson assumes.');
+    var sd = field(form, 'Standard deviation', '80', 'The typical swing over 100 hands. If you don\'t know yours, 80 is the figure this module assumes.');
     var hands = field(form, 'Hands played', '10,000');
     var seen = field(form, 'Win rate seen over those hands', '', 'Optional. Type what your results show to see the 95% range for the true win rate.');
     button(form, 'Work it out');

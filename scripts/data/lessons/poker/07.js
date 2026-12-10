@@ -74,7 +74,7 @@ module.exports = {
   problem: [
     'Last card dealt. There\'s {{pot|gbp}} in the middle and your opponent bets {{potB|gbp}}, the size of the pot.',
     'Your hand beats a bluff and nothing else. Assume their bet is either a hand that beats you or a bluff, with no hands in between.',
-    'How often must they be bluffing for a call to break even? Many players say "half the time: it\'s a pot-sized bet". By the end of this lesson you\'ll work it out exactly, and see why the answer isn\'t a half. (It\'s in section 4.)'
+    'How often must they be bluffing for a call to break even? Many players say "half the time: it\'s a pot-sized bet". By the end of this module you\'ll work it out exactly, and see why the answer isn\'t a half. (It\'s in section 4.)'
   ],
   one: 'Every bet sets two prices: how often a caller must win, and how often a bluff must make them fold. They\'re different numbers, and both follow from the size.',
   outcomes: [

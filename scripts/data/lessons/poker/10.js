@@ -85,7 +85,7 @@ module.exports = {
       rows: [['A', '{{A|count}}'], ['B (you)', '{{B|count}}'], ['C', '{{C|count}}']]
     } },
     'A goes all-in. You can call with all your chips or fold. Assume C has folded, and there are no blinds or antes, so folding costs nothing.',
-    'In a cash game you\'d call with any hand that wins more than half the time. Here? Most players say the same. By the end of this lesson you\'ll work out the share you really need. (It\'s in section 4.)'
+    'In a cash game you\'d call with any hand that wins more than half the time. Here? Most players say the same. By the end of this module you\'ll work out the share you really need. (It\'s in section 4.)'
   ],
   one: 'In a tournament your chips buy a share of the prize money, not money itself, and losing all of them costs more than doubling them gains.',
   outcomes: [
@@ -227,6 +227,7 @@ module.exports = {
           questions: [
             {
               q: 'What is C\'s chance of finishing first?',
+              assumes: ['chipChance'],
               verdict: '{{cFirst}}.',
               a: '{{C|count}} ÷ {{T}} = {{cFirst}}.',
               think: '"Two thousand of ten thousand: a fifth."'
@@ -239,7 +240,7 @@ module.exports = {
             },
             {
               q: 'Same stacks, but first place takes the whole {{wta|gbp}}. What equity does B need to call A\'s all-in?',
-              assumes: [],
+              assumes: ['chipChance'],
               verdict: '{{wtaNeed}}.',
               a: 'Fold: {{wtaFold}}. Win: {{wtaWin}}. Lose: nothing. {{wtaFold}} ÷ {{wtaWin}} = {{wtaNeed}}.',
               think: '"Winner takes all: chips are money again. Half."'
@@ -276,12 +277,12 @@ module.exports = {
     }
   ],
   practice: [
-    { q: 'In the lesson\'s tournament, what is B\'s chance of finishing second under ICM?', answer: 'bSecond', explain: 'A first, then B beats C: {{aFirst}} × {{bOfBC}}. C first, then B beats A: {{cFirst}} × {{bOfAB}}. Together: {{bSecond}}.' },
+    { q: 'In the module\'s tournament, what is B\'s chance of finishing second under ICM?', answer: 'bSecond', explain: 'A first, then B beats C: {{aFirst}} × {{bOfBC}}. C first, then B beats A: {{cFirst}} × {{bOfAB}}. Together: {{bSecond}}.' },
     { q: 'What is B\'s stack worth in prize money under ICM?', answer: 'bIcm', explain: '{{b1v}} + {{b2v}} + {{b3v}} = {{bIcm}}.' },
     { q: 'A holds half the chips. How much less is A\'s stack worth under ICM than half the prize pool?', answer: 'p10gap', explain: '{{aCev}} − {{aIcm}} = {{p10gap}}. A can\'t win more than first prize, however many chips A has.' },
-    { q: 'B is all-in against A for B\'s whole stack. What chance of winning does B need for the call to break even in prize money?', assumes: [], answer: 'need', explain: 'Losing costs {{lossIfLose}}; winning gains {{gainIfWin}}. {{lossIfLose}} ÷ ({{lossIfLose}} + {{gainIfWin}}) = {{need}}.' },
-    { q: 'B expects to win that all-in 55% of the time. Call or fold?', assumes: [], options: ['Call', 'Fold'], answer: 'Fold', explain: 'In chips 55% is a winning call. In prize money B needs {{need}}.' },
-    { q: 'If the winner took the whole prize pool, what chance would B need?', assumes: [], answer: 'wtaNeed', explain: '{{wtaFold}} ÷ {{wtaWin}} = {{wtaNeed}}. With one prize, chips and money move together.' },
-    { q: 'Two players are left with 7,000 and 3,000 chips. First prize is £600 and second is £400. What is the 3,000 stack worth?', answer: 'p10hu', explain: 'It wins 30% of the time: 0.3 × £600 + 0.7 × £400 = £180 + £280 = {{p10hu}}.' }
+    { q: 'B is all-in against A for B\'s whole stack. What chance of winning does B need for the call to break even in prize money?', assumes: ['icmPrize'], answer: 'need', explain: 'Losing costs {{lossIfLose}}; winning gains {{gainIfWin}}. {{lossIfLose}} ÷ ({{lossIfLose}} + {{gainIfWin}}) = {{need}}.' },
+    { q: 'B expects to win that all-in 55% of the time. Call or fold?', assumes: ['icmPrize'], options: ['Call', 'Fold'], answer: 'Fold', explain: 'In chips 55% is a winning call. In prize money B needs {{need}}.' },
+    { q: 'If the winner took the whole prize pool, what chance would B need?', assumes: ['chipChance'], answer: 'wtaNeed', explain: '{{wtaFold}} ÷ {{wtaWin}} = {{wtaNeed}}. With one prize, chips and money move together.' },
+    { q: 'Two players are left with 7,000 and 3,000 chips. First prize is £600 and second is £400. What is the 3,000 stack worth?', assumes: ['chipChance'], answer: 'p10hu', explain: 'It wins 30% of the time: 0.3 × £600 + 0.7 × £400 = £180 + £280 = {{p10hu}}.' }
   ]
 };

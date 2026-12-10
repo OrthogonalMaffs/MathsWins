@@ -152,7 +152,7 @@ module.exports = {
       title: 'The chance of being behind',
       body: [
         { term: '<dfn>The normal curve</dfn>: the bell-shaped pattern that totals of many small, separate results follow. Once you know the average and the swing, it gives the chance of landing above or below any figure.' },
-        'In this lesson we assume your results over thousands of hands follow the normal curve. That is a good fit for cash games. It is a poor one for tournaments, where a few large prizes carry the profit.',
+        'In this module we assume your results over thousands of hands follow the normal curve. That is a good fit for cash games. It is a poor one for tournaments, where a few large prizes carry the profit.',
         { box: 'example', tag: 'Worked example: the opening problem', body: [
           'Divide the average by the swing to see how many swings above zero you expect to be. The normal curve turns that into a chance:',
           { mb: [
@@ -185,7 +185,7 @@ module.exports = {
         { wonder: {
           title: 'How does the normal curve give {{lose2}}?',
           body: [
-            'It is a fixed table: {{ratio2}} swings below the average always cuts off the same share of the curve, {{lose2}}. There is no neat formula for it, so people look it up. The tool at the end of this lesson does that step.'
+            'It is a fixed table: {{ratio2}} swings below the average always cuts off the same share of the curve, {{lose2}}. There is no neat formula for it, so people look it up. The tool at the end of this module does that step.'
           ]
         } },
         { recap: [

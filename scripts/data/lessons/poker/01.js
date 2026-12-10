@@ -132,7 +132,7 @@ module.exports = {
       [{ label: 'Your opponent', cards: ['2c', '2d'] }]
     ] } },
     'You\'re both all-in before any shared cards are dealt, so there\'s nothing more to decide: the five cards in the middle will simply be dealt, and the best hand wins.',
-    'Who\'s ahead, and what are your chances? Most players say "ace-king, easily". By the end of this lesson you\'ll know the exact answer, and why. (It\'s in section 5.)'
+    'Who\'s ahead, and what are your chances? Most players say "ace-king, easily". By the end of this module you\'ll know the exact answer, and why. (It\'s in section 5.)'
   ],
   one: 'Rarer hands beat commoner ones; your hand is the best five of seven cards; and before the flop, even a great start is only a chance.',
   outcomes: [

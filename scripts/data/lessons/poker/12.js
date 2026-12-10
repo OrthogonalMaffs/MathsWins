@@ -94,7 +94,7 @@ module.exports = {
     'A tournament, blinds {{sb|count}} and {{bb|count}}, no antes. Everyone folds to you in the small blind. You and the big blind each have {{stack|count}} chips: {{bbs}} big blinds.',
     { felt: { hand: 'shove' } },
     'You hold seven-six suited. The big blind will call an all-in with any pair, any ace, or king-ten or better, and fold everything else.',
-    'Move all-in, or fold? You can\'t raise small and see a flop with ten big blinds: a raise to two and a half big blinds puts a quarter of your stack in, and it\'s lost if they shove and you fold. So this lesson prices the two clean choices. (It\'s worked out in section 2.)'
+    'Move all-in, or fold? You can\'t raise small and see a flop with ten big blinds: a raise to two and a half big blinds puts a quarter of your stack in, and it\'s lost if they shove and you fold. So this module prices the two clean choices. (It\'s worked out in section 2.)'
   ],
   one: 'An all-in wins the blinds every time they fold, and your share of the pot when they call; add the two and compare with folding.',
   outcomes: [

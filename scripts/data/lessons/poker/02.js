@@ -109,7 +109,7 @@ module.exports = {
     'You\'re one card away from a flush. Your opponent bets. Every instinct says <em>"I might hit it — call."</em>',
     { felt: { hand: 'flush', money: MONEY } },
     'Assume one opponent is left, and their bet tells you they already have you beaten: say they hold a king. So you win only if a heart comes.',
-    'Call or fold? By the end of this lesson you\'ll answer that in under a minute, with a number to back it up. (The answer is in section 5. Most players get it wrong.)'
+    'Call or fold? By the end of this module you\'ll answer that in under a minute, with a number to back it up. (The answer is in section 5. Most players get it wrong.)'
   ],
   one: 'Work out how often you\'ll win, work out how often you <em>need</em> to win for the call to pay, and compare the two.',
   outcomes: [
@@ -124,7 +124,7 @@ module.exports = {
     {
       title: 'The words on the table',
       body: [
-        'Poker has a lot of jargon. Here are the only words this lesson needs. Each one is defined before it\'s used, and none is used without being defined.',
+        'Poker has a lot of jargon. Here are the only words this module needs. Each one is defined before it\'s used, and none is used without being defined.',
         { term: '<dfn>The pot</dfn>: all the money put in so far this hand. Whoever wins the hand takes the whole pot.' },
         { term: '<dfn>Bet, call, fold.</dfn> To <strong>bet</strong> is to put money in and challenge the others. Facing a bet, you can <strong>call</strong> (put in the same amount and stay in) or <strong>fold</strong> (give up the hand and lose nothing more than you\'ve already put in).' },
         {
@@ -181,7 +181,7 @@ module.exports = {
       title: 'From outs to a chance',
       body: [
         { term: '<dfn>Unseen cards</dfn>: the cards you haven\'t seen. On the turn you\'ve seen six (your two and four on the board), so {{deck}} − {{seenTurn}} = <strong>{{unseenTurn}}</strong> are unseen. Your opponent\'s two cards are among them: you don\'t know what they are, so each unseen card is equally likely to be the next one dealt.' },
-        { term: '<dfn>Equity</dfn>: your chance of winning the hand if it\'s played to the end, as a percentage. In this lesson we assume you lose whenever you miss, so your equity is simply the chance your out arrives.' },
+        { term: '<dfn>Equity</dfn>: your chance of winning the hand if it\'s played to the end, as a percentage. In this module we assume you lose whenever you miss, so your equity is simply the chance your out arrives.' },
         { h3: 'One card to come' },
         { mb: [
           'Chance = outs ÷ unseen cards',

@@ -109,7 +109,7 @@ module.exports = {
     { felt: { hand: 'miss' } },
     'Your opponent checks to you. Should you bet {{bet|gbp}} into the {{pot|gbp}} pot, with nothing?',
     'Assume your opponent has two cards that don\'t make a pair, and will fold whenever the flop has missed both of them and call otherwise; and that when they call, you lose your bet.',
-    'Most players either always bet here or never do. By the end of this lesson you\'ll work out whether this bet makes money, and how much. (It\'s in section 4.)'
+    'Most players either always bet here or never do. By the end of this module you\'ll work out whether this bet makes money, and how much. (It\'s in section 4.)'
   ],
   one: 'Most flops miss most hands, so a bet often wins the pot on its own, and the bet only has to work often enough to pay for itself.',
   outcomes: [
