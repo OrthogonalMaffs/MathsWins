@@ -209,6 +209,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </head>
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
+<script src="/assets/tax-rates.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
@@ -319,7 +320,7 @@ function fmt2(n) {
 }
 
 /*
-  2025/26 UK tax bands & NI rates (self-employed)
+  Figures: /assets/tax-rates.js (shown here for 2026/27)
   Personal Allowance: £12,570 (tapers £1 for every £2 over £100,000)
   Basic rate:  20% on £12,571–£50,270
   Higher rate: 40% on £50,271–£125,140
@@ -337,16 +338,14 @@ function getMarginalRates(totalIncome) {
   // Returns the marginal income tax rate and marginal Class 4 NI rate
   // that applies to the NEXT pound of self-employment income
 
-  const pa = 12570;
-  const basicLimit = 50270;
-  const higherLimit = 125140; // PA fully tapered away
-  const paTaperStart = 100000;
+  const it = MW_TAX.incomeTax, c4 = MW_TAX.class4;
+  const pa = it.personalAllowance;
+  const basicLimit = it.personalAllowance + it.basicBand;
+  const higherLimit = it.additionalFrom; // PA fully tapered away
+  const paTaperStart = it.taperFrom;
 
   // Effective personal allowance after taper
-  let effectivePA = pa;
-  if (totalIncome > paTaperStart) {
-    effectivePA = Math.max(0, pa - Math.floor((totalIncome - paTaperStart) / 2));
-  }
+  const effectivePA = MW_TAX.personalAllowance(totalIncome);
 
   let taxRate = 0;
   let niRate = 0;
@@ -355,33 +354,34 @@ function getMarginalRates(totalIncome) {
     // Below personal allowance
     taxRate = 0;
   } else if (totalIncome <= basicLimit) {
-    taxRate = 0.20;
+    taxRate = it.basic;
   } else if (totalIncome <= paTaperStart) {
-    taxRate = 0.40;
+    taxRate = it.higher;
   } else if (totalIncome <= higherLimit) {
-    // PA trap: effective 60% marginal rate (40% tax + 20% PA loss)
-    taxRate = 0.60;
+    // PA trap: each extra pound also loses 50p of allowance, taxed at the higher rate
+    taxRate = it.higher * 1.5;
   } else {
-    taxRate = 0.45;
+    taxRate = it.additional;
   }
 
   // Class 4 NI
-  if (totalIncome <= pa) {
+  if (totalIncome <= c4.lowerProfitsLimit) {
     niRate = 0;
-  } else if (totalIncome <= basicLimit) {
-    niRate = 0.06;
+  } else if (totalIncome <= c4.upperProfitsLimit) {
+    niRate = c4.main;
   } else {
-    niRate = 0.02;
+    niRate = c4.upper;
   }
 
   return { taxRate, niRate };
 }
 
 function getBandIndex(totalIncome) {
-  if (totalIncome <= 12570) return 0;
-  if (totalIncome <= 50270) return 1;
-  if (totalIncome <= 100000) return 2;
-  if (totalIncome <= 125140) return 3;
+  const it = MW_TAX.incomeTax;
+  if (totalIncome <= it.personalAllowance) return 0;
+  if (totalIncome <= it.personalAllowance + it.basicBand) return 1;
+  if (totalIncome <= it.taperFrom) return 2;
+  if (totalIncome <= it.additionalFrom) return 3;
   return 4;
 }
 

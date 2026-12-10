@@ -54,7 +54,7 @@
       "name": "How much can I claim per mile?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "45p per mile for the first 10,000 business miles in a car or van, then 25p per mile after that. This covers fuel, insurance, wear and tear — you can't claim these separately if using the mileage rate."
+        "text": "55p per mile (45p before 6 April 2026) for the first 10,000 business miles in a car or van, then 25p per mile after that. This covers fuel, insurance, wear and tear — you can't claim these separately if using the mileage rate."
       }
     },
     {
@@ -245,6 +245,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </head>
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
+<script src="/assets/tax-rates.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
@@ -272,7 +273,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       </div>
     </div>
   </div>
-  <div class="note-box">HMRC approved rates: Cars/vans 45p/mile (first 10,000), 25p/mile (after). Motorcycles 24p/mile. Bicycles 20p/mile. These are simplified rates &mdash; you cannot also claim actual fuel, insurance, or depreciation if using these rates.</div>
+  <div class="note-box">HMRC approved rates: Cars/vans 55p/mile (first 10,000; 45p before 6 April 2026), 25p/mile (after). Motorcycles 24p/mile. Bicycles 20p/mile. These are simplified rates &mdash; you cannot also claim actual fuel, insurance, or depreciation if using these rates.</div>
 </div>
 
 <!-- HOME OFFICE SECTION -->
@@ -377,7 +378,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <label><input type="radio" name="taxRate" value="40"><span class="radio-label">Higher (40%)</span></label>
     <label><input type="radio" name="taxRate" value="45"><span class="radio-label">Additional (45%)</span></label>
   </div>
-  <div class="hint" style="margin-top:0.5rem;font-family:var(--fs-body);font-size:0.875rem;color:var(--muted)">Class 4 NI: 6% on profits between &pound;12,570 and &pound;50,270 (2025/26 rates).</div>
+  <div class="hint" style="margin-top:0.5rem;font-family:var(--fs-body);font-size:0.875rem;color:var(--muted)">Class 4 NI: 6% on profits between &pound;12,570 and &pound;50,270 (2026/27 rates), 2% above &pound;50,270.</div>
 </div>
 
 <button class="calc-btn" onclick="calculate()">Calculate my deductions</button>
@@ -396,8 +397,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <h3>HMRC simplified mileage rates</h3>
   <p>HMRC lets you claim a flat rate per business mile instead of tracking actual vehicle costs. This is usually simpler and often more generous for moderate mileage.</p>
-  <div class="formula">First 10,000 miles: 45p/mile (cars/vans)<br>After 10,000 miles: 25p/mile (cars/vans)<br>Motorcycles: 24p/mile (all miles)<br>Bicycles: 20p/mile (all miles)</div>
-  <p>The 45p rate covers fuel, insurance, road tax, MOT, servicing, and depreciation. If you use the simplified rate, you cannot also claim these costs separately. Choose one method or the other.</p>
+  <div class="formula">First 10,000 miles: 55p/mile (cars/vans)<br>After 10,000 miles: 25p/mile (cars/vans)<br>Motorcycles: 24p/mile (all miles)<br>Bicycles: 20p/mile (all miles)</div>
+  <p>The 55p rate covers fuel, insurance, road tax, MOT, servicing, and depreciation. If you use the simplified rate, you cannot also claim these costs separately. Choose one method or the other.</p>
 
   <h3>Home office: simplified vs actual</h3>
   <p>The simplified method gives you &pound;6 per week (&pound;312/year) with zero paperwork. The actual method requires you to calculate the business proportion of your home costs &mdash; more effort, but potentially a larger claim if your home costs are high or you use a significant proportion of your home for business.</p>
@@ -409,16 +410,16 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
         <tr><th>Expense</th><th>Amount</th></tr>
       </thead>
       <tbody>
-        <tr><td>8,000 miles &times; 45p</td><td>&pound;3,600</td></tr>
+        <tr><td>8,000 miles &times; 55p</td><td>&pound;4,400</td></tr>
         <tr><td>Home office (simplified)</td><td>&pound;312</td></tr>
         <tr><td>Phone (&pound;50/month &times; 50%)</td><td>&pound;300</td></tr>
         <tr><td>Accountant</td><td>&pound;350</td></tr>
         <tr><td>Insurance</td><td>&pound;240</td></tr>
         <tr><td>Software</td><td>&pound;180</td></tr>
-        <tr><td style="font-family:var(--fs-body);font-weight:600">Total claimable</td><td style="font-weight:600;color:var(--gold)">&pound;4,982</td></tr>
+        <tr><td style="font-family:var(--fs-body);font-weight:600">Total claimable</td><td style="font-weight:600;color:var(--gold)">&pound;5,782</td></tr>
       </tbody>
     </table>
-    <p style="font-size:0.952rem">At 40% tax + 6% NI, that is &pound;4,982 &times; 46% = <strong>&pound;2,292 saved</strong>. Without claiming these expenses, you would pay &pound;2,292 more in tax on the same income.</p>
+    <p style="font-size:0.952rem">At 40% tax + 2% Class 4 NI (the rates above &pound;50,270), that is &pound;5,782 &times; 42% = <strong>&pound;2,428 saved</strong>. Without claiming these expenses, you would pay &pound;2,428 more in tax on the same income.</p>
   </div>
 
   <div class="pln">Most self-employed people under-claim. The biggest missed deductions are mileage (people forget to log journeys), home office (people do not realise they can claim), and professional development (courses, books, and memberships).</div>
@@ -430,7 +431,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <h2>Frequently asked questions</h2>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">How much can I claim per mile?</div>
-    <div class="faq-a"><p>45p per mile for the first 10,000 business miles in a car or van, then 25p per mile after that. This covers fuel, insurance, wear and tear &mdash; you cannot claim these separately if using the mileage rate.</p></div>
+    <div class="faq-a"><p>55p per mile (45p before 6 April 2026) for the first 10,000 business miles in a car or van, then 25p per mile after that. This covers fuel, insurance, wear and tear &mdash; you cannot claim these separately if using the mileage rate.</p></div>
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">Can I claim for working from home?</div>
@@ -490,22 +491,25 @@ function calculate() {
   let mileageClaim = 0;
   let mileageDesc = '';
 
+  // Approved mileage rates: /assets/tax-rates.js
+  const M = MW_TAX.mileage;
+  const pence = r => Math.round(r * 100) + 'p';
   if (vehicleType === 'car') {
     if (miles <= 10000) {
-      mileageClaim = miles * 0.45;
-      mileageDesc = miles.toLocaleString('en-GB') + ' miles \u00D7 45p';
+      mileageClaim = miles * M.carFirst10000;
+      mileageDesc = miles.toLocaleString('en-GB') + ' miles \u00D7 ' + pence(M.carFirst10000);
     } else {
-      const first = 10000 * 0.45;
-      const rest = (miles - 10000) * 0.25;
+      const first = 10000 * M.carFirst10000;
+      const rest = (miles - 10000) * M.carAfter10000;
       mileageClaim = first + rest;
-      mileageDesc = '10,000 miles \u00D7 45p + ' + (miles - 10000).toLocaleString('en-GB') + ' miles \u00D7 25p';
+      mileageDesc = '10,000 miles \u00D7 ' + pence(M.carFirst10000) + ' + ' + (miles - 10000).toLocaleString('en-GB') + ' miles \u00D7 ' + pence(M.carAfter10000);
     }
   } else if (vehicleType === 'motorcycle') {
-    mileageClaim = miles * 0.24;
-    mileageDesc = miles.toLocaleString('en-GB') + ' miles \u00D7 24p';
+    mileageClaim = miles * M.motorcycle;
+    mileageDesc = miles.toLocaleString('en-GB') + ' miles \u00D7 ' + pence(M.motorcycle);
   } else {
-    mileageClaim = miles * 0.20;
-    mileageDesc = miles.toLocaleString('en-GB') + ' miles \u00D7 20p';
+    mileageClaim = miles * M.bicycle;
+    mileageDesc = miles.toLocaleString('en-GB') + ' miles \u00D7 ' + pence(M.bicycle);
   }
 
   // --- Home office ---
@@ -548,9 +552,9 @@ function calculate() {
 
   // --- Tax saving ---
   const taxRate = parseInt(document.querySelector('input[name="taxRate"]:checked').value);
-  // Class 4 NI: 6% on profits between 12,570 and 50,270 (2025/26)
-  // Simplified: assume all claimable expenses fall within the NI band
-  const niRate = 6;
+  // Class 4 NI (/assets/tax-rates.js): the main rate for a basic-rate taxpayer, the upper
+  // rate above the upper profits limit. Simplified: all claimable expenses fall in one band.
+  const niRate = Math.round((taxRate === 20 ? MW_TAX.class4.main : MW_TAX.class4.upper) * 100);
   const incomeTaxSaved = totalClaimable * (taxRate / 100);
   const niSaved = totalClaimable * (niRate / 100);
   const totalSaved = incomeTaxSaved + niSaved;

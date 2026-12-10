@@ -223,6 +223,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </head>
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
+<script src="/assets/tax-rates.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
@@ -264,10 +265,10 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="edu-section">
   <h2>How the maths works</h2>
 
-  <h3>Child Benefit rates (2025/26)</h3>
+  <h3>Child Benefit rates (2026/27)</h3>
   <p>Child Benefit is paid weekly. The first child receives a higher rate, and each additional child receives a lower rate. These rates are set by HMRC each tax year.</p>
-  <div class="formula">First child: &pound;26.05/week = &pound;1,354.60/year<br>Each additional child: &pound;17.25/week = &pound;897.00/year</div>
-  <p>For a family with three children, the total would be &pound;1,354.60 + (2 &times; &pound;897.00) = &pound;3,148.60 per year. This is tax-free income &mdash; unless the High Income Child Benefit Charge applies.</p>
+  <div class="formula">First child: <span data-tax="childBenefit.eldest">&pound;27.05</span>/week = &pound;1,406.60/year<br>Each additional child: <span data-tax="childBenefit.other">&pound;17.90</span>/week = &pound;930.80/year</div>
+  <p>For a family with three children, the total would be &pound;1,406.60 + (2 &times; &pound;930.80) = &pound;3,268.20 per year. This is tax-free income &mdash; unless the High Income Child Benefit Charge applies.</p>
 
   <h3>The High Income Child Benefit Charge</h3>
   <p>If either parent (not the household &mdash; the individual) earns over &pound;60,000, HMRC claws back Child Benefit through the tax system. The clawback rate is precise:</p>
@@ -329,13 +330,13 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </div>
 
 <script>
-// 2025/26 rates
-const FIRST_CHILD_WEEKLY = 26.05;
-const ADDITIONAL_CHILD_WEEKLY = 17.25;
-const FIRST_CHILD_ANNUAL = 1354.60;
-const ADDITIONAL_CHILD_ANNUAL = 897.00;
-const HICBC_THRESHOLD = 60000;
-const HICBC_CEILING = 80000;
+// Weekly rates: /assets/tax-rates.js. Annual = weekly x 52, rounded to the penny.
+const FIRST_CHILD_WEEKLY = MW_TAX.childBenefit.eldest;
+const ADDITIONAL_CHILD_WEEKLY = MW_TAX.childBenefit.other;
+const FIRST_CHILD_ANNUAL = Math.round(FIRST_CHILD_WEEKLY * 52 * 100) / 100;
+const ADDITIONAL_CHILD_ANNUAL = Math.round(ADDITIONAL_CHILD_WEEKLY * 52 * 100) / 100;
+const HICBC_THRESHOLD = MW_TAX.childBenefit.hicbcFrom;
+const HICBC_CEILING = MW_TAX.childBenefit.hicbcTo;
 
 // Pension checkbox toggle
 document.getElementById('pensionCheck').addEventListener('change', function() {
@@ -370,10 +371,11 @@ function calcClawbackPct(income) {
 
 function getTaxRate(income) {
   // Simplified UK marginal rate for pension sacrifice tax saving estimate
-  if (income > 125140) return 0.45;
-  if (income > 100000) return 0.60; // effective rate in PA taper zone
-  if (income > 50270) return 0.40;
-  if (income > 12570) return 0.20;
+  const it = MW_TAX.incomeTax;
+  if (income > it.additionalFrom) return it.additional;
+  if (income > it.taperFrom) return it.higher * 1.5; // effective rate in PA taper zone
+  if (income > it.personalAllowance + it.basicBand) return it.higher;
+  if (income > it.personalAllowance) return it.basic;
   return 0;
 }
 
