@@ -21,8 +21,8 @@ docs/                               # Not part of the site; not published
 
 auth/
   mw-auth.js                        # Shared sign-in and access module (see auth-flow.md, payment-config.md)
-account/index.html                  # My Account: profile, owned and available courses, upgrade banner
-restore/index.html                  # Restore access: Google sign-in or emailed magic link
+account/index.html                  # My Account: profile, owned and available courses, upgrade banner (noindex)
+restore/index.html                  # Restore access: Google sign-in or emailed magic link (noindex)
 cloudflare-worker/
   worker.js                         # The Worker: sign-in, purchases, upgrade credit, Stripe webhook. Deployed by Jon via the dashboard
   test-access-ladder.mjs            # Tier ladder, canOpen, reconciliation, each course page's structure, and who sees each lesson page
@@ -116,6 +116,8 @@ assets/
   pricing.js                        # Single source for prices, course data and the access ladder
   tax-rates.js                      # Single source for the tax figures the tools use, one tax year, each sourced and dated; the shared dividend tax sum
   og-image.png                      # Social sharing image
+  mathswins-wordmark.svg            # The wordmark in the top bar (dark backgrounds only)
+  mathswins-favicon.svg             # The tab icon, linked from the fonts partial
   maths-box.css                     # The one rule for how maths boxes (.mb) break lines
   four-signs.css                    # The Four Signs design: palette, top bar, sign-in pop-up, page components
   content.css                       # Four Signs for the converted pages: old colour names remapped, shared building blocks
@@ -138,7 +140,7 @@ scripts/
   build-tool-cards.js               # Tools hub cards and every tool count on tools/index.html, from data/tools.js
   data/tools.js                     # The one list of tools: slug, section, card text. Build-time only
   build-partials.js                 # Writes scripts/partials/ into every page between gen: markers; lints for stray analytics or banner code
-  partials/fonts.html               # The one font set-up (also links four-signs.css on every page)
+  partials/fonts.html               # The one font set-up (also links four-signs.css and the favicon on every page)
   partials/site-footer.html         # The footer of pages in the Four Signs design (optional gen:site-footer markers)
   partials/analytics.html           # The one analytics snippet; defines mwTrack()
   partials/cookie-banner.html       # The one cookie banner
@@ -151,6 +153,8 @@ scripts/
   test-lessons.js                   # Every lesson page matches its content file and the lesson standard
   test-headings.js                  # No heading or module tile name is typed in capitals
   test-tax-rates.js                 # Tools read tax figures from tax-rates.js; no page types one or shows an earlier year's
+  test-seo.js                       # Every indexable page has a short title, description, canonical, Open Graph tags; JSON-LD parses and course prices match; one h1; no broken links
+  audit-seo.js                      # The full SEO report (node scripts/audit-seo.js); test-seo.js uses its readers
   test-poker-engine.js              # /assets/poker-engine.js against independent counts, a separate evaluator, a simulation and the lessons' own figures
   test-publish-scope.js             # _config.yml excludes every internal file and nothing the site loads or the sitemap lists
 ```

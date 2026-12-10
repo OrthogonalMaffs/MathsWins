@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Self-Employment Tax Calculator UK 2026/27 — Sole Trader Tax | MathsWins</title>
-<meta name="description" content="Calculate your self-employment tax for 2026/27. Enter income and expenses — see income tax, National Insurance, payment on account dates, and how much to set aside each month.">
-<meta property="og:title" content="Self-Employment Tax Calculator UK 2026/27 — Sole Trader Tax | MathsWins">
+<title>Self-employment tax calculator UK 2026/27 | MathsWins</title>
+<meta name="description" content="Self-employment tax for 2026/27: income tax, Class 4 National Insurance, payments on account, and how much to set aside each month.">
+<meta property="og:title" content="Self-employment tax calculator UK 2026/27">
 <meta property="og:description" content="Calculate your self-employment tax for 2026/27. Enter income and expenses — see income tax, National Insurance, payment on account dates, and how much to set aside each month.">
 <meta property="og:url" content="https://mathswins.co.uk/tools/self-employment-tax/">
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MathsWins">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Self-Employment Tax Calculator UK 2026/27 — Sole Trader Tax | MathsWins">
+<meta name="twitter:title" content="Self-employment tax calculator UK 2026/27">
 <meta name="twitter:description" content="Calculate your self-employment tax for 2026/27. Enter income and expenses — see income tax, National Insurance, payment on account dates, and how much to set aside each month.">
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 <link rel="canonical" href="https://mathswins.co.uk/tools/self-employment-tax/">
@@ -21,6 +21,7 @@
 <link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/content.css">
 <script type="application/ld+json">
@@ -577,7 +578,8 @@ function calculate() {
   const incomeTax = incomeTaxTotal - incomeTaxOnEmployment;
 
   // Class 2 NI: not payable since 6 April 2024 (/assets/tax-rates.js, class2.payable)
-  const class2 = 0;
+  // Class 2 is charged only if the table says it is payable (not since April 2024).
+  const class2 = MW_TAX.class2.payable && taxableProfit >= MW_TAX.class2.smallProfitsThreshold ? MW_TAX.class2.weekly * 52 : 0;
 
   // Class 4 NI — only on self-employment profit
   const class4 = MW_TAX.class4NI(taxableProfit);

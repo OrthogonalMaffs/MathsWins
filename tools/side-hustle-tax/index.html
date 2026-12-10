@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Side Hustle Tax Calculator UK — How Much Tax on Side Income? | MathsWins</title>
-<meta name="description" content="Find out exactly how much tax you owe on your side hustle income. Enter your salary and side income — see income tax, National Insurance, student loan, and what you actually keep.">
-<meta property="og:title" content="Side Hustle Tax Calculator UK — How Much Tax on Side Income? | MathsWins">
+<title>Side hustle tax calculator UK 2026/27 | MathsWins</title>
+<meta name="description" content="How much tax you owe on side income: enter your salary and side hustle to see income tax, National Insurance, student loan and what you keep.">
+<meta property="og:title" content="Side hustle tax calculator UK 2026/27">
 <meta property="og:description" content="Find out exactly how much tax you owe on your side hustle income. Enter your salary and side income — see income tax, National Insurance, student loan, and what you actually keep.">
 <meta property="og:url" content="https://mathswins.co.uk/tools/side-hustle-tax/">
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MathsWins">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Side Hustle Tax Calculator UK — How Much Tax on Side Income? | MathsWins">
+<meta name="twitter:title" content="Side hustle tax calculator UK 2026/27">
 <meta name="twitter:description" content="Find out exactly how much tax you owe on your side hustle income. Enter your salary and side income — see income tax, National Insurance, student loan, and what you actually keep.">
 <meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
 <link rel="canonical" href="https://mathswins.co.uk/tools/side-hustle-tax/">
@@ -21,6 +21,7 @@
 <link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/content.css">
 <script type="application/ld+json">
@@ -425,7 +426,8 @@ function calculateSideHustleTax(employmentIncome, sideIncome, expenses, useTradi
   const incomeTax = taxWith - taxWithout;
 
   // Class 2 NI: not payable since 6 April 2024 (/assets/tax-rates.js, class2.payable)
-  const class2 = 0;
+  // Class 2 is charged only if the table says it is payable (not since April 2024).
+  const class2 = MW_TAX.class2.payable && taxableProfit >= MW_TAX.class2.smallProfitsThreshold ? MW_TAX.class2.weekly * 52 : 0;
 
   // Class 4 NI on self-employment profits only
   const class4 = MW_TAX.class4NI(taxableProfit);

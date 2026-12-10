@@ -122,6 +122,16 @@ function problems(file, html, t) {
     var m = js.match(re);
     if (m) out.push('types a figure that is in the tax table: ' + m[0] + ' (read it from MW_TAX)');
   });
+  // A tax-year label in a page's title, social titles or main heading names the table's year.
+  if (tag !== -1) {
+    var heads = [], hm, hre = /<title>([^<]*)<\/title>|<meta (?:property="og:title"|name="twitter:title") content="([^"]*)"|<h1[^>]*>([\s\S]*?)<\/h1>/g;
+    while ((hm = hre.exec(html))) heads.push(hm[1] || hm[2] || hm[3] || '');
+    heads.forEach(function (h) {
+      (h.match(/\b20\d\d\/\d\d\b/g) || []).forEach(function (y) {
+        if (y !== t.year) out.push('a title or heading says ' + y + ' but the tax table is for ' + t.year);
+      });
+    });
+  }
   var m, re = /<([a-z]+)[^>]*\sdata-tax="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g;
   while ((m = re.exec(html))) {
     var p = m[2];
@@ -133,6 +143,7 @@ function problems(file, html, t) {
 
 // 1. The table itself.
 assert.ok(T, 'tax-rates.js did not set window.MW_TAX');
+assert.ok(!T.class2.payable || typeof T.class2.weekly === 'number', 'if Class 2 becomes payable, the table holds its weekly rate');
 assert.ok(/^\d{4}\/\d{2}$/.test(T.year), 'the table states its tax year');
 var sections = ['studentLoan', 'dividend', 'employerNI', 'employeeNI', 'class2', 'childBenefit'];
 sections.forEach(function (s) { assert.ok(T[s], 'the table has ' + s); });
@@ -194,6 +205,8 @@ assert.strictEqual(problems('x', ok + '<script>tax += d * ' + T.dividend.ordinar
 assert.strictEqual(problems('x', ok + '<span data-tax="dividend.ordinary">8.5%</span>', T).length, 1, 'a data-tax element showing the wrong figure is caught');
 assert.deepStrictEqual(problems('x', ok + '<span data-tax="dividend.ordinary">' + T.show('dividend.ordinary') + '</span>', T), [], 'a data-tax element showing the table figure passes');
 assert.strictEqual(problems('x', ok + '<span data-tax="dividend.nothing">1%</span>', T).length, 1, 'a data-tax path not in the table is caught');
+assert.strictEqual(problems('x', ok + '<title>Tax calculator 2025/26</title>', T).length, 1, 'a title naming another tax year is caught');
+assert.deepStrictEqual(problems('x', ok + '<title>Tax calculator ' + T.year + '</title><h1>Tax ' + T.year + '</h1>', T), [], 'a title naming the table year passes');
 
 if (failures) {
   console.error(failures + ' problem(s). Tax figures belong in /assets/tax-rates.js.');

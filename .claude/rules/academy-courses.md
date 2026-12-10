@@ -23,7 +23,7 @@ Which courses exist, their module counts, tiers, prices and accent colours: PROJ
 - No hand-written prices or tier ranges. Use `data-price="<slug>.<tier>"` (or `data-price="<slug>"` for the card label) and `data-tier-range="<slug>.<tier>"`; `pricing.js` fills them in.
 
 ## The one hand-kept copy
-The JSON-LD `offers` block in each course page's `<head>` carries the entry price for crawlers, which cannot read prices filled in by script. Keep it in step by hand when a price changes (PROJECT.md §Pricing).
+The JSON-LD `offers` block in each course page's `<head>` carries the entry price for crawlers, which cannot read prices filled in by script. Keep it in step by hand when a price changes (PROJECT.md §Pricing); `scripts/test-seo.js` fails if it differs from the lowest tier in `pricing.js`.
 
 ## Adding or changing a module
 1. Add the card and the content to the course page (or a module file, where the course uses them).

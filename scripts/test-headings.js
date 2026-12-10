@@ -92,6 +92,8 @@ function stringsOfScript(js){
   while((m=re.exec(js))){
     var s=(m[1]!==undefined?m[1]:m[2]!==undefined?m[2]:m[3]).replace(/\\u2014/g,'—').replace(/\\u00A3/gi,'£').replace(/\\'/g,"'").replace(/\\"/g,'"').replace(/\\n/g,' ');
     s.split(/\$\{[^}]*\}/).forEach(function(p){out.push(p)});
+    // the code inside ${...} can hold strings of its own ('All salary' passed to a function)
+    if(m[3]!==undefined){var c,cre=/\$\{([^}]*)\}/g; while((c=cre.exec(m[3]))) stringsOfScript(c[1]).forEach(function(p){out.push(p)});}
   }
   return out;
 }
@@ -186,6 +188,8 @@ assert.equal(one("<script>el.textContent = 'Effective Tax Rate';</script>"), 1, 
 assert.equal(one("<script>var s = { name: 'Bull Call Spread' };</script>"), 1, 'a name in a script is caught');
 assert.equal(one("<script>el.textContent = `You keep ${x} of it`;</script>"), 0, 'code inside a string splits it');
 assert.equal(one("<script>el.textContent = `You KEEP ${x} of it`;</script>"), 1, '...and the rest is still read');
+assert.equal(one("<script>el.innerHTML = `${card('ALL SALARY', x)}`;</script>"), 1, 'a string inside ${} code is read');
+assert.equal(one("<script>el.innerHTML = `${card('All salary', x)}`;</script>"), 0, '...and passes in sentence case');
 assert.equal(one('<script>/* PUZZLE BANK HERE */ // GAME STATE HERE\n</script>'), 0, 'comments are not read');
 assert.equal(one('<h3>LEAPS and BTTS explained</h3>'), 0, 'listed abbreviations are allowed');
 assert.equal(one('<h3>LEAPZ and BTTX explained</h3>'), 1, '...unlisted ones are not');

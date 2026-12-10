@@ -129,6 +129,8 @@ To change a price: **any new Stripe price must be added to `PRICE_MAP` in `worke
 - **Labels and buttons:** sentence case, like headings: buttons ("Calculate my savings", "Play again"), form labels, table headers, course links ("UK tax maths course (free)"), tool-card course labels, and the Academy eyebrows ("21 modules · 4 tiers", from `eyebrow()` in `/assets/pricing.js`). Poker verdicts read "Call", "Fold" and "Bet".
 - **Tax names:** taxes are written in lower case: income tax, corporation tax, council tax, capital gains tax, inheritance tax, stamp duty, as the site has always mostly written them. Capitals only for the formal names of particular schemes, processes and statutes: National Insurance, Self Assessment, Child Benefit, Tax-Free Childcare, Stamp Duty Land Tax, Land and Buildings Transaction Tax, Land Transaction Tax, and GOV.UK service names quoted as such ("Check your Income Tax estimate"). The NAMES list in `scripts/test-headings.js` is the operative rule: a tax goes on it only by decision (decided 10 Dec 2026; GOV.UK's all-capitals style considered and not followed).
 - **Emphasis:** a word stressed in running text is bold, in sentence case ("you save tax <strong>and</strong> National Insurance"), never capitals. Where the text cannot carry bold (meta descriptions, JSON-LD, FAQ questions, text set by `textContent`), the word is plain lower case (decided 10 Dec 2026).
+- **Search:** the account and restore pages are noindex (useful only signed in or with an emailed link). Titles are sentence case and at most 60 characters; `scripts/test-seo.js` enforces the Deployment Checklist's search items on every indexable page (10 Dec 2026).
+- **Logo:** the wordmark `/assets/mathswins-wordmark.svg` ("Maths" in paper, "Wins" in lime, the W extended into a rising stroke) is the top bar's brand, drawn by `mw-auth.js`; the favicon `/assets/mathswins-favicon.svg` (the lime W on ink) is linked once, in the fonts partial, so every page has it. Neither uses a maths symbol, so neither can be mistaken for the MaffsGames mark (a block M with plus and equals cut-outs). `test-partials.js` fails a page with an icon of its own or any path into MaffsGames' `schools/assets/` (10 Dec 2026).
 - **Page not found:** `/404.html` in the Four Signs design (noindex), with the five signs as the way on. GitHub Pages serves it for any missing address, including the removed `/parents/` pages.
 - **Carry on where you left off (decided 9 Dec 2026):** a lesson page tells `mwAuth.noteModule()` which module is open; `mw-auth.js` keeps it for a signed-in visitor, in that browser only (`mw_resume`: course, module number, title). The account page offers the way back if the module is still open to them; sign-out removes the note. It covers lesson pages, so Poker School today and each course as it is rebuilt. The privacy page describes it.
 - **Wording:** "module", not "lesson", for a numbered part of a course (decided 9 Dec 2026). Applied to the Poker School course page and all 21 Poker module pages; `scripts/test-lessons.js` fails any module page whose text says "lesson". The ten other courses still open their modules inside the course page and use "module" already.
@@ -167,7 +169,7 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 ```
 [ ] GA4 G-7GTLYCZMXN with consent-mode defaults
 [ ] Canonical URL exact (https, trailing slash)
-[ ] <title> < 60 chars incl. "| MathsWins"; meta description < 155 chars
+[ ] <title> at most 60 chars incl. " | MathsWins", sentence case; meta description at most 160 chars; tax tools name the tax table's year
 [ ] OG + twitter:card tags
 [ ] Fonts loaded; Four Signs design (`<body class="fs">`; no old colour or font named in the page); works at 375px
 [ ] Internal links are <a> tags and resolve
@@ -176,7 +178,8 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 [ ] Tools: plain-English terms, cross-link to a course, WebApplication + FAQ schema
 [ ] Courses: Module 1 free, rest gated
 [ ] No MaffsGames content or links (except the About line)
-[ ] Sitemap updated; indexing requested in Search Console
+[ ] Sitemap regenerated (noindex pages are left out: 404, terms, account, restore, qf-dapp); indexing requested in Search Console
+[ ] `scripts/test-seo.js` passes (titles, descriptions, canonical, Open Graph, JSON-LD and course prices, one h1, links, notices)
 [ ] No console errors
 ```
 
