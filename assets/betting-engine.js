@@ -7,7 +7,8 @@
  * network. It grows with the course: each module's contract adds what that
  * module's tool needs, with its tests: Module 1 prices; Modules 2 and 3 a
  * market's book, overround, margin and fair probabilities; Module 4 expected
- * value. Every figure a tool shows is rounded by
+ * value; Module 5 accumulators; Modules 6 and 7 goals (Poisson, the score
+ * grid, match result, under/over and both teams to score). Every figure a tool shows is rounded by
  * the one rule in /assets/tool-numbers.js, which the tools read.
  *
  * A price is held as { kind, num, den, decimal }: kind 'fractional' (num/den as
@@ -128,13 +129,58 @@
   // The edge: expected profit per £1 staked.
   function edge(p, decimal) { return p * decimal - 1; }
 
+  // --- Accumulators (Module 5) ------------------------------------------------
+  // An accumulator's price: the legs' decimal prices multiplied together.
+  function accumulator(decimals) { return decimals.reduce(function (t, d) { return t * d; }, 1); }
+  // What £1 comes back as on average if every leg's market has the same book
+  // and its fair chances are in proportion: (1 ÷ book) for each leg, multiplied.
+  function accumulatorReturn(bookEach, legs) { return Math.pow(1 / bookEach, legs); }
+
+  // --- Goals (Modules 6 and 7) -----------------------------------------------
+  // The chance of exactly k goals when goals come at an average rate lambda,
+  // independently of each other (the Poisson distribution).
+  function poisson(k, lambda) {
+    var p = Math.exp(-lambda);
+    for (var i = 1; i <= k; i++) p *= lambda / i;
+    return p;
+  }
+  // The chance of every score up to `most` goals each, with the two teams'
+  // goals independent: cells[h][a]. `rest` is the chance left over (either
+  // team scoring more than `most`), so cells and rest add up to 1.
+  var MOST_GOALS = 40;   // beyond any average a tool accepts (at most 6), the chance left over is below 1e-12
+  function scoreGrid(lambdaHome, lambdaAway) {
+    var cells = [], total = 0;
+    for (var h = 0; h <= MOST_GOALS; h++) {
+      cells.push([]);
+      for (var a = 0; a <= MOST_GOALS; a++) { var p = poisson(h, lambdaHome) * poisson(a, lambdaAway); cells[h].push(p); total += p; }
+    }
+    return { cells: cells, rest: 1 - total };
+  }
+  // Home win, draw and away win from the grid.
+  function matchResult(lambdaHome, lambdaAway) {
+    var g = scoreGrid(lambdaHome, lambdaAway), r = { home: 0, draw: 0, away: 0 };
+    g.cells.forEach(function (row, h) { row.forEach(function (p, a) { if (h > a) r.home += p; else if (h === a) r.draw += p; else r.away += p; }); });
+    return r;
+  }
+  // Total goals: the sum of two independent Poisson counts is a Poisson count
+  // at the sum of the rates. Under a half-goal line: total goals below it.
+  function under(line, lambdaHome, lambdaAway) {
+    var t = 0, total = lambdaHome + lambdaAway;
+    for (var k = 0; k < line; k++) t += poisson(k, total);
+    return t;
+  }
+  // Both teams to score: each team scores at least once.
+  function bothScore(lambdaHome, lambdaAway) { return (1 - Math.exp(-lambdaHome)) * (1 - Math.exp(-lambdaAway)); }
+
   var api = {
     MAX_TERM: MAX_TERM, MAX_DECIMAL: MAX_DECIMAL,
     price: price, toDecimal: toDecimal, simplestFraction: simplestFraction,
     implied: implied, profit: profit, returns: returns,
     book: book, overround: overround, margin: margin, spread: spread, stakesToPay: stakesToPay,
     fairProportional: fairProportional, fairEqual: fairEqual,
-    expectedValue: expectedValue, edge: edge
+    expectedValue: expectedValue, edge: edge,
+    accumulator: accumulator, accumulatorReturn: accumulatorReturn,
+    poisson: poisson, MOST_GOALS: MOST_GOALS, scoreGrid: scoreGrid, matchResult: matchResult, under: under, bothScore: bothScore
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwBetting = api;

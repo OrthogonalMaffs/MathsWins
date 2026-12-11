@@ -382,7 +382,9 @@ var TOOLS = {
   bully: { title: 'All-in call calculator', scripts: ['/assets/poker-engine.js', '/assets/poker-tools.js'] },
   odds: { title: 'Odds converter', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
   book: { title: 'Book and margin calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
-  fair: { title: 'Fair chances calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] }
+  fair: { title: 'Fair chances calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
+  acca: { title: 'Accumulator calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
+  goals: { title: 'Goals calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] }
 };
 
 // The empty tool, with its heading and a line on what it does. Without

@@ -89,8 +89,9 @@ function aPrice() {
 var STAKES = ['10', '2.50', '1', '0.01', '33.33', '999999.99', '1000000'];
 
 var failures = [], checked = 0, runs = 0;
+var ran = {};
 function record(tool, values, r, mustWork) {
-  runs++;
+  runs++; ran[tool] = true;
   if (r.error && mustWork) { failures.push(tool + ' ' + JSON.stringify(values) + ': refused valid input: ' + r.error); return; }
   var w = workingProblems(r.lines);
   checked += w.checked;
@@ -114,6 +115,38 @@ if (TOOLS.indexOf('odds') !== -1) {
     record(tool, values, r, book >= 1);
   }
 });
+
+if (TOOLS.indexOf('acca') !== -1) {
+  for (var t2 = 0; t2 < 1500; t2++) {
+    var legs = [], nLegs = 1 + rnd(10);
+    for (var j = 0; j < nLegs; j++) legs.push(aPrice());
+    var bookPct = (100 + rnd(3001) / 100).toFixed(2);
+    var vals = [legs.join(', '), STAKES[rnd(STAKES.length)], bookPct];
+    // Only accumulators the tool works with (a combined price up to 100,000) must give working.
+    var combined = legs.reduce(function (pr, q) { var f = q.split('/'); return pr * (f.length === 2 ? (Number(f[0]) + Number(f[1])) / Number(f[1]) : Number(q)); }, 1);
+    record('acca', vals, use('acca', vals), combined <= 100000);
+  }
+}
+if (TOOLS.indexOf('goals') !== -1) {
+  for (var x = 1; x <= 60; x += 3) for (var y = 1; y <= 60; y += 3) {
+    var gv = [(x / 10).toFixed(1), (y / 10).toFixed(1)], gr = use('goals', gv);
+    record('goals', gv, gr, true);
+    // Home win, draw and away win, as shown, add up to 100% (to within the rounding of three figures).
+    var hda = ['Home win', 'Draw', 'Away win'].map(function (lab) { var mm = new RegExp('^' + lab + ': ([\\d.]+)%', 'm').exec(gr.lines.join('\n')); return mm ? Number(mm[1]) : NaN; });
+    if (!(Math.abs(hda[0] + hda[1] + hda[2] - 100) <= 0.15)) failures.push('goals ' + JSON.stringify(gv) + ': home, draw and away add up to ' + (hda[0] + hda[1] + hda[2]) + '%');
+  }
+  // The averages Module 6 and 7 show (to three places) are accepted and shown as typed; a fourth place, nought and above 6 are refused.
+  [['1.620', '0.968'], ['1.62', '0.968'], ['6', '0.001']].forEach(function (gv) {
+    var gr = use('goals', gv);
+    record('goals', gv, gr, true);
+    if (gr.lines.join('\n').indexOf('(average ' + gv[1] + ')') === -1 && gv[1] === '0.968') failures.push('goals ' + JSON.stringify(gv) + ': the away average is not shown as typed');
+  });
+  [['1.6201', '1'], ['0', '1'], ['6.001', '1'], ['1.5', 'two']].forEach(function (gv) {
+    if (!use('goals', gv).error) failures.push('goals ' + JSON.stringify(gv) + ': accepted an average it should refuse');
+  });
+}
+// Every betting tool must be run here; a new tool without cases fails.
+TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-betting-tools.js'); });
 
 if (failures.length) {
   console.error('Betting tools: working that does not give the result shown, or valid input refused:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));
