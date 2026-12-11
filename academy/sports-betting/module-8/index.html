@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Half-time bets: Sports Betting Maths Module 8 | MathsWins</title>
+<meta name="description" content="Half-time/full-time betting maths: splitting expected goals between the halves, conditional probability, and fair prices for all nine results.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/sports-betting/module-8/">
+<meta property="og:title" content="Half-time bets: Sports Betting Maths Module 8">
+<meta property="og:description" content="Half-time/full-time betting maths: splitting expected goals between the halves, conditional probability, and fair prices for all nine results.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/sports-betting/module-8/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Half-time bets","description":"Half-time/full-time betting maths: splitting expected goals between the halves, conditional probability, and fair prices for all nine results.","url":"https://mathswins.co.uk/academy/sports-betting/module-8/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Sports Betting Maths","url":"https://mathswins.co.uk/academy/sports-betting/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/sports-betting/08.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="sports-betting" data-module="8">
+
+<div class="kicker"><a href="/academy/sports-betting/">Sports Betting Maths</a> · Module 8</div>
+<h1>Half-time bets</h1>
+<p class="sub">Half-time/full-time bets and conditional probability: splitting a match into two halves, and pricing the nine combined results.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Module 6's match again: the home side is expected to score 1.620 goals, the away side 0.968.</p>
+<p>A bookmaker offers <strong>draw/home</strong>, level at half-time and a home win at full time, at <strong>5.00</strong>. What chance does the model give it, and what is each £1 staked worth on average?</p>
+<p>It needs a second figure: how the goals are shared between the halves. (The answer is in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>If each half is its own Poisson match and the second doesn't depend on the first, a half-time/full-time chance is the half-time chance times the chance the second half does the rest.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Two halves</div>
+<div><b>2</b>Given the half-time score</div>
+<div><b>3</b>All nine results</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Split each side's expected goals between the two halves.</li>
+<li>Work out the chance of each half-time result.</li>
+<li>Use conditional probability to find a full-time result given the half-time one.</li>
+<li>Price all nine half-time/full-time results and check they add up to the full-time result.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Sports Betting Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="sports-betting.basic"></span></div><div class="range"><span data-tier-range="sports-betting.basic"></span></div><a class="buy" href="https://buy.stripe.com/00w9AM1MNeWbf3lbv3cwg0y" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="sports-betting.advanced"></span></div><div class="range"><span data-tier-range="sports-betting.advanced"></span></div><a class="buy" href="https://buy.stripe.com/eVqcMY6339BR6wPdDbcwg0z" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="sports-betting.master"></span></div><div class="range"><span data-tier-range="sports-betting.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQ7sEbnn3dtaN5eHfcwg0A" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/sports-betting/">See everything in Sports Betting Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Half-time/full-time markets have nine results and long prices, which makes a mispriced one hard to spot by eye. It's also the clearest place in betting to see conditional probability at work.</div>
+
+<h2><span class="num">1</span>Two halves</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Half-time/full-time</dfn> (HT/FT): a bet on the result at half-time and the result at full time together, such as draw/home: level at the break, home win at the end. There are nine combinations.</p></div>
+<p>Goals aren't shared evenly between the halves. If each side scores a fixed share of its goals in the first half, each half is a Poisson match of its own.</p>
+<div class="box rule"><span class="tag">What the figures show</span>
+<p>In the Premier League, more goals usually come after half-time. By late January 2024, 60.1% of that season's goals had come in the second half, more than in any of the five seasons before, where the highest share was 55.6%, in 2018/19 (Premier League, <em>The stats that show Liverpool are by far the strongest finishers</em>, 30 January 2024). The share moves from season to season, so treat it as an input you can change.</p></div>
+<div class="box example"><span class="tag">Worked example: each half's expected goals</span>
+<div class="mb">First-half share: 45%
+Home:  45% × 1.620 = 0.729
+Away:  45% × 0.968 = 0.436
+
+Second half: the other 55%
+Home:  55% × 1.620 = 0.891
+Away:  55% × 0.968 = 0.532</div>
+<p class="pln">With 45% of the goals before the break, the home side is expected to score 0.729 in the first half and 0.891 in the second. The two halves add back up to 1.620.</p></div>
+<p>Each half's chances then come from Module 6's grid, built at that half's averages.</p>
+<div class="mb">At half-time:
+Home ahead:  38.4%
+Level:       <span class="hl">41.9%</span>
+Away ahead:  19.7%</div>
+<p class="pln">With fewer goals before the break, a level half-time score is common: 41.9% here, against Module 6's full-time draw of under a quarter.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Each half is a Poisson match at its share of each side's average.</li>
+<li>The share is an input; recent seasons put a little under half the goals in the first half.</li></ol></div>
+
+<h2><span class="num">2</span>Given the half-time score</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Conditional probability</dfn>: the chance of one thing given that another has happened, written P(A | B), "A given B". It's the chance of both, divided by the chance of B.</p></div>
+<div class="mb">P(A | B) = P(A and B) ÷ P(B)</div>
+<p class="pln">Of all the matches level at half-time, what share go on to a home win? Count the ones that do both, and divide by all the ones level at half-time.</p>
+<p>Here the model makes that easy. The second half doesn't depend on the first, so from level at half-time, the home side wins if, and only if, it wins the second half.</p>
+<div class="mb">Second half on its own:
+Home wins it:  42.2%
+Level:         36.9%
+Away wins it:  20.9%
+
+Draw/home = P(level at HT)
+  × P(home wins second half)
+  = 41.93% × 42.17%
+  = <span class="hl">17.7%</span></div>
+<p class="pln">Level at half-time 41.9% of the time, and from there a home win 42.2% of the time: draw/home happens in 17.7% of matches.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Draw/home needs the match to be 0–0 at half-time. Right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> Any level score counts: 0–0, 1–1 and 2–2 at half-time are all draws. That's why the working uses the chance of level at half-time, 41.9%, and not just the chance of 0–0. Leaving out the scoring draws undercounts draw/home badly.</p>
+</details></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Do the halves really not affect each other?</p>
+<p>Not exactly. A side that goes behind may attack harder, and a side ahead may sit back, so the second half partly depends on the first. The model leaves that out, as Module 6's left out any link between the two sides' goals. It's a first approximation; Module 16 comes back to how a match changes as it goes on.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>P(A | B) = P(A and B) ÷ P(B).</li>
+<li>From level at half-time, the full-time result is just the second half's result.</li></ol></div>
+
+<h2><span class="num">3</span>All nine results</h2>
+<p>From a lead at half-time, the second half has to do less, or can undo more. Home ahead by one at the break wins unless the second half goes the away side's way by one or more. Every combination comes from adding up the first half's differences and the second half's.</p>
+<div class="mb">Half-time down, full time across:
+Home:   H 32.4%  D 4.7%  A 1.3%
+Level:  H 17.7%  D 15.5%  A 8.8%
+Away:   H 2.5%  D 4.7%  A 12.5%</div>
+<p class="pln">Each row is a half-time result and each column a full-time one. Home/home is the likeliest of the nine at 32.4%, a fair price of 3.09. A home lead is lost, to a draw or an away win, 6.0% of the time.</p>
+<p>The nine come to 100%, and each column adds up to Module 6's full-time chance:</p>
+<div class="mb">Home win at full time:
+  32.39% + 17.68% + 2.55%
+  = 52.6%</div>
+<p class="pln">Home/home, draw/home and away/home together are every home win, so they add up to Module 6's home win. That's a check on the whole grid: splitting a Poisson match into two Poisson halves loses nothing.</p>
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A half-time/full-time chance adds up every way the two halves can produce that pair of results; from level at half-time, it's the half-time chance times the second half's.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Nine combined results, adding up to 100%.</li>
+<li>Each full-time column adds up to the full-time result.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Draw/home:
+  41.93% × 42.17% = 17.7%
+Fair price:  5.66
+
+Per £1 at 5.00:
+  17.68% × 5.00 − £1
+  = <span class="hl">−£0.12</span></div>
+<p class="pln">The model gives draw/home 17.7%, a fair price of 5.66. At 5.00, each £1 loses about £0.12 on average on the model's chance. That rests on the model and on the 45% split: Module 11 is about whether to trust either.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Level at half-time: about two in five. The home side wins a second half a bit over two in five. Two-fifths of two-fifths: about one in six. Five is shorter than six, so the price is short of fair."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> With an even split, 50% of the goals in each half, what is the home side's expected first-half goals?</p>
+<p><strong>Q2.</strong> At a 45% split, what is the chance the home side wins given it was level at half-time?</p>
+<p><strong>Q3.</strong> What is the chance a home lead at half-time is lost?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 0.810.</strong> 50% × 1.620 = 0.810.<br>
+<em>Think: "Half of one-six-two."</em></p>
+<p><strong>Q2. 42.2%.</strong> Draw/home ÷ level at half-time: it's the chance the home side wins the second half, 42.2%.<br>
+<em>Think: "Level at the break, so the second half decides it on its own."</em></p>
+<p><strong>Q3. 6.0%.</strong> Home/draw + home/away: 4.66% + 1.34% = 6.0%.<br>
+<em>Think: "The first row, less home/home."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> splitting goals evenly between the halves. <span class="right">Right:</span> more usually come after half-time; the share is an input to set from the figures.</li>
+<li><span class="wrong">Wrong:</span> treating draw/home as needing 0–0 at half-time. <span class="right">Right:</span> any level score counts: here level at half-time is 41.9%.</li>
+<li><span class="wrong">Wrong:</span> multiplying the half-time and full-time chances. <span class="right">Right:</span> they aren't independent; use the half-time chance times the second half's chance of doing the rest.</li>
+<li><span class="wrong">Wrong:</span> trusting a long price because the nine results look complicated. <span class="right">Right:</span> check the nine add up to 100% and each column to the full-time result.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">First half: share × λ
+Second half: the rest × λ
+
+P(A | B) = P(A and B) ÷ P(B)
+
+Draw/home = P(level at HT)
+  × P(home wins second half)
+Columns add up to the
+  full-time result</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Split λ between the halves; each half is a Poisson match.</li>
+<li>Conditional probability: from level at half-time, the second half decides.</li>
+<li>The opening problem: draw/home 17.7%, fair price 5.66; −£0.12 per £1 at 5.00.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="dec3" data-answer="0.4356">
+<p class="pq-q"><strong>1.</strong> With 45% of the goals before half-time, what is the away side's expected first-half goals?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.436</strong></p>
+<p>45% × 0.968 = 0.436.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.4192886982872348">
+<p class="pq-q"><strong>2.</strong> What is the chance the match is level at half-time?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>41.9%</strong></p>
+<p>Every level first-half score added up: 41.9%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.421703527939211">
+<p class="pq-q"><strong>3.</strong> What is the chance the home side wins the second half on its own?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>42.2%</strong></p>
+<p>Every second-half score with more home goals, at 0.891 and 0.532: 42.2%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.17681552329276634">
+<p class="pq-q"><strong>4.</strong> What is the chance of draw/home?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>17.7%</strong></p>
+<p>41.93% × 42.17% = 17.7%.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec2" data-answer="5.655612026463464">
+<p class="pq-q"><strong>5.</strong> What fair price does the model give draw/home?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>5.66</strong></p>
+<p>1 ÷ 17.68% = 5.66.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.32394339372187625">
+<p class="pq-q"><strong>6.</strong> What is the chance of home/home?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>32.4%</strong></p>
+<p>Every home lead at half-time that the second half doesn't undo: 32.4%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;The full-time home win&quot;,&quot;The half-time home lead&quot;,&quot;100%&quot;]" data-answer="The full-time home win">
+<p class="pq-q"><strong>7.</strong> Home/home, draw/home and away/home add up to what?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The full-time home win</strong></p>
+<p>They are every way the home side can win: 52.6%, Module 6's home win.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="htft">
+<h2>Tool: Half-time/full-time calculator</h2>
+<p>Type each side's expected goals and the first half's share of the goals; it gives the half-time result and all nine half-time/full-time results with fair prices.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 9, where the goal difference prices Asian handicaps: lines that take the draw away, and quarter lines that split a stake in two.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/betting-tools.js"></script>
+</body>
+</html>

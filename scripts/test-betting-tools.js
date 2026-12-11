@@ -145,6 +145,53 @@ if (TOOLS.indexOf('goals') !== -1) {
     if (!use('goals', gv).error) failures.push('goals ' + JSON.stringify(gv) + ': accepted an average it should refuse');
   });
 }
+// Half-time/full-time: the nine results, as shown, add up to 100% (to within the rounding of nine figures),
+// and the half-time result as shown matches the rows.
+if (TOOLS.indexOf('htft') !== -1) {
+  [['1.62', '0.968', '45'], ['1.5', '1.1', '50'], ['0.3', '2.4', '40'], ['3.1', '0.6', '55.5'], ['6', '6', '99.9'], ['0.001', '0.001', '0.1']].forEach(function (hv) {
+    var hr = use('htft', hv);
+    record('htft', hv, hr, true);
+    var nine = (hr.lines.join('\n').match(/^ {2}\w+\/\w+: ([\d.]+)%/gm) || []).map(function (l) { return Number(/([\d.]+)%/.exec(l)[1]); });
+    var total = nine.reduce(function (t, x) { return t + x; }, 0);
+    if (nine.length !== 9 || Math.abs(total - 100) > 0.5) failures.push('htft ' + JSON.stringify(hv) + ': ' + nine.length + ' results adding up to ' + total + '%');
+  });
+  [['1.62', '0.968', '0'], ['1.62', '0.968', '100'], ['1.62', '0.968', '45.55'], ['7', '1', '45'], ['1.5', '', '45']].forEach(function (hv) {
+    if (!use('htft', hv).error) failures.push('htft ' + JSON.stringify(hv) + ': accepted an input it should refuse');
+  });
+}
+// Asian handicaps: every quarter line from −3 to +3 at random prices and stakes; working must give the amount shown.
+if (TOOLS.indexOf('asian') !== -1) {
+  var aSeed = 11;
+  function aRand() { aSeed = (aSeed * 16807) % 2147483647; return aSeed / 2147483647; }
+  for (var aq = -12; aq <= 12; aq++) for (var ai = 0; ai < 40; ai++) {
+    var aLine = (aq > 0 ? '+' : '') + String(aq / 4), aPrice = (1.01 + Math.floor(aRand() * 400) / 100).toFixed(2), aStake = (Math.floor(aRand() * 100000) / 100 + 0.01).toFixed(2);
+    var av = [aLine, aPrice, aStake, ai % 2 ? '' : '1.62', ai % 2 ? '' : '0.968'], ar = use('asian', av);
+    record('asian', av, ar, true);
+  }
+  var fracCase = ['-0.25', '11/10', '10', '', ''];
+  record('asian', fracCase, use('asian', fracCase), true);
+  [['-0.6', '2', '10', '', ''], ['-5.25', '2', '10', '', ''], ['-0.75', '1', '10', '', ''], ['-0.75', '2', '0', '', ''], ['-0.75', '2', '10', '1.5', '']].forEach(function (av) {
+    if (!use('asian', av).error) failures.push('asian ' + JSON.stringify(av) + ': accepted an input it should refuse');
+  });
+  // A one-goal win at −0.75 for £10 at 2.10 is £15.50, as Module 9 says for its own price.
+  var nine = use('asian', ['-0.75', '2.10', '10', '', '']).lines.join('\n');
+  if (nine.indexOf('Wins by 1: £10.00 ÷ 2 × 2.10 + £10.00 ÷ 2 = £15.50') === -1) failures.push('asian: a one-goal win at −0.75 is not settled as half won, half pushed');
+}
+// Staking: random chances, prices and bankrolls; working must give the stake shown.
+if (TOOLS.indexOf('stake') !== -1) {
+  var sSeed = 5;
+  function sRand() { sSeed = (sSeed * 16807) % 2147483647; return sSeed / 2147483647; }
+  for (var si = 0; si < 1500; si++) {
+    var sv = [(Math.floor(sRand() * 989) / 10 + 1).toFixed(1).replace(/\.0$/, si % 3 ? '.0' : ''), (1.01 + Math.floor(sRand() * 900) / 100).toFixed(2), (Math.floor(sRand() * 1e6) / 100 + 0.01).toFixed(2), String(1 + Math.floor(sRand() * 2000)), String(1 + Math.floor(sRand() * 30))];
+    var sr = use('stake', sv);
+    record('stake', sv, sr, true);
+  }
+  var tenRun = use('stake', ['55', '2.00', '1000', '1000', '10']).lines.join('\n');
+  if (tenRun.indexOf('Kelly stake: £1,000.00 × 0.10 ÷ 1.00 = £100.00') === -1 || tenRun.indexOf('10 or more losses in a row in 1000 bets: 16.98%') === -1) failures.push('stake: Module 10\'s figures are not given (Kelly £100.00; run of 10 in 1000 bets 16.98%)');
+  [['0', '2', '1000', '100', '5'], ['100', '2', '1000', '100', '5'], ['55', '1', '1000', '100', '5'], ['55', '2', '1000', '0', '5'], ['55', '2', '1000', '100', '0'], ['55.55', '2', '1000', '100', '5']].forEach(function (sv) {
+    if (!use('stake', sv).error) failures.push('stake ' + JSON.stringify(sv) + ': accepted an input it should refuse');
+  });
+}
 // Every betting tool must be run here; a new tool without cases fails.
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-betting-tools.js'); });
 

@@ -390,7 +390,10 @@ var TOOLS = {
   book: { title: 'Book and margin calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
   fair: { title: 'Fair chances calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
   acca: { title: 'Accumulator calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
-  goals: { title: 'Goals calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] }
+  goals: { title: 'Goals calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
+  htft: { title: 'Half-time/full-time calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
+  asian: { title: 'Asian handicap calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
+  stake: { title: 'Staking calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
 };
 
 // The empty tool, with its heading and a line on what it does. Without

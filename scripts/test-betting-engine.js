@@ -230,5 +230,80 @@ function goalsIn(rate) { var t = -Math.log(uniform()) / rate, n = 0; while (t < 
   check(Math.abs(u25 / matches - B.under(2.5, pair[0], pair[1])) < tol && Math.abs(both / matches - B.bothScore(pair[0], pair[1])) < tol, 'simulated under 2.5 and both teams to score agree, ' + pair.join(' v '));
 });
 
+// 8. Half-time/full-time. Each half is a separate Poisson match; added over the
+// half-time results, each full-time column must be the whole match's result
+// (two independent Poisson halves make one Poisson match), and each half-time
+// row must be the first half's own result.
+[[1.62, 0.968, 0.45], [1.5, 1.1, 0.5], [0.4, 2.3, 0.4], [2.8, 0.6, 0.55]].forEach(function (t) {
+  var c = B.htft(t[0], t[1], t[2]), whole = B.matchResult(t[0], t[1]), first = B.matchResult(t[2] * t[0], t[2] * t[1]), tag = t.join(', ');
+  var col = [0, 1, 2].map(function (j) { return c[0][j] + c[1][j] + c[2][j]; }), row = c.map(function (r) { return r[0] + r[1] + r[2]; });
+  check(Math.abs(col[0] - whole.home) < 1e-9 && Math.abs(col[1] - whole.draw) < 1e-9 && Math.abs(col[2] - whole.away) < 1e-9, 'half-time/full-time columns add up to the full-time result, ' + tag);
+  check(Math.abs(row[0] - first.home) < 1e-9 && Math.abs(row[1] - first.draw) < 1e-9 && Math.abs(row[2] - first.away) < 1e-9, 'half-time/full-time rows add up to the half-time result, ' + tag);
+});
+// Simulation of halves: goal times through the match, the half-time score read at `share` of the way.
+(function () {
+  var share = 0.45, lh = 1.62, la = 0.968, n = 200000, cells = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  function times(rate) { var out = [], t = -Math.log(uniform()) / rate; while (t < 1) { out.push(t); t += -Math.log(uniform()) / rate; } return out; }
+  function res(d) { return d > 0 ? 0 : d === 0 ? 1 : 2; }
+  for (var m = 0; m < n; m++) {
+    var h = times(lh), a = times(la);
+    var hh = h.filter(function (x) { return x < share; }).length, ah = a.filter(function (x) { return x < share; }).length;
+    cells[res(hh - ah)][res(h.length - a.length)]++;
+  }
+  var c = B.htft(lh, la, share), worst = 0;
+  for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) worst = Math.max(worst, Math.abs(cells[i][j] / n - c[i][j]));
+  check(worst < 0.005, 'simulated half-time/full-time agrees (worst cell off by ' + worst.toFixed(4) + ')');
+})();
+
+// 9. Asian handicaps. Settlement against the rules written out case by case,
+// and fair prices against an independent sum over goal differences.
+function settleByHand(line, margin, d) {
+  // Whole and half lines: one bet. Quarter lines: half the stake on each neighbour.
+  function one(l) { var x = margin + l; return x > 0 ? d : x === 0 ? 1 : 0; }
+  var q = Math.round(line * 4);
+  if (q % 2 === 0) return one(line);
+  return (one((q - 1) / 4) + one((q + 1) / 4)) / 2;
+}
+for (var q4 = -12; q4 <= 12; q4++) for (var mg = -5; mg <= 5; mg++) [1.5, 1.95, 2.4].forEach(function (d) {
+  check(Math.abs(B.asianReturn(q4 / 4, mg, d) - settleByHand(q4 / 4, mg, d)) < 1e-12, 'Asian settlement, line ' + q4 / 4 + ', margin ' + mg + ', price ' + d);
+});
+check(B.asianReturn(-0.75, 1, 2) === 1.5 && B.asianReturn(-0.25, 0, 2) === 0.5 && B.asianReturn(0.25, 0, 2) === 1.5 && B.asianReturn(0, 0, 2) === 1, 'Asian settlement on the four lines Module 9 works through');
+check(B.asianLine(-0.75) && B.asianLine(2) && !B.asianLine(-0.6) && !B.asianLine(NaN), 'only quarter-goal steps are Asian lines');
+[[1.62, 0.968], [1.1, 1.4], [2.5, 0.7]].forEach(function (pair) {
+  var r = B.matchResult(pair[0], pair[1]);
+  // Level ball (0): win on a win, stake back on a draw. Fair price: (1 − draw) ÷ win.
+  check(Math.abs(B.asianFair(0, pair[0], pair[1]) - (1 - r.draw) / r.home) < 1e-9, 'level-ball fair price, ' + pair.join(' v '));
+  // −0.5 is the plain win: fair price 1 ÷ win.
+  check(Math.abs(B.asianFair(-0.5, pair[0], pair[1]) - 1 / r.home) < 1e-9, '−0.5 fair price is 1 ÷ win, ' + pair.join(' v '));
+  // At its fair price, every line returns exactly £1 on average.
+  for (var q = -8; q <= 8; q++) {
+    var line = q / 4, fair = B.asianFair(line, pair[0], pair[1]), diff = B.goalDiff(pair[0], pair[1]), back = 0;
+    for (var d = -B.MOST_GOALS; d <= B.MOST_GOALS; d++) back += diff[d] * settleByHand(line, d, fair);
+    check(Math.abs(back - 1) < 1e-9, 'line ' + line + ' returns £1 on average at its fair price, ' + pair.join(' v '));
+  }
+});
+
+// 10. Staking. Kelly's stake is where growth is greatest; losing runs against
+// every sequence of results counted one by one, and the shortcut close by.
+[[0.55, 2], [0.3, 4], [0.62, 1.8], [0.1, 12]].forEach(function (t) {
+  var f = B.kelly(t[0], t[1]), g = B.growth(f, t[0], t[1]);
+  check(g >= B.growth(f - 0.001, t[0], t[1]) && g >= B.growth(f + 0.001, t[0], t[1]), 'growth is greatest at the Kelly stake, ' + t.join(' at '));
+  check(Math.abs(B.growth(2 * f, t[0], t[1])) < Math.abs(g), 'twice Kelly grows less than Kelly, ' + t.join(' at '));
+});
+check(Math.abs(B.kelly(0.55, 2) - 0.1) < 1e-12 && B.kelly(0.5, 1.91) < 0, 'Kelly on Module 10\'s figures, and no bet without an edge');
+[[12, 0.45, 3], [14, 0.6, 4], [10, 0.5, 1], [16, 0.3, 2], [8, 0.45, 9]].forEach(function (t) {
+  var bets = t[0], lose = t[1], run = t[2], total = 0;
+  for (var mask = 0; mask < (1 << bets); mask++) {
+    var p = 1, longest = 0, cur = 0;
+    for (var b = 0; b < bets; b++) { var lost = (mask >> b) & 1; p *= lost ? lose : 1 - lose; cur = lost ? cur + 1 : 0; if (cur > longest) longest = cur; }
+    if (longest >= run) total += p;
+  }
+  check(Math.abs(B.losingRun(bets, lose, run) - total) < 1e-12, 'losing run of ' + run + ' in ' + bets + ' bets counted one by one');
+});
+[[1000, 0.45, 10], [1000, 0.45, 15], [500, 0.5, 12], [2000, 0.6, 20]].forEach(function (t) {
+  var exact = B.losingRun(t[0], t[1], t[2]), quick = B.losingRunShortcut(t[0], t[1], t[2]);
+  check(Math.abs(quick - exact) <= 0.01 * exact + 1e-9, 'the losing-run shortcut is within 1% of the exact chance, ' + t.join(', '));
+});
+
 if (failures.length) { console.error('Betting engine:\n  ' + failures.slice(0, 30).join('\n  ') + (failures.length > 30 ? '\n  …and ' + (failures.length - 30) + ' more' : '')); process.exit(1); }
-console.log('betting engine: prices read and refused as they should be; conversions, chances and pay-outs match exact arithmetic; simplest fractions match a search of every fraction; books, margins, spread stakes and fair probabilities match exact fractions in 3,000 random markets; expected value matches k wins in 100 bets; accumulators multiply; Poisson goals, the score grid and its markets match independent sums and a 400,000-match simulation');
+console.log('betting engine: prices read and refused as they should be; conversions, chances and pay-outs match exact arithmetic; simplest fractions match a search of every fraction; books, margins, spread stakes and fair probabilities match exact fractions in 3,000 random markets; expected value matches k wins in 100 bets; accumulators multiply; Poisson goals, the score grid and its markets match independent sums and a 400,000-match simulation; half-time/full-time adds up to both halves and matches a 200,000-match simulation; Asian settlement matches the rules case by case and every line returns £1 at its fair price; Kelly maximises growth; losing runs match every sequence counted one by one');
