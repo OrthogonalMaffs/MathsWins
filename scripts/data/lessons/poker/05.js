@@ -49,7 +49,7 @@ var results = {
   need: { is: 'call / potAfter', as: 'pct1' },
   callNo: { is: 'rangeEq > call / potAfter', as: 'cmp' },
   verdict: { is: 'rangeEq > call / potAfter', as: 'callFold' },
-  ev: { is: 'rangeEq * potAfter - call', as: 'gbpSigned' },
+  ev: { is: 'rangeEq * potAfter - call', as: 'gbpSigned', sign: 'negative' },
   cheapNeed: { is: 'cheapCall / potAfter', as: 'pct1' },
   cheapCmp: { is: 'rangeEq > cheapCall / potAfter', as: 'cmp' },
   cheapVerdict: { is: 'rangeEq > cheapCall / potAfter', as: 'callFold' },

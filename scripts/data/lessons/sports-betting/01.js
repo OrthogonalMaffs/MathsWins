@@ -34,7 +34,7 @@ var results = {
   // 11/4 on £10
   fProfit:   { is: 'stake * fNum / fDen', as: 'gbpAbs' },
   fReturns:  { is: 'stake + fProfit', as: 'gbpAbs' },
-  fDec:      { is: 'fNum / fDen + whole', as: 'dec2' },
+  fDec:      { is: 'fNum / fDen + whole', as: 'dec2', sign: 'positive' },
   fDecProfit: { is: 'fDec - whole', as: 'gbpAbs' },
   fImpl:     { is: 'fDen / (fNum + fDen)', as: 'pct1' },
   fImplDec:  { is: 'whole / fDec', as: 'pct1' },
@@ -43,7 +43,7 @@ var results = {
   rProfit:   { is: 'rReturns - stake', as: 'gbpAbs' },
   rImpl:     { is: 'whole / rival', as: 'pct1' },
   better:    { is: 'fDec > rival', as: 'cmp' },
-  gap:       { is: 'fReturns - rReturns', as: 'gbpAbs' },
+  gap:       { is: 'fReturns - rReturns', as: 'gbpAbs', sign: 'positive' },
   // Evens
   evDec:     { is: 'evNum / evDen + whole', as: 'dec2' },
   evImpl:    { is: 'evDen / (evNum + evDen)', as: 'pct1' },

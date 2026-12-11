@@ -35,7 +35,7 @@ var results = {
   potOddsCmp: { is: 'setFlops / flops > call / (middle + call)', as: 'cmp' },
   // Break-even future winnings
   missShare: { is: 'noSet * call / setFlops', as: 'gbpAbs' },
-  later: { is: 'noSet * call / setFlops - middle', as: 'gbpAbs' },
+  later: { is: 'noSet * call / setFlops - middle', as: 'gbpAbs', sign: 'positive' },
   stackOk: { is: 'shortStack > noSet * call / setFlops - middle', as: 'cmp' },
   // Reverse implied odds
   oppFlops: { is: '(deck - bothHeld) * (deck - bothHeld - 1) * (deck - bothHeld - 2) / order3', as: 'count' },
@@ -52,7 +52,7 @@ var results = {
   // Practice set
   p6need: { is: '10 / (30 + 10)', as: 'pct1' },
   p6miss: { is: 'noSet * 5 / setFlops', as: 'gbpAbs' },
-  p6later: { is: 'noSet * 5 / setFlops - 20', as: 'gbpAbs' },
+  p6later: { is: 'noSet * 5 / setFlops - 20', as: 'gbpAbs', sign: 'positive' },
   p6fl: { is: '(unseenTurn - flushOuts) * 20 / flushOuts - 40', as: 'gbpAbs' }
 };
 

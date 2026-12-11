@@ -71,7 +71,7 @@ var results = {
   works: { is: 'missFlops / flops > bet / (pot + bet)', as: 'cmp' },
   winPart: { is: 'missFlops * pot', as: 'gbp' },
   losePart: { is: 'hitFlops * bet', as: 'gbp' },
-  ev: { is: '(missFlops * pot - hitFlops * bet) / flops', as: 'gbpSigned' },
+  ev: { is: '(missFlops * pot - hitFlops * bet) / flops', as: 'gbpSigned', sign: 'positive' },
   // Your turn
   q1need: { is: 'q1bet / (q1pot + q1bet)', as: 'pct1' },
   q3win: { is: 'q3fold * q3pot', as: 'gbpAbs' },

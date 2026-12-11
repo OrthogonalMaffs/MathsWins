@@ -167,6 +167,12 @@ function compute(lesson) {
     if (k in values) throw new Error('"' + k + '" is defined twice');
     if (!FORMATS[r.as]) throw new Error('result "' + k + '": unknown format "' + r.as + '"');
     values[k] = evaluate(r.is, values); formats[k] = r.as;
+    // A result whose direction is said in words ("loses {{ev|gbpAbs}}", "{{gap}} more") declares
+    // its sign, so new figures that turn it round stop the build instead of printing "−5% more".
+    if (r.sign !== undefined) {
+      if (r.sign !== 'positive' && r.sign !== 'negative') throw new Error('result "' + k + '": sign must be "positive" or "negative"');
+      if (!(r.sign === 'positive' ? values[k] > 0 : values[k] < 0)) throw new Error('result "' + k + '" is declared ' + r.sign + ' but comes to ' + values[k] + ' at these figures; the words around it say which way it goes, so change the words or the figures');
+    }
   });
   return { values: values, formats: formats };
 }

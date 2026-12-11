@@ -820,6 +820,30 @@ function typedFigureProblems(lesson, entry, list) {
   return out;
 }
 
+// A figure whose direction is said in words must declare its sign, and the declaration must hold:
+// a result shown without its sign (gbpAbs), or followed straight away by a word that says which way
+// it goes ("{{gap}} more"), would read wrongly if new figures turned it round.
+var DIRECTION_WORDS = 'more|less|fewer|higher|lower|above|below|better|worse|short|ahead|behind|up|down';
+function signProblems(lesson) {
+  var out = [], nums = recompute(lesson), text = JSON.stringify(lesson), needs = {}, m;
+  var unsigned = /\{\{\s*(\w+)\s*\|\s*gbpAbs\s*\}\}/g;
+  var worded = new RegExp('\\{\\{\\s*(\\w+)\\s*(?:\\|\\s*\\w+\\s*)?\\}\\}\\s+(?:' + DIRECTION_WORDS + ')\\b', 'g');
+  while ((m = unsigned.exec(text))) needs[m[1]] = 'is shown without its sign (gbpAbs)';
+  while ((m = worded.exec(text))) if (!needs[m[1]]) needs[m[1]] = 'is followed by a word that says which way it goes';
+  Object.keys(needs).forEach(function (k) {
+    if (Object.prototype.hasOwnProperty.call(lesson.inputs || {}, k)) return;   // typed in the content file, where its sign is plain
+    var r = (lesson.results || {})[k];
+    if (r && r.sign === undefined) out.push('result "' + k + '" ' + needs[k] + ': declare sign: \'positive\' or \'negative\'');
+  });
+  Object.keys(lesson.results || {}).forEach(function (k) {
+    var r = lesson.results[k];
+    if (r.sign === undefined) return;
+    if (!(r.sign === 'positive' ? nums.values[k] > 0 : r.sign === 'negative' ? nums.values[k] < 0 : false)) out.push('result "' + k + '" is declared ' + r.sign + ' but comes to ' + nums.values[k]);
+  });
+  return out;
+}
+var signedCount = 0;
+
 var TYPED_FIGURES = {
   'poker/01': {
     'practice question 3': ['52', '51', '2'],
@@ -1123,6 +1147,8 @@ lessons.forEach(function (entry) {
   nudged.problems.forEach(fail);
   nudgedChecked += nudged.checked;
   typedFigureProblems(lesson, entry, TYPED_FIGURES).forEach(fail);
+  signProblems(lesson).forEach(fail);
+  signedCount += Object.keys(lesson.results || {}).filter(function (k) { return lesson.results[k].sign !== undefined; }).length;
   toolProblems(lesson, html).forEach(fail);
   if (lesson.tool) toolsBuilt.push(lesson.tool.name);
   styleProblems(html, partials).forEach(fail);
@@ -1186,6 +1212,15 @@ lessons.forEach(function (entry) {
   var listed = copy(TYPED_FIGURES); listed['poker/02'] = Object.assign({}, listed['poker/02'], { 'practice question 1': ['46'] });
   assert.ok(typedFigureProblems(l2, e2, listed).some(function (p) { return /no longer typed/.test(p); }), 'a listed typed figure that has gone is caught');
   assert.ok(nudgedWorkingProblems(l15, ['maths box "x", line 1: x']).problems.some(function (p) { return /no longer fails/.test(p); }), 'a NUDGE_ONLY entry that no longer fails is caught');
+
+  // A worded direction with no declared sign, and a declared sign the figures turn round.
+  var unsignedLesson = { inputs: { a: 3, b: 5 }, results: { gap: { is: 'a - b', as: 'gbpAbs' } }, problem: ['It loses {{gap|gbpAbs}}.'] };
+  assert.ok(signProblems(unsignedLesson).some(function (p) { return /"gap" is shown without its sign/.test(p); }), 'a gbpAbs figure with no declared sign is caught');
+  var wordedLesson = { inputs: { a: 3, b: 5 }, results: { gap: { is: 'b - a', as: 'pct0' } }, problem: ['It scores {{gap}} more.'] };
+  assert.ok(signProblems(wordedLesson).some(function (p) { return /followed by a word/.test(p); }), 'a figure followed by "more" with no declared sign is caught');
+  wordedLesson.results.gap.sign = 'positive'; assert.deepStrictEqual(signProblems(wordedLesson), [], 'a declared sign that holds passes');
+  wordedLesson.inputs.a = 7; assert.ok(signProblems(wordedLesson).some(function (p) { return /declared positive but comes to -2/.test(p); }), 'new figures that turn a declared sign round are caught');
+  assert.throws(function () { builder.compute(wordedLesson); }, /declared positive but comes to -2/, 'the builder refuses to build a page whose declared sign no longer holds');
 })();
 
 // ---------------------------------------------------------------------------
@@ -1220,4 +1255,4 @@ if (failures.length) {
   console.error('Lessons: built from content files to the lesson standard (.claude/rules/lesson-standard.md).\n  ' + failures.join('\n  '));
   process.exit(1);
 }
-console.log('lessons: ' + lessons.length + ' lesson page(s) match their content, the standard\'s order, Term-before-use, recomputed maths, shared styles and partials; ' + workingChecked + ' line(s) of working reproduce the result shown; ' + practiceQuestions + ' practice question(s) show and mark the answer worked out again; ' + nudgedChecked + ' check(s) of working with an input moved (' + NUDGE_ONLY_COUNT + ' listed as adding up only at the lesson\'s figures); ' + typedCount + ' typed figure(s) listed; ' + EMPTY_COUNT + ' question(s) excused from naming an assumption; ' + toolsBuilt.length + ' tool(s) in place with their scripts');
+console.log('lessons: ' + lessons.length + ' lesson page(s) match their content, the standard\'s order, Term-before-use, recomputed maths, shared styles and partials; ' + workingChecked + ' line(s) of working reproduce the result shown; ' + practiceQuestions + ' practice question(s) show and mark the answer worked out again; ' + nudgedChecked + ' check(s) of working with an input moved (' + NUDGE_ONLY_COUNT + ' listed as adding up only at the lesson\'s figures); ' + typedCount + ' typed figure(s) listed; ' + signedCount + ' figure(s) whose direction is in words declare their sign; ' + EMPTY_COUNT + ' question(s) excused from naming an assumption; ' + toolsBuilt.length + ' tool(s) in place with their scripts');

@@ -22,7 +22,7 @@ var inputs = {
 var results = {
   legBook: { is: 'whole / leg + whole / leg', as: 'pct1' },
   single: { is: 'half * leg', as: 'dec3' },
-  singleEV: { is: 'stake * (single - whole)', as: 'gbpSigned' },
+  singleEV: { is: 'stake * (single - whole)', as: 'gbpSigned', sign: 'negative' },
   price4: { is: 'leg * leg * leg * leg', as: 'dec2' },
   pays4: { is: 'stake * leg * leg * leg * leg', as: 'gbpAbs' },
   chance4: { is: 'half * half * half * half', as: 'pct2' },
@@ -32,7 +32,7 @@ var results = {
   back4: { is: 'single * single * single * single', as: 'dec3' },
   back6: { is: 'single * single * single * single * single * single', as: 'dec3' },
   back10: { is: 'single * single * single * single * single * single * single * single * single * single', as: 'dec3' },
-  ev4: { is: 'stake * (back4 - whole)', as: 'gbpSigned' },
+  ev4: { is: 'stake * (back4 - whole)', as: 'gbpSigned', sign: 'negative' },
   lose4: { is: 'whole - back4', as: 'pct1' },
   lose1: { is: 'whole - single', as: 'pct1' },
   lose10: { is: 'whole - back10', as: 'pct1' },
@@ -45,7 +45,7 @@ var results = {
   // Your turn: a three-fold
   price3: { is: 'leg * leg * leg', as: 'dec2' },
   chance3: { is: 'half * half * half', as: 'pct1' },
-  ev3: { is: 'stake * (back3 - whole)', as: 'gbpSigned' }
+  ev3: { is: 'stake * (back3 - whole)', as: 'gbpSigned', sign: 'negative' }
 };
 
 module.exports = {
