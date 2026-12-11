@@ -100,7 +100,7 @@ module.exports = {
           'Hedged: {{locked}} for certain',
           'Given up: about <span class="hl">{{cost}}</span>'
         ] },
-        { pln: 'Unhedged, the bet is worth about {{evNow}} on average at today\'s price; hedged, it\'s {{locked}} for certain. The {{cost}} difference is what the certainty costs: commission and the lay price\'s margin. Hedging doesn\'t create value; it converts it.' },
+        { pln: 'Unhedged, the bet is worth about {{evNow}} on average at today\'s price; hedged, it\'s {{locked}} for certain. The {{cost}} difference is what the certainty costs, and here it\'s all commission: the bet is valued at the lay price\'s own chance, so with no commission the two would match. Measured against a fairer chance, the gap between back and lay prices would add to it. Hedging doesn\'t create value; it converts it.' },
         { box: 'trap', tag: 'Trap question', body: [
           'Backing at a long price before the match and laying at a short one later is arbitrage: a sure profit. Right?',
           { details: { summary: 'Show the answer', body: [

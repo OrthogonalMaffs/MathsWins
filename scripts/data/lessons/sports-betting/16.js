@@ -177,7 +177,7 @@ module.exports = {
             'A goal is worth {{goalEarly}} at {{early}}',
             '  and {{goalLate}} at {{late}}'
           ] },
-          { pln: 'The model gives the home win {{home1}}, a fair price of {{fair1}}. At {{inPrice|dec2}}, each £1 loses about {{ev1|gbpAbs}} on the model\'s chance. A goal adds {{goalEarly}} to a side\'s chance at {{early}} minutes and {{goalLate}} at {{late}}.' }
+          { pln: 'The model gives the home win {{home1}}, a fair price of {{fair1}}. At {{inPrice|dec2}}, each £1 loses about {{ev1|gbpAbs}} on the model\'s chance. A home goal adds {{goalEarly}} to the home side\'s chance at {{early}} minutes and {{goalLate}} at {{late}}.' }
         ] },
         { box: 'think', body: [
           '"Two-thirds of the match to come, one goal up: the home side was the stronger side anyway. A bit under four in five. One-twenty-five needs four in five: just short."'
