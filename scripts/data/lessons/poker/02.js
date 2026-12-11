@@ -52,7 +52,7 @@ var results = {
   // The opening problem
   beats:      { is: 'hit > need', as: 'cmp' },
   verdict:    { is: 'hit > need', as: 'callFold' },
-  ev:         { is: 'hit * inMiddle - miss * bet', as: 'gbpSigned' },
+  ev:         { is: 'hit * inMiddle - miss * bet', as: 'gbpSigned', sign: 'negative' },
   // The same sum as fractions over the unseen cards: (evWin - evLose) / unseenTurn
   evWin:      { is: 'flushOuts * inMiddle', as: 'gbp' },
   evLose:     { is: 'missRiver * bet', as: 'gbp' },

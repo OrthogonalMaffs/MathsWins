@@ -42,10 +42,10 @@ var results = {
   stayRarely: { is: '1 - foldsRarely', as: 'pct0' },
   winOften: { is: 'foldsOften * pot', as: 'gbpAbs' },
   loseOften: { is: '(1 - foldsOften) * potB', as: 'gbpAbs' },
-  evOften: { is: ev('foldsOften', 'potB'), as: 'gbpSigned' },
+  evOften: { is: ev('foldsOften', 'potB'), as: 'gbpSigned', sign: 'positive' },
   winRarely: { is: 'foldsRarely * pot', as: 'gbpAbs' },
   loseRarely: { is: '(1 - foldsRarely) * potB', as: 'gbpAbs' },
-  evRarely: { is: ev('foldsRarely', 'potB'), as: 'gbpSigned' },
+  evRarely: { is: ev('foldsRarely', 'potB'), as: 'gbpSigned', sign: 'negative' },
   // Balanced bluffs for a count of value hands
   shareHalf: { is: share('halfB'), as: 'pct1' },
   sharePot: { is: share('potB'), as: 'pct1' },

@@ -63,7 +63,7 @@ var results = {
   softBb: { is: 'soft * tableHands / per', as: 'count' },
   toughPounds: { is: 'tough * tableHands / per * bb', as: 'gbp' },
   softPounds: { is: 'soft * tableHands / per * bb', as: 'gbp' },
-  tableGap: { is: '(soft - tough) * tableHands / per * bb', as: 'gbp' },
+  tableGap: { is: '(soft - tough) * tableHands / per * bb', as: 'gbp', sign: 'positive' },
   // Your turn
   qBestShare: { is: 'whole - qShare', as: 'pct0' },
   qBlend: { is: blend('qShare'), as: 'signed1' },

@@ -39,9 +39,9 @@ var inputs = {
 
 var results = {
   hAtt: { is: 'hScored / leagueHome', as: 'dec3' },
-  hAttUp: { is: 'hAtt - whole', as: 'pct0' },
+  hAttUp: { is: 'hAtt - whole', as: 'pct0', sign: 'positive' },
   aDef: { is: 'aConceded / leagueHome', as: 'dec3' },
-  aDefDown: { is: 'whole - aDef', as: 'pct0' },
+  aDefDown: { is: 'whole - aDef', as: 'pct0', sign: 'positive' },
   aAtt: { is: 'aScored / leagueAway', as: 'dec3' },
   hDef: { is: 'hConceded / leagueAway', as: 'dec3' },
   lh: { is: 'hScored * aConceded / leagueHome', as: 'dec3' },

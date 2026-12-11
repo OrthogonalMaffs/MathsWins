@@ -34,8 +34,8 @@ var results = {
   mdfOver: { is: 'pot / (pot + overB)', as: 'pct1' },
   foldMaxPot: { is: 'potB / (pot + potB)', as: 'pct1' },
   // Exploiting unbalanced bettors
-  evHigh: { is: 'bluffsHigh * (pot + potB) - (1 - bluffsHigh) * potB', as: 'gbpSigned' },
-  evLow: { is: 'bluffsLow * (pot + potB) - (1 - bluffsLow) * potB', as: 'gbpSigned' },
+  evHigh: { is: 'bluffsHigh * (pot + potB) - (1 - bluffsHigh) * potB', as: 'gbpSigned', sign: 'positive' },
+  evLow: { is: 'bluffsLow * (pot + potB) - (1 - bluffsLow) * potB', as: 'gbpSigned', sign: 'negative' },
   valueHigh: { is: '1 - bluffsHigh', as: 'dec3' },
   valueLow: { is: '1 - bluffsLow', as: 'dec3' },
   // Your turn

@@ -47,7 +47,7 @@ var results = {
   aChop: { is: first('A') + ' * ' + pool, as: 'gbpRound' },
   bChop: { is: first('B') + ' * ' + pool, as: 'gbpRound' },
   cChop: { is: first('C') + ' * ' + pool, as: 'gbpRound' },
-  cShort: { is: 'p3 - ' + first('C') + ' * ' + pool, as: 'gbpRound' },
+  cShort: { is: 'p3 - ' + first('C') + ' * ' + pool, as: 'gbpRound', sign: 'positive' },
   // Guarantee third, chop the rest
   floor: { is: 'p3 * players', as: 'gbp' },
   restPool: { is: pool + ' - p3 * players', as: 'gbp' },
@@ -74,7 +74,7 @@ var results = {
   foldSeat: { is: 'seats / left', as: 'pct1' },
   foldVal: { is: 'seat * seats / left', as: 'gbpAbs' },
   flipVal: { is: 'seat / halves', as: 'gbpAbs' },
-  flipLoss: { is: 'seat * seats / left - seat / halves', as: 'gbpAbs' },
+  flipLoss: { is: 'seat * seats / left - seat / halves', as: 'gbpAbs', sign: 'positive' },
   aaVal: { is: 'aaWin + aaTie * seats / left', as: 'pct1' },
   kkVal: { is: 'kkWin + kkTie * seats / left', as: 'pct1' },
   aaCmp: { is: 'aaWin + aaTie * seats / left > seats / left', as: 'cmp' },

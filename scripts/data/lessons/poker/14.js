@@ -63,7 +63,7 @@ var results = {
   aNow: { is: aNow, as: 'gbpRound' },
   bNow: { is: bNow, as: 'gbpRound' },
   cNow: { is: cNow, as: 'gbpRound' },
-  dNow: { is: dNow, as: 'gbpRound' },
+  dNow: { is: dNow, as: 'gbpRound', sign: 'positive' },
   // B against A
   bWin: { is: bWin, as: 'gbpRound' },
   bLose: { is: 'none', as: 'gbpRound' },
@@ -79,7 +79,7 @@ var results = {
   cFactor: { is: factor(cNow, cWin, 'none'), as: 'dec1' },
   cNeed: { is: need(cNow, cWin, 'none'), as: 'pct1' },
   dWin: { is: dWin, as: 'gbpRound' },
-  dGain: { is: '(' + dWin + ') - (' + dNow + ')', as: 'gbpRound' },
+  dGain: { is: '(' + dWin + ') - (' + dNow + ')', as: 'gbpRound', sign: 'positive' },
   dFactor: { is: factor(dNow, dWin, 'none'), as: 'dec1' },
   dNeed: { is: need(dNow, dWin, 'none'), as: 'pct1' },
   // A against B
@@ -100,7 +100,7 @@ var results = {
   cmp: { is: 'eqHand > ' + need(bNow, bWin, 'none'), as: 'cmp' },
   verdict: { is: 'eqHand > ' + need(bNow, bWin, 'none'), as: 'callFold' },
   callValue: { is: 'eqHand * (' + bWin + ') + (1 - eqHand) * none', as: 'gbpRound' },
-  callCost: { is: '(' + bNow + ') - (eqHand * (' + bWin + ') + (1 - eqHand) * none)', as: 'gbpRound' },
+  callCost: { is: '(' + bNow + ') - (eqHand * (' + bWin + ') + (1 - eqHand) * none)', as: 'gbpRound', sign: 'positive' },
   // With one prize, chips are money again
   evenNeed: { is: 'even', as: 'pct1' }
 };
