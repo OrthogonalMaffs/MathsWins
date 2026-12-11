@@ -11,7 +11,8 @@
  * inputs and shows the working. Everything the learner types is shown with
  * textContent, never as HTML. Nothing is stored or sent.
  *
- * Tools: odds (Module 1), book (Module 2), fair (Module 3).
+ * Tools: odds (Module 1), book (Module 2), fair (Module 3), acca (Module 5),
+ * goals (Modules 6 and 7).
  */
 (function () {
   'use strict';
@@ -20,7 +21,8 @@
   var parts = T.parts;
   var el = parts.el, field = parts.field, button = parts.button, mathsBox = parts.mathsBox,
     plain = parts.plain, problem = parts.problem, show = parts.show, fixed = parts.fixed,
-    pounds = parts.pounds, amount = parts.amount, sumLines = parts.sumLines, pct = parts.pct;
+    pounds = parts.pounds, amount = parts.amount, sumLines = parts.sumLines, pct = parts.pct,
+    placesOf = parts.placesOf;
 
   // --- Module 1: reading a price ----------------------------------------------
   function oddsTool(ui) {
@@ -183,7 +185,90 @@
     run();
   }
 
+  // --- Module 5: an accumulator ------------------------------------------------
+  var MOST_ACCA = 100000;
+  function accaTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Type the price of each leg, separated by commas: fractional (11/4, evens) or decimal (1.91). The book is what each leg\'s whole market adds up to (Module 2); type 100 if you think the prices are fair. The average return assumes every leg\'s fair chances are its prices with the overround taken out in proportion (Module 3).'));
+    var legsIn = field(form, 'Prices of the legs', '1.91, 1.91, 1.91, 1.91');
+    var stakeIn = field(form, 'Stake (£)', '10');
+    var bookIn = field(form, 'Book of each leg\'s market (%)', '104.71');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var m = readLegs(legsIn.value), stake = amount(stakeIn.value, 1e6), bookPct = amount(bookIn.value, 1000);
+      if (m.error) return show(out, [problem(m.error)]);
+      if (!(stake > 0)) return show(out, [problem('The stake must be an amount above £0 and no more than £1,000,000, with at most two decimal places, such as 10.')]);
+      if (!(bookPct >= 100 && bookPct <= 200)) return show(out, [problem('The book must be a percentage from 100 to 200, with at most two decimal places, such as 104.71.')]);
+      var decs = m.prices.map(function (p) { return p.decimal; }), n = decs.length;
+      var price = B.accumulator(decs), pays = stake * price, back = B.accumulatorReturn(bookPct / 100, n);
+      if (price > MOST_ACCA) return show(out, [problem('These legs multiply to a price of more than ' + fixed(MOST_ACCA, 0) + ', beyond what this tool works with. Try fewer or shorter legs.')]);
+      var shownPrice = N.decimals(price, 2);
+      var lp = enough(decs, function (v) { return N.decimals(v.reduce(function (t, x) { return t * x; }, 1), 2) === shownPrice; });
+      var pp = enough([price], function (v) { return N.decimals(stake * v[0], 2) === N.decimals(pays, 2); });
+      var lines = sumLines('Price:', decs.map(function (d) { return fixed(d, lp); }).join(' × '), fixed(price, 2))
+        .concat(sumLines('Pays:', pounds(stake) + ' × ' + fixed(price, pp), pounds(pays)))
+        .concat(['', 'Each leg returns, on average,', '  ' + fixed(100 / bookPct * 100, 2) + 'p per £1', 'All ' + n + ' together: ' + fixed(back * 100, 2) + 'p per £1',
+          'Lost on ' + pounds(stake) + ', on average: ' + pounds(stake * (1 - back))]);
+      show(out, [mathsBox(lines), plain('An accumulator of ' + n + (n === 1 ? ' leg' : ' legs') + ' at ' + fixed(price, 2) + ' pays ' + pounds(pays) + ' on ' + pounds(stake) + ' if every leg wins. If each leg\'s market has a book of ' + fixed(bookPct, 2) +
+        '% and its fair chances are in proportion, each £1 staked comes back as ' + fixed(back * 100, 2) + 'p on average: the bookmaker\'s share is taken once for every leg, not once for the bet.')]);
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+    run();
+  }
+  // Legs of an accumulator: one price or more, separated by commas.
+  function readLegs(text) {
+    var t = String(text).trim();
+    if (t.indexOf(',') < 0 && !/\s/.test(t)) { var one = B.price(t); return one.error ? { error: one.error } : { prices: [one] }; }
+    var m = readMarket(text);
+    if (m.error && /at least two/.test(m.error)) return { error: 'Type the price of each leg, separated by commas: for example 1.91, 1.91, 1.91.' };
+    return m;
+  }
+
+  // --- Modules 6 and 7: goals, the score grid and its markets ----------------
+  function goalsTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Type the average number of goals you expect each team to score in this match (Module 6 works these out from a ratings model). The chances assume goals come independently of each other at those average rates: the Poisson model. They are the model\'s chances, not the true ones.'));
+    var homeIn = field(form, 'Home team\'s average goals', '1.5');
+    var awayIn = field(form, 'Away team\'s average goals', '1.1');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    // Up to three places, so Module 6's averages (such as 0.968) can be typed as the lesson shows them.
+    function rate(text) { var t = String(text).trim(), n = Number(t); return /^\d+(\.\d{1,3})?$/.test(t) && n > 0 && n <= 6 ? n : NaN; }
+    // An average is shown to the places it was typed with, two at least.
+    function avg(text, n) { return fixed(n, Math.max(2, placesOf(String(text).trim()))); }
+    function run() {
+      var lh = rate(homeIn.value), la = rate(awayIn.value);
+      if (!(lh > 0) || !(la > 0)) return show(out, [problem('Each average must be a number above 0 and no more than 6, with at most three decimal places, such as 1.5 or 0.968.')]);
+      var g = B.scoreGrid(lh, la), r = B.matchResult(lh, la), lines = [];
+      [['Home', lh, homeIn.value], ['Away', la, awayIn.value]].forEach(function (team) {
+        lines.push(team[0] + ' scores (average ' + avg(team[2], team[1]) + '):');
+        var upTo = 0;
+        for (var k = 0; k <= 4; k++) { var p = B.poisson(k, team[1]); upTo += p; lines.push('  ' + k + ': ' + pct(p)); }
+        lines.push('  5 or more: ' + pct(1 - upTo));
+      });
+      lines.push('', 'Home win: ' + pct(r.home) + ', fair price ' + fixed(1 / r.home, 2), 'Draw: ' + pct(r.draw) + ', fair price ' + fixed(1 / r.draw, 2), 'Away win: ' + pct(r.away) + ', fair price ' + fixed(1 / r.away, 2), '');
+      [0.5, 1.5, 2.5, 3.5, 4.5].forEach(function (line) { var u = B.under(line, lh, la); lines.push('Under ' + line.toFixed(1) + ': ' + pct(u) + '  Over: ' + pct(1 - u)); });
+      var bts = B.bothScore(lh, la);
+      lines.push('Both teams score: ' + pct(bts) + '  No: ' + pct(1 - bts), '', 'Most likely scores:');
+      var scores = [];
+      g.cells.forEach(function (row, h) { row.forEach(function (p, a) { scores.push({ h: h, a: a, p: p }); }); });
+      scores.sort(function (x, y) { return y.p - x.p || x.h - y.h || x.a - y.a; });
+      scores.slice(0, 5).forEach(function (sc) { lines.push('  ' + sc.h + '–' + sc.a + ': ' + pct(sc.p) + ', fair price ' + fixed(1 / sc.p, 2)); });
+      show(out, [mathsBox(lines), plain('With ' + avg(homeIn.value, lh) + ' and ' + avg(awayIn.value, la) + ' goals expected, the model gives the home win ' + pct(r.home) + ', the draw ' + pct(r.draw) + ' and the away win ' + pct(r.away) +
+        '. A fair price is 1 ÷ the chance; compare it with a bookmaker\'s price only as far as you trust the averages you typed.')]);
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+    run();
+  }
+
   T.register('odds', oddsTool);
+  T.register('acca', accaTool);
+  T.register('goals', goalsTool);
   T.register('book', bookTool);
   T.register('fair', fairTool);
 })();

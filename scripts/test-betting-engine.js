@@ -15,7 +15,15 @@
  *      and return the same whichever outcome wins; both kinds of fair
  *      probability add up to 1, the proportional ones keep the ratios of the
  *      implied probabilities and the equal-points ones keep their differences;
- *   5. expected value matches the result of exactly k wins in 100 bets.
+ *   5. expected value matches the result of exactly k wins in 100 bets;
+ *   6. an accumulator's price is the product of its legs, and its return at
+ *      proportional fair chances is (1 ÷ book) per leg, checked on two-way legs;
+ *   7. Poisson chances match k! worked out separately, add up to 1, and have
+ *      mean and variance lambda; the score grid adds up to 1, its scores with
+ *      n goals in all match a Poisson count at the sum of the rates, and under,
+ *      both-teams-to-score and the match result match sums over the grid; and
+ *      a simulation that never uses the Poisson formula (goals as events at
+ *      random times through the match) agrees with the grid.
  *
  *   node scripts/test-betting-engine.js
  */
@@ -163,5 +171,64 @@ check(B.stakesToPay(100, match).stakes.map(function (x) { return x.toFixed(2); }
   }
 });
 
+// 6. Accumulators.
+[[1.91, 1.91], [2.10, 3.40, 3.60], [1.5, 1.5, 1.5, 1.5, 1.5]].forEach(function (legs) {
+  var prod = 1; legs.forEach(function (d) { prod *= d; });
+  check(Math.abs(B.accumulator(legs) - prod) < 1e-9, 'accumulator of ' + legs.join(', '));
+});
+// n legs, each a two-way market priced 1.91 both sides: each side's fair chance is
+// exactly 1/2, so an n-fold wins with chance 1/2^n and pays 1.91^n.
+for (var legsN = 1; legsN <= 12; legsN++) {
+  var direct = Math.pow(0.5, legsN) * Math.pow(1.91, legsN);
+  check(Math.abs(B.accumulatorReturn(B.book([1.91, 1.91]), legsN) - direct) < 1e-12, 'accumulatorReturn for a ' + legsN + '-fold at 1.91');
+}
+
+// 7. Poisson goals.
+function factorial(n) { var f = 1n; for (var i = 2n; i <= BigInt(n); i++) f *= i; return Number(f); }
+[0.3, 1.1, 1.5, 2.7, 4].forEach(function (lam) {
+  var sum = 0, mean = 0, sq = 0;
+  for (var k = 0; k <= 40; k++) {
+    var p = B.poisson(k, lam);
+    if (k <= 15) check(Math.abs(p - Math.exp(-lam) * Math.pow(lam, k) / factorial(k)) < 1e-12, 'poisson(' + k + ', ' + lam + ')');
+    sum += p; mean += k * p; sq += k * k * p;
+  }
+  check(Math.abs(sum - 1) < 1e-12 && Math.abs(mean - lam) < 1e-9 && Math.abs(sq - mean * mean - lam) < 1e-9, 'poisson(·, ' + lam + ') adds up to 1 with mean and variance ' + lam);
+});
+[[1.5, 1.1], [1.8, 0.9], [1.3, 1.3], [0.4, 3.2], [2.5, 2.5]].forEach(function (pair) {
+  var lh = pair[0], la = pair[1], g = B.scoreGrid(lh, la), all = g.rest, byTotal = [], tag = lh + ' v ' + la;
+  g.cells.forEach(function (row, h) { row.forEach(function (p, a) { all += p; byTotal[h + a] = (byTotal[h + a] || 0) + p; }); });
+  check(Math.abs(all - 1) < 1e-12 && g.rest >= 0 && g.rest < 1e-6, 'score grid adds up to 1, ' + tag);
+  for (var n = 0; n <= 10; n++) check(Math.abs(byTotal[n] - B.poisson(n, lh + la)) < 1e-12, 'scores with ' + n + ' goals in all match Poisson(' + (lh + la) + '), ' + tag);
+  [0.5, 1.5, 2.5, 3.5, 4.5].forEach(function (line) {
+    var u = 0; g.cells.forEach(function (row, h) { row.forEach(function (p, a) { if (h + a < line) u += p; }); });
+    check(Math.abs(B.under(line, lh, la) - u) < 1e-12, 'under ' + line + ', ' + tag);
+  });
+  var c = g.cells, colZero = 0, rowZero = 0;
+  for (var i = 0; i <= B.MOST_GOALS; i++) { rowZero += c[0][i]; colZero += c[i][0]; }
+  // The grid stops at MOST_GOALS a side, so a sum over it can miss up to its leftover share (g.rest).
+  check(Math.abs(B.bothScore(lh, la) - (1 - rowZero - colZero + c[0][0])) <= 2 * g.rest + 1e-12, 'both teams to score, ' + tag);
+  var r = B.matchResult(lh, la), home = 0, draw = 0, away = 0;
+  c.forEach(function (row, h) { row.forEach(function (p, a) { if (h > a) home += p; else if (h === a) draw += p; else away += p; }); });
+  check(Math.abs(r.home - home) < 1e-12 && Math.abs(r.draw - draw) < 1e-12 && Math.abs(r.away - away) < 1e-12, 'match result, ' + tag);
+  if (lh === la) check(Math.abs(r.home - r.away) < 1e-12, 'equal rates give equal home and away chances, ' + tag);
+});
+// Simulation: each team's goals arrive as events at random times through the
+// match (gaps drawn from an exponential at the team's rate). No Poisson formula.
+var simSeed = 7;
+function uniform() { simSeed = (simSeed * 16807) % 2147483647; return simSeed / 2147483647; }
+function goalsIn(rate) { var t = -Math.log(uniform()) / rate, n = 0; while (t < 1) { n++; t += -Math.log(uniform()) / rate; } return n; }
+[[1.5, 1.1], [1.8, 0.9]].forEach(function (pair) {
+  var matches = 200000, hw = 0, dr = 0, u25 = 0, both = 0;
+  for (var m = 0; m < matches; m++) {
+    var h = goalsIn(pair[0]), a = goalsIn(pair[1]);
+    if (h > a) hw++; else if (h === a) dr++;
+    if (h + a < 2.5) u25++;
+    if (h > 0 && a > 0) both++;
+  }
+  var r = B.matchResult(pair[0], pair[1]), tol = 0.005;
+  check(Math.abs(hw / matches - r.home) < tol && Math.abs(dr / matches - r.draw) < tol, 'simulated match result agrees, ' + pair.join(' v '));
+  check(Math.abs(u25 / matches - B.under(2.5, pair[0], pair[1])) < tol && Math.abs(both / matches - B.bothScore(pair[0], pair[1])) < tol, 'simulated under 2.5 and both teams to score agree, ' + pair.join(' v '));
+});
+
 if (failures.length) { console.error('Betting engine:\n  ' + failures.slice(0, 30).join('\n  ') + (failures.length > 30 ? '\n  …and ' + (failures.length - 30) + ' more' : '')); process.exit(1); }
-console.log('betting engine: prices read and refused as they should be; conversions, chances and pay-outs match exact arithmetic; simplest fractions match a search of every fraction; books, margins, spread stakes and fair probabilities match exact fractions in 3,000 random markets; expected value matches k wins in 100 bets');
+console.log('betting engine: prices read and refused as they should be; conversions, chances and pay-outs match exact arithmetic; simplest fractions match a search of every fraction; books, margins, spread stakes and fair probabilities match exact fractions in 3,000 random markets; expected value matches k wins in 100 bets; accumulators multiply; Poisson goals, the score grid and its markets match independent sums and a 400,000-match simulation');

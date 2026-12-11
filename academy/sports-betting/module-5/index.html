@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accumulators: Sports Betting Maths Module 5 | MathsWins</title>
+<meta name="description" content="Accumulators: multiplying prices and chances, how the bookmaker's margin compounds leg by leg, and what a boost must be worth to break even.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/sports-betting/module-5/">
+<meta property="og:title" content="Accumulators: Sports Betting Maths Module 5">
+<meta property="og:description" content="Accumulators: multiplying prices and chances, how the bookmaker's margin compounds leg by leg, and what a boost must be worth to break even.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/sports-betting/module-5/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Accumulators","description":"Accumulators: multiplying prices and chances, how the bookmaker's margin compounds leg by leg, and what a boost must be worth to break even.","url":"https://mathswins.co.uk/academy/sports-betting/module-5/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Sports Betting Maths","url":"https://mathswins.co.uk/academy/sports-betting/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/sports-betting/05.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="sports-betting" data-module="5">
+
+<div class="kicker"><a href="/academy/sports-betting/">Sports Betting Maths</a> · Module 5</div>
+<h1>Accumulators</h1>
+<p class="sub">Accumulators: how the prices multiply, how the chances multiply, and why the bookmaker's margin is charged again on every leg.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Four matches, each a two-way market priced <strong>1.91</strong> on both sides. Each side's fair chance is exactly 50%.</p>
+<p>A £10 single on any one of them loses £0.45 on average. A £10 four-fold on all four pays £133.09 if they all win.</p>
+<p>What does the four-fold lose on average? By the end of this module you'll be able to work it out for any number of legs. (The answer is in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>An accumulator multiplies the prices and the chances of its legs, so it multiplies the bookmaker's margin too: each leg takes its share again.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Multiplying the prices</div>
+<div><b>2</b>How the margin compounds</div>
+<div><b>3</b>Boosts</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out an accumulator's price, pay-out and chance of winning from its legs.</li>
+<li>Show how the average return falls with every leg added.</li>
+<li>Work out what an accumulator loses on average from its legs' books.</li>
+<li>Work out how big a boost must be for an accumulator to break even.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Sports Betting Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="sports-betting.basic"></span></div><div class="range"><span data-tier-range="sports-betting.basic"></span></div><a class="buy" href="https://buy.stripe.com/00w9AM1MNeWbf3lbv3cwg0y" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="sports-betting.advanced"></span></div><div class="range"><span data-tier-range="sports-betting.advanced"></span></div><a class="buy" href="https://buy.stripe.com/eVqcMY6339BR6wPdDbcwg0z" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="sports-betting.master"></span></div><div class="range"><span data-tier-range="sports-betting.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQ7sEbnn3dtaN5eHfcwg0A" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/sports-betting/">See everything in Sports Betting Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Accumulators turn small stakes into big pay-outs, which is exactly why they're worth understanding: the maths that makes the pay-out big makes the average loss big too.</div>
+
+<h2><span class="num">1</span>Multiplying the prices</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>An accumulator</dfn> (or acca): one bet on several results, called <strong>legs</strong>, that wins only if every leg wins. A two-leg accumulator is a double, three a treble, four a four-fold.</p></div>
+<p>The winnings of each leg are staked on the next, so the prices multiply.</p>
+<div class="box example"><span class="tag">Worked example: a four-fold</span>
+<div class="mb">Price:
+  1.91 × 1.91 × 1.91 × 1.91 = 13.31
+Pays:
+  £10 × 1.91 × 1.91 × 1.91 × 1.91
+  = <span class="hl">£133.09</span></div>
+<p class="pln">Every leg multiplies what's riding on the next one. Four legs at 1.91 turn £10 into £133.09 if all four win.</p></div>
+<p>The chances multiply too, because every leg has to win. With legs that don't affect each other:</p>
+<div class="mb">All four win:
+  50% × 50% × 50% × 50% = <span class="hl">6.25%</span></div>
+<p class="pln">Four coin-flips all landing your way: one time in sixteen.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Each leg is a fifty-fifty, so a four-fold is a one-in-four shot. Right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: one in sixteen.</strong> The chances multiply, they don't add: 6.25%. Each extra leg halves what's left.</p>
+</details></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">What if the legs are linked?</p>
+<p>Multiplying chances assumes the legs are independent: one result tells you nothing about another. Legs from the same match, such as a team to win and its striker to score, are linked, and their combined chance isn't the product. Bookmakers price those combinations separately. This module only uses legs from different matches.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>An accumulator's price is its legs' prices multiplied.</li>
+<li>Its chance of winning is its legs' chances multiplied, if the legs are independent.</li></ol></div>
+
+<h2><span class="num">2</span>How the margin compounds</h2>
+<p>Each leg here is a market with a book of 104.7%: its two prices add up to more than 100%, as in Module 2. On one leg, chance × price says what £1 comes back as on average (Module 4):</p>
+<div class="mb">One leg:  50% × 1.91 = 0.955</div>
+<p class="pln">A single at 1.91 returns 0.955 of each £1 staked on average: it loses 4.5%.</p>
+<p>An accumulator's chance × price is the legs' chances multiplied times their prices multiplied, which is the same as each leg's chance × price, multiplied together.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Compounding</dfn>: a share being taken again from what's left after the last share was taken. Each leg of an accumulator takes its margin from whatever the legs before it left.</p></div>
+<div class="mb">Back per £1, on average:
+  1 leg:   0.955
+  2 legs:  0.955 × 0.955 = 0.912
+  3 legs:  0.955 × 0.955 × 0.955
+          = 0.871
+  4 legs:
+  0.955 × 0.955 × 0.955 × 0.955
+  = <span class="hl">0.832</span></div>
+<p class="pln">One leg keeps 0.955 of every £1; four legs keep 0.955 four times over, 0.832. The four-fold loses 16.8% of its stake on average, against 4.5% for a single.</p>
+<div class="mb">6 legs:  0.955, six times over
+  = 0.759
+10 legs:  0.955, ten times over
+  = <span class="hl">0.631</span></div>
+<p class="pln">Ten legs at 1.91 keep 0.631 of every £1 on average: a loss of 36.9%, from legs that each lose 4.5%.</p>
+<div class="box rule"><span class="tag">The rule: legs multiply the margin</span>
+<p>If each leg's fair chance is its price with the overround taken out in proportion, an accumulator returns (1 ÷ book) per leg, multiplied once for every leg. Where the favourite–longshot bias holds (Module 3), long-priced legs lose more than that and short-priced legs less, but every leg still takes its share.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Each leg's average return multiplies into the accumulator's.</li>
+<li>At 1.91 a leg: 0.955 per £1 for one leg, 0.832 for four, 0.631 for ten.</li></ol></div>
+
+<h2><span class="num">3</span>Boosts</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A boost</dfn> (on an accumulator): an offer that raises the winnings by a percentage if the bet wins. Boosts are usually on the profit, not the stake; a bookmaker's own terms say which.</p></div>
+<p>A boost changes the price, not the chance. So the question is how big it must be to bring the average return up to £1 per £1. The four-fold would break even at the fair price, 1 ÷ its chance:</p>
+<div class="box example"><span class="tag">Worked example: the boost a four-fold needs</span>
+<div class="mb">Fair price:  1 ÷ 6.25% = 16.00
+Fair profit per £1:  16.00 − 1 = 15.00
+Offered profit per £1:
+  13.31 − 1 = 12.31
+Boost needed:
+  15.00 ÷ 12.31 − 1 = <span class="hl">21.9%</span></div>
+<p class="pln">A boost of 21.9% on the profit would make this four-fold break even, if the legs' fair chances really are 50%. A smaller boost still leaves it losing on average; a bigger one makes it worth more than its stake, on those chances.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>A boost makes an accumulator a good bet. Right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>Not on its own.</strong> It depends on the size of the boost and on the legs. Here a boost below 21.9% leaves the bet losing on average. With more legs, or longer prices where the favourite–longshot bias holds, the boost needed grows.</p>
+</details></div>
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>An accumulator multiplies the legs' prices, their chances and their margins; a boost has to outgrow the compounded margin before it does more than shrink the loss.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A boost raises the price, not the chance.</li>
+<li>To break even, the boosted profit must reach the fair profit: (fair price − 1) ÷ (price − 1) − 1.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Back per £1:
+  0.955 × 0.955 × 0.955 × 0.955
+  = 0.832
+On £10:
+  £10 × (0.832 − 1) = <span class="hl">−£1.68</span></div>
+<p class="pln">The four-fold loses £1.68 on £10 on average, nearly four times the £0.45 a single loses. It wins 6.25% of the time and pays £133.09 when it does; the rest of the time the £10 is gone.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Each leg gives back about ninety-five and a half pence in the pound. Four of them: about eighty-three pence. So a tenner four-fold costs about one pound seventy on average."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> A treble: three legs at 1.91, each with a 50% fair chance. What is its price, and its chance of winning?</p>
+<p><strong>Q2.</strong> What does a £10 treble at 1.91 a leg lose on average?</p>
+<p><strong>Q3.</strong> A ten-leg accumulator at 1.91 a leg: what does each £1 staked come back as, on average?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 6.97; 12.5%.</strong> Price: 1.91 × 1.91 × 1.91 = 6.97. Chance: 50% × 50% × 50% = 12.5%.<br>
+<em>Think: "About two cubed for the price, a bit under seven. One in eight for the chance."</em></p>
+<p><strong>Q2. £1.29.</strong> Back per £1: 0.955 × 0.955 × 0.955 = 0.871. On £10: £10 × (0.871 − 1) = −£1.29.<br>
+<em>Think: "Ninety-five and a half pence, three times over: about eighty-seven. Thirteen per cent of a tenner."</em></p>
+<p><strong>Q3. 0.631 of each £1.</strong> 0.955 for each leg, multiplied ten times over: 0.631.<br>
+<em>Think: "Four legs is eighty-three pence. Eight is that squared, about sixty-nine. Two more: about sixty-three."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> adding the legs' chances. <span class="right">Right:</span> multiply them: four fifty-fifties is 6.25%, not one in four.</li>
+<li><span class="wrong">Wrong:</span> an accumulator costs the same margin as a single. <span class="right">Right:</span> the margin is taken on every leg: 16.8% on a four-fold against 4.5% on a single.</li>
+<li><span class="wrong">Wrong:</span> a big pay-out means good value. <span class="right">Right:</span> the pay-out is big because the chance is small; the average return is 0.832 per £1 here.</li>
+<li><span class="wrong">Wrong:</span> any boost turns an accumulator into a good bet. <span class="right">Right:</span> it must outgrow the compounded margin: 21.9% here, on these chances.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Price = leg prices multiplied
+Chance = leg chances multiplied
+  (independent legs)
+
+Back per pound = each leg's
+  chance × price, multiplied
+In proportion: (1 ÷ book) per leg
+
+Boost to break even:
+  (fair price − 1) ÷ (price − 1) − 1</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Prices multiply, chances multiply, and so do the legs' margins.</li>
+<li>The opening problem: the four-fold returns 0.832 per £1 on average, −£1.68 on £10.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="dec2" data-answer="13.30863361">
+<p class="pq-q"><strong>1.</strong> What is the price of a four-fold with every leg at 1.91?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>13.31</strong></p>
+<p>1.91 × 1.91 × 1.91 × 1.91 = 13.31.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.0625">
+<p class="pq-q"><strong>2.</strong> Four independent legs, each with a 50% chance. What is the chance all four win?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>6.25%</strong></p>
+<p>50% × 50% × 50% × 50% = 6.25%.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec3" data-answer="0.955">
+<p class="pq-q"><strong>3.</strong> A single at 1.91 with a 50% chance: what does £1 come back as, on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.955</strong></p>
+<p>50% × 1.91 = 0.955.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec3" data-answer="0.912025">
+<p class="pq-q"><strong>4.</strong> Two legs like that: what does £1 come back as, on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.912</strong></p>
+<p>0.955 × 0.955 = 0.912.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpSigned" data-answer="-1.6821039937500004">
+<p class="pq-q"><strong>5.</strong> What does a £10 four-fold at 1.91 a leg lose on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>−£1.68</strong></p>
+<p>Back per £1: 0.832. £10 × (0.832 − 1) = −£1.68.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.21865679613807276">
+<p class="pq-q"><strong>6.</strong> What boost on the profit would make the four-fold break even?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>21.9%</strong></p>
+<p>Fair profit 15.00, offered profit 12.31: 15.00 ÷ 12.31 − 1 = 21.9%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;The ten-leg accumulator&quot;,&quot;The single&quot;,&quot;They lose the same share&quot;]" data-answer="The ten-leg accumulator">
+<p class="pq-q"><strong>7.</strong> Which loses a bigger share of its stake on average: a single or a ten-leg accumulator, every leg at 1.91?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The ten-leg accumulator</strong></p>
+<p>A single loses 4.5%; ten legs lose 36.9%.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="acca">
+<h2>Tool: Accumulator calculator</h2>
+<p>Type each leg's price and the book of each leg's market; it gives the accumulator's price and pay-out, and what each £1 comes back as on average.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 6, where you stop borrowing the market's chances and build your own from goals, with the Poisson distribution.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/betting-tools.js"></script>
+</body>
+</html>

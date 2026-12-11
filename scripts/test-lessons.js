@@ -649,11 +649,14 @@ var RELIES_ON = {
   'poker/19': [],
   'poker/20': [],
   'poker/21': ['eqDraw', 'eqNut', 'eqAir', 'calledDraw', 'calledAir', 'checkDraw', 'checkAir', 'betDraw', 'betAir', 'drawGain', 'airLoss', 'needDraw', 'needNut', 'needAir', 'foldsHere', 'foldEach', 'potBluffNeeds', 'eqA9', 'eqKJ', 'eq55', 'eqQT', 'foldScared', 'eqScared', 'foldSensible', 'eqSensible', 'need', 'bullyNeeds', 'qFold', 'qBet', 'qNeed'],
-  // Sports Betting Modules 1–4 teach prices, the book, fair chances and expected value; no question relies on a fold, call, equity or raise figure.
+  // Sports Betting Modules 1–7 teach prices, the book, fair chances, expected value, accumulators and goals; no question relies on a fold, call, equity or raise figure.
   'sports-betting/01': [],
   'sports-betting/02': [],
   'sports-betting/03': [],
-  'sports-betting/04': []
+  'sports-betting/04': [],
+  'sports-betting/05': [],
+  'sports-betting/06': [],
+  'sports-betting/07': []
 };
 function lessonKey(entry) { return entry.course + '/' + (entry.module < 10 ? '0' : '') + entry.module; }
 // Every input and result a value is built from, itself included.
