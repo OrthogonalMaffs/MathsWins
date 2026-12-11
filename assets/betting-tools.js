@@ -394,7 +394,7 @@
       var hit = B.losingRun(bets, 1 - chance, len);
       lines.push('', len + ' or more losses in a row in ' + bets + ' bets: ' + (hit > 0 && hit < 0.0001 ? 'below 0.01%' : pctAt(hit, 2)));
       boxes.push(mathsBox(lines));
-      boxes.push(plain('Kelly needs your true chance. If the chance you typed is higher than the true one, the stake is too big, and at twice Kelly a typical bankroll stops growing. Losing runs happen to every staking plan; the stake decides how much each one costs.'));
+      boxes.push(plain('Kelly needs your true chance. If the chance you typed is higher than the true one, the stake is too big, and at twice Kelly a typical bankroll barely changes. Losing runs happen to every staking plan; the stake decides how much each one costs.'));
       show(out, boxes);
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); run(); });

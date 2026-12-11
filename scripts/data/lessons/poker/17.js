@@ -64,9 +64,9 @@ var results = {
   bluffBalanced: { is: bluffEv('foldsBalanced'), as: 'gbpSigned' },
   bluffVsFolder: { is: bluffEv('foldsTooMuch'), as: 'gbpSigned', sign: 'positive' },
   bluffVsCaller: { is: bluffEv('foldsTooLittle'), as: 'gbpSigned', sign: 'negative' },
-  valueBalanced: { is: '(whole - foldsBalanced) * bet', as: 'gbpAbs' },
-  valueVsCaller: { is: '(whole - foldsTooLittle) * bet', as: 'gbpAbs' },
-  valueVsFolder: { is: '(whole - foldsTooMuch) * bet', as: 'gbpAbs' },
+  valueBalanced: { is: '(whole - foldsBalanced) * bet', as: 'gbpAbs', sign: 'positive' },
+  valueVsCaller: { is: '(whole - foldsTooLittle) * bet', as: 'gbpAbs', sign: 'positive' },
+  valueVsFolder: { is: '(whole - foldsTooMuch) * bet', as: 'gbpAbs', sign: 'positive' },
   valueExtra: { is: '(whole - foldsTooLittle) * bet - (whole - foldsBalanced) * bet', as: 'gbpAbs', sign: 'positive' },
   // Your turn
   qValue: { is: qValue, as: 'count' },

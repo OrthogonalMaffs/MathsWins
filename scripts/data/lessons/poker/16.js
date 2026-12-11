@@ -62,9 +62,9 @@ var results = {
   // The trap
   left: { is: 'deep - (halfF * pot + halfF * pot * (whole + two * halfF) + halfF * pot * (whole + two * halfF) * (whole + two * halfF))', as: 'gbp' },
   // Value by size
-  evSmall: { is: 'callsSmall * smallB', as: 'gbpAbs' },
-  evMid: { is: 'callsMid * midB', as: 'gbpAbs' },
-  evBig: { is: 'callsBig * bigB', as: 'gbpAbs' },
+  evSmall: { is: 'callsSmall * smallB', as: 'gbpAbs', sign: 'positive' },
+  evMid: { is: 'callsMid * midB', as: 'gbpAbs', sign: 'positive' },
+  evBig: { is: 'callsBig * bigB', as: 'gbpAbs', sign: 'positive' },
   bigNeeds: { is: 'callsMid * midB / bigB', as: 'pct0' },
   // Practice: pot 30, stack 45, two streets
   qFinal: { is: 'qPot + qStack + qStack', as: 'gbp' },

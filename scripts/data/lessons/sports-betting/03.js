@@ -52,9 +52,9 @@ var results = {
   lPropOdds: { is: 'long * lBook', as: 'dec2' },
   lEqOdds: { is: 'whole / lEq', as: 'dec2' },
   // What £1 comes back as, on average, under each method
-  retProp: { is: 'whole / lBook', as: 'gbpAbs' },
-  fRetEq: { is: 'fEq * fav', as: 'gbpAbs' },
-  lRetEq: { is: 'lEq * long', as: 'gbpAbs' },
+  retProp: { is: 'whole / lBook', as: 'gbpAbs', sign: 'positive' },
+  fRetEq: { is: 'fEq * fav', as: 'gbpAbs', sign: 'positive' },
+  lRetEq: { is: 'lEq * long', as: 'gbpAbs', sign: 'positive' },
   propTake: { is: 'lImp - lProp', as: 'pp1' },
   eqTake: { is: 'lCut', as: 'pp1' }
 };

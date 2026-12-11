@@ -824,7 +824,7 @@ function typedFigureProblems(lesson, entry, list) {
 }
 
 // A figure whose direction is said in words must declare its sign, and the declaration must hold:
-// a result shown without its sign (gbpAbs), or followed straight away by a word that says which way
+// a result shown without its sign (gbpAbs, named where it is used or as the result's own format), or followed straight away by a word that says which way
 // it goes ("{{gap}} more"), would read wrongly if new figures turned it round.
 var DIRECTION_WORDS = 'more|less|fewer|higher|lower|above|below|better|worse|short|ahead|behind|up|down';
 function signProblems(lesson) {
@@ -832,6 +832,7 @@ function signProblems(lesson) {
   var unsigned = /\{\{\s*(\w+)\s*\|\s*gbpAbs\s*\}\}/g;
   var worded = new RegExp('\\{\\{\\s*(\\w+)\\s*(?:\\|\\s*\\w+\\s*)?\\}\\}\\s+(?:' + DIRECTION_WORDS + ')\\b', 'g');
   while ((m = unsigned.exec(text))) needs[m[1]] = 'is shown without its sign (gbpAbs)';
+  Object.keys(lesson.results || {}).forEach(function (k) { if (lesson.results[k].as === 'gbpAbs') needs[k] = 'is shown without its sign (as: \'gbpAbs\')'; });
   while ((m = worded.exec(text))) if (!needs[m[1]]) needs[m[1]] = 'is followed by a word that says which way it goes';
   Object.keys(needs).forEach(function (k) {
     if (Object.prototype.hasOwnProperty.call(lesson.inputs || {}, k)) return;   // typed in the content file, where its sign is plain
@@ -1219,6 +1220,8 @@ lessons.forEach(function (entry) {
   // A worded direction with no declared sign, and a declared sign the figures turn round.
   var unsignedLesson = { inputs: { a: 3, b: 5 }, results: { gap: { is: 'a - b', as: 'gbpAbs' } }, problem: ['It loses {{gap|gbpAbs}}.'] };
   assert.ok(signProblems(unsignedLesson).some(function (p) { return /"gap" is shown without its sign/.test(p); }), 'a gbpAbs figure with no declared sign is caught');
+  var declaredAbs = { inputs: { a: 3, b: 5 }, results: { gap: { is: 'b - a', as: 'gbpAbs' } }, problem: ['It pays {{gap}}.'] };
+  assert.ok(signProblems(declaredAbs).some(function (p) { return /"gap" is shown without its sign \(as: 'gbpAbs'\)/.test(p); }), 'a result whose own format is gbpAbs, used without naming the format, is caught');
   var wordedLesson = { inputs: { a: 3, b: 5 }, results: { gap: { is: 'b - a', as: 'pct0' } }, problem: ['It scores {{gap}} more.'] };
   assert.ok(signProblems(wordedLesson).some(function (p) { return /followed by a word/.test(p); }), 'a figure followed by "more" with no declared sign is caught');
   wordedLesson.results.gap.sign = 'positive'; assert.deepStrictEqual(signProblems(wordedLesson), [], 'a declared sign that holds passes');

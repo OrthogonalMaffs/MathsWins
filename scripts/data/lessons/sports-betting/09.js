@@ -58,9 +58,9 @@ var results = {
   qLost: { is: 'whole - qWon - qPush', as: 'pct2' },
   qFair: { is: '(whole - qPush) / qWon', as: 'dec2' },
   // Settling £10 at −0.75 and 2.05
-  halfStake: { is: 'stake / two', as: 'gbpAbs' },
-  backBy2: { is: 'stake * price', as: 'gbpAbs' },
-  backBy1: { is: 'stake / two * price + stake / two', as: 'gbpAbs' },
+  halfStake: { is: 'stake / two', as: 'gbpAbs', sign: 'positive' },
+  backBy2: { is: 'stake * price', as: 'gbpAbs', sign: 'positive' },
+  backBy1: { is: 'stake / two * price + stake / two', as: 'gbpAbs', sign: 'positive' },
   // Value on the model's chances, per £1
   ev: { is: 'qWon * price + qPush - whole', as: 'gbpSigned', sign: 'negative' },
   // +0.5: win or draw

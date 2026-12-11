@@ -74,14 +74,14 @@ var results = {
   ev: { is: '(missFlops * pot - hitFlops * bet) / flops', as: 'gbpSigned', sign: 'positive' },
   // Your turn
   q1need: { is: 'q1bet / (q1pot + q1bet)', as: 'pct1' },
-  q3win: { is: 'q3fold * q3pot', as: 'gbpAbs' },
-  q3lose: { is: '(1 - q3fold) * q3bet', as: 'gbpAbs' },
+  q3win: { is: 'q3fold * q3pot', as: 'gbpAbs', sign: 'positive' },
+  q3lose: { is: '(1 - q3fold) * q3bet', as: 'gbpAbs', sign: 'positive' },
   q3ev: { is: 'q3fold * q3pot - (1 - q3fold) * q3bet', as: 'gbpSigned' },
   // Practice set
   p4fold: { is: '20 / (30 + 20)', as: 'pct1' },
   p4quarter: { is: '10 / (40 + 10)', as: 'pct1' },
-  p4win: { is: '0.45 * 50', as: 'gbpAbs' },
-  p4lose: { is: '0.55 * 25', as: 'gbpAbs' },
+  p4win: { is: '0.45 * 50', as: 'gbpAbs', sign: 'positive' },
+  p4lose: { is: '0.55 * 25', as: 'gbpAbs', sign: 'positive' },
   p4ev: { is: '0.45 * 50 - 0.55 * 25', as: 'gbpSigned' },
   p4need: { is: '25 / (50 + 25)', as: 'pct1' },
   hitSet: { is: 'flops - noSet', as: 'count' }

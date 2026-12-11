@@ -24,9 +24,9 @@ var results = {
   aChips: { is: 'A / (A + B + C)', as: 'pct1' },
   bChips: { is: 'B / (A + B + C)', as: 'pct1' },
   cChips: { is: 'C / (A + B + C)', as: 'pct1' },
-  aCev: { is: 'A / (A + B + C) * (p1 + p2 + p3)', as: 'gbpAbs' },
-  bCev: { is: 'B / (A + B + C) * (p1 + p2 + p3)', as: 'gbpAbs' },
-  cCev: { is: 'C / (A + B + C) * (p1 + p2 + p3)', as: 'gbpAbs' },
+  aCev: { is: 'A / (A + B + C) * (p1 + p2 + p3)', as: 'gbpAbs', sign: 'positive' },
+  bCev: { is: 'B / (A + B + C) * (p1 + p2 + p3)', as: 'gbpAbs', sign: 'positive' },
+  cCev: { is: 'C / (A + B + C) * (p1 + p2 + p3)', as: 'gbpAbs', sign: 'positive' },
   // ICM for B
   bFirst: { is: 'B / (A + B + C)', as: 'pct1' },
   aFirst: { is: 'A / (A + B + C)', as: 'pct1' },
@@ -35,13 +35,13 @@ var results = {
   bOfAB: { is: 'B / (A + B)', as: 'pct1' },
   bSecond: { is: 'A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B)', as: 'pct1' },
   bThird: { is: '1 - B / (A + B + C) - (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B))', as: 'pct1' },
-  b1v: { is: 'p1 * B / (A + B + C)', as: 'gbpAbs' },
-  b2v: { is: 'p2 * (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B))', as: 'gbpAbs' },
-  b3v: { is: 'p3 * (1 - B / (A + B + C) - (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B)))', as: 'gbpAbs' },
-  bIcm: { is: 'p1 * B / (A + B + C) + p2 * (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B)) + p3 * (1 - B / (A + B + C) - (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B)))', as: 'gbpAbs' },
+  b1v: { is: 'p1 * B / (A + B + C)', as: 'gbpAbs', sign: 'positive' },
+  b2v: { is: 'p2 * (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B))', as: 'gbpAbs', sign: 'positive' },
+  b3v: { is: 'p3 * (1 - B / (A + B + C) - (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B)))', as: 'gbpAbs', sign: 'positive' },
+  bIcm: { is: 'p1 * B / (A + B + C) + p2 * (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B)) + p3 * (1 - B / (A + B + C) - (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B)))', as: 'gbpAbs', sign: 'positive' },
   // ICM for A and C (table)
-  aIcm: { is: 'p1 * A / (A + B + C) + p2 * (B / (A + B + C) * A / (A + C) + C / (A + B + C) * A / (A + B)) + p3 * (1 - A / (A + B + C) - (B / (A + B + C) * A / (A + C) + C / (A + B + C) * A / (A + B)))', as: 'gbpAbs' },
-  cIcm: { is: 'p1 * C / (A + B + C) + p2 * (A / (A + B + C) * C / (B + C) + B / (A + B + C) * C / (A + C)) + p3 * (1 - C / (A + B + C) - (A / (A + B + C) * C / (B + C) + B / (A + B + C) * C / (A + C)))', as: 'gbpAbs' },
+  aIcm: { is: 'p1 * A / (A + B + C) + p2 * (B / (A + B + C) * A / (A + C) + C / (A + B + C) * A / (A + B)) + p3 * (1 - A / (A + B + C) - (B / (A + B + C) * A / (A + C) + C / (A + B + C) * A / (A + B)))', as: 'gbpAbs', sign: 'positive' },
+  cIcm: { is: 'p1 * C / (A + B + C) + p2 * (A / (A + B + C) * C / (B + C) + B / (A + B + C) * C / (A + C)) + p3 * (1 - C / (A + B + C) - (A / (A + B + C) * C / (B + C) + B / (A + B + C) * C / (A + C)))', as: 'gbpAbs', sign: 'positive' },
   aIcmShare: { is: '(p1 * A / (A + B + C) + p2 * (B / (A + B + C) * A / (A + C) + C / (A + B + C) * A / (A + B)) + p3 * (1 - A / (A + B + C) - (B / (A + B + C) * A / (A + C) + C / (A + B + C) * A / (A + B)))) / (p1 + p2 + p3)', as: 'pct1' },
   // B calls A's all-in and wins: stacks A - B, 2B, C
   wA: { is: 'A - B', as: 'count' },
@@ -49,19 +49,19 @@ var results = {
   wFirst: { is: '(B + B) / (A + B + C)', as: 'pct1' },
   wSecond: { is: '(A - B) / (A + B + C) * (B + B) / (B + B + C) + C / (A + B + C) * (B + B) / (A - B + B + B)', as: 'pct1' },
   wThird: { is: '1 - (B + B) / (A + B + C) - ((A - B) / (A + B + C) * (B + B) / (B + B + C) + C / (A + B + C) * (B + B) / (A - B + B + B))', as: 'pct1' },
-  wIcm: { is: 'p1 * (B + B) / (A + B + C) + p2 * ((A - B) / (A + B + C) * (B + B) / (B + B + C) + C / (A + B + C) * (B + B) / (A - B + B + B)) + p3 * (1 - (B + B) / (A + B + C) - ((A - B) / (A + B + C) * (B + B) / (B + B + C) + C / (A + B + C) * (B + B) / (A - B + B + B)))', as: 'gbpAbs' },
-  lose: { is: 'p3', as: 'gbpAbs' },
-  gainIfWin: { is: 'p1 * (B + B) / (A + B + C) + p2 * ((A - B) / (A + B + C) * (B + B) / (B + B + C) + C / (A + B + C) * (B + B) / (A - B + B + B)) + p3 * (1 - (B + B) / (A + B + C) - ((A - B) / (A + B + C) * (B + B) / (B + B + C) + C / (A + B + C) * (B + B) / (A - B + B + B))) - (p1 * B / (A + B + C) + p2 * (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B)) + p3 * (1 - B / (A + B + C) - (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B))))', as: 'gbpAbs' },
-  lossIfLose: { is: '(p1 * B / (A + B + C) + p2 * (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B)) + p3 * (1 - B / (A + B + C) - (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B)))) - p3', as: 'gbpAbs' },
+  wIcm: { is: 'p1 * (B + B) / (A + B + C) + p2 * ((A - B) / (A + B + C) * (B + B) / (B + B + C) + C / (A + B + C) * (B + B) / (A - B + B + B)) + p3 * (1 - (B + B) / (A + B + C) - ((A - B) / (A + B + C) * (B + B) / (B + B + C) + C / (A + B + C) * (B + B) / (A - B + B + B)))', as: 'gbpAbs', sign: 'positive' },
+  lose: { is: 'p3', as: 'gbpAbs', sign: 'positive' },
+  gainIfWin: { is: 'p1 * (B + B) / (A + B + C) + p2 * ((A - B) / (A + B + C) * (B + B) / (B + B + C) + C / (A + B + C) * (B + B) / (A - B + B + B)) + p3 * (1 - (B + B) / (A + B + C) - ((A - B) / (A + B + C) * (B + B) / (B + B + C) + C / (A + B + C) * (B + B) / (A - B + B + B))) - (p1 * B / (A + B + C) + p2 * (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B)) + p3 * (1 - B / (A + B + C) - (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B))))', as: 'gbpAbs', sign: 'positive' },
+  lossIfLose: { is: '(p1 * B / (A + B + C) + p2 * (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B)) + p3 * (1 - B / (A + B + C) - (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B)))) - p3', as: 'gbpAbs', sign: 'positive' },
   need: { is: '((p1 * B / (A + B + C) + p2 * (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B)) + p3 * (1 - B / (A + B + C) - (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B)))) - p3) / ((p1 * (B + B) / (A + B + C) + p2 * ((A - B) / (A + B + C) * (B + B) / (B + B + C) + C / (A + B + C) * (B + B) / (A - B + B + B)) + p3 * (1 - (B + B) / (A + B + C) - ((A - B) / (A + B + C) * (B + B) / (B + B + C) + C / (A + B + C) * (B + B) / (A - B + B + B)))) - p3)', as: 'pct1' },
   premium: { is: '((p1 * B / (A + B + C) + p2 * (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B)) + p3 * (1 - B / (A + B + C) - (A / (A + B + C) * B / (B + C) + C / (A + B + C) * B / (A + B)))) - p3) / ((p1 * (B + B) / (A + B + C) + p2 * ((A - B) / (A + B + C) * (B + B) / (B + B + C) + C / (A + B + C) * (B + B) / (A - B + B + B)) + p3 * (1 - (B + B) / (A + B + C) - ((A - B) / (A + B + C) * (B + B) / (B + B + C) + C / (A + B + C) * (B + B) / (A - B + B + B)))) - p3) - even', as: 'pp1' },
   // Winner takes all
-  wtaFold: { is: 'wta * B / (A + B + C)', as: 'gbpAbs' },
-  wtaWin: { is: 'wta * (B + B) / (A + B + C)', as: 'gbpAbs' },
+  wtaFold: { is: 'wta * B / (A + B + C)', as: 'gbpAbs', sign: 'positive' },
+  wtaWin: { is: 'wta * (B + B) / (A + B + C)', as: 'gbpAbs', sign: 'positive' },
   wtaNeed: { is: '(wta * B / (A + B + C)) / (wta * (B + B) / (A + B + C))', as: 'pct1' },
   // Practice set
-  p10gap: { is: 'aCev - aIcm', as: 'gbpAbs' },
-  p10hu: { is: '0.3 * 600 + 0.7 * 400', as: 'gbpAbs' }
+  p10gap: { is: 'aCev - aIcm', as: 'gbpAbs', sign: 'positive' },
+  p10hu: { is: '0.3 * 600 + 0.7 * 400', as: 'gbpAbs', sign: 'positive' }
 };
 
 module.exports = {

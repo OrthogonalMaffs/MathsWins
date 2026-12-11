@@ -24,7 +24,7 @@ var results = {
   single: { is: 'half * leg', as: 'dec3' },
   singleEV: { is: 'stake * (single - whole)', as: 'gbpSigned', sign: 'negative' },
   price4: { is: 'leg * leg * leg * leg', as: 'dec2' },
-  pays4: { is: 'stake * leg * leg * leg * leg', as: 'gbpAbs' },
+  pays4: { is: 'stake * leg * leg * leg * leg', as: 'gbpAbs', sign: 'positive' },
   chance4: { is: 'half * half * half * half', as: 'pct2' },
   oneIn4: { is: 'chance4', as: 'oneIn' },
   back2: { is: 'single * single', as: 'dec3' },

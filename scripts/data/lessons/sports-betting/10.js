@@ -75,7 +75,7 @@ module.exports = {
     'How much should you stake to make the bankroll grow fastest? And over {{bets}} bets like it, how likely is a run of {{run}} losses in a row?',
     '(The answers are in section 4.)'
   ],
-  one: 'The Kelly stake, the edge divided by the odds, makes a bankroll grow fastest if your chance is right; staking more grows it slower, and twice Kelly grows it not at all.',
+  one: 'The Kelly stake, the edge divided by the odds, makes a bankroll grow fastest if your chance is right; staking more grows it slower, and twice Kelly barely changes it.',
   outcomes: [
     'Work out the Kelly stake from a chance and a price.',
     'Explain why staking more than Kelly grows a bankroll more slowly.',
@@ -124,7 +124,7 @@ module.exports = {
         { box: 'trap', tag: 'Trap question', body: [
           'If the bet has an edge, staking more always makes more money. Right?',
           { details: { summary: 'Show the answer', body: [
-            '<strong>No.</strong> Above Kelly, the losses do more damage than the wins repair: at twice Kelly a typical bankroll doesn\'t grow at all, here × {{gTwice}} after 100 bets, and beyond that it shrinks.'
+            '<strong>No.</strong> Above Kelly, the losses do more damage than the wins repair: at twice Kelly a typical bankroll barely changes, here × {{gTwice}} after 100 bets, and beyond that it shrinks.'
           ] } }
         ] },
         { term: '<dfn>Overestimating</dfn>: Kelly assumes your chance is right. If it\'s too high, the stake is too big.' },
@@ -148,7 +148,7 @@ module.exports = {
           ]
         } },
         { recap: [
-          'Kelly grows the bankroll fastest; twice Kelly doesn\'t grow it.',
+          'Kelly grows the bankroll fastest; twice Kelly barely changes it.',
           'An overestimated chance makes a Kelly stake too big; a fraction of Kelly protects against that.'
         ] }
       ]
@@ -225,7 +225,7 @@ module.exports = {
         { mistakes: {
           tag: 'Common mistakes: four to avoid',
           items: [
-            { wrong: 'staking more because the bet has an edge.', right: 'above Kelly growth falls, and twice Kelly doesn\'t grow at all.' },
+            { wrong: 'staking more because the bet has an edge.', right: 'above Kelly growth falls, and twice Kelly barely changes the bankroll.' },
             { wrong: 'taking your chance as certain.', right: 'a chance a little too high makes Kelly over-stake; a fraction of Kelly protects against it.' },
             { wrong: 'treating a long losing run as proof the edge has gone.', right: 'here a run of {{run}} turns up in about {{runChance}} of seasons with the edge intact.' },
             { wrong: 'staking a fixed amount from a shrinking bankroll.', right: 'Kelly stakes a share, so stakes fall as the bankroll does.' }
