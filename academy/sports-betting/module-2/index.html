@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The overround: Sports Betting Maths Module 2 | MathsWins</title>
+<meta name="description" content="The book, the overround and the bookmaker's margin: why a market adds up to more than 100%, what a bookmaker keeps, and comparing bookmakers.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/sports-betting/module-2/">
+<meta property="og:title" content="The overround: Sports Betting Maths Module 2">
+<meta property="og:description" content="The book, the overround and the bookmaker's margin: why a market adds up to more than 100%, what a bookmaker keeps, and comparing bookmakers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/sports-betting/module-2/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"The overround","description":"The book, the overround and the bookmaker's margin: why a market adds up to more than 100%, what a bookmaker keeps, and comparing bookmakers.","url":"https://mathswins.co.uk/academy/sports-betting/module-2/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Sports Betting Maths","url":"https://mathswins.co.uk/academy/sports-betting/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/sports-betting/02.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="sports-betting" data-module="2">
+
+<div class="kicker"><a href="/academy/sports-betting/">Sports Betting Maths</a> · Module 2</div>
+<h1>The overround</h1>
+<p class="sub">The overround and the bookmaker's margin: why the prices on one event add up to more than 100%, and what share of the money staked that keeps.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>One football match, three results: home win <strong>2.10</strong>, draw <strong>3.40</strong>, away win <strong>3.60</strong>.</p>
+<p>Suppose you back all three, with stakes chosen so that you're paid £100 whichever result happens. How much do you have to stake in all? And what share of it does the bookmaker keep?</p>
+<p>You can't lose the match, but you can still lose money. By the end of this module you'll know exactly how much, and why. (The answer is in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>The prices on every result of one event add up to more than 100%; that extra is the overround, and it's how a bookmaker is paid whichever result happens.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The book</div>
+<div><b>2</b>What the bookmaker keeps</div>
+<div><b>3</b>Comparing bookmakers</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Add up a market's implied probabilities to find its book and its overround.</li>
+<li>Work out the stakes that pay the same whichever result happens.</li>
+<li>Tell the overround from the margin, and work out the margin from the book.</li>
+<li>Compare the same market at different bookmakers.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Sports Betting Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="sports-betting.basic"></span></div><div class="range"><span data-tier-range="sports-betting.basic"></span></div><a class="buy" href="https://buy.stripe.com/00w9AM1MNeWbf3lbv3cwg0y" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="sports-betting.advanced"></span></div><div class="range"><span data-tier-range="sports-betting.advanced"></span></div><a class="buy" href="https://buy.stripe.com/eVqcMY6339BR6wPdDbcwg0z" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="sports-betting.master"></span></div><div class="range"><span data-tier-range="sports-betting.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQ7sEbnn3dtaN5eHfcwg0A" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/sports-betting/">See everything in Sports Betting Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Every price you'll ever see has this extra built in. Until you can measure it, you can't tell a price that charges you a little from one that charges you a lot.</div>
+
+<h2><span class="num">1</span>The book</h2>
+<p>In Module 1, the three prices on this match added up to more than 100%. This module starts there.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A market</dfn>: all the results of one event a bookmaker offers prices on, such as home win, draw and away win. Exactly one of them happens.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The book</dfn> (or book percentage): the implied probabilities of every result in a market, added up.</p></div>
+<div class="mb">Home:  1 ÷ 2.10 = 47.6%
+Draw:  1 ÷ 3.40 = 29.4%
+Away:  1 ÷ 3.60 = 27.8%
+Book:  47.6% + 29.4% + 27.8%
+     = <span class="hl">104.8%</span></div>
+<p class="pln">One of the three results must happen, so their true chances add up to exactly 100%. The prices add up to 104.8%.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The overround</dfn>: how far the book goes over 100%.</p></div>
+<div class="mb">Overround = book − 100%
+  104.8% − 100% = <span class="hl">4.8%</span></div>
+<p class="pln">Taken together, the prices pay less than the true chances would justify: added up, the shortfall is 4.8%. How it's shared out between the results is the question Module 3 takes up.</p>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>Toss a coin with a friend at evens: each side pays double. The two implied probabilities are 50% and 50%, a book of exactly 100%, so neither of you has the edge. A bookmaker offering the same coin wouldn't pay evens on both sides. Where the comparison stops: a coin's chances are known exactly; a football match's aren't.</p></div>
+<div class="box example"><span class="tag">Worked example: a two-way market</span>
+<p>A market with two results, each priced 1.91.</p>
+<div class="mb">Book:  1 ÷ 1.91 + 1 ÷ 1.91
+     = 104.7%
+Overround: <span class="hl">4.7%</span></div>
+<p class="pln">At evens the book would be 100%. Shaving each side from 2.00 to 1.91 adds 4.7%.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The book is the implied probabilities of every result added up.</li>
+<li>A fair book is exactly 100%. The overround is how far over 100% it is.</li></ol></div>
+
+<h2><span class="num">2</span>What the bookmaker keeps</h2>
+<p>To see what the overround costs, back every result so that you're paid the same whichever happens. To be paid £100 on a result, you stake £100 divided by its price.</p>
+<div class="box example"><span class="tag">Worked example: paid £100 whatever happens</span>
+<div class="mb">Home:  £100 ÷ 2.10 = £47.62
+Draw:  £100 ÷ 3.40 = £29.41
+Away:  £100 ÷ 3.60 = £27.78
+Staked:  £100 × 104.81%
+       = £104.81
+
+Kept:  £104.81 − £100 = <span class="hl">£4.81</span></div>
+<p class="pln">Each stake is £100 times that result's implied probability, so together they come to £100 times the book. Whichever result happens, one of the three bets wins and pays £100. You staked £104.81, so the bookmaker keeps £4.81.</p></div>
+<p>The £4.81 can be measured two ways. Against the £100 paid out it's the overround, 4.8%. Against the £104.81 staked, which is what you actually hand over, it's smaller:</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The margin</dfn>: the share of all the money staked that the bookmaker keeps, when the stakes are spread so that it pays out the same whichever result happens.</p></div>
+<div class="mb">Margin:  £4.81 ÷ £104.81 = <span class="hl">4.6%</span>
+
+Straight from the book:
+  margin = overround ÷ book
+  4.81% ÷ 104.81% = 4.6%</div>
+<p class="pln">The overround is measured against what's paid out; the margin against what's staked. You stake more than is paid out, so the margin is always the smaller of the two.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>The book is 104.8%, so the bookmaker keeps 4.8% of every £1 staked. Right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: 4.6%.</strong> The 4.8% is measured against the £100 paid out. Of the £104.81 staked, the bookmaker keeps £4.81, which is 4.6%. Mixing up the two is an easy slip, and it overstates what the bookmaker keeps.</p>
+</details></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Does a bookmaker really keep 4.6% of everything?</p>
+<p>Only on a market where the money comes in the way it did above: in proportion to the implied probabilities, so it pays out the same whichever result happens. That's called a balanced book.</p>
+<p>Real money doesn't arrive that neatly. If more is staked on the home win than the balance needs, the bookmaker does better than 4.6% if the away team wins and worse, possibly a loss, if the home team wins. The margin is what the prices are built to keep on a balanced book, not what any one match pays the bookmaker.</p></div>
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Overround: the extra measured against the pay-out. Margin: the same extra measured against the stakes. Margin = overround ÷ book.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>To be paid the same whatever happens, stake the pay-out divided by each price.</li>
+<li>The margin is what the bookmaker keeps of the stakes: £4.81 of £104.81, or 4.6%.</li>
+<li>Margin = overround ÷ book, so it's always smaller than the overround.</li></ol></div>
+
+<h2><span class="num">3</span>Comparing bookmakers</h2>
+<p>The same match is priced by many bookmakers, and they don't all charge the same. The book tells you which charges least.</p>
+<div class="mb">A:  2.10, 3.40, 3.60:  104.8%
+B:  2.05, 3.30, 3.50:  107.7%
+C:  2.00, 3.20, 3.80:  107.6%</div>
+<p class="pln">Each book is worked out as in section 1. Bookmaker A's is the lowest: its prices, taken together, keep the least.</p>
+<p>You don't have to take all three prices from one bookmaker. The best price on each result can come from a different one: here the home win and draw from A, the away win from C.</p>
+<div class="mb">Best prices: 2.10, 3.40, 3.80
+1 ÷ 2.10 + 1 ÷ 3.40 + 1 ÷ 3.80
+  = <span class="hl">103.3%</span></div>
+<p class="pln">Taking the best price on each result gives a book of 103.3%, lower than any one bookmaker's. That's the arithmetic behind comparing prices: a bigger price on the same result always means less of the overround on that bet.</p>
+<div class="box rule"><span class="tag">The rule: the overround is a cost, not a chance</span>
+<p>A lower book doesn't make any result more likely. It only means that, at those prices, less is taken from whatever you stake. Whether a bet is worth making at all is the subject of Module 4.</p></div>
+<p>Where the margin goes. Out of what it keeps, a UK bookmaker pays General Betting Duty, a tax on its profits from bets. From 1 April 2027 the rate on remote betting (online and by phone) rises from 15% to 25%, except for remote bets on UK horse racing; pool bets and spread bets are taxed separately and don't change. (Source: GOV.UK, <em>Gambling duty changes</em>, published 26 November 2025.) This course doesn't predict how prices will respond; the duty is a cost the bookmaker pays, not a number in any price.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The book compares bookmakers: the lower it is, the less is taken.</li>
+<li>The best price on each result, from wherever it is, gives the lowest book of all.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<p>To be paid £100 whichever result happens, stake £100 divided by each price.</p>
+<div class="mb">Staked:  £100 × 104.81%
+       = £104.81
+Kept:  £104.81 − £100 = £4.81
+Margin:  £4.81 ÷ £104.81 = <span class="hl">4.6%</span></div>
+<p class="pln">You stake £104.81 and get £100 back whatever happens. The bookmaker keeps £4.81: 4.6% of what you staked, the margin. Against the pay-out it's 4.8%, the overround.</p></div>
+<p>The same margin shows up on single bets. If every price in a market were the true chance with the overround shared out in proportion, each £1 staked on any result would come back, on average over many bets, as 1 ÷ 104.8% = £0.95. Whether the overround really is shared out in proportion is the question Module 3 asks.</p>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Add the three chances: a shade over a hundred and four. So the overround's about four point eight, and the margin's a bit less, about four and a half."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> A two-way market is priced 1.80 and 2.00. What are its book, overround and margin?</p>
+<p><strong>Q2.</strong> Both sides of a market are priced 1.91. What share of the stakes does the bookmaker keep on a balanced book?</p>
+<p><strong>Q3.</strong> Bookmaker C prices the match 2.00, 3.20, 3.80. Is its book higher or lower than bookmaker A's 104.8%?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. Book 105.6%, overround 5.6%, margin 5.3%.</strong> Book: 1 ÷ 1.80 + 1 ÷ 2.00 = 105.6%. Overround: 105.6% − 100% = 5.6%. Margin: 5.56% ÷ 105.56% = 5.3%.<br>
+<em>Think: "Two pays fifty per cent, one-eighty pays about fifty-six. A hundred and five and a half, so the margin's a bit over five."</em></p>
+<p><strong>Q2. 4.5%.</strong> Book: 1 ÷ 1.91 + 1 ÷ 1.91 = 104.7%. Margin: 4.71% ÷ 104.71% = 4.5%.<br>
+<em>Think: "Each side is a bit over fifty-two. Book a hundred and four point seven, margin a touch under that four point seven."</em></p>
+<p><strong>Q3. Higher: 107.6%.</strong> 1 ÷ 2.00 + 1 ÷ 3.20 + 1 ÷ 3.80 = 107.6%, which is more than 104.8%.<br>
+<em>Think: "Its away price is better, but the home win and draw are both shorter. Add them up rather than guess."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> the overround is what the bookmaker keeps of every £1 staked. <span class="right">Right:</span> that's the margin, overround ÷ book: 4.6% here, not 4.8%.</li>
+<li><span class="wrong">Wrong:</span> backing every result guarantees a profit, or at least breaking even. <span class="right">Right:</span> at one bookmaker it guarantees a loss of the margin: £4.81 on £104.81 here.</li>
+<li><span class="wrong">Wrong:</span> comparing bookmakers by one price. <span class="right">Right:</span> compare the whole book; one better price can sit beside two worse ones.</li>
+<li><span class="wrong">Wrong:</span> a lower book makes a result more likely. <span class="right">Right:</span> it only takes less from your stake. The chance of the result is the same.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Book = sum of 1 ÷ decimal price
+       over every result
+Overround = book − 100%
+Margin = overround ÷ book
+
+Paid P whatever happens:
+  stake on each = P ÷ its price
+  total staked = P × book
+
+Lower book: less taken.</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The book adds up the implied probabilities; the overround is its excess over 100%.</li>
+<li>The margin is the share of the stakes kept on a balanced book: overround ÷ book.</li>
+<li>The opening problem: stake £104.81 to be paid £100; the bookmaker keeps £4.81, 4.6%.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="pct1" data-answer="1.0480859010270773">
+<p class="pq-q"><strong>1.</strong> Home 2.10, draw 3.40, away 3.60. What is the book?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>104.8%</strong></p>
+<p>47.6% + 29.4% + 27.8% = 104.8%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.04808590102707733">
+<p class="pq-q"><strong>2.</strong> For the same match, what is the overround?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>4.8%</strong></p>
+<p>104.8% − 100% = 4.8%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.04587973273942084">
+<p class="pq-q"><strong>3.</strong> For the same match, what is the margin?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>4.6%</strong></p>
+<p>4.81% ÷ 104.81% = 4.6%, the same as £4.81 ÷ £104.81.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="29.411764705882355">
+<p class="pq-q"><strong>4.</strong> How much must you stake on the draw at 3.40 to be paid £100 if it wins?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£29.41</strong></p>
+<p>£100 ÷ 3.40 = £29.41.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="1.0471204188481675">
+<p class="pq-q"><strong>5.</strong> Both sides of a market are priced 1.91. What is the book?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>104.7%</strong></p>
+<p>1 ÷ 1.91 + 1 ÷ 1.91 = 104.7%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;A&quot;,&quot;B&quot;,&quot;C&quot;]" data-answer="A">
+<p class="pq-q"><strong>6.</strong> Which bookmaker has the lowest book: A (2.10, 3.40, 3.60), B (2.05, 3.30, 3.50) or C (2.00, 3.20, 3.80)?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>A</strong></p>
+<p>A: 104.8%; B: 107.7%; C: 107.6%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="1.0334660179861417">
+<p class="pq-q"><strong>7.</strong> Taking the best price on each result from A and C (2.10, 3.40, 3.80), what is the book?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>103.3%</strong></p>
+<p>1 ÷ 2.10 + 1 ÷ 3.40 + 1 ÷ 3.80 = 103.3%.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="book">
+<h2>Tool: Book and margin calculator</h2>
+<p>Type the price of every result in one market, fractional or decimal; it gives the book, the overround, the margin, and the stakes that pay the same whichever result happens.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 3, which takes the margin out of a set of prices to estimate the chances they really stand for, and asks whether the margin is spread evenly.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/betting-tools.js"></script>
+</body>
+</html>

@@ -202,7 +202,7 @@ module.exports = {
           'Total:  {{hImp}} + {{dImp}} + {{aImp}}',
           '      = <span class="hl">{{book}}</span>'
         ] },
-        { pln: 'One of the three must happen, so the true chances add up to exactly 100%. These add up to {{book}}: each price pays a little less than the true chances would justify. That extra {{over}} is how a bookmaker is paid, and it\'s the subject of Module 2.' },
+        { pln: 'One of the three must happen, so the true chances add up to exactly 100%. These add up to {{book}}: taken together, the prices pay less than the true chances would justify. That extra {{over}} is how a bookmaker is paid, and it\'s the subject of Module 2.' },
         { recap: [
           'Implied probability = 1 ÷ decimal odds, or b ÷ (a + b) for fractional a/b.',
           '{{fiveNum}}/{{fiveDen}} is one in six, not one in five.',

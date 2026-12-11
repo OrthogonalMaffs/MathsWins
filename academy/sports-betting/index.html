@@ -162,9 +162,9 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <h2 class="fs-band">Basic<span data-price="sports-betting.basic"></span><span data-tier-range="sports-betting.basic"></span></h2>
 <div class="fs-lessons">
 <a class="mc" data-module="1" href="/academy/sports-betting/module-1/"><span class="mc-n" aria-hidden="true">1</span><span class="mc-free">Free: start here</span><span class="mn">Reading the odds</span><span class="md">Fractional and decimal odds, returns and profit, and the probability inside every price.</span><span class="mq">Module 1</span></a>
-<div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Implied probability</span><span class="md">Convert odds to probability. The most important skill in betting.</span><span class="mq">Tutorial + 15</span></div>
-<div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">The overround</span><span class="md">How bookmakers build in their profit margin on every market.</span><span class="mq">Tutorial + calc</span></div>
-<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Value betting</span><span class="md">The ONLY way to win long-term. Identifying +EV opportunities.</span><span class="mq">Tutorial + 15</span></div>
+<a class="mc locked" data-module="2" href="/academy/sports-betting/module-2/"><span class="mc-n" aria-hidden="true">2</span><span class="mn">The overround</span><span class="md">The book, the overround and the bookmaker's margin, and comparing bookmakers.</span><span class="mq">Module 2<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
+<a class="mc locked" data-module="3" href="/academy/sports-betting/module-3/"><span class="mc-n" aria-hidden="true">3</span><span class="mn">Fair chances</span><span class="md">Taking the margin out of a set of prices, and the favourite–longshot bias.</span><span class="mq">Module 3<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
+<a class="mc locked" data-module="4" href="/academy/sports-betting/module-4/"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Expected value</span><span class="md">What a bet is worth on average, the break-even chance, and value.</span><span class="mq">Module 4<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
 <div class="mc locked" data-module="5" onclick="loadMod(4)"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Why accumulators are terrible</span><span class="md">The maths of compounding house edges. Multi-bet destruction.</span><span class="mq">Tutorial + sim</span></div>
 </div>
 
@@ -233,7 +233,7 @@ function backToLanding(){document.getElementById('scenarioArea').style.display='
 
 // Keyed by module number, so a module that moves to its own lesson page
 // (academy/sports-betting/module-N/) is removed without renumbering the rest.
-var MOD_FUNCS={2:modImplied,3:modOverround,4:modValue,5:modAccas,6:modBankroll,7:modModel,8:modEfficiency,9:modAsianHC,10:modHTFT,11:modPoisson,12:modMistakes,13:modDiscipline,14:modFreeBets,15:modExchange,16:modInPlay};
+var MOD_FUNCS={5:modAccas,6:modBankroll,7:modModel,8:modEfficiency,9:modAsianHC,10:modHTFT,11:modPoisson,12:modMistakes,13:modDiscipline,14:modFreeBets,15:modExchange,16:modInPlay};
 
 function loadMod(i){if(window.mwAuth&&!mwAuth.canOpen('sports-betting',i+1))return;show('lesson');document.getElementById('scenarioArea').style.display='none';document.getElementById('resultArea').style.display='none';const c=document.getElementById('content');MOD_FUNCS[i+1](c)}
 
@@ -361,133 +361,6 @@ function renderTool(container,toolConfig,calcFn){
   };
   setTimeout(function(){if(window.runTool)window.runTool()},150);
 }
-
-function modImplied(c){c.innerHTML=`
-<div class="tut">
-<h3>Module 2: Implied probability</h3>
-<p>Implied probability is the probability a bookmaker's odds suggest for an outcome. It's the single most important number in betting.</p>
-
-<div class="pt">Every bet you place is a statement: "I believe this outcome is MORE likely than the bookmaker's implied probability." If you can't articulate why you believe that, you shouldn't place the bet.</div>
-
-<div class="mb"><strong>Converting decimal odds to implied probability:</strong>
-
-Implied probability = 1 ÷ decimal odds × 100%
-
-Odds 1.50 → 1/1.50 = <span class="pos">66.7%</span> (heavy favourite)
-Odds 2.00 → 1/2.00 = <span class="pos">50.0%</span> (coin flip price)
-Odds 3.00 → 1/3.00 = <span class="pos">33.3%</span>
-Odds 5.00 → 1/5.00 = <span class="pos">20.0%</span>
-Odds 10.00 → 1/10.00 = <span class="pos">10.0%</span>
-Odds 101.00 → 1/101.00 = <span class="pos">0.99%</span> (longshot)</div>
-
-<div class="pln">Memorise this: decimal odds of 2.00 = 50%. Everything above 2.00 is less than 50% likely. Everything below 2.00 is more than 50% likely. This is your mental anchor.</div>
-
-<h3>Why this matters</h3>
-<div class="mb"><strong>Arsenal vs Crystal Palace:</strong>
-Arsenal to win: 1.50 (implied 66.7%)
-Draw: 4.00 (implied 25%)
-Crystal Palace to win: 7.00 (implied 14.3%)
-
-Sum of implied probabilities: 66.7 + 25 + 14.3 = <span class="neg">106%</span>
-
-That extra 6% above 100%? That's the bookmaker's margin (the overround). The "true" probabilities sum to 100%, but the bookmaker inflates them to guarantee profit.</div>
-
-<div class="pt">If the implied probabilities of all outcomes sum to MORE than 100%, the bookmaker has an edge. The bigger the overround, the worse the value for the bettor. Typical overround: 5-8% for football, 15-20% for horse racing.</div>
-</div>`}
-
-function modOverround(c){c.innerHTML=`
-<div class="tut">
-<h3>Module 3: The overround (bookmaker's margin)</h3>
-<p>The overround is how bookmakers guarantee profit regardless of the outcome. It's built into every market. Understanding it is the difference between a mug punter and an informed bettor.</p>
-
-<div class="mb"><strong>How the overround works:</strong>
-
-A fair coin flip: heads 50%, tails 50%. Fair odds: 2.00 each side.
-A bookmaker's coin flip: heads 1.91, tails 1.91.
-
-Implied: 1/1.91 = 52.4% each side. Total: 104.8%.
-Overround: <span class="neg">4.8%</span>.
-
-No matter which side wins, the bookmaker collects 4.8% more than they pay out. On average. Over thousands of bets. Guaranteed.</div>
-
-<div class="pln">In plain English: the overround is the bookmaker's tax on every bet. A 5% overround means for every £100 wagered across all outcomes, the bookmaker keeps £5 regardless of what happens. It's mathematically inescapable — unless you can find genuine value.</div>
-
-<h3>Calculating true probability from overround</h3>
-<div class="mb"><strong>Remove the overround to find "true" odds:</strong>
-
-Arsenal 1.50 (66.7%), Draw 4.00 (25%), Palace 7.00 (14.3%)
-Overround: 106%
-
-True probability = Implied / Overround total
-Arsenal: 66.7% / 106% = <span class="pos">62.9%</span>
-Draw: 25% / 106% = <span class="pos">23.6%</span>
-Palace: 14.3% / 106% = <span class="pos">13.5%</span>
-Total: 100% ✓
-
-These are closer to the "true" probabilities the bookmaker's model produces.</div>
-
-<div class="pt">Exchanges like Betfair have much lower overrounds (1-3%) because you're betting against other people, not a bookmaker. The exchange takes a small commission instead. If you're serious about value, use exchanges.</div>
-</div>
-
-<div class="calc">
-<h3>Overround calculator</h3>
-<p style="font-size:.72rem;color:var(--muted)">Enter decimal odds for each outcome. The calculator shows the overround.</p>
-<div class="calc-row"><label>Outcome 1:</label><input id="or1" value="1.50" oninput="calcOR()"></div>
-<div class="calc-row"><label>Outcome 2:</label><input id="or2" value="4.00" oninput="calcOR()"></div>
-<div class="calc-row"><label>Outcome 3:</label><input id="or3" value="7.00" oninput="calcOR()"></div>
-<div class="calc-result" id="orResult"></div>
-</div>`;
-
-  window.calcOR=function(){
-    const o1=parseFloat(document.getElementById('or1').value)||0;
-    const o2=parseFloat(document.getElementById('or2').value)||0;
-    const o3=parseFloat(document.getElementById('or3').value)||0;
-    let sum=0;if(o1>0)sum+=1/o1;if(o2>0)sum+=1/o2;if(o3>0)sum+=1/o3;
-    const or_pct=(sum*100).toFixed(1);
-    const margin=((sum-1)*100).toFixed(1);
-    document.getElementById('orResult').innerHTML=
-      'Sum of implied probabilities: <span style="color:'+(sum>1?'var(--red-bright)':'var(--green-bright)')+'">'+or_pct+'%</span><br>'+
-      'Overround (bookmaker margin): <span style="color:var(--red-bright)">'+margin+'%</span><br>'+
-      (sum>1?'<span style="color:var(--muted)">The bookmaker profits '+margin+'% on this market regardless of outcome.</span>':'<span style="color:var(--green-bright)">Below 100% — value exists (rare, usually an error or arb).</span>');
-  };
-  setTimeout(()=>window.calcOR(),100);
-}
-
-function modValue(c){c.innerHTML=`
-<div class="tut">
-<h3>Module 4: Value betting — the only way to win</h3>
-<p>A "value bet" is a bet where the true probability of the outcome is HIGHER than the implied probability from the odds. It's the ONLY type of bet that wins long-term.</p>
-
-<div class="pt">Value = Your estimated probability > Bookmaker's implied probability. If you think a team has a 40% chance of winning and the odds imply 30%, that's value. If you think 25%, that's a terrible bet.</div>
-
-<div class="mb"><strong>Expected Value formula:</strong>
-
-EV = (P(win) × profit) − (P(lose) × stake)
-
-<strong>Example:</strong>
-Bet: £10 on Arsenal at odds 3.00 (implied 33.3%)
-Your estimate: Arsenal wins 40% of the time
-
-EV = (0.40 × £20) − (0.60 × £10)
-EV = £8.00 − £6.00 = <span class="pos">+£2.00 per bet</span>
-
-Over 100 such bets: expected profit = <span class="pos">+£200</span></div>
-
-<div class="pln">In plain English: if you consistently find bets where your estimated probability is higher than the bookmaker's implied probability, you will profit long-term. Not every bet wins — but the maths guarantees profit over enough bets. This is exactly how professional bettors operate.</div>
-
-<div class="dg">The hard part: being right about the probability. The bookmaker employs teams of statisticians and uses enormous datasets. You're competing against their model. Unless you have specific expertise or information in a niche market, the bookmaker's price is more accurate than your guess.</div>
-
-<h3>Where value exists</h3>
-<div class="mb"><strong>Bookmakers are most accurate on:</strong>
-<span class="neg">Premier League, Champions League, NFL, NBA</span> — extremely efficient markets. Finding value here is nearly impossible.
-
-<strong>Bookmakers are least accurate on:</strong>
-<span class="pos">Lower leagues, women's sport, niche markets</span> — less data, less attention, more mispricing.
-<span class="pos">In-play markets</span> — prices move fast, bookmakers can be slow to adjust.
-<span class="pos">Prop bets and specials</span> — less modelled, more guesswork from the bookmaker.</div>
-
-<div class="pt">Professional bettors specialise. They don't bet on everything — they become experts in one league, one sport, one market type. They know more about Portuguese second division football than the bookmaker does. That's where the edge lives.</div>
-</div>`}
 
 function modAccas(c){c.innerHTML=`
 <div class="tut">

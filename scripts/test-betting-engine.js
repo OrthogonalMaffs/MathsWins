@@ -9,7 +9,13 @@
  *      from 1.01 to 20.00 (an exact fraction with a bottom number up to 20
  *      first, otherwise the simplest fraction that shows as the price), and
  *      round-trips every fraction with a bottom number up to 20; and the
- *      prices Module 1 teaches come out.
+ *      prices Module 1 teaches come out;
+ *   4. a market's book, overround and margin match exact fraction arithmetic
+ *      (BigInt) for random fractional prices; spread stakes add up to the total
+ *      and return the same whichever outcome wins; both kinds of fair
+ *      probability add up to 1, the proportional ones keep the ratios of the
+ *      implied probabilities and the equal-points ones keep their differences;
+ *   5. expected value matches the result of exactly k wins in 100 bets.
  *
  *   node scripts/test-betting-engine.js
  */
@@ -97,5 +103,65 @@ simplest(6.00, 5, 1, true);
 check(Math.abs(B.implied(3.75) - 4 / 15) < 1e-12 && Math.abs(B.implied(3.70) - 1 / 3.7) < 1e-12, 'Module 1: 26.7% and 27.0%');
 check(Math.abs(B.returns(10, 3.75) - 37.5) < 1e-9 && Math.abs(B.returns(10, 3.70) - 37) < 1e-9, 'Module 1: £37.50 and £37.00');
 
+// 4. Markets, in exact fractions. A fraction is [numerator, denominator] in BigInt.
+function frac(n, d) { var g = bgcd(n < 0n ? -n : n, d); return [n / g, d / g]; }
+function bgcd(x, y) { while (y) { var t = x % y; x = y; y = t; } return x; }
+function add(p, q) { return frac(p[0] * q[1] + q[0] * p[1], p[1] * q[1]); }
+function val(p) { return Number(p[0]) / Number(p[1]); }
+var seed = 12345;
+function rnd(n) { seed = (seed * 1103515245 + 12345) % 2147483648; return 1 + seed % n; }
+for (var trial = 0; trial < 3000; trial++) {
+  var size = 2 + rnd(4) % 4, prices = [];     // 2 to 5 outcomes
+  for (var k = 0; k < size; k++) prices.push([rnd(40), rnd(20)]);
+  var decs = prices.map(function (q) { return (q[0] + q[1]) / q[1]; });
+  var exactBook = prices.reduce(function (t, q) { return add(t, frac(BigInt(q[1]), BigInt(q[0] + q[1]))); }, [0n, 1n]);
+  var bookNow = B.book(decs);
+  check(Math.abs(bookNow - val(exactBook)) < 1e-12, 'book ' + JSON.stringify(prices));
+  check(Math.abs(B.overround(decs) - (val(exactBook) - 1)) < 1e-12, 'overround ' + JSON.stringify(prices));
+  // margin = (book − 1) / book, exactly
+  var exactMargin = frac(exactBook[0] - exactBook[1], exactBook[0]);
+  check(Math.abs(B.margin(decs) - val(exactMargin)) < 1e-12, 'margin ' + JSON.stringify(prices));
+  var sp = B.spread(100, decs), staked = 0;
+  sp.stakes.forEach(function (st, i) {
+    staked += st;
+    check(Math.abs(st * decs[i] - sp.returns) < 1e-9, 'spread returns the same on outcome ' + i + ' of ' + JSON.stringify(prices));
+  });
+  check(Math.abs(staked - 100) < 1e-9, 'spread stakes add up to the total, ' + JSON.stringify(prices));
+  check(Math.abs(sp.returns - 100 * (1 - val(exactMargin))) < 1e-9, 'spread returns are the total less the margin');
+  // Paid 100 whatever happens: each stake times its price is exactly 100, and
+  // the stakes add up to 100 × the book (in exact fractions: 100·b/(a + b) each).
+  var tp = B.stakesToPay(100, decs), exactStaked = [0n, 1n];
+  tp.stakes.forEach(function (st, i) {
+    check(Math.abs(st * decs[i] - 100) < 1e-9, 'stakesToPay pays 100 on outcome ' + i + ' of ' + JSON.stringify(prices));
+    exactStaked = add(exactStaked, frac(100n * BigInt(prices[i][1]), BigInt(prices[i][0] + prices[i][1])));
+  });
+  check(Math.abs(tp.staked - val(exactStaked)) < 1e-9, 'stakesToPay total is 100 × the book, ' + JSON.stringify(prices));
+  var fp = B.fairProportional(decs), fe = B.fairEqual(decs), sumP = 0, sumE = 0;
+  fp.forEach(function (x) { sumP += x; }); fe.forEach(function (x) { sumE += x; });
+  check(Math.abs(sumP - 1) < 1e-12 && Math.abs(sumE - 1) < 1e-12, 'fair probabilities add up to 1, ' + JSON.stringify(prices));
+  for (var i = 1; i < size; i++) {
+    check(Math.abs(fp[i] / fp[0] - decs[0] / decs[i]) < 1e-9, 'proportional keeps the ratios, ' + JSON.stringify(prices));
+    check(Math.abs((fe[i] - fe[0]) - (1 / decs[i] - 1 / decs[0])) < 1e-12, 'equal points keeps the differences, ' + JSON.stringify(prices));
+  }
+}
+// The match Modules 1 to 3 use: 2.10, 3.40, 3.60.
+var match = [2.10, 3.40, 3.60];
+check(Math.abs(B.book(match) - (1 / 2.1 + 1 / 3.4 + 1 / 3.6)) < 1e-12 && B.book(match).toFixed(4) === '1.0481', 'Module 2: the book is 104.81%');
+check(B.margin(match).toFixed(4) === '0.0459', 'Module 2: the margin is 4.59%');
+check(B.spread(100, match).returns.toFixed(2) === '95.41', 'Module 2: £100 spread returns £95.41');
+check(B.stakesToPay(100, match).stakes.map(function (x) { return x.toFixed(2); }).join(' ') === '47.62 29.41 27.78' && B.stakesToPay(100, match).staked.toFixed(2) === '104.81', 'Module 2: £47.62, £29.41, £27.78, £104.81 in all');
+
+// 5. Expected value: exactly k wins in 100 bets of `stake` at a fractional price a/b.
+[[2, 1], [11, 4], [4, 6], [1, 1], [9, 1]].forEach(function (q) {
+  var dec = (q[0] + q[1]) / q[1];
+  for (var wins = 0; wins <= 100; wins += 5) {
+    // In pence and whole fractions: each win makes stake·a/b, each loss costs stake.
+    var stakeP = 1000, total = frac(BigInt(wins * stakeP * q[0]) - BigInt((100 - wins) * stakeP * q[1]), BigInt(q[1]));
+    var perBet = val(total) / 100 / 100;      // pounds per bet
+    check(Math.abs(B.expectedValue(10, wins / 100, dec) - perBet) < 1e-9, 'expected value at ' + q.join('/') + ' winning ' + wins + ' in 100');
+    check(Math.abs(B.edge(wins / 100, dec) - perBet / 10) < 1e-12, 'edge at ' + q.join('/') + ' winning ' + wins + ' in 100');
+  }
+});
+
 if (failures.length) { console.error('Betting engine:\n  ' + failures.slice(0, 30).join('\n  ') + (failures.length > 30 ? '\n  …and ' + (failures.length - 30) + ' more' : '')); process.exit(1); }
-console.log('betting engine: prices read and refused as they should be; conversions, chances and pay-outs match exact arithmetic; simplest fractions match a search of every fraction');
+console.log('betting engine: prices read and refused as they should be; conversions, chances and pay-outs match exact arithmetic; simplest fractions match a search of every fraction; books, margins, spread stakes and fair probabilities match exact fractions in 3,000 random markets; expected value matches k wins in 100 bets');
