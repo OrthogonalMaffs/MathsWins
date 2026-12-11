@@ -25,7 +25,11 @@
  *      other winners;
  *   8. one draw: the break-even jackpot and rolldown prize give a line worth
  *      exactly its price, and a syndicate's jackpot chance matches exact
- *      fractions.
+ *      fractions;
+ *   9. saving: the future value matches adding up year by year; two drums:
+ *      every tier of small games matches a count of every line, and
+ *      Powerball's odds match the published ones; instalments add up to the
+ *      headline, and their present value matches discounting each payment.
  *
  *   node scripts/test-lottery-engine.js
  */
@@ -190,8 +194,41 @@ check(Math.abs(R - 33.6167) < 0.0001, 'UK Lotto break-even Match 3 rolldown abou
   check(Math.abs(r.cost - sy[0] * 2 / sy[1]) < 1e-12 && Math.abs(r.value - sy[0] * 0.9 / sy[1]) < 1e-12, 'syndicate cost and value per member');
 });
 
+// 9. Saving, two drums, instalments.
+[[104, 0.04, 50], [104, 0.07, 50], [520, 0, 10], [1, 0.1, 1], [250, 0.035, 37]].forEach(function (f) {
+  var pot = 0;
+  for (var y = 0; y < f[2]; y++) pot = pot * (1 + f[1]) + f[0];
+  check(Math.abs(L.futureValue(f[0], f[1], f[2]) / pot - 1) < 1e-12, 'futureValue(' + f + ') = ' + L.futureValue(f[0], f[1], f[2]) + ', year by year ' + pot);
+});
+check(Math.abs(L.futureValue(104, 0.04, 50) - 15877.37) < 0.01, 'future value of £104 a year for 50 years at 4%');
+[[8, 3, 4], [10, 2, 5], [12, 4, 3], [7, 1, 2]].forEach(function (g) {
+  var n = g[0], k = g[1], m = g[2], count = {}, total = 0;
+  lines(n, k).forEach(function (line) {
+    var j = line.filter(function (b) { return b <= k; }).length;
+    for (var ball = 1; ball <= m; ball++) { var key = j + '|' + (ball === 1); count[key] = (count[key] || 0) + 1; total++; }
+  });
+  var t = L.twoDrumTiers(n, k, m), sum = 0;
+  check(t.lines === total, 'twoDrumTiers(' + g + ') lines');
+  t.tiers.forEach(function (tier) { sum += tier.ways; check(tier.ways === (count[tier.match + '|' + tier.extra] || 0), 'twoDrumTiers(' + g + ') match ' + tier.match + ' ' + tier.extra + ': ' + tier.ways + ', brute force ' + count[tier.match + '|' + tier.extra]); });
+  check(sum === t.lines, 'twoDrumTiers(' + g + ') add up');
+});
+var pb = L.twoDrumTiers(69, 5, 26);
+check(pb.lines === 292201338, 'Powerball: 292,201,338 lines');
+[[5, true, 292201338, 0], [5, false, 11688054, 0], [4, true, 913129, 0], [4, false, 36525, 0], [3, true, 14494, 0], [3, false, 579.8, 1], [2, true, 701.3, 1], [1, true, 91.98, 2], [0, true, 38.32, 2]].forEach(function (p) {
+  var tier = pb.tiers.filter(function (t) { return t.match === p[0] && t.extra === p[1]; })[0];
+  check(Number((pb.lines / tier.ways).toFixed(p[3])) === p[2], 'Powerball match ' + p[0] + (p[1] ? ' + Powerball' : '') + ': 1 in ' + (pb.lines / tier.ways) + ', expected ' + p[2]);
+});
+[[100e6, 30, 0, 0.04], [100e6, 30, 0.05, 0.04], [1e6, 1, 0.05, 0.04], [5e6, 10, 0.02, 0]].forEach(function (a) {
+  var r = L.instalments(a[0], a[1], a[2], a[3]), pay = r.first, sum = 0, pv = 0;
+  for (var k = 0; k < a[1]; k++) { sum += pay; pv += pay / Math.pow(1 + a[3], k); pay *= 1 + a[2]; }
+  check(Math.abs(sum / a[0] - 1) < 1e-12, 'instalments(' + a + ') add up to the headline');
+  check(Math.abs(r.presentValue / pv - 1) < 1e-12, 'instalments(' + a + ') present value');
+  check(Math.abs(r.last / (r.first * Math.pow(1 + a[2], a[1] - 1)) - 1) < 1e-12, 'instalments(' + a + ') last payment');
+});
+check(Math.abs(L.instalments(100e6, 30, 0, 0.04).presentValue - 59946.0e3) < 1e3 && Math.abs(L.instalments(100e6, 30, 0.05, 0.04).presentValue - 52054e3) < 2e3, 'a £100m jackpot over 30 years at 4%: about £59.9m level, £52.1m rising 5%');
+
 if (failures.length) {
   console.error('Lottery engine:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));
   process.exit(1);
 }
-console.log('lottery engine: choose up to 99 balls, every tier of the small games by brute force, UK Lotto\'s published odds, rounds against exact fractions and a simulation; line values against exact fractions; ball counts, the chance outside a range and jackpot shares against direct sums; break-even jackpot and rolldown; syndicates');
+console.log('lottery engine: choose up to 99 balls, every tier of the small games by brute force, UK Lotto\'s published odds, rounds against exact fractions and a simulation; line values against exact fractions; ball counts, the chance outside a range and jackpot shares against direct sums; break-even jackpot and rolldown; syndicates; saving, two drums and instalments');

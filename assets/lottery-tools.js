@@ -10,7 +10,8 @@
  * inputs and shows the working. Everything the learner types is shown with
  * textContent, never as HTML. Nothing is stored or sent.
  *
- * Tools: lines (Module 1), value (Module 2), hot (Module 3), rolldown (Module 4).
+ * Tools: lines (Module 1), value (Module 2), hot (Module 3), rolldown (Module 4),
+ * cost (Module 5), annuity (Module 6).
  */
 (function () {
   'use strict';
@@ -298,8 +299,91 @@
     run();
   }
 
+  // A percentage typed in a field, from 0 to `most`, with at most two decimal places; or NaN.
+  function percent(text, most) {
+    var t = String(text).trim().replace(/%$/, '');
+    if (!/^\d{1,3}(\.\d{1,2})?$/.test(t)) return NaN;
+    var v = Number(t);
+    return v <= most ? v : NaN;
+  }
+
+  // --- Module 5: what a weekly line costs over the years --------------------------
+  function costTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Type what you spend on lines each week, for how many years, and how much of each pound comes back as prizes on average (Lotto: about 45.33%, from Module 2). The last field is a yearly growth rate for the same money saved instead, paid in once at the end of each year. It is an illustration, not a forecast: savings rates change, and investments can fall as well as rise.'));
+    var stakeIn = field(form, 'Spent each week (£)', '2');
+    var yearsIn = field(form, 'Years', '50');
+    var backIn = field(form, 'Paid back as prizes (%)', '45.33');
+    var rateIn = field(form, 'Growth rate if saved instead (% a year)', '4');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var stake = pounds(stakeIn.value, 1000), years = number(yearsIn.value, 80), back = percent(backIn.value, 100), rate = percent(rateIn.value, 20);
+      if (!(stake > 0)) return show(out, [problem('The weekly spend must be an amount of pounds above 0 and no more than 1,000, such as 2.')]);
+      if (!(years >= 1 && years === Math.round(years))) return show(out, [problem('The years must be a whole number from 1 to 80.')]);
+      if (!(back >= 0)) return show(out, [problem('The share paid back must be a percentage from 0 to 100, with at most two decimal places, such as 45.33.')]);
+      if (!(rate >= 0)) return show(out, [problem('The growth rate must be a percentage from 0 to 20, with at most two decimal places, such as 4.')]);
+      // Back is rounded to the penny first, so the loss is the subtraction as shown.
+      var yearly = stake * 52, spent = yearly * years, returned = Number(N.decimals(spent * back / 100, 2)), lost = spent - returned;
+      var saved = L.futureValue(yearly, rate / 100, years);
+      var lines = [
+        'A year: ' + money(stake, 2) + ' × 52 = ' + money(yearly, 2),
+        'Spent: ' + money(yearly, 2) + ' × ' + years + ' = ' + money(spent, 2),
+        'Back: ' + money(spent, 2) + ' × ' + fixed(back, 2) + '% = ' + money(returned, 2),
+        'Lost: ' + money(spent, 2) + ' − ' + money(returned, 2) + ' = ' + money(lost, 2)
+      ];
+      var grow = [
+        'Saved instead, ' + fixed(rate, 2) + '% a year:',
+        '  each year\'s ' + money(yearly, 2) + ' grows until year ' + years,
+        'Pot after ' + years + ' years: ' + money(saved, 2)
+      ];
+      var text = 'Over ' + years + (years === 1 ? ' year' : ' years') + ', ' + money(stake, 2) + ' a week is ' + money(spent, 2) + '. At ' + fixed(back, 2) + '% back, about ' + money(returned, 2) + ' comes back as prizes on average and ' + money(lost, 2) + ' is lost. The same money saved at ' + fixed(rate, 2) + '% a year would come to about ' + money(saved, 2) + ': ' + money(saved - spent, 2) + ' more than was put in.';
+      show(out, [mathsBox(lines), mathsBox(grow), plain(text)]);
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Module 6: a jackpot paid over years ------------------------------------------
+  function annuityTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'A jackpot paid in yearly payments, the first straight away, each a set percentage bigger than the one before, adding up to the headline. Type the headline, the number of payments, the step (0 for equal payments) and a yearly rate to value future money at: what money held today could earn. UK Powerball pays over 30 years. The rate is an illustration, not a forecast.'));
+    var jIn = field(form, 'Headline jackpot (£)', '100,000,000');
+    var nIn = field(form, 'Yearly payments', '30');
+    var stepIn = field(form, 'Each payment bigger by (%)', '5');
+    var rateIn = field(form, 'Rate to value future money (% a year)', '4');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var J = pounds(jIn.value, 1e10), n = number(nIn.value, 50), step = percent(stepIn.value, 20), rate = percent(rateIn.value, 20);
+      if (!(J > 0)) return show(out, [problem('The jackpot must be an amount of pounds above 0 and no more than 10,000,000,000, such as 100,000,000.')]);
+      if (!(n >= 1 && n === Math.round(n))) return show(out, [problem('The payments must be a whole number from 1 to 50, such as 30.')]);
+      if (!(step >= 0)) return show(out, [problem('The step must be a percentage from 0 to 20, with at most two decimal places, such as 5.')]);
+      if (!(rate >= 0)) return show(out, [problem('The rate must be a percentage from 0 to 20, with at most two decimal places, such as 4.')]);
+      var a = L.instalments(J, n, step / 100, rate / 100);
+      var lines = [
+        'First payment: ' + money(a.first, 0),
+        'Last payment: ' + money(a.last, 0),
+        'Worth today: each payment divided',
+        '  by ' + String(Number((1 + rate / 100).toFixed(4))) + ' for every year it waits',
+        '= ' + money(a.presentValue, 0),
+        'Share of headline: ' + fixed(a.presentValue / J * 100, 1) + '%'
+      ];
+      var text = 'A ' + money(J, 0) + ' jackpot paid in ' + n + (n === 1 ? ' payment' : ' payments') + (step > 0 ? ', each ' + fixed(step, 2) + '% bigger than the last,' : ' of equal size') + ' starts at ' + money(a.first, 0) + (n > 1 ? ' and ends at ' + money(a.last, 0) : '') + '. Valued at ' + fixed(rate, 2) + '% a year, the payments are worth about ' + money(a.presentValue, 0) + ' today: ' + fixed(a.presentValue / J * 100, 1) + '% of the headline.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+    run();
+  }
+
   T.register('lines', linesTool);
   T.register('value', valueTool);
   T.register('hot', hotTool);
   T.register('rolldown', rolldownTool);
+  T.register('cost', costTool);
+  T.register('annuity', annuityTool);
 })();

@@ -406,6 +406,8 @@ var TOOLS = {
   value: { title: 'Line value calculator', scripts: ['/assets/lottery-engine.js', '/assets/lottery-tools.js'] },
   hot: { title: 'Hot numbers calculator', scripts: ['/assets/lottery-engine.js', '/assets/lottery-tools.js'] },
   rolldown: { title: 'Rollover and rolldown calculator', scripts: ['/assets/lottery-engine.js', '/assets/lottery-tools.js'] },
+  cost: { title: 'Weekly cost calculator', scripts: ['/assets/lottery-engine.js', '/assets/lottery-tools.js'] },
+  annuity: { title: 'Jackpot instalments calculator', scripts: ['/assets/lottery-engine.js', '/assets/lottery-tools.js'] },
 };
 
 // The empty tool, with its heading and a line on what it does. Without

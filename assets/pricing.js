@@ -68,7 +68,7 @@
     {
       slug: 'lottery', name: "LOTTERY MATHS", accent: '#facc15', modules: 6,
       tiers: { full: 1.99 },
-      desc: "Two rounds, 6 from 59: the combinatorics, the value of a £2 line, why lucky numbers are nonsense, Must Be Won rolldowns, the lifetime cost, and Powerball's 30-year jackpot.",
+      desc: "Two rounds, 6 from 59: counting the lines, what a £2 line is worth, lucky and hot numbers, syndicates and Must Be Won rolldowns, the lifetime cost, and Powerball's 30-year jackpot.",
       stats: [{ num: "1 in 22.5m", label: "Jackpot odds per line", color: "#facc15" }, { num: "−55%", label: "Expected return", color: "var(--red)" }, { num: "£5,200", label: "50-year cost" }]
     },
     {

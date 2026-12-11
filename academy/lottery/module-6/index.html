@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Powerball: Lottery Maths Module 6 | MathsWins</title>
+<meta name="description" content="UK Powerball: the odds from two drums, what a £4 line is worth, the jackpot per pound against Lotto, and what a 30-year jackpot is worth today.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/lottery/module-6/">
+<meta property="og:title" content="Powerball: Lottery Maths Module 6">
+<meta property="og:description" content="UK Powerball: the odds from two drums, what a £4 line is worth, the jackpot per pound against Lotto, and what a 30-year jackpot is worth today.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/lottery/module-6/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Powerball","description":"UK Powerball: the odds from two drums, what a £4 line is worth, the jackpot per pound against Lotto, and what a 30-year jackpot is worth today.","url":"https://mathswins.co.uk/academy/lottery/module-6/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Lottery Maths","url":"https://mathswins.co.uk/academy/lottery/","offers":{"@type":"Offer","price":"1.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/lottery/06.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="lottery" data-module="6">
+
+<div class="kicker"><a href="/academy/lottery/">Lottery Maths</a> · Module 6</div>
+<h1>Powerball</h1>
+<p class="sub">Two drums, the biggest jackpots on sale in the UK, and what a jackpot paid over thirty years is worth in today's money.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Since July 2026 the National Lottery has sold Powerball, the American game, at £4 a line. Its jackpots run to hundreds of millions, paid over 30 years.</p>
+<p>What are the odds? What is a £4 line worth, and how does that compare with Lotto? And what is a "£100 million" jackpot paid over 30 years really worth?</p>
+<p>By the end of this module you'll work out all three. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Two drums multiply the odds, the bigger jackpot buys a far smaller chance per pound, and money paid over thirty years is worth well under its headline today.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Two drums</div>
+<div><b>2</b>What a line is worth</div>
+<div><b>3</b>A jackpot paid over 30 years</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Count the lines of a two-drum game and work out the odds of each prize.</li>
+<li>Work out what a Powerball line is worth from its prizes and shares of sales.</li>
+<li>Compare the jackpot chance per pound with Lotto's.</li>
+<li>Work out what a jackpot paid in yearly instalments is worth today.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Lottery Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="full"><div class="name">Full course</div><div class="price"><span data-price="lottery.full"></span></div><div class="range">Every module</div><a class="buy" href="https://buy.stripe.com/4gMcMYcrr3dtaN59mVcwg0s" target="_blank" rel="noopener">Get the full course</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/lottery/">See everything in Lottery Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Powerball sells on the size of its jackpot. The maths puts that number in proportion: the chance of winning it, what a line is worth, and what the money is worth when it arrives over thirty years.</div>
+
+<h2><span class="num">1</span>Two drums</h2>
+<p>A Powerball line is 5 numbers from 1 to 69, drawn from one drum, plus one Powerball from 1 to 26, drawn from a second. Count each drum as in Module 1, then multiply: any main set goes with any Powerball.</p>
+<div class="box example"><span class="tag">Worked example: the jackpot</span>
+<div class="mb">Main numbers:
+  69 × 68 × 67 × 66 × 65
+  ÷ (5 × 4 × 3 × 2 × 1)
+= 11,238,513
+Lines: 11,238,513 × 26
+= <span class="hl">292,201,338</span></div>
+<p class="pln">There are 292,201,338 Powerball lines, so the jackpot is 1 in 292,201,338: more than six times as unlikely as the Lotto jackpot in one round.</p></div>
+<p>Every other tier works the same way: count the lines that match j main numbers, then multiply by 1 if the Powerball matches as well, or by the 25 other Powerballs if it doesn't.</p>
+<div class="tw"><table><thead><tr><th>Tier</th><th class="n">Lines</th><th class="n">1 in</th><th>Prize</th></tr></thead>
+<tbody><tr><td>Match 5 + Powerball</td><td class="n">1</td><td class="n">292,201,338</td><td>Jackpot (13.6% of sales)</td></tr><tr><td>Match 5</td><td class="n">25</td><td class="n">11,688,054</td><td>£1,000,000</td></tr><tr><td>Match 4 + Powerball</td><td class="n">320</td><td class="n">913,129</td><td>1.4% of sales, shared</td></tr><tr><td>Match 4</td><td class="n">8,000</td><td class="n">36,525</td><td>0.8% of sales, shared</td></tr><tr><td>Match 3 + Powerball</td><td class="n">20,160</td><td class="n">14,494</td><td>0.9% of sales, shared</td></tr><tr><td>Match 3</td><td class="n">504,000</td><td class="n">579.8</td><td>2.3% of sales, shared</td></tr><tr><td>Match 2 + Powerball</td><td class="n">416,640</td><td class="n">701.3</td><td>1.1% of sales, shared</td></tr><tr><td>Match 2</td><td class="n">10,416,000</td><td class="n">28.1</td><td>£8</td></tr><tr><td>Match 1 + Powerball</td><td class="n">3,176,880</td><td class="n">92.0</td><td>4.2% of sales, shared</td></tr><tr><td>Powerball only</td><td class="n">7,624,512</td><td class="n">38.3</td><td>7.8% of sales, shared</td></tr></tbody></table></div>
+<p class="pln">Two UK prizes are fixed: £1,000,000 for Match 5 and £8 for Match 2. The others are a share of UK sales, divided equally between the lines that win them, so they change from draw to draw. Published odds sometimes round up, so you may see 1 in 913,130 for Match 4 + Powerball where the exact figure is just over 913,129.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Two drums: multiply the counts. 11,238,513 × 26 = 292,201,338.</li>
+<li>Each tier: lines matching j main numbers × (1 with the Powerball, or 25 without).</li></ol></div>
+
+<h2><span class="num">2</span>What a line is worth</h2>
+<p>Use Module 2's method. The shared tiers pay out their shares of sales in the end, so a line gets those shares of its £4; the two fixed prizes are worth prize × lines ÷ every line.</p>
+<div class="box example"><span class="tag">Worked example: a £4 line</span>
+<div class="mb">Shared tiers: 32.1% × £4
+= £1.2840
+Match 5:
+  £1,000,000 × 25 ÷ 292,201,338
+= £0.0856
+Match 2:
+  £8 × 10,416,000 ÷ 292,201,338
+= £0.2852
+Value: £1.2840 + £0.0856 + £0.2852
+= <span class="hl">£1.65</span></div>
+<p class="pln">A £4 Powerball line is worth about £1.65 and loses about £2.35 on average: an edge of about 59%, against Lotto's 55%. That is 41.4% of the price. The licence gives the average payout as 41.2%; it publishes the shares rounded to one decimal place, which is enough to account for the small difference.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Powerball's jackpot is far bigger than Lotto's, so surely a line is better value?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> The jackpot is bigger because many more people, in the US and the UK, pay into it, not because a line gets more of it. A UK line puts 13.6% of its price towards the jackpot and is worth about £1.65 for £4, a smaller share than a Lotto line's.</p>
+</details></div>
+<p>Compare the chance of a jackpot per pound spent. A Lotto line costs £2 and has about two chances in 45,057,474; a Powerball line costs £4 and has one in 292,201,338.</p>
+<div class="mb">Lotto, per £1: 1 in 45,057,474
+Powerball, per £1:
+  292,201,338 × £4
+= 1 in 1,168,805,352</div>
+<p class="pln">Pound for pound, the Powerball jackpot is about 26 times less likely than Lotto's.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A Powerball line is worth about £1.65: an edge of about 59%.</li>
+<li>Per pound, its jackpot is about 26 times less likely than Lotto's.</li></ol></div>
+
+<h2><span class="num">3</span>A jackpot paid over 30 years</h2>
+<p>A UK Powerball jackpot isn't paid as a lump sum: it is paid over 30 years. Lotto pays its jackpot all at once.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Present value</dfn>: what money paid in the future is worth today. If money held today can grow at a rate r a year, a payment k years away is worth the payment ÷ (1 + r)<sup>k</sup> now, because that is what you would need today to have it then.</p></div>
+<div class="box example"><span class="tag">Worked example: £100 million in 30 equal payments</span>
+<div class="mb">Each: £100,000,000 ÷ 30
+= £3,333,333
+Worth today, at 4% a year:
+  each payment ÷ (1 + rate)ᵏ, added
+= about £<span class="hl">59.9</span> million</div>
+<p class="pln">Thirty payments of £3,333,333, the first now and the last in 29 years, are worth about £59.9 million today at 4% a year, not £100 million.</p></div>
+<p>The US Powerball annuity's payments rise by 5% a year, so later payments are bigger. Using that as an illustration:</p>
+<div class="box example"><span class="tag">Worked example: payments rising 5% a year</span>
+<div class="mb">First payment: £1.51 million
+Last payment: £6.20 million
+Worth today, at 4% a year:
+= about £<span class="hl">52.1</span> million</div>
+<p class="pln">When the payments rise, more of the money arrives later, so it is worth less today: about £52.1 million of the £100 million headline.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Money in thirty years is worth about a third of money now at four per cent. Spread evenly, the whole thing averages out at about sixty per cent. Back-loaded, nearer half."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Present value: a payment k years away is worth payment ÷ (1 + r)ᵏ today.</li>
+<li>£100 million over 30 years at 4%: about £59.9 million in equal payments, about £52.1 million rising 5% a year.</li>
+<li>The rate is an illustration: what money held today could earn.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Jackpot: 1 in 292,201,338
+A £4 line is worth £1.65
+£100m, rising, worth today:
+  about £52.1 million</div>
+<p class="pln">The jackpot is 1 in 292,201,338. A £4 line is worth about £1.65, an edge of about 59%, and per pound its jackpot is about 26 times less likely than Lotto's. A "£100 million" jackpot paid over 30 years is worth something like £52.1 million to £59.9 million today.</p></div>
+<p>Sources: UK Powerball licence under section 6 of the National Lottery etc. Act 1993 (July 2026): prices, prizes and shares of sales (the jackpot's at 80p to the dollar), 41.2% average payout. Jackpot paid over 30 years, as reported at the UK launch in July 2026.</p>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> How many lines match five main numbers but not the Powerball?</p>
+<p><strong>Q2.</strong> The shared tiers get 32.1% of sales. What are they worth to a £4 line?</p>
+<p><strong>Q3.</strong> Thirty equal payments add up to £100,000,000. How much is each?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 25.</strong> All 5 main numbers match in one way; the Powerball can be any of the 25 that weren't drawn: 25 lines.<br>
+<em>Think: "One main set, twenty-five wrong Powerballs."</em></p>
+<p><strong>Q2. £1.2840.</strong> 32.1% × £4 = £1.2840.<br>
+<em>Think: "About a third of four pounds."</em></p>
+<p><strong>Q3. £3,333,333.</strong> £100,000,000 ÷ 30 = £3,333,333.<br>
+<em>Think: "A hundred million over thirty years: three and a third million a year."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> adding the drums: 11,238,513 + 26 lines. <span class="right">Right:</span> any main set goes with any Powerball, so multiply: 292,201,338.</li>
+<li><span class="wrong">Wrong:</span> a bigger jackpot means better value. <span class="right">Right:</span> a line is worth about £1.65 for £4; the jackpot is big because more people pay into it.</li>
+<li><span class="wrong">Wrong:</span> a £100 million jackpot is worth £100 million. <span class="right">Right:</span> paid over 30 years, it is worth about £52.1 million to £59.9 million today at 4%.</li>
+<li><span class="wrong">Wrong:</span> comparing jackpot odds per line. <span class="right">Right:</span> compare per pound: Powerball's is about 26 times less likely than Lotto's.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Two drums: C(n, k) × m
+Powerball: 11,238,513 × 26
+  = 292,201,338
+Value: shares × price
+  + fixed prizes × lines ÷ all lines
+Present value of a payment
+  k years away: ÷ (1 + r)ᵏ</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Powerball's jackpot is 1 in 292,201,338: two drums multiply.</li>
+<li>A £4 line is worth about £1.65, an edge of about 59%.</li>
+<li>A jackpot paid over 30 years is worth well under its headline today.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="count" data-answer="11238513">
+<p class="pq-q"><strong>1.</strong> How many ways are there to choose 5 main numbers from 69?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>11,238,513</strong></p>
+<p>69 × 68 × 67 × 66 × 65 ÷ (5 × 4 × 3 × 2 × 1) = 11,238,513.</p>
+</details>
+</div>
+<div class="box pq" data-format="count" data-answer="292201338">
+<p class="pq-q"><strong>2.</strong> How many Powerball lines are there?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>292,201,338</strong></p>
+<p>11,238,513 × 26 = 292,201,338.</p>
+</details>
+</div>
+<div class="box pq" data-format="count" data-answer="320">
+<p class="pq-q"><strong>3.</strong> How many lines match four main numbers and the Powerball?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>320</strong></p>
+<p>5 ways to choose the four, 64 ways for the fifth number, and the Powerball must match: 5 × 64 = 320.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp4" data-answer="0.28517323216363916">
+<p class="pq-q"><strong>4.</strong> What is the Match 2 prize worth to a line (£8, 10,416,000 lines out of 292,201,338)? Answer in pounds to four places.</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£0.2852</strong></p>
+<p>£8 × 10,416,000 ÷ 292,201,338 = £0.2852.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="0.5863173306276921">
+<p class="pq-q"><strong>5.</strong> A line is worth £1.65. What is the edge?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>59%</strong></p>
+<p>It loses about £2.35 of its £4 on average, which is 59% of the price.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpRound" data-answer="3333333.3333333335">
+<p class="pq-q"><strong>6.</strong> Thirty equal payments add up to £100,000,000. How much is each?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£3,333,333</strong></p>
+<p>£100,000,000 ÷ 30 = £3,333,333.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Yes&quot;,&quot;No, it is worth less&quot;,&quot;It is worth more&quot;]" data-answer="No, it is worth less">
+<p class="pq-q"><strong>7.</strong> Is a jackpot paid over 30 years worth its headline today?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>No, it is worth less</strong></p>
+<p>Later payments are worth less today: £100 million over 30 years is about £59.9 million in equal payments at 4%.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="annuity">
+<h2>Tool: Jackpot instalments calculator</h2>
+<p>Type a headline jackpot, the number of yearly payments, how much each rises and a rate, and see the first and last payments and what they are worth today.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">That is the end of the course. Its formula cards together are a summary of everything it has covered.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/lottery-engine.js"></script>
+<script src="/assets/lottery-tools.js"></script>
+</body>
+</html>
