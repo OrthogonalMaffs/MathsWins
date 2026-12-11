@@ -1,0 +1,66 @@
+#!/usr/bin/env node
+/* Runs every casino tool (/assets/casino-tools.js) in Node on many inputs and
+ * checks that each line of working it shows gives the result it shows, with
+ * the same check the lesson pages use (scripts/working-check.js). Valid inputs
+ * must give working, not an error. Known figures are checked line by line.
+ *
+ * The tools run unchanged, with tool-numbers.js, lesson-tools.js and
+ * casino-engine.js, in the shared stand-in for the page
+ * (scripts/tool-harness.js). No network, no browser.
+ *
+ *   node scripts/test-casino-tools.js
+ */
+'use strict';
+var workingProblems = require('./working-check.js').workingProblems;
+var BUILD_TOOLS = require('./build-lessons.js').TOOLS;
+var C = require('../assets/casino-engine.js');
+var TOOLS = Object.keys(BUILD_TOOLS).filter(function (name) { return BUILD_TOOLS[name].scripts.indexOf('/assets/casino-tools.js') !== -1; });
+var use = require('./tool-harness.js').load(['assets/tool-numbers.js', 'assets/lesson-tools.js', 'assets/casino-engine.js', 'assets/casino-tools.js'], TOOLS).use;
+
+var failures = [], checked = 0, runs = 0, ran = {};
+function record(tool, values, choices, r, mustWork) {
+  runs++; ran[tool] = true;
+  if (r.error && mustWork) { failures.push(tool + ' ' + JSON.stringify(values) + ' ' + JSON.stringify(choices) + ': refused valid input: ' + r.error); return; }
+  var w = workingProblems(r.lines);
+  checked += w.checked;
+  w.problems.forEach(function (p) { failures.push(tool + ' ' + JSON.stringify(values) + ' ' + JSON.stringify(choices) + ': ' + p); });
+}
+var seed = 17;
+function rnd(m) { seed = (seed * 16807) % 2147483647; return Math.floor(seed / 2147483647 * m); }
+function has(r, want, where) { if ((where === 'text' ? r.text : r.lines.join('\n')).indexOf(want) === -1) failures.push('missing "' + want + '"'); }
+
+if (TOOLS.indexOf('wheel') !== -1) {
+  var stakes = ['0.01', '0.5', '1', '2.5', '3', '7.77', '10', '25', '99.99', '100', '1,000', '100000'];
+  ['european', 'american'].forEach(function (w) {
+    C.BETS.forEach(function (b) {
+      stakes.forEach(function (st) {
+        var r = use('wheel', [st], [w, b.id]);
+        if (b.only && b.only !== w) { runs++; if (!r.error) failures.push('wheel: the five-number bet should be refused on the European wheel'); return; }
+        record('wheel', [st], [w, b.id], r, true);
+      });
+    });
+  });
+  var r1 = use('wheel', ['10'], ['european', 'straight']);
+  has(r1, 'Back on average:'); has(r1, '£10.00 × 1 × 36 ÷ 37'); has(r1, 'Edge: 1 ÷ 37 = 2.70%');
+  has(use('wheel', ['10'], ['american', 'five']), 'Edge: 3 ÷ 38 = 7.89%');
+  [['0'], ['-1'], ['100001'], ['1.234'], ['ten']].forEach(function (v) { runs++; if (!use('wheel', v, ['european', 'even']).error) failures.push('wheel ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('martingale') !== -1) {
+  for (var t = 0; t < 40; t++) {
+    var base = [1, 2, 5, 10, 25][rnd(5)], units = 1 + rnd(C.MOST_UNITS), max = base * [1, 2, 16, 50, 500, 100000][rnd(6)];
+    var v = [String(base), String(base * units), String(Math.min(max, 1000000)), String(t < 3 ? C.MOST_MARTINGALE_SPINS : 1 + rnd(150))];
+    record('martingale', v, [['european', 'american'][rnd(2)]], use('martingale', v, [['european', 'american'][rnd(2)]]), true);
+  }
+  var m = use('martingale', ['10', '1,000', '5,000', '100'], ['european']);
+  has(m, 'ahead: 61.75%'); has(m, 'Down to less than the base bet: 32.66%'); has(m, '£2,940.19 × 1 ÷ 37 = £79.46');
+  [['0', '100', '100', '10'], ['10', '5', '100', '10'], ['10', '2010', '100', '10'], ['10', '100', '5', '10'], ['10', '100', '100', '501'], ['10.5', '100', '100', '10']].forEach(function (v) { runs++; if (!use('martingale', v, ['european']).error) failures.push('martingale ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+
+// Every casino tool must be run here; a new tool without cases fails.
+TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-casino-tools.js'); });
+
+if (failures.length) {
+  console.error('Casino tools: working that does not give the result shown, or valid input refused:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));
+  process.exit(1);
+}
+console.log('casino tools: ' + TOOLS.join(', ') + ' run on ' + runs + ' inputs; ' + checked + ' line(s) of working give the result shown');

@@ -118,7 +118,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <p class="fs-crumbs"><a href="/academy/">Academy</a><span aria-hidden="true">/</span><span>Roulette Reality Check</span></p>
 <h1>Roulette Reality Check</h1>
 <p>The house always wins. Here's the mathematical proof.</p>
-<p class="fs-start"><button type="button" class="fs-btn" onclick="loadMod(0)">Start module 1 for free</button></p>
+<p class="fs-start"><a class="fs-btn" href="/academy/roulette/module-1/">Start module 1 for free</a></p>
 </div>
 <div class="outer">
 
@@ -126,7 +126,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <section class="fs-buy" aria-labelledby="buy-h">
 <h2 id="buy-h">Choose your access</h2>
 <div id="mw-buy-section">
-<p><a class="fs-btn" href="https://buy.stripe.com/cNi14gfDD6pF3kD56Fcwg0v" target="_blank" rel="noopener">Get full access: <span data-price="roulette"></span></a></p>
+<p data-tier="full"><a class="fs-btn" href="https://buy.stripe.com/cNi14gfDD6pF3kD56Fcwg0v" target="_blank" rel="noopener">Get full access: <span data-price="roulette"></span></a></p>
 <p>Lifetime access to all 5 modules. Pay once. Learn forever.</p>
 </div>
 <p>Want every course? <a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" rel="noopener">MathsWins Premium</a> opens all of them.</p>
@@ -134,8 +134,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <h2 class="fs-band">Modules</h2>
 <div class="fs-lessons">
-<div class="mc" data-module="1" onclick="loadMod(0)"><span class="mc-n" aria-hidden="true">1</span><span class="mn">The mathematics of the wheel</span><span class="md">Every bet, its true probability, and the house edge. No exceptions.</span><span class="mq">Tutorial</span></div>
-<div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Martingale destruction</span><span class="md">The most popular system. 100,000 spins prove why it fails.</span><span class="mq">Simulation</span></div>
+<a class="mc" data-module="1" href="/academy/roulette/module-1/"><span class="mc-n" aria-hidden="true">1</span><span class="mc-free">Free: start here</span><span class="mn">The wheel</span><span class="md">Every bet's chance and payout, what each gives back on average, and why every bet has the same edge.</span><span class="mq">Module 1</span></a>
+<a class="mc locked" data-module="2" href="/academy/roulette/module-2/"><span class="mc-n" aria-hidden="true">2</span><span class="mn">The Martingale</span><span class="md">Doubling after every loss, worked out exactly: the ladder, losing runs, and what a session does on average.</span><span class="mq">Module 2<span class="mq-open">: open</span><span class="mq-locked">: needs the full course</span></span></a>
 <div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">System graveyard</span><span class="md">Fibonacci, D'Alembert, Labouchère, Paroli — all demolished</span><span class="mq">4 simulations</span></div>
 <div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">The gambler's fallacy</span><span class="md">"Red is due." No it isn't. Here's 10,000 spins of proof.</span><span class="mq">Simulation</span></div>
 <div class="mc locked" data-module="5" onclick="loadMod(4)"><span class="mc-n" aria-hidden="true">5</span><span class="mn">The only honest advice</span><span class="md">If you're going to play anyway, here's how to lose the least.</span><span class="mq">Tutorial</span></div>
@@ -176,160 +176,13 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <script>
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
 
+// Keyed by module number, so a module that moves to its own lesson page
+// (academy/roulette/module-N/) is removed without renumbering the rest.
+var MOD_FUNCS={3:modGraveyard,4:modFallacy,5:modHonest};
 function loadMod(idx){
   if(window.mwAuth&&!mwAuth.canOpen('roulette',idx+1))return;
   show('lesson');
-  const c=document.getElementById('content');
-  if(idx===0)modWheel(c);
-  else if(idx===1)modMartingale(c);
-  else if(idx===2)modGraveyard(c);
-  else if(idx===3)modFallacy(c);
-  else if(idx===4)modHonest(c);
-}
-
-// MODULE 1: THE WHEEL
-function modWheel(c){
-  c.innerHTML=`
-<div class="tut">
-<h3>The mathematics of the wheel</h3>
-<p>A European roulette wheel has 37 pockets: numbers 1-36 (red/black) plus one green zero. Every bet on the table has a house edge of exactly 2.70%. There are no exceptions.</p>
-
-<div class="mb"><strong>Bet types and their true probabilities:</strong>
-
-<span class="neg">Straight up (single number):</span> Pays 35:1. True odds: 36:1. P(win) = 1/37 = 2.70%
-<span class="neg">Split (two numbers):</span> Pays 17:1. True odds: 17.5:1. P(win) = 2/37 = 5.41%
-<span class="neg">Street (three numbers):</span> Pays 11:1. True odds: 11.33:1. P(win) = 3/37 = 8.11%
-<span class="neg">Corner (four numbers):</span> Pays 8:1. True odds: 8.25:1. P(win) = 4/37 = 10.81%
-<span class="neg">Six line (six numbers):</span> Pays 5:1. True odds: 5.17:1. P(win) = 6/37 = 16.22%
-<span class="neg">Dozen/Column (12 numbers):</span> Pays 2:1. True odds: 2.08:1. P(win) = 12/37 = 32.43%
-<span class="neg">Red/Black, Odd/Even, High/Low:</span> Pays 1:1. True odds: 1.06:1. P(win) = 18/37 = 48.65%</div>
-
-<div class="pt">Notice: EVERY bet pays slightly less than the true odds. That gap — the difference between the payout and the true probability — is the house edge. It's always 2.70% on a European wheel.</div>
-
-<div class="mb"><strong>The house edge formula:</strong>
-
-EV per £1 bet = (P(win) × payout) + (P(lose) × −1)
-
-Red/Black: (18/37 × 1) + (19/37 × −1) = 0.4865 − 0.5135 = <span class="neg">−0.027</span>
-Straight up: (1/37 × 35) + (36/37 × −1) = 0.9459 − 0.9730 = <span class="neg">−0.027</span>
-
-<strong>−0.027 = −2.70%. Every bet. Every time. No exceptions.</strong></div>
-
-<div class="pln">In plain English: for every £100 you bet on roulette, you will lose £2.70 on average. It doesn't matter if you bet red, black, a single number, a dozen, or any combination. The house edge is identical on every bet.</div>
-
-<div class="dg">American roulette has TWO zeros (0 and 00), giving 38 pockets. The house edge jumps to 5.26% — nearly double. Never play American roulette. If you see a double zero, walk away.</div>
-
-<h3>Why combinations don't help</h3>
-<p>"But what if I bet on both red AND the third column? That covers more numbers!"</p>
-
-<div class="mb">Covering more numbers increases your P(win) but reduces your payout proportionally.
-The expected value per £1 wagered is ALWAYS <span class="neg">−2.70%</span>, regardless of which combination of bets you place.
-
-Covering 35 out of 37 numbers? You'll win 35/37 = 94.6% of spins — but your net profit when you win is tiny, and the two spins you lose wipe out all gains plus 2.70% more.</div>
-
-<div class="pt">There is no combination of bets that changes the house edge. This is mathematically provable. The expected value of any combination of bets equals the sum of the expected values of each individual bet. Since every individual bet has EV = −2.70%, every combination also has EV = −2.70%.</div>
-</div>`;
-}
-
-// MODULE 2: MARTINGALE
-function modMartingale(c){
-  c.innerHTML=`
-<div class="tut">
-<h3>The Martingale system: why it fails</h3>
-<p>The Martingale is the most famous betting system: double your bet after every loss. When you eventually win, you recover all losses plus one unit of profit.</p>
-
-<div class="mb"><strong>Example sequence (£10 starting bet on red):</strong>
-
-Spin 1: Bet £10 → <span class="neg">Lose</span> → Down £10
-Spin 2: Bet £20 → <span class="neg">Lose</span> → Down £30
-Spin 3: Bet £40 → <span class="neg">Lose</span> → Down £70
-Spin 4: Bet £80 → <span class="neg">Lose</span> → Down £150
-Spin 5: Bet £160 → <span class="neg">Lose</span> → Down £310
-Spin 6: Bet £320 → <span class="neg">Lose</span> → Down £630
-Spin 7: Bet £640 → <span class="pos">Win!</span> → Down £630 + £640 = <span class="pos">+£10 profit</span></div>
-
-<p>Looks clever. Seven spins of stress for £10 profit. But here's why it's catastrophic:</p>
-
-<div class="pt">After 7 consecutive losses, your next bet is £1,280. After 10 losses: £10,240. After 13: £81,920. The bet size grows exponentially while the profit stays at £10. You're risking £81,920 to win £10.</div>
-
-<div class="mb"><strong>P(losing 10 in a row on red):</strong>
-(19/37)^10 = <span class="neg">0.162%</span> ≈ 1 in 617 sequences
-
-Sounds rare. But if you play 100 spins per session, 3 sessions per week:
-You'll hit a 10-loss streak approximately <span class="neg">once every 2 weeks</span>.
-
-When it happens, you lose <span class="neg">£10,230</span> (or hit the table maximum and can't recover).</div>
-
-<div class="pln">In plain English: the Martingale trades MANY small wins for RARE catastrophic losses. It FEELS like it works because you win most sessions. But the occasional wipeout more than erases all your winnings. Over enough time, you lose exactly 2.70% of total money wagered — same as any other strategy.</div>
-</div>
-
-<div class="sim">
-<h3>Live simulation: 10,000 Martingale sessions</h3>
-<p style="font-size:.72rem;color:#55525c">Each session: 100 spins, £10 base bet, £5,000 table max, £1,000 starting bankroll. Watch the results accumulate.</p>
-<canvas id="martCanvas" width="700" height="250"></canvas>
-<div class="sim-status" id="martStatus">Click to start</div>
-<button class="nb" id="martBtn" onclick="runMartSim()">Run 10,000 Sessions</button>
-</div>`;
-
-  window.runMartSim=function(){
-    document.getElementById('martBtn').style.display='none';
-    const canvas=document.getElementById('martCanvas');
-    const ctx=canvas.getContext('2d');
-    const W=700,H=250,N=10000;
-    let wins=0,losses=0,totalProfit=0,maxDrawdown=0;
-    const results=[];
-    let i=0;
-
-    function batch(){
-      for(let j=0;j<100&&i<N;j++,i++){
-        let bank=1000,bet=10,profit=0;
-        for(let s=0;s<100;s++){
-          if(bet>bank)bet=bank;
-          if(bet>5000)bet=5000;
-          if(bet<=0)break;
-          const win=Math.random()<18/37;
-          if(win){profit+=bet;bank+=bet;bet=10}
-          else{profit-=bet;bank-=bet;bet*=2}
-          if(bank<=0)break;
-        }
-        results.push(profit);
-        totalProfit+=profit;
-        if(profit>0)wins++;else losses++;
-        if(profit<maxDrawdown)maxDrawdown=profit;
-      }
-
-      // Draw
-      ctx.fillStyle='#0c0f16';ctx.fillRect(0,0,W,H);
-      ctx.strokeStyle='#181719';ctx.beginPath();ctx.moveTo(0,H/2);ctx.lineTo(W,H/2);ctx.stroke();
-      const step=Math.max(1,Math.floor(results.length/(W-20)));
-      ctx.fillStyle='#0a5a30';
-      let cumulative=0;
-      for(let k=0;k<results.length;k+=step){
-        cumulative+=results[k];
-        const x=20+(k/results.length)*(W-40);
-        const y=H/2-cumulative/Math.max(1,Math.abs(totalProfit))*H*0.4;
-        ctx.fillRect(x,Math.min(y,H/2),2,Math.abs(y-H/2)||1);
-      }
-      // Colour: green above zero, red below
-      const finalY=H/2-totalProfit/Math.max(1,Math.abs(totalProfit))*H*0.4;
-      ctx.fillStyle=totalProfit>0?'var(--green-bright)':'var(--accent)';
-      ctx.font='bold 14px Space Mono';ctx.textAlign='right';
-      ctx.fillText(totalProfit>0?'+£'+totalProfit.toFixed(0):'−£'+Math.abs(totalProfit).toFixed(0),W-20,20);
-
-      const winPct=Math.round(wins/(wins+losses)*100);
-      document.getElementById('martStatus').textContent=
-        i+'/'+N+' sessions | Won: '+wins+' ('+winPct+'%) | Lost: '+losses+' | Net: £'+totalProfit.toFixed(0)+' | Worst session: £'+maxDrawdown.toFixed(0);
-
-      if(i<N)requestAnimationFrame(batch);
-      else{
-        document.getElementById('martStatus').innerHTML=
-          '<strong>Final result after '+N+' sessions:</strong> Won '+wins+' ('+winPct+'%), Lost '+losses+'<br>'+
-          'Total profit: <span style="color:'+(totalProfit>0?'var(--green-bright)':'var(--accent)')+'">£'+totalProfit.toFixed(0)+'</span> | Worst single session: <span style="color:var(--accent)">£'+maxDrawdown.toFixed(0)+'</span><br>'+
-          '<span style="color:#5425f5">The Martingale wins most sessions but loses overall. The rare catastrophic losses outweigh all the small wins.</span>';
-      }
-    }
-    requestAnimationFrame(batch);
-  };
+  MOD_FUNCS[idx+1](document.getElementById('content'));
 }
 
 // MODULE 3: SYSTEM GRAVEYARD
