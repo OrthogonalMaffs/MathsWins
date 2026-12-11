@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky numbers: Lottery Maths Module 3 | MathsWins</title>
+<meta name="description" content="Why every Lotto line is equally likely, how far hot and cold numbers wander by chance alone, and how sharing changes what a jackpot is worth.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/lottery/module-3/">
+<meta property="og:title" content="Lucky numbers: Lottery Maths Module 3">
+<meta property="og:description" content="Why every Lotto line is equally likely, how far hot and cold numbers wander by chance alone, and how sharing changes what a jackpot is worth.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/lottery/module-3/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Lucky numbers","description":"Why every Lotto line is equally likely, how far hot and cold numbers wander by chance alone, and how sharing changes what a jackpot is worth.","url":"https://mathswins.co.uk/academy/lottery/module-3/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Lottery Maths","url":"https://mathswins.co.uk/academy/lottery/","offers":{"@type":"Offer","price":"1.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/lottery/03.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="lottery" data-module="3">
+
+<div class="kicker"><a href="/academy/lottery/">Lottery Maths</a> · Module 3</div>
+<h1>Lucky numbers</h1>
+<p class="sub">Why no line is luckier than another, why "hot" numbers appear by chance, and the one choice that does change what you'd win.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A friend has kept a record of 100 draws. Ball 23 has come up 18 times and ball 41 only 3 times. "23 is hot," they say. "And 41 is due."</p>
+<p>Is either of them right? And is there anything about the numbers you choose that changes what a line is worth?</p>
+<p>By the end of this module you can answer both from the maths. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Every line has the same chance in every draw, and uneven counts are what chance looks like; the only thing your choice of numbers changes is how many people you might share a jackpot with.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Every line is equally likely</div>
+<div><b>2</b>Hot and cold numbers</div>
+<div><b>3</b>Sharing the jackpot</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Explain why every line, 1-2-3-4-5-6 included, has the same chance in every draw.</li>
+<li>Work out how far a ball's count usually wanders from its average over a run of draws.</li>
+<li>Spot the gambler's fallacy in a claim that a number is "due".</li>
+<li>Work out how sharing changes what a jackpot is worth to a popular line.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Lottery Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="full"><div class="name">Full course</div><div class="price"><span data-price="lottery.full"></span></div><div class="range">Every module</div><a class="buy" href="https://buy.stripe.com/4gMcMYcrr3dtaN59mVcwg0s" target="_blank" rel="noopener">Get the full course</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/lottery/">See everything in Lottery Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Systems, tip sheets and "hot number" charts are sold on the idea that the past predicts the draw. Knowing why it can't saves money; knowing the one thing that does matter is worth more.</div>
+
+<h2><span class="num">1</span>Every line is equally likely</h2>
+<p>The machine doesn't know which numbers are on your line. Each set of 6 balls from 59 is one of 45,057,474 equally likely results, so every line has the same chance in a round: 1 in 45,057,474.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Surely 1-2-3-4-5-6 is less likely than a mixed-up line like 7-14-23-31-42-58?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> Each is one particular set of six, and each is 1 in 45,057,474. 1-2-3-4-5-6 looks special to us, so we notice that it never comes up; we don't notice that 7-14-23-31-42-58 never comes up either. Almost every particular line never does.</p>
+</details></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The gambler's fallacy</dfn>: believing that a result is more likely because it hasn't happened for a while, or less likely because it just has. Draws are independent, so neither is true.</p></div>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>A coin that has come up heads five times running is no more likely to come up tails next: it has no memory. Where the comparison stops: nowhere. The balls have no memory either, of last week or of the other round tonight.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Every line is 1 in 45,057,474 per round, whatever its numbers.</li>
+<li>Draws are independent: no number is ever "due".</li></ol></div>
+
+<h2><span class="num">2</span>Hot and cold numbers</h2>
+<p>Even with every ball equally likely, the counts over a run of draws won't come out level. The question is how uneven chance alone makes them.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Standard deviation</dfn>: a measure of how far a count usually lands from its average. For a count of how often something with chance p happens in n tries, it is the square root of n × p × (1 − p). About 95% of the time, a count lands within two standard deviations of its average.</p></div>
+<div class="box example"><span class="tag">Worked example: one ball over 100 draws</span>
+<div class="mb">Average count:
+  100 × 6 ÷ 59 = 10.2
+n × p × (1 − p):
+  100 × 6 ÷ 59 × 53 ÷ 59
+= 9.1
+Standard deviation:
+  square root of 9.1
+= <span class="hl">3.0</span></div>
+<p class="pln">Over 100 draws each ball comes up 10.2 times on average, give or take about 3.0. A count anywhere from about 4.1 to 16.2, two standard deviations either side, is ordinary.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Six balls from fifty-nine, a hundred times: about ten each. The spread is the square root of about nine, so three. Anything from four to sixteen is nothing to notice."</p></div>
+<p>With 59 balls, some will land outside that range by chance alone. Each has about a 4.55% chance of doing so:</p>
+<div class="mb">Balls outside, on average:
+  59 × 4.55% = <span class="hl">2.7</span></div>
+<p class="pln">In a perfectly fair draw, two or three balls will look "hot" or "cold" over any 100 draws. Which ones they are changes from one run of draws to the next.</p>
+<div class="box rule"><span class="tag">The rule: uneven is what random looks like</span>
+<p>A chart of hot and cold numbers shows how the past went, not how the next draw will go. A ball that has come up often isn't more likely next time, and one that hasn't isn't due.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A ball's count over n draws averages n × 6 ÷ 59, give or take √(n × p × (1 − p)).</li>
+<li>About 4.55% of balls land more than two standard deviations out by chance alone.</li></ol></div>
+
+<h2><span class="num">3</span>Sharing the jackpot</h2>
+<p>Your numbers can't change your chance of winning. They can change how many people you would share a jackpot with, because the Lotto jackpot is shared equally by every line that matches six, in both rounds.</p>
+<div class="box example"><span class="tag">Worked example: a popular line</span>
+<p>Suppose a £5,000,000 jackpot, and suppose 1,000 people play 1-2-3-4-5-6. If it comes up, all 1,000 share the jackpot.</p>
+<div class="mb">Each: £5,000,000 ÷ 1,000
+= <span class="hl">£5,000</span></div>
+<p class="pln">The line is as likely as any other to win, but if it does, each player gets £5,000, not millions.</p></div>
+<p>A line picked at random can still be shared, by chance. Suppose 15,000,000 lines are sold and each plays both rounds. If your line wins a round, the other lines matching six are random too:</p>
+<div class="mb">Other winners, on average:
+  2 × 15,000,000 ÷ 45,057,474
+= 0.67</div>
+<p class="pln">On average 0.67 other lines would share with you. That's an average: usually nobody, sometimes one, now and then two or more.</p>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">So how much of the jackpot would a random line keep, on average?</p>
+<p>When other winners turn up at random with an average of m, the average share kept is (1 − e<sup>−m</sup>) ÷ m. With m = 0.67 that is 73.0%: a £5,000,000 jackpot is worth about £3.65 million on average to a random winning line, against £5,000 to the popular one.</p></div>
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Numbers can't change your chance of winning; they can change how many people you share with.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A winning line's share is the jackpot ÷ the number of winning lines.</li>
+<li>A line many people play is shared many ways; a random line is usually not shared at all.</li>
+<li>A Lucky Dip picks at random, so it is as unlikely to be shared as any random line.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Average over 100 draws:
+  100 × 6 ÷ 59 = 10.2
+Standard deviation: 3.0
+Usual range: 4.1 to 16.2</div>
+<p class="pln">Counts of 18 and 3 are a little outside 4.1 to 16.2, but with 59 balls about 2.7 land outside by chance alone. Ball 23 isn't hot and ball 41 isn't due: each has the same chance as every other ball in the next draw.</p></div>
+<p>The one thing your numbers change is how many people you'd share a jackpot with. That makes a popular line worth less, never more, and no choice makes a line worth more than its price.</p>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> Over 100 draws of 6 from 59, how many times would you expect one ball to come up?</p>
+<p><strong>Q2.</strong> Ball 41 hasn't come up in the last 30 draws. Is it more likely to come up in the next one?</p>
+<p><strong>Q3.</strong> If 1,000 people share a £5,000,000 jackpot, how much does each get?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 10.2 times.</strong> 100 × 6 ÷ 59 = 10.2.<br>
+<em>Think: "Six balls out of fifty-nine is about a tenth, so about ten times in a hundred draws."</em></p>
+<p><strong>Q2. No.</strong> Each draw is independent: ball 41 has the same chance as every other ball in every draw, whatever happened before. Believing otherwise is the gambler's fallacy.<br>
+<em>Think: "The machine doesn't remember. Same chance as always."</em></p>
+<p><strong>Q3. £5,000.</strong> £5,000,000 ÷ 1,000 = £5,000.<br>
+<em>Think: "Five million split a thousand ways: five thousand each."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> 1-2-3-4-5-6 is less likely than a mixed-up line. <span class="right">Right:</span> every line is 1 in 45,057,474 per round.</li>
+<li><span class="wrong">Wrong:</span> a number that hasn't come up for a while is due. <span class="right">Right:</span> draws are independent; that is the gambler's fallacy.</li>
+<li><span class="wrong">Wrong:</span> a ball that has come up a lot is hot. <span class="right">Right:</span> uneven counts are what chance looks like: about 2.7 of 59 balls stray outside the usual range in any 100 draws.</li>
+<li><span class="wrong">Wrong:</span> picking the right numbers makes a line worth more. <span class="right">Right:</span> it can only avoid sharing; a popular line is worth less, and no line is worth its price.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Every line, one round:
+  1 in 45,057,474
+A ball over n draws of k from N:
+  average n × k ÷ N
+  standard deviation:
+  √(n × k ÷ N × (1 − k ÷ N))
+Usual range: average ± two s.d.
+Shared jackpot: jackpot ÷ winners</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>No line or number is luckier than another, and none is ever due.</li>
+<li>Hot and cold numbers are chance: a few always stray outside the usual range.</li>
+<li>Your numbers only change how many people you might share a jackpot with.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-options="[&quot;Less than other lines&quot;,&quot;1 in 45,057,474, like every line&quot;,&quot;More than other lines&quot;]" data-answer="1 in 45,057,474, like every line">
+<p class="pq-q"><strong>1.</strong> What is the chance of 1-2-3-4-5-6 matching all six in one round?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>1 in 45,057,474, like every line</strong></p>
+<p>Each set of six is one of 45,057,474 equally likely results.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec1" data-answer="10.169491525423728">
+<p class="pq-q"><strong>2.</strong> Over 100 draws of 6 from 59, how many times does each ball come up on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>10.2</strong></p>
+<p>100 × 6 ÷ 59 = 10.2.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec1" data-answer="3.0224668644283064">
+<p class="pq-q"><strong>3.</strong> n × p × (1 − p) for one ball over 100 draws is 9.1. What is the standard deviation?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>3.0</strong></p>
+<p>The square root of 9.1 is 3.0.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec1" data-answer="2.6845155698851597">
+<p class="pq-q"><strong>4.</strong> About 4.55% of balls land more than two standard deviations from the average by chance. Of 59 balls, how many is that on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>2.7</strong></p>
+<p>59 × 4.55% = 2.7.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;It goes up&quot;,&quot;It stays the same&quot;,&quot;It goes down&quot;]" data-answer="It stays the same">
+<p class="pq-q"><strong>5.</strong> A number hasn't been drawn for 20 draws. What happens to its chance in the next draw?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>It stays the same</strong></p>
+<p>Draws are independent; believing it goes up is the gambler's fallacy.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpRound" data-answer="5000">
+<p class="pq-q"><strong>6.</strong> 1,000 people play the same line and it wins a £5,000,000 jackpot. How much does each get?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£5,000</strong></p>
+<p>£5,000,000 ÷ 1,000 = £5,000.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec2" data-answer="0.665816286106052">
+<p class="pq-q"><strong>7.</strong> With 15,000,000 lines sold, each in two rounds, how many other lines would share a random winning line's jackpot on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.67</strong></p>
+<p>2 × 15,000,000 ÷ 45,057,474 = 0.67.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="hot">
+<h2>Tool: Hot numbers calculator</h2>
+<p>Type the balls, how many are drawn and how many draws, and see how far each ball's count wanders by chance alone, worked out exactly, with a run of random draws to compare.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 4, on syndicates, big rollovers and Must Be Won rolldowns: the draws where the value of a line changes.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/lottery-engine.js"></script>
+<script src="/assets/lottery-tools.js"></script>
+</body>
+</html>

@@ -7,7 +7,13 @@
  * DOM, no storage, no network. It grows with the course: each module's
  * contract adds what that module's tool needs, with its tests. Module 1:
  * counting lines, the chance of each prize tier with or without a bonus ball,
- * and the chance per line when a line plays more than one round.
+ * and the chance per line when a line plays more than one round. Module 2: the
+ * value of a line from its prizes and the jackpot's share of sales. Module 3:
+ * how far each ball's count wanders by chance (exactly, from the binomial
+ * distribution), a simulated run of draws, and
+ * the average share of a jackpot. Module 4: one draw's value from its
+ * advertised jackpot, the break-even jackpot and rolldown prize, and
+ * syndicates.
  *
  * A game is "pick k numbers from n; k numbers are drawn, then (optionally) one
  * bonus ball from the n − k left". Every count is an exact whole number; the
@@ -84,10 +90,102 @@
   // pays with chance p.
   function never(p, r) { return 1 - atLeastOnce(p, r); }
 
+
+  // --- Module 2: what a line is worth ----------------------------------------
+  // UK Lotto's tiers, in tiers(59, 6, true) order: Match 6 (the jackpot, paid
+  // from its share of sales), Match 5 + Bonus, Match 5, Match 4, Match 3,
+  // Match 2, Match 1, Match 0.
+  var LOTTO = { n: 59, k: 6, bonus: true };
+
+  // The average paid per round by the fixed prizes: each tier's chance times
+  // its prize. prizes lines up with tiers(); null (the jackpot) and missing
+  // entries pay nothing. Returns { total, parts: [{ tier, ways, prize, value }] }.
+  function fixedValue(t, prizes) {
+    var parts = [], total = 0;
+    t.tiers.forEach(function (tier, i) {
+      var prize = prizes[i];
+      if (prize == null || !(prize > 0)) return;
+      var value = prize * tier.ways / t.lines;
+      parts.push({ tier: tier, ways: tier.ways, prize: prize, value: value });
+      total += value;
+    });
+    return { total: total, parts: parts };
+  }
+
+  // A line's long-run value: its fixed prizes in every round it plays, plus
+  // its share of the jackpot fund (share of sales × price). Every penny of
+  // that fund is paid out in the end, to a jackpot winner or in a rolldown.
+  function lineValue(perRound, rounds, jackpotShare, price) { return perRound * rounds + jackpotShare * price; }
+
+  // --- Module 3: hot numbers and shared jackpots -----------------------------
+  // Over `draws` draws of k from n, each ball's count has mean draws × k ÷ n
+  // and standard deviation √(draws × (k ÷ n) × (1 − k ÷ n)).
+  function ballCount(n, k, draws) {
+    var p = k / n, mean = draws * p;
+    return { mean: mean, sd: Math.sqrt(draws * p * (1 - p)) };
+  }
+  // The exact chance that one ball's count over `draws` draws falls outside
+  // lo..hi (below lo or above hi), summed over every count of the binomial
+  // distribution, in logarithms so that thousands of draws don't underflow.
+  var MOST_DRAWS = 10000;
+  function countOutside(n, k, draws, lo, hi) {
+    var p = k / n, logs = [0];
+    for (var i = 1; i <= draws; i++) logs[i] = logs[i - 1] + Math.log(i);
+    var inside = 0;
+    for (var c = Math.max(0, Math.ceil(lo)); c <= Math.min(draws, Math.floor(hi)); c++) {
+      inside += Math.exp(logs[draws] - logs[c] - logs[draws - c] + c * Math.log(p) + (draws - c) * Math.log(1 - p));
+    }
+    return Math.max(0, 1 - inside);
+  }
+  // Counts for every ball over `draws` draws, using rand() (a number from 0 up
+  // to 1) for each pick. The tool passes Math.random; the test a fixed series.
+  function simulateCounts(n, k, draws, rand) {
+    var counts = [];
+    for (var b = 0; b < n; b++) counts.push(0);
+    for (var d = 0; d < draws; d++) {
+      var balls = counts.map(function (c, i) { return i; });
+      for (var j = 0; j < k; j++) {
+        var at = Math.floor(rand() * balls.length);
+        counts[balls.splice(at, 1)[0]]++;
+      }
+    }
+    return counts;
+  }
+  // The average share of a jackpot a winning line keeps when the number of
+  // other winning lines is random with average `others` (a Poisson count, as
+  // for lines chosen independently): (1 − e^−others) ÷ others.
+  function averageShare(others) { return others < 1e-9 ? 1 - others / 2 : -Math.expm1(-others) / others; }
+
+  // --- Module 4: one draw, rolldowns and syndicates --------------------------
+  // One draw's value, from its advertised jackpot J before any sharing: the
+  // fixed prizes in each round plus J times the chance of a jackpot.
+  function drawValue(perRound, rounds, jackpot, lines) { return perRound * rounds + jackpot * rounds / lines; }
+  // The advertised jackpot at which drawValue equals the price.
+  function breakEvenJackpot(perRound, rounds, price, lines) { return (price - perRound * rounds) * lines / rounds; }
+  // The Match 3 rolldown prize at which a line is worth its price: per round,
+  // the other fixed prizes plus the rolldown Match 2 prize, plus R × the Match 3
+  // chance, must come to price ÷ rounds.
+  function breakEvenRolldown(otherPerRound, match2Prize, match2Chance, match3Chance, price, rounds) {
+    return (price / rounds - otherPerRound - match2Prize * match2Chance) / match3Chance;
+  }
+  // A syndicate of `members` sharing `lines` different lines: the chance one of
+  // them wins the jackpot in a draw of `rounds` rounds (no two lines can both
+  // win a round), and each member's cost and long-run value.
+  function syndicate(lineCount, members, rounds, lines, price, value) {
+    return {
+      jackpot: atLeastOnce(lineCount / lines, rounds),
+      cost: lineCount * price / members,
+      value: lineCount * value / members
+    };
+  }
+
   var api = {
     MOST_BALLS: MOST_BALLS, MOST_DRAWN: MOST_DRAWN, MOST_ROUNDS: MOST_ROUNDS,
     choose: choose, game: game, matchLines: matchLines, tiers: tiers,
-    atLeastOnce: atLeastOnce, never: never
+    atLeastOnce: atLeastOnce, never: never,
+    LOTTO: LOTTO, fixedValue: fixedValue, lineValue: lineValue,
+    ballCount: ballCount, MOST_DRAWS: MOST_DRAWS, countOutside: countOutside, simulateCounts: simulateCounts, averageShare: averageShare,
+    drawValue: drawValue, breakEvenJackpot: breakEvenJackpot, breakEvenRolldown: breakEvenRolldown, syndicate: syndicate
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwLottery = api;

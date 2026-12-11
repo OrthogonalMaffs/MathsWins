@@ -144,6 +144,8 @@ var FORMATS = {
   gbp: function (v) { var n = whole(v, 'gbp'); return (n < 0 ? '−' : '') + pounds(n, 0); },
   gbpRound: function (v) { return pounds(Math.round(v), 0); },
   gbpAbs: function (v) { return pounds(v, 2); },
+  // Pounds to four places, for the small sums a lottery line is made of (£0.1332). Never negative.
+  gbp4: function (v) { if (v < 0) throw new Error('gbp4 shows a sum that is never negative; this one is ' + v); return pounds(v, 4); },
   gbpSigned: function (v) { return (v < 0 ? '−' : '+') + pounds(v, 2); },
   chipsSigned: function (v) { var n = Math.round(v); return (n < 0 ? '−' : '+') + grouped(String(Math.abs(n))); },
   callFold: function (v) { return v ? 'Call' : 'Fold'; },
@@ -401,6 +403,9 @@ var TOOLS = {
   hedge: { title: 'Hedge and cash-out calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
   inplay: { title: 'In-play calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
   lines: { title: 'Lottery odds calculator', scripts: ['/assets/lottery-engine.js', '/assets/lottery-tools.js'] },
+  value: { title: 'Line value calculator', scripts: ['/assets/lottery-engine.js', '/assets/lottery-tools.js'] },
+  hot: { title: 'Hot numbers calculator', scripts: ['/assets/lottery-engine.js', '/assets/lottery-tools.js'] },
+  rolldown: { title: 'Rollover and rolldown calculator', scripts: ['/assets/lottery-engine.js', '/assets/lottery-tools.js'] },
 };
 
 // The empty tool, with its heading and a line on what it does. Without
@@ -434,7 +439,7 @@ function buyPanel(course, courseName, links) {
     out += '<div class="tier" data-tier="' + tier + '"><div class="name">' + name + '</div>' +
       '<div class="price"><span data-price="' + key + '"></span></div>' +
       '<div class="range">' + (course.unlocks ? '<span data-tier-range="' + key + '"></span>' : 'Every module') + '</div>' +
-      '<a class="buy" href="' + links[tier] + '" target="_blank" rel="noopener">Get ' + name + '</a></div>\n';
+      '<a class="buy" href="' + links[tier] + '" target="_blank" rel="noopener">' + (tiers.length > 1 ? 'Get ' + name : 'Get the full course') + '</a></div>\n';
   });
   return out + '</div>\n</div>\n' +
     '<p class="more"><a href="/academy/' + course.slug + '/">See everything in ' + esc(courseName) + '</a></p>\n' +
