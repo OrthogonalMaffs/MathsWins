@@ -44,6 +44,7 @@ academy/                            # Courses (see academy-courses.md)
   craps/
   slots/
   lottery/
+    module-1/                       # Lesson pages, as poker/module-1/; the rest still open inside the course page (see PROJECT.md §Roadmap)
   baccarat/
   trading/
   options/
@@ -129,6 +130,8 @@ assets/
   tool-numbers.js                   # The one rounding rule for every figure a tool shows (nearest, decimals, shownSoThat); tested by scripts/test-tool-numbers.js
   betting-engine.js                 # Betting prices (reading, converting, implied probability, profit and returns), markets (book, overround, margin, equal-return stakes, fair probabilities), expected value, accumulators, Poisson goals (score grid, match result, under/over, both teams to score), half-time/full-time, Asian handicap settlement and fair prices, staking (Kelly, bankroll growth, losing runs), how far luck moves a record and closing-line value, Kelly for several bets at once, exchange commission and lay liability, free-bet lay-offs, hedging and cash-out, and in-play chances; tested by scripts/test-betting-engine.js
   betting-tools.js                  # The Sports Betting lesson tools (odds, book, fair, acca, goals, htft, asian, stake, record, kellymulti, exchange, freebet, hedge, inplay), registered with lesson-tools.js
+  lottery-engine.js                 # Lottery games: exact line counts, every prize tier with or without a bonus ball, chances over several rounds; tested by scripts/test-lottery-engine.js
+  lottery-tools.js                  # The Lottery lesson tools (lines), registered with lesson-tools.js
   poker-tools.js                    # The poker lesson tools (combos, shove, deal, bubble, bluff, sizing, reads, bankroll, swings, tilt, bully), registered with lesson-tools.js
   poker-engine.js                   # Poker hands, ranges, equity, short-stack sums, ICM, deals, all-in pressure, bluffs, bet sizes, reads, bankroll, swings and the hand ranking; tested by scripts/test-poker-engine.js
   cards.css                         # How a playing card looks; the four-colour deck
@@ -156,13 +159,16 @@ scripts/
   test-maths-boxes.js               # Maths boxes use the shared rule and the one source convention
   test-course-screens.js            # On every course page the screens are siblings and <div> tags balance
   test-lessons.js                   # Every lesson page matches its content file and the lesson standard
-  working-check.js                  # The one check that shown working gives the shown result; used by test-lessons.js and test-betting-tools.js
+  working-check.js                  # The one check that shown working gives the shown result; used by test-lessons.js and the tool tests
+  tool-harness.js                   # Runs lesson tools in Node in a stand-in page; used by test-betting-tools.js and test-lottery-tools.js
   test-headings.js                  # No heading or module tile name is typed in capitals
   test-tax-rates.js                 # Tools read tax figures from tax-rates.js; no page types one or shows an earlier year's
   test-seo.js                       # Every indexable page has a short title, description, canonical, Open Graph tags; JSON-LD parses and course prices match; one h1; no broken links
   audit-seo.js                      # The full SEO report (node scripts/audit-seo.js); test-seo.js uses its readers
   test-poker-engine.js              # /assets/poker-engine.js against independent counts, a separate evaluator, a simulation and the lessons' own figures
   test-betting-tools.js             # Runs the Sports Betting tools on thousands of inputs; every line of working must give the result shown (working-check.js)
+  test-lottery-engine.js            # /assets/lottery-engine.js against Pascal's triangle, brute-force counts of every line of small games, UK Lotto's published odds and exact fractions
+  test-lottery-tools.js             # Runs the Lottery tools on thousands of games; every line of working must give the result shown (working-check.js)
   test-betting-engine.js            # /assets/betting-engine.js against exact whole-number and fraction arithmetic and a search of every fraction
   test-tool-numbers.js              # /assets/tool-numbers.js: halves away from zero, huge figures in digits, enough places for the working
   test-publish-scope.js             # _config.yml excludes every internal file and nothing the site loads or the sitemap lists

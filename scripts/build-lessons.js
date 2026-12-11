@@ -400,6 +400,7 @@ var TOOLS = {
   freebet: { title: 'Free bet calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
   hedge: { title: 'Hedge and cash-out calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
   inplay: { title: 'In-play calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
+  lines: { title: 'Lottery odds calculator', scripts: ['/assets/lottery-engine.js', '/assets/lottery-tools.js'] },
 };
 
 // The empty tool, with its heading and a line on what it does. Without

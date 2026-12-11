@@ -1,7 +1,7 @@
 /* The one check that shown working gives the shown result, shared by every
  * test that reads working: scripts/test-lessons.js (lesson pages) and
- * scripts/test-betting-tools.js (the Sports Betting tools' output). Moved out
- * of test-lessons.js unchanged so the two can't drift apart.
+ * the tool tests (scripts/test-betting-tools.js, scripts/test-lottery-tools.js). Moved out
+ * of test-lessons.js unchanged so they can't drift apart.
  */
 'use strict';
 
