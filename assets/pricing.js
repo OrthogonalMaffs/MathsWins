@@ -44,8 +44,8 @@
       slug: 'sports-betting', name: "SPORTS BETTING MATHS", accent: 'var(--blue)', modules: 16,
       tiers: { basic: 6.99, advanced: 12.99, master: 17.99 },
       unlocks: { basic: 5, advanced: 11, master: 16 },
-      desc: "Implied probability, overround, value betting, Asian handicaps, Poisson models, free bets, exchange and in-play maths. Why most bettors lose — and the arithmetic behind it.",
-      stats: [{ num: "95%", label: "Of bettors lose" }, { num: "5-20%", label: "Bookie margin", color: "var(--blue)" }, { num: "7", label: "Live calculators" }]
+      desc: "Odds and implied probability, the bookmaker's margin, value, accumulators, Poisson goal models, Asian handicaps, Kelly staking, exchanges, free bets, hedging and in-play prices. 16 modules.",
+      stats: [{ num: "16", label: "Modules" }, { num: "Free", label: "Module 1", color: "var(--blue)" }, { num: "3", label: "Tiers" }]
     },
     {
       slug: 'roulette', name: "ROULETTE REALITY CHECK", accent: 'var(--red)', modules: 5,

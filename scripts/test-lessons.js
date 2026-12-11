@@ -662,7 +662,10 @@ var RELIES_ON = {
   'sports-betting/10': [],
   'sports-betting/11': [],
   'sports-betting/12': [],
-  'sports-betting/13': []
+  'sports-betting/13': [],
+  'sports-betting/14': [],
+  'sports-betting/15': [],
+  'sports-betting/16': []
 };
 function lessonKey(entry) { return entry.course + '/' + (entry.module < 10 ? '0' : '') + entry.module; }
 // Every input and result a value is built from, itself included.

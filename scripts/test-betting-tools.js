@@ -226,6 +226,38 @@ if (TOOLS.indexOf('exchange') !== -1) {
     if (!use('exchange', xv).error) failures.push('exchange ' + JSON.stringify(xv) + ': accepted an input it should refuse');
   });
 }
+// Free bets, hedges and in-play: random cases through the working check, the modules' own figures, and refusals.
+var zSeed = 13;
+function zRand() { zSeed = (zSeed * 16807) % 2147483647; return zSeed / 2147483647; }
+function zPrice() { return (1.01 + Math.floor(zRand() * 1500) / 100).toFixed(2); }
+if (TOOLS.indexOf('freebet') !== -1) {
+  for (var fi = 0; fi < 1500; fi++) {
+    var fb = zPrice(), fv = [(Math.floor(zRand() * 20000) / 100 + 0.01).toFixed(2), fb, (Number(fb) + Math.floor(zRand() * 50) / 100).toFixed(2), String(Math.floor(zRand() * 100) / 10)];
+    record('freebet', fv, use('freebet', fv), true);
+  }
+  var fm = use('freebet', ['10', '6.00', '6.20', '5']).lines.join('\n');
+  if (fm.indexOf('= £8.13') === -1 || fm.indexOf('= £7.72') === -1) failures.push('freebet: Module 14\'s figures are not given (lay £8.13, kept £7.72)');
+  [['0', '6', '6.2', '5'], ['10', '1', '6.2', '5'], ['10', '6', '6.2', '50']].forEach(function (v) { if (!use('freebet', v).error) failures.push('freebet ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('hedge') !== -1) {
+  for (var hi = 0; hi < 1500; hi++) {
+    var hv = [(Math.floor(zRand() * 100000) / 100 + 0.01).toFixed(2), zPrice(), zPrice(), String(Math.floor(zRand() * 100) / 10), hi % 3 ? (Math.floor(zRand() * 10000) / 100).toFixed(2) : ''];
+    record('hedge', hv, use('hedge', hv), true);
+  }
+  var hm = use('hedge', ['10', '5.00', '2.52', '5', '18']).lines.join('\n');
+  if (hm.indexOf('= £20.24') === -1 || hm.indexOf('= £9.23') === -1 || hm.indexOf('= £19.84') === -1) failures.push('hedge: Module 15\'s figures are not given (lay £20.24, £9.23 either way, fair £19.84)');
+  [['0', '5', '2.5', '5', ''], ['10', '5', '1', '5', ''], ['10', '5', '2.5', '5', 'lots']].forEach(function (v) { if (!use('hedge', v).error) failures.push('hedge ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('inplay') !== -1) {
+  for (var ii = 0; ii < 400; ii++) {
+    var iv = [(0.1 + Math.floor(zRand() * 50) / 10).toFixed(1), (0.1 + Math.floor(zRand() * 50) / 10).toFixed(1), String(Math.floor(zRand() * 91)), String(Math.floor(zRand() * 5)), String(Math.floor(zRand() * 5)), String(20 + Math.floor(zRand() * 60))];
+    var ir = use('inplay', iv);
+    record('inplay', iv, ir, true);
+    var hda2 = ['Home win', 'Draw', 'Away win'].map(function (lab) { var mm = new RegExp(lab + ': ([\\d.]+)%').exec(ir.lines.join('\n')); return mm ? Number(mm[1]) : NaN; });
+    if (!(Math.abs(hda2[0] + hda2[1] + hda2[2] - 100) <= 0.15)) failures.push('inplay ' + JSON.stringify(iv) + ': results add up to ' + (hda2[0] + hda2[1] + hda2[2]) + '%');
+  }
+  [['1.62', '0.968', '91', '0', '0', '45'], ['1.62', '0.968', '35', '21', '0', '45'], ['1.62', '0.968', '35', '1', '0', '100']].forEach(function (v) { if (!use('inplay', v).error) failures.push('inplay ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
 // Every betting tool must be run here; a new tool without cases fails.
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-betting-tools.js'); });
 

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hedging: Sports Betting Maths Module 15 | MathsWins</title>
+<meta name="description" content="Hedging and cash-out maths: the lay that locks in a result, why hedging doesn't add value, and comparing a cash-out offer with its fair value.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/sports-betting/module-15/">
+<meta property="og:title" content="Hedging: Sports Betting Maths Module 15">
+<meta property="og:description" content="Hedging and cash-out maths: the lay that locks in a result, why hedging doesn't add value, and comparing a cash-out offer with its fair value.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/sports-betting/module-15/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Hedging","description":"Hedging and cash-out maths: the lay that locks in a result, why hedging doesn't add value, and comparing a cash-out offer with its fair value.","url":"https://mathswins.co.uk/academy/sports-betting/module-15/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Sports Betting Maths","url":"https://mathswins.co.uk/academy/sports-betting/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/sports-betting/15.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="sports-betting" data-module="15">
+
+<div class="kicker"><a href="/academy/sports-betting/">Sports Betting Maths</a> · Module 15</div>
+<h1>Hedging</h1>
+<p class="sub">Hedging and cash-out: laying off a bet whose price has moved, what that costs, and how to value a bookmaker's cash-out offer.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You backed a team at <strong>5.00</strong> for £10. Its price has shortened: you can now lay it at <strong>2.52</strong> on an exchange with 5% commission. The bookmaker offers to cash out for <strong>£18</strong>.</p>
+<p>What lay locks in a profit whichever way the match goes? How does that compare with the cash-out? And is either better than keeping the bet?</p>
+<p>(The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A hedge lays stake × back price ÷ (lay price − commission) to fix the result; it swaps an average for a certainty, and costs the commission, the price gap and any margin in a cash-out.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Locking in</div>
+<div><b>2</b>What hedging costs</div>
+<div><b>3</b>Cash-out</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the lay stake that hedges a back bet so it comes out the same either way.</li>
+<li>Explain why hedging at fair prices doesn't change what a bet is worth on average.</li>
+<li>Work out a fair cash-out value and compare an offer with it.</li>
+<li>Explain why backing early and laying later isn't arbitrage.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Sports Betting Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="sports-betting.basic"></span></div><div class="range"><span data-tier-range="sports-betting.basic"></span></div><a class="buy" href="https://buy.stripe.com/00w9AM1MNeWbf3lbv3cwg0y" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="sports-betting.advanced"></span></div><div class="range"><span data-tier-range="sports-betting.advanced"></span></div><a class="buy" href="https://buy.stripe.com/eVqcMY6339BR6wPdDbcwg0z" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="sports-betting.master"></span></div><div class="range"><span data-tier-range="sports-betting.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQ7sEbnn3dtaN5eHfcwg0A" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/sports-betting/">See everything in Sports Betting Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Cash-out buttons are offered on most bets now, and hedging is how exchange users do the same thing themselves. Both are easier to judge once you can put a number on what the bet is worth now.</div>
+
+<h2><span class="num">1</span>Locking in</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Hedging</dfn>: placing a second bet against your first so that the result is the same, or closer to the same, whichever way the event goes.</p></div>
+<p>If your team's price has shortened since you backed it, a lay at the new price can lock in a profit:</p>
+<div class="mb">Lay stake:
+  £10 × 5.00 ÷ (2.52 − 5%)
+  = £20.24
+If the team loses: the lay wins
+  £10 × 5.00 ÷ (2.52 − 5%)
+  × (1 − 5%) − £10
+  = <span class="hl">£9.23</span>
+If it wins: the same, £9.23</div>
+<p class="pln">Laying £20.24 at 2.52 leaves about £9.23 profit whichever way it goes. The lay stake is chosen so the two results match: stake × back price ÷ (lay price − commission).</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Lay stake = stake × back ÷ (lay − commission).</li>
+<li>It locks in the same result either way.</li></ol></div>
+
+<h2><span class="num">2</span>What hedging costs</h2>
+<p>Before hedging, what is the bet worth on average? At the lay price's own chance:</p>
+<div class="mb">Chance now: 1 ÷ 2.52 = 39.7%
+Worth on average:
+  £10 × 5.00 ÷ 2.52 − £10
+  = £9.84
+Hedged: £9.23 for certain
+Given up: about <span class="hl">£0.61</span></div>
+<p class="pln">Unhedged, the bet is worth about £9.84 on average at today's price; hedged, it's £9.23 for certain. The £0.61 difference is what the certainty costs, and here it's all commission: the bet is valued at the lay price's own chance, so with no commission the two would match. Measured against a fairer chance, the gap between back and lay prices would add to it. Hedging doesn't create value; it converts it.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Backing at a long price before the match and laying at a short one later is arbitrage: a sure profit. Right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> It's a sure profit only after the price has moved your way, and nothing guaranteed that. If the price had drifted instead, the same hedge would lock in a loss. The first bet was a bet.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>At fair prices, hedging doesn't change the average; it removes the uncertainty.</li>
+<li>What it costs is commission and the gap between prices.</li></ol></div>
+
+<h2><span class="num">3</span>Cash-out</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Cash-out</dfn>: a bookmaker's offer to settle your bet early for an amount it names. It's a hedge done by the bookmaker, at a price the bookmaker sets.</p></div>
+<div class="mb">Fair cash-out (paid back now):
+  £10 × 5.00 ÷ 2.52 = £19.84
+Offered: £18, 91% of fair
+Hedging yourself: £10 + £9.23
+  = £19.23 back either way</div>
+<p class="pln">A fair cash-out would pay back £19.84: the bet's return times its chance now. The offer is £18, about £1.84 short; hedging on the exchange gets £19.23 back. The gap is the margin in the cash-out price.</p>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Is cash-out ever the better choice?</p>
+<p>On the maths alone, a cash-out offer below its fair value is worth less than keeping the bet. Reasons to take it anyway are about the bettor, not the bet: not wanting the swing, or needing the money now. Module 10's staking applies: if one bet's result matters that much, it was too big a stake.</p></div>
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Lay stake × back ÷ (lay − commission) to lock in a result; it swaps an average for a certainty, and a cash-out offer is worth comparing with the return times the chance now.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Fair cash-out = stake × back price × chance now.</li>
+<li>An offer below that carries a margin; hedging on an exchange is often closer to fair.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Lay £20.24 at 2.52:
+  £9.23 profit either way
+Cash-out: £18 back
+Fair cash-out: £19.84 back
+Keeping the bet: worth £9.84
+  on average, uncertain</div>
+<p class="pln">The hedge locks in £9.23, which is £19.23 back. The cash-out pays £18, less than the hedge and about £1.84 below fair. Keeping the bet is worth £9.84 on average at today's price, with the swing that comes with it. Which to choose is about the swing, not the maths: none of them adds value.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Fifty pounds of return over two and a half: about twenty fair. The offer's eighteen, the exchange gives about nineteen and a quarter. The bet itself is worth about nine eighty-four profit on average."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> The price drifted to 7.00 instead. What lay stake makes the result the same either way?</p>
+<p><strong>Q2.</strong> And what does that hedge lock in?</p>
+<p><strong>Q3.</strong> Why is a fair cash-out the return times the chance now?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £7.19.</strong> £10 × 5.00 ÷ (7.00 − 5%) = £7.19.<br>
+<em>Think: "Fifty over a bit under seven."</em></p>
+<p><strong>Q2. A loss of £3.17 either way.</strong> £10 − £10 × 5.00 ÷ (7.00 − 5%) × (1 − 5%) = £3.17 lost.<br>
+<em>Think: "The price went the wrong way, so the hedge fixes a loss: the first bet was a bet."</em></p>
+<p><strong>Q3. That's what the bet is worth on average now.</strong> The bet pays £10 × 5.00 if it wins and nothing if it loses, so it's worth the return times the chance it wins from here: £19.84 at 2.52.<br>
+<em>Think: "Same as any bet: pay-out times chance."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> thinking a hedge adds value. <span class="right">Right:</span> it turns £9.84 on average into £9.23 for certain; the difference is its cost.</li>
+<li><span class="wrong">Wrong:</span> calling back early, lay later arbitrage. <span class="right">Right:</span> it's only a profit if the price moved your way, which wasn't certain.</li>
+<li><span class="wrong">Wrong:</span> taking a cash-out without a fair value to compare it with. <span class="right">Right:</span> fair is return × chance now: £19.84 here, against an offer of £18.</li>
+<li><span class="wrong">Wrong:</span> laying the original stake to hedge. <span class="right">Right:</span> the lay stake is stake × back ÷ (lay − commission): £20.24 here.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Hedge lay stake =
+  stake × back ÷ (lay − commission)
+Locked in = lay stake
+  × (1 − commission) − stake
+
+Fair cash-out (paid back) =
+  stake × back × chance now
+  = stake × back ÷ lay price</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A hedge fixes the result; it doesn't add value.</li>
+<li>Compare a cash-out with the return times the chance now.</li>
+<li>The opening problem: lay £20.24 for £9.23 either way; the £18 cash-out is below fair (£19.84).</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="20.242914979757085">
+<p class="pq-q"><strong>1.</strong> You backed £10 at 5.00. What lay stake at 2.52, 5% commission, makes the result the same either way?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£20.24</strong></p>
+<p>£10 × 5.00 ÷ (2.52 − 5%) = £20.24.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="9.23076923076923">
+<p class="pq-q"><strong>2.</strong> What does that hedge lock in?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£9.23</strong></p>
+<p>£10 × 5.00 ÷ (2.52 − 5%) × (1 − 5%) − £10 = £9.23.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="30.76923076923077">
+<p class="pq-q"><strong>3.</strong> What is the lay's liability?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£30.77</strong></p>
+<p>£10 × 5.00 ÷ (2.52 − 5%) × (2.52 − 1) = £30.77.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="9.841269841269842">
+<p class="pq-q"><strong>4.</strong> On the lay price's chance, what is the bet worth on average before hedging?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£9.84</strong></p>
+<p>£10 × 5.00 ÷ 2.52 − £10 = £9.84.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="19.841269841269842">
+<p class="pq-q"><strong>5.</strong> What would a fair cash-out pay back?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£19.84</strong></p>
+<p>£10 × 5.00 ÷ 2.52 = £19.84.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="0.9072">
+<p class="pq-q"><strong>6.</strong> The cash-out offer is £18. What share of fair is that?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>91%</strong></p>
+<p>£18 ÷ £19.84 = 91%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Nothing: it removes the uncertainty&quot;,&quot;It adds value&quot;,&quot;It doubles the expected profit&quot;]" data-answer="Nothing: it removes the uncertainty">
+<p class="pq-q"><strong>7.</strong> At fair prices, what does hedging do to a bet's value on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Nothing: it removes the uncertainty</strong></p>
+<p>It swaps an average for a certainty. Here the only cost is the commission, £0.61, because the bet is valued at the lay price's own chance.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="hedge">
+<h2>Tool: Hedge and cash-out calculator</h2>
+<p>Type your stake and price, the lay price now and the commission, and a cash-out offer if you have one; it gives the hedge, what it locks in, and the cash-out's fair value.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 16, on in-play prices: how the chances change as the clock runs and goals go in.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/betting-tools.js"></script>
+</body>
+</html>

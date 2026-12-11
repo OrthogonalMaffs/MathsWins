@@ -360,5 +360,35 @@ check(B.multiKelly([{ p: 0.5, decimal: 1.91 }])[0] === 0, 'no edge: no stake');
   check(Math.abs(B.breakEven(d, c) * B.afterCommission(d, c) - 1) < 1e-12, 'break-even chance, ' + t.join(', '));
 });
 
+// 14 and 15. Free bets and hedging: settlement written out both ways must come
+// out equal, and equal to the amount the engine says.
+[[10, 6, 6.2, 0.05], [25, 2, 2.06, 0.02], [5, 11, 12, 0], [100, 1.5, 1.52, 0.05]].forEach(function (t) {
+  var F = t[0], b = t[1], l = t[2], c = t[3], h = B.freeLayStake(F, b, l, c);
+  var backWins = F * (b - 1) - h * (l - 1), backLoses = h * (1 - c);
+  check(Math.abs(backWins - backLoses) < 1e-9 && Math.abs(backLoses - B.freeLayKept(F, b, l, c)) < 1e-9, 'free bet laid off comes out the same both ways, ' + t.join(', '));
+  check(Math.abs(B.freeBetValue(F, b, 1 / b) - F * (b - 1) / b) < 1e-12, 'free bet value at the price\'s own chance, ' + t.join(', '));
+  var e = B.equalLay(F, b, l, c), wins = F * (b - 1) - e * (l - 1), loses = -F + e * (1 - c);
+  check(Math.abs(wins - loses) < 1e-9 && Math.abs(loses - B.equalLayResult(F, b, l, c)) < 1e-9, 'a back laid to come out equal does, ' + t.join(', '));
+});
+check(Math.abs(B.fairCashOut(10, 5, 0.4) - 20) < 1e-12, 'fair cash-out: the return times the chance now');
+
+// 16. In-play: with everything still to come and level, it's the whole match;
+// with nothing to come, the score decides; and the chances match a simulation of
+// the rest of the match.
+[[1.62, 0.968], [1.1, 1.4]].forEach(function (pair) {
+  var whole = B.matchResult(pair[0], pair[1]), start = B.inPlay(pair[0], pair[1], 1, 0);
+  check(Math.abs(whole.home - start.home) < 1e-12 && Math.abs(whole.draw - start.draw) < 1e-12, 'in-play at kick-off is the match result, ' + pair.join(' v '));
+  var end = B.inPlay(pair[0], pair[1], 0, 1);
+  check(Math.abs(end.home - 1) < 1e-12 && end.draw < 1e-12, 'in-play at the final whistle, one goal up, is a home win, ' + pair.join(' v '));
+});
+(function () {
+  var seed = 21, n = 200000, home = 0, draw = 0, lh = 1.62 * 0.65, la = 0.968 * 0.65;
+  function u() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function count(rate) { var t = -Math.log(u()) / rate, k = 0; while (t < 1) { k++; t += -Math.log(u()) / rate; } return k; }
+  for (var m = 0; m < n; m++) { var f = 1 + count(lh) - count(la); if (f > 0) home++; else if (f === 0) draw++; }
+  var r = B.inPlay(1.62, 0.968, 0.65, 1);
+  check(Math.abs(home / n - r.home) < 0.005 && Math.abs(draw / n - r.draw) < 0.005, 'simulated rest of the match agrees with in-play chances');
+})();
+
 if (failures.length) { console.error('Betting engine:\n  ' + failures.slice(0, 30).join('\n  ') + (failures.length > 30 ? '\n  …and ' + (failures.length - 30) + ' more' : '')); process.exit(1); }
-console.log('betting engine: prices read and refused as they should be; conversions, chances and pay-outs match exact arithmetic; simplest fractions match a search of every fraction; books, margins, spread stakes and fair probabilities match exact fractions in 3,000 random markets; expected value matches k wins in 100 bets; accumulators multiply; Poisson goals, the score grid and its markets match independent sums and a 400,000-match simulation; half-time/full-time adds up to both halves and matches a 200,000-match simulation; Asian settlement matches the rules case by case and every line returns £1 at its fair price; Kelly maximises growth; losing runs match every sequence counted one by one; record spreads match the two-outcome variance and 20,000 simulated records; Φ matches known values; several-bet Kelly stakes match the closed form and beat every nearby stake; exchange settlement matches commission on net winnings');
+console.log('betting engine: prices read and refused as they should be; conversions, chances and pay-outs match exact arithmetic; simplest fractions match a search of every fraction; books, margins, spread stakes and fair probabilities match exact fractions in 3,000 random markets; expected value matches k wins in 100 bets; accumulators multiply; Poisson goals, the score grid and its markets match independent sums and a 400,000-match simulation; half-time/full-time adds up to both halves and matches a 200,000-match simulation; Asian settlement matches the rules case by case and every line returns £1 at its fair price; Kelly maximises growth; losing runs match every sequence counted one by one; record spreads match the two-outcome variance and 20,000 simulated records; Φ matches known values; several-bet Kelly stakes match the closed form and beat every nearby stake; exchange settlement matches commission on net winnings; free-bet lay-offs and hedges come out equal both ways; in-play chances match kick-off, the final whistle and a 200,000-match simulation');

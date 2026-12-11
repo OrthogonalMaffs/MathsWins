@@ -13,7 +13,8 @@
  *
  * Tools: odds (Module 1), book (Module 2), fair (Module 3), acca (Module 5),
  * goals (Modules 6 and 7), htft (Module 8), asian (Module 9), stake (Module 10),
- * record (Module 11), kellymulti (Module 12), exchange (Module 13).
+ * record (Module 11), kellymulti (Module 12), exchange (Module 13), freebet
+ * (Module 14), hedge (Module 15), inplay (Module 16).
  */
 (function () {
   'use strict';
@@ -504,6 +505,120 @@
     run();
   }
 
+  // --- Module 14: free bets ------------------------------------------------------------------------
+  function decimalOf(text) { var t = String(text).trim(), d = /^\d{1,4}(\.\d{1,2})?$/.test(t) ? Number(t) : NaN; return d > 1 && d <= 1000 ? d : NaN; }
+  function commissionOf(text) { var t = String(text).trim(), c = /^\d{1,2}(\.\d)?$/.test(t) ? Number(t) / 100 : NaN; return c >= 0 && c < 0.5 ? c : NaN; }
+  var PRICE_PROBLEM = 'Each price must be a decimal price above 1 and at most 1000, with at most two decimal places, such as 6.00.';
+  var COMMISSION_PROBLEM = 'The commission must be a percentage from 0 to 49.9, with at most one decimal place, such as 5 or 2.';
+  function freeBetTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'For a free bet whose stake is not returned: type its stake, the bookmaker\'s price you back it at, the exchange\'s lay price for the same selection, and the exchange\'s commission. It gives the lay stake that makes the result the same either way, and what that keeps.'));
+    var freeIn = field(form, 'Free bet stake (£)', '10');
+    var backIn = field(form, 'Back price (bookmaker)', '6.00');
+    var layIn = field(form, 'Lay price (exchange)', '6.20');
+    var commIn = field(form, 'Commission (%)', '5');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var F = amount(freeIn.value, 1e5), b = decimalOf(backIn.value), l = decimalOf(layIn.value), c = commissionOf(commIn.value);
+      if (!(F > 0)) return show(out, [problem('The free bet stake must be an amount above £0 and no more than £100,000, with at most two decimal places.')]);
+      if (isNaN(b) || isNaN(l)) return show(out, [problem(PRICE_PROBLEM)]);
+      if (isNaN(c)) return show(out, [problem(COMMISSION_PROBLEM)]);
+      var Ft = pounds(F), bt = fixed(b, 2), lt = fixed(l, 2), ct = fixed(c * 100, placesOf(String(commIn.value).trim())) + '%';
+      var lay = B.freeLayStake(F, b, l, c), kept = B.freeLayKept(F, b, l, c);
+      var lines = [
+        'Lay stake: ' + Ft + ' × (' + bt + ' − 1) ÷ (' + lt + ' − ' + ct + ') = ' + pounds(lay),
+        'Liability: ' + pounds(lay * (l - 1)),
+        'Kept either way: ' + Ft + ' × (' + bt + ' − 1) ÷ (' + lt + ' − ' + ct + ') × (1 − ' + ct + ') = ' + pounds(kept),
+        'That is ' + pctAt(kept / F, 1) + ' of the free bet.',
+        '',
+        'Its value on the back price\'s own chance:',
+        '  ' + Ft + ' × (' + bt + ' − 1) ÷ ' + bt + ' = ' + pounds(B.freeBetValue(F, b, 1 / b))
+      ];
+      show(out, [mathsBox(lines), plain('Laying off fixes what the free bet is worth, less the gap between the back and lay prices and the commission. Its value on the back price\'s own chance still includes the bookmaker\'s margin; the lesson above takes that out. The liability must be in your exchange account to place the lay.')]);
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Module 15: hedging and cash-out ---------------------------------------------------------
+  function hedgeTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'For a back bet you already have: type its stake and price, the exchange\'s lay price now, and its commission. A cash-out offer from the bookmaker is optional. It gives the lay that makes the result the same either way, and compares a cash-out with that and with a fair value.'));
+    var stakeIn = field(form, 'Stake (£)', '10');
+    var backIn = field(form, 'Price you backed at', '5.00');
+    var layIn = field(form, 'Lay price now', '2.52');
+    var commIn = field(form, 'Commission (%)', '5');
+    var cashIn = field(form, 'Cash-out offer (£, optional)', '18');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var S = amount(stakeIn.value, 1e6), b = decimalOf(backIn.value), l = decimalOf(layIn.value), c = commissionOf(commIn.value);
+      if (!(S > 0)) return show(out, [problem('The stake must be an amount above £0 and no more than £1,000,000, with at most two decimal places.')]);
+      if (isNaN(b) || isNaN(l)) return show(out, [problem(PRICE_PROBLEM)]);
+      if (isNaN(c)) return show(out, [problem(COMMISSION_PROBLEM)]);
+      var cashText = String(cashIn.value).trim(), cash = cashText ? amount(cashText, 1e9) : null;
+      if (cashText && !(cash >= 0)) return show(out, [problem('The cash-out offer must be an amount in pounds, with at most two decimal places, or left empty.')]);
+      var St = pounds(S), bt = fixed(b, 2), lt = fixed(l, 2), ct = fixed(c * 100, placesOf(String(commIn.value).trim())) + '%';
+      var h = B.equalLay(S, b, l, c), result = B.equalLayResult(S, b, l, c), fair = S * b / l;
+      var lines = [
+        'Lay stake: ' + St + ' × ' + bt + ' ÷ (' + lt + ' − ' + ct + ') = ' + pounds(h),
+        'Either way: ' + St + ' × ' + bt + ' ÷ (' + lt + ' − ' + ct + ') × (1 − ' + ct + ') − ' + St + ' = ' + (result < 0 ? '−' : '') + pounds(Math.abs(result)),
+        '',
+        'Fair cash-out (return) at the lay price\'s chance:',
+        '  ' + St + ' × ' + bt + ' ÷ ' + lt + ' = ' + pounds(fair)
+      ];
+      if (cash !== null) {
+        lines.push('', 'Cash-out offer: ' + pounds(cash) + ' back, ' + pctAt(cash / fair, 1) + ' of fair');
+        lines.push('Hedging on the exchange: ' + pounds(S + result) + ' back either way');
+      }
+      show(out, [mathsBox(lines), plain('A hedge or a cash-out swaps an uncertain result for a certain one. At fair prices that changes nothing on average; the cost is the gap between prices, commission, and any margin in a cash-out offer.')]);
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Module 16: in-play --------------------------------------------------------------------------
+  function inPlayTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Type each team\'s expected goals for the whole match, the minutes played (0 to 90), the score, and the first half\'s share of the goals (Module 8 uses 45%). The goals still to come are treated as Poisson at the share of each average that is left. They are the model\'s chances, not the true ones.'));
+    var homeIn = field(form, 'Home team\'s average goals', '1.62');
+    var awayIn = field(form, 'Away team\'s average goals', '0.968');
+    var minIn = field(form, 'Minutes played', '35');
+    var hgIn = field(form, 'Home goals so far', '1');
+    var agIn = field(form, 'Away goals so far', '0');
+    var shareIn = field(form, 'First half\'s share of the goals (%)', '45');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function whole(text, most) { var t = String(text).trim(); return /^\d{1,2}$/.test(t) && Number(t) <= most ? Number(t) : NaN; }
+    function run() {
+      var lh = rate(homeIn.value), la = rate(awayIn.value), m = whole(minIn.value, 90), hg = whole(hgIn.value, 20), ag = whole(agIn.value, 20), sh = shareOf(shareIn.value);
+      if (!(lh > 0) || !(la > 0)) return show(out, [problem(RATE_PROBLEM)]);
+      if (isNaN(m)) return show(out, [problem('The minutes played must be a whole number from 0 to 90.')]);
+      if (isNaN(hg) || isNaN(ag)) return show(out, [problem('Each team\'s goals so far must be a whole number from 0 to 20.')]);
+      if (!(sh > 0)) return show(out, [problem('The first half\'s share must be a percentage above 0 and below 100, with at most one decimal place, such as 45.')]);
+      var left = m <= 45 ? (1 - sh) + sh * (45 - m) / 45 : (1 - sh) * (90 - m) / 45, r = B.inPlay(lh, la, left, hg - ag);
+      var lines = [
+        'Share of the goals still to come: ' + pctAt(left, 1),
+        'Expected goals still to come: home ' + fixed(left * lh, 3) + ', away ' + fixed(left * la, 3),
+        '',
+        'Final result from ' + hg + '–' + ag + ' after ' + m + ' minutes:',
+        '  Home win: ' + pct(r.home) + (r.home > 0 ? ', fair price ' + fixed(1 / r.home, 2) : ''),
+        '  Draw: ' + pct(r.draw) + (r.draw > 0 ? ', fair price ' + fixed(1 / r.draw, 2) : ''),
+        '  Away win: ' + pct(r.away) + (r.away > 0 ? ', fair price ' + fixed(1 / r.away, 2) : '')
+      ];
+      show(out, [mathsBox(lines), plain('As the clock runs, fewer goals are still to come, so the score so far counts for more. The model leaves out red cards, injuries and teams changing how they play when ahead or behind.')]);
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+    run();
+  }
+
   T.register('odds', oddsTool);
   T.register('acca', accaTool);
   T.register('goals', goalsTool);
@@ -515,4 +630,7 @@
   T.register('record', recordTool);
   T.register('kellymulti', kellyMultiTool);
   T.register('exchange', exchangeTool);
+  T.register('freebet', freeBetTool);
+  T.register('hedge', hedgeTool);
+  T.register('inplay', inPlayTool);
 })();

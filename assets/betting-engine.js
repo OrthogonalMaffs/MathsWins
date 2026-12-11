@@ -12,7 +12,9 @@
  * half-time/full-time; Module 9 Asian handicaps; Module 10 Kelly stakes,
  * bankroll growth and losing runs; Module 11 how far luck moves a record, and
  * closing-line value; Module 12 Kelly stakes for several bets at once; Module 13
- * exchange commission, lay liability and break-even chances. Every figure a tool shows is rounded by
+ * exchange commission, lay liability and break-even chances; Module 14 free-bet
+ * value and lay-offs; Module 15 hedging and cash-out; Module 16 in-play chances.
+ * Every figure a tool shows is rounded by
  * the one rule in /assets/tool-numbers.js, which the tools read.
  *
  * A price is held as { kind, num, den, decimal }: kind 'fractional' (num/den as
@@ -351,6 +353,34 @@
   // The chance a bet must have to break even: 1 ÷ its price after commission.
   function breakEven(decimal, commission) { return 1 / afterCommission(decimal, commission); }
 
+  // --- Free bets (Module 14) --------------------------------------------------------
+  // A free bet's stake is not returned: if it wins at decimal price `decimal` it
+  // pays stake × (price − 1). Its value on a fair chance p is that times p.
+  function freeBetValue(stake, decimal, p) { return stake * (decimal - 1) * p; }
+  // Laying off a free bet backed at `back`: the lay stake at `lay` (commission c)
+  // that leaves the same amount whichever way it goes, and that amount.
+  function freeLayStake(stake, back, lay, commission) { return stake * (back - 1) / (lay - commission); }
+  function freeLayKept(stake, back, lay, commission) { return freeLayStake(stake, back, lay, commission) * (1 - commission); }
+
+  // --- Hedging (Modules 14 and 15) -------------------------------------------------
+  // A back of `stake` at `back`, laid at `lay` (commission c) so that it comes
+  // out the same whichever way: lay stake = stake × back ÷ (lay − c).
+  function equalLay(stake, back, lay, commission) { return stake * back / (lay - commission); }
+  // What that leaves either way: the lay's winnings less the back stake.
+  function equalLayResult(stake, back, lay, commission) { return equalLay(stake, back, lay, commission) * (1 - commission) - stake; }
+  // A fair cash-out of a back bet that would return stake × back: that return times the chance it now has.
+  function fairCashOut(stake, back, pNow) { return stake * back * pNow; }
+
+  // --- In-play (Module 16) ------------------------------------------------------------
+  // Partway through a match, with `remaining` the share of each side's goals
+  // still to come and the home side `lead` goals ahead (negative if behind):
+  // the chance of each final result, the goals still to come being Poisson.
+  function inPlay(lambdaHome, lambdaAway, remaining, lead) {
+    var diff = goalDiff(remaining * lambdaHome, remaining * lambdaAway), r = { home: 0, draw: 0, away: 0 };
+    for (var d = -MOST_GOALS; d <= MOST_GOALS; d++) { var f = lead + d; if (f > 0) r.home += diff[d]; else if (f === 0) r.draw += diff[d]; else r.away += diff[d]; }
+    return r;
+  }
+
   var api = {
     MAX_TERM: MAX_TERM, MAX_DECIMAL: MAX_DECIMAL,
     price: price, toDecimal: toDecimal, simplestFraction: simplestFraction,
@@ -365,7 +395,9 @@
     kelly: kelly, growth: growth, losingRun: losingRun, losingRunShortcut: losingRunShortcut,
     roiSpread: roiSpread, betsNeeded: betsNeeded, normal: normal, luckChance: luckChance, closingValue: closingValue,
     multiKelly: multiKelly, multiGrowth: multiGrowth,
-    afterCommission: afterCommission, liability: liability, layAsBack: layAsBack, breakEven: breakEven
+    afterCommission: afterCommission, liability: liability, layAsBack: layAsBack, breakEven: breakEven,
+    freeBetValue: freeBetValue, freeLayStake: freeLayStake, freeLayKept: freeLayKept,
+    equalLay: equalLay, equalLayResult: equalLayResult, fairCashOut: fairCashOut, inPlay: inPlay
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwBetting = api;
