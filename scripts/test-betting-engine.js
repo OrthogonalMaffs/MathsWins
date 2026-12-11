@@ -371,6 +371,13 @@ check(B.multiKelly([{ p: 0.5, decimal: 1.91 }])[0] === 0, 'no edge: no stake');
   check(Math.abs(wins - loses) < 1e-9 && Math.abs(loses - B.equalLayResult(F, b, l, c)) < 1e-9, 'a back laid to come out equal does, ' + t.join(', '));
 });
 check(Math.abs(B.fairCashOut(10, 5, 0.4) - 20) < 1e-12, 'fair cash-out: the return times the chance now');
+// A selection's fair chance in proportion matches the market's: the same as fairProportional for that selection.
+[[2.1, 3.4, 3.6], [1.25, 6, 11], [6, 1.5, 4.5]].forEach(function (m) {
+  var book = m.reduce(function (t, d) { return t + 1 / d; }, 0), fair = B.fairProportional(m);
+  m.forEach(function (d, i) { check(Math.abs(B.fairInProportion(d, book) - fair[i]) < 1e-12, 'one selection\'s fair chance in proportion, ' + m.join(', ')); });
+});
+// A stake-returned free bet is worth the whole return times the chance; at the price's own chance that is the stake.
+check(Math.abs(B.freeBetValueReturned(10, 6, 1 / 6) - 10) < 1e-12 && Math.abs(B.freeBetValueReturned(10, 6, B.fairInProportion(6, 1.05)) - 10 / 1.05) < 1e-12, 'stake-returned free bet value');
 
 // 16. In-play: with everything still to come and level, it's the whole match;
 // with nothing to come, the score decides; and the chances match a simulation of

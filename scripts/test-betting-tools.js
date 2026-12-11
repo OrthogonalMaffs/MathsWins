@@ -67,15 +67,21 @@ document.readyState = 'interactive';
 loaded.forEach(function (fn) { fn(); });
 
 // Runs one tool with the given field values; returns { lines, error }.
-function use(name, values) {
+function use(name, values, choices) {
   var ui = sections.filter(function (s) { return s.name === name; })[0].ui;
   var form = ui.all(function (c) { return c.tagName === 'FORM'; })[0];
   var inputs = ui.all(function (c) { return c.tagName === 'INPUT'; });
   values.forEach(function (v, i) { inputs[i].value = v; });
+  // Drop-down choices, in order, when a tool has any.
+  var selects = ui.all(function (c) { return c.tagName === 'SELECT'; });
+  (choices || []).forEach(function (v, i) { selects[i].value = v; });
   form.listeners.submit({ preventDefault: function () {} });
   var out = ui.querySelector('.tool-out');
-  var err = out.querySelector('.tool-error'), mb = out.querySelector('.mb');
-  return { error: err ? err.textContent : null, lines: mb ? mb.textContent.split('\n') : [], text: out.textContent };
+  // Every maths box the tool shows, not just the first: each one's working is checked.
+  var err = out.querySelector('.tool-error'), boxes = out.all(function (c) { return (' ' + c.className + ' ').indexOf(' mb ') !== -1; });
+  var lines = [];
+  boxes.forEach(function (mb) { lines = lines.concat(mb.textContent.split('\n')); });
+  return { error: err ? err.textContent : null, lines: lines, text: out.textContent };
 }
 
 // --- Inputs ------------------------------------------------------------------
@@ -231,13 +237,25 @@ var zSeed = 13;
 function zRand() { zSeed = (zSeed * 16807) % 2147483647; return zSeed / 2147483647; }
 function zPrice() { return (1.01 + Math.floor(zRand() * 1500) / 100).toFixed(2); }
 if (TOOLS.indexOf('freebet') !== -1) {
+  // Fields: free stake, back price, book %, lay price, commission %, qualifying stake, back and lay; the drop-down is the type.
   for (var fi = 0; fi < 1500; fi++) {
-    var fb = zPrice(), fv = [(Math.floor(zRand() * 20000) / 100 + 0.01).toFixed(2), fb, (Number(fb) + Math.floor(zRand() * 50) / 100).toFixed(2), String(Math.floor(zRand() * 100) / 10)];
-    record('freebet', fv, use('freebet', fv), true);
+    var fb = zPrice(), qb = zPrice();
+    var fv = [(Math.floor(zRand() * 20000) / 100 + 0.01).toFixed(2), fb, String(100 + Math.floor(zRand() * 300) / 10), fi % 4 === 0 ? '' : (Number(fb) + Math.floor(zRand() * 50) / 100).toFixed(2), String(Math.floor(zRand() * 100) / 10),
+      fi % 3 === 0 ? '' : (Math.floor(zRand() * 5000) / 100 + 0.01).toFixed(2), qb, (Number(qb) + Math.floor(zRand() * 20) / 100).toFixed(2)];
+    record('freebet', fv, use('freebet', fv, [fi % 2 ? 'sr' : 'snr']), true);
   }
-  var fm = use('freebet', ['10', '6.00', '6.20', '5']).lines.join('\n');
-  if (fm.indexOf('= £8.13') === -1 || fm.indexOf('= £7.72') === -1) failures.push('freebet: Module 14\'s figures are not given (lay £8.13, kept £7.72)');
-  [['0', '6', '6.2', '5'], ['10', '1', '6.2', '5'], ['10', '6', '6.2', '50']].forEach(function (v) { if (!use('freebet', v).error) failures.push('freebet ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+  // Module 14's figures, and the free-bet page's examples, must be what the tool gives.
+  var fm = use('freebet', ['10', '6.00', '105', '6.20', '5', '10', '2.10', '2.16'], ['snr']).lines.join('\n');
+  ['Fair chance: 1 ÷ (6.00 × 105%) = 15.87%', '= £7.94', 'Lay stake: £10.00 × (6.00 − 1) ÷ (6.20 − 5%) = £8.13', '= £7.72', 'Qualifying lay: £10.00 × 2.10 ÷ (2.16 − 5%) = £9.95', '= −£0.55', 'Whole offer, laid off: about £7.18'].forEach(function (want) {
+    if (fm.indexOf(want) === -1) failures.push('freebet: Module 14\'s figures are not given: missing "' + want + '"');
+  });
+  var sr = use('freebet', ['10', '6.00', '105', '', '5', '', '', ''], ['sr']).lines.join('\n');
+  if (sr.indexOf('Value: £10.00 × 6.00 ÷ (6.00 × 105%) = £9.52') === -1) failures.push('freebet: a stake-returned free bet at 6.00 on a 105% book is not worth £9.52');
+  var short = use('freebet', ['10', '2.00', '105', '', '5', '', '', ''], ['snr']).lines.join('\n');
+  if (short.indexOf('= £4.76') === -1) failures.push('freebet: a stake-not-returned free bet at 2.00 on a 105% book is not worth £4.76');
+  [['0', '6', '105', '', '5', '', '', ''], ['10', '1', '105', '', '5', '', '', ''], ['10', '6', '99', '', '5', '', '', ''], ['10', '6', '105', '6.2', '50', '', '', ''], ['10', '6', '105', '6.2', '5', '10', '2.1', '']].forEach(function (v) {
+    if (!use('freebet', v, ['snr']).error) failures.push('freebet ' + JSON.stringify(v) + ': accepted an input it should refuse');
+  });
 }
 if (TOOLS.indexOf('hedge') !== -1) {
   for (var hi = 0; hi < 1500; hi++) {
@@ -258,6 +276,23 @@ if (TOOLS.indexOf('inplay') !== -1) {
   }
   [['1.62', '0.968', '91', '0', '0', '45'], ['1.62', '0.968', '35', '21', '0', '45'], ['1.62', '0.968', '35', '1', '0', '100']].forEach(function (v) { if (!use('inplay', v).error) failures.push('inplay ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
 }
+// The free-bet calculator page uses the same freebet tool, and its worked examples are written by hand:
+// every figure in them must be what the engine gives.
+(function () {
+  var page = fs.readFileSync(path.join(ROOT, 'tools/free-bet-calculator/index.html'), 'utf8'), E = context.mwBetting, N2 = context.mwNumbers;
+  function gbp(x) { return '£' + N2.decimals(x, 2); }
+  var want = [
+    '<section class="tool" data-tool="freebet">',
+    '<script src="/assets/betting-tools.js"></script>',
+    '= ' + gbp(E.freeBetValue(10, 2, E.fairInProportion(2, 1.05))),
+    '= ' + gbp(E.freeBetValue(10, 6, E.fairInProportion(6, 1.05))),
+    'At any price: £10 ÷ 105% = ' + gbp(E.freeBetValueReturned(10, 6, E.fairInProportion(6, 1.05))),
+    '= ' + gbp(E.freeLayStake(10, 6, 6.2, 0.05)),
+    '× (1 − 5%) = ' + gbp(E.freeLayKept(10, 6, 6.2, 0.05))
+  ];
+  want.forEach(function (w) { if (page.indexOf(w) === -1) failures.push('tools/free-bet-calculator: missing "' + w + '" (its examples must match the engine and it must use the freebet tool)'); });
+  ['removes all gambling', 'guaranteed', 'optimal'].forEach(function (w) { if (page.toLowerCase().indexOf(w) !== -1) failures.push('tools/free-bet-calculator: says "' + w + '"'); });
+})();
 // Every betting tool must be run here; a new tool without cases fails.
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-betting-tools.js'); });
 

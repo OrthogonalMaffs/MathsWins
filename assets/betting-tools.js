@@ -24,7 +24,7 @@
   var el = parts.el, field = parts.field, button = parts.button, mathsBox = parts.mathsBox,
     plain = parts.plain, problem = parts.problem, show = parts.show, fixed = parts.fixed,
     pounds = parts.pounds, amount = parts.amount, sumLines = parts.sumLines, pct = parts.pct,
-    placesOf = parts.placesOf;
+    placesOf = parts.placesOf, select = parts.select;
 
   // --- Module 1: reading a price ----------------------------------------------
   function oddsTool(ui) {
@@ -512,32 +512,65 @@
   var COMMISSION_PROBLEM = 'The commission must be a percentage from 0 to 49.9, with at most one decimal place, such as 5 or 2.';
   function freeBetTool(ui) {
     var form = el('form', 'tool-form');
-    form.appendChild(el('p', 'tool-help', 'For a free bet whose stake is not returned: type its stake, the bookmaker\'s price you back it at, the exchange\'s lay price for the same selection, and the exchange\'s commission. It gives the lay stake that makes the result the same either way, and what that keeps.'));
+    form.appendChild(el('p', 'tool-help', 'Type the free bet\'s stake and type, the bookmaker\'s price you back it at, and the book of that market: all its prices\' implied chances added up. The lay price, commission and qualifying bet are optional: with them it also works out the lay-off and the whole offer.'));
     var freeIn = field(form, 'Free bet stake (£)', '10');
+    var typeIn = select(form, 'Type', [['snr', 'Stake not returned'], ['sr', 'Stake returned']], 'snr');
     var backIn = field(form, 'Back price (bookmaker)', '6.00');
-    var layIn = field(form, 'Lay price (exchange)', '6.20');
+    var bookIn = field(form, 'Book of that market (%)', '105');
+    var layIn = field(form, 'Lay price (exchange, optional)', '6.20');
     var commIn = field(form, 'Commission (%)', '5');
+    var qStakeIn = field(form, 'Qualifying bet stake (£, optional)', '10');
+    var qBackIn = field(form, 'Qualifying back price', '2.10');
+    var qLayIn = field(form, 'Qualifying lay price', '2.16');
     button(form, 'Work it out');
     var out = el('div', 'tool-out');
     ui.appendChild(form); ui.appendChild(out);
 
+    function filled(input) { return String(input.value).trim() !== ''; }
     function run() {
-      var F = amount(freeIn.value, 1e5), b = decimalOf(backIn.value), l = decimalOf(layIn.value), c = commissionOf(commIn.value);
+      var F = amount(freeIn.value, 1e5), sr = typeIn.value === 'sr', b = decimalOf(backIn.value);
+      var bt0 = String(bookIn.value).trim(), book = /^\d{3}(\.\d)?$/.test(bt0) ? Number(bt0) / 100 : NaN;
       if (!(F > 0)) return show(out, [problem('The free bet stake must be an amount above £0 and no more than £100,000, with at most two decimal places.')]);
-      if (isNaN(b) || isNaN(l)) return show(out, [problem(PRICE_PROBLEM)]);
-      if (isNaN(c)) return show(out, [problem(COMMISSION_PROBLEM)]);
-      var Ft = pounds(F), bt = fixed(b, 2), lt = fixed(l, 2), ct = fixed(c * 100, placesOf(String(commIn.value).trim())) + '%';
-      var lay = B.freeLayStake(F, b, l, c), kept = B.freeLayKept(F, b, l, c);
+      if (isNaN(b)) return show(out, [problem(PRICE_PROBLEM)]);
+      if (!(book >= 1 && book <= 2)) return show(out, [problem('The book must be a percentage from 100 to 200, with at most one decimal place, such as 105. A bookmaker\'s book is above 100%.')]);
+      var Ft = pounds(F), bt = fixed(b, 2), bookT = fixed(book * 100, placesOf(bt0)) + '%';
+      var p = B.fairInProportion(b, book), value = sr ? B.freeBetValueReturned(F, b, p) : B.freeBetValue(F, b, p);
       var lines = [
-        'Lay stake: ' + Ft + ' × (' + bt + ' − 1) ÷ (' + lt + ' − ' + ct + ') = ' + pounds(lay),
-        'Liability: ' + pounds(lay * (l - 1)),
-        'Kept either way: ' + Ft + ' × (' + bt + ' − 1) ÷ (' + lt + ' − ' + ct + ') × (1 − ' + ct + ') = ' + pounds(kept),
-        'That is ' + pctAt(kept / F, 1) + ' of the free bet.',
-        '',
-        'Its value on the back price\'s own chance:',
-        '  ' + Ft + ' × (' + bt + ' − 1) ÷ ' + bt + ' = ' + pounds(B.freeBetValue(F, b, 1 / b))
+        'Fair chance: 1 ÷ (' + bt + ' × ' + bookT + ') = ' + pctAt(p, 2),
+        'Value: ' + Ft + ' × ' + (sr ? bt : '(' + bt + ' − 1)') + ' ÷ (' + bt + ' × ' + bookT + ') = ' + pounds(value),
+        'That is ' + pctAt(value / F, 1) + ' of the free bet.'
       ];
-      show(out, [mathsBox(lines), plain('Laying off fixes what the free bet is worth, less the gap between the back and lay prices and the commission. Its value on the back price\'s own chance still includes the bookmaker\'s margin; the lesson above takes that out. The liability must be in your exchange account to place the lay.')]);
+      var boxes = [mathsBox(lines)], notes = ['The value is the pay-out times the fair chance, with the bookmaker\'s margin taken out in proportion to the prices. ' + (sr ? 'A stake-returned free bet pays the stake back too, so it\'s worth close to its stake at any price, less the margin.' : 'A stake-not-returned free bet loses the stake from the pay-out, so it keeps more of its value at longer prices.')];
+      var kept = null;
+      if (filled(layIn)) {
+        var l = decimalOf(layIn.value), c = commissionOf(commIn.value);
+        if (isNaN(l)) return show(out, [problem(PRICE_PROBLEM + ' Or leave the lay price empty.')]);
+        if (isNaN(c)) return show(out, [problem(COMMISSION_PROBLEM)]);
+        var lt = fixed(l, 2), ct = fixed(c * 100, placesOf(String(commIn.value).trim())) + '%', top = Ft + ' × ' + (sr ? bt : '(' + bt + ' − 1)');
+        var lay = sr ? B.equalLay(F, b, l, c) : B.freeLayStake(F, b, l, c);
+        kept = lay * (1 - c);
+        boxes.push(mathsBox([
+          'Lay stake: ' + top + ' ÷ (' + lt + ' − ' + ct + ') = ' + pounds(lay),
+          'Liability: ' + pounds(lay * (l - 1)),
+          'Kept either way: ' + top + ' ÷ (' + lt + ' − ' + ct + ') × (1 − ' + ct + ') = ' + pounds(kept),
+          'That is ' + pctAt(kept / F, 1) + ' of the free bet.'
+        ]));
+        if (filled(qStakeIn)) {
+          var S = amount(qStakeIn.value, 1e5), qb = decimalOf(qBackIn.value), ql = decimalOf(qLayIn.value);
+          if (!(S > 0)) return show(out, [problem('The qualifying stake must be an amount above £0 and no more than £100,000, with at most two decimal places, or left empty.')]);
+          if (isNaN(qb) || isNaN(ql)) return show(out, [problem(PRICE_PROBLEM)]);
+          var St = pounds(S), qbt = fixed(qb, 2), qlt = fixed(ql, 2), qLay = B.equalLay(S, qb, ql, c), result = B.equalLayResult(S, qb, ql, c);
+          boxes.push(mathsBox([
+            'Qualifying lay: ' + St + ' × ' + qbt + ' ÷ (' + qlt + ' − ' + ct + ') = ' + pounds(qLay),
+            'Qualifying bet, either way: ' + St + ' × ' + qbt + ' ÷ (' + qlt + ' − ' + ct + ') × (1 − ' + ct + ') − ' + St + ' = ' + (result < 0 ? '−' : '') + pounds(Math.abs(result)),
+            'Whole offer, laid off: about ' + (kept + result < 0 ? '−' : '') + pounds(Math.abs(kept + result))
+          ]));
+        }
+        notes.push('Laying off fixes the result once both bets are matched; until the lay is matched, its price can move. The liability must be in your exchange account to place the lay.');
+      }
+      notes.push('An offer is worth a fixed amount, once, under its terms; read them for the minimum price and expiry.');
+      boxes.push(plain(notes.join(' ')));
+      show(out, boxes);
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
     run();

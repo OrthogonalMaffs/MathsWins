@@ -224,7 +224,7 @@ module.exports = {
     }
   ],
 
-  tool: { name: 'freebet', intro: 'Type the free bet\'s stake, the price you back it at, the exchange\'s lay price and its commission; it gives the lay stake, what the free bet keeps either way, and its value on the price\'s own chance.' },
+  tool: { name: 'freebet', intro: 'Type the free bet\'s stake and type, the price you back it at and that market\'s book; it gives the free bet\'s value on the fair chance. With a lay price, commission and a qualifying bet, it also gives the lay-off and what the whole offer is worth.' },
 
   practice: [
     { q: 'What is the fair chance of a selection at {{longBack|dec2}} in a market whose book is {{book|pct0}}?', answer: 'fairLong', explain: '{{whole}} ÷ ({{longBack|dec2}} × {{book|pct0}}) = {{fairLong}}.' },
