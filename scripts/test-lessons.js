@@ -665,7 +665,9 @@ var RELIES_ON = {
   'sports-betting/13': [],
   'sports-betting/14': [],
   'sports-betting/15': [],
-  'sports-betting/16': []
+  'sports-betting/16': [],
+  // Module 1 counts lines and chances; no question relies on a fold, call, equity or raise figure.
+  'lottery/01': []
 };
 function lessonKey(entry) { return entry.course + '/' + (entry.module < 10 ? '0' : '') + entry.module; }
 // Every input and result a value is built from, itself included.

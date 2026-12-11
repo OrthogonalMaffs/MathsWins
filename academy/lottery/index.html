@@ -104,7 +104,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <p class="fs-crumbs"><a href="/academy/">Academy</a><span aria-hidden="true">/</span><span>Lottery Maths</span></p>
 <h1>Lottery Maths</h1>
 <p>A £2 line. Two draws. A 1 in 22.5 million chance. What are you actually buying?</p>
-<p class="fs-start"><button type="button" class="fs-btn" onclick="loadMod(0)">Start module 1 for free</button></p>
+<p class="fs-start"><a class="fs-btn" href="/academy/lottery/module-1/">Start module 1 for free</a></p>
 </div>
 <div class="outer">
 
@@ -112,7 +112,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <section class="fs-buy" aria-labelledby="buy-h">
 <h2 id="buy-h">Choose your access</h2>
 <div id="mw-buy-section">
-<p><a class="fs-btn" href="https://buy.stripe.com/4gMcMYcrr3dtaN59mVcwg0s" target="_blank" rel="noopener">Get full access: <span data-price="lottery"></span></a></p>
+<p data-tier="full"><a class="fs-btn" href="https://buy.stripe.com/4gMcMYcrr3dtaN59mVcwg0s" target="_blank" rel="noopener">Get full access: <span data-price="lottery"></span></a></p>
 <p>Lifetime access to all 6 modules. Pay once. Learn forever.</p>
 </div>
 <p>Want every course? <a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" rel="noopener">MathsWins Premium</a> opens all of them.</p>
@@ -120,7 +120,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <h2 class="fs-band">Modules</h2>
 <div class="fs-lessons">
-<div class="mc" data-module="1" onclick="loadMod(0)"><span class="mc-n" aria-hidden="true">1</span><span class="mn">The combinatorics</span><span class="md">6 from 59, drawn twice. How the two-round format changes the odds.</span></div>
+<a class="mc" data-module="1" href="/academy/lottery/module-1/"><span class="mc-n" aria-hidden="true">1</span><span class="mc-free">Free: start here</span><span class="mn">Counting the lines</span><span class="md">How many lines there are, the odds of every prize, and what two rounds per line change.</span><span class="mq">Module 1</span></a>
 <div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Expected value of a ticket</span><span class="md">What is a £2 lottery ticket actually worth? The answer will depress you.</span></div>
 <div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">"Lucky numbers" & systems</span><span class="md">Every combination is equally likely. Yes, even 1-2-3-4-5-6.</span></div>
 <div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Syndicates & rollovers</span><span class="md">Syndicates, rollovers and Must Be Won rolldowns: can a draw ever be +EV?</span></div>
@@ -160,52 +160,10 @@ This course teaches mathematics, not a way to win.
 
 <script>
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
-function loadMod(i){if(window.mwAuth&&!mwAuth.canOpen('lottery',i+1))return;show('lesson');const c=document.getElementById('content');[modCombo,modEV,modLucky,modSynd,modCost,modPowerball][i](c)}
-
-function modCombo(c){c.innerHTML=`
-<div class="tut">
-<h3>The combinatorics: 6 from 59, twice</h3>
-<p>UK Lotto asks you to pick 6 numbers from 59. Order doesn't matter. Since 7 June 2026, every £2 line is checked against <strong>two separate draws</strong> (Round 1 and Round 2), each using its own set of 59 balls. Start with one round.</p>
-
-<div class="mb"><strong>The formula — "n choose k":</strong>
-
-C(n,k) = n! / (k! × (n−k)!)
-
-C(59,6) = (59 × 58 × 57 × 56 × 55 × 54) / (6 × 5 × 4 × 3 × 2 × 1)
-
-= 32,441,381,280 / 720
-
-= <span class="hl">45,057,474</span></div>
-
-<div class="pt">In one round there are 45,057,474 possible lines. Yours is one of them. P(jackpot in a round) = 1/45,057,474.</div>
-
-<h3>Two rounds: twice the chance, not twice the value</h3>
-<div class="mb">P(jackpot in at least one round) = 1 − (1 − p)²
-where p = 1/45,057,474
-
-= 2p − p² ≈ 2p
-
-= <span class="hl">1 in 22,528,737</span> per £2 line</div>
-
-<div class="pln">In plain English: two draws means two chances, so the jackpot odds per line halve, to about 1 in 22.5 million. Play one line every week and you'd expect to wait around 433,000 years for a jackpot. Modern humans have existed for roughly 300,000.</div>
-
-<h3>Every prize tier (per round)</h3>
-<div class="mb"><strong>Lotto prizes from 7 June 2026, same in each round:</strong>
-
-Match 6: 1 in 45,057,474 → <span class="hl">Jackpot</span> (shared equally by all Match 6 lines in both rounds)
-Match 5 + Bonus: 1 in 7,509,579 → £1,000,000
-Match 5: 1 in 144,415 → £1,000 <span class="neg">(was £1,750)</span>
-Match 4: 1 in 2,180 → £50 <span class="neg">(was £140)</span>
-Match 3: 1 in 96.2 → £10 <span class="neg">(was £30)</span>
-Match 2: 1 in 10.3 → £1 <span class="neg">(was a £2 Lucky Dip)</span>
-
-Any prize, one round: 1 in 9.2
-Any prize, either round (per £2 line): <span class="hl">1 in 4.9</span></div>
-
-<div class="pln">"1 in 4.9 chance of winning" is the headline. The fine print: the most common "win" is £1 — half your stake back. And 79.5% of lines still win nothing at all. The chance of winning something went up because the prizes went down. Module 2 shows what that does to the value of a ticket.</div>
-
-<div class="pt">Source: The National Lottery, Lotto Game Procedures, Edition 22 (effective 7 June 2026). Odds are per round unless marked "per line".</div>
-</div>`}
+// Keyed by module number, so a module that moves to its own lesson page
+// (academy/lottery/module-N/) is removed without renumbering the rest.
+var MOD_FUNCS={2:modEV,3:modLucky,4:modSynd,5:modCost,6:modPowerball};
+function loadMod(i){if(window.mwAuth&&!mwAuth.canOpen('lottery',i+1))return;show('lesson');const c=document.getElementById('content');MOD_FUNCS[i+1](c)}
 
 function modEV(c){c.innerHTML=`
 <div class="tut">
