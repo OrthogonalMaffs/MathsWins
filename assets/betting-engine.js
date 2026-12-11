@@ -357,6 +357,11 @@
   // A free bet's stake is not returned: if it wins at decimal price `decimal` it
   // pays stake × (price − 1). Its value on a fair chance p is that times p.
   function freeBetValue(stake, decimal, p) { return stake * (decimal - 1) * p; }
+  // A stake-returned free bet pays the whole return, stake × price, if it wins.
+  function freeBetValueReturned(stake, decimal, p) { return stake * decimal * p; }
+  // One selection's fair chance when its market's book is `book` and the margin
+  // is taken out in proportion (Module 3): 1 ÷ (price × book).
+  function fairInProportion(decimal, book) { return 1 / (decimal * book); }
   // Laying off a free bet backed at `back`: the lay stake at `lay` (commission c)
   // that leaves the same amount whichever way it goes, and that amount.
   function freeLayStake(stake, back, lay, commission) { return stake * (back - 1) / (lay - commission); }
@@ -396,7 +401,7 @@
     roiSpread: roiSpread, betsNeeded: betsNeeded, normal: normal, luckChance: luckChance, closingValue: closingValue,
     multiKelly: multiKelly, multiGrowth: multiGrowth,
     afterCommission: afterCommission, liability: liability, layAsBack: layAsBack, breakEven: breakEven,
-    freeBetValue: freeBetValue, freeLayStake: freeLayStake, freeLayKept: freeLayKept,
+    freeBetValue: freeBetValue, freeBetValueReturned: freeBetValueReturned, fairInProportion: fairInProportion, freeLayStake: freeLayStake, freeLayKept: freeLayKept,
     equalLay: equalLay, equalLayResult: equalLayResult, fairCashOut: fairCashOut, inPlay: inPlay
   };
   if (typeof module === 'object' && module.exports) module.exports = api;

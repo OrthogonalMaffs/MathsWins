@@ -6,7 +6,7 @@
 <title>Free bet calculator — what a free bet is worth | MathsWins</title>
 <meta name="description" content="Work out what a free bet is really worth: stake-not-returned and stake-returned bets, qualifying bet costs, and laying off at an exchange.">
 <meta property="og:title" content="Free bet calculator — what a free bet is worth">
-<meta property="og:description" content="Your £20 free bet isn't worth £20. Calculate its real value, find the optimal odds, and learn the lay-off strategy for guaranteed profit.">
+<meta property="og:description" content="Work out what a free bet is worth on the market&#39;s fair chance, for stake-not-returned and stake-returned bets, and what laying it off on an exchange keeps.">
 <meta property="og:url" content="https://mathswins.co.uk/tools/free-bet-calculator/">
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
 <meta property="og:type" content="website">
@@ -18,73 +18,10 @@
 <link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/content.css">
 
 <style>
-.stats-bar{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    overflow: hidden;
-    margin-bottom: 2.5rem}
-.stat-cell{
-    background: var(--surface);
-    padding: 1rem;
-    text-align: center}
-.stat-num{
-    font-family:var(--fs-mono);
-    font-size: 1.4rem;
-    font-weight: 500;
-    color: var(--blue);
-    display: block}
-.stat-label{
-    font-family:var(--fs-body);
-    font-size:0.875rem;
-    color: var(--muted);
-    margin-top: 0.2rem}
-.tab-row{
-    display: flex;
-    gap: 0;
-    margin-bottom: 2rem;
-    border-bottom: 2px solid var(--border)}
-.tab-btn{
-    font-family:var(--fs-body);
-    font-size:0.952rem;
-    font-weight: 600;
-    padding: 0.75rem 1.5rem;
-    background: none;
-    border: none;
-    color: var(--muted);
-    cursor: pointer;
-    border-bottom: 2px solid transparent;
-    margin-bottom: -2px;
-    transition: color 0.2s, border-color 0.2s}
-.tab-btn:hover{ color: var(--text)}
-.tab-btn.active{
-    color: var(--blue);
-    border-bottom-color: var(--blue)}
-.panel{ display: none}
-.panel.active{ display: block}
-.form-grid{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
-    margin-bottom: 1.5rem}
-@media (max-width: 600px){.form-grid{ grid-template-columns: 1fr}}
-.form-group{ display: flex; flex-direction: column; gap: 0.35rem}
-.form-group.full-width{ grid-column: 1 / -1}
-.form-label{
-    font-family:var(--fs-body);
-    font-size:0.896rem;
-    font-weight: 600;
-    color: var(--text-bright)}
-.form-hint{
-    font-family:var(--fs-body);
-    font-size:0.918rem;
-    color: var(--muted)}
-input[type="number"],select{
     font-family:var(--fs-mono);
     font-size: 1rem;
     padding: 0.65rem 0.85rem;
@@ -94,89 +31,11 @@ input[type="number"],select{
     outline: none;
     transition: border-color 0.2s;
     width: 100%}
-input[type="number"]:focus,select:focus{
     border-color: var(--blue)}
-input[type="number"]::placeholder{ color: var(--muted)}
-.toggle-row{
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem}
-.toggle-opt{
-    font-family:var(--fs-body);
-    font-size:0.952rem;
-    font-weight: 600;
-    padding: 0.5rem 1.25rem;
-    background: var(--surface2);
-    border: 1px solid var(--border2);
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.2s}
-.toggle-opt.active{
-    background: var(--blue-dim);
-    border-color: var(--blue);
-    color: var(--blue)}
-.calc-btn{
-    font-family:var(--fs-body);
-    font-weight: 700;
-    font-size: 1rem;
-    padding: 0.85rem 2.5rem;
-    background: var(--blue);
-    color: #fff;
-    border: none;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.1s;
-    display: block;
-    width: 100%;
-    margin-bottom: 2rem}
-.calc-btn:hover{ background: var(--blue)}
-.calc-btn:active{ transform: scale(0.98)}
-.results{
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 1.75rem;
-    margin-bottom: 2rem}
-.results-title{
     font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;
     font-size:0.936rem;
     color: var(--text-bright);
     margin-bottom: 1.25rem}
-.result-row{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.6rem 0;
-    border-bottom: 1px solid var(--border)}
-.result-row:last-child{ border-bottom: none}
-.result-label{
-    font-family:var(--fs-body);
-    font-size:1rem;
-    color: var(--text)}
-.result-value{
-    font-family:var(--fs-mono);
-    font-size: 1.05rem;
-    font-weight: 500}
-.result-value.positive{ color: var(--green-bright)}
-.result-value.negative{ color: var(--red-bright)}
-.result-value.neutral{ color: var(--text-bright)}
-.result-value.accent{ color: var(--blue)}
-.result-highlight{
-    margin-top: 1.25rem;
-    padding: 1rem 1.25rem;
-    font-family:var(--fs-body);
-    font-size:1rem;
-    line-height: 1.5}
-.result-highlight.good{
-    background: var(--green-dim);
-    border-left: 3px solid var(--green-bright);
-    color: var(--green-bright)}
-.result-highlight.warn{
-    background: var(--red-dim);
-    border-left: 3px solid var(--red-bright);
-    color: var(--red-bright)}
-.result-highlight.info{
-    background: var(--cyan-dim);
-    border-left: 3px solid var(--cyan);
-    color: var(--cyan)}
 .mb{
     background: var(--surface2);
     border: 1px solid var(--border2);
@@ -238,8 +97,6 @@ input[type="number"]::placeholder{ color: var(--muted)}
     border-bottom: 1px solid transparent;
     transition: border-color 0.2s}
 .cta-link:hover{ border-bottom-color: var(--blue)}
-@media (max-width: 600px){.tab-btn{ padding: 0.6rem 0.8rem; font-size:0.875rem}
-.stats-bar{ grid-template-columns: repeat(2, 1fr)}}
 </style>
 <!-- gen:analytics -->
 <script>
@@ -306,7 +163,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 {"@context":"https://schema.org","@type":"WebApplication","name":"Free Bet Calculator","url":"https://mathswins.co.uk/tools/free-bet-calculator/","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a free bet actually worth?","acceptedAnswer":{"@type":"Answer","text":"A Stake Not Returned (SNR) free bet is worth approximately (odds-1)/odds of its face value. A £10 free bet at 2/1 is worth about £6.67."}},{"@type":"Question","name":"What's the difference between SNR and SR free bets?","acceptedAnswer":{"@type":"Answer","text":"SNR (Stake Not Returned) means you only get the profit. SR (Stake Returned) means you also get the stake back. SR free bets are worth their full face value."}},{"@type":"Question","name":"How do I use a free bet for guaranteed profit?","acceptedAnswer":{"@type":"Answer","text":"Place the free bet on one outcome, then lay (bet against) at an exchange. The difference between back and lay minus commission is your guaranteed profit."}},{"@type":"Question","name":"Are free bets really free?","acceptedAnswer":{"@type":"Answer","text":"The free bet itself costs nothing, but qualifying usually requires placing a real-money bet first. Factor in qualifying losses when calculating true profit."}},{"@type":"Question","name":"What odds should I use for a free bet?","acceptedAnswer":{"@type":"Answer","text":"Higher odds = higher value from SNR free bets but more variance. For matched betting, use odds between 3.0-6.0 for the best balance of value and reliability."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a free bet actually worth?","acceptedAnswer":{"@type":"Answer","text":"Its pay-out times the chance it wins. For a stake-not-returned free bet that is stake × (price − 1) × the fair chance. With the bookmaker's margin taken out, a £10 free bet at 6.00 on a 105% book is worth about £7.94, and at 2.00 about £4.76."}},{"@type":"Question","name":"What's the difference between SNR and SR free bets?","acceptedAnswer":{"@type":"Answer","text":"A stake-not-returned (SNR) free bet pays only the profit if it wins; a stake-returned (SR) one pays the stake back too. A stake-returned free bet is worth close to its stake at any price, less the margin: about £9.52 for £10 on a 105% book."}},{"@type":"Question","name":"How does laying off a free bet work?","acceptedAnswer":{"@type":"Answer","text":"Back the free bet at the bookmaker and lay the same selection on an exchange, with a lay stake of stake × (back price − 1) ÷ (lay price − commission). The result is then the same either way: about £7.72 from a £10 free bet at 6.00, laid at 6.20 with 5% commission."}},{"@type":"Question","name":"Are free bets really free?","acceptedAnswer":{"@type":"Answer","text":"The free bet costs nothing, but most offers need a qualifying bet with your own money first, which costs a little even when laid off. An offer is worth a fixed amount, once, under its terms."}},{"@type":"Question","name":"Does the price I use a free bet on matter?","acceptedAnswer":{"@type":"Answer","text":"For a stake-not-returned free bet, yes: it keeps more of its value at longer prices, because the lost stake is a smaller share of the pay-out. For a stake-returned free bet the price matters much less."}}]}
 </script>
 </head>
 <body class="fs fs-page fs-tool">
@@ -317,192 +174,55 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="fs-head t-ink" data-sign="−">
 <p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Free bet calculator</span></p>
 <h1>Free bet calculator</h1>
-<p>Your £20 free bet isn't worth £20. Calculate its real value — and the optimal strategy for using it.</p>
+<p>A free bet usually doesn't return its stake, so it's worth less than its face value. Work out what it's worth on the market's fair chance, and what laying it off keeps.</p>
 <p class="fs-start"><a class="fs-btn" href="/academy/sports-betting/">Sports Betting Maths Course</a></p>
 </div>
 <div class="container">
 
-  <!-- Nav -->
-    <!-- Hero -->
-    <!-- Stats Bar -->
-  <div class="stats-bar">
-    <div class="stat-cell">
-      <span class="stat-num">50%</span>
-      <div class="stat-label">SNR value at evens</div>
-    </div>
-    <div class="stat-cell">
-      <span class="stat-num">80%</span>
-      <div class="stat-label">SNR value at 5.00</div>
-    </div>
-    <div class="stat-cell">
-      <span class="stat-num">100%</span>
-      <div class="stat-label">SR value (any odds)</div>
-    </div>
-    <div class="stat-cell">
-      <span class="stat-num">£0</span>
-      <div class="stat-label">Cost of this tool</div>
-    </div>
+  <div class="lesson">
+  <section class="tool" data-tool="freebet">
+  <h2>Free bet calculator</h2>
+  <div class="tool-ui"></div>
+  <noscript><p>This calculator needs JavaScript. The maths it uses is set out below.</p></noscript>
+  </section>
   </div>
 
-  <!-- Tabs -->
-  <div class="tab-row">
-    <button class="tab-btn active" data-tab="value">Free bet value</button>
-    <button class="tab-btn" data-tab="qualifying">Qualifying bet</button>
-    <button class="tab-btn" data-tab="layoff">Lay-off calculator</button>
-  </div>
-
-  <!-- Panel 1: Free Bet Value -->
-  <div class="panel active" id="panel-value">
-    <div class="toggle-row">
-      <button class="toggle-opt active" data-type="SNR">SNR (stake not returned)</button>
-      <button class="toggle-opt" data-type="SR">SR (stake returned)</button>
-    </div>
-    <div class="form-grid">
-      <div class="form-group">
-        <label class="form-label">Free bet value (£)</label>
-        <input type="number" id="fb-value" value="20" min="0.01" step="0.01" placeholder="20.00">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Odds (decimal)</label>
-        <input type="number" id="fb-odds" value="4.00" min="1.01" step="0.01" placeholder="4.00">
-        <span class="form-hint">Higher odds = higher free bet value (SNR)</span>
-      </div>
-    </div>
-    <button class="calc-btn" id="calc-value">Calculate value</button>
-    <div class="results" id="results-value" style="display:none"></div>
-  </div>
-
-  <!-- Panel 2: Qualifying Bet -->
-  <div class="panel" id="panel-qualifying">
-    <div class="form-grid">
-      <div class="form-group">
-        <label class="form-label">Qualifying stake (£)</label>
-        <input type="number" id="q-stake" value="20" min="0.01" step="0.01">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Qualifying odds (decimal)</label>
-        <input type="number" id="q-odds" value="2.00" min="1.01" step="0.01">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Free bet awarded (£)</label>
-        <input type="number" id="q-freebet" value="20" min="0.01" step="0.01">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Free bet type</label>
-        <select id="q-type">
-          <option value="SNR">SNR (stake not returned)</option>
-          <option value="SR">SR (stake returned)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Free bet odds (decimal)</label>
-        <input type="number" id="q-fbodds" value="5.00" min="1.01" step="0.01">
-        <span class="form-hint">What odds will you use the free bet on?</span>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Estimated overround (%)</label>
-        <input type="number" id="q-overround" value="5" min="0" max="30" step="0.1">
-        <span class="form-hint">Typical: 4-6% for match result</span>
-      </div>
-    </div>
-    <button class="calc-btn" id="calc-qualifying">Calculate full offer value</button>
-    <div class="results" id="results-qualifying" style="display:none"></div>
-  </div>
-
-  <!-- Panel 3: Lay-Off -->
-  <div class="panel" id="panel-layoff">
-    <p style="font-family:var(--fs-body); color:var(--cyan); margin-bottom:1.5rem; font-size:1rem">
-      Use this to calculate guaranteed profit by laying off your free bet on a betting exchange (Betfair, Smarkets, etc.).
-    </p>
-    <div class="form-grid">
-      <div class="form-group">
-        <label class="form-label">Free bet value (£)</label>
-        <input type="number" id="l-value" value="20" min="0.01" step="0.01">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Free bet type</label>
-        <select id="l-type">
-          <option value="SNR">SNR (stake not returned)</option>
-          <option value="SR">SR (stake returned)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Back odds (bookmaker)</label>
-        <input type="number" id="l-back" value="5.00" min="1.01" step="0.01">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Lay odds (exchange)</label>
-        <input type="number" id="l-lay" value="5.20" min="1.01" step="0.01">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Exchange commission (%)</label>
-        <input type="number" id="l-comm" value="2" min="0" max="20" step="0.1">
-        <span class="form-hint">Smarkets 2%, Betfair 5% (or lower with discounts)</span>
-      </div>
-    </div>
-    <button class="calc-btn" id="calc-layoff">Calculate guaranteed profit</button>
-    <div class="results" id="results-layoff" style="display:none"></div>
-  </div>
-
-  <!-- How It Works -->
   <div class="how-section">
     <h2>The maths behind free bets</h2>
 
-    <p>A free bet is not free money. Its real value depends on the type of free bet, the odds you use it on, and whether you have access to a betting exchange.</p>
+    <p>A free bet is worth what it pays times the chance it wins. The fair chance is the market's, with the bookmaker's margin taken out in proportion: 1 ÷ (price × book), where the book is all the market's implied chances added up. The examples use a £10 free bet on a market whose book is 105%.</p>
 
-    <h3 style="font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em; font-size:0.864rem; color:var(--blue); margin:1.5rem 0 0.75rem">SNR free bets (stake not returned)</h3>
+    <h3>Stake not returned</h3>
+    <p>Most free bets don't return the stake: a win pays only the profit, stake × (price − 1).</p>
+    <div class="mb">Value = stake × (price − 1)
+  ÷ (price × book)
+At 2.00:
+  £10 × (2.00 − 1) ÷ (2.00 × 105%)
+  = £4.76
+At 6.00:
+  £10 × (6.00 − 1) ÷ (6.00 × 105%)
+  = £7.94</div>
+    <div class="pln">The lost stake is a big share of what comes back at short prices and a small share at long ones, so this kind of free bet keeps more of its value at longer prices. It's always worth less than its stake.</div>
 
-    <p>Most free bets are SNR — if you win, you receive the profit but <strong>not</strong> the stake back. This means the free bet is always worth less than its face value.</p>
+    <h3>Stake returned</h3>
+    <p>Less common: a win pays the stake back as well, stake × price.</p>
+    <div class="mb">Value = stake × price ÷ (price × book)
+  = stake ÷ book
+At any price: £10 ÷ 105% = £9.52</div>
+    <div class="pln">A stake-returned free bet is worth close to its stake at any price, less the bookmaker's margin.</div>
 
-    <div class="mb">Value = face value × (odds - 1) / odds
+    <h3>Laying it off</h3>
+    <p>Backing the free bet at the bookmaker and laying the same selection on an exchange makes the result the same whichever way the event goes.</p>
+    <div class="mb">Lay stake = stake × (back − 1)
+  ÷ (lay − commission)
+Back 6.00, lay 6.20, 5% commission:
+  £10 × (6.00 − 1) ÷ (6.20 − 5%)
+  = £8.13
+Kept either way:
+  £8.13 × (1 − 5%) = £7.72</div>
+    <div class="pln">Laying £8.13 at 6.20 keeps about £7.72 whichever way it goes. Against its £7.94 value, commission costs about £0.34, and laying at 6.20, below the fair price of 6.30, gains about £0.13; a lay price above the fair price would cost instead. The result is fixed once both bets are matched; until the lay is matched, its price can move.</div>
 
-£20 free bet at 2.00:  £20 × 1/2    = £10.00  (50%)
-£20 free bet at 3.00:  £20 × 2/3    = £13.33  (67%)
-£20 free bet at 5.00:  £20 × 4/5    = £16.00  (80%)
-£20 free bet at 10.00: £20 × 9/10   = £18.00  (90%)</div>
-
-    <div class="pln">Higher odds give you more value from an SNR free bet. This is the opposite of normal betting, where shorter odds have lower overround. For free bets, back the longshot.</div>
-
-    <h3 style="font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em; font-size:0.864rem; color:var(--blue); margin:1.5rem 0 0.75rem">SR free bets (stake returned)</h3>
-
-    <p>Rare but golden. An SR free bet returns the stake with your winnings. Mathematically, it's worth 100% of its face value at any odds.</p>
-
-    <div class="mb">SR free bet EV = face value × P(win) × odds / 1
-                = face value (at any odds)
-
-Proof: At odds d, probability of winning ≈ 1/d
-EV = (1/d) × d × face value = face value ✓</div>
-
-    <div class="pln">SR free bets are worth their full face value. Use them on the shortest odds you can find to minimise variance — you want the guaranteed money, not the excitement.</div>
-
-    <h3 style="font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em; font-size:0.864rem; color:var(--blue); margin:1.5rem 0 0.75rem">Lay-off for guaranteed profit</h3>
-
-    <p>If you have access to a betting exchange, you can convert expected value into guaranteed profit. Back with the free bet at the bookmaker, lay the same selection on the exchange. The maths guarantees profit regardless of the result.</p>
-
-    <div class="mb">SNR free bet lay-off:
-
-Optimal lay stake = free bet × (back odds - 1)
-                    / (lay odds - commission)
-
-£20 SNR free bet, back @ 5.00, lay @ 5.20, 2% commission:
-Lay stake = 20 × 4 / (5.20 - 0.02×5.20)
-          = 80 / (5.20 - 0.104)
-          = 80 / 5.096
-          = £15.70
-
-If selection wins:
-  Bookmaker: +£80 (free bet profit, no stake return)
-  Exchange: -£15.70 × (5.20 - 1) = -£65.94
-  Net: +£14.06
-
-If selection loses:
-  Bookmaker: £0
-  Exchange: +£15.70 × (1 - 0.02) = +£15.39
-  Net: +£15.39
-
-Slight difference due to commission — both outcomes profitable.</div>
-
-    <div class="pln">By laying off, you turn a probabilistic free bet into a guaranteed £14–15 in real cash from a £20 free bet. That's a 70-75% retention rate. The mathematics removes all gambling — it's pure arithmetic.</div>
+    <p>Module 14 of Sports Betting Maths works through all of this, including the qualifying bet an offer usually needs first.</p>
   </div>
 
   <!-- CTA -->
@@ -522,273 +242,19 @@ Slight difference due to commission — both outcomes profitable.</div>
   <!-- Footer -->
   </div>
 
-<script>
-(function() {
-  // --- Tab switching ---
-  const tabs = document.querySelectorAll('.tab-btn');
-  const panels = document.querySelectorAll('.panel');
-  tabs.forEach(t => {
-    t.addEventListener('click', () => {
-      tabs.forEach(b => b.classList.remove('active'));
-      panels.forEach(p => p.classList.remove('active'));
-      t.classList.add('active');
-      document.getElementById('panel-' + t.dataset.tab).classList.add('active');
-    });
-  });
-
-  // --- Toggle SNR/SR ---
-  const toggles = document.querySelectorAll('.toggle-opt');
-  let betType = 'SNR';
-  toggles.forEach(t => {
-    t.addEventListener('click', () => {
-      toggles.forEach(b => b.classList.remove('active'));
-      t.classList.add('active');
-      betType = t.dataset.type;
-    });
-  });
-
-  // --- Helpers ---
-  function fmt(n) { return '£' + n.toFixed(2); }
-  function pct(n) { return (n * 100).toFixed(1) + '%'; }
-
-  function buildRow(label, value, cls) {
-    return `<div class="result-row">
-      <span class="result-label">${label}</span>
-      <span class="result-value ${cls || 'neutral'}">${value}</span>
-    </div>`;
-  }
-
-  function buildHighlight(text, type) {
-    return `<div class="result-highlight ${type}">${text}</div>`;
-  }
-
-  function buildMaths(text) {
-    return `<div class="mb">${text}</div>`;
-  }
-
-  // --- Panel 1: Free Bet Value ---
-  document.getElementById('calc-value').addEventListener('click', () => {
-    const fv = parseFloat(document.getElementById('fb-value').value);
-    const odds = parseFloat(document.getElementById('fb-odds').value);
-    if (!fv || !odds || odds <= 1) return;
-
-    const r = document.getElementById('results-value');
-    let ev, retPct, formula;
-
-    if (betType === 'SNR') {
-      ev = fv * (odds - 1) / odds;
-      retPct = (odds - 1) / odds;
-      formula = `EV = ${fmt(fv)} × (${odds.toFixed(2)} - 1) / ${odds.toFixed(2)}\n   = ${fmt(fv)} × ${(odds-1).toFixed(2)} / ${odds.toFixed(2)}\n   = ${fmt(ev)}`;
-    } else {
-      ev = fv;
-      retPct = 1;
-      formula = `EV = ${fmt(fv)} (SR free bets are worth face value at any odds)`;
-    }
-
-    const winProfit = betType === 'SNR' ? fv * (odds - 1) : fv * odds;
-    const winProb = 1 / odds;
-
-    let html = `<div class="results-title">Free bet value</div>`;
-    html += buildRow('Free bet face value', fmt(fv), 'neutral');
-    html += buildRow('Type', betType === 'SNR' ? 'Stake not returned' : 'Stake returned', 'accent');
-    html += buildRow('Odds', odds.toFixed(2), 'neutral');
-    html += buildRow('Expected value', fmt(ev), 'positive');
-    html += buildRow('Retention rate', pct(retPct), retPct >= 0.7 ? 'positive' : 'neutral');
-    html += buildRow('If it wins', fmt(winProfit) + ' profit', 'positive');
-    html += buildRow('If it loses', '£0.00', 'negative');
-    html += buildRow('Win probability (fair)', pct(winProb), 'neutral');
-
-    html += buildMaths(formula);
-
-    if (betType === 'SNR') {
-      if (odds < 3) {
-        html += buildHighlight(
-          `At odds of ${odds.toFixed(2)}, this free bet is only worth ${pct(retPct)} of its face value. Consider using it on longer odds (4.00+) to capture more value.`,
-          'warn'
-        );
-      } else if (odds >= 5) {
-        html += buildHighlight(
-          `At odds of ${odds.toFixed(2)}, this free bet captures ${pct(retPct)} of its face value — that's close to optimal for an SNR free bet.`,
-          'good'
-        );
-      } else {
-        html += buildHighlight(
-          `Decent retention at ${pct(retPct)}. Odds of 5.00+ would push this above 80%.`,
-          'info'
-        );
-      }
-    } else {
-      html += buildHighlight(
-        `SR free bets are always worth 100% of face value. Use on the shortest odds possible to minimise variance.`,
-        'good'
-      );
-    }
-
-    r.innerHTML = html;
-    r.style.display = 'block';
-  });
-
-  // --- Panel 2: Qualifying Bet ---
-  document.getElementById('calc-qualifying').addEventListener('click', () => {
-    const stake = parseFloat(document.getElementById('q-stake').value);
-    const odds = parseFloat(document.getElementById('q-odds').value);
-    const fbVal = parseFloat(document.getElementById('q-freebet').value);
-    const fbType = document.getElementById('q-type').value;
-    const fbOdds = parseFloat(document.getElementById('q-fbodds').value);
-    const overround = parseFloat(document.getElementById('q-overround').value) / 100;
-
-    if (!stake || !odds || !fbVal || !fbOdds || odds <= 1 || fbOdds <= 1) return;
-
-    const qualCost = stake * overround;
-    const fbEV = fbType === 'SNR'
-      ? fbVal * (fbOdds - 1) / fbOdds
-      : fbVal;
-
-    const netProfit = fbEV - qualCost;
-    const retention = netProfit / fbVal;
-
-    const r = document.getElementById('results-qualifying');
-    let html = `<div class="results-title">Full offer analysis</div>`;
-
-    html += `<div style="font-family:var(--fs-body);font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;">Qualifying bet</div>`;
-    html += buildRow('Qualifying stake', fmt(stake), 'neutral');
-    html += buildRow('Qualifying odds', odds.toFixed(2), 'neutral');
-    html += buildRow('Expected loss on qualifier', fmt(qualCost), 'negative');
-
-    html += `<div style="font-family:var(--fs-body);font-size:0.8rem;color:var(--muted);margin:1rem 0 0.75rem;">Free bet</div>`;
-    html += buildRow('Free bet value', fmt(fbVal), 'neutral');
-    html += buildRow('Free bet type', fbType === 'SNR' ? 'Stake not returned' : 'Stake returned', 'accent');
-    html += buildRow('Free bet odds', fbOdds.toFixed(2), 'neutral');
-    html += buildRow('Free bet expected value', fmt(fbEV), 'positive');
-
-    html += `<div style="font-family:var(--fs-body);font-size:0.8rem;color:var(--muted);margin:1rem 0 0.75rem;">Net result</div>`;
-    html += buildRow('Net expected profit from offer', fmt(netProfit), netProfit > 0 ? 'positive' : 'negative');
-    html += buildRow('Retention rate', pct(retention), retention >= 0.6 ? 'positive' : 'neutral');
-
-    html += buildMaths(
-      `Qualifying bet cost ≈ stake × overround\n= ${fmt(stake)} × ${(overround*100).toFixed(1)}% = ${fmt(qualCost)}\n\nFree bet EV = ${fmt(fbVal)} × ${fbType === 'SNR' ? `(${fbOdds.toFixed(2)} - 1) / ${fbOdds.toFixed(2)}` : '1 (SR)'} = ${fmt(fbEV)}\n\nNet profit = ${fmt(fbEV)} - ${fmt(qualCost)} = ${fmt(netProfit)}`
-    );
-
-    if (netProfit > 0) {
-      html += buildHighlight(
-        `This offer is worth ${fmt(netProfit)} in expected value — a ${pct(retention)} retention rate on the free bet face value. ${fbType === 'SNR' && fbOdds < 4 ? 'You could increase this by using the free bet on longer odds.' : ''}`,
-        'good'
-      );
-    } else {
-      html += buildHighlight(
-        `The qualifying bet cost exceeds the free bet value. This offer has negative expected value. Skip it.`,
-        'warn'
-      );
-    }
-
-    r.innerHTML = html;
-    r.style.display = 'block';
-  });
-
-  // --- Panel 3: Lay-Off ---
-  document.getElementById('calc-layoff').addEventListener('click', () => {
-    const fv = parseFloat(document.getElementById('l-value').value);
-    const type = document.getElementById('l-type').value;
-    const backOdds = parseFloat(document.getElementById('l-back').value);
-    const layOdds = parseFloat(document.getElementById('l-lay').value);
-    const commPct = parseFloat(document.getElementById('l-comm').value) / 100;
-
-    if (!fv || !backOdds || !layOdds || backOdds <= 1 || layOdds <= 1) return;
-    if (layOdds < backOdds * 0.5) return; // sanity check
-
-    let layStake, profitWin, profitLose;
-
-    if (type === 'SNR') {
-      // Back profit if wins: fv * (backOdds - 1) — no stake return
-      // Lay liability if wins: layStake * (layOdds - 1)
-      // Lay profit if loses: layStake * (1 - commPct)
-      // For equal profit: fv*(backOdds-1) - layStake*(layOdds-1) = layStake*(1-commPct)
-      // fv*(backOdds-1) = layStake * [(layOdds-1) + (1-commPct)]
-      layStake = fv * (backOdds - 1) / ((layOdds - 1) + (1 - commPct));
-      profitWin = fv * (backOdds - 1) - layStake * (layOdds - 1);
-      profitLose = layStake * (1 - commPct);
-    } else {
-      // SR: Back return if wins: fv * backOdds (stake + profit)
-      // But we still need to lay to cover. The free bet stake is "free" so if it loses, we get £0 from bookmaker.
-      // Lay stake for equal profit:
-      // fv*backOdds - layStake*(layOdds-1) = layStake*(1-commPct)
-      layStake = fv * backOdds / ((layOdds - 1) + (1 - commPct));
-      profitWin = fv * backOdds - layStake * (layOdds - 1);
-      profitLose = layStake * (1 - commPct);
-    }
-
-    const layLiability = layStake * (layOdds - 1);
-    const avgProfit = (profitWin + profitLose) / 2;
-    const retention = avgProfit / fv;
-
-    const r = document.getElementById('results-layoff');
-    let html = `<div class="results-title">Guaranteed profit calculation</div>`;
-
-    html += buildRow('Free bet value', fmt(fv), 'neutral');
-    html += buildRow('Type', type === 'SNR' ? 'Stake not returned' : 'Stake returned', 'accent');
-    html += buildRow('Back odds (bookmaker)', backOdds.toFixed(2), 'neutral');
-    html += buildRow('Lay odds (exchange)', layOdds.toFixed(2), 'neutral');
-    html += buildRow('Exchange commission', (commPct * 100).toFixed(1) + '%', 'neutral');
-
-    html += `<div style="height:1px;background:var(--border);margin:0.75rem 0;"></div>`;
-
-    html += buildRow('Lay stake required', fmt(layStake), 'accent');
-    html += buildRow('Lay liability', fmt(layLiability), 'neutral');
-
-    html += `<div style="height:1px;background:var(--border);margin:0.75rem 0;"></div>`;
-
-    html += buildRow('If selection wins', fmt(profitWin), 'positive');
-    html += buildRow('If selection loses', fmt(profitLose), 'positive');
-    html += buildRow('Retention rate', pct(retention), retention >= 0.7 ? 'positive' : 'neutral');
-
-    // Show the full maths
-    if (type === 'SNR') {
-      html += buildMaths(
-        `Lay stake = Free Bet × (Back Odds - 1) / [(Lay Odds - 1) + (1 - Commission)]\n= ${fmt(fv)} × ${(backOdds-1).toFixed(2)} / [${(layOdds-1).toFixed(2)} + ${(1-commPct).toFixed(3)}]\n= ${fmt(fv * (backOdds-1))} / ${((layOdds-1)+(1-commPct)).toFixed(3)}\n= ${fmt(layStake)}\n\nIf selection wins:\n  Bookmaker profit: ${fmt(fv)} × (${backOdds.toFixed(2)} - 1) = ${fmt(fv*(backOdds-1))}\n  Exchange loss: ${fmt(layStake)} × (${layOdds.toFixed(2)} - 1) = -${fmt(layLiability)}\n  Net: ${fmt(profitWin)}\n\nIf selection loses:\n  Bookmaker: £0.00\n  exchange profit: ${fmt(layStake)} × ${(1-commPct).toFixed(3)} = ${fmt(profitLose)}\n  Net: ${fmt(profitLose)}`
-      );
-    } else {
-      html += buildMaths(
-        `Lay stake = Free Bet × Back Odds / [(Lay Odds - 1) + (1 - Commission)]\n= ${fmt(fv)} × ${backOdds.toFixed(2)} / [${(layOdds-1).toFixed(2)} + ${(1-commPct).toFixed(3)}]\n= ${fmt(fv*backOdds)} / ${((layOdds-1)+(1-commPct)).toFixed(3)}\n= ${fmt(layStake)}\n\nIf selection wins:\n  Bookmaker return: ${fmt(fv)} × ${backOdds.toFixed(2)} = ${fmt(fv*backOdds)}\n  Exchange loss: ${fmt(layStake)} × (${layOdds.toFixed(2)} - 1) = -${fmt(layLiability)}\n  Net: ${fmt(profitWin)}\n\nIf selection loses:\n  Bookmaker: £0.00\n  exchange profit: ${fmt(layStake)} × ${(1-commPct).toFixed(3)} = ${fmt(profitLose)}\n  Net: ${fmt(profitLose)}`
-      );
-    }
-
-    if (profitWin > 0 && profitLose > 0) {
-      html += buildHighlight(
-        `Guaranteed profit: ${fmt(Math.min(profitWin, profitLose))} to ${fmt(Math.max(profitWin, profitLose))} regardless of the result. That's ${pct(retention)} of the free bet face value converted to real cash. No gambling involved — pure mathematics.`,
-        'good'
-      );
-    } else {
-      html += buildHighlight(
-        `The lay odds are too far from the back odds for this to be profitable. Look for a selection where the back/lay spread is tighter.`,
-        'warn'
-      );
-    }
-
-    // Tip about odds choice
-    if (backOdds < 3 && type === 'SNR') {
-      html += buildHighlight(
-        `Tip: SNR free bets are worth more at higher odds. Try using this free bet on a selection at 4.00–6.00 for better retention.`,
-        'info'
-      );
-    }
-
-    r.innerHTML = html;
-    r.style.display = 'block';
-  });
-
-  // Auto-calculate on load for panel 1
-  document.getElementById('calc-value').click();
-})();
-</script>
 <div class="faq-section">
 <h2 class="faq-title">Frequently asked questions</h2>
-<details class="faq-item"><summary>What is a free bet actually worth?</summary><p>A Stake Not Returned (SNR) free bet is worth approximately (odds-1)/odds of its face value. A £10 free bet at 2/1 is worth about £6.67.</p></details>
-<details class="faq-item"><summary>What's the difference between SNR and SR free bets?</summary><p>SNR (Stake Not Returned) means you only get the profit. SR (Stake Returned) means you also get the stake back. SR free bets are worth their full face value.</p></details>
-<details class="faq-item"><summary>How do I use a free bet for guaranteed profit?</summary><p>Place the free bet on one outcome, then lay (bet against) at an exchange. The difference between back and lay minus commission is your guaranteed profit.</p></details>
-<details class="faq-item"><summary>Are free bets really free?</summary><p>The free bet itself costs nothing, but qualifying usually requires placing a real-money bet first. Factor in qualifying losses when calculating true profit.</p></details>
-<details class="faq-item"><summary>What odds should I use for a free bet?</summary><p>Higher odds = higher value from SNR free bets but more variance. For matched betting, use odds between 3.0-6.0 for the best balance of value and reliability.</p></details>
+<details class="faq-item"><summary>What is a free bet actually worth?</summary><p>Its pay-out times the chance it wins. For a stake-not-returned free bet that is stake × (price − 1) × the fair chance. With the bookmaker's margin taken out, a £10 free bet at 6.00 on a 105% book is worth about £7.94, and at 2.00 about £4.76.</p></details>
+<details class="faq-item"><summary>What's the difference between SNR and SR free bets?</summary><p>A stake-not-returned (SNR) free bet pays only the profit if it wins; a stake-returned (SR) one pays the stake back too. A stake-returned free bet is worth close to its stake at any price, less the margin: about £9.52 for £10 on a 105% book.</p></details>
+<details class="faq-item"><summary>How does laying off a free bet work?</summary><p>Back the free bet at the bookmaker and lay the same selection on an exchange, with a lay stake of stake × (back price − 1) ÷ (lay price − commission). The result is then the same either way: about £7.72 from a £10 free bet at 6.00, laid at 6.20 with 5% commission.</p></details>
+<details class="faq-item"><summary>Are free bets really free?</summary><p>The free bet costs nothing, but most offers need a qualifying bet with your own money first, which costs a little even when laid off. An offer is worth a fixed amount, once, under its terms.</p></details>
+<details class="faq-item"><summary>Does the price I use a free bet on matter?</summary><p>For a stake-not-returned free bet, yes: it keeps more of its value at longer prices, because the lost stake is a smaller share of the pay-out. For a stake-returned free bet the price matters much less.</p></details>
 </div>
 </main>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/betting-tools.js"></script>
 <!-- gen:gambling-notice -->
 <aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
 <!-- /gen:gambling-notice -->

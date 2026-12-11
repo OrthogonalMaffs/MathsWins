@@ -37,6 +37,11 @@ var results = {
   layShort: { is: 'free * (shortBack - whole) / (shortLay - comm)', as: 'gbpAbs', sign: 'positive' },
   keptShort: { is: 'layShort * (whole - comm)', as: 'gbpAbs', sign: 'positive' },
   keptShare: { is: 'keptLong / free', as: 'pct0' },
+  // Kept against the value: commission costs, and the lay price against the fair price gains or loses
+  fairPriceLong: { is: 'longBack * book', as: 'dec2' },
+  keptNoComm: { is: 'free * (longBack - whole) / longLay', as: 'gbpAbs', sign: 'positive' },
+  commCost: { is: 'keptNoComm - keptLong', as: 'gbpAbs', sign: 'positive' },
+  layGain: { is: 'keptNoComm - valueLong', as: 'gbpAbs', sign: 'positive' },
   // The qualifying bet
   qLayStake: { is: 'qStake * qBack / (qLay - comm)', as: 'gbpAbs', sign: 'positive' },
   qLoss: { is: 'qStake - qLayStake * (whole - comm)', as: 'gbpAbs', sign: 'positive' },
@@ -60,7 +65,7 @@ module.exports = {
     'What is the free bet worth? Does it matter whether you put it on a price of {{shortBack|dec2}} or {{longBack|dec2}}? And what is the whole offer worth once the qualifying bet is counted?',
     '(The answers are in section 4.)'
   ],
-  one: 'A free bet pays only the profit, stake × (price − 1), so it\'s worth more at longer prices; laying it off on an exchange turns that value into a fixed amount, less commission and the gap between prices.',
+  one: 'A free bet pays only the profit, stake × (price − 1), so it\'s worth more at longer prices; laying it off on an exchange fixes what it keeps, which differs from its value by the commission and by where the lay price sits against the fair price.',
   outcomes: [
     'Work out what a free bet is worth on the market\'s fair chance.',
     'Explain why a stake-not-returned free bet is worth more at a longer price.',
@@ -113,7 +118,7 @@ module.exports = {
           '  = <span class="hl">{{keptLong}}</span>',
           'Kept if it wins: {{backWinsLong}}'
         ] },
-        { pln: 'Laying {{layLong}} makes the result the same whichever way the match goes: about {{keptLong}}, {{keptShare}} of the free bet. At {{shortBack|dec2}} the same method keeps only {{keptShort}}.' },
+        { pln: 'Laying {{layLong}} makes the result the same whichever way the match goes: about {{keptLong}}, {{keptShare}} of the free bet. Against its value of {{valueLong}}, commission costs {{commCost}}, and laying at {{longLay|dec2}}, below the fair price of {{fairPriceLong}}, gains {{layGain}}; a lay price above the fair price would cost instead. At {{shortBack|dec2}} the same method keeps only {{keptShort}}.' },
         { box: 'met', body: [
           'It\'s the same idea as Module 2\'s stakes that pay the same whatever happens, with the free bet as one side and the exchange as the other.'
         ] },
@@ -145,7 +150,7 @@ module.exports = {
             'To win customers who then bet with their own money, where every price carries the margin (Module 2). A free bet worth a few pounds is cheap if it brings in a customer who stakes hundreds at a margin of a few per cent.'
           ]
         } },
-        { box: 'one', body: ['A free bet is worth stake × (price − 1) × fair chance, so longer prices keep more; laying it off fixes that value, less commission and the gap between prices, and the qualifying bet\'s small cost comes off the total.'] },
+        { box: 'one', body: ['A free bet is worth stake × (price − 1) × fair chance, so longer prices keep more; laying it off fixes what it keeps, which differs from that value by the commission and by where the lay price sits against the fair price, and the qualifying bet\'s small cost comes off the total.'] },
         { recap: [
           'Qualifying bet cost = the gap between prices plus commission.',
           'Value an offer once, from its terms.'
@@ -168,7 +173,7 @@ module.exports = {
           { pln: 'The free bet is worth about {{valueLong}} at {{longBack|dec2}} and {{valueShort}} at {{shortBack|dec2}}. Laid off, it keeps {{keptLong}}; less the qualifying bet\'s {{qLoss}}, the whole offer is worth about {{offer}}, once.' }
         ] },
         { box: 'think', body: [
-          '"A tenner free at six: fifty profit about one time in six, about eight pounds. At evens: ten profit half the time, five pounds. Laying costs a bit, so about seven and a half, less fifty pence to qualify."'
+          '"A tenner free at six: fifty profit about one time in six, about eight pounds. At evens: ten profit half the time, five pounds. Laying off keeps a bit less, about seven seventy, then about fifty pence comes off to qualify."'
         ] },
         { turn: {
           summary: 'Show the answers, and how to think them through',
@@ -224,7 +229,7 @@ module.exports = {
     }
   ],
 
-  tool: { name: 'freebet', intro: 'Type the free bet\'s stake, the price you back it at, the exchange\'s lay price and its commission; it gives the lay stake, what the free bet keeps either way, and its value on the price\'s own chance.' },
+  tool: { name: 'freebet', intro: 'Type the free bet\'s stake and type, the price you back it at and that market\'s book; it gives the free bet\'s value on the fair chance. With a lay price, commission and a qualifying bet, it also gives the lay-off and what the whole offer is worth.' },
 
   practice: [
     { q: 'What is the fair chance of a selection at {{longBack|dec2}} in a market whose book is {{book|pct0}}?', answer: 'fairLong', explain: '{{whole}} ÷ ({{longBack|dec2}} × {{book|pct0}}) = {{fairLong}}.' },
