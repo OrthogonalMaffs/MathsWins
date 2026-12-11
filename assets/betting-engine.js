@@ -5,7 +5,9 @@
  * and by scripts/test-betting-engine.js in Node, which checks it with exact
  * whole-number arithmetic and by trying every fraction. No DOM, no storage, no
  * network. It grows with the course: each module's contract adds what that
- * module's tool needs, with its tests. Every figure a tool shows is rounded by
+ * module's tool needs, with its tests: Module 1 prices; Modules 2 and 3 a
+ * market's book, overround, margin and fair probabilities; Module 4 expected
+ * value. Every figure a tool shows is rounded by
  * the one rule in /assets/tool-numbers.js, which the tools read.
  *
  * A price is held as { kind, num, den, decimal }: kind 'fractional' (num/den as
@@ -80,10 +82,59 @@
   function profit(stake, decimal) { return stake * (decimal - 1); }
   function returns(stake, decimal) { return stake * decimal; }
 
+  // --- A market: the prices on every outcome of one event (Modules 2 and 3) ---
+  // `decimals` is the decimal price of each outcome; exactly one must happen.
+
+  // The book: the implied probabilities added up. Above 1 on a bookmaker's
+  // market; the extra is the overround.
+  function book(decimals) { return decimals.reduce(function (t, d) { return t + 1 / d; }, 0); }
+  function overround(decimals) { return book(decimals) - 1; }
+  // The margin: the share of all money staked that the bookmaker keeps when
+  // the stakes are spread so it pays out the same whichever outcome happens.
+  function margin(decimals) { return 1 - 1 / book(decimals); }
+  // Stakes on each outcome, out of `total`, that return the same whatever
+  // happens: in proportion to each implied probability. The return is
+  // total / book.
+  function spread(total, decimals) {
+    var b = book(decimals);
+    return { stakes: decimals.map(function (d) { return total / d / b; }), returns: total / b };
+  }
+
+  // The stakes that pay `pay` whichever outcome happens: pay ÷ each price,
+  // costing pay × book in all.
+  function stakesToPay(pay, decimals) {
+    return { stakes: decimals.map(function (d) { return pay / d; }), staked: pay * book(decimals) };
+  }
+
+  // Fair probabilities: the implied probabilities with the overround taken
+  // out, so they add up to 1. Two ways of sharing the overround out:
+  // in proportion to each implied probability (each is divided by the book),
+  function fairProportional(decimals) {
+    var b = book(decimals);
+    return decimals.map(function (d) { return 1 / d / b; });
+  }
+  // or the same number of percentage points from each outcome. That takes a
+  // bigger share from long prices; for a long enough price it leaves nothing,
+  // or less than nothing, which the tool reports rather than shows.
+  function fairEqual(decimals) {
+    var cut = overround(decimals) / decimals.length;
+    return decimals.map(function (d) { return 1 / d - cut; });
+  }
+
+  // --- One bet (Module 4) ---------------------------------------------------
+  // Expected value of a bet of `stake` at `decimal` if it wins with chance p:
+  // p × profit − (1 − p) × stake, which is stake × (p × decimal − 1).
+  function expectedValue(stake, p, decimal) { return stake * (p * decimal - 1); }
+  // The edge: expected profit per £1 staked.
+  function edge(p, decimal) { return p * decimal - 1; }
+
   var api = {
     MAX_TERM: MAX_TERM, MAX_DECIMAL: MAX_DECIMAL,
     price: price, toDecimal: toDecimal, simplestFraction: simplestFraction,
-    implied: implied, profit: profit, returns: returns
+    implied: implied, profit: profit, returns: returns,
+    book: book, overround: overround, margin: margin, spread: spread, stakesToPay: stakesToPay,
+    fairProportional: fairProportional, fairEqual: fairEqual,
+    expectedValue: expectedValue, edge: edge
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwBetting = api;

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fair chances: Sports Betting Maths Module 3 | MathsWins</title>
+<meta name="description" content="Taking the bookmaker's margin out of a set of prices: fair probabilities, fair prices, two ways of sharing the overround, and the favourite–longshot bias.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/sports-betting/module-3/">
+<meta property="og:title" content="Fair chances: Sports Betting Maths Module 3">
+<meta property="og:description" content="Taking the bookmaker's margin out of a set of prices: fair probabilities, fair prices, two ways of sharing the overround, and the favourite–longshot bias.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/sports-betting/module-3/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Fair chances","description":"Taking the bookmaker's margin out of a set of prices: fair probabilities, fair prices, two ways of sharing the overround, and the favourite–longshot bias.","url":"https://mathswins.co.uk/academy/sports-betting/module-3/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Sports Betting Maths","url":"https://mathswins.co.uk/academy/sports-betting/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/sports-betting/03.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="sports-betting" data-module="3">
+
+<div class="kicker"><a href="/academy/sports-betting/">Sports Betting Maths</a> · Module 3</div>
+<h1>Fair chances</h1>
+<p class="sub">Taking the margin out: turning a set of prices into chances that add up to 100%, and the favourite–longshot bias that decides how.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>The match from Module 2 again: home <strong>2.10</strong>, draw <strong>3.40</strong>, away <strong>3.60</strong>. The prices add up to 104.8%, so none of them is the true chance.</p>
+<p>Take the overround out. What chance do these prices really give the away win?</p>
+<p>There are two sensible ways to do it, and they don't agree. By the end of this module you'll know both, how far apart they can be, and what research on football betting says about which way the truth leans. (The answer is in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Taking the overround out of a market means deciding where the bookmaker put it; evidence from football betting suggests more of it sits on the long prices than on the short ones.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Fair probabilities</div>
+<div><b>2</b>Sharing out the overround</div>
+<div><b>3</b>The favourite–longshot bias</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Turn a market's prices into fair probabilities that add up to 100%, in proportion and by equal points.</li>
+<li>Work out a fair price from a bookmaker's price and the book.</li>
+<li>Explain the favourite–longshot bias and what it means for long prices.</li>
+<li>Say how much a fair probability depends on the method used to get it.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Sports Betting Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="sports-betting.basic"></span></div><div class="range"><span data-tier-range="sports-betting.basic"></span></div><a class="buy" href="https://buy.stripe.com/00w9AM1MNeWbf3lbv3cwg0y" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="sports-betting.advanced"></span></div><div class="range"><span data-tier-range="sports-betting.advanced"></span></div><a class="buy" href="https://buy.stripe.com/eVqcMY6339BR6wPdDbcwg0z" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="sports-betting.master"></span></div><div class="range"><span data-tier-range="sports-betting.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQ7sEbnn3dtaN5eHfcwg0A" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/sports-betting/">See everything in Sports Betting Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Every judgement about whether a price is good starts from an estimate of the true chance. If the market's own estimate is your starting point, you need to get the margin out of it first.</div>
+
+<h2><span class="num">1</span>Fair probabilities</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A fair probability</dfn>: a chance worked out from a bookmaker's price with the overround taken out, so that the chances of every result in the market add up to exactly 100%.</p></div>
+<p>The simplest way is to shrink every implied probability by the same proportion: divide each by the book.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>In proportion</dfn>: taking the overround out by dividing each implied probability by the book. Each result gives up the same share of its implied probability.</p></div>
+<div class="box example"><span class="tag">Worked example: in proportion</span>
+<div class="mb">Book: 104.81%
+
+Home:  47.62% ÷ 104.81% = 45.4%
+Draw:  29.41% ÷ 104.81% = 28.1%
+Away:  27.78% ÷ 104.81% = <span class="hl">26.5%</span></div>
+<p class="pln">Each chance shrinks by the same proportion, so together they now add up to 100%. On this method, the prices give the away win a 26.5% chance.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A fair price</dfn>: the decimal price that a fair probability stands for, with no overround in it: 1 ÷ the fair probability.</p></div>
+<div class="mb">Fair price = 1 ÷ fair probability
+           = price × book
+
+Home:  2.10 × 104.81% = 2.20
+Draw:  3.40 × 104.81% = 3.56
+Away:  3.60 × 104.81% = <span class="hl">3.77</span></div>
+<p class="pln">Dividing a chance by the book is the same as multiplying its price by the book. The fair prices are all a little bigger than the bookmaker's: that gap is the overround, shared out.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Fair probabilities are implied probabilities with the overround taken out, adding up to 100%.</li>
+<li>In proportion: divide each implied probability by the book. The fair price is the price times the book.</li></ol></div>
+
+<h2><span class="num">2</span>Sharing out the overround</h2>
+<p>Dividing by the book assumes the bookmaker put its overround on every result in proportion to its chance. Nothing forces it to. Here's another way of sharing the same overround out.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Equal points</dfn>: taking the overround out by subtracting the same number of percentage points from every result's implied probability.</p></div>
+<div class="box example"><span class="tag">Worked example: equal points</span>
+<div class="mb">Overround: 4.81%, over 3 results
+Each:  4.81% ÷ 3 = 1.60%
+
+Home:  47.62% − 1.60% = 46.0%
+Draw:  29.41% − 1.60% = 27.8%
+Away:  27.78% − 1.60% = <span class="hl">26.2%</span></div>
+<p class="pln">These add up to 100% too. They're close to the proportional figures (45.4%, 28.1%, 26.5%) because no price in this match is very long.</p></div>
+<p>The two methods only part company when a market has a very short price and a very long one. Take a one-sided match: favourite 1.25, draw 6.00, outsider 11.00.</p>
+<div class="mb">Book:
+1 ÷ 1.25 + 1 ÷ 6.00 + 1 ÷ 11.00
+  = 105.76%
+
+Outsider, in proportion:
+  9.09% ÷ 105.76% = 8.6%
+Outsider, equal points:
+  5.76% ÷ 3 = 1.92%
+  9.09% − 1.92% = <span class="hl">7.2%</span></div>
+<p class="pln">In proportion takes 0.5 points from the outsider; equal points takes 1.9 points. Same prices, same overround, but one method gives the outsider a fair price of 11.63 and the other 13.94.</p>
+<p>The difference is easiest to see as what each £1 staked comes back as, on average, if a method's fair probabilities were the true chances.</p>
+<div class="mb">In proportion, any result:
+  1 ÷ 105.76% = £0.95
+Equal points, favourite:
+  78.08% × 1.25 = £0.98
+Equal points, outsider:
+  7.17% × 11.00 = <span class="hl">£0.79</span></div>
+<p class="pln">In proportion says every bet in the market loses the same share, the margin. Equal points says a bet on the favourite loses only a little and a bet on the outsider loses much more. The prices alone can't tell you which is right.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Equal points takes the same number of points from every result, so it takes a bigger share of a long price.</li>
+<li>The methods agree on a balanced match and disagree on a one-sided one.</li></ol></div>
+
+<h2><span class="num">3</span>The favourite–longshot bias</h2>
+<p>Prices can't settle which method is right, but results can: record thousands of matches and check how often each price actually won.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The favourite–longshot bias</dfn>: the pattern, found in many betting markets, that money staked on long prices loses a bigger share, on average, than money staked on short ones. A longshot wins less often than even its fair price in proportion would suggest.</p></div>
+<div class="box rule"><span class="tag">What the research found</span>
+<p>Studies of football betting have often found it. Cain, Law and Peel found it in UK fixed-odds football betting (<em>Scottish Journal of Political Economy</em>, 2000). Hegarty and Whelan found a strong favourite–longshot bias in home, draw and away prices across 84,230 European matches from 2011 to 2022, and little in the Asian handicap market on the same matches (<em>International Journal of Forecasting</em>, 2025).</p>
+<p>Not every study finds it, and its size varies with the market and the period. Elaad, Reade and Singleton studied the prices of 51 online bookmakers on over 16,000 English matches from 2010 and found them generally unbiased, favourite–longshot included (<em>Finance Research Letters</em>, 2020). It's a tendency across many bets, not a law for any one match.</p></div>
+<p>Where the bias holds, the proportional method gives the outsiders too much: it assumes they carry the same share of the margin as everything else, when they carry more. Equal points leans the other way. Which is closer for a given market is a question only results can answer.</p>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Why would long prices carry more of the margin?</p>
+<p>Researchers disagree, and there may be more than one reason. Explanations that have been put forward include bettors liking the chance of a big win enough to accept a worse price for it, and bookmakers protecting themselves against bettors who know more than they do, which costs most on long prices. This course doesn't take a side; it only measures the effect.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>A long price pays a lot when it wins, so long prices must be where the good bets are. Right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> A long price pays a lot because it wins rarely. Where the favourite–longshot bias holds, it wins even less often than its fair chance in proportion suggests, so a bet on it loses a bigger share than the margin on average, not a smaller one. In the one-sided match above, equal points puts the outsider's return at £0.79 per £1 against £0.98 for the favourite.</p>
+</details></div>
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>How you take the margin out decides the fair chance you get. On long prices the methods disagree most, and studies have often found that long prices carry more of the margin.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The favourite–longshot bias: long prices lose a bigger share of the money staked on them, on average.</li>
+<li>Found often in football home, draw and away markets; not everywhere, and not for any one match.</li>
+<li>Where it holds, the proportional method overstates a longshot's fair chance.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">In proportion:
+  27.78% ÷ 104.81% = 26.5%
+Equal points:
+  27.78% − 1.60% = 26.2%</div>
+<p class="pln">These prices give the away win between 26.2% and 26.5%, depending on how the overround is shared out. The away win is the longest of the three prices, so where the favourite–longshot bias holds, the lower figure is the better guide. For this one match, nobody can say which is right.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Away's implied is about twenty-seven point eight. The overround is about four point eight: take a bit under five per cent of it in proportion, or a third of it by equal points. Twenty-six and a half, or twenty-six and a bit."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> With the overround taken out in proportion, what fair probability do the prices give the draw at 3.40?</p>
+<p><strong>Q2.</strong> What fair price, in proportion, stands for the home win at 2.10?</p>
+<p><strong>Q3.</strong> In the one-sided match (1.25, 6.00, 11.00), what fair probability does equal points give the outsider?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 28.1%.</strong> 29.41% ÷ 104.81% = 28.1%.<br>
+<em>Think: "Implied about twenty-nine point four; divide by one point oh four eight. A bit over twenty-eight."</em></p>
+<p><strong>Q2. 2.20.</strong> Fair price = price × book: 2.10 × 104.81% = 2.20.<br>
+<em>Think: "Two ten, plus about five per cent of it: two twenty."</em></p>
+<p><strong>Q3. 7.2%.</strong> Overround: 5.76%; each: 5.76% ÷ 3 = 1.92%. Outsider: 9.09% − 1.92% = 7.2%.<br>
+<em>Think: "Nine point one implied, less a third of the five point eight overround: about seven point two."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> treating an implied probability as the true chance. <span class="right">Right:</span> take the overround out first; the implied probabilities add up to more than 100%.</li>
+<li><span class="wrong">Wrong:</span> assuming the proportional method gives the true chance. <span class="right">Right:</span> it's one assumption about where the margin sits. Equal points is another, and they disagree most on long prices.</li>
+<li><span class="wrong">Wrong:</span> long prices pay more, so they're better bets. <span class="right">Right:</span> where the favourite–longshot bias holds, they lose a bigger share on average.</li>
+<li><span class="wrong">Wrong:</span> the bias says this longshot will lose. <span class="right">Right:</span> it's an average over many bets. Any one longshot can win.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">In proportion:
+  fair = implied ÷ book
+  fair price = price × book
+
+Equal points, n results:
+  cut = overround ÷ n
+  fair = implied − cut
+
+Methods disagree most on
+long prices. Evidence: long
+prices often carry more margin.</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Fair probabilities take the overround out; how you share it out changes the answer.</li>
+<li>The favourite–longshot bias, where it holds, puts more of the margin on long prices.</li>
+<li>The opening problem: the away win's fair chance is between 26.2% and 26.5%.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="pct1" data-answer="0.4543429844097996">
+<p class="pq-q"><strong>1.</strong> Home 2.10, draw 3.40, away 3.60: what fair probability does the home win have, in proportion?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>45.4%</strong></p>
+<p>47.62% ÷ 104.81% = 45.4%.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec2" data-answer="3.7731092436974785">
+<p class="pq-q"><strong>2.</strong> For the same match, what fair price stands for the away win, in proportion?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>3.77</strong></p>
+<p>3.60 × 104.81% = 3.77.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.016028633675692443">
+<p class="pq-q"><strong>3.</strong> For the same match, how many percentage points does equal points take from each result?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>1.60%</strong></p>
+<p>4.81% ÷ 3 = 1.60%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.2780890133831311">
+<p class="pq-q"><strong>4.</strong> For the same match, what fair probability does equal points give the draw?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>27.8%</strong></p>
+<p>29.41% − 1.60% = 27.8%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.08595988538681948">
+<p class="pq-q"><strong>5.</strong> In the one-sided match (1.25, 6.00, 11.00), what fair probability does the outsider have, in proportion?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>8.6%</strong></p>
+<p>9.09% ÷ 105.76% = 8.6%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;In proportion&quot;,&quot;Equal points&quot;,&quot;They always agree&quot;]" data-answer="In proportion">
+<p class="pq-q"><strong>6.</strong> Which method gives a longshot the bigger fair probability?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>In proportion</strong></p>
+<p>In proportion takes 0.5 points from the outsider; equal points takes 1.9 points: 8.6% against 7.2%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Bets on long prices&quot;,&quot;Bets on short prices&quot;,&quot;Neither&quot;]" data-answer="Bets on long prices">
+<p class="pq-q"><strong>7.</strong> Where the favourite–longshot bias holds, which loses a bigger share of the money staked on it, on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Bets on long prices</strong></p>
+<p>In the one-sided match, equal points puts the outsider's return at £0.79 per £1 against £0.98 for the favourite.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="fair">
+<h2>Tool: Fair chances calculator</h2>
+<p>Type the price of every result in one market; it takes the overround out in proportion and by equal points, and shows the fair probability and fair price each method gives.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 4, where a chance and a price together tell you what a bet is worth: expected value.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/betting-tools.js"></script>
+</body>
+</html>

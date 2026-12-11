@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expected value: Sports Betting Maths Module 4 | MathsWins</title>
+<meta name="description" content="Expected value of a bet, value betting, the break-even chance, why a value bet rests on your estimate, and what betting on everything costs.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/sports-betting/module-4/">
+<meta property="og:title" content="Expected value: Sports Betting Maths Module 4">
+<meta property="og:description" content="Expected value of a bet, value betting, the break-even chance, why a value bet rests on your estimate, and what betting on everything costs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/sports-betting/module-4/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Expected value","description":"Expected value of a bet, value betting, the break-even chance, why a value bet rests on your estimate, and what betting on everything costs.","url":"https://mathswins.co.uk/academy/sports-betting/module-4/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Sports Betting Maths","url":"https://mathswins.co.uk/academy/sports-betting/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/sports-betting/04.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="sports-betting" data-module="4">
+
+<div class="kicker"><a href="/academy/sports-betting/">Sports Betting Maths</a> · Module 4</div>
+<h1>Expected value</h1>
+<p class="sub">Expected value and value betting: what a bet is worth on average, and why that depends on a chance you have to estimate.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>The away win is priced <strong>3.60</strong>. You think it has a 30% chance of happening. A friend thinks 25%.</p>
+<p>If you each stake £10 on it, what is each bet worth? And what is it worth to someone who simply takes the market's own fair chance, from Module 3?</p>
+<p>Same price, same stake, three different answers. By the end of this module you'll see why, and why it matters so much whose chance is right. (The answer is in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A bet's expected value is the chance of winning times what you win, minus the chance of losing times what you lose; it's only as good as the chance you put in.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>What a bet is worth on average</div>
+<div><b>2</b>Value</div>
+<div><b>3</b>Estimates and errors</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the expected value of a bet from a price, a stake and a chance.</li>
+<li>Find the break-even chance of a price, and say when a bet is a value bet.</li>
+<li>Show that at the market's own fair chance, in proportion, every bet is worth minus the margin.</li>
+<li>Explain why a value bet rests on an estimate, and what a small error in it does.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Sports Betting Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="sports-betting.basic"></span></div><div class="range"><span data-tier-range="sports-betting.basic"></span></div><a class="buy" href="https://buy.stripe.com/00w9AM1MNeWbf3lbv3cwg0y" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="sports-betting.advanced"></span></div><div class="range"><span data-tier-range="sports-betting.advanced"></span></div><a class="buy" href="https://buy.stripe.com/eVqcMY6339BR6wPdDbcwg0z" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="sports-betting.master"></span></div><div class="range"><span data-tier-range="sports-betting.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQ7sEbnn3dtaN5eHfcwg0A" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/sports-betting/">See everything in Sports Betting Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Every bet has a price and a chance. The price is printed; the chance isn't. Expected value is how the two combine into one number, and it shows exactly how much rests on the chance.</div>
+
+<h2><span class="num">1</span>What a bet is worth on average</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Expected value</dfn> (EV): what a bet makes or loses on average, per bet, if it were placed many times at the same price with the same chance of winning.</p></div>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>A fair coin pays you £1 for heads and takes £1 for tails. Half the time you're up £1, half the time you're down £1, so on average, over many tosses, you make nothing: the expected value is £0. Where the comparison stops: you know a coin's chance exactly; a match's you have to estimate.</p></div>
+<div class="box example"><span class="tag">Worked example: your estimate</span>
+<p>A £10 bet on the away win at 3.60, which you think has a 30% chance.</p>
+<div class="mb">Profit if it wins:
+  £10 × (3.60 − 1) = £26.00
+Chance it loses:
+  100% − 30% = 70%
+
+Win:   30% × £26.00 = £7.80
+Lose:  70% × £10 = £7.00
+EV:  £7.80 − £7.00 = <span class="hl">+£0.80</span></div>
+<p class="pln">Three times in ten it wins £26.00; seven times in ten it loses the £10. On average that's +£0.80 a bet.</p></div>
+<p>The same sum in one step: multiply the chance by the price, take away 1, and multiply by the stake.</p>
+<div class="mb">EV = stake × (chance × price − 1)
+
+30% × 3.60 = 1.080
+Per £1 staked:  1.080 − 1 = 8.0%</div>
+<p class="pln">Chance times price is what each £1 staked comes back as on average: £1.08. Take away the £1 and what's left is the expected profit per £1, 8.0% of the stake.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The edge</dfn>: a bet's expected value per £1 staked: chance × price − 1. Positive means the bet makes money on average; negative means it loses.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Expected value: the chance of winning times the profit, minus the chance of losing times the stake.</li>
+<li>In one step: stake × (chance × price − 1). The part in brackets is the edge.</li></ol></div>
+
+<h2><span class="num">2</span>Value</h2>
+<p>A bet makes money on average exactly when chance × price is more than 1: that is, when the chance is bigger than 1 ÷ price, the price's implied probability.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The break-even chance</dfn>: the chance at which a bet's expected value is exactly zero. It's the price's implied probability.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A value bet</dfn>: a bet whose expected value is positive, because the chance you put on the result is bigger than the price's break-even chance.</p></div>
+<div class="mb">Break-even at 3.60:
+  1 ÷ 3.60 = <span class="hl">27.8%</span>
+
+You:     30% &gt; 27.8%: value
+Friend:  25% &lt; 27.8%: not value</div>
+<p class="pln">At 3.60 a bet breaks even if it wins 27.8% of the time. Your 30% is above that, so to you it's a value bet; your friend's 25% is below it.</p>
+<div class="mb">Friend:
+  £10 × (25% × 3.60 − 1)
+  = <span class="hl">−£1.00</span></div>
+<p class="pln">To your friend, the same £10 bet loses £1.00 on average. A bet isn't value or not value on its own: it depends on the chance you give it.</p>
+<p>Now give the bet the market's own chance: the away win's fair probability from Module 3, with the overround taken out in proportion.</p>
+<div class="mb">Fair chance × price:
+  (1 ÷ price ÷ book) × price
+  = 1 ÷ book
+
+EV:  £10 × (1 ÷ 104.81% − 1)
+  = <span class="hl">−£0.46</span></div>
+<p class="pln">The price cancels out. At the market's own fair chance (26.5%), each £1 comes back as £0.95 on average whichever result you back, so the bet is worth minus the margin: −£0.46 on £10, 4.6% of the stake. That's what "in proportion" assumes.</p>
+<div class="box rule"><span class="tag">The rule: value needs a better chance than the market's</span>
+<p>Take the market's own chances, in proportion, and every bet is worth minus the margin. Where the favourite–longshot bias holds, that's an average: bets on long prices lose more than the margin and bets on short prices less (Module 3). Either way, a chance of your own only finds value if it's closer to the truth than the market's; if it isn't, a bet that looks like value is just an error in your estimate. Module 11 is about how you'd know.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The break-even chance is the price's implied probability.</li>
+<li>A value bet is one where your chance is above the break-even chance.</li>
+<li>At the market's own fair chance, in proportion, every bet is worth minus the margin.</li></ol></div>
+
+<h2><span class="num">3</span>Estimates and errors</h2>
+<p>The price is exact; the chance is an estimate. Small errors in it matter when the gap between your chance and the break-even chance is only a few points, as it is here.</p>
+<div class="mb">Break-even: 27.8%
+Your estimate: 30% → +£0.80
+If the truth is 27%:
+  £10 × (27% × 3.60 − 1)
+  = <span class="hl">−£0.28</span></div>
+<p class="pln">An estimate three points too high turns a bet worth +£0.80 into one worth −£0.28. The same price, the same stake; only the chance moved.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Your away bet won. So it was a value bet. Right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> Value is about the chance and the price before the match, not the result after it. A bet at 3.60 that truly had a 25% chance was worth −£1.00 even on the day it won; a value bet still loses most of the time if its chance is below 50%.</p>
+</details></div>
+<p>The same arithmetic explains the cost of betting on everything. Take 10 bets of £10 at the market's own chances:</p>
+<div class="mb">Staked:  10 × £10 = £100
+Lost on average:
+  £100 × 4.59% = <span class="hl">£4.59</span></div>
+<p class="pln">At the market's own chances, in proportion, each bet adds the margin to the bill. More bets don't spread the cost; they multiply it.</p>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">If the expected value is negative, why do people win?</p>
+<p>Because expected value is an average over many bets, and any one bet either wins or loses. A bet worth −£0.46 on average still wins 26.5% of the time and pays £26.00 when it does. Over a few bets, luck swamps the margin. Over hundreds, the margin shows. Module 11 works out how many bets it takes before a record says anything.</p></div>
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>EV = stake × (chance × price − 1). It's only as good as the chance, and at the market's own chance, in proportion, it's minus the margin.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>When your chance is only a few points above break-even, a small error in it can flip the bet.</li>
+<li>Winning doesn't make a bet a value bet, and losing doesn't make it a bad one.</li>
+<li>At the market's own chances, in proportion, each bet costs the margin on average.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">You, 30%:
+  £10 × (30% × 3.60 − 1) = +£0.80
+Friend, 25%:
+  £10 × (25% × 3.60 − 1)
+  = −£1.00
+Market, 26.5%:
+  £10 × (1 ÷ 104.81% − 1)
+  = <span class="hl">−£0.46</span></div>
+<p class="pln">The same bet is worth +£0.80, −£1.00 or −£0.46 depending on whose chance is right. The market's answer, in proportion, is minus the margin. Yours is only right if your estimate is better than the market's, and the market is built from many people's estimates and a great deal of money.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Thirty per cent of three-sixty is one-oh-eight: eight per cent up, eighty pence on a tenner. Twenty-five per cent is ninety: ten per cent down. And the market's own chance gives the margin back, about minus forty-six pence."</p></div>
+<p>None of this says whether to place a bet. It says what a bet is worth if a given chance is right, which is the question every later module builds on.</p>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> You stake £10 at 2.10 on a result you think has a 50% chance. What is the expected value?</p>
+<p><strong>Q2.</strong> What chance must the draw at 3.40 have for a bet on it to break even?</p>
+<p><strong>Q3.</strong> Your friend stakes £10 on the away win at 3.60, giving it a 25% chance. What is the bet worth to them?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. +£0.50.</strong> £10 × (50% × 2.10 − 1) = +£0.50.<br>
+<em>Think: "Half of two-ten is one-oh-five: five per cent up. Fifty pence on a tenner."</em></p>
+<p><strong>Q2. 29.4%.</strong> The break-even chance is the implied probability: 1 ÷ 3.40 = 29.4%.<br>
+<em>Think: "One over three point four: a bit under thirty per cent."</em></p>
+<p><strong>Q3. −£1.00.</strong> £10 × (25% × 3.60 − 1) = −£1.00.<br>
+<em>Think: "A quarter of three-sixty is ninety pence back per pound: ten per cent down."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> a bet that won was a value bet. <span class="right">Right:</span> value is the chance and the price before the event; the result says almost nothing on its own.</li>
+<li><span class="wrong">Wrong:</span> a long price is value because it pays a lot. <span class="right">Right:</span> it's value only if the chance is above 1 ÷ price.</li>
+<li><span class="wrong">Wrong:</span> trusting a value bet a point or two above break-even. <span class="right">Right:</span> a small error in the chance can make it a losing bet: +£0.80 became −£0.28 here.</li>
+<li><span class="wrong">Wrong:</span> more bets spread the cost. <span class="right">Right:</span> at the market's own chances, in proportion, each bet costs the margin: £4.59 on £100 here.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">EV = chance × profit
+     − (1 − chance) × stake
+   = stake × (chance × price − 1)
+Edge = chance × price − 1
+
+Break-even chance = 1 ÷ price
+Value: your chance above that
+
+At the market's fair chance,
+in proportion:
+  EV = −margin × stake</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>EV = stake × (chance × price − 1); value means a chance above 1 ÷ price.</li>
+<li>At the market's own chance, in proportion, every bet is worth minus the margin.</li>
+<li>The opening problem: +£0.80 to you, −£1.00 to your friend, −£0.46 at the market's chance.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="gbpSigned" data-answer="0.7999999999999998">
+<p class="pq-q"><strong>1.</strong> You stake £10 at 3.60 on a result you give a 30% chance. What is the expected value?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>+£0.80</strong></p>
+<p>£10 × (30% × 3.60 − 1) = +£0.80.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.2777777777777778">
+<p class="pq-q"><strong>2.</strong> What chance does a bet at 3.60 need to break even?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>27.8%</strong></p>
+<p>1 ÷ 3.60 = 27.8%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Yes&quot;,&quot;No&quot;]" data-answer="No">
+<p class="pq-q"><strong>3.</strong> You give the away win at 3.60 a 25% chance. Is it a value bet?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>No</strong></p>
+<p>25% is below the break-even chance, 27.8%: the expected value of £10 is −£1.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="26">
+<p class="pq-q"><strong>4.</strong> What profit does a winning £10 bet at 3.60 make?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£26.00</strong></p>
+<p>£10 × (3.60 − 1) = £26.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpSigned" data-answer="-0.4587973273942081">
+<p class="pq-q"><strong>5.</strong> At the market's own fair chance for the away win (26.5%, with the book at 104.81%), what is a £10 bet at 3.60 worth?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>−£0.46</strong></p>
+<p>Fair chance × price = 1 ÷ book, so: £10 × (1 ÷ 104.81% − 1) = −£0.46, minus the margin.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpSigned" data-answer="0.5000000000000004">
+<p class="pq-q"><strong>6.</strong> You stake £10 at 2.10 on a result you give a 50% chance. What is the expected value?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>+£0.50</strong></p>
+<p>£10 × (50% × 2.10 − 1) = +£0.50.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Very little on its own&quot;,&quot;It was a value bet&quot;,&quot;It was not a value bet&quot;]" data-answer="Very little on its own">
+<p class="pq-q"><strong>7.</strong> Your bet at 3.60 won. What does that tell you about whether it was a value bet?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Very little on its own</strong></p>
+<p>Value is the chance and the price before the event. A bet with a 25% chance at 3.60 was worth −£1.00 whether or not it won.</p>
+</details>
+</div>
+</div>
+
+<p class="next">Next: Module 5, where several bets are joined into one accumulator and the margin is charged again on every leg.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>
