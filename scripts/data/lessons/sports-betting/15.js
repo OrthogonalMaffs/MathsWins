@@ -217,6 +217,6 @@ module.exports = {
     { q: 'On the lay price\'s chance, what is the bet worth on average before hedging?', answer: 'evNow', explain: '{{stake|gbp}} × {{back|dec2}} ÷ {{lay|dec2}} − {{stake|gbp}} = {{evNow}}.' },
     { q: 'What would a fair cash-out pay back?', answer: 'fairCash', explain: '{{stake|gbp}} × {{back|dec2}} ÷ {{lay|dec2}} = {{fairCash}}.' },
     { q: 'The cash-out offer is {{cash|gbp}}. What share of fair is that?', answer: 'cashShare', explain: '{{cash|gbp}} ÷ {{fairCash}} = {{cashShare}}.' },
-    { q: 'At fair prices, what does hedging do to a bet\'s value on average?', options: ['Nothing: it removes the uncertainty', 'It adds value', 'It doubles the expected profit'], answer: 'Nothing: it removes the uncertainty', explain: 'It swaps an average for a certainty; with commission and price gaps it costs a little: {{cost}} here.' }
+    { q: 'At fair prices, what does hedging do to a bet\'s value on average?', options: ['Nothing: it removes the uncertainty', 'It adds value', 'It doubles the expected profit'], answer: 'Nothing: it removes the uncertainty', explain: 'It swaps an average for a certainty. Here the only cost is the commission, {{cost}}, because the bet is valued at the lay price\'s own chance.' }
   ]
 };
