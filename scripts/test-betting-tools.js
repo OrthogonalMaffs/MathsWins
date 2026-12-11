@@ -288,10 +288,13 @@ if (TOOLS.indexOf('inplay') !== -1) {
     '= ' + gbp(E.freeBetValue(10, 6, E.fairInProportion(6, 1.05))),
     'At any price: £10 ÷ 105% = ' + gbp(E.freeBetValueReturned(10, 6, E.fairInProportion(6, 1.05))),
     '= ' + gbp(E.freeLayStake(10, 6, 6.2, 0.05)),
-    '× (1 − 5%) = ' + gbp(E.freeLayKept(10, 6, 6.2, 0.05))
+    '× (1 − 5%) = ' + gbp(E.freeLayKept(10, 6, 6.2, 0.05)),
+    // What the lay-off keeps against the value: commission's cost, the fair price, and what laying below it gains.
+    'commission costs about ' + gbp(E.freeLayStake(10, 6, 6.2, 0) - E.freeLayKept(10, 6, 6.2, 0.05)),
+    'below the fair price of ' + N2.decimals(1 / E.fairInProportion(6, 1.05), 2) + ', gains about ' + gbp(E.freeLayStake(10, 6, 6.2, 0) - E.freeBetValue(10, 6, E.fairInProportion(6, 1.05)))
   ];
   want.forEach(function (w) { if (page.indexOf(w) === -1) failures.push('tools/free-bet-calculator: missing "' + w + '" (its examples must match the engine and it must use the freebet tool)'); });
-  ['removes all gambling', 'guaranteed', 'optimal'].forEach(function (w) { if (page.toLowerCase().indexOf(w) !== -1) failures.push('tools/free-bet-calculator: says "' + w + '"'); });
+  ['removes all gambling', 'guaranteed', 'optimal', 'less commission and the gap'].forEach(function (w) { if (page.toLowerCase().indexOf(w) !== -1) failures.push('tools/free-bet-calculator: says "' + w + '"'); });
 })();
 // Every betting tool must be run here; a new tool without cases fails.
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-betting-tools.js'); });

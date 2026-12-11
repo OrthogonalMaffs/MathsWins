@@ -532,7 +532,7 @@
       var bt0 = String(bookIn.value).trim(), book = /^\d{3}(\.\d)?$/.test(bt0) ? Number(bt0) / 100 : NaN;
       if (!(F > 0)) return show(out, [problem('The free bet stake must be an amount above £0 and no more than £100,000, with at most two decimal places.')]);
       if (isNaN(b)) return show(out, [problem(PRICE_PROBLEM)]);
-      if (!(book >= 1 && book <= 2)) return show(out, [problem('The book must be a percentage from 100 to 200, with at most one decimal place, such as 105. A bookmaker\'s book is above 100%.')]);
+      if (!(book >= 1 && book <= 2)) return show(out, [problem('The book must be a percentage from 100 to 200, with at most one decimal place, such as 105. A bookmaker\'s book is usually above 100%.')]);
       var Ft = pounds(F), bt = fixed(b, 2), bookT = fixed(book * 100, placesOf(bt0)) + '%';
       var p = B.fairInProportion(b, book), value = sr ? B.freeBetValueReturned(F, b, p) : B.freeBetValue(F, b, p);
       var lines = [
