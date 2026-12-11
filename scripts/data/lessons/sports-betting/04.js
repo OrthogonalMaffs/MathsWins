@@ -24,10 +24,10 @@ var inputs = {
 };
 
 var results = {
-  profitWin: { is: 'stake * (away - whole)', as: 'gbpAbs' },
+  profitWin: { is: 'stake * (away - whole)', as: 'gbpAbs', sign: 'positive' },
   loseP: { is: 'whole - myP', as: 'pct0' },
-  winPart: { is: 'myP * profitWin', as: 'gbpAbs' },
-  losePart: { is: 'loseP * stake', as: 'gbpAbs' },
+  winPart: { is: 'myP * profitWin', as: 'gbpAbs', sign: 'positive' },
+  losePart: { is: 'loseP * stake', as: 'gbpAbs', sign: 'positive' },
   myEV: { is: 'winPart - losePart', as: 'gbpSigned' },
   myPrice: { is: 'myP * away', as: 'dec3', sign: 'positive' },
   myEdge: { is: 'myPrice - whole', as: 'pct1' },
@@ -40,11 +40,11 @@ var results = {
   book: { is: 'whole / home + whole / draw + whole / away', as: 'pct1' },
   aFair: { is: 'whole / away / book', as: 'pct1' },
   fairEV: { is: 'stake * (whole / book - whole)', as: 'gbpSigned' },
-  fairBack: { is: 'aFair * away', as: 'gbpAbs' },
+  fairBack: { is: 'aFair * away', as: 'gbpAbs', sign: 'positive' },
   margin: { is: '(book - whole) / book', as: 'pct1' },
   // Many bets
   staked: { is: 'bets * stake', as: 'gbp' },
-  manyLoss: { is: 'staked * margin', as: 'gbpAbs' }
+  manyLoss: { is: 'staked * margin', as: 'gbpAbs', sign: 'positive' }
 };
 
 module.exports = {

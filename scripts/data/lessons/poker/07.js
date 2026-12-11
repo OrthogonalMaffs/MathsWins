@@ -38,9 +38,9 @@ var results = {
   valuePerBluffHalf: { is: '(pot + halfB) / halfB', as: 'int' },
   valuePerBluffThird: { is: '(pot + thirdB) / thirdB', as: 'int' },
   // Value bets
-  evHalf: { is: 'callHalf * halfB', as: 'gbpAbs' },
-  evPot: { is: 'callPot * potB', as: 'gbpAbs' },
-  evOver: { is: 'callOver * overB', as: 'gbpAbs' },
+  evHalf: { is: 'callHalf * halfB', as: 'gbpAbs', sign: 'positive' },
+  evPot: { is: 'callPot * potB', as: 'gbpAbs', sign: 'positive' },
+  evOver: { is: 'callOver * overB', as: 'gbpAbs', sign: 'positive' },
   // Your turn
   q1need: { is: 'q1bet / (q1pot + q1bet + q1bet)', as: 'pct1' },
   q1final: { is: 'q1pot + q1bet + q1bet', as: 'gbp' },
@@ -53,9 +53,9 @@ var results = {
   p7over: { is: '100 / (50 + 100 + 100)', as: 'pct1' },
   p7fold: { is: '45 / (90 + 45)', as: 'pct1' },
   p7foldOver: { is: '150 / (100 + 150)', as: 'pct1' },
-  p7small: { is: '0.5 * 40', as: 'gbpAbs' },
-  p7big: { is: '0.3 * 80', as: 'gbpAbs' },
-  p7value: { is: '0.45 * 50', as: 'gbpAbs' }
+  p7small: { is: '0.5 * 40', as: 'gbpAbs', sign: 'positive' },
+  p7big: { is: '0.3 * 80', as: 'gbpAbs', sign: 'positive' },
+  p7value: { is: '0.45 * 50', as: 'gbpAbs', sign: 'positive' }
 };
 
 module.exports = {

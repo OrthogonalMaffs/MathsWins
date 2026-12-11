@@ -32,15 +32,15 @@ var inputs = {
 
 var results = {
   // 11/4 on £10
-  fProfit:   { is: 'stake * fNum / fDen', as: 'gbpAbs' },
-  fReturns:  { is: 'stake + fProfit', as: 'gbpAbs' },
+  fProfit:   { is: 'stake * fNum / fDen', as: 'gbpAbs', sign: 'positive' },
+  fReturns:  { is: 'stake + fProfit', as: 'gbpAbs', sign: 'positive' },
   fDec:      { is: 'fNum / fDen + whole', as: 'dec2', sign: 'positive' },
-  fDecProfit: { is: 'fDec - whole', as: 'gbpAbs' },
+  fDecProfit: { is: 'fDec - whole', as: 'gbpAbs', sign: 'positive' },
   fImpl:     { is: 'fDen / (fNum + fDen)', as: 'pct1' },
   fImplDec:  { is: 'whole / fDec', as: 'pct1' },
   // 3.70 on £10
-  rReturns:  { is: 'stake * rival', as: 'gbpAbs' },
-  rProfit:   { is: 'rReturns - stake', as: 'gbpAbs' },
+  rReturns:  { is: 'stake * rival', as: 'gbpAbs', sign: 'positive' },
+  rProfit:   { is: 'rReturns - stake', as: 'gbpAbs', sign: 'positive' },
   rImpl:     { is: 'whole / rival', as: 'pct1' },
   better:    { is: 'fDec > rival', as: 'cmp' },
   gap:       { is: 'fReturns - rReturns', as: 'gbpAbs', sign: 'positive' },
@@ -48,12 +48,12 @@ var results = {
   evDec:     { is: 'evNum / evDen + whole', as: 'dec2' },
   evImpl:    { is: 'evDen / (evNum + evDen)', as: 'pct1' },
   // 4/6
-  onProfit:  { is: 'stake * onNum / onDen', as: 'gbpAbs' },
+  onProfit:  { is: 'stake * onNum / onDen', as: 'gbpAbs', sign: 'positive' },
   onDec:     { is: 'onNum / onDen + whole', as: 'dec2' },
   onImpl:    { is: 'onDen / (onNum + onDen)', as: 'pct1' },
   // 5/1
   fiveDec:   { is: 'fiveNum / fiveDen + whole', as: 'dec2' },
-  fiveReturns: { is: 'stake * fiveDec', as: 'gbpAbs' },
+  fiveReturns: { is: 'stake * fiveDec', as: 'gbpAbs', sign: 'positive' },
   fiveImpl:  { is: 'fiveDen / (fiveNum + fiveDen)', as: 'pct1' },
   fiveWrong: { is: 'fiveDen / fiveNum', as: 'pct1' },
   // 10/11

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelly staking: Sports Betting Maths Module 10 | MathsWins</title>
+<meta name="description" content="Staking maths: the Kelly stake, bankroll growth, why over-staking shrinks a bankroll, half Kelly, and how likely long losing runs are.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/sports-betting/module-10/">
+<meta property="og:title" content="Kelly staking: Sports Betting Maths Module 10">
+<meta property="og:description" content="Staking maths: the Kelly stake, bankroll growth, why over-staking shrinks a bankroll, half Kelly, and how likely long losing runs are.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/sports-betting/module-10/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Kelly staking","description":"Staking maths: the Kelly stake, bankroll growth, why over-staking shrinks a bankroll, half Kelly, and how likely long losing runs are.","url":"https://mathswins.co.uk/academy/sports-betting/module-10/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Sports Betting Maths","url":"https://mathswins.co.uk/academy/sports-betting/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/sports-betting/10.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="sports-betting" data-module="10">
+
+<div class="kicker"><a href="/academy/sports-betting/">Sports Betting Maths</a> · Module 10</div>
+<h1>Kelly staking</h1>
+<p class="sub">Staking, the Kelly stake and losing runs: how big a share of a bankroll to stake, what happens if you stake more, and how long a run of losses to expect.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You think a bet at <strong>2.00</strong> wins 55% of the time, and your bankroll is <strong>£1,000</strong>. Module 4 says that's a value bet, if your chance is right.</p>
+<p>How much should you stake to make the bankroll grow fastest? And over 1000 bets like it, how likely is a run of 10 losses in a row?</p>
+<p>(The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>The Kelly stake, the edge divided by the odds, makes a bankroll grow fastest if your chance is right; staking more grows it slower, and twice Kelly barely changes it.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The Kelly stake</div>
+<div><b>2</b>Too much and too little</div>
+<div><b>3</b>Losing runs</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the Kelly stake from a chance and a price.</li>
+<li>Explain why staking more than Kelly grows a bankroll more slowly.</li>
+<li>Show what an overestimated chance does to a Kelly stake.</li>
+<li>Work out roughly how likely a losing run of a given length is.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Sports Betting Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="sports-betting.basic"></span></div><div class="range"><span data-tier-range="sports-betting.basic"></span></div><a class="buy" href="https://buy.stripe.com/00w9AM1MNeWbf3lbv3cwg0y" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="sports-betting.advanced"></span></div><div class="range"><span data-tier-range="sports-betting.advanced"></span></div><a class="buy" href="https://buy.stripe.com/eVqcMY6339BR6wPdDbcwg0z" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="sports-betting.master"></span></div><div class="range"><span data-tier-range="sports-betting.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQ7sEbnn3dtaN5eHfcwg0A" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/sports-betting/">See everything in Sports Betting Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>A value bet only pays over many bets, and only if the bankroll survives them. How much you stake each time decides whether it does. Losing runs happen with any edge; staking decides what they cost.</div>
+
+<h2><span class="num">1</span>The Kelly stake</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Bankroll</dfn>: the money set aside for betting, and nothing else. Stakes are measured as a share of it.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The Kelly stake</dfn>: the share of the bankroll that makes it grow fastest over the long run, if your chance is right. It's the edge divided by the odds: (chance × price − 1) ÷ (price − 1). It comes from Kelly's work on information (<em>Bell System Technical Journal</em>, 1956).</p></div>
+<div class="box example"><span class="tag">Worked example: Kelly at 55% and 2.00</span>
+<div class="mb">Edge:  55% × 2.00 − 1 = 0.10
+Kelly: 0.10 ÷ (2.00 − 1)
+  = 10%
+Stake: £1,000 × 10% = <span class="hl">£100</span></div>
+<p class="pln">Each £1 staked returns 0.10 profit on average (Module 4). Divided by the odds, that says stake 10% of the bankroll: £100 of £1,000. As the bankroll changes, so does the stake.</p></div>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>A percentage discount: 10% off £50 is £5, and 10% off £40 is £4. Staking a share works the same way: the same share of a smaller bankroll is a smaller stake, so stakes shrink after losses and grow after wins, and the bankroll can never quite reach zero.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Kelly = edge ÷ odds = (chance × price − 1) ÷ (price − 1).</li>
+<li>No edge, no Kelly stake.</li></ol></div>
+
+<h2><span class="num">2</span>Too much and too little</h2>
+<p>A bankroll grows by multiplying: a win at stake share f multiplies it by 1 + f × (price − 1), a loss by 1 − f. Over many bets the bankroll is all those multipliers multiplied together, so where it typically ends up depends on their geometric average, not their ordinary one. Kelly's share makes that geometric average biggest.</p>
+<div class="mb">Typical bankroll after 100 bets,
+as a multiple of where it started,
+if the chance is right:
+Half Kelly (5%):  × 1.46
+Kelly (10%):       × 1.65
+Twice Kelly (20%): × <span class="hl">0.99</span></div>
+<p class="pln">In a typical 100 bets, Kelly multiplies the bankroll by about 1.65. Half Kelly grows it slower, by 1.46. Twice Kelly, with the same edge, leaves it about where it started: the bigger losses cancel the bigger wins.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>If the bet has an edge, staking more always makes more money. Right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> Above Kelly, the losses do more damage than the wins repair: at twice Kelly a typical bankroll barely changes, here × 0.99 after 100 bets, and beyond that it shrinks.</p>
+</details></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Overestimating</dfn>: Kelly assumes your chance is right. If it's too high, the stake is too big.</p></div>
+<div class="box example"><span class="tag">Worked example: the true chance is 52%</span>
+<div class="mb">True edge:  52% × 2.00 − 1 = 0.04
+True Kelly:
+  (52% × 2.00 − 1)
+  ÷ (2.00 − 1)
+  = 4%
+Staking 10%: × 0.90
+Staking 5%: × 1.08
+  (each per 100 bets)</div>
+<p class="pln">Your 55% says stake 10%; the true 52% says 4%. At 10% the bankroll shrinks, to 0.90 of itself every 100 bets, on a bet that has an edge. Half Kelly still grows it. A smaller share costs a little growth if you're right and protects you if you're wrong.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Why do so many people stake less than Kelly?</p>
+<p>Mostly because of the worked example above: nobody knows their true chance, and an estimate that's a little high turns Kelly into over-staking. Module 12 comes back to fractional Kelly, and to staking several bets at once.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Kelly grows the bankroll fastest; twice Kelly barely changes it.</li>
+<li>An overestimated chance makes a Kelly stake too big; a fraction of Kelly protects against that.</li></ol></div>
+
+<h2><span class="num">3</span>Losing runs</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A losing run</dfn>: losses one after another. In a long series of bets, long runs happen even when every bet has an edge.</p></div>
+<p>The chance of at least one run of a given length in a season of bets has an exact answer, which the tool works out. There's also a shortcut that's very close when the chance is small: count how many such runs to expect, then turn that into a chance.</p>
+<div class="mb">Runs of 10+ losses in 1000 bets
+that each lose 45% of the time:
+Expected: 45%, 10 times over,
+  × (1 + 990 × 55%)
+  = 0.186
+Chance of at least one:
+  1 − e^(−0.186)
+  = <span class="hl">17%</span></div>
+<p class="pln">A run starts at the first bet or straight after a win, and then needs 10 losses. Across 1000 bets that comes to about 0.186 runs expected, so roughly one season in six has at least one. A run of 15 is far rarer: about 0.3%.</p>
+<div class="mb">After 10 losses in a row:
+Kelly (10%):      35% left
+Half Kelly (5%): 60% left</div>
+<p class="pln">Ten losses at Kelly leave 35% of the bankroll; at half Kelly, 60%. The bankroll survives either way, because each stake is a share of what's left, but the Kelly bettor needs a long run of wins to get back.</p>
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Kelly is the stake that grows a bankroll fastest, and only if your chance is right; long losing runs come with any edge, and the share you stake decides what they cost.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Expected runs: lose chance, run times over, × (1 + (bets − run) × win chance).</li>
+<li>Chance of at least one ≈ 1 − e^(−expected), when it's small.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Kelly: (55% × 2.00 − 1) ÷ (2.00 − 1)
+  = 10%
+Stake: £1,000 × 10% = <span class="hl">£100</span>
+
+A run of 10+ in 1000 bets:
+  about <span class="hl">17%</span></div>
+<p class="pln">Kelly says stake £100, 10% of the bankroll; half Kelly, £50. Over 1000 bets, a run of 10 losses happens about 17% of the time. All of it assumes the 55% is right, which Module 11 is about testing.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Fifty-five per cent at evens: a ten-pence edge on each pound, odds of one, so ten per cent. Ten losses in a row at forty-five per cent is rare on any one go, but there are hundreds of goes in a season."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> You think a bet at 2.00 wins 52% of the time. What share of the bankroll does Kelly stake?</p>
+<p><strong>Q2.</strong> If the true chance is 52% and you stake 10%, what happens to the bankroll in a typical 100 bets?</p>
+<p><strong>Q3.</strong> After 10 losses in a row at half Kelly, how much of the bankroll is left?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 4%.</strong> (52% × 2.00 − 1) ÷ (2.00 − 1) = 4%.<br>
+<em>Think: "A four-pence edge, odds of one."</em></p>
+<p><strong>Q2. It shrinks, to about 0.90 of itself.</strong> 10% is more than twice the true Kelly of 4%, so the bankroll shrinks: × 0.90 per 100 bets.<br>
+<em>Think: "Over twice the right stake: past the point where it stops growing."</em></p>
+<p><strong>Q3. 60%.</strong> Each loss leaves 100% − 5% of what was there; 10 times over: 60%.<br>
+<em>Think: "Ninety-five per cent, ten times: a bit over half."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> staking more because the bet has an edge. <span class="right">Right:</span> above Kelly growth falls, and twice Kelly barely changes the bankroll.</li>
+<li><span class="wrong">Wrong:</span> taking your chance as certain. <span class="right">Right:</span> a chance a little too high makes Kelly over-stake; a fraction of Kelly protects against it.</li>
+<li><span class="wrong">Wrong:</span> treating a long losing run as proof the edge has gone. <span class="right">Right:</span> here a run of 10 turns up in about 17% of seasons with the edge intact.</li>
+<li><span class="wrong">Wrong:</span> staking a fixed amount from a shrinking bankroll. <span class="right">Right:</span> Kelly stakes a share, so stakes fall as the bankroll does.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Edge = chance × price − 1
+Kelly = edge ÷ (price − 1)
+Stake = bankroll × Kelly
+
+Win: × (1 + share × odds)
+Loss: × (1 − share)
+
+Expected runs of r losses:
+  lose chance, r times over,
+  × (1 + (n − r) × win)</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Kelly = edge ÷ odds; it grows the bankroll fastest only if the chance is right.</li>
+<li>Over-staking shrinks a bankroll even with an edge.</li>
+<li>The opening problem: stake £100; a run of 10 losses in about 17% of 1000-bet seasons.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="dec2" data-answer="0.10000000000000009">
+<p class="pq-q"><strong>1.</strong> What is the edge on a bet at 2.00 that wins 55% of the time?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.10</strong></p>
+<p>55% × 2.00 − 1 = 0.10.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="0.10000000000000009">
+<p class="pq-q"><strong>2.</strong> What share of the bankroll does Kelly stake on it?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>10%</strong></p>
+<p>(55% × 2.00 − 1) ÷ (2.00 − 1) = 10%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="50.00000000000004">
+<p class="pq-q"><strong>3.</strong> With a bankroll of £1,000, what is the half-Kelly stake?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£50</strong></p>
+<p>£1,000 × 10% = £100; half of that is £50.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="0.040000000000000036">
+<p class="pq-q"><strong>4.</strong> If the true chance is 52%, what is the true Kelly share?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>4%</strong></p>
+<p>(52% × 2.00 − 1) ÷ (2.00 − 1) = 4%.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec3" data-answer="0.18574618073686502">
+<p class="pq-q"><strong>5.</strong> About how many runs of 10 or more losses should 1000 bets at 45% to lose contain?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.186</strong></p>
+<p>45%, 10 times over, × (1 + 990 × 55%) = 0.186.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="0.34867844009999965">
+<p class="pq-q"><strong>6.</strong> After 10 losses in a row staking Kelly's 10%, how much of the bankroll is left?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>35%</strong></p>
+<p>Each loss leaves 100% − 10%; 10 times over: 35%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;It stays about where it started&quot;,&quot;It grows twice as fast as at Kelly&quot;,&quot;It grows a little faster than at Kelly&quot;]" data-answer="It stays about where it started">
+<p class="pq-q"><strong>7.</strong> At twice the Kelly stake, with the chance right, what happens to a typical bankroll over many bets?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>It stays about where it started</strong></p>
+<p>The bigger losses cancel the bigger wins: × 0.99 after 100 bets.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="stake">
+<h2>Tool: Staking calculator</h2>
+<p>Type your chance, the price and your bankroll; it gives the Kelly stake and half Kelly, how the bankroll grows at each, and the exact chance of a losing run of any length.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 11, on whether an edge is real at all: closing prices, and how many bets a record needs before it means anything.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/betting-tools.js"></script>
+</body>
+</html>

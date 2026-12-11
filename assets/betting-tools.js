@@ -12,7 +12,7 @@
  * textContent, never as HTML. Nothing is stored or sent.
  *
  * Tools: odds (Module 1), book (Module 2), fair (Module 3), acca (Module 5),
- * goals (Modules 6 and 7).
+ * goals (Modules 6 and 7), htft (Module 8), asian (Module 9), stake (Module 10).
  */
 (function () {
   'use strict';
@@ -227,6 +227,15 @@
     return m;
   }
 
+  // --- Expected goals, read the same way by every goals tool (Modules 6 to 9) -----
+  // Up to three places, so Module 6's averages (such as 0.968) can be typed as the lesson shows them.
+  function rate(text) { var t = String(text).trim(), n = Number(t); return /^\d+(\.\d{1,3})?$/.test(t) && n > 0 && n <= 6 ? n : NaN; }
+  // An average is shown to the places it was typed with, two at least.
+  function avg(text, n) { return fixed(n, Math.max(2, placesOf(String(text).trim()))); }
+  var RATE_PROBLEM = 'Each average must be a number above 0 and no more than 6, with at most three decimal places, such as 1.5 or 0.968.';
+  // A share typed as a percentage above 0 and below 100, at most one decimal place.
+  function shareOf(text) { var t = String(text).trim(), n = Number(t); return /^\d{1,2}(\.\d)?$/.test(t) && n > 0 && n < 100 ? n / 100 : NaN; }
+
   // --- Modules 6 and 7: goals, the score grid and its markets ----------------
   function goalsTool(ui) {
     var form = el('form', 'tool-form');
@@ -237,13 +246,9 @@
     var out = el('div', 'tool-out');
     ui.appendChild(form); ui.appendChild(out);
 
-    // Up to three places, so Module 6's averages (such as 0.968) can be typed as the lesson shows them.
-    function rate(text) { var t = String(text).trim(), n = Number(t); return /^\d+(\.\d{1,3})?$/.test(t) && n > 0 && n <= 6 ? n : NaN; }
-    // An average is shown to the places it was typed with, two at least.
-    function avg(text, n) { return fixed(n, Math.max(2, placesOf(String(text).trim()))); }
     function run() {
       var lh = rate(homeIn.value), la = rate(awayIn.value);
-      if (!(lh > 0) || !(la > 0)) return show(out, [problem('Each average must be a number above 0 and no more than 6, with at most three decimal places, such as 1.5 or 0.968.')]);
+      if (!(lh > 0) || !(la > 0)) return show(out, [problem(RATE_PROBLEM)]);
       var g = B.scoreGrid(lh, la), r = B.matchResult(lh, la), lines = [];
       [['Home', lh, homeIn.value], ['Away', la, awayIn.value]].forEach(function (team) {
         lines.push(team[0] + ' scores (average ' + avg(team[2], team[1]) + '):');
@@ -266,9 +271,142 @@
     run();
   }
 
+  // --- Module 8: half-time/full-time ---------------------------------------------
+  function htftTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Type each team\'s expected goals for the whole match, and the share of the goals you expect before half-time (Module 8 uses 45%). Each half is treated as its own Poisson match, the second not depending on the first. They are the model\'s chances, not the true ones.'));
+    var homeIn = field(form, 'Home team\'s average goals', '1.62');
+    var awayIn = field(form, 'Away team\'s average goals', '0.968');
+    var shareIn = field(form, 'First half\'s share of the goals (%)', '45');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    var NAMES = ['Home', 'Draw', 'Away'];
+    function run() {
+      var lh = rate(homeIn.value), la = rate(awayIn.value), sh = shareOf(shareIn.value);
+      if (!(lh > 0) || !(la > 0)) return show(out, [problem(RATE_PROBLEM)]);
+      if (!(sh > 0)) return show(out, [problem('The first half\'s share must be a percentage above 0 and below 100, with at most one decimal place, such as 45.')]);
+      var c = B.htft(lh, la, sh), lines = ['Half-time result:'];
+      c.forEach(function (row, i) { lines.push('  ' + NAMES[i] + ': ' + pct(row[0] + row[1] + row[2])); });
+      lines.push('', 'Half-time/full-time:');
+      c.forEach(function (row, i) {
+        row.forEach(function (p, j) { lines.push('  ' + NAMES[i] + '/' + NAMES[j].toLowerCase() + ': ' + pct(p) + ', fair price ' + fixed(1 / p, 2)); });
+      });
+      var dh = c[1][0], level = c[1][0] + c[1][1] + c[1][2];
+      show(out, [mathsBox(lines), plain('Level at half-time ' + pct(level) + ' of the time; from there the home side goes on to win ' + pct(dh / level) + ' of the time, which is draw/home ÷ level at half-time. The nine results add up to 100%. A fair price is 1 ÷ the chance; it is only as good as the averages and the share you typed.')]);
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Module 9: Asian handicaps ------------------------------------------------------
+  function asianTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Type the handicap on the side you back, in quarter goals (−0.75, 0, +0.5, +1.25), its price, and your stake. The handicap is added to that side\'s goals before the result is settled. The expected goals are optional: with them it also gives the model\'s chances and fair price.'));
+    var lineIn = field(form, 'Handicap on your side', '-0.75');
+    var priceIn = field(form, 'Price', '2.10');
+    var stakeIn = field(form, 'Stake (£)', '10');
+    var sideIn = field(form, 'Your side\'s average goals (optional)', '1.62');
+    var otherIn = field(form, 'Other side\'s average goals (optional)', '0.968');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function readLine(text) {
+      var t = String(text).trim().replace(/^\+/, '').replace(/^[−–]/, '-'), n = Number(t);
+      return /^-?\d+(\.\d{1,2})?$/.test(t) && B.asianLine(n) && Math.abs(n) <= 5 ? n : NaN;
+    }
+    function signed(line) { return line > 0 ? '+' + line : line < 0 ? '−' + Math.abs(line) : '0'; }
+    function run() {
+      var line = readLine(lineIn.value), p = B.price(priceIn.value), stake = amount(stakeIn.value, 1e6);
+      if (isNaN(line)) return show(out, [problem('The handicap must be a whole number of quarter goals between −5 and +5, such as −0.75, 0, +0.5 or +1.25.')]);
+      if (p.error) return show(out, [problem(p.error)]);
+      if (!(stake > 0)) return show(out, [problem('The stake must be an amount above £0 and no more than £1,000,000, with at most two decimal places, such as 10 or 2.50.')]);
+      var d = p.decimal, quarter = Math.abs(Math.round(line * 4)) % 2 === 1;
+      var places = enough([d], function (v) { return Math.abs(v[0] - d) < 1e-9; }), dt = fixed(d, places);
+      var lines = [quarter ? 'A quarter line: half the stake at ' + signed(line + 0.25) + ', half at ' + signed(line - 0.25) + '.' : 'Handicap ' + signed(line) + ':'];
+      for (var m = 3; m >= -3; m--) {
+        var back = stake * B.asianReturn(line, m, d), label = m > 0 ? 'Wins by ' + m : m === 0 ? 'Draw' : 'Loses by ' + (-m);
+        var parts2 = quarter ? [line + 0.25, line - 0.25] : [line], work = [];
+        parts2.forEach(function (l) {
+          var onText = quarter ? pounds(stake) + ' ÷ 2' : pounds(stake), x = m + l;
+          if (x > 0) work.push(onText + ' × ' + dt); else if (x === 0) work.push(onText);
+        });
+        lines.push(label + ': ' + (work.length ? work.join(' + ') + ' = ' + pounds(back) : 'nothing back'));
+      }
+      var boxes = [mathsBox(lines)];
+      var ls = rate(sideIn.value), lo = rate(otherIn.value), note = 'Settled on the final score: the amount back includes the stake where any of it is returned.';
+      if (String(sideIn.value).trim() || String(otherIn.value).trim()) {
+        if (!(ls > 0) || !(lo > 0)) return show(out, [problem(RATE_PROBLEM + ' Or leave both average-goals boxes empty.')]);
+        var s = B.asianSplit(line, ls, lo), fair = B.asianFair(line, ls, lo), ev = s.won * d + s.pushed - 1;
+        boxes.push(mathsBox(['On the model\'s chances:', 'Stake won: ' + pct(s.won), 'Stake back (push): ' + pct(s.pushed), 'Stake lost: ' + pct(s.lost), 'Fair price: ' + fixed(fair, 2), 'Per £1 at this price: ' + (ev < 0 ? '−' : '+') + pounds(Math.abs(ev))]));
+        note += ' The model\'s fair price is the one at which £1 comes back as £1 on average; it is only as good as the averages you typed.';
+      }
+      boxes.push(plain(note));
+      show(out, boxes);
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Module 10: staking ----------------------------------------------------------------
+  function stakeTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Type your chance that the bet wins, its decimal price and your bankroll. The Kelly stake is the share of the bankroll that makes it grow fastest on average if your chance is right; if your chance is too high, it stakes too much. The losing-run figures are for a run of bets each with the same chance.'));
+    var chanceIn = field(form, 'Your chance it wins (%)', '55');
+    var priceIn = field(form, 'Decimal price', '2.00');
+    var bankIn = field(form, 'Bankroll (£)', '1000');
+    var betsIn = field(form, 'Number of bets', '1000');
+    var runIn = field(form, 'Losing run (bets in a row)', '10');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var ct = String(chanceIn.value).trim(), chance = /^\d{1,2}(\.\d)?$/.test(ct) ? Number(ct) / 100 : NaN;
+      var dtText = String(priceIn.value).trim(), d = /^\d{1,3}(\.\d{1,2})?$/.test(dtText) ? Number(dtText) : NaN;
+      var bank = amount(bankIn.value, 1e7), bets = /^\d{1,5}$/.test(String(betsIn.value).trim()) ? Number(betsIn.value) : NaN, len = /^\d{1,3}$/.test(String(runIn.value).trim()) ? Number(runIn.value) : NaN;
+      if (!(chance > 0 && chance < 1)) return show(out, [problem('Your chance must be a percentage above 0 and below 100, with at most one decimal place, such as 55.')]);
+      if (!(d > 1 && d <= 1000)) return show(out, [problem('The price must be a decimal price above 1 and at most 1000, with at most two decimal places, such as 2.00. (Module 1 converts fractional prices.)')]);
+      if (!(bank > 0)) return show(out, [problem('The bankroll must be an amount above £0 and no more than £10,000,000, with at most two decimal places.')]);
+      if (!(bets >= 1 && bets <= 10000)) return show(out, [problem('The number of bets must be a whole number from 1 to 10,000.')]);
+      if (!(len >= 1 && len <= 100)) return show(out, [problem('The losing run must be a whole number of bets from 1 to 100.')]);
+      var cText = fixed(chance * 100, placesOf(ct)) + '%', dText = fixed(d, 2), edge = B.edge(chance, d);
+      var edgeP = enough([edge], function (v) { return Math.abs(v[0] - edge) < 1e-9; });
+      var edgeText = (edge < 0 ? '−' : '') + fixed(Math.abs(edge), edgeP);
+      var lines = ['Edge: ' + cText + ' × ' + dText + ' − 1 = ' + edgeText];
+      var boxes = [];
+      if (!(edge > 0)) {
+        lines.push('No edge on your chance, so Kelly stakes nothing.');
+      } else {
+        var k = B.kelly(chance, d);
+        lines.push('Kelly share: ' + fixed(edge, edgeP) + ' ÷ (' + dText + ' − 1) = ' + pctAt(k, 1));
+        lines.push('Kelly stake: ' + pounds(bank) + ' × ' + fixed(edge, edgeP) + ' ÷ ' + fixed(d - 1, 2) + ' = ' + pounds(bank * edge / (d - 1)));
+        lines.push('Half Kelly: ' + pounds(bank * edge / (d - 1)) + ' ÷ 2 = ' + pounds(bank * edge / (d - 1) / 2));
+        lines.push('', 'Typical growth per bet, if your chance is right:');
+        [['Half Kelly', k / 2], ['Kelly', k], ['Twice Kelly', 2 * k]].forEach(function (s) {
+          if (s[1] >= 1) { lines.push('  ' + s[0] + ': stakes the whole bankroll or more'); return; }
+          var g = Math.exp(B.growth(s[1], chance, d)) - 1;
+          lines.push('  ' + s[0] + ' (' + pctAt(s[1], 1) + '): ' + (g < 0 ? '−' : '+') + pctAt(Math.abs(g), 3));
+        });
+      }
+      var hit = B.losingRun(bets, 1 - chance, len);
+      lines.push('', len + ' or more losses in a row in ' + bets + ' bets: ' + (hit > 0 && hit < 0.0001 ? 'below 0.01%' : pctAt(hit, 2)));
+      boxes.push(mathsBox(lines));
+      boxes.push(plain('Kelly needs your true chance. If the chance you typed is higher than the true one, the stake is too big, and at twice Kelly a typical bankroll barely changes. Losing runs happen to every staking plan; the stake decides how much each one costs.'));
+      show(out, boxes);
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+    run();
+  }
+
   T.register('odds', oddsTool);
   T.register('acca', accaTool);
   T.register('goals', goalsTool);
   T.register('book', bookTool);
   T.register('fair', fairTool);
+  T.register('htft', htftTool);
+  T.register('asian', asianTool);
+  T.register('stake', stakeTool);
 })();

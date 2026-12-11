@@ -40,11 +40,11 @@ var results = {
   // Against two opponents, pot-sized bluff
   stay: { is: '1 - foldsOften', as: 'pct0' },
   stayRarely: { is: '1 - foldsRarely', as: 'pct0' },
-  winOften: { is: 'foldsOften * pot', as: 'gbpAbs' },
-  loseOften: { is: '(1 - foldsOften) * potB', as: 'gbpAbs' },
+  winOften: { is: 'foldsOften * pot', as: 'gbpAbs', sign: 'positive' },
+  loseOften: { is: '(1 - foldsOften) * potB', as: 'gbpAbs', sign: 'positive' },
   evOften: { is: ev('foldsOften', 'potB'), as: 'gbpSigned', sign: 'positive' },
-  winRarely: { is: 'foldsRarely * pot', as: 'gbpAbs' },
-  loseRarely: { is: '(1 - foldsRarely) * potB', as: 'gbpAbs' },
+  winRarely: { is: 'foldsRarely * pot', as: 'gbpAbs', sign: 'positive' },
+  loseRarely: { is: '(1 - foldsRarely) * potB', as: 'gbpAbs', sign: 'positive' },
   evRarely: { is: ev('foldsRarely', 'potB'), as: 'gbpSigned', sign: 'negative' },
   // Balanced bluffs for a count of value hands
   shareHalf: { is: share('halfB'), as: 'pct1' },

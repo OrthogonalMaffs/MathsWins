@@ -34,7 +34,7 @@ var results = {
   need: { is: 'call / (middle + call)', as: 'pct1' },
   potOddsCmp: { is: 'setFlops / flops > call / (middle + call)', as: 'cmp' },
   // Break-even future winnings
-  missShare: { is: 'noSet * call / setFlops', as: 'gbpAbs' },
+  missShare: { is: 'noSet * call / setFlops', as: 'gbpAbs', sign: 'positive' },
   later: { is: 'noSet * call / setFlops - middle', as: 'gbpAbs', sign: 'positive' },
   stackOk: { is: 'shortStack > noSet * call / setFlops - middle', as: 'cmp' },
   // Reverse implied odds
@@ -44,16 +44,16 @@ var results = {
   acePct: { is: 'aceFlops / oppFlops', as: 'pct1' },
   ajHitEq: { is: '(ajHitW + ajHitT / half) / ajHitN', as: 'pct1' },
   // Your turn
-  q1setNeed: { is: 'noSet * q1call / setFlops - q1middle', as: 'gbpAbs' },
-  q1miss: { is: 'noSet * q1call / setFlops', as: 'gbpAbs' },
+  q1setNeed: { is: 'noSet * q1call / setFlops - q1middle', as: 'gbpAbs', sign: 'positive' },
+  q1miss: { is: 'noSet * q1call / setFlops', as: 'gbpAbs', sign: 'positive' },
   missTurn: { is: 'unseenTurn - flushOuts', as: 'int' },
-  q3miss: { is: '(unseenTurn - flushOuts) * q3call / flushOuts', as: 'gbpAbs' },
-  q3later: { is: '(unseenTurn - flushOuts) * q3call / flushOuts - q3middle', as: 'gbpAbs' },
+  q3miss: { is: '(unseenTurn - flushOuts) * q3call / flushOuts', as: 'gbpAbs', sign: 'positive' },
+  q3later: { is: '(unseenTurn - flushOuts) * q3call / flushOuts - q3middle', as: 'gbpAbs', sign: 'positive' },
   // Practice set
   p6need: { is: '10 / (30 + 10)', as: 'pct1' },
-  p6miss: { is: 'noSet * 5 / setFlops', as: 'gbpAbs' },
+  p6miss: { is: 'noSet * 5 / setFlops', as: 'gbpAbs', sign: 'positive' },
   p6later: { is: 'noSet * 5 / setFlops - 20', as: 'gbpAbs', sign: 'positive' },
-  p6fl: { is: '(unseenTurn - flushOuts) * 20 / flushOuts - 40', as: 'gbpAbs' }
+  p6fl: { is: '(unseenTurn - flushOuts) * 20 / flushOuts - 40', as: 'gbpAbs', sign: 'positive' }
 };
 
 module.exports = {

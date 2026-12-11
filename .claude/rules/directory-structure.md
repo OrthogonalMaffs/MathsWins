@@ -39,7 +39,7 @@ academy/                            # Courses (see academy-courses.md)
     module-1/                       # A lesson page: built by scripts/build-lessons.js, never edited by hand (see lesson-standard.md)
     module-2/ … module-21/          # Lesson pages, as module-1/
   sports-betting/
-    module-1/ … module-7/           # Lesson pages, as poker/module-1/; the rest still open inside the course page (see PROJECT.md §Roadmap)
+    module-1/ … module-10/          # Lesson pages, as poker/module-1/; the rest still open inside the course page (see PROJECT.md §Roadmap)
   roulette/
   craps/
   slots/
@@ -127,8 +127,8 @@ assets/
   practice-check.js                 # Marks a practice answer: the one rule, shared with the tests
   lesson-tools.js                   # Course-neutral runner and building blocks for lesson tools
   tool-numbers.js                   # The one rounding rule for every figure a tool shows (nearest, decimals, shownSoThat); tested by scripts/test-tool-numbers.js
-  betting-engine.js                 # Betting prices (reading, converting, implied probability, profit and returns), markets (book, overround, margin, equal-return stakes, fair probabilities), expected value, accumulators, and Poisson goals (score grid, match result, under/over, both teams to score); tested by scripts/test-betting-engine.js
-  betting-tools.js                  # The Sports Betting lesson tools (odds, book, fair, acca, goals), registered with lesson-tools.js
+  betting-engine.js                 # Betting prices (reading, converting, implied probability, profit and returns), markets (book, overround, margin, equal-return stakes, fair probabilities), expected value, accumulators, Poisson goals (score grid, match result, under/over, both teams to score), half-time/full-time, Asian handicap settlement and fair prices, and staking (Kelly, bankroll growth, losing runs); tested by scripts/test-betting-engine.js
+  betting-tools.js                  # The Sports Betting lesson tools (odds, book, fair, acca, goals, htft, asian, stake), registered with lesson-tools.js
   poker-tools.js                    # The poker lesson tools (combos, shove, deal, bubble, bluff, sizing, reads, bankroll, swings, tilt, bully), registered with lesson-tools.js
   poker-engine.js                   # Poker hands, ranges, equity, short-stack sums, ICM, deals, all-in pressure, bluffs, bet sizes, reads, bankroll, swings and the hand ranking; tested by scripts/test-poker-engine.js
   cards.css                         # How a playing card looks; the four-colour deck

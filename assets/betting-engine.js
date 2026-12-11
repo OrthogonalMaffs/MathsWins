@@ -8,7 +8,9 @@
  * module's tool needs, with its tests: Module 1 prices; Modules 2 and 3 a
  * market's book, overround, margin and fair probabilities; Module 4 expected
  * value; Module 5 accumulators; Modules 6 and 7 goals (Poisson, the score
- * grid, match result, under/over and both teams to score). Every figure a tool shows is rounded by
+ * grid, match result, under/over and both teams to score); Module 8
+ * half-time/full-time; Module 9 Asian handicaps; Module 10 Kelly stakes,
+ * bankroll growth and losing runs. Every figure a tool shows is rounded by
  * the one rule in /assets/tool-numbers.js, which the tools read.
  *
  * A price is held as { kind, num, den, decimal }: kind 'fractional' (num/den as
@@ -172,6 +174,94 @@
   // Both teams to score: each team scores at least once.
   function bothScore(lambdaHome, lambdaAway) { return (1 - Math.exp(-lambdaHome)) * (1 - Math.exp(-lambdaAway)); }
 
+  // The chance of each goal difference (home goals minus away goals), from the
+  // grid: diff[d] for d from −MOST_GOALS to MOST_GOALS, held as an object.
+  function goalDiff(lambdaHome, lambdaAway) {
+    var g = scoreGrid(lambdaHome, lambdaAway), diff = {};
+    for (var d = -MOST_GOALS; d <= MOST_GOALS; d++) diff[d] = 0;
+    g.cells.forEach(function (row, h) { row.forEach(function (p, a) { diff[h - a] += p; }); });
+    return diff;
+  }
+
+  // --- Half-time/full-time (Module 8) ------------------------------------------
+  // Each half is its own Poisson match: the first at `share` of each team's
+  // average, the second at the rest, independent of the first. Returns
+  // cells[ht][ft], with 0 = home ahead, 1 = level, 2 = away ahead, adding up to
+  // the chance (all but the grid's tiny remainder) of each half-time and
+  // full-time result together.
+  function resultOf(d) { return d > 0 ? 0 : d === 0 ? 1 : 2; }
+  function htft(lambdaHome, lambdaAway, share) {
+    var first = goalDiff(share * lambdaHome, share * lambdaAway),
+      second = goalDiff((1 - share) * lambdaHome, (1 - share) * lambdaAway),
+      cells = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+    for (var d1 = -MOST_GOALS; d1 <= MOST_GOALS; d1++) {
+      for (var d2 = -MOST_GOALS; d2 <= MOST_GOALS; d2++) cells[resultOf(d1)][resultOf(d1 + d2)] += first[d1] * second[d2];
+    }
+    return cells;
+  }
+
+  // --- Asian handicaps (Module 9) ------------------------------------------------
+  // What £1 on a side comes back as, at handicap `line` (added to that side's
+  // goals: −0.75, 0, +1.25 …) and decimal price `decimal`, when that side wins
+  // by `margin` goals (negative if it loses). A quarter line (±0.25, ±0.75 …) is
+  // two half-stakes, one on the half or whole line each side of it. On each
+  // part: ahead after the handicap wins (returns the price), level is a push
+  // (returns the stake), behind loses.
+  function isQuarter(line) { return Math.abs(Math.round(line * 4)) % 2 === 1; }
+  function asianPart(adjusted, decimal) { return adjusted > 0 ? decimal : adjusted === 0 ? 1 : 0; }
+  function asianReturn(line, margin, decimal) {
+    if (isQuarter(line)) return (asianPart(margin + line - 0.25, decimal) + asianPart(margin + line + 0.25, decimal)) / 2;
+    return asianPart(margin + line, decimal);
+  }
+  // A line must be a whole number of quarter goals; anything else isn't an Asian handicap.
+  function asianLine(line) { return isFinite(line) && Math.abs(line * 4 - Math.round(line * 4)) < 1e-9; }
+  // The return on £1 is a straight line in the price: (chance of winning parts) × price + (chance of pushed parts).
+  // The fair price is where that line reaches £1: price = (1 − pushed) ÷ won.
+  function asianSplit(line, lambdaSide, lambdaOther) {
+    var diff = goalDiff(lambdaSide, lambdaOther), won = 0, pushed = 0;
+    for (var d = -MOST_GOALS; d <= MOST_GOALS; d++) {
+      var withPrice = asianReturn(line, d, 2), withOther = asianReturn(line, d, 3);
+      won += diff[d] * (withOther - withPrice); pushed += diff[d] * (3 * withPrice - 2 * withOther);
+    }
+    return { won: won, pushed: pushed, lost: 1 - won - pushed };
+  }
+  function asianFair(line, lambdaSide, lambdaOther) {
+    var s = asianSplit(line, lambdaSide, lambdaOther);
+    return (1 - s.pushed) / s.won;
+  }
+
+  // --- Staking (Module 10) ---------------------------------------------------------
+  // The Kelly stake, as a share of the bankroll, for a bet at decimal price
+  // `decimal` that wins with chance p: the edge divided by the odds, (p × decimal − 1) ÷ (decimal − 1).
+  // Zero or negative means no bet.
+  function kelly(p, decimal) { return (p * decimal - 1) / (decimal - 1); }
+  // The average growth of the bankroll's logarithm per bet when a share f of it
+  // is staked each time: p × ln(1 + f × (decimal − 1)) + (1 − p) × ln(1 − f).
+  function growth(f, p, decimal) { return p * Math.log(1 + f * (decimal - 1)) + (1 - p) * Math.log(1 - f); }
+  // The chance of at least one run of `run` or more losses in a row in `bets`
+  // independent bets that each lose with chance `lose`. Exact: it follows the
+  // chance of each current run length (0 to run − 1) bet by bet.
+  function losingRun(bets, lose, run) {
+    if (run <= 0) return 1;
+    var state = [1], hit = 0, i, k;
+    for (k = 1; k < run; k++) state.push(0);
+    for (i = 0; i < bets; i++) {
+      var next = [], total = 0;
+      for (k = 0; k < run; k++) { next.push(0); total += state[k]; }
+      next[0] = total * (1 - lose);
+      for (k = 0; k < run - 1; k++) next[k + 1] = state[k] * lose;
+      hit += state[run - 1] * lose;
+      state = next;
+    }
+    return hit;
+  }
+  // The usual shortcut: the expected number of such runs is lose^run × (1 + (bets − run) × (1 − lose)),
+  // and when that is small, the chance of at least one is close to 1 − e^(−expected).
+  function losingRunShortcut(bets, lose, run) {
+    if (run > bets) return 0;
+    return 1 - Math.exp(-Math.pow(lose, run) * (1 + (bets - run) * (1 - lose)));
+  }
+
   var api = {
     MAX_TERM: MAX_TERM, MAX_DECIMAL: MAX_DECIMAL,
     price: price, toDecimal: toDecimal, simplestFraction: simplestFraction,
@@ -180,7 +270,10 @@
     fairProportional: fairProportional, fairEqual: fairEqual,
     expectedValue: expectedValue, edge: edge,
     accumulator: accumulator, accumulatorReturn: accumulatorReturn,
-    poisson: poisson, MOST_GOALS: MOST_GOALS, scoreGrid: scoreGrid, matchResult: matchResult, under: under, bothScore: bothScore
+    poisson: poisson, MOST_GOALS: MOST_GOALS, scoreGrid: scoreGrid, matchResult: matchResult, under: under, bothScore: bothScore,
+    goalDiff: goalDiff, htft: htft,
+    asianLine: asianLine, asianReturn: asianReturn, asianSplit: asianSplit, asianFair: asianFair,
+    kelly: kelly, growth: growth, losingRun: losingRun, losingRunShortcut: losingRunShortcut
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwBetting = api;

@@ -72,8 +72,8 @@ var results = {
   aGive: { is: first('A') + ' * ' + pool + ' - (' + icm('A', 'B', 'C') + ')', as: 'gbpRound' },
   // Satellite
   foldSeat: { is: 'seats / left', as: 'pct1' },
-  foldVal: { is: 'seat * seats / left', as: 'gbpAbs' },
-  flipVal: { is: 'seat / halves', as: 'gbpAbs' },
+  foldVal: { is: 'seat * seats / left', as: 'gbpAbs', sign: 'positive' },
+  flipVal: { is: 'seat / halves', as: 'gbpAbs', sign: 'positive' },
   flipLoss: { is: 'seat * seats / left - seat / halves', as: 'gbpAbs', sign: 'positive' },
   aaVal: { is: 'aaWin + aaTie * seats / left', as: 'pct1' },
   kkVal: { is: 'kkWin + kkTie * seats / left', as: 'pct1' },
@@ -81,10 +81,10 @@ var results = {
   kkCmp: { is: 'kkWin + kkTie * seats / left > seats / left', as: 'cmp' },
   aaVerdict: { is: 'aaWin + aaTie * seats / left > seats / left', as: 'callFold' },
   kkVerdict: { is: 'kkWin + kkTie * seats / left > seats / left', as: 'callFold' },
-  kkCallVal: { is: 'seat * (kkWin + kkTie * seats / left)', as: 'gbpAbs' },
+  kkCallVal: { is: 'seat * (kkWin + kkTie * seats / left)', as: 'gbpAbs', sign: 'positive' },
   // PKO
   chipsPerPound: { is: 'startStack / poolPart', as: 'count' },
-  koCash: { is: 'bounty / halves', as: 'gbpAbs' },
+  koCash: { is: 'bounty / halves', as: 'gbpAbs', sign: 'positive' },
   koChips: { is: koChips, as: 'count' },
   toCall: { is: toCall, as: 'count' },
   potChips: { is: potChips, as: 'count' },
