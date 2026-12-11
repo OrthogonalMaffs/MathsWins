@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Value of a ticket: Lottery Maths Module 2 | MathsWins</title>
+<meta name="description" content="What a £2 Lotto line is worth on average: expected value from the prize table and the jackpot's share of sales, and the edge against you.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/lottery/module-2/">
+<meta property="og:title" content="Value of a ticket: Lottery Maths Module 2">
+<meta property="og:description" content="What a £2 Lotto line is worth on average: expected value from the prize table and the jackpot's share of sales, and the edge against you.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/lottery/module-2/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Value of a ticket","description":"What a £2 Lotto line is worth on average: expected value from the prize table and the jackpot's share of sales, and the edge against you.","url":"https://mathswins.co.uk/academy/lottery/module-2/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Lottery Maths","url":"https://mathswins.co.uk/academy/lottery/","offers":{"@type":"Offer","price":"1.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/lottery/02.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="lottery" data-module="2">
+
+<div class="kicker"><a href="/academy/lottery/">Lottery Maths</a> · Module 2</div>
+<h1>Value of a ticket</h1>
+<p class="sub">What a £2 Lotto line is worth on average: the fixed prizes, the jackpot, and what two rounds did to the value.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A Lotto line costs £2. It can win anything from £1 to millions, but most lines win nothing at all.</p>
+<p>So what is a line actually worth? If you could play it millions of times, how much of each £2 would come back to you on average? And did the change to two rounds in June 2026 make a line worth more?</p>
+<p>By the end of this module you'll work it out to the penny. (The answer is in section 3.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A line's value is the average it pays back: each prize times its chance, added up, plus the jackpot's share of the price, and for Lotto that comes to well under half of what the line costs.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Expected value</div>
+<div><b>2</b>The fixed prizes</div>
+<div><b>3</b>The jackpot, and the whole line</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the expected value of a bet from its prizes and their chances.</li>
+<li>Work out what a Lotto line is worth from the prize table and the jackpot's share of sales.</li>
+<li>Say why the value of two rounds is exactly double, when the chance of winning something isn't.</li>
+<li>Compare the old one-round game with the new one, and Lotto's edge with a casino game's.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Lottery Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="full"><div class="name">Full course</div><div class="price"><span data-price="lottery.full"></span></div><div class="range">Every module</div><a class="buy" href="https://buy.stripe.com/4gMcMYcrr3dtaN59mVcwg0s" target="_blank" rel="noopener">Get the full course</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/lottery/">See everything in Lottery Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Every gamble can be measured this way. Once you know what a line is worth on average, you know what playing costs you in the long run, whatever happens on any one night.</div>
+
+<h2><span class="num">1</span>Expected value</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Expected value</dfn>: what a bet pays back on average, per play, over a very large number of plays. Work it out by multiplying each prize by its chance and adding the results.</p></div>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>A school raffle sells 100 tickets at £1 each, with one prize of £50. Between them the 100 tickets win £50, so each ticket is worth £0.50 on average. Where the comparison stops: a raffle has a fixed number of tickets and always has a winner; Lotto doesn't, which is why the jackpot needs its own treatment in section 3.</p></div>
+<div class="box example"><span class="tag">Worked example: the raffle ticket</span>
+<div class="mb">Value: £50 ÷ 100 = £0.50
+Loss: £1 − £0.50 = <span class="hl">£0.50</span></div>
+<p class="pln">Each £1 ticket is worth £0.50, so the buyers lose £0.50 a ticket on average, which is what the school raises.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>If a ticket's expected value is £0.50, will you get £0.50 back?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> You get £50 or nothing. The expected value is the average over many tickets, not what any one ticket pays. It tells you what playing costs over time, not what happens tonight.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Expected value = each prize × its chance, added up.</li>
+<li>It is an average over many plays, not what one play pays.</li></ol></div>
+
+<h2><span class="num">2</span>The fixed prizes</h2>
+<p>Every Lotto prize except the jackpot is a fixed amount, the same in each round. Module 1 counted the lines that win each one, out of 45,057,474, so each prize times its chance is the prize times its lines, divided by every line.</p>
+<div class="box example"><span class="tag">Worked example: one round</span>
+<div class="mb">Match 5 + Bonus:
+  £1,000,000 × 6 ÷ 45,057,474
+= £0.1332
+Match 5: £1,000 × 312 ÷ 45,057,474
+= £0.0069
+Match 4: £50 × 20,670 ÷ 45,057,474
+= £0.0229
+Match 3: £10 × 468,520 ÷ 45,057,474
+= £0.1040
+Match 2: £1 × 4,392,375 ÷ 45,057,474
+= £0.0975
+Top three: £0.1332 + £0.0069 + £0.0229
+= £0.1630
+Last two: £0.1040 + £0.0975 = £0.2015
+Per round: £0.1630 + £0.2015
+= <span class="hl">£0.3645</span></div>
+<p class="pln">In one round the fixed prizes pay back £0.3645 per line on average. The biggest share comes from the £1 million Match 5 + Bonus, rare as it is, and the next from the small prizes that come up most often.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"A million pounds, six lines in forty-five million: about thirteen pence. Ten pounds, one line in a hundred: about ten pence. A pound, one line in ten: ten pence again. The middle prizes hardly count."</p></div>
+<p>A line plays two rounds, so it collects the fixed prizes twice.</p>
+<div class="mb">Per line: twice £0.3645
+= <span class="hl">£0.7290</span></div>
+<p class="pln">Over two rounds the fixed prizes are worth £0.7290 per £2 line.</p>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Module 1 said two rounds don't double the chance of a prize. Why does the value double?</p>
+<p>Averages add, whatever else is true. The value of a line is the average it wins in Round 1 plus the average it wins in Round 2, and each is £0.3645. A line that wins in both rounds collects both prizes, so nothing is counted twice. The chance of winning <em>something</em> is different: a line that wins in both rounds still only counts once as "won something", which is why that chance falls short of double.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Each fixed prize's value per round: prize × winning lines ÷ 45,057,474.</li>
+<li>Per round they add up to £0.3645; a line plays two rounds, so £0.7290.</li>
+<li>Values add across rounds even though chances of "anything" don't.</li></ol></div>
+
+<h2><span class="num">3</span>The jackpot, and the whole line</h2>
+<p>The jackpot is different: its size changes every draw, and it is shared by everyone who wins it. But the rules fix how much of every line goes into it.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The jackpot fund</dfn>: the share of sales set aside for the jackpot, 8.88% of every line sold under the rules from 7 June 2026. A jackpot that isn't won rolls over to the next draw; after five rollovers the money must be paid out, so in the long run every penny reaches players.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The edge</dfn>: the share of every pound staked that a game keeps on average, its loss divided by the stake.</p></div>
+<div class="box example"><span class="tag">Worked example: what a line is worth</span>
+<div class="mb">Jackpot fund: 8.88% × £2 = £0.1776
+Value: £0.7290 + £0.1776
+= <span class="hl">£0.9066</span>
+Loss: £2 − £0.9066
+= <span class="hl">£1.0934</span>
+Edge: £1.0934 ÷ £2 = 54.7%</div>
+<p class="pln">A £2 line is worth £0.9066 in the long run. On average every line loses £1.0934, 54.7% of what it costs: about 45p comes back for every £1.</p></div>
+<p>For comparison, European roulette has one zero among 37 pockets, and every bet on it loses 1 ÷ 37 = 2.7% of its stake on average.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Before 7 June 2026, a line that matched two won a free Lucky Dip: a line in the next draw, which costs £2. So that prize was worth £2?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: about £0.79.</strong> A free line is worth what a line is worth on average, not what it costs. The old game played one round, with cash prizes of £1,750, £140 and £30 for Match 5, 4 and 3, and 9.79% of sales to the jackpot. Worked out as in section 2, the cash prizes come to £0.5215 a line.</p>
+<p>Call a line's value V. Assume a free line carries the same jackpot share as a bought one. Then a line is worth its cash and jackpot share, plus V in the 9.75% of draws where it matches two, so V = cash + share + 9.75% × V.</p>
+<div class="mb">Old fund: 9.79% × £2
+= £0.1958
+Cash and fund: £0.5215 + £0.1958
+= £0.7173
+No free line: 100% − 9.75%
+= 90.25%
+V = cash and fund ÷ no free line
+= about £0.79</div>
+<p class="pln">The old line was worth about £0.79; the new one is worth £0.9066, about £0.11 more. Value the free line at its £2 price instead and the old line seems worth slightly more than the new one: that is the trap, the same one as valuing a free bet at its stake.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Jackpot fund: 8.88% × £2 = £0.1776 per line.</li>
+<li>A line is worth £0.9066; it loses £1.0934 on average, an edge of 54.7%.</li>
+<li>The old one-round line was worth £0.79: its free Lucky Dip was worth a line's value, not a line's price.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Fixed prizes: twice £0.3645
+= £0.7290
+Value: £0.7290 + £0.1776 = £0.9066
+Paid back: £0.9066 ÷ £2 = 45.3%</div>
+<p class="pln">A £2 line is worth £0.9066: about 45p of every pound comes back as prizes. It is worth about 11p more than the old one-round line, whose free Lucky Dip prize was worth a line's value, not its price.</p></div>
+<p>Where does the rest go? The Gambling Commission publishes how each pound of National Lottery sales is shared out, across every game:</p>
+<div class="tw"><table><thead><tr><th>Where each £1 went, April 2024 to March 2025</th><th class="n">Pence</th></tr></thead>
+<tbody><tr><td>Prizes</td><td class="n">55p</td></tr><tr><td>Good causes (the rest)</td><td class="n">23p</td></tr><tr><td>Lottery duty, paid to the government</td><td class="n">12p</td></tr><tr><td>Costs and the operator's profit</td><td class="n">7p</td></tr><tr><td>Retailers' commission</td><td class="n">3p</td></tr></tbody></table></div>
+<p class="pln">Prizes take 55p of every pound across all National Lottery games. Lotto pays back about 45p, less than that average, so the other games taken together pay back more.</p>
+<p>Sources: The National Lottery, Lotto Online Game Procedures, Edition 22 (effective 7 June 2026: prizes, 8.88% to the jackpot) and Edition 20 (effective 1 February 2024: the one-round game, 9.79% to the jackpot); Gambling Commission, pence-per-pound breakdown of National Lottery sales, 1 April 2024 to 31 March 2025.</p>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Seventy-three pence from the fixed prizes, eighteen from the jackpot fund: ninety-one pence for a two-pound line. More than a pound gone, every line, on average."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is Match 3 worth per round, with its prize of £10 and 468,520 winning lines out of 45,057,474?</p>
+<p><strong>Q2.</strong> Before June 2026 Match 3 paid £30, in one round. What was it worth per line then, and what is it worth per line now, over two rounds?</p>
+<p><strong>Q3.</strong> A line is worth £0.9066. What share of its £2 price comes back on average?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £0.1040.</strong> £10 × 468,520 ÷ 45,057,474 = £0.1040.<br>
+<em>Think: "Ten pounds, about one line in ninety-six: just over ten pence."</em></p>
+<p><strong>Q2. £0.3119 then; twice £0.1040 now.</strong> Then: £30 × 468,520 ÷ 45,057,474 = £0.3119. Now it is worth £0.1040 in each of two rounds.<br>
+<em>Think: "Thirty pounds once, or ten pounds twice: the old Match 3 was worth more than half as much again."</em></p>
+<p><strong>Q3. 45.3%.</strong> £0.9066 ÷ £2 = 45.3%.<br>
+<em>Think: "Ninety-one pence out of two pounds: a bit under half."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> valuing the jackpot at its advertised size times its chance, every draw. <span class="right">Right:</span> in the long run the jackpot pays out exactly its share of sales: 8.88% × £2 = £0.1776 a line.</li>
+<li><span class="wrong">Wrong:</span> valuing a free line at its £2 price. <span class="right">Right:</span> it is worth what a line is worth on average: the old line comes to £0.79, so the new £0.9066 is £0.11 more.</li>
+<li><span class="wrong">Wrong:</span> expected value is what you'll get back. <span class="right">Right:</span> it is the average over many lines; most lines get nothing.</li>
+<li><span class="wrong">Wrong:</span> the 55p in every pound paid as prizes is what Lotto pays. <span class="right">Right:</span> that is all the games together; Lotto pays about 45p.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Expected value:
+  Σ prize × chance
+A tier, one round:
+  prize × winning lines ÷ lines
+A line: fixed per round × rounds
+  + jackpot share × price
+Lotto: £0.7290 + £0.1776 = £0.9066
+Edge: (price − value) ÷ price
+  Lotto 54.7%</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A £2 Lotto line is worth £0.9066: £0.7290 of fixed prizes and £0.1776 of jackpot fund.</li>
+<li>It loses £1.0934 on average, an edge of 54.7%; European roulette's is 2.7%.</li>
+<li>The two-round line is worth £0.11 more than the one-round line it replaced, once the old free Lucky Dip is valued at what a line is worth.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 8 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="0.5">
+<p class="pq-q"><strong>1.</strong> A raffle sells 100 tickets at £1 for one £50 prize. What is a ticket worth on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£0.50</strong></p>
+<p>£50 ÷ 100 = £0.50.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp4" data-answer="0.09748382698950234">
+<p class="pq-q"><strong>2.</strong> What is Match 2 worth per round (£1, 4,392,375 winning lines out of 45,057,474)? Answer in pounds to four places.</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£0.0975</strong></p>
+<p>£1 × 4,392,375 ÷ 45,057,474 = £0.0975.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp4" data-answer="0.7289833868627433">
+<p class="pq-q"><strong>3.</strong> The fixed prizes are worth £0.3645 per round. What are they worth per two-round line?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£0.7290</strong></p>
+<p>Values add across rounds, so it is twice £0.3645: £0.7290.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp4" data-answer="0.1776">
+<p class="pq-q"><strong>4.</strong> How much of a £2 line goes to the jackpot fund, at 8.88% of sales?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£0.1776</strong></p>
+<p>8.88% × £2 = £0.1776.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp4" data-answer="1.0934166131372567">
+<p class="pq-q"><strong>5.</strong> A line is worth £0.9066. How much does it lose on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£1.0934</strong></p>
+<p>£2 − £0.9066 = £1.0934.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.5467083065686283">
+<p class="pq-q"><strong>6.</strong> What is Lotto's edge: the share of each pound it keeps on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>54.7%</strong></p>
+<p>£1.0934 ÷ £2 = 54.7%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;£2, the price of a line&quot;,&quot;What a line is worth on average, well under £2&quot;,&quot;Nothing&quot;]" data-answer="What a line is worth on average, well under £2">
+<p class="pq-q"><strong>7.</strong> Before June 2026, Match 2 won a free Lucky Dip line. What was that prize worth?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>What a line is worth on average, well under £2</strong></p>
+<p>A free line pays out like any line: £0.79 on average, not its £2 price.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Yes, a little more&quot;,&quot;No, a little less&quot;,&quot;Exactly the same&quot;]" data-answer="Yes, a little more">
+<p class="pq-q"><strong>8.</strong> Is a two-round line worth more than the old one-round line was?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Yes, a little more</strong></p>
+<p>Old: its cash and fund (£0.7173) divided by the share of draws with no free line (90.25%), about £0.79. New: £0.7290 + £0.1776 = £0.9066, about £0.11 more.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="value">
+<h2>Tool: Line value calculator</h2>
+<p>Change Lotto's prizes, the jackpot's share of sales, the price or the rounds, and see what a line is worth and what it loses on average.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 3, where we look at why "lucky" and "due" numbers don't change any of this, and the one choice that does matter.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/lottery-engine.js"></script>
+<script src="/assets/lottery-tools.js"></script>
+</body>
+</html>

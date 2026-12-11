@@ -243,6 +243,7 @@ var SHOW = {
   gbp: function (v) { assert.ok(Number.isInteger(Math.round(v * 1e6) / 1e6), 'gbp from whole pounds'); return (v < 0 ? '−' : '') + money(v, 0); },
   gbpRound: function (v) { return money(v, 0); },
   gbpAbs: function (v) { return money(v, 2); },
+  gbp4: function (v) { assert.ok(v >= 0, 'gbp4 is never negative'); return money(v, 4); },
   gbpSigned: function (v) { return (v < 0 ? '−' : '+') + money(v, 2); },
   chipsSigned: function (v) { var n = Math.round(v); return (n < 0 ? '−' : '+') + money(Math.abs(n), 0).slice(1); },
   callFold: function (v) { return v === true ? 'Call' : 'Fold'; },
@@ -667,7 +668,10 @@ var RELIES_ON = {
   'sports-betting/15': [],
   'sports-betting/16': [],
   // Module 1 counts lines and chances; no question relies on a fold, call, equity or raise figure.
-  'lottery/01': []
+  'lottery/01': [],
+  'lottery/02': [],
+  'lottery/03': [],
+  'lottery/04': []
 };
 function lessonKey(entry) { return entry.course + '/' + (entry.module < 10 ? '0' : '') + entry.module; }
 // Every input and result a value is built from, itself included.
@@ -732,7 +736,7 @@ function assumptionProblems(lesson, entry, html, emptyAllowed) {
 // Inputs that are constants of the arithmetic, not figures of an example: one
 // whole, two, a half, nothing, and the orderings of three, five or seven cards.
 var CONSTANTS = ['whole', 'two', 'half', 'halves', 'none', 'even', 'order3', 'order5', 'order7', 'six'];
-var STEP = { int: 1, count: 1, gbp: 1, gbpRound: 1, countRound: 1, chipsSigned: 1, pct0: 0.01, pct1: 0.001, pct2: 0.0001, pp1: 0.001, dec1: 0.1, dec2: 0.01, dec3: 0.001, signed1: 0.1, signed2: 0.01, gbpAbs: 0.01, gbpSigned: 0.01 };
+var STEP = { int: 1, count: 1, gbp: 1, gbpRound: 1, countRound: 1, chipsSigned: 1, pct0: 0.01, pct1: 0.001, pct2: 0.0001, pp1: 0.001, dec1: 0.1, dec2: 0.01, dec3: 0.001, signed1: 0.1, signed2: 0.01, gbpAbs: 0.01, gbpSigned: 0.01, gbp4: 0.0001 };
 function inputSteps(lesson) {
   var shownAs = {};
   JSON.stringify(lesson, function (k, v) {

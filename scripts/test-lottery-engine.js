@@ -13,7 +13,19 @@
  *   4. the chance in at least one of r rounds matches exact fraction arithmetic
  *      (BigInt) for chances of one in a few to one in 45 million, and a
  *      simulation of two rounds of a small game;
- *   5. games outside the limits are refused with a reason.
+ *   5. games outside the limits are refused with a reason;
+ *   6. a line's value: the fixed prizes match exact fractions (BigInt) for
+ *      UK Lotto's prizes before and after 7 June 2026, and a line's value adds
+ *      the jackpot's share of sales;
+ *   7. hot numbers: each ball's count matches the binomial mean and spread
+ *      worked out by summing every count, and so does the chance of a count
+ *      outside a range; a simulated run of draws has the right totals and
+ *      spread; and
+ *      the average jackpot share matches a direct sum over the number of
+ *      other winners;
+ *   8. one draw: the break-even jackpot and rolldown prize give a line worth
+ *      exactly its price, and a syndicate's jackpot chance matches exact
+ *      fractions.
  *
  *   node scripts/test-lottery-engine.js
  */
@@ -112,8 +124,74 @@ check(!!L.game(5, 1, true).error, "a bonus ball with one number drawn should be 
 check(!L.game(59, 6, true).error && !L.game(99, 10, true).error && !L.game(2, 1, false).error && !L.game(3, 2, true).error, 'valid games should be read');
 check(L.tiers(99, 10, true).lines === L.choose(99, 10), 'the largest game is counted');
 
+// 6. A line's value, against exact fractions: Σ prize × ways ÷ lines.
+function exactValue(prizes, t) {
+  var top = 0n, lines = BigInt(t.lines);
+  t.tiers.forEach(function (tier, i) { if (prizes[i]) top += BigInt(prizes[i]) * BigInt(tier.ways); });
+  // Pounds to 12 places.
+  return Number(top * 10n ** 12n / lines) / 1e12;
+}
+var lottoT = L.tiers(59, 6, true);
+[[null, 1000000, 1000, 50, 10, 1], [null, 1000000, 1750, 140, 30, 2], [null, 7, 0, 3, 0, 1]].forEach(function (prizes) {
+  var f = L.fixedValue(lottoT, prizes), want = exactValue(prizes, lottoT);
+  check(Math.abs(f.total - want) < 1e-11, 'fixedValue(' + prizes + ') = ' + f.total + ', exact ' + want);
+  check(Math.abs(f.parts.reduce(function (a, p) { return a + p.value; }, 0) - f.total) < 1e-15, 'fixedValue parts add up');
+});
+check(Math.abs(L.lineValue(0.25, 2, 0.1, 2) - 0.7) < 1e-15, 'lineValue = per round × rounds + share × price');
+var lottoNow = L.fixedValue(lottoT, [null, 1000000, 1000, 50, 10, 1]).total;
+check(Math.abs(L.lineValue(lottoNow, 2, 0.0888, 2) - 0.906583) < 1e-6, 'UK Lotto line value £0.9066');
+
+// 7. Hot numbers. A ball's count over D draws is binomial(D, k ÷ n): sum every count.
+[[59, 6, 100], [10, 3, 37], [49, 6, 500]].forEach(function (g) {
+  var nn = g[0], kk = g[1], D = g[2], p = kk / nn, mean = 0, sq = 0, prob = Math.pow(1 - p, D);
+  for (var c = 0; c <= D; c++) {
+    if (c > 0) prob *= (D - c + 1) / c * p / (1 - p);
+    mean += c * prob; sq += c * c * prob;
+  }
+  var bc = L.ballCount(nn, kk, D);
+  check(Math.abs(bc.mean - mean) < 1e-9 && Math.abs(bc.sd - Math.sqrt(sq - mean * mean)) < 1e-9, 'ballCount(' + g + ') = ' + JSON.stringify(bc) + ', summed ' + mean + ' ± ' + Math.sqrt(sq - mean * mean));
+});
+// The chance outside a range, against the direct sum of the probabilities kept above.
+[[59, 6, 100, 5, 15], [10, 3, 37, 8, 14], [59, 6, 2000, 175, 230], [59, 6, 1, 0, 0]].forEach(function (g) {
+  var nn = g[0], kk = g[1], D = g[2], p = kk / nn, inside = 0, prob = Math.pow(1 - p, D);
+  for (var c = 0; c <= D; c++) { if (c > 0) prob *= (D - c + 1) / c * p / (1 - p); if (c >= g[3] && c <= g[4]) inside += prob; }
+  check(Math.abs(L.countOutside(nn, kk, D, g[3], g[4]) - (1 - inside)) < 1e-10, 'countOutside(' + g + ') = ' + L.countOutside(nn, kk, D, g[3], g[4]) + ', summed ' + (1 - inside));
+});
+check(L.countOutside(59, 6, L.MOST_DRAWS, 0, L.MOST_DRAWS) < 1e-9, 'countOutside over every count is nought');
+(function () {
+  var seed = 3;
+  function rand() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var D = 20000, counts = L.simulateCounts(59, 6, D, rand), total = counts.reduce(function (a, b) { return a + b; }, 0);
+  check(total === D * 6, 'simulateCounts draws 6 a time: ' + total);
+  var bc = L.ballCount(59, 6, D), m = total / 59, v = counts.reduce(function (a, c) { return a + (c - m) * (c - m); }, 0) / 58;
+  // The spread across 59 balls is itself random: allow a wide band.
+  check(Math.abs(Math.sqrt(v) / bc.sd - 1) < 0.3, 'simulated spread ' + Math.sqrt(v) + ' against ' + bc.sd);
+  var one = L.simulateCounts(10, 10 - 1, 1, function () { return 0; });
+  check(one.filter(function (c) { return c === 1; }).length === 9, 'one draw never picks a ball twice');
+})();
+[0, 1e-12, 0.01, 0.666, 1, 5, 40].forEach(function (lam) {
+  var sum = 0, prob = Math.exp(-lam);
+  for (var x = 0; x < 400; x++) { sum += prob / (1 + x); prob *= lam / (x + 1); }
+  check(Math.abs(L.averageShare(lam) - sum) < 1e-12, 'averageShare(' + lam + ') = ' + L.averageShare(lam) + ', summed ' + sum);
+});
+
+// 8. One draw, rolldowns, syndicates.
+var be = L.breakEvenJackpot(lottoNow, 2, 2, lottoT.lines);
+check(Math.abs(L.drawValue(lottoNow, 2, be, lottoT.lines) - 2) < 1e-12, 'a draw at the break-even jackpot is worth £2');
+check(Math.abs(be - 28634399) < 1, 'UK Lotto break-even jackpot about £28.6m: ' + be);
+var other = L.fixedValue(lottoT, [null, 1000000, 1000, 50]).total, p2 = lottoT.tiers[5].chance, p3 = lottoT.tiers[4].chance;
+var R = L.breakEvenRolldown(other, 5, p2, p3, 2, 2);
+check(Math.abs(2 * (other + 5 * p2 + R * p3) - 2) < 1e-12, 'a line at the break-even rolldown prize is worth £2');
+check(Math.abs(R - 33.6167) < 0.0001, 'UK Lotto break-even Match 3 rolldown about £33.62: ' + R);
+[[1, 1], [10, 10], [50, 7], [1000, 3]].forEach(function (sy) {
+  var r = L.syndicate(sy[0], sy[1], 2, lottoT.lines, 2, 0.9);
+  var a = BigInt(sy[0]), b = BigInt(lottoT.lines), exact = Number((b * b - (b - a) * (b - a)) * 10n ** 20n / (b * b)) / 1e20;
+  check(Math.abs(r.jackpot / exact - 1) < 1e-12, 'syndicate jackpot chance, ' + sy[0] + ' lines');
+  check(Math.abs(r.cost - sy[0] * 2 / sy[1]) < 1e-12 && Math.abs(r.value - sy[0] * 0.9 / sy[1]) < 1e-12, 'syndicate cost and value per member');
+});
+
 if (failures.length) {
   console.error('Lottery engine:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));
   process.exit(1);
 }
-console.log('lottery engine: choose up to 99 balls, every tier of the small games by brute force, UK Lotto\'s published odds, rounds against exact fractions and a simulation');
+console.log('lottery engine: choose up to 99 balls, every tier of the small games by brute force, UK Lotto\'s published odds, rounds against exact fractions and a simulation; line values against exact fractions; ball counts, the chance outside a range and jackpot shares against direct sums; break-even jackpot and rolldown; syndicates');

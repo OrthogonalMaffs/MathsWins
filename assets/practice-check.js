@@ -27,7 +27,7 @@
     int: same, count: same, countRound: same, dec1: same, dec2: same, dec3: same, signed1: same, signed2: same,
     pct0: percent, pct1: percent, pct2: percent, pp1: percent,
     gbp: same, gbpSigned: same, chipsSigned: same,
-    gbpRound: Math.abs, gbpAbs: Math.abs
+    gbpRound: Math.abs, gbpAbs: Math.abs, gbp4: Math.abs
   };
 
   // '-£1,350.50' -> { negative: true, digits: 135050, places: 2 }; null if not a number.

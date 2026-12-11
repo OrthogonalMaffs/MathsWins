@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syndicates, rolldowns: Lottery Maths Module 4 | MathsWins</title>
+<meta name="description" content="What a Lotto syndicate changes, the jackpot a line would need to be worth £2, and the Must Be Won rolldowns where a line can be worth its price.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/lottery/module-4/">
+<meta property="og:title" content="Syndicates, rolldowns: Lottery Maths Module 4">
+<meta property="og:description" content="What a Lotto syndicate changes, the jackpot a line would need to be worth £2, and the Must Be Won rolldowns where a line can be worth its price.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/lottery/module-4/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Syndicates, rolldowns","description":"What a Lotto syndicate changes, the jackpot a line would need to be worth £2, and the Must Be Won rolldowns where a line can be worth its price.","url":"https://mathswins.co.uk/academy/lottery/module-4/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Lottery Maths","url":"https://mathswins.co.uk/academy/lottery/","offers":{"@type":"Offer","price":"1.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/lottery/04.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="lottery" data-module="4">
+
+<div class="kicker"><a href="/academy/lottery/">Lottery Maths</a> · Module 4</div>
+<h1>Syndicates, rolldowns</h1>
+<p class="sub">What a syndicate changes and what it doesn't, when a big rollover is worth chasing, and the Must Be Won draws where a line can be worth its price.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Three questions people ask about Lotto. Ten friends put in £2 each for 10 lines: are they better off than ten people playing alone? The jackpot has rolled over to £12,000,000: is a line now worth its £2? And on a Must Be Won draw, when the jackpot rolls down to the smaller prizes, can a line ever be worth more than it costs?</p>
+<p>By the end of this module you'll answer all three with Module 2's method. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A syndicate changes how often you win and how much you keep, never what a pound is worth; a rollover alone almost never makes a line worth its price; a rolldown can, but only in hindsight.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Syndicates</div>
+<div><b>2</b>Rollovers</div>
+<div><b>3</b>Must Be Won rolldowns</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out a syndicate's chance of a jackpot and what each member's share is worth.</li>
+<li>Work out what a line is worth in one draw from the advertised jackpot, and the jackpot it would need to be worth its price.</li>
+<li>Work out what a line was worth in a Must Be Won rolldown, and the Match 3 prize at which it breaks even.</li>
+<li>Say why none of these is a way to win in the long run.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Lottery Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="full"><div class="name">Full course</div><div class="price"><span data-price="lottery.full"></span></div><div class="range">Every module</div><a class="buy" href="https://buy.stripe.com/4gMcMYcrr3dtaN59mVcwg0s" target="_blank" rel="noopener">Get the full course</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/lottery/">See everything in Lottery Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Syndicates, big rollovers and rolldowns are when people play more, or play for the first time. Each changes something real, and it pays to know exactly what.</div>
+
+<h2><span class="num">1</span>Syndicates</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A syndicate</dfn>: a group that buys lines together and shares whatever they win in agreed shares, here equally.</p></div>
+<div class="box example"><span class="tag">Worked example: ten people, ten lines</span>
+<div class="mb">Jackpot, one line, about:
+  1 in 22,528,737
+Jackpot, 10 lines, about:
+  45,057,474 ÷ (10 × 2)
+= 1 in 2,252,874
+Cost each: 10 × £2 ÷ 10 = £2.00
+Lines each: 10 ÷ 10 = 1
+Value each: one line's, <span class="hl">£0.9066</span></div>
+<p class="pln">The syndicate is ten times as likely to win the jackpot, and each member would get a tenth of it. Each still pays £2.00 for £0.9066 of value: exactly what one line alone is worth.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>A syndicate improves your odds, so isn't it a better deal?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> It improves the odds of the syndicate winning, and cuts your share of any win by the same factor. What each pound is worth doesn't change: £0.9066 per £2 line, alone or together. A syndicate makes winning something more likely and winning a lot less likely.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A syndicate of n people with n lines: n times the chance, a 1/n share.</li>
+<li>Value per pound is unchanged: £0.9066 per £2 line.</li></ol></div>
+
+<h2><span class="num">2</span>Rollovers</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A rollover</dfn>: when nobody wins the jackpot, it is added to the next draw's. Lotto's jackpot can roll over five times; the sixth draw is a Must Be Won draw.</p></div>
+<p>Module 2 valued the jackpot by its share of sales, which is right over many draws. For one draw you can use the advertised jackpot instead: it is won by a line with the chance of a jackpot, about 2 in 45,057,474 over two rounds.</p>
+<div class="box example"><span class="tag">Worked example: two jackpots</span>
+<div class="mb">Fixed prizes per line: £0.7290
+Jackpot part, £2,000,000:
+  £2,000,000 × 2 ÷ 45,057,474
+= £0.0888
+Line: £0.7290 + £0.0888
+= £0.82
+Jackpot part, £12,000,000:
+  £12,000,000 × 2 ÷ 45,057,474
+= £0.5327
+Line: £0.7290 + £0.5327
+= <span class="hl">£1.26</span></div>
+<p class="pln">With the £2,000,000 starting jackpot a line is worth £0.82; with a £12,000,000 jackpot, £1.26. Still less than £2, and that is before any sharing.</p></div>
+<p>How big would the jackpot have to be? Set the line's value equal to its price and solve for the jackpot:</p>
+<div class="mb">Jackpot = (price − fixed per line)
+  × lines ÷ rounds
+= about £28.6 million</div>
+<p class="pln">Only an advertised jackpot of about £28.6 million makes a line worth £2, before sharing. With five rollovers at most, the jackpot rarely gets near that, and a big jackpot sells more lines, so it is more likely to be shared.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>One draw: fixed prizes + jackpot × 2 ÷ 45,057,474.</li>
+<li>Break-even jackpot: about £28.6 million, before sharing.</li></ol></div>
+
+<h2><span class="num">3</span>Must Be Won rolldowns</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A rolldown</dfn>: in a Must Be Won draw where no line matches six in either round, the jackpot is paid to the smaller prizes. Each Match 2 line gets £5 instead of £1, and the rest is shared equally by the Match 3 lines. The higher prizes stay as they are.</p></div>
+<p>The Match 3 prize in a rolldown depends on the jackpot and on how many lines match three, so it isn't known until after the draw. Here are the two rolldowns of autumn 2026, both from £12,000,000 jackpots.</p>
+<div class="box example"><span class="tag">Worked example: 10 October 2026, Match 3 paid £35</span>
+<div class="mb">Per line, two rounds:
+Match 4 and up: £0.3261
+Match 2:
+  £5 × 4,392,375 × 2 ÷ 45,057,474
+= £0.9748
+Match 3:
+  £35 × 468,520 × 2 ÷ 45,057,474
+= £0.7279
+Line: £0.3261 + £0.9748 + £0.7279
+= <span class="hl">£2.03</span></div>
+<p class="pln">In that draw a £2 line was worth £2.03: a little more than its price. On 21 November 2026 Match 3 paid £31, and a line was worth £1.95.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Five pounds for one line in ten is about fifty pence a round, a pound over two. Thirty-five pounds for one in ninety-six is about thirty-six pence a round. Add the top prizes and it just tops two pounds."</p></div>
+<div class="mb">Break-even Match 3 prize:
+  (price − top prizes − Match two)
+  ÷ (Match three chance × rounds)
+= <span class="hl">£33.62</span></div>
+<p class="pln">A line in a rolldown is worth its price only when Match 3 pays more than £33.62.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>So should you play every Must Be Won draw?</p>
+<details><summary>Show the answer</summary>
+<p><strong>The maths doesn't say so.</strong> You only know the Match 3 prize after the draw: more players means more Match 3 lines sharing it. If anyone matches six, there is no rolldown and the line is worth its usual amount. And even in a rolldown about 80% of lines still win nothing. In the long run every line is still worth £0.9066, as Module 2 showed: rolldowns are where the jackpot fund is paid out, not extra money.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Rolldown: Match 2 pays £5, Match 3 shares the rest.</li>
+<li>Break-even Match 3 prize: £33.62. 10 October 2026 paid £35; 21 November, £31.</li>
+<li>You only know the prize afterwards.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Syndicate, value each: £0.9066
+£12,000,000 jackpot: £1.26
+Rolldown, Match 3 at £35: £2.03</div>
+<p class="pln">The ten friends get the same £0.9066 of value each as ten people playing alone. A £12,000,000 jackpot makes a line worth £1.26, still under £2. Only a rolldown with a big enough Match 3 prize pushes a line past £2, and nobody knows the prize until the draw is over.</p></div>
+<p>Sources: The National Lottery, Lotto Online Game Procedures, Edition 22 (effective 7 June 2026); Lotto results for 10 October and 21 November 2026.</p>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> A syndicate of 10 buys 10 lines. What is each member's share worth, if a line is worth £0.9066?</p>
+<p><strong>Q2.</strong> What is a line worth in one draw with a £2,000,000 jackpot, before sharing?</p>
+<p><strong>Q3.</strong> In the 21 November 2026 rolldown, Match 3 paid £31. Was a line worth its £2?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £0.9066.</strong> 10 ÷ 10 = 1 line each, so one line's value: £0.9066.<br>
+<em>Think: "Ten lines, ten people: one line's worth each."</em></p>
+<p><strong>Q2. £0.82.</strong> Jackpot part: £2,000,000 × 2 ÷ 45,057,474 = £0.0888. Line: £0.7290 + £0.0888 = £0.82.<br>
+<em>Think: "Two million, two chances in forty-five million: about nine pence on top of seventy-three."</em></p>
+<p><strong>Q3. No: £1.95.</strong> Match 3: £31 × 468,520 × 2 ÷ 45,057,474 = £0.6447. Line: £0.3261 + £0.9748 + £0.6447 = £1.95, under the £33.62 Match 3 needed.<br>
+<em>Think: "Thirty-one is below the break-even thirty-three sixty-two, so just under two pounds."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> a syndicate gives better value. <span class="right">Right:</span> it gives better odds and a smaller share; value per pound is the same.</li>
+<li><span class="wrong">Wrong:</span> a big rollover makes a line worth its price. <span class="right">Right:</span> it would take about £28.6 million before sharing; £12,000,000 makes it £1.26.</li>
+<li><span class="wrong">Wrong:</span> every Must Be Won draw is worth playing. <span class="right">Right:</span> the Match 3 prize is only known afterwards, and a jackpot winner means no rolldown at all.</li>
+<li><span class="wrong">Wrong:</span> rolldowns are free money on top. <span class="right">Right:</span> they are where the jackpot fund is paid out; over time a line is still worth £0.9066.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Syndicate, n lines, m people:
+  chance ≈ n × rounds ÷ lines
+  value each = n × value ÷ m
+One draw, jackpot J:
+  fixed + J × rounds ÷ lines
+Rolldown, per line:
+  the top prizes, as usual
+Match 2 part: £5 × chance × rounds
+Match 3 part: R × chance × rounds</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Syndicates change the odds and the share, not the value: £0.9066 each.</li>
+<li>A rollover alone almost never makes a line worth £2: it would take about £28.6 million.</li>
+<li>A rolldown can, when Match 3 pays more than £33.62, but you only find out afterwards.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="2">
+<p class="pq-q"><strong>1.</strong> A syndicate of 10 people buys 10 lines at £2. What does each person pay?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£2.00</strong></p>
+<p>10 × £2 ÷ 10 = £2.00.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Yes, it is worth more&quot;,&quot;No, it is worth the same&quot;,&quot;Yes, it is worth less&quot;]" data-answer="No, it is worth the same">
+<p class="pq-q"><strong>2.</strong> Does a syndicate change what each pound is worth?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>No, it is worth the same</strong></p>
+<p>Each member pays £2.00 for £0.9066, exactly one line's value.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp4" data-answer="0.5326530288848416">
+<p class="pq-q"><strong>3.</strong> What is the jackpot part of a line's value with a £12,000,000 jackpot, before sharing? Answer in pounds to four places.</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£0.5327</strong></p>
+<p>£12,000,000 × 2 ÷ 45,057,474 = £0.5327.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec1" data-answer="28.634399">
+<p class="pq-q"><strong>4.</strong> About how big, in millions of pounds, must the advertised jackpot be for a line to be worth £2?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>28.6</strong></p>
+<p>(price − fixed per line) × lines ÷ rounds: (£2 − £0.7290) × 45,057,474 ÷ 2, about £28.6 million.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp4" data-answer="0.9748382698950234">
+<p class="pq-q"><strong>5.</strong> In a rolldown, what is the Match 2 prize worth per line over two rounds? Answer in pounds to four places.</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£0.9748</strong></p>
+<p>£5 × 4,392,375 × 2 ÷ 45,057,474 = £0.9748.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="33.61670579697772">
+<p class="pq-q"><strong>6.</strong> Above what Match 3 rolldown prize is a line worth more than £2?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£33.62</strong></p>
+<p>Take the top prizes and the Match two prize off the price, then divide by the Match three chance over two rounds: £33.62.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Yes, from the jackpot&quot;,&quot;No, the Match 3 prize is only known afterwards&quot;,&quot;Yes, every rolldown is worth it&quot;]" data-answer="No, the Match 3 prize is only known afterwards">
+<p class="pq-q"><strong>7.</strong> Can you know before a Must Be Won draw whether a line is worth its price?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>No, the Match 3 prize is only known afterwards</strong></p>
+<p>The prize depends on how many lines match three, and if anyone matches six there is no rolldown.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="rolldown">
+<h2>Tool: Rollover and rolldown calculator</h2>
+<p>Type an advertised jackpot, a Match 3 rolldown prize and a syndicate, and see what a line is worth in that draw, in a rolldown, and to each member.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 5, where £2 a week meets fifty years, and what that money could have become instead.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/lottery-engine.js"></script>
+<script src="/assets/lottery-tools.js"></script>
+</body>
+</html>

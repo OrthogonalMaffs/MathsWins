@@ -64,6 +64,46 @@ if (TOOLS.indexOf('lines') !== -1) {
   });
 }
 
+var seed2 = 23;
+function rnd2(m) { seed2 = (seed2 * 16807) % 2147483647; return Math.floor(seed2 / 2147483647 * m); }
+function money2() { var c = [0, 1, 2, 5, 10, 25, 30, 50, 140, 1000, 1750, 25000, 1000000, 0.5, 2.5, 12.34]; return String(c[rnd2(c.length)]); }
+if (TOOLS.indexOf('value') !== -1) {
+  for (var vt = 0; vt < 1500; vt++) {
+    var vv = [money2(), money2(), money2(), money2(), money2(), String([0, 5, 8.88, 9.79, 12.5, 50, 99.99][rnd2(7)]), String([2, 1, 0.5, 2.5, 4, 1000][rnd2(6)])];
+    var vc = [String(1 + rnd2(4))];
+    record('value', vv, vc, use('value', vv, vc), true);
+  }
+  var lv = use('value', ['1000000', '1000', '50', '10', '1', '8.88', '2'], ['2']).lines.join('\n');
+  ['£1,000,000 × 6 ÷ 45,057,474 = £0.1332', '£10 × 468,520 ÷ 45,057,474 = £0.1040', '= £0.3645', '£0.3645 × 2 = £0.7290', 'Jackpot fund: 8.88% × £2.00 = £0.1776', 'Value: £0.7290 + £0.1776 = £0.9066', 'Loss: £2.00 − £0.9066 = £1.0934'].forEach(function (want) {
+    if (lv.indexOf(want) === -1) failures.push('value (UK Lotto): missing "' + want + '"');
+  });
+  [[['-1', '1000', '50', '10', '1', '8.88', '2'], ['2']], [['1000000', '1000', '50', '10', '1', '100', '2'], ['2']], [['1000000', '1000', '50', '10', '1', '8.888', '2'], ['2']], [['1000000', '1000', '50', '10', '1', '8.88', '0'], ['2']], [['1000000', '1000', '50', '10', 'one', '8.88', '2'], ['2']]].forEach(function (c) {
+    runs++;
+    if (!use('value', c[0], c[1]).error) failures.push('value ' + JSON.stringify(c) + ': accepted an input it should refuse');
+  });
+}
+if (TOOLS.indexOf('hot') !== -1) {
+  for (var ht = 0; ht < 600; ht++) {
+    var hn = 2 + rnd2(98), hk = 1 + rnd2(Math.min(10, hn - 1)), hd = [1, 2, 10, 52, 100, 104, 1000, 2500, 10000][rnd2(9)];
+    var hv = [String(hn), String(hk), String(hd)];
+    record('hot', hv, [], use('hot', hv), true);
+  }
+  var ho = use('hot', ['59', '6', '100']).lines.join('\n');
+  ['Average count: 100 × 6 ÷ 59 = 10.2', '= 3.0', 'counts from 5 to 16'].forEach(function (want) { if (ho.indexOf(want) === -1) failures.push('hot (100 Lotto draws): missing "' + want + '"'); });
+  [['59', '6', '0'], ['59', '6', '10001'], ['59', '6', '2.5'], ['59', '60', '100']].forEach(function (hv) { runs++; if (!use('hot', hv).error) failures.push('hot ' + JSON.stringify(hv) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('rolldown') !== -1) {
+  for (var rt = 0; rt < 1500; rt++) {
+    var rv = [String([0, 2000000, 3800000, 12000000, 28634399, 50000000, 1e9][rnd2(7)]), String([0, 10, 31, 33.62, 35, 99.99, 250][rnd2(7)]), String(1 + rnd2(1000)), String(1 + rnd2(60))];
+    record('rolldown', rv, [], use('rolldown', rv), true);
+  }
+  var ro = use('rolldown', ['12,000,000', '35', '10', '10']);
+  ['£12,000,000 × 2 ÷ 45,057,474 = £0.53', 'This draw: £0.73 + £0.53 = £1.26', '= £2.03', 'Cost each: 10 × £2.00 ÷ 10 = £2.00'].forEach(function (want) { if (ro.lines.join('\n').indexOf(want) === -1) failures.push('rolldown (default): missing "' + want + '"'); });
+  ['about £28.6 million', 'the break-even Match 3 prize is £33.62'].forEach(function (want) { if (ro.text.indexOf(want) === -1) failures.push('rolldown (default): the summary should say "' + want + '"'); });
+  if (use('rolldown', ['12,000,000', '31', '10', '10']).text.indexOf('a line is worth £1.95') === -1) failures.push('rolldown: a £31 Match 3 rolldown should make a line worth £1.95');
+  [['-1', '35', '10', '10'], ['12000000', '35.555', '10', '10'], ['12000000', '35', '0', '10'], ['12000000', '35', '10', '1.5']].forEach(function (rv) { runs++; if (!use('rolldown', rv).error) failures.push('rolldown ' + JSON.stringify(rv) + ': accepted an input it should refuse'); });
+}
+
 // Every lottery tool must be run here; a new tool without cases fails.
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-lottery-tools.js'); });
 
