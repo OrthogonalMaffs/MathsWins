@@ -39,7 +39,9 @@ var inputs = {
 
 var results = {
   hAtt: { is: 'hScored / leagueHome', as: 'dec3' },
+  hAttUp: { is: 'hAtt - whole', as: 'pct0' },
   aDef: { is: 'aConceded / leagueHome', as: 'dec3' },
+  aDefDown: { is: 'whole - aDef', as: 'pct0' },
   aAtt: { is: 'aScored / leagueAway', as: 'dec3' },
   hDef: { is: 'hConceded / leagueAway', as: 'dec3' },
   lh: { is: 'hScored * aConceded / leagueHome', as: 'dec3' },
@@ -108,7 +110,7 @@ module.exports = {
         { box: 'met', body: [
           'The number of emails that arrive in a quiet hour, or raindrops on one paving slab in a minute: things that happen one at a time, at random, at a fairly steady rate. You can know the average without knowing when the next one comes. Where the comparison stops: a football match isn\'t steady. A team that goes behind may attack harder, which is one reason the model is an approximation.'
         ] },
-        { box: 'example', tag: 'Worked example: a side expected to score 1.62', body: [
+        { box: 'example', tag: 'Worked example: the home side\'s goals', body: [
           { mb: [
             'P(k goals) = e^(−λ) × λ^k ÷ k!',
             'λ = {{lh}}',
@@ -147,7 +149,7 @@ module.exports = {
             '  = {{hScored|dec2}} ÷ {{leagueHome|dec2}} × {{aConceded|dec2}} ÷ {{leagueHome|dec2}} × {{leagueHome|dec2}}',
             '  = <span class="hl">{{lh}}</span>'
           ] },
-          { pln: 'The home side scores 20% more than an average home side, and its opponents concede 10% less than average away from home. The league\'s {{leagueHome|dec2}}, adjusted both ways, gives {{lh}}.' }
+          { pln: 'The home side scores {{hAttUp}} more than an average home side, and its opponents concede {{aDefDown}} less than average away from home. The league\'s {{leagueHome|dec2}}, adjusted both ways, gives {{lh}}.' }
         ] },
         'The league average appears twice, once in each strength, and once more at the end, so one of them cancels. The shortcut:',
         { mb: [
@@ -206,7 +208,7 @@ module.exports = {
         { wonder: {
           title: 'Are the two sides\' goals really independent?',
           body: [
-            'Not quite. Dixon and Coles built a model on the same Poisson idea, fitted to English league and cup results from 1992 to 1995, with a correction to the chances of the four lowest scores, 0–0, 1–0, 0–1 and 1–1, where independence fits least well (<em>Journal of the Royal Statistical Society: Series C</em>, 1997). It also gave recent matches more weight. Models used in betting today are mostly built on ideas like these.'
+            'Not quite. Dixon and Coles built a model on the same Poisson idea, fitted to English league and cup results from 1992 to 1995, with a correction to the chances of the four lowest scores, 0–0, 1–0, 0–1 and 1–1, where independence fits least well (<em>Journal of the Royal Statistical Society: Series C</em>, 1997). It also gave recent matches more weight.'
           ]
         } },
         { box: 'one', body: ['Expected goals from ratings, Poisson chances for each side, multiply for each score, and add the scores up into the result.'] },
