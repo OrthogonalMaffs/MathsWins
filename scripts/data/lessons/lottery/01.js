@@ -190,6 +190,7 @@ module.exports = {
           ]
         } },
         { pln: 'Add the winning lines and divide by every line: in one round, {{anyRound}} of lines win something, about 1 in {{anyOdds}}. The commonest result is matching nothing at all: {{m0Lines}} lines, {{m0Share}} of them.' },
+        'Source: The National Lottery, Lotto Game Procedures, Edition 22 (effective 7 June 2026).',
         { recap: [
           'Lines matching exactly m: (ways to choose m of the six drawn) × (ways to choose the rest from the {{rest}} not drawn).',
           'Odds, 1 in N: every line ÷ the winning lines.',
