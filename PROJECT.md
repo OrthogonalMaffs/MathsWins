@@ -199,6 +199,7 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 3. Offers are taught as valuing an offer and the lay-off maths; no question presents offers as income.
 4. When the course ships, its card stats and description are course facts, as Poker's are; "95% of bettors lose", "5–20% bookie margin" and "7 live calculators" go.
 5. The archived drafts stay in docs/archive/sports-betting-modules/.
+6. (11 Dec) A module title is at most 16 characters (15 from Module 10), because the page title "<title>: Sports Betting Maths Module N | MathsWins" must be under 60; the plan's names above become each module's subtitle. Module 1 is "Reading the odds". The course teaches fractional and decimal odds only, as UK bookmakers show them.
 
 ---
 
@@ -224,7 +225,7 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 
 ## Roadmap (agreed 7 Dec 2026)
 
-**Now, in order:** (1) teaching rewrite, **Poker rebuild done 9 Dec 2026**: the lesson standard, the lesson builder, shared lesson.css and cards.css, all 21 Poker modules live on their own pages with practice sets, Modules 11–21 with tools on the shared engine, and the old in-page engine removed from the Poker course page. Next: Sports Betting (plan approved 10 Dec 2026, §Decisions; step 0, a course-neutral tool layer, in this PR), then Lottery, to the same standard; (2) SEO and site quality; (3) content currency (Slots stake limits, Sports Betting duty); (4) Horse Racing Maths, then Premium Bonds (free).
+**Now, in order:** (1) teaching rewrite, **Poker rebuild done 9 Dec 2026**: the lesson standard, the lesson builder, shared lesson.css and cards.css, all 21 Poker modules live on their own pages with practice sets, Modules 11–21 with tools on the shared engine, and the old in-page engine removed from the Poker course page. Next: Sports Betting (plan approved 10 Dec 2026, §Decisions; step 0, a course-neutral tool layer, done 10 Dec; Module 1 and the betting engine done 11 Dec; Modules 2–16 in batches of three), then Lottery, to the same standard; (2) SEO and site quality; (3) content currency (Slots stake limits, Sports Betting duty); (4) Horse Racing Maths, then Premium Bonds (free).
 
 **Done 7 Dec 2026:** static course cards (PR #2), consent-first analytics + accurate privacy notice (PR #3). Self-hosted fonts and KaTeX (PR #4). PRs #8–#14: facts in PROJECT.md only (#8); SEO audit script (#9); shared .mb rule (#10); generated sitemap (#11); Poker Module 21 (#12); Poker lessons visible again (#13); generated compliance notices (#14).
 

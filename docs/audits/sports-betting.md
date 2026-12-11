@@ -1,6 +1,6 @@
 # Sports Betting rebuild: audit and module plan
 
-Written by PC, 10 December 2026, against `main` at d7ef93a. For Jon to approve. No contract is written until he does.
+Written by PC, 10 December 2026, against `main` at d7ef93a. Approved by Jon the same day (section 6).
 
 Sources read: the live course page (`academy/sports-betting/index.html`, all 16 modules and 120 practice questions), the eight archived drafts (`docs/archive/sports-betting-modules/`), `.claude/rules/lesson-standard.md`, `assets/pricing.js`, and the three free betting tools. Every figure called wrong below was worked out again independently (Python, exact Poisson sums and a run-length calculation), not by reading the course's own working.
 
@@ -87,10 +87,16 @@ Where old Module 12 goes: accumulator costs → 5; favourite–longshot bias →
 - **Class check, for a later contract (not this rebuild):** the same betting arithmetic is written separately in at least four places: the course page and the free tools `accumulator-calculator`, `overround` and `free-bet-calculator`. The free-bet tool has the same margin-free valuation as Module 14. Once the engine exists, the tools move onto it. That is a separate contract, because it touches pages outside the course.
 - **Assumption sentences:** the twelve in `ASSUMPTIONS` are poker-only. Sports Betting needs its own, added to the table under the standard. Likely ones: goals follow a Poisson distribution and the two teams' goals are independent; the scoring rate is the same throughout the match; the bookmaker's margin is spread in proportion to the prices; each bet is settled independently. Final wording comes with the Module 1 and Module 6 contracts.
 - **Every real-world figure cited in-page** (PROJECT.md §Content Currency).
-- **Order:** (1) engine plus Module 1 as the pilot, on the free module; (2) Modules 2–4; (3) 5–7; (4) 8–10; (5) 11–13; (6) 14–16, then take `sports-betting` off the exemption list in `scripts/test-headings.js` and correct the card stats and description.
+- **Order:** (0) make the shared tool layer course-neutral (`lesson-tools.js` today stops unless the poker engine is loaded, and the rounding rule every tool must use lives inside `poker-engine.js`); (1) engine plus Module 1 as the pilot, on the free module; (2) Modules 2–4; (3) 5–7; (4) 8–10; (5) 11–13; (6) 14–16, then take `sports-betting` off the exemption list in `scripts/test-headings.js` and correct the card stats and description.
 
-## 6. Decisions for Jon
-1. Approve the 16-module plan in section 3, or the alternative.
-2. **Offers (Module 14):** PC recommends teaching how to value an offer and the lay-off maths, and cutting the "monthly income" and sign-up-farming questions. An 18+ education site describing offers as income sits badly with the gambling-harm notice on the same page. Bookmakers' terms also usually allow them to restrict accounts that only take offers.
-3. Card stats and description: replace the unsourced claims with course facts, as in section 2.
-4. The archived drafts: leave them in `docs/archive` (PC's recommendation; they cost nothing) or delete them once the rebuild ships.
+## 5a. Progress
+- **Step 0 merged:** #44 (course-neutral tool layer). Its copy of this file is the pre-decision text; replace it with this version in the next Sports Betting PR.
+- **Module 1 drafted (10 Dec, late):** `claude/sb-m01-draft.js`, for Jon's review. Built in a scratch copy of main at 8cb30f3: test-lessons, test-headings and build --check pass; the only failures are the two that need the course page's card 1 turned into a link (test-access-ladder, test-seo), which the contract does. No tool section yet: the `odds` tool comes with the engine in the same contract.
+- **Contract items found while drafting:** add `'sports-betting/01': []` to `RELIES_ON` in test-lessons.js. Fractional odds written as `a/b` beside `=` in a maths box are read by the working check as division ("1/1 = 2.00" failed), so write fractional prices with a colon or a comma, never `a/b = decimal`.
+- **Module titles must be short:** the page title is "<title>: Sports Betting Maths Module N | MathsWins" and must be under 60 characters, so a module title can be at most 16 characters (15 from Module 10). The names in section 3 are descriptions; each module gets a short title and carries the long name in its subtitle. Module 1: "Reading the odds".
+
+## 6. Decisions (Jon, 10 December 2026)
+1. **The 16-module plan in section 3 is approved**, not the alternative.
+2. **Offers (Module 14):** teach how to value an offer and the lay-off maths. Cut the "monthly income" and sign-up-farming questions.
+3. **Card stats and description:** replace the unsourced claims with course facts, as Poker's card does, when the course ships.
+4. **Archived drafts:** kept in `docs/archive/sports-betting-modules/`. They are a topic list, not a source.
