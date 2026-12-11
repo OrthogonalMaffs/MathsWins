@@ -394,6 +394,9 @@ var TOOLS = {
   htft: { title: 'Half-time/full-time calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
   asian: { title: 'Asian handicap calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
   stake: { title: 'Staking calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
+  record: { title: 'Record calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
+  kellymulti: { title: 'Several-bet Kelly calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
+  exchange: { title: 'Exchange calculator', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] },
 };
 
 // The empty tool, with its heading and a line on what it does. Without

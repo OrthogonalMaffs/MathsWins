@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exchanges: Sports Betting Maths Module 13 | MathsWins</title>
+<meta name="description" content="Betting exchange maths: back and lay bets, lay liability, commission on net winnings, break-even chances, and comparing exchange and bookmaker prices.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/sports-betting/module-13/">
+<meta property="og:title" content="Exchanges: Sports Betting Maths Module 13">
+<meta property="og:description" content="Betting exchange maths: back and lay bets, lay liability, commission on net winnings, break-even chances, and comparing exchange and bookmaker prices.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/sports-betting/module-13/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Exchanges","description":"Betting exchange maths: back and lay bets, lay liability, commission on net winnings, break-even chances, and comparing exchange and bookmaker prices.","url":"https://mathswins.co.uk/academy/sports-betting/module-13/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Sports Betting Maths","url":"https://mathswins.co.uk/academy/sports-betting/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/sports-betting/13.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="sports-betting" data-module="13">
+
+<div class="kicker"><a href="/academy/sports-betting/">Sports Betting Maths</a> · Module 13</div>
+<h1>Exchanges</h1>
+<p class="sub">Betting exchanges: backing and laying, liability, commission on net winnings, and how an exchange price compares with a bookmaker's.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A bookmaker offers the draw at <strong>2.90</strong>. A betting exchange shows the draw to back at <strong>3.06</strong> and to lay at <strong>3.10</strong>, and charges 5% commission on net winnings.</p>
+<p>Which is the better price to back the draw at, once commission is paid? And if you lay the draw for £10 instead, what can you win and what can you lose?</p>
+<p>(The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>An exchange price is worth 1 + (price − 1) × (1 − commission) as a bookmaker's price; a lay is a bet against the result, risking the liability, (price − 1) × stake, to win the stake.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Backing and commission</div>
+<div><b>2</b>Laying</div>
+<div><b>3</b>Break-even chances and the book</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out what an exchange price is worth after commission, and compare it with a bookmaker's.</li>
+<li>Settle a back bet and a lay bet, and work out a lay's liability.</li>
+<li>Work out the break-even chance for a back and for a lay.</li>
+<li>Explain why an exchange's book is close to 100% and what it charges instead.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Sports Betting Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="sports-betting.basic"></span></div><div class="range"><span data-tier-range="sports-betting.basic"></span></div><a class="buy" href="https://buy.stripe.com/00w9AM1MNeWbf3lbv3cwg0y" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="sports-betting.advanced"></span></div><div class="range"><span data-tier-range="sports-betting.advanced"></span></div><a class="buy" href="https://buy.stripe.com/eVqcMY6339BR6wPdDbcwg0z" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="sports-betting.master"></span></div><div class="range"><span data-tier-range="sports-betting.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQ7sEbnn3dtaN5eHfcwg0A" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/sports-betting/">See everything in Sports Betting Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>An exchange lets you bet against a result as well as on it, and its prices carry no bookmaker's margin. Its cost is commission instead, which changes how its prices compare.</div>
+
+<h2><span class="num">1</span>Backing and commission</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A betting exchange</dfn>: a market where bettors bet with each other. One side backs a result; the other side lays it. The exchange matches them and charges a fee.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Commission</dfn>: a share of your net winnings on a market, taken when you win. A market where you lose costs no commission. Rates differ by exchange and by market; each market's rules give its rate.</p></div>
+<div class="box example"><span class="tag">Worked example: backing at 3.06</span>
+<div class="mb">Profit if it wins, 5% commission:
+  £10 × (3.06 − 1) × (1 − 5%)
+  = £19.57
+As a bookmaker's price:
+  1 + (3.06 − 1) × (1 − 5%)
+  = <span class="hl">2.957</span></div>
+<p class="pln">After commission, 3.06 on the exchange pays like 2.957 at a bookmaker. That beats the bookmaker's 2.90: £0.57 more on a £10 winner. At 2% commission it would be worth 3.019.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Commission comes off net winnings only.</li>
+<li>Exchange price as a bookmaker's price: 1 + (price − 1) × (1 − commission).</li></ol></div>
+
+<h2><span class="num">2</span>Laying</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Laying</dfn>: betting that a result won't happen, by taking the other side of someone's back bet. If the result doesn't happen, you win their stake. If it does, you pay what they win.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Liability</dfn>: what a lay can lose: the backer's profit, (price − 1) × stake.</p></div>
+<div class="mb">Lay £10 at 3.10:
+Draw doesn't happen: win
+  £10 × (1 − 5%) = £9.50
+Draw happens: lose the liability
+  £10 × (3.10 − 1) = <span class="hl">£21.00</span></div>
+<p class="pln">Laying £10 at 3.10 risks £21.00 to win £9.50. The "stake" on a lay is the backer's stake; the money at risk is the liability, which is bigger whenever the price is above 2.00.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Laying at a long price is safe, because the result probably won't happen. Right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> It's probably a small win, with a big loss when it does happen. At 3.10 the liability is already £21.00 on a £10 lay; at 10.00 it would be nine times the stake. Whether it's good depends on the chance, as every bet does.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A lay wins the stake (less commission) if the result doesn't happen.</li>
+<li>It loses the liability, (price − 1) × stake, if it does.</li></ol></div>
+
+<h2><span class="num">3</span>Break-even chances and the book</h2>
+<p>Every bet breaks even at some chance (Module 4). Commission moves it:</p>
+<div class="mb">Back at 3.06, 5% commission:
+  1 ÷ 2.957 = 33.8%
+Back at the bookmaker's 2.90:
+  1 ÷ 2.90 = 34.5%
+Lay at 3.10: the draw must
+  happen less than 31.1% of the time</div>
+<p class="pln">Backing on the exchange needs the draw at least 33.8% of the time, against 34.5% at the bookmaker. Laying at 3.10 needs it to happen less than 31.1% of the time. If the true chance is anywhere between 31.1% and 33.8%, neither backing nor laying has an edge.</p>
+<p>An exchange takes no margin in its prices, so its book is close to 100%:</p>
+<div class="mb">Exchange best back prices:
+  2.26, 3.10, 4.20: book 100.3%
+Bookmaker (Module 2):
+  2.10, 3.40, 3.60: book 104.8%</div>
+<p class="pln">The exchange's book is 100.3%, the bookmaker's 104.8%. The exchange's cost is the commission on winnings instead, plus the gap between back and lay prices.</p>
+<div class="box rule"><span class="tag">Exchanges charge winners more</span>
+<p>Exchanges don't limit winning customers' stakes the way some bookmakers do, but they can charge them more. Betfair introduced an Expert Fee from 6 January 2025, based on gross profit over a rolling 52 weeks: nothing below £25,000, then 20%, and 40% above £100,000 (Racing Post, <em>Betfair to introduce new commission system for 2025 as premium charge is dropped</em>). Check an exchange's current terms for the rates that apply.</p></div>
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Commission turns an exchange price into 1 + (price − 1) × (1 − commission); a lay risks the liability to win the stake; compare every price at its break-even chance.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Break-even chance = 1 ÷ the price after commission.</li>
+<li>An exchange's book is near 100%; its cost is commission and the back–lay gap.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Back at 3.06, 5% commission:
+  worth <span class="hl">2.957</span>, against 2.90
+
+Lay £10 at 3.10:
+  win £9.50 if no draw
+  lose <span class="hl">£21.00</span> if a draw</div>
+<p class="pln">To back the draw, the exchange's 3.06 is worth 2.957 after commission, better than the bookmaker's 2.90. Laying £10 at 3.10 wins £9.50 if there's no draw and loses £21.00 if there is.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Three-oh-six: two-oh-six profit, less five per cent, about one-ninety-six. So about two-ninety-six, better than two-ninety. Laying at three-ten: lose two-ten per pound, win ninety-five pence."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is 3.06 worth as a bookmaker's price at 2% commission?</p>
+<p><strong>Q2.</strong> You lay £10 at 3.10. What is your liability?</p>
+<p><strong>Q3.</strong> For the lay at 3.10 to break even, how often must the draw not happen?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 3.019.</strong> 1 + (3.06 − 1) × (1 − 2%) = 3.019.<br>
+<em>Think: "Two-oh-six less two per cent: about two-oh-two, plus one."</em></p>
+<p><strong>Q2. £21.00.</strong> £10 × (3.10 − 1) = £21.00.<br>
+<em>Think: "Two-ten per pound of the backer's stake."</em></p>
+<p><strong>Q3. At least 68.9% of the time.</strong> It must happen less than 31.1% of the time, so not happen at least 68.9%.<br>
+<em>Think: "Risking two-ten to win ninety-five: you need to win about seven times in ten."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> comparing an exchange price with a bookmaker's before commission. <span class="right">Right:</span> take commission off the profit first: 3.06 is worth 2.957 here.</li>
+<li><span class="wrong">Wrong:</span> thinking a lay of £10 risks £10. <span class="right">Right:</span> it risks the liability, £21.00 at 3.10.</li>
+<li><span class="wrong">Wrong:</span> thinking commission is charged on every bet. <span class="right">Right:</span> it's charged on net winnings in a market; a losing market costs none.</li>
+<li><span class="wrong">Wrong:</span> thinking an exchange can't charge a winner more. <span class="right">Right:</span> Betfair's Expert Fee charges its most profitable customers more.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Exchange price after commission:
+  1 + (price − 1) × (1 − commission)
+Back break-even: 1 ÷ that
+
+Lay: win stake × (1 − commission)
+  lose liability = stake × (price − 1)
+Lay break-even: result happens
+  less than (1 − c) ÷ (price − c)</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Compare an exchange price after commission.</li>
+<li>A lay risks the liability to win the stake.</li>
+<li>The opening problem: 3.06 is worth 2.957; laying £10 at 3.10 risks £21.00 to win £9.50.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="19.57">
+<p class="pq-q"><strong>1.</strong> You back £10 at 3.06 with 5% commission and it wins. What is your profit?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£19.57</strong></p>
+<p>£10 × (3.06 − 1) × (1 − 5%) = £19.57.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec3" data-answer="2.957">
+<p class="pq-q"><strong>2.</strong> What is 3.06 worth as a bookmaker's price at 5% commission?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>2.957</strong></p>
+<p>1 + (3.06 − 1) × (1 − 5%) = 2.957.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.3381805884342239">
+<p class="pq-q"><strong>3.</strong> What chance does a back at 3.06 need to break even at 5% commission?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>33.8%</strong></p>
+<p>1 ÷ 2.957 = 33.8%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="21">
+<p class="pq-q"><strong>4.</strong> You lay £10 at 3.10. What is your liability?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£21.00</strong></p>
+<p>£10 × (3.10 − 1) = £21.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="9.5">
+<p class="pq-q"><strong>5.</strong> The lay wins. What do you get, after 5% commission?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£9.50</strong></p>
+<p>£10 × (1 − 5%) = £9.50.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="1.003153759362723">
+<p class="pq-q"><strong>6.</strong> What is the exchange's book with back prices 2.26, 3.10 and 4.20?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>100.3%</strong></p>
+<p>1 ÷ 2.26 + 1 ÷ 3.10 + 1 ÷ 4.20 = 100.3%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;On net winnings in a market&quot;,&quot;On every bet placed&quot;,&quot;On every winning bet's stake&quot;]" data-answer="On net winnings in a market">
+<p class="pq-q"><strong>7.</strong> On an exchange, when is commission charged?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>On net winnings in a market</strong></p>
+<p>It's a share of what you win in a market overall; a market where you lose costs nothing.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="exchange">
+<h2>Tool: Exchange calculator</h2>
+<p>Type a decimal price, a stake and the commission rate; it settles a back bet and a lay bet both ways, with the liability and each one's break-even chance.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 14, on free bets and offers: what they are really worth, and the maths of laying one off.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/betting-tools.js"></script>
+</body>
+</html>

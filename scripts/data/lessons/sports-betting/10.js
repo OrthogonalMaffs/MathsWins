@@ -21,6 +21,8 @@ var inputs = {
   // A season of bets and the runs to look at
   bets: 1000, run: 10, longRun: 15,
   hundred: 100,
+  // A first stake for chasing losses
+  base: 10,
   two: 2,
   whole: 1
 };
@@ -56,7 +58,10 @@ var results = {
   longChance: { is: 'whole - exp(0 - expLong)', as: 'pct1' },
   // What a run of 10 losses leaves
   leftKelly: { is: 'exp(run * ln(whole - kelly))', as: 'pct0' },
-  leftHalf: { is: 'exp(run * ln(whole - halfK))', as: 'pct0' }
+  leftHalf: { is: 'exp(run * ln(whole - halfK))', as: 'pct0' },
+  // Doubling after each loss (chasing)
+  chaseNext: { is: 'base * exp(run * ln(two))', as: 'gbp', sign: 'positive' },
+  chaseLost: { is: 'chaseNext - base', as: 'gbp' }
 };
 
 module.exports = {
@@ -175,6 +180,14 @@ module.exports = {
           'Half Kelly ({{halfK}}): {{leftHalf}} left'
         ] },
         { pln: 'Ten losses at Kelly leave {{leftKelly}} of the bankroll; at half Kelly, {{leftHalf}}. The bankroll survives either way, because each stake is a share of what\'s left, but the Kelly bettor needs a long run of wins to get back.' },
+        { term: '<dfn>Chasing losses</dfn>: raising the stake after a loss to win back what has been lost. Its best-known form doubles the stake after every loss at a price of 2.00, so that one win recovers everything plus the first stake.' },
+        { mb: [
+          'Start at {{base|gbp}}, double after each loss:',
+          'Lost after {{run}} in a row: {{chaseLost}}',
+          'Next stake needed:   <span class="hl">{{chaseNext}}</span>',
+          'To win back:         {{base|gbp}} profit'
+        ] },
+        { pln: 'A run of {{run}} losses, which turns up in about {{runChance}} of {{bets}}-bet seasons, has already cost {{chaseLost}} and asks for {{chaseNext}} more to come out {{base|gbp}} ahead. Doubling changes no bet\'s expected value; it only makes the stakes grow fastest exactly when the bankroll is shrinking, the opposite of Kelly.' },
         { box: 'one', body: ['Kelly is the stake that grows a bankroll fastest, and only if your chance is right; long losing runs come with any edge, and the share you stake decides what they cost.'] },
         { recap: [
           'Expected runs: lose chance, run times over, × (1 + (bets − run) × win chance).',

@@ -12,7 +12,8 @@
  * textContent, never as HTML. Nothing is stored or sent.
  *
  * Tools: odds (Module 1), book (Module 2), fair (Module 3), acca (Module 5),
- * goals (Modules 6 and 7), htft (Module 8), asian (Module 9), stake (Module 10).
+ * goals (Modules 6 and 7), htft (Module 8), asian (Module 9), stake (Module 10),
+ * record (Module 11), kellymulti (Module 12), exchange (Module 13).
  */
 (function () {
   'use strict';
@@ -365,7 +366,7 @@
 
     function run() {
       var ct = String(chanceIn.value).trim(), chance = /^\d{1,2}(\.\d)?$/.test(ct) ? Number(ct) / 100 : NaN;
-      var dtText = String(priceIn.value).trim(), d = /^\d{1,3}(\.\d{1,2})?$/.test(dtText) ? Number(dtText) : NaN;
+      var dtText = String(priceIn.value).trim(), d = /^\d{1,4}(\.\d{1,2})?$/.test(dtText) ? Number(dtText) : NaN;
       var bank = amount(bankIn.value, 1e7), bets = /^\d{1,5}$/.test(String(betsIn.value).trim()) ? Number(betsIn.value) : NaN, len = /^\d{1,3}$/.test(String(runIn.value).trim()) ? Number(runIn.value) : NaN;
       if (!(chance > 0 && chance < 1)) return show(out, [problem('Your chance must be a percentage above 0 and below 100, with at most one decimal place, such as 55.')]);
       if (!(d > 1 && d <= 1000)) return show(out, [problem('The price must be a decimal price above 1 and at most 1000, with at most two decimal places, such as 2.00. (Module 1 converts fractional prices.)')]);
@@ -401,6 +402,108 @@
     run();
   }
 
+  // --- Module 11: is the edge real? ------------------------------------------------
+  function recordTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Type how many bets your record has, their average decimal price, and your profit per £1 staked as a percentage (3 means each £1 came back as £1.03; −2 means 98p). It compares the record with what bets with no edge do by luck alone. It treats the bets as all at the average price, which is close enough when the prices are similar.'));
+    var betsIn = field(form, 'Number of bets', '1000');
+    var priceIn = field(form, 'Average decimal price', '2.00');
+    var roiIn = field(form, 'Profit per £1 staked (%)', '3');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var bt = String(betsIn.value).trim(), bets = /^\d{1,7}$/.test(bt) ? Number(bt) : NaN;
+      var pt = String(priceIn.value).trim(), d = /^\d{1,4}(\.\d{1,2})?$/.test(pt) ? Number(pt) : NaN;
+      var rt = String(roiIn.value).trim().replace(/^[−–]/, '-'), roi = /^-?\d{1,4}(\.\d)?$/.test(rt) ? Number(rt) / 100 : NaN;
+      if (!(bets >= 10 && bets <= 1000000)) return show(out, [problem('The number of bets must be a whole number from 10 to 1,000,000.')]);
+      if (!(d > 1 && d <= 1000)) return show(out, [problem('The average price must be a decimal price above 1 and at most 1000, with at most two decimal places, such as 2.00.')]);
+      if (!(roi > -1 && roi <= 10)) return show(out, [problem('The profit per £1 must be a percentage above −100 and at most 1000, with at most one decimal place, such as 3 or −2.5.')]);
+      var spread = B.roiSpread(d, bets), lines = ['Luck alone moves profit per £1 by about ±' + pctAt(spread, 2) + ' (one spread).'];
+      if (roi > 0) {
+        lines.push('Your record: ' + fixed(roi / spread, 2) + ' spreads above nothing.');
+        lines.push('Bets with no edge do this well or better: ' + pctAt(B.luckChance(roi, d, bets), 1) + ' of the time.');
+        lines.push('Bets for an edge of ' + pctAt(roi, 1) + ' to be two spreads clear: about ' + N.nearest(B.betsNeeded(roi, d, 2)).toLocaleString('en-GB') + '.');
+      } else {
+        lines.push('The record isn\'t above breaking even, so it gives no evidence of an edge.');
+      }
+      show(out, [mathsBox(lines), plain('These use the normal approximation, which is close once there are a few dozen winners. They measure luck against no edge at all; a bookmaker\'s margin makes the typical no-edge record a little below breaking even, so this is generous to the record.')]);
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Module 12: Kelly for several bets at once -------------------------------------
+  function kellyMultiTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Type the chance of each bet winning and each bet\'s decimal price, in the same order, separated by commas. The bets must be on different events that don\'t affect each other, settled before you stake again. The share of Kelly scales every stake down (50 is half Kelly).'));
+    var chanceIn = field(form, 'Chances (%)', '55, 55');
+    var priceIn = field(form, 'Decimal prices', '2.00, 2.00');
+    var shareIn = field(form, 'Share of Kelly (%)', '100');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function list(text, re) { var parts3 = String(text).split(',').map(function (x) { return x.trim(); }); return parts3.every(function (x) { return re.test(x); }) ? parts3.map(Number) : null; }
+    function run() {
+      var cs = list(chanceIn.value, /^\d{1,2}(\.\d)?$/), ds = list(priceIn.value, /^\d{1,4}(\.\d{1,2})?$/), st = String(shareIn.value).trim(), share = /^\d{1,3}$/.test(st) ? Number(st) / 100 : NaN;
+      if (!cs || !cs.every(function (c) { return c > 0 && c < 100; })) return show(out, [problem('Type each chance as a percentage above 0 and below 100, with at most one decimal place, separated by commas: for example 55, 40.')]);
+      if (!ds || !ds.every(function (d) { return d > 1 && d <= 1000; })) return show(out, [problem('Type each decimal price above 1 and at most 1000, with at most two decimal places, separated by commas: for example 2.00, 3.10.')]);
+      if (cs.length !== ds.length) return show(out, [problem('Type one chance for each price: there are ' + cs.length + ' chances and ' + ds.length + ' prices.')]);
+      if (cs.length > 8) return show(out, [problem('Type at most 8 bets.')]);
+      if (!(share > 0 && share <= 1)) return show(out, [problem('The share of Kelly must be a whole percentage from 1 to 100.')]);
+      var bets = cs.map(function (c, i) { return { p: c / 100, decimal: ds[i] }; }), f = B.multiKelly(bets), total = 0;
+      var lines = ['Stakes together, at ' + pctAt(share, 0) + ' of Kelly:'];
+      bets.forEach(function (b, i) {
+        var own = Math.max(0, B.kelly(b.p, b.decimal)), together = f[i] * share;
+        total += together;
+        lines.push('Bet ' + (i + 1) + ' (' + fixed(cs[i], placesOf(String(cs[i]))) + '% at ' + fixed(b.decimal, 2) + '): Kelly alone ' + pctAt(own, 1) + '; stake ' + pctAt(together, 1));
+      });
+      lines.push('', 'Staked in all: ' + pctAt(total, 1) + ' of the bankroll');
+      var g = B.multiGrowth(f.map(function (x) { return x * share; }), bets);
+      lines.push('Typical growth per round, if the chances are right: ' + (g < 0 ? '−' : '+') + pctAt(Math.abs(Math.exp(g) - 1), 3));
+      show(out, [mathsBox(lines), plain('Staked together, each bet gets a little less than its own Kelly stake, because they share one bankroll. A bet with no edge on your chances gets nothing. Bets that depend on each other, such as two bets on the same match, are not independent: treat them as one position, not as separate bets.')]);
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Module 13: exchanges ---------------------------------------------------------------------
+  function exchangeTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Type a decimal price, a stake and the commission rate the exchange charges on net winnings in the market (its rules page gives it). It settles a back bet and a lay bet at that price, both ways.'));
+    var priceIn = field(form, 'Decimal price', '3.00');
+    var stakeIn = field(form, 'Stake (£)', '10');
+    var commIn = field(form, 'Commission (%)', '5');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var pt = String(priceIn.value).trim(), d = /^\d{1,4}(\.\d{1,2})?$/.test(pt) ? Number(pt) : NaN;
+      var stake = amount(stakeIn.value, 1e6), ct = String(commIn.value).trim(), c = /^\d{1,2}(\.\d)?$/.test(ct) ? Number(ct) / 100 : NaN;
+      if (!(d > 1 && d <= 1000)) return show(out, [problem('The price must be a decimal price above 1 and at most 1000, with at most two decimal places, such as 3.00.')]);
+      if (!(stake > 0)) return show(out, [problem('The stake must be an amount above £0 and no more than £1,000,000, with at most two decimal places, such as 10 or 2.50.')]);
+      if (!(c >= 0 && c < 0.5)) return show(out, [problem('The commission must be a percentage from 0 to 49.9, with at most one decimal place, such as 5 or 2.')]);
+      var dt = fixed(d, 2), st = pounds(stake), cText = fixed(c * 100, placesOf(ct)) + '%';
+      var lines = [
+        'Back ' + st + ' at ' + dt + ':',
+        '  Wins: ' + st + ' × (' + dt + ' − 1) × (1 − ' + cText + ') = ' + pounds(stake * (d - 1) * (1 - c)) + ' profit',
+        '  Loses: ' + st + ' lost',
+        '  Break-even chance: 1 ÷ (1 + (' + dt + ' − 1) × (1 − ' + cText + ')) = ' + pctAt(B.breakEven(d, c), 2),
+        '',
+        'Lay ' + st + ' at ' + dt + ':',
+        '  Selection loses: ' + st + ' × (1 − ' + cText + ') = ' + pounds(stake * (1 - c)) + ' profit',
+        '  Selection wins: ' + st + ' × (' + dt + ' − 1) = ' + pounds(B.liability(stake, d)) + ' lost (the liability)',
+      ];
+      lines.push('  Break-even: the selection must lose ' + pctAt(1 / B.layAsBack(d, c), 2) + ' of the time');
+      show(out, [mathsBox(lines), plain('Commission is charged only on net winnings in a market, so a losing bet pays none. A lay risks the liability to win the backer\'s stake, so its break-even chance is the share of the time the selection must lose.')]);
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+    run();
+  }
+
   T.register('odds', oddsTool);
   T.register('acca', accaTool);
   T.register('goals', goalsTool);
@@ -409,4 +512,7 @@
   T.register('htft', htftTool);
   T.register('asian', asianTool);
   T.register('stake', stakeTool);
+  T.register('record', recordTool);
+  T.register('kellymulti', kellyMultiTool);
+  T.register('exchange', exchangeTool);
 })();

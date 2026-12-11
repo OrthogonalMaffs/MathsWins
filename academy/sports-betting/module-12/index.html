@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partial Kelly: Sports Betting Maths Module 12 | MathsWins</title>
+<meta name="description" content="Fractional Kelly staking, Kelly for several bets at once, correlated bets, and why growth depends on the square of the edge.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/sports-betting/module-12/">
+<meta property="og:title" content="Partial Kelly: Sports Betting Maths Module 12">
+<meta property="og:description" content="Fractional Kelly staking, Kelly for several bets at once, correlated bets, and why growth depends on the square of the edge.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/sports-betting/module-12/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Partial Kelly","description":"Fractional Kelly staking, Kelly for several bets at once, correlated bets, and why growth depends on the square of the edge.","url":"https://mathswins.co.uk/academy/sports-betting/module-12/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Sports Betting Maths","url":"https://mathswins.co.uk/academy/sports-betting/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/sports-betting/12.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="sports-betting" data-module="12">
+
+<div class="kicker"><a href="/academy/sports-betting/">Sports Betting Maths</a> · Module 12</div>
+<h1>Partial Kelly</h1>
+<p class="sub">Fractional Kelly, several bets at once and selectivity: staking less than Kelly, sharing one bankroll between bets, and why small edges add little.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Module 10's bettor thinks a bet at <strong>2.00</strong> wins 55% of the time; Kelly says stake 10%. Many people stake half that.</p>
+<p>How much growth does half Kelly give up, and what does it buy? And if two such bets run at the same time, on different matches, what should each get?</p>
+<p>(The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Half Kelly keeps about three-quarters of Kelly's growth with half the swings and room for a chance that's too high; bets at the same time share one bankroll, and bets that depend on each other share one Kelly.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>A fraction of Kelly</div>
+<div><b>2</b>When your chance is too high</div>
+<div><b>3</b>Several bets at once</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out what a fraction of Kelly gives up in growth and gains in steadiness.</li>
+<li>Choose a fraction of Kelly that protects against an overestimated chance.</li>
+<li>Work out Kelly stakes for two independent bets at once, and for two bets that depend on each other.</li>
+<li>Explain why growth depends on the square of the edge, and what that means for small edges.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Sports Betting Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="sports-betting.basic"></span></div><div class="range"><span data-tier-range="sports-betting.basic"></span></div><a class="buy" href="https://buy.stripe.com/00w9AM1MNeWbf3lbv3cwg0y" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="sports-betting.advanced"></span></div><div class="range"><span data-tier-range="sports-betting.advanced"></span></div><a class="buy" href="https://buy.stripe.com/eVqcMY6339BR6wPdDbcwg0z" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="sports-betting.master"></span></div><div class="range"><span data-tier-range="sports-betting.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQ7sEbnn3dtaN5eHfcwg0A" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/sports-betting/">See everything in Sports Betting Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Kelly assumes one bet at a time and a chance you know. Real betting breaks both: several bets run at once, and every chance is an estimate. This module adjusts Kelly for both.</div>
+
+<h2><span class="num">1</span>A fraction of Kelly</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Fractional Kelly</dfn>: staking a fixed share of the Kelly stake every time, such as half Kelly.</p></div>
+<div class="mb">Kelly: 10%   Half Kelly: 5.0%
+
+Typical growth per bet:
+Kelly:       0.50%
+Half Kelly:  0.38%
+Half Kelly keeps: <span class="hl">75%</span></div>
+<p class="pln">Half Kelly keeps about 75% of Kelly's growth. There's a rule of thumb behind it: a fraction c of Kelly keeps about c × (2 − c) of the growth, which for a half is 75%.</p>
+<p>What it buys is steadiness. The size of a bankroll's swings goes up in proportion to the stake:</p>
+<div class="mb">Spread of the bankroll's swings
+per bet (in its logarithm):
+Kelly:       9.98%
+Half Kelly:  4.98%, which is 50%</div>
+<p class="pln">Half the stake, half the swings, for a quarter of the growth given up. Module 10's ten-loss run cost Kelly about two-thirds of the bankroll and half Kelly about two-fifths.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A fraction c of Kelly keeps about c × (2 − c) of the growth.</li>
+<li>Swings shrink in proportion to the stake: half Kelly, half the swings.</li></ol></div>
+
+<h2><span class="num">2</span>When your chance is too high</h2>
+<p>Kelly is only right if your chance is. A chance that's a little too high makes the edge, and the Kelly stake, a lot too big.</p>
+<div class="mb">Your chance 55%: edge 0.10, Kelly 10%
+True chance 52%: edge 0.04,
+  Kelly 4%
+Your Kelly is 2.5 times too big
+Safe share of your Kelly:
+  (52% × 2.00 − 1)
+  ÷ (55% × 2.00 − 1)
+  = <span class="hl">40%</span></div>
+<p class="pln">Three points too high on the chance makes the edge 2.5 times too big. Staking 40% of your Kelly would be exactly Kelly on the true chance. You can't know the true chance, so a fraction of Kelly is a guess at how far off you might be.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>If you stake half Kelly, you can afford to be a bit optimistic about your chances. Right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> The fraction is there to cover the error you can't see. Being optimistic on purpose uses it up: here a three-point overestimate already needs 40% of Kelly, less than half.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A small error in the chance is a big error in the edge.</li>
+<li>Staking a fraction of Kelly covers an edge estimate up to 1 ÷ that fraction too big.</li></ol></div>
+
+<h2><span class="num">3</span>Several bets at once</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Independent bets</dfn>: bets whose results don't affect each other, such as bets on different matches. <dfn>Correlated bets</dfn> are bets whose results go together, such as a home win and the home side to score.</p></div>
+<p>Two bets on different matches, settled together, share one bankroll. Kelly then stakes each a little less than on its own, because both can lose at once:</p>
+<div class="mb">Two independent bets, 55% at 2.00:
+Each:
+  (55% × 55% − 45% × 45%)
+  ÷ (2 × (55% × 55% + 45% × 45%))
+  = <span class="hl">9.9%</span>
+Together: 19.8%</div>
+<p class="pln">Each gets 9.9% rather than 10%, so 19.8% is staked in all: nearly twice one bet's Kelly, because two independent bets both lose less often than either one loses.</p>
+<p>Bets that depend on each other are different. Two bets on the same thing are really one bet, and share one Kelly stake:</p>
+<div class="mb">The same bet twice:
+  each 10% ÷ 2 = 5%</div>
+<p class="pln">Staking Kelly on each of two bets that win and lose together is twice Kelly on one bet, which Module 10 showed barely grows the bankroll at all.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Selectivity</dfn>: betting only where the edge is biggest. At Kelly, growth per bet is close to edge² ÷ (2 × (price − 1)).</p></div>
+<div class="mb">Growth at Kelly ≈ edge × edge
+  ÷ (2 × (price − 1))
+Edge 0.10: about 0.50% per bet
+Edge 0.050: about 0.13% per bet</div>
+<p class="pln">Halve the edge and the growth falls to a quarter. Many small edges add little; one overestimated "edge" that's really negative takes away more than it seems to add.</p>
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Stake a fraction of Kelly to cover a chance that's too high; independent bets each get a little less than Kelly, bets that depend on each other share one Kelly, and growth goes with the square of the edge.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Independent bets: each a little under its own Kelly.</li>
+<li>Correlated bets: one Kelly between them.</li>
+<li>Growth ≈ edge² ÷ (2 × (price − 1)): small edges add little.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Half Kelly: 5.0%
+Keeps 75% of the growth,
+  with 50% of the swings
+
+Two bets at once, different matches:
+  each <span class="hl">9.9%</span>, 19.8% in all</div>
+<p class="pln">Half Kelly gives up about a quarter of the growth for half the swings, and covers a chance that's too high by up to double the edge. Two independent bets at once each get 9.9%. If the two bets depended on each other, they would share one 10%.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Half of Kelly: a half times one and a half, three-quarters of the growth. Two different matches: about Kelly each, a shade less."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What share of Kelly's growth does a third of Kelly keep, by the rule of thumb?</p>
+<p><strong>Q2.</strong> Your chance is 55% but the true chance is 52%. What share of your Kelly would be right?</p>
+<p><strong>Q3.</strong> You want to back the home win and, separately, the home side to score, at Kelly on each. What's wrong?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. About 56%.</strong> c × (2 − c) with c a third: a third of five-thirds, five-ninths, about 56%.<br>
+<em>Think: "A third of one and two-thirds."</em></p>
+<p><strong>Q2. 40%.</strong> True edge ÷ your edge, at the same price: (52% × 2.00 − 1) ÷ (55% × 2.00 − 1) = 40%.<br>
+<em>Think: "A four-pence edge, not ten: four-tenths."</em></p>
+<p><strong>Q3. They're correlated: they share one Kelly.</strong> A home win needs the home side to score, so the two bets win together much of the time. Kelly on each over-stakes the one position they make together.<br>
+<em>Think: "Same match, same direction: one bet in two pieces."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> thinking half Kelly halves the growth. <span class="right">Right:</span> it keeps about 75% of it, with half the swings.</li>
+<li><span class="wrong">Wrong:</span> using a fraction of Kelly as licence to be optimistic. <span class="right">Right:</span> the fraction covers error you can't see; optimism uses it up.</li>
+<li><span class="wrong">Wrong:</span> staking Kelly on each of several bets on one match. <span class="right">Right:</span> correlated bets share one Kelly stake.</li>
+<li><span class="wrong">Wrong:</span> adding every small edge you find. <span class="right">Right:</span> growth goes with the square of the edge; a wrong small edge costs more than a right one adds.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Fraction c of Kelly keeps about
+  c × (2 − c) of the growth,
+  with c times the swings
+
+Two independent bets, chance p:
+  each (p × p − q × q)
+  ÷ (2 × (p × p + q × q))
+Correlated bets: one Kelly shared
+
+Growth at Kelly ≈ edge × edge
+  ÷ (2 × (price − 1))</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Half Kelly: about three-quarters of the growth, half the swings.</li>
+<li>Several independent bets: each a little under its own Kelly; correlated bets share one.</li>
+<li>The opening problem: 75% of the growth kept; 9.9% on each of two bets.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="pct0" data-answer="0.10000000000000009">
+<p class="pq-q"><strong>1.</strong> What is the Kelly stake for a bet at 2.00 that wins 55% of the time?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>10%</strong></p>
+<p>(55% × 2.00 − 1) ÷ (2.00 − 1) = 10%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="0.75">
+<p class="pq-q"><strong>2.</strong> By the rule of thumb, what share of Kelly's growth does half Kelly keep?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>75%</strong></p>
+<p>c × (2 − c) with c a half: a half times one and a half, 75%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="0.040000000000000036">
+<p class="pq-q"><strong>3.</strong> If the true chance is 52%, what is the true Kelly stake?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>4%</strong></p>
+<p>(52% × 2.00 − 1) ÷ (2.00 − 1) = 4%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="0.4">
+<p class="pq-q"><strong>4.</strong> What share of your 10% Kelly stake would be right if the true chance is 52%?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>40%</strong></p>
+<p>True edge ÷ your edge: (52% × 2.00 − 1) ÷ (55% × 2.00 − 1) = 40%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.0990099009900991">
+<p class="pq-q"><strong>5.</strong> Two independent bets at 2.00, each winning 55% of the time, are settled together. What does Kelly stake on each?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>9.9%</strong></p>
+<p>(55% × 55% − 45% × 45%) ÷ (2 × (55% × 55% + 45% × 45%)) = 9.9%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.005000000000000009">
+<p class="pq-q"><strong>6.</strong> At Kelly, roughly what typical growth per bet does an edge of 0.10 at 2.00 give?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.50%</strong></p>
+<p>Edge × edge ÷ (2 × (price − 1)), with an edge of 0.10 at 2.00: about 0.50%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;About a quarter&quot;,&quot;About a half&quot;,&quot;About the same&quot;]" data-answer="About a quarter">
+<p class="pq-q"><strong>7.</strong> You find a bet with half the edge of another at the same price. Roughly how much growth does it add at Kelly, compared with the other?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>About a quarter</strong></p>
+<p>Growth goes with the square of the edge: half the edge, a quarter of the growth, 0.13% against 0.50% per bet.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="kellymulti">
+<h2>Tool: Several-bet Kelly calculator</h2>
+<p>Type the chances and prices of up to eight independent bets settled together, and a share of Kelly; it gives each bet's stake on its own and together, and the typical growth.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 13, on betting exchanges: backing, laying, liability and commission.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/betting-tools.js"></script>
+</body>
+</html>
