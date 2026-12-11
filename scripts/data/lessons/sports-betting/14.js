@@ -173,7 +173,7 @@ module.exports = {
           { pln: 'The free bet is worth about {{valueLong}} at {{longBack|dec2}} and {{valueShort}} at {{shortBack|dec2}}. Laid off, it keeps {{keptLong}}; less the qualifying bet\'s {{qLoss}}, the whole offer is worth about {{offer}}, once.' }
         ] },
         { box: 'think', body: [
-          '"A tenner free at six: fifty profit about one time in six, about eight pounds. At evens: ten profit half the time, five pounds. Laying costs a bit, so about seven and a half, less fifty pence to qualify."'
+          '"A tenner free at six: fifty profit about one time in six, about eight pounds. At evens: ten profit half the time, five pounds. Laying off keeps a bit less, about seven seventy, then about fifty pence comes off to qualify."'
         ] },
         { turn: {
           summary: 'Show the answers, and how to think them through',
