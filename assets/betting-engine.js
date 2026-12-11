@@ -10,7 +10,9 @@
  * value; Module 5 accumulators; Modules 6 and 7 goals (Poisson, the score
  * grid, match result, under/over and both teams to score); Module 8
  * half-time/full-time; Module 9 Asian handicaps; Module 10 Kelly stakes,
- * bankroll growth and losing runs. Every figure a tool shows is rounded by
+ * bankroll growth and losing runs; Module 11 how far luck moves a record, and
+ * closing-line value; Module 12 Kelly stakes for several bets at once; Module 13
+ * exchange commission, lay liability and break-even chances. Every figure a tool shows is rounded by
  * the one rule in /assets/tool-numbers.js, which the tools read.
  *
  * A price is held as { kind, num, den, decimal }: kind 'fractional' (num/den as
@@ -262,6 +264,93 @@
     return 1 - Math.exp(-Math.pow(lose, run) * (1 + (bets - run) * (1 - lose)));
   }
 
+  // --- Is the edge real? (Module 11) ---------------------------------------------
+  // The spread (standard error) of the profit per £1 over `bets` bets at decimal
+  // price `decimal` when each wins with chance 1 ÷ price (no edge): each £1
+  // returns the price or nothing, so its spread is the square root of
+  // (price − 1), and over many bets the average's spread shrinks with the
+  // square root of their number.
+  function roiSpread(decimal, bets) { return Math.sqrt((decimal - 1) / bets); }
+  // How many bets before an edge is `spreads` spreads above nothing.
+  function betsNeeded(edgePerPound, decimal, spreads) { return spreads * spreads * (decimal - 1) / (edgePerPound * edgePerPound); }
+  // The chance of a record at least this good from bets with no edge, by the
+  // normal approximation: 1 − Φ(profit per £1 ÷ spread).
+  function normal(z) {
+    // Φ(z), the standard normal distribution: the error function's power series near the middle,
+    // its continued fraction in the tails.
+    var t = Math.abs(z) / Math.SQRT2, sum = t, term = t;
+    if (t < 3) {
+      for (var n = 1; n < 200; n++) { term *= -t * t / n; sum += term / (2 * n + 1); if (Math.abs(term) < 1e-17) break; }
+      var erf = 2 / Math.sqrt(Math.PI) * sum;
+      return z >= 0 ? 0.5 * (1 + erf) : 0.5 * (1 - erf);
+    }
+    // Far out: the continued fraction for the tail.
+    var x = Math.abs(z), f = 0;
+    for (var k = 60; k >= 1; k--) f = k / (x + f);
+    var tail = Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI) / (x + f);
+    return z >= 0 ? 1 - tail : tail;
+  }
+  function luckChance(roi, decimal, bets) { return 1 - normal(roi / roiSpread(decimal, bets)); }
+  // Closing-line value: what £1 at your price is worth on the closing market's
+  // fair chance (the closing prices with the margin taken out in proportion).
+  function closingValue(yourDecimal, closingDecimals, index) { return yourDecimal * fairProportional(closingDecimals)[index] - 1; }
+
+  // --- Several bets at once (Module 12) ---------------------------------------------
+  // Kelly stakes for independent bets settled together: the shares f that make
+  // the average of ln(1 + Σ f × (each bet's profit per £1)) largest, over every
+  // combination of wins and losses. Each stake is improved in turn (a one-variable
+  // Newton step, never below 0) until nothing moves; the function is concave, so
+  // this finds the best stakes. bets: [{ p, decimal }], at most 10.
+  function multiKelly(bets) {
+    var n = bets.length, f = bets.map(function (b) { return Math.max(0, kelly(b.p, b.decimal)) / n; }), outcomes = [];
+    for (var mask = 0; mask < (1 << n); mask++) {
+      var pr = 1, r = [];
+      for (var i = 0; i < n; i++) { var won = (mask >> i) & 1; pr *= won ? bets[i].p : 1 - bets[i].p; r.push(won ? bets[i].decimal - 1 : -1); }
+      outcomes.push({ p: pr, r: r });
+    }
+    function wealth(o) { var w = 1; for (var i = 0; i < n; i++) w += f[i] * o.r[i]; return w; }
+    for (var sweep = 0; sweep < 500; sweep++) {
+      var moved = 0;
+      for (var j = 0; j < n; j++) {
+        for (var step = 0; step < 50; step++) {
+          var g = 0, h = 0;
+          outcomes.forEach(function (o) { var w = wealth(o); g += o.p * o.r[j] / w; h -= o.p * o.r[j] * o.r[j] / (w * w); });
+          var next = Math.max(0, f[j] - g / h), old = f[j];
+          // Keep every outcome's bankroll above nothing: halve the step until it is.
+          while (outcomes.some(function (o) { f[j] = next; return wealth(o) <= 0; })) next = (next + old) / 2;
+          f[j] = next;
+          moved = Math.max(moved, Math.abs(next - old));
+          if (Math.abs(next - old) < 1e-13) break;
+        }
+      }
+      if (moved < 1e-12) break;
+    }
+    return f;
+  }
+  // The average of ln(bankroll) per round when shares f are staked on independent bets together.
+  function multiGrowth(f, bets) {
+    var n = bets.length, total = 0;
+    for (var mask = 0; mask < (1 << n); mask++) {
+      var pr = 1, w = 1;
+      for (var i = 0; i < n; i++) { var won = (mask >> i) & 1; pr *= won ? bets[i].p : 1 - bets[i].p; w += f[i] * (won ? bets[i].decimal - 1 : -1); }
+      total += pr * Math.log(w);
+    }
+    return total;
+  }
+
+  // --- Exchanges (Module 13) ---------------------------------------------------------------
+  // Commission is a share of net winnings. A back bet's price after commission:
+  // 1 + (price − 1) × (1 − commission).
+  function afterCommission(decimal, commission) { return 1 + (decimal - 1) * (1 - commission); }
+  // A lay of `stake` at decimal price `decimal`: you win the backer's stake if the
+  // selection loses, and pay (price − 1) × stake if it wins: the liability.
+  function liability(stake, decimal) { return stake * (decimal - 1); }
+  // Laying at `decimal` is backing "not this selection" at an equivalent price:
+  // 1 + (1 − commission) ÷ (price − 1).
+  function layAsBack(decimal, commission) { return 1 + (1 - commission) / (decimal - 1); }
+  // The chance a bet must have to break even: 1 ÷ its price after commission.
+  function breakEven(decimal, commission) { return 1 / afterCommission(decimal, commission); }
+
   var api = {
     MAX_TERM: MAX_TERM, MAX_DECIMAL: MAX_DECIMAL,
     price: price, toDecimal: toDecimal, simplestFraction: simplestFraction,
@@ -273,7 +362,10 @@
     poisson: poisson, MOST_GOALS: MOST_GOALS, scoreGrid: scoreGrid, matchResult: matchResult, under: under, bothScore: bothScore,
     goalDiff: goalDiff, htft: htft,
     asianLine: asianLine, asianReturn: asianReturn, asianSplit: asianSplit, asianFair: asianFair,
-    kelly: kelly, growth: growth, losingRun: losingRun, losingRunShortcut: losingRunShortcut
+    kelly: kelly, growth: growth, losingRun: losingRun, losingRunShortcut: losingRunShortcut,
+    roiSpread: roiSpread, betsNeeded: betsNeeded, normal: normal, luckChance: luckChance, closingValue: closingValue,
+    multiKelly: multiKelly, multiGrowth: multiGrowth,
+    afterCommission: afterCommission, liability: liability, layAsBack: layAsBack, breakEven: breakEven
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwBetting = api;

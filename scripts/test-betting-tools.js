@@ -188,8 +188,42 @@ if (TOOLS.indexOf('stake') !== -1) {
   }
   var tenRun = use('stake', ['55', '2.00', '1000', '1000', '10']).lines.join('\n');
   if (tenRun.indexOf('Kelly stake: £1,000.00 × 0.10 ÷ 1.00 = £100.00') === -1 || tenRun.indexOf('10 or more losses in a row in 1000 bets: 16.98%') === -1) failures.push('stake: Module 10\'s figures are not given (Kelly £100.00; run of 10 in 1000 bets 16.98%)');
+  record('stake', ['55', '1000', '1000', '100', '5'], use('stake', ['55', '1000', '1000', '100', '5']), true);
+  if (!use('stake', ['55', '1000.01', '1000', '100', '5']).error) failures.push('stake: accepted a price above 1000');
   [['0', '2', '1000', '100', '5'], ['100', '2', '1000', '100', '5'], ['55', '1', '1000', '100', '5'], ['55', '2', '1000', '0', '5'], ['55', '2', '1000', '100', '0'], ['55.55', '2', '1000', '100', '5']].forEach(function (sv) {
     if (!use('stake', sv).error) failures.push('stake ' + JSON.stringify(sv) + ': accepted an input it should refuse');
+  });
+}
+// Record: Module 11's figures, and refusals.
+if (TOOLS.indexOf('record') !== -1) {
+  [['1000', '2.00', '3'], ['400', '5.50', '-2.5'], ['10', '1.01', '0'], ['1000000', '1000', '1000'], ['250', '3', '12.5']].forEach(function (rv) { record('record', rv, use('record', rv), true); });
+  var rec = use('record', ['1000', '2.00', '3']).lines.join('\n');
+  if (rec.indexOf('±3.16%') === -1 || rec.indexOf('0.95 spreads') === -1 || rec.indexOf('17.1% of the time') === -1 || rec.indexOf('about 4,444.') === -1) failures.push('record: Module 11\'s figures are not given (±3.16%, 0.95 spreads, 17.1%, about 4,444 bets)');
+  [['9', '2', '3'], ['1000', '1', '3'], ['1000', '2', '-100'], ['1000', '2', '3.25'], ['ten', '2', '3']].forEach(function (rv) {
+    if (!use('record', rv).error) failures.push('record ' + JSON.stringify(rv) + ': accepted an input it should refuse');
+  });
+}
+// Several-bet Kelly: one bet gives its own Kelly; two even-money bets at 55% give 9.9% each; refusals.
+if (TOOLS.indexOf('kellymulti') !== -1) {
+  [['55', '2.00', '100'], ['55, 55', '2.00, 2.00', '100'], ['30, 55, 60', '4, 2, 1.8', '50'], ['50', '1.91', '100'], ['90, 85, 95, 80, 70, 60, 55, 52', '1.3, 1.35, 1.2, 1.4, 1.6, 1.9, 2, 2.1', '25']].forEach(function (kv) { record('kellymulti', kv, use('kellymulti', kv), true); });
+  var two = use('kellymulti', ['55, 55', '2.00, 2.00', '100']).lines.join('\n');
+  if (two.indexOf('Kelly alone 10.0%; stake 9.9%') === -1 || two.indexOf('Staked in all: 19.8%') === -1) failures.push('kellymulti: two even-money bets at 55% are not 9.9% each, 19.8% in all');
+  [['55, 40', '2.00', '100'], ['100', '2', '100'], ['55', '1', '100'], ['55', '2', '0'], ['55', '2', '101'], ['1,1,1,1,1,1,1,1,1', '2,2,2,2,2,2,2,2,2', '100']].forEach(function (kv) {
+    if (!use('kellymulti', kv).error) failures.push('kellymulti ' + JSON.stringify(kv) + ': accepted an input it should refuse');
+  });
+}
+// Exchange: random prices, stakes and commission rates; working must give the amounts shown.
+if (TOOLS.indexOf('exchange') !== -1) {
+  var xSeed = 9;
+  function xRand() { xSeed = (xSeed * 16807) % 2147483647; return xSeed / 2147483647; }
+  for (var xi = 0; xi < 1500; xi++) {
+    var xv = [(1.01 + Math.floor(xRand() * 2000) / 100).toFixed(2), (Math.floor(xRand() * 100000) / 100 + 0.01).toFixed(2), String(Math.floor(xRand() * 100) / 10)];
+    record('exchange', xv, use('exchange', xv), true);
+  }
+  var ex = use('exchange', ['3.00', '10', '5']).lines.join('\n');
+  if (ex.indexOf('Wins: £10.00 × (3.00 − 1) × (1 − 5%) = £19.00 profit') === -1 || ex.indexOf('= £20.00 lost (the liability)') === -1) failures.push('exchange: Module 13\'s figures are not given (£19.00 back profit, £20.00 liability)');
+  [['1', '10', '5'], ['3', '0', '5'], ['3', '10', '50'], ['3', '10', '5.55']].forEach(function (xv) {
+    if (!use('exchange', xv).error) failures.push('exchange ' + JSON.stringify(xv) + ': accepted an input it should refuse');
   });
 }
 // Every betting tool must be run here; a new tool without cases fails.

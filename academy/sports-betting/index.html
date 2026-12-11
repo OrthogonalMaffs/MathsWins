@@ -175,13 +175,13 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <a class="mc locked" data-module="8" href="/academy/sports-betting/module-8/"><span class="mc-n" aria-hidden="true">8</span><span class="mn">Half-time bets</span><span class="md">Half-time/full-time bets: splitting a match into halves, and conditional probability.</span><span class="mq">Module 8<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
 <a class="mc locked" data-module="9" href="/academy/sports-betting/module-9/"><span class="mc-n" aria-hidden="true">9</span><span class="mn">Asian handicaps</span><span class="md">Level ball, half, whole and quarter lines: how each is settled, and fair prices.</span><span class="mq">Module 9<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
 <a class="mc locked" data-module="10" href="/academy/sports-betting/module-10/"><span class="mc-n" aria-hidden="true">10</span><span class="mn">Kelly staking</span><span class="md">The Kelly stake, what over-staking does to a bankroll, and how long losing runs get.</span><span class="mq">Module 10<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
-<div class="mc locked" data-module="11" onclick="loadMod(10)"><span class="mc-n" aria-hidden="true">11</span><span class="mn">Is the edge real?</span><span class="md">Closing prices, and how many bets a record needs before it means anything.</span><span class="mq">Being rewritten</span></div>
+<a class="mc locked" data-module="11" href="/academy/sports-betting/module-11/"><span class="mc-n" aria-hidden="true">11</span><span class="mn">Real or lucky?</span><span class="md">How far luck moves a record, how many bets an edge needs to show, and closing-line value.</span><span class="mq">Module 11<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
 </div>
 
 <h2 class="fs-band">Master<span data-price="sports-betting.master"></span><span data-tier-range="sports-betting.master"></span></h2>
 <div class="fs-lessons t-orange">
-<div class="mc locked" data-module="12" onclick="loadMod(11)"><span class="mc-n" aria-hidden="true">12</span><span class="mn">The mistakes punters make</span><span class="md">Quantify every common error in pounds and pence. Favourite-longshot bias. Chasing losses.</span><span class="mq">Tutorial + 15</span></div>
-<div class="mc locked" data-module="13" onclick="loadMod(12)"><span class="mc-n" aria-hidden="true">13</span><span class="mn">Discipline & selectivity</span><span class="md">Kelly sizing, correlated bets, half-Kelly. Why fewer bets wins more.</span><span class="mq">Tutorial + 15</span></div>
+<a class="mc locked" data-module="12" href="/academy/sports-betting/module-12/"><span class="mc-n" aria-hidden="true">12</span><span class="mn">Partial Kelly</span><span class="md">Fractional Kelly, staking several bets at once, correlated bets, and why small edges add little.</span><span class="mq">Module 12<span class="mq-open">: open</span><span class="mq-locked">: needs Master</span></span></a>
+<a class="mc locked" data-module="13" href="/academy/sports-betting/module-13/"><span class="mc-n" aria-hidden="true">13</span><span class="mn">Exchanges</span><span class="md">Backing and laying, liability, commission on net winnings, and comparing exchange prices.</span><span class="mq">Module 13<span class="mq-open">: open</span><span class="mq-locked">: needs Master</span></span></a>
 <div class="mc locked" data-module="14" onclick="loadMod(13)"><span class="mc-n" aria-hidden="true">14</span><span class="mn">Free bet mathematics</span><span class="md">SNR vs SR, qualifying bets, lay-off extraction. Maximise every offer.</span><span class="mq">Tutorial + 15</span></div>
 <div class="mc locked" data-module="15" onclick="loadMod(14)"><span class="mc-n" aria-hidden="true">15</span><span class="mn">Exchange mathematics</span><span class="md">Back, lay, trade. Commission models. Why exchanges beat bookmakers.</span><span class="mq">Tutorial + 15</span></div>
 <div class="mc locked" data-module="16" onclick="loadMod(15)"><span class="mc-n" aria-hidden="true">16</span><span class="mn">In-play maths & live traps</span><span class="md">Time-adjusted Poisson. Cash-out margins. The speed disadvantage quantified.</span><span class="mq">Tutorial + 15</span></div>
@@ -233,7 +233,7 @@ function backToLanding(){document.getElementById('scenarioArea').style.display='
 
 // Keyed by module number, so a module that moves to its own lesson page
 // (academy/sports-betting/module-N/) is removed without renumbering the rest.
-var MOD_FUNCS={11:modRewriting11,12:modMistakes,13:modDiscipline,14:modFreeBets,15:modExchange,16:modInPlay};
+var MOD_FUNCS={14:modFreeBets,15:modExchange,16:modInPlay};
 
 function loadMod(i){if(window.mwAuth&&!mwAuth.canOpen('sports-betting',i+1))return;show('lesson');document.getElementById('scenarioArea').style.display='none';document.getElementById('resultArea').style.display='none';const c=document.getElementById('content');MOD_FUNCS[i+1](c)}
 
@@ -361,242 +361,6 @@ function renderTool(container,toolConfig,calcFn){
   };
   setTimeout(function(){if(window.runTool)window.runTool()},150);
 }
-
-// Module 11 is being rewritten (closing prices and sample size). The old Poisson module that sat here is
-// replaced by Modules 6 and 7; until the new Module 11 ships, its card opens this note.
-function modRewriting11(c){c.innerHTML=`
-<div class="tut">
-  <h2>Module 11: Is the edge real?</h2>
-  <p class="pt">This module is being rewritten. It will cover closing prices, and how many bets a record needs before it means anything. The Poisson material that used to be here is now in <a href="/academy/sports-betting/module-6/">Module 6</a> and <a href="/academy/sports-betting/module-7/">Module 7</a>.</p>
-</div>`;}
-
-function modMistakes(c){
-c.innerHTML=`
-<div class="tut">
-  <h2>Module 12: The mistakes the average punter makes</h2>
-
-  <div class="pt" style="border-left:3px solid var(--red-bright);background:var(--red-dim);padding:1rem;margin-bottom:1.5rem;">
-    Every common betting behaviour has a mathematical cost. This module quantifies each one in pounds and pence. No judgement — just numbers.
-  </div>
-
-  <h3>Mistake 1: The accumulator addiction</h3>
-
-  <div class="mb">5-fold acca, each selection @ 2.00, overround 5% per leg:
-
-Perceived probability: (0.50)^5 = 3.1%
-Actual probability: (0.50/1.05)^5 = (0.476)^5 = 2.44%
-Expected return per £1: 0.0244 × 25.0 = £0.61
-Expected loss: 39p per £1 staked
-
-Year of £10 accas every Saturday (5-fold):
-  52 × £10 × 0.39 = £203 expected loss.</div>
-
-  <div class="pln">Every leg multiplies the bookmaker's edge. A single bet costs 5p per pound. A 5-fold costs 39p. A 10-fold costs 63p.</div>
-
-  <h3>Mistake 2: The favourite-longshot bias</h3>
-
-  <div class="mb">Research across millions of bets:
-
-Odds range    | Implied prob | Actual win % | Overround
-1.10-1.30     | 77-91%       | 79-89%       | 2-5%
-1.50-2.00     | 50-67%       | 48-64%       | 3-6%
-3.00-5.00     | 20-33%       | 18-29%       | 4-8%
-10.00-20.00   | 5-10%        | 3-7%         | 6-15%
-50.00+        | <2%          | <1%          | 10-40%
-
-Pattern: the bigger the price, the worse the value.
-Longshots are systematically overpriced.</div>
-
-  <h3>Mistake 3: The gambler's fallacy</h3>
-
-  <div class="mb">You've lost 10 bets in a row. Each had a 50% win probability.
-
-P(losing the 11th bet) = 50%
-
-Not 40%. Not 30%. Exactly 50%.
-The sequence LLLLLLLLLL has the same probability as WLWLWLWLWL.</div>
-
-  <h3>Mistake 4: Chasing losses</h3>
-
-  <div class="mb">Bankroll: £500. Flat stake: £50.
-
-Chasing (doubling after each loss):
-  Loss 1: £50 → balance £450
-  Loss 2: £100 → balance £350
-  Loss 3: £200 → balance £150
-  Loss 4: £150 (all-in) → balance £0
-  Total time to ruin: 4 bets
-
-Flat staking:
-  4 losses: £200 lost → balance £300
-  Bankroll survives. Continue tomorrow.</div>
-
-  <h3>Mistake 5: Betting everything on TV</h3>
-
-  <div class="mb">Your edge estimate accuracy by knowledge level:
-
-League you follow closely: ±3% probability error
-League you watch occasionally: ±8% probability error
-League you never watch: ±15% probability error
-
-With 5% overround to overcome:
-  Close knowledge: your ±3% error can find +2% edges
-  Occasional: your ±8% error drowns the 5% signal
-  No knowledge: pure noise, guaranteed −5%+</div>
-
-  <div class="pln">If you know League One inside out, your probability estimates for League One are far more accurate than for La Liga. Better estimates = better value identification.</div>
-
-  <h3>Mistake 6: Ignoring the overround</h3>
-
-  <div class="mb">Three bookmakers on the same match:
-
-Bookie A: 2.10 / 3.40 / 3.60  → overround 4.2%
-Bookie B: 2.05 / 3.30 / 3.50  → overround 5.8%
-Bookie C: 2.00 / 3.20 / 3.80  → overround 5.1%
-
-Difference between best and worst: 1.6p per £1.
-Over 500 bets: £8 difference. Not huge — but it compounds.</div>
-
-  <div class="gd">The single best habit: before placing any bet, calculate the market overround. If it's above 6%, the bookmaker is taking too much.</div>
-</div>`;
-
-  c.insertAdjacentHTML('beforeend','<button class="nb" style="margin-top:.5rem" onclick="startScenarios(SCENARIOS_12,\'Punter Mistakes\')">Start Practice (15 scenarios)</button>');
-}
-
-// ════════════════════════════════════════
-//  MODULE 13: Discipline & Selectivity
-// ════════════════════════════════════════
-var SCENARIOS_13=[
-{q:"P(win) = 58%. Odds: 1.85 (b=0.85). What does Kelly say to stake?",a:"8.6% of bankroll",detail:"f* = (0.85 × 0.58 − 0.42) / 0.85 = 0.073 / 0.85 = 0.0859 = 8.6%."},
-{q:"P(win) = 35%. Odds: 3.20 (b=2.20). Kelly stake?",a:"5.5% of bankroll",detail:"f* = (2.20 × 0.35 − 0.65) / 2.20 = 0.12 / 2.20 = 0.0545 = 5.5%."},
-{q:"P(win) = 40%. Odds: 2.40 (b=1.40). Kelly stake?",a:"Don't bet (negative)",detail:"f* = (1.40 × 0.40 − 0.60) / 1.40 = −0.04 / 1.40 = −0.029. NEGATIVE. No edge."},
-{q:"Bankroll: £2,000. Kelly says 8% stake. What's the half-Kelly bet?",a:"£80",detail:"Full Kelly: £2,000 × 0.08 = £160. Half-Kelly: £80."},
-{q:"You have 3 bets with 6% edge and 12 bets with 1% edge. All at £20. What's the net weekly EV?",a:"+£6.00",detail:"+EV from strong bets: 3 × £20 × 0.06 = £3.60. +EV from weak bets: 12 × £20 × 0.01 = £2.40. Net: +£6.00."},
-{q:"You eliminate the 12 weak bets and increase stake on the 3 strong bets to £80 each. New EV?",a:"+£14.40",detail:"3 × £80 × 0.06 = £14.40. Same total outlay but 2.4× more expected profit."},
-{q:"5 bets on Saturday PL matches, 20% correlated. How many effective independent bets?",a:"2.8",detail:"n²/(n + n(n−1)ρ) = 25/(5 + 5×4×0.2) = 25/9 = 2.78."},
-{q:"8 bets across 4 different sports. Assumed correlation?",a:"Near zero — effectively 8 independent bets",detail:"Different sports have minimal correlation. Cross-sport bets are close to independent."},
-{q:"Full Kelly bankroll growth: 15% per month. What's half-Kelly?",a:"≈ 11.25% per month",detail:"Half-Kelly gives approximately 75% of full Kelly's growth rate."},
-{q:"You estimate your edge at 3% but you're only 70% confident. What should you do?",a:"Use quarter-Kelly or smaller",detail:"Uncertain probability estimates mean your true edge could be 0% or 6%. Conservative approach: fractional Kelly."},
-{q:"A punter bets £50 on every selection regardless of confidence. They average 3 bets/day, 360 days/year. Their edge averages +1%. Annual expected profit?",a:"+£540",detail:"1,080 bets × £50 × 0.01 = +£540. But Kelly-optimal staking would generate significantly more."},
-{q:"20 potential bets, 5 have +3% edge, 15 have −5% edge. At £20/bet, what's the annual cost of betting all 20 vs just the 5? (50 weekends)",a:"£750 per year",detail:"Bet all 20: −£12/weekend. Bet only 5: +£3/weekend. Difference: £15/weekend × 50 = £750."},
-{q:"Risk of ruin: edge 2%, bankroll 50 units. RoR ≈ e^(−2 × edge × bankroll). What's RoR?",a:"≈ 13.5%",detail:"RoR = e^(−2 × 0.02 × 50) = e^(−2) = 0.135 = 13.5%."},
-{q:"Same scenario but bankroll is 100 units. New RoR?",a:"≈ 1.8%",detail:"RoR = e^(−2 × 0.02 × 100) = e^(−4) = 0.018 = 1.8%. Doubling bankroll dramatically reduces ruin probability."},
-{q:"You have £1,000 bankroll and a verified 3% edge at average odds of 2.00. Half-Kelly stake?",a:"≈ £30",detail:"f* = (1.00 × 0.53 − 0.47) / 1.00 = 0.06 (6%). Half-Kelly: 3%. Stake: £1,000 × 0.03 = £30."}
-];
-
-function modDiscipline(c){
-c.innerHTML=`
-<div class="tut">
-  <h2>Module 13: Discipline, focus & the mathematics of selectivity</h2>
-
-  <div class="pt" style="border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem;margin-bottom:1.5rem;">
-    The single most important mathematical principle in profitable betting is selectivity. Betting less, not more. 3 bets at 5% edge beats 30 bets at 0.5% edge.
-  </div>
-
-  <h3>The Kelly criterion for betting</h3>
-
-  <div class="mb">f* = (b × p − q) / b
-
-f* = fraction of bankroll to stake
-b  = decimal odds − 1 (net odds)
-p  = your true probability estimate
-q  = 1 − p
-
-Example: P(Arsenal win) = 60%. Odds: 1.90 (b = 0.90).
-  f* = (0.90 × 0.60 − 0.40) / 0.90
-     = 0.156 (15.6% of bankroll)
-
-Smaller edge — P(Arsenal) = 53%:
-  f* = (0.90 × 0.53 − 0.47) / 0.90
-     = 0.008 (0.8% of bankroll)
-
-No edge — P(Arsenal) = 47.6% (= implied prob):
-  f* = NEGATIVE → don't bet</div>
-
-  <div class="pln">Kelly says something profound: bet size should be proportional to your edge. Big edge, bigger bet. Small edge, tiny bet. No edge, don't bet at all.</div>
-
-  <h3>Why fewer bets with bigger edges wins</h3>
-
-  <div class="mb">Strategy A: 3 bets/weekend, each 5% edge
-  Kelly stake: ~5% of bankroll per bet
-  Weekly EV: 3 × £50 × 0.05 = +£7.50
-  Annual: +£390
-
-Strategy B: 30 bets/weekend, each 0.5% edge
-  Kelly stake: ~0.5% of bankroll per bet
-  Weekly EV: 30 × £5 × 0.005 = +£0.75
-  Annual: +£39
-
-Strategy A earns 10× more with LESS variance.</div>
-
-  <div class="gd">The maths is unambiguous: betting on 3 things you understand is worth more than betting on 30 things you half-understand.</div>
-
-  <h3>Correlated bets — the hidden variance multiplier</h3>
-
-  <div class="mb">5 Premier League bets on the same Saturday:
-
-If bets are 20% correlated (ρ = 0.2):
-  Effective independent bets: n²/(n + n(n−1)ρ) = 25/9 = 2.8
-
-You think you have 5 independent bets.
-You actually have ~2.8. Risk is 78% higher than calculated.</div>
-
-  <div class="pln">Five bets on the same Saturday's football aren't five independent bets. They share conditions and they share your biases.</div>
-
-  <h3>Half-Kelly: the practical compromise</h3>
-
-  <div class="mb">Full Kelly: maximum growth, brutal drawdowns
-  1/3 chance of halving bankroll before doubling
-
-Half Kelly: 75% of maximum growth, much safer
-  1/9 chance of halving before doubling
-
-Quarter Kelly: slowest but safest
-  1/81 chance of halving before doubling
-
-For betting (where probability estimates are uncertain):
-  Half-Kelly is the standard professional approach.</div>
-
-  <h3>The mathematics of saying no</h3>
-
-  <div class="mb">Scenario: You're tempted by 20 bets this weekend.
-5 have genuine edge (avg +3%)
-15 have no edge (avg −5% after overround)
-
-If you bet all 20 at £20:
-  Net: −£12
-If you bet only the 5 with edge:
-  Net: +£3
-
-The value of saying "no" to 15 bets: £15 saved.
-Annual value of discipline (50 weekends): £750.</div>
-
-  <div class="gd">Discipline isn't about willpower — it's about mathematics. Every bet you don't place on a −EV market is money saved.</div>
-</div>`;
-
-  c.insertAdjacentHTML('beforeend','<button class="nb" style="margin-top:.5rem" onclick="startScenarios(SCENARIOS_13,\'Discipline & Selectivity\')">Start Practice (15 scenarios)</button>');
-}
-
-// ════════════════════════════════════════
-//  MODULE 14: Free Bet Mathematics
-// ════════════════════════════════════════
-var SCENARIOS_14=[
-{q:"£30 SNR free bet at odds 3.00. Expected value?",a:"£20.00",detail:"EV = £30 × (3−1)/3 = £30 × 2/3 = £20.00. Retention: 66.7%."},
-{q:"£50 SNR free bet at odds 8.00. Expected value?",a:"£43.75",detail:"EV = £50 × 7/8 = £43.75. Retention: 87.5%."},
-{q:"£25 SR free bet at odds 1.50. Expected value?",a:"£25.00",detail:"SR free bets are worth face value at any odds. EV = £25.00."},
-{q:"Qualifying bet: £20 at 1.80, 4% overround. Free bet: £20 SNR at 4.00. Net expected profit?",a:"£14.20",detail:"Qualifier cost: £20 × 0.04 = £0.80. Free bet EV: £20 × 3/4 = £15.00. Net: £14.20."},
-{q:"Qualifying bet: £10 at 2.50, 6% overround. Free bet: £10 SNR at 2.00. Net expected profit?",a:"£4.40",detail:"Qualifier cost: £0.60. Free bet EV: £5.00. Net: £4.40."},
-{q:"You use a £20 SNR free bet on a 10-fold accumulator at combined odds of 500. Is this smart?",a:"No — expected value is the same as a single bet at 500",detail:"EV = £20 × (500−1)/500 = £19.96. But P(winning) = ~0.2%. A single bet at 5.00 gives EV = £16 with 20% chance of collecting."},
-{q:"£20 SNR free bet. Back @ 4.00, Lay @ 4.10, 5% commission. Calculate the guaranteed profit.",a:"≈ £14.08",detail:"Lay stake = 20 × 3 / (3.10 + 0.95) = 60 / 4.05 = £14.81. Guaranteed ≈ £14.08."},
-{q:"£50 SNR free bet. Back @ 6.00, Lay @ 6.40, 2% commission. Guaranteed profit?",a:"≈ £38",detail:"Lay stake = 50 × 5 / (5.40 + 0.98) = 250 / 6.38 = £39.18. Guaranteed ≈ £38.41."},
-{q:"The back-lay spread is 4.00/4.50. Is this good for a lay-off?",a:"Poor — the spread is too wide",detail:"Ideal spreads are 0.02-0.10. At 0.50 you're losing substantial value to the spread."},
-{q:"You have 5 different bookmaker sign-up offers, each 'bet £20 get £20 free'. Total expected profit if done optimally?",a:"≈ £75",detail:"5 × ~£15 per offer = £75."},
-{q:"A bookmaker offers 'enhanced odds: Arsenal to win at 6.00 (was 1.80), max £10'. What is this worth?",a:"Up to £42 in extra expected value",detail:"Enhanced EV far exceeds normal EV. Best enhanced odds offers can exceed 100% retention."},
-{q:"'Money back as free bet if your team loses by exactly 1 goal.' How often does the insurance trigger?",a:"≈ 15-20% of the time",detail:"Losing by exactly 1 goal happens roughly 15-20% of the time. Net insurance value: ~12% of stake."},
-{q:"You can do 20 sign-up offers across different bookmakers over a month. Average free bet: £25, average retention 70%. Monthly income?",a:"£350",detail:"20 × £25 × 0.70 = £350."},
-{q:"After completing all sign-up offers, reload offers average £5 free bet, 3 per week. Annual value?",a:"≈ £546",detail:"3 × £5 × 0.70 × 52 = £546."},
-{q:"Should you use free bets on accumulators?",a:"Never (for SNR free bets)",detail:"An SNR free bet has the same expected value whether used as a single or an acca. But singles give a reasonable chance of collecting. Use free bets as singles on the longest odds available."}
-];
 
 function modFreeBets(c){
 c.innerHTML=`

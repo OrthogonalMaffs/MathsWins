@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real or lucky?: Sports Betting Maths Module 11 | MathsWins</title>
+<meta name="description" content="How much luck moves a betting record, how many bets it takes to show an edge, the gambler's fallacy, and closing-line value.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/sports-betting/module-11/">
+<meta property="og:title" content="Real or lucky?: Sports Betting Maths Module 11">
+<meta property="og:description" content="How much luck moves a betting record, how many bets it takes to show an edge, the gambler's fallacy, and closing-line value.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/sports-betting/module-11/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Real or lucky?","description":"How much luck moves a betting record, how many bets it takes to show an edge, the gambler's fallacy, and closing-line value.","url":"https://mathswins.co.uk/academy/sports-betting/module-11/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Sports Betting Maths","url":"https://mathswins.co.uk/academy/sports-betting/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/sports-betting/11.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="sports-betting" data-module="11">
+
+<div class="kicker"><a href="/academy/sports-betting/">Sports Betting Maths</a> · Module 11</div>
+<h1>Real or lucky?</h1>
+<p class="sub">Is the edge real? How far luck moves a betting record, how many bets a record needs before it means anything, and closing-line value.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>After <strong>1000</strong> bets at an average price of <strong>2.00</strong>, you're 3% up: each £1 staked has come back as £1 plus 3%.</p>
+<p>Is that skill, or could bets with no edge at all have done it? And how many bets would it take to tell?</p>
+<p>(The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Luck moves a record's profit per £1 by about the square root of (price − 1) ÷ bets, so a small edge needs thousands of bets to show; closing-line value gives evidence sooner, if the closing price is right.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>How far luck moves a record</div>
+<div><b>2</b>How many bets to tell</div>
+<div><b>3</b>Closing-line value</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out how far luck alone moves the profit per £1 over a number of bets.</li>
+<li>Work out roughly how likely a record is from bets with no edge.</li>
+<li>Work out how many bets an edge needs before it stands out from luck.</li>
+<li>Work out closing-line value, and say what it assumes.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Sports Betting Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="sports-betting.basic"></span></div><div class="range"><span data-tier-range="sports-betting.basic"></span></div><a class="buy" href="https://buy.stripe.com/00w9AM1MNeWbf3lbv3cwg0y" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="sports-betting.advanced"></span></div><div class="range"><span data-tier-range="sports-betting.advanced"></span></div><a class="buy" href="https://buy.stripe.com/eVqcMY6339BR6wPdDbcwg0z" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="sports-betting.master"></span></div><div class="range"><span data-tier-range="sports-betting.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQ7sEbnn3dtaN5eHfcwg0A" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/sports-betting/">See everything in Sports Betting Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Every value bet rests on a chance you estimated (Module 4), and staking rests on it too (Module 10). A record is the only evidence of whether the estimates are any good, so it matters how much of a record is luck.</div>
+
+<h2><span class="num">1</span>How far luck moves a record</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Profit per £1</dfn> (also called yield, or return on stake): total profit divided by total staked. 3% means each £1 staked came back as £1 plus 3%.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The spread</dfn> (a standard error): how far luck typically moves an average. About two records in three land within one spread of the true value, and about 95 in 100 within two.</p></div>
+<p>Each £1 at price 2.00 comes back as £2 or nothing, so single bets swing a long way. Over many bets the swings partly cancel, and the spread of the average shrinks with the square root of the number of bets.</p>
+<div class="mb">Spread of profit per £1, no edge:
+  square root of
+  (price − 1) ÷ bets
+
+At 2.00 over 1000 bets: 3.2%
+At 5.00 over 1000 bets: 6.3%</div>
+<p class="pln">With no edge at all, 1000 bets at 2.00 typically land within about 3.2% of breaking even, up or down. At 5.00 the swings are bigger, 6.3%, because each winner is a bigger, rarer pay-out.</p>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>Polls work the same way. A poll of 1,000 people is quoted as accurate to about 3 points either way, and four times as many people only halves that. Precision grows with the square root of the sample, not the sample.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Spread of profit per £1 ≈ the square root of (price − 1) ÷ bets.</li>
+<li>Longer prices, bigger spread; four times the bets, half the spread.</li></ol></div>
+
+<h2><span class="num">2</span>How many bets to tell</h2>
+<p>A record is evidence of an edge when it sits well above what luck alone does. Measured in spreads:</p>
+<div class="mb">Spreads above nothing: 0.95
+  (profit per pound ÷ spread)
+By luck alone, this or better:
+  about <span class="hl">17%</span></div>
+<p class="pln">Bets with no edge would do this well about 17% of the time. Being 3% up after 1000 bets is real money, and still weak evidence.</p>
+<p>To be about two spreads clear, which luck manages only about 2 times in 100, needs:</p>
+<div class="mb">Bets needed:
+  2 × 2 × (2.00 − 1)
+  ÷ (3% × 3%)
+  = <span class="hl">4,444</span>
+At 5.00: 17,778</div>
+<p class="pln">A 3% edge at 2.00 needs about 4,444 bets to stand out; at 5.00, about 17,778. Halving the edge quadruples the bets.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The gambler's fallacy</dfn>: the belief that after a run of losses a win is due. Each bet's chance is the same whatever came before; a record doesn't "even out" by correcting itself, only by being diluted by more bets.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>After 8 losses in a row on bets that each win 50% of the time, the next one is more likely to win. Right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> The next bet still wins 50% of the time. Eight losses in a row is rare looking forward from the start, about 1 in 256, but once they've happened they don't change the next bet. Module 10's losing runs are why runs like this turn up in long seasons.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Spreads above nothing = profit per £1 ÷ spread.</li>
+<li>Bets needed for two spreads ≈ 4 × (price − 1) ÷ edge².</li>
+<li>Past results don't change the next bet's chance.</li></ol></div>
+
+<h2><span class="num">3</span>Closing-line value</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The closing price</dfn>: the last price before a match starts. By then the market has had every piece of news, and every bettor's money, to move it.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Closing-line value</dfn>: what your bet is worth on the closing market's fair chance (its prices with the margin taken out, Module 3). Taking 2.20 on a side that closes at a fair price of 2.07 is value on that measure, whatever the result.</p></div>
+<div class="box example"><span class="tag">Worked example: the price you took against the close</span>
+<div class="mb">Closing prices: 2.00, 3.50, 4.00
+Book: 103.57%
+Fair home chance:
+  (1 ÷ 2.00) ÷ 103.57% = 48.28%
+You took 2.20:
+  2.20 × 48.28% − 1 = <span class="hl">6.2%</span></div>
+<p class="pln">On the closing market's chance, each £1 at 2.20 was worth 6.2% more than it cost. It doesn't wait for the result, so the luck of the results doesn't move it, and a few hundred bets say more than a few hundred results would.</p></div>
+<div class="box rule"><span class="tag">What the research found</span>
+<p>Market prices are good forecasts, but not perfect ones. Across 5,478 matches in the top five European leagues, prices on a betting exchange forecast results better than bookmakers' prices (Franck, Verbeek and Nüesch, <em>International Journal of Forecasting</em>, 2010). In 3,681 baseball games, prices were mostly reliable but didn't always improve as the start got closer, and tended to overreact to news (Simon, <em>Management Science</em>, 2024).</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">So is beating the closing price proof of an edge?</p>
+<p>Not proof. It assumes the closing price is the best estimate there is, and the research says that's usually close but not always true. It's quicker evidence than results, not a replacement for them: a record that beats the close and makes money is stronger than either alone.</p></div>
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Luck moves profit per £1 by about the square root of (price − 1) ÷ bets; a small edge needs thousands of bets to show, and beating the closing price is quicker evidence, as good as the closing price itself.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Closing-line value = your price × the closing fair chance − 1.</li>
+<li>It's evidence without waiting for results, if the close is a good estimate.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Spread at 2.00 over 1000 bets: 3.2%
+Spreads above nothing: 0.95
+Chance by luck: about <span class="hl">17%</span>
+
+Bets to be two spreads clear:
+  about <span class="hl">4,444</span></div>
+<p class="pln">Bets with no edge would show a record this good about 17% of the time, so 1000 bets can't tell skill from luck here. A real 3% edge at these prices needs about 4,444 bets to stand clear. Closing-line value is a quicker check, as far as the closing price can be trusted.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Evens, a thousand bets: the square root of one over a thousand, about three per cent. Three up is one spread. One spread happens by luck about one time in six."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> You're 6% up after 1000 bets at 2.00. Roughly how likely is that by luck alone?</p>
+<p><strong>Q2.</strong> How many bets does a 6% edge at 2.00 need to be two spreads clear?</p>
+<p><strong>Q3.</strong> You backed the home side at 2.20; the closing prices were 2.00, 3.50 and 4.00, and the home side lost. Was the bet worse than you thought?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. About 2.9%.</strong> 6% divided by the spread of 3.2% is 1.90 spreads; luck does that well about 2.9% of the time.<br>
+<em>Think: "Twice the edge, twice as many spreads: nearly two. That's about one in thirty-five."</em></p>
+<p><strong>Q2. About 1,111.</strong> 2 × 2 × (2.00 − 1) ÷ (6% × 6%) = 1,111.<br>
+<em>Think: "Double the edge, a quarter of the bets."</em></p>
+<p><strong>Q3. No: on the closing market it was worth 6.2% per £1.</strong> Closing-line value doesn't depend on the result: 2.20 × 48.28% − 1 = 6.2%. One loss says almost nothing.<br>
+<em>Think: "Above the closing fair price is above it, win or lose."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> treating a profitable few hundred bets as proof of an edge. <span class="right">Right:</span> here 1000 bets 3% up happens by luck about 17% of the time.</li>
+<li><span class="wrong">Wrong:</span> expecting a win after a losing run. <span class="right">Right:</span> each bet's chance is the same whatever came before.</li>
+<li><span class="wrong">Wrong:</span> judging long-price bets on as few bets as short-price ones. <span class="right">Right:</span> the spread grows with the price: 6.3% at 5.00 against 3.2% at 2.00.</li>
+<li><span class="wrong">Wrong:</span> treating closing-line value as proof. <span class="right">Right:</span> it's only as good as the closing price, which is good but not perfect.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Spread of profit per £1:
+  square root of
+  (price − 1) ÷ bets
+Spreads = profit per pound ÷ spread
+Bets for two spreads:
+  2 × 2 × (price − 1) ÷ edge²
+
+Closing-line value =
+  your price × closing fair − 1</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Luck's spread shrinks with the square root of the bets and grows with the price.</li>
+<li>Small edges need thousands of bets to show.</li>
+<li>The opening problem: one spread up, about 17% by luck; about 4,444 bets to tell.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="pct1" data-answer="0.03162277660168379">
+<p class="pq-q"><strong>1.</strong> What is the spread of profit per £1 over 1000 bets at 2.00 with no edge?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>3.2%</strong></p>
+<p>The square root of (2.00 − 1) ÷ 1000: 3.2%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.06324555320336758">
+<p class="pq-q"><strong>2.</strong> And at 5.00?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>6.3%</strong></p>
+<p>The square root of (5.00 − 1) ÷ 1000: 6.3%.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec2" data-answer="0.9486832980505139">
+<p class="pq-q"><strong>3.</strong> A record is 3% up after 1000 bets at 2.00. How many spreads is that above nothing?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.95</strong></p>
+<p>3% divided by the spread of 3.2%: 0.95 spreads.</p>
+</details>
+</div>
+<div class="box pq" data-format="countRound" data-answer="17777.777777777777">
+<p class="pq-q"><strong>4.</strong> How many bets does a 3% edge at 5.00 need to be two spreads clear?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>17,778</strong></p>
+<p>2 × 2 × (5.00 − 1) ÷ (3% × 3%) = 17,778.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.48275862068965525">
+<p class="pq-q"><strong>5.</strong> What is the closing market's fair chance of a home win, with closing prices 2.00, 3.50 and 4.00?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>48.28%</strong></p>
+<p>(1 ÷ 2.00) ÷ 103.57% = 48.28%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.062068965517241725">
+<p class="pq-q"><strong>6.</strong> You took 2.20 on the home win. What is the closing-line value per £1?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>6.2%</strong></p>
+<p>2.20 × 48.28% − 1 = 6.2%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;50%&quot;,&quot;More than 50%&quot;,&quot;Less than 50%&quot;]" data-answer="50%">
+<p class="pq-q"><strong>7.</strong> A bet that wins half the time has lost six times in a row. What is the chance it wins next time?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>50%</strong></p>
+<p>Each bet's chance is the same whatever came before: the gambler's fallacy is expecting the record to correct itself.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="record">
+<h2>Tool: Record calculator</h2>
+<p>Type how many bets, their average price and the profit per £1; it gives the spread luck alone produces, how likely the record is with no edge, and how many bets this edge needs to stand out.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 12, on staking a fraction of Kelly, and staking several bets at once.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/betting-tools.js"></script>
+</body>
+</html>

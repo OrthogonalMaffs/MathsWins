@@ -305,5 +305,60 @@ check(Math.abs(B.kelly(0.55, 2) - 0.1) < 1e-12 && B.kelly(0.5, 1.91) < 0, 'Kelly
   check(Math.abs(quick - exact) <= 0.01 * exact + 1e-9, 'the losing-run shortcut is within 1% of the exact chance, ' + t.join(', '));
 });
 
+// 11. Is the edge real? The spread of profit per £1 against the variance worked
+// out from the two outcomes; Φ against known values; closing-line value by hand.
+[[2, 1000], [3.5, 400], [1.5, 2500], [11, 100]].forEach(function (t) {
+  var d = t[0], n = t[1], p = 1 / d, mean = p * (d - 1) - (1 - p), variance = p * Math.pow(d - 1 - mean, 2) + (1 - p) * Math.pow(-1 - mean, 2);
+  check(Math.abs(B.roiSpread(d, n) - Math.sqrt(variance / n)) < 1e-12, 'spread of profit per £1, price ' + d + ', ' + n + ' bets');
+  check(Math.abs(B.roiSpread(d, B.betsNeeded(0.05, d, 2)) * 2 - 0.05) < 1e-12, 'bets needed puts a 5% edge two spreads above nothing, price ' + d);
+});
+[[0, 0.5], [1, 0.8413447460685429], [-1.96, 0.024997895148220435], [2.5, 0.9937903346742238], [-4, 3.167124183311992e-5], [6, 0.9999999990134123]].forEach(function (t) {
+  check(Math.abs(B.normal(t[0]) - t[1]) < 1e-12, 'Φ(' + t[0] + ')');
+});
+check(Math.abs(B.luckChance(0.03, 2, 1000) - (1 - B.normal(0.03 / Math.sqrt(1 / 1000)))) < 1e-15, 'chance of a record by luck');
+(function () {
+  var closing = [2.0, 3.5, 4.0], book = 1 / 2 + 1 / 3.5 + 1 / 4;
+  check(Math.abs(B.closingValue(2.2, closing, 0) - (2.2 * (1 / 2) / book - 1)) < 1e-12, 'closing-line value by hand');
+  check(Math.abs(B.closingValue(2.0 * book, closing, 0)) < 1e-12, 'no closing-line value at the closing fair price');
+})();
+// Simulated records: how often bets with no edge show a profit per £1 above two spreads.
+(function () {
+  var seed = 3, d = 2.5, n = 400, runs = 20000, above = 0, line = 2 * B.roiSpread(d, n);
+  function u() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  for (var r = 0; r < runs; r++) { var profit = 0; for (var i = 0; i < n; i++) profit += u() < 1 / d ? d - 1 : -1; if (profit / n > line) above++; }
+  check(Math.abs(above / runs - (1 - B.normal(2))) < 0.006, 'simulated no-edge records beat two spreads about 2.3% of the time (' + (100 * above / runs).toFixed(2) + '%)');
+})();
+
+// 12. Several bets at once: one bet is Kelly; two identical even-money bets have
+// a closed form; every case beats a grid of nearby stakes, and at the best stakes
+// no stake can move (each is either 0 with a downhill slope, or flat).
+check(Math.abs(B.multiKelly([{ p: 0.55, decimal: 2 }])[0] - 0.1) < 1e-10, 'one bet: the Kelly stake');
+check(B.multiKelly([{ p: 0.5, decimal: 1.91 }])[0] === 0, 'no edge: no stake');
+(function () {
+  var p = 0.55, q = 0.45, f = B.multiKelly([{ p: p, decimal: 2 }, { p: p, decimal: 2 }]), closed = (p * p - q * q) / (2 * (p * p + q * q));
+  check(Math.abs(f[0] - closed) < 1e-10 && Math.abs(f[1] - closed) < 1e-10, 'two even-money bets at 55%: each (p² − q²) ÷ (2(p² + q²))');
+})();
+[[{ p: 0.3, decimal: 4 }, { p: 0.55, decimal: 2 }], [{ p: 0.6, decimal: 1.8 }, { p: 0.12, decimal: 10 }, { p: 0.5, decimal: 2.1 }], [{ p: 0.5, decimal: 1.95 }, { p: 0.55, decimal: 2 }], [{ p: 0.9, decimal: 1.3 }, { p: 0.85, decimal: 1.35 }, { p: 0.95, decimal: 1.2 }, { p: 0.8, decimal: 1.4 }]].forEach(function (bets, c) {
+  var f = B.multiKelly(bets), best = B.multiGrowth(f, bets), worse = 0;
+  for (var j = 0; j < bets.length; j++) [-0.002, 0.002].forEach(function (dx) {
+    var g = f.slice(); g[j] = Math.max(0, g[j] + dx);
+    var wsum = g.reduce(function (t, x) { return t + x; }, 0);
+    if (wsum < 1 && B.multiGrowth(g, bets) > best + 1e-12) worse++;
+  });
+  check(worse === 0, 'several bets, case ' + (c + 1) + ': no nearby stakes grow faster');
+  check(f.reduce(function (t, x) { return t + x; }, 0) < 1, 'several bets, case ' + (c + 1) + ': the stakes together are less than the bankroll');
+});
+
+// 13. Exchanges: settlement written out for a back and a lay, with commission on net winnings.
+[[3, 10, 0.05], [1.5, 40, 0.02], [11, 2.5, 0.05], [2, 100, 0]].forEach(function (t) {
+  var d = t[0], s = t[1], c = t[2];
+  var backWin = s * (d - 1) * (1 - c), layWin = s * (1 - c), layLoss = s * (d - 1);
+  check(Math.abs(s * (B.afterCommission(d, c) - 1) - backWin) < 1e-9, 'back bet profit after commission, ' + t.join(', '));
+  check(Math.abs(B.liability(s, d) - layLoss) < 1e-9, 'lay liability, ' + t.join(', '));
+  // The lay risks the liability to win the backer's stake less commission: as a back bet of the liability.
+  check(Math.abs(layLoss * (B.layAsBack(d, c) - 1) - layWin) < 1e-9, 'a lay is a back bet on "not this" at the equivalent price, ' + t.join(', '));
+  check(Math.abs(B.breakEven(d, c) * B.afterCommission(d, c) - 1) < 1e-12, 'break-even chance, ' + t.join(', '));
+});
+
 if (failures.length) { console.error('Betting engine:\n  ' + failures.slice(0, 30).join('\n  ') + (failures.length > 30 ? '\n  …and ' + (failures.length - 30) + ' more' : '')); process.exit(1); }
-console.log('betting engine: prices read and refused as they should be; conversions, chances and pay-outs match exact arithmetic; simplest fractions match a search of every fraction; books, margins, spread stakes and fair probabilities match exact fractions in 3,000 random markets; expected value matches k wins in 100 bets; accumulators multiply; Poisson goals, the score grid and its markets match independent sums and a 400,000-match simulation; half-time/full-time adds up to both halves and matches a 200,000-match simulation; Asian settlement matches the rules case by case and every line returns £1 at its fair price; Kelly maximises growth; losing runs match every sequence counted one by one');
+console.log('betting engine: prices read and refused as they should be; conversions, chances and pay-outs match exact arithmetic; simplest fractions match a search of every fraction; books, margins, spread stakes and fair probabilities match exact fractions in 3,000 random markets; expected value matches k wins in 100 bets; accumulators multiply; Poisson goals, the score grid and its markets match independent sums and a 400,000-match simulation; half-time/full-time adds up to both halves and matches a 200,000-match simulation; Asian settlement matches the rules case by case and every line returns £1 at its fair price; Kelly maximises growth; losing runs match every sequence counted one by one; record spreads match the two-outcome variance and 20,000 simulated records; Φ matches known values; several-bet Kelly stakes match the closed form and beat every nearby stake; exchange settlement matches commission on net winnings');
