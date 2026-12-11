@@ -379,7 +379,8 @@ var TOOLS = {
   bankroll: { title: 'Bankroll calculator', scripts: ['/assets/poker-engine.js', '/assets/poker-tools.js'] },
   swings: { title: 'Swings calculator', scripts: ['/assets/poker-engine.js', '/assets/poker-tools.js'] },
   tilt: { title: 'Tilt cost calculator', scripts: ['/assets/poker-engine.js', '/assets/poker-tools.js'] },
-  bully: { title: 'All-in call calculator', scripts: ['/assets/poker-engine.js', '/assets/poker-tools.js'] }
+  bully: { title: 'All-in call calculator', scripts: ['/assets/poker-engine.js', '/assets/poker-tools.js'] },
+  odds: { title: 'Odds converter', scripts: ['/assets/betting-engine.js', '/assets/betting-tools.js'] }
 };
 
 // The empty tool, with its heading and a line on what it does. Without

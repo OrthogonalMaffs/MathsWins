@@ -713,7 +713,9 @@ var RELIES_ON = {
   'poker/18': [],
   'poker/19': [],
   'poker/20': [],
-  'poker/21': ['eqDraw', 'eqNut', 'eqAir', 'calledDraw', 'calledAir', 'checkDraw', 'checkAir', 'betDraw', 'betAir', 'drawGain', 'airLoss', 'needDraw', 'needNut', 'needAir', 'foldsHere', 'foldEach', 'potBluffNeeds', 'eqA9', 'eqKJ', 'eq55', 'eqQT', 'foldScared', 'eqScared', 'foldSensible', 'eqSensible', 'need', 'bullyNeeds', 'qFold', 'qBet', 'qNeed']
+  'poker/21': ['eqDraw', 'eqNut', 'eqAir', 'calledDraw', 'calledAir', 'checkDraw', 'checkAir', 'betDraw', 'betAir', 'drawGain', 'airLoss', 'needDraw', 'needNut', 'needAir', 'foldsHere', 'foldEach', 'potBluffNeeds', 'eqA9', 'eqKJ', 'eq55', 'eqQT', 'foldScared', 'eqScared', 'foldSensible', 'eqSensible', 'need', 'bullyNeeds', 'qFold', 'qBet', 'qNeed'],
+  // Module 1 teaches reading prices; no question relies on a fold, call, equity or raise figure.
+  'sports-betting/01': []
 };
 function lessonKey(entry) { return entry.course + '/' + (entry.module < 10 ? '0' : '') + entry.module; }
 // Every input and result a value is built from, itself included.

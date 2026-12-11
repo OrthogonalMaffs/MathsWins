@@ -39,6 +39,7 @@ academy/                            # Courses (see academy-courses.md)
     module-1/                       # A lesson page: built by scripts/build-lessons.js, never edited by hand (see lesson-standard.md)
     module-2/ … module-21/          # Lesson pages, as module-1/
   sports-betting/
+    module-1/                       # Lesson pages, as poker/module-1/; the rest still open inside the course page (see PROJECT.md §Roadmap)
   roulette/
   craps/
   slots/
@@ -126,6 +127,8 @@ assets/
   practice-check.js                 # Marks a practice answer: the one rule, shared with the tests
   lesson-tools.js                   # Course-neutral runner and building blocks for lesson tools
   tool-numbers.js                   # The one rounding rule for every figure a tool shows (nearest, decimals, shownSoThat); tested by scripts/test-tool-numbers.js
+  betting-engine.js                 # Betting prices: reading, fractional and decimal conversion, implied probability, profit and returns; tested by scripts/test-betting-engine.js
+  betting-tools.js                  # The Sports Betting lesson tools (odds), registered with lesson-tools.js
   poker-tools.js                    # The poker lesson tools (combos, shove, deal, bubble, bluff, sizing, reads, bankroll, swings, tilt, bully), registered with lesson-tools.js
   poker-engine.js                   # Poker hands, ranges, equity, short-stack sums, ICM, deals, all-in pressure, bluffs, bet sizes, reads, bankroll, swings and the hand ranking; tested by scripts/test-poker-engine.js
   cards.css                         # How a playing card looks; the four-colour deck
@@ -158,6 +161,7 @@ scripts/
   test-seo.js                       # Every indexable page has a short title, description, canonical, Open Graph tags; JSON-LD parses and course prices match; one h1; no broken links
   audit-seo.js                      # The full SEO report (node scripts/audit-seo.js); test-seo.js uses its readers
   test-poker-engine.js              # /assets/poker-engine.js against independent counts, a separate evaluator, a simulation and the lessons' own figures
+  test-betting-engine.js            # /assets/betting-engine.js against exact whole-number arithmetic and a search of every fraction
   test-tool-numbers.js              # /assets/tool-numbers.js: halves away from zero, huge figures in digits, enough places for the working
   test-publish-scope.js             # _config.yml excludes every internal file and nothing the site loads or the sitemap lists
 ```

@@ -1,0 +1,90 @@
+/* MathsWins betting engine: the one place betting prices are read, converted
+ * and turned into chances and pay-outs.
+ *
+ * Used by the Sports Betting tools (/assets/betting-tools.js) in the browser,
+ * and by scripts/test-betting-engine.js in Node, which checks it with exact
+ * whole-number arithmetic and by trying every fraction. No DOM, no storage, no
+ * network. It grows with the course: each module's contract adds what that
+ * module's tool needs, with its tests. Every figure a tool shows is rounded by
+ * the one rule in /assets/tool-numbers.js, which the tools read.
+ *
+ * A price is held as { kind, num, den, decimal }: kind 'fractional' (num/den as
+ * typed, e.g. 11/4) or 'decimal' (num and den absent).
+ */
+(function (root) {
+  'use strict';
+
+  // The largest figures a price may be typed with. A decimal price of 1,001
+  // (1000/1) is the longest price UK bookmakers show; nothing longer is read.
+  var MAX_TERM = 1000, MAX_DECIMAL = 1001;
+
+  // A price typed as fractional ("11/4", "11 / 4", "evens", "evs") or decimal
+  // ("3.75", "3", at most two decimal places, above 1). Returns a price, or
+  // { error } saying what is wrong. A bare whole number is a decimal price.
+  function price(text) {
+    var t = String(text).trim().toLowerCase();
+    if (t === 'evens' || t === 'evs' || t === 'even' || t === 'evns') return fractional(1, 1);
+    var f = /^(\d{1,4})\s*\/\s*(\d{1,4})$/.exec(t);
+    if (f) {
+      var num = Number(f[1]), den = Number(f[2]);
+      if (!(num >= 1 && num <= MAX_TERM && den >= 1 && den <= MAX_TERM)) {
+        return { error: 'Each side of a fractional price must be a whole number from 1 to ' + MAX_TERM + ', such as 11/4.' };
+      }
+      return fractional(num, den);
+    }
+    if (/^\d{1,4}(\.\d{1,2})?$/.test(t)) {
+      var d = Number(t);
+      if (!(d > 1)) return { error: 'A decimal price is always above 1: it includes your stake coming back. Try 3.75, or a fraction such as 11/4.' };
+      if (d > MAX_DECIMAL) return { error: 'A decimal price can be at most ' + MAX_DECIMAL + '.' };
+      return { kind: 'decimal', decimal: d };
+    }
+    return { error: 'Type a fractional price such as 11/4 or evens, or a decimal price such as 3.75 (at most two decimal places).' };
+  }
+  function fractional(num, den) { return { kind: 'fractional', num: num, den: den, decimal: num / den + 1 }; }
+
+  // Fractional a/b as decimal odds: a / b + 1 (the 1 is the stake coming back).
+  function toDecimal(num, den) { return num / den + 1; }
+
+  // The fractional twin of a decimal price. If the price is exactly a fraction
+  // with a bottom number of 20 or less, that fraction in lowest terms (3.75 is
+  // 11/4; 1.45 is 9/20). Otherwise the simplest fraction that shows as this
+  // price when rounded to two places: the smallest bottom number that works,
+  // and of those the closest. Bookmakers keep fractional prices to familiar
+  // fractions and show decimal prices to two places, so a decimal price often
+  // has no exact familiar twin: 1.91 comes from 10/11 (1.909...). `exact` says
+  // whether the fraction is the decimal price exactly. Every price with at most
+  // two decimal places has one, with a bottom number of 100 at most.
+  function simplestFraction(decimal) {
+    var target = Math.round(decimal * 100);
+    // Exact, with a bottom number of 20 or less: the first such is in lowest terms.
+    for (var d = 1; d <= 20; d++) {
+      if ((target * d) % 100 === 0 && target * d / 100 > d) return { num: target * d / 100 - d, den: d, decimal: target / 100, exact: true };
+    }
+    for (var den = 1; den <= 100; den++) {
+      var best = null;
+      var centre = Math.round((decimal - 1) * den);
+      for (var num = Math.max(1, centre - 1); num <= centre + 1; num++) {
+        // Rounds as a person does, halves up, from whole hundredths, so no binary error.
+        if (Math.floor(((num + den) * 100 * 2 + den) / (2 * den)) !== target) continue;
+        var err = Math.abs(num / den + 1 - decimal);
+        if (!best || err < best.err) best = { num: num, den: den, err: err };
+      }
+      if (best) return { num: best.num, den: best.den, decimal: best.num / best.den + 1, exact: (best.num + best.den) * 100 === target * best.den };
+    }
+    return null;
+  }
+
+  // The chance a price assumes: the win rate at which it breaks even.
+  function implied(decimal) { return 1 / decimal; }
+  // What a winning bet pays: profit, and returns (the stake included).
+  function profit(stake, decimal) { return stake * (decimal - 1); }
+  function returns(stake, decimal) { return stake * decimal; }
+
+  var api = {
+    MAX_TERM: MAX_TERM, MAX_DECIMAL: MAX_DECIMAL,
+    price: price, toDecimal: toDecimal, simplestFraction: simplestFraction,
+    implied: implied, profit: profit, returns: returns
+  };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.mwBetting = api;
+})(this);
