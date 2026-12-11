@@ -77,8 +77,6 @@ if (TOOLS.indexOf('value') !== -1) {
   ['£1,000,000 × 6 ÷ 45,057,474 = £0.1332', '£10 × 468,520 ÷ 45,057,474 = £0.1040', '= £0.3645', '£0.3645 × 2 = £0.7290', 'Jackpot fund: 8.88% × £2.00 = £0.1776', 'Value: £0.7290 + £0.1776 = £0.9066', 'Loss: £2.00 − £0.9066 = £1.0934'].forEach(function (want) {
     if (lv.indexOf(want) === -1) failures.push('value (UK Lotto): missing "' + want + '"');
   });
-  var old = use('value', ['1000000', '1750', '140', '30', '2', '9.79', '2'], ['1']).lines.join('\n');
-  if (old.indexOf('Value: £0.7164 + £0.1958 = £0.9122') === -1) failures.push('value (Lotto before June 2026): should be worth £0.9122');
   [[['-1', '1000', '50', '10', '1', '8.88', '2'], ['2']], [['1000000', '1000', '50', '10', '1', '100', '2'], ['2']], [['1000000', '1000', '50', '10', '1', '8.888', '2'], ['2']], [['1000000', '1000', '50', '10', '1', '8.88', '0'], ['2']], [['1000000', '1000', '50', '10', 'one', '8.88', '2'], ['2']]].forEach(function (c) {
     runs++;
     if (!use('value', c[0], c[1]).error) failures.push('value ' + JSON.stringify(c) + ': accepted an input it should refuse');

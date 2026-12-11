@@ -199,21 +199,24 @@ Edge: £1.0934 ÷ £2 = 54.7%</div>
 <p class="pln">A £2 line is worth £0.9066 in the long run. On average every line loses £1.0934, 54.7% of what it costs: about 45p comes back for every £1.</p></div>
 <p>For comparison, European roulette has one zero among 37 pockets, and every bet on it loses 1 ÷ 37 = 2.7% of its stake on average.</p>
 <div class="box trap"><span class="tag">Trap question</span>
-<p>Two rounds for the same £2: surely a line is worth more than it was?</p>
+<p>Before 7 June 2026, a line that matched two won a free Lucky Dip: a line in the next draw, which costs £2. So that prize was worth £2?</p>
 <details><summary>Show the answer</summary>
-<p><strong>No: slightly less.</strong> Before 7 June 2026 a line played one round, with bigger prizes (£1,750, £140 and £30 for Match 5, 4 and 3, and a free Lucky Dip worth £2 for Match 2), and 9.79% of sales went to the jackpot. Worked out as in section 2, the old fixed prizes come to £0.7164 a line.</p>
-<div class="mb">Old fixed prizes, one round:
-  £0.7164
-Old fund: 9.79% × £2 = £0.1958
-Old value: £0.7164 + £0.1958
-= £0.9122
-New value: £0.9066</div>
-<p class="pln">The old line was worth £0.9122; the new one is worth £0.9066, £0.0056 less. The second round was paid for by smaller prizes and a smaller jackpot share: twice the chances, very slightly less value.</p>
+<p><strong>No: about £0.79.</strong> A free line is worth what a line is worth on average, not what it costs. The old game played one round, with cash prizes of £1,750, £140 and £30 for Match 5, 4 and 3, and 9.79% of sales to the jackpot. Worked out as in section 2, the cash prizes come to £0.5215 a line.</p>
+<p>Call a line's value V. Assume a free line carries the same jackpot share as a bought one. Then a line is worth its cash and jackpot share, plus V in the 9.75% of draws where it matches two, so V = cash + share + 9.75% × V.</p>
+<div class="mb">Old fund: 9.79% × £2
+= £0.1958
+Cash and fund: £0.5215 + £0.1958
+= £0.7173
+No free line: 100% − 9.75%
+= 90.25%
+V = cash and fund ÷ no free line
+= about £0.79</div>
+<p class="pln">The old line was worth about £0.79; the new one is worth £0.9066, about £0.11 more. Value the free line at its £2 price instead and the old line seems worth slightly more than the new one: that is the trap, the same one as valuing a free bet at its stake.</p>
 </details></div>
 <div class="box recap"><span class="tag">Recap</span>
 <ol><li>Jackpot fund: 8.88% × £2 = £0.1776 per line.</li>
 <li>A line is worth £0.9066; it loses £1.0934 on average, an edge of 54.7%.</li>
-<li>The old one-round line was worth £0.9122.</li></ol></div>
+<li>The old one-round line was worth £0.79: its free Lucky Dip was worth a line's value, not a line's price.</li></ol></div>
 
 <h2><span class="num">4</span>Putting it together</h2>
 <div class="box example"><span class="tag">Worked example: the opening problem</span>
@@ -221,7 +224,7 @@ New value: £0.9066</div>
 = £0.7290
 Value: £0.7290 + £0.1776 = £0.9066
 Paid back: £0.9066 ÷ £2 = 45.3%</div>
-<p class="pln">A £2 line is worth £0.9066: about 45p of every pound comes back as prizes. Two rounds didn't make it worth more; it is worth £0.0056 less than the old one-round line.</p></div>
+<p class="pln">A £2 line is worth £0.9066: about 45p of every pound comes back as prizes. It is worth about 11p more than the old one-round line, whose free Lucky Dip prize was worth a line's value, not its price.</p></div>
 <p>Where does the rest go? The Gambling Commission publishes how each pound of National Lottery sales is shared out, across every game:</p>
 <div class="tw"><table><thead><tr><th>Where each £1 went, April 2024 to March 2025</th><th class="n">Pence</th></tr></thead>
 <tbody><tr><td>Prizes</td><td class="n">55p</td></tr><tr><td>Good causes (the rest)</td><td class="n">23p</td></tr><tr><td>Lottery duty, paid to the government</td><td class="n">12p</td></tr><tr><td>Costs and the operator's profit</td><td class="n">7p</td></tr><tr><td>Retailers' commission</td><td class="n">3p</td></tr></tbody></table></div>
@@ -244,7 +247,7 @@ Paid back: £0.9066 ÷ £2 = 45.3%</div>
 <div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
 <ul>
 <li><span class="wrong">Wrong:</span> valuing the jackpot at its advertised size times its chance, every draw. <span class="right">Right:</span> in the long run the jackpot pays out exactly its share of sales: 8.88% × £2 = £0.1776 a line.</li>
-<li><span class="wrong">Wrong:</span> two rounds for the same price makes a line worth more. <span class="right">Right:</span> the prizes were cut to pay for it: £0.9066 now against £0.9122 before.</li>
+<li><span class="wrong">Wrong:</span> valuing a free line at its £2 price. <span class="right">Right:</span> it is worth what a line is worth on average: the old line comes to £0.79, so the new £0.9066 is £0.11 more.</li>
 <li><span class="wrong">Wrong:</span> expected value is what you'll get back. <span class="right">Right:</span> it is the average over many lines; most lines get nothing.</li>
 <li><span class="wrong">Wrong:</span> the 55p in every pound paid as prizes is what Lotto pays. <span class="right">Right:</span> that is all the games together; Lotto pays about 45p.</li>
 </ul></div>
@@ -261,11 +264,11 @@ Edge: (price − value) ÷ price
 <div class="box recap"><span class="tag">Recap</span>
 <ol><li>A £2 Lotto line is worth £0.9066: £0.7290 of fixed prizes and £0.1776 of jackpot fund.</li>
 <li>It loses £1.0934 on average, an edge of 54.7%; European roulette's is 2.7%.</li>
-<li>The two-round game is worth £0.0056 less per line than the one-round game it replaced.</li></ol></div>
+<li>The two-round line is worth £0.11 more than the one-round line it replaced, once the old free Lucky Dip is valued at what a line is worth.</li></ol></div>
 
 <div class="practice">
 <h2>Practice</h2>
-<p class="tally">0 of 7 correct</p>
+<p class="tally">0 of 8 correct</p>
 <div class="box pq" data-format="gbpAbs" data-answer="0.5">
 <p class="pq-q"><strong>1.</strong> A raffle sells 100 tickets at £1 for one £50 prize. What is a ticket worth on average?</p>
 <details><summary>Show the answer</summary>
@@ -308,11 +311,18 @@ Edge: (price − value) ÷ price
 <p>£1.0934 ÷ £2 = 54.7%.</p>
 </details>
 </div>
-<div class="box pq" data-options="[&quot;Yes, two rounds are worth double&quot;,&quot;No, it is worth slightly less&quot;,&quot;They are worth exactly the same&quot;]" data-answer="No, it is worth slightly less">
-<p class="pq-q"><strong>7.</strong> Is a two-round line worth more than the old one-round line was?</p>
+<div class="box pq" data-options="[&quot;£2, the price of a line&quot;,&quot;What a line is worth on average, well under £2&quot;,&quot;Nothing&quot;]" data-answer="What a line is worth on average, well under £2">
+<p class="pq-q"><strong>7.</strong> Before June 2026, Match 2 won a free Lucky Dip line. What was that prize worth?</p>
 <details><summary>Show the answer</summary>
-<p class="pq-answer"><strong>No, it is worth slightly less</strong></p>
-<p>Old: £0.7164 + £0.1958 = £0.9122. New: £0.7290 + £0.1776 = £0.9066. Smaller prizes and a smaller jackpot share paid for the second round.</p>
+<p class="pq-answer"><strong>What a line is worth on average, well under £2</strong></p>
+<p>A free line pays out like any line: £0.79 on average, not its £2 price.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Yes, a little more&quot;,&quot;No, a little less&quot;,&quot;Exactly the same&quot;]" data-answer="Yes, a little more">
+<p class="pq-q"><strong>8.</strong> Is a two-round line worth more than the old one-round line was?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Yes, a little more</strong></p>
+<p>Old: its cash and fund (£0.7173) divided by the share of draws with no free line (90.25%), about £0.79. New: £0.7290 + £0.1776 = £0.9066, about £0.11 more.</p>
 </details>
 </div>
 </div>

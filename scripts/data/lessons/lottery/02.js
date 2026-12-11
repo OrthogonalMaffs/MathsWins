@@ -7,7 +7,7 @@
  * Sources, cited in the page: The National Lottery, Lotto Online Game
  * Procedures, Edition 22 (effective 7 June 2026: prizes, 8.88% of sales to the
  * jackpot) and Edition 20 (effective 1 February 2024: the one-round game, 9.79%
- * to the jackpot); Gambling Commission, pence-per-pound breakdown of National
+ * to the jackpot, Match 2 a free Lucky Dip); Gambling Commission, pence-per-pound breakdown of National
  * Lottery sales, 1 April 2024 to 31 March 2025. The line counts are Module 1's.
  */
 'use strict';
@@ -19,8 +19,8 @@ var inputs = {
   lines: 45057474, w5b: 6, w5: 312, w4: 20670, w3: 468520, w2: 4392375,
   // Prizes from 7 June 2026, the same in each round
   p5b: 1000000, p5: 1000, p4: 50, p3: 10, p2: 1,
-  // Before 7 June 2026: one round, Match 2 a free Lucky Dip worth a £2 line
-  o5: 1750, o4: 140, o3: 30, o2: 2,
+  // Before 7 June 2026: one round, and Match 2 won a free Lucky Dip (a line, valued below)
+  o5: 1750, o4: 140, o3: 30,
   price: 2, two: 2, whole: 1,
   // Share of sales to the jackpot: Edition 22, and Edition 20 before it
   share: 0.0888, oldShare: 0.0979,
@@ -53,11 +53,17 @@ var results = {
   ov5:  { is: 'o5 * w5 / lines', as: 'gbp4' },
   ov4:  { is: 'o4 * w4 / lines', as: 'gbp4' },
   ov3:  { is: 'o3 * w3 / lines', as: 'gbp4' },
-  ov2:  { is: 'o2 * w2 / lines', as: 'gbp4' },
-  oldFixed: { is: 'v5b + ov5 + ov4 + ov3 + ov2', as: 'gbp4' },
+  // The old line, V: its cash prizes and jackpot share, plus a free line (worth V) whenever it matched two.
+  // V = cash + share + q × V, so V = (cash + share) ÷ (1 − q). A free line is taken to carry the
+  // same jackpot share as a bought one.
+  oldFixed: { is: 'v5b + ov5 + ov4 + ov3', as: 'gbp4' },
   oldFund:  { is: 'oldShare * price', as: 'gbp4' },
-  oldValue: { is: 'oldFixed + oldFund', as: 'gbp4' },
-  oldGap:   { is: 'oldValue - value', as: 'gbp4', sign: 'positive' },
+  oldCash:  { is: 'oldFixed + oldFund', as: 'gbp4' },
+  q2:       { is: 'w2 / lines', as: 'pct2' },
+  oldMiss:  { is: 'whole - q2', as: 'pct2' },
+  oldValue: { is: 'oldCash / oldMiss', as: 'gbpAbs', sign: 'positive' },
+  newGap:   { is: 'value - oldValue', as: 'gbpAbs', sign: 'positive' },
+  newGapP:  { is: 'newGap * hundred', as: 'countRound' },
   // Roulette
   rouletteEdge: { is: 'whole / pockets', as: 'pct1' },
   // Where a pound goes
@@ -182,24 +188,27 @@ module.exports = {
         ] },
         'For comparison, European roulette has one zero among {{pockets}} pockets, and every bet on it loses {{whole}} ÷ {{pockets}} = {{rouletteEdge}} of its stake on average.',
         { box: 'trap', tag: 'Trap question', body: [
-          'Two rounds for the same {{price|gbp}}: surely a line is worth more than it was?',
+          'Before 7 June 2026, a line that matched two won a free Lucky Dip: a line in the next draw, which costs {{price|gbp}}. So that prize was worth {{price|gbp}}?',
           { details: { summary: 'Show the answer', body: [
-            '<strong>No: slightly less.</strong> Before 7 June 2026 a line played one round, with bigger prizes ({{o5|gbp}}, {{o4|gbp}} and {{o3|gbp}} for Match 5, 4 and 3, and a free Lucky Dip worth {{o2|gbp}} for Match 2), and {{oldShare|pct2}} of sales went to the jackpot. Worked out as in section 2, the old fixed prizes come to {{oldFixed}} a line.',
+            '<strong>No: about {{oldValue}}.</strong> A free line is worth what a line is worth on average, not what it costs. The old game played one round, with cash prizes of {{o5|gbp}}, {{o4|gbp}} and {{o3|gbp}} for Match 5, 4 and 3, and {{oldShare|pct2}} of sales to the jackpot. Worked out as in section 2, the cash prizes come to {{oldFixed}} a line.',
+            'Call a line\'s value V. Assume a free line carries the same jackpot share as a bought one. Then a line is worth its cash and jackpot share, plus V in the {{q2}} of draws where it matches two, so V = cash + share + {{q2}} × V.',
             { mb: [
-              'Old fixed prizes, one round:',
-              '  {{oldFixed}}',
-              'Old fund: {{oldShare|pct2}} × {{price|gbp}} = {{oldFund}}',
-              'Old value: {{oldFixed}} + {{oldFund}}',
-              '= {{oldValue}}',
-              'New value: {{value}}'
+              'Old fund: {{oldShare|pct2}} × {{price|gbp}}',
+              '= {{oldFund}}',
+              'Cash and fund: {{oldFixed}} + {{oldFund}}',
+              '= {{oldCash}}',
+              'No free line: {{whole|pct0}} − {{q2}}',
+              '= {{oldMiss}}',
+              'V = cash and fund ÷ no free line',
+              '= about {{oldValue}}'
             ] },
-            { pln: 'The old line was worth {{oldValue}}; the new one is worth {{value}}, {{oldGap}} less. The second round was paid for by smaller prizes and a smaller jackpot share: twice the chances, very slightly less value.' }
+            { pln: 'The old line was worth about {{oldValue}}; the new one is worth {{value}}, about {{newGap}} more. Value the free line at its {{price|gbp}} price instead and the old line seems worth slightly more than the new one: that is the trap, the same one as valuing a free bet at its stake.' }
           ] } }
         ] },
         { recap: [
           'Jackpot fund: {{share|pct2}} × {{price|gbp}} = {{fund}} per line.',
           'A line is worth {{value}}; it loses {{loss}} on average, an edge of {{edge}}.',
-          'The old one-round line was worth {{oldValue}}.'
+          'The old one-round line was worth {{oldValue}}: its free Lucky Dip was worth a line\'s value, not a line\'s price.'
         ] }
       ]
     },
@@ -213,7 +222,7 @@ module.exports = {
             'Value: {{perLine}} + {{fund}} = {{value}}',
             'Paid back: {{value}} ÷ {{price|gbp}} = {{back}}'
           ] },
-          { pln: 'A {{price|gbp}} line is worth {{value}}: about {{backPence}}p of every pound comes back as prizes. Two rounds didn\'t make it worth more; it is worth {{oldGap}} less than the old one-round line.' }
+          { pln: 'A {{price|gbp}} line is worth {{value}}: about {{backPence}}p of every pound comes back as prizes. It is worth about {{newGapP}}p more than the old one-round line, whose free Lucky Dip prize was worth a line\'s value, not its price.' }
         ] },
         'Where does the rest go? The Gambling Commission publishes how each pound of National Lottery sales is shared out, across every game:',
         { table: {
@@ -259,7 +268,7 @@ module.exports = {
           tag: 'Common mistakes: four to avoid',
           items: [
             { wrong: 'valuing the jackpot at its advertised size times its chance, every draw.', right: 'in the long run the jackpot pays out exactly its share of sales: {{share|pct2}} × {{price|gbp}} = {{fund}} a line.' },
-            { wrong: 'two rounds for the same price makes a line worth more.', right: 'the prizes were cut to pay for it: {{value}} now against {{oldValue}} before.' },
+            { wrong: 'valuing a free line at its {{price|gbp}} price.', right: 'it is worth what a line is worth on average: the old line comes to {{oldValue}}, so the new {{value}} is {{newGap}} more.' },
             { wrong: 'expected value is what you\'ll get back.', right: 'it is the average over many lines; most lines get nothing.' },
             { wrong: 'the {{gcPrizes}}p in every pound paid as prizes is what Lotto pays.', right: 'that is all the games together; Lotto pays about {{backPence}}p.' }
           ]
@@ -280,7 +289,7 @@ module.exports = {
         { recap: [
           'A {{price|gbp}} Lotto line is worth {{value}}: {{perLine}} of fixed prizes and {{fund}} of jackpot fund.',
           'It loses {{loss}} on average, an edge of {{edge}}; European roulette\'s is {{rouletteEdge}}.',
-          'The two-round game is worth {{oldGap}} less per line than the one-round game it replaced.'
+          'The two-round line is worth {{newGap}} more than the one-round line it replaced, once the old free Lucky Dip is valued at what a line is worth.'
         ] }
       ]
     }
@@ -295,6 +304,7 @@ module.exports = {
     { q: 'How much of a {{price|gbp}} line goes to the jackpot fund, at {{share|pct2}} of sales?', answer: 'fund', explain: '{{share|pct2}} × {{price|gbp}} = {{fund}}.' },
     { q: 'A line is worth {{value}}. How much does it lose on average?', answer: 'loss', explain: '{{price|gbp}} − {{value}} = {{loss}}.' },
     { q: 'What is Lotto\'s edge: the share of each pound it keeps on average?', answer: 'edge', explain: '{{loss}} ÷ {{price|gbp}} = {{edge}}.' },
-    { q: 'Is a two-round line worth more than the old one-round line was?', options: ['Yes, two rounds are worth double', 'No, it is worth slightly less', 'They are worth exactly the same'], answer: 'No, it is worth slightly less', explain: 'Old: {{oldFixed}} + {{oldFund}} = {{oldValue}}. New: {{perLine}} + {{fund}} = {{value}}. Smaller prizes and a smaller jackpot share paid for the second round.' }
+    { q: 'Before June 2026, Match 2 won a free Lucky Dip line. What was that prize worth?', options: ['£2, the price of a line', 'What a line is worth on average, well under £2', 'Nothing'], answer: 'What a line is worth on average, well under £2', explain: 'A free line pays out like any line: {{oldValue}} on average, not its {{price|gbp}} price.' },
+    { q: 'Is a two-round line worth more than the old one-round line was?', options: ['Yes, a little more', 'No, a little less', 'Exactly the same'], answer: 'Yes, a little more', explain: 'Old: its cash and fund ({{oldCash}}) divided by the share of draws with no free line ({{oldMiss}}), about {{oldValue}}. New: {{perLine}} + {{fund}} = {{value}}, about {{newGap}} more.' }
   ]
 };
