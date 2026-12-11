@@ -1,7 +1,7 @@
 <!--
-  SPORTS BETTING MATHS — COMPLETE PRODUCT
-  
-  CC: This is complete — ship as-is or split if needed.
+  SPORTS BETTING MATHS: the course page. It lists the modules and sells the tiers.
+  Every module is a lesson page, academy/sports-betting/module-N/, built by
+  scripts/build-lessons.js; no module content or module code lives here.
 -->
 <!DOCTYPE html>
 <html lang="en-GB">
@@ -9,16 +9,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sports Betting Maths — 16 modules | MathsWins</title>
-<meta name="description" content="16 modules: implied probability, Asian handicaps, Poisson modelling, exchange maths, in-play mathematics. 165+ scenarios. Module 1 free.">
+<meta name="description" content="16 modules: odds and the bookmaker&#39;s margin, value, Poisson goal models, Asian handicaps, staking, exchanges, free bets and in-play. Module 1 free.">
 <meta property="og:title" content="Sports Betting Maths — 16 modules">
-<meta property="og:description" content="16 modules: implied probability, Asian handicaps, Poisson modelling, exchange maths, in-play mathematics. 165+ scenarios. Module 1 free.">
+<meta property="og:description" content="16 modules: odds and the bookmaker&#39;s margin, value, Poisson goal models, Asian handicaps, staking, exchanges, free bets and in-play. Module 1 free.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mathswins.co.uk/academy/sports-betting/">
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mathswins.co.uk/academy/sports-betting/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"Sports Betting Maths","description":"16 modules teaching sports betting mathematics: odds, probability, overround, value betting, Poisson modelling, Asian handicaps, exchange maths, and more","provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"},"educationalLevel":"Adult Education","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"Self-paced"}}
+{"@context":"https://schema.org","@type":"Course","name":"Sports Betting Maths","description":"16 modules teaching sports betting mathematics: odds and implied probability, the bookmaker's margin, value, accumulators, Poisson goal models, Asian handicaps, Kelly staking, exchanges, free bets, hedging and in-play prices","provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"},"educationalLevel":"Adult Education","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"Self-paced"}}
 </script>
 <!-- gen:fonts -->
 <link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +28,6 @@
 <link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/maths-box.css">
-<link rel="stylesheet" href="/assets/content.css">
 <!-- gen:analytics -->
 <script>
 /* Analytics: nothing is requested from Google until the visitor accepts.
@@ -86,66 +85,20 @@ function mwTrack(eventName,params){
 if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
-<style>
-.tb-b{background:var(--blue-dim);color:var(--accent)}
-.tb-a{background:var(--gold-dim);color:var(--gold)}
-.tb-m{background:var(--red-dim);color:var(--red-bright)}
-.nb{display:inline-block;margin-top:.3rem;padding:.3rem .9rem;border:none;background:var(--accent);color:#fff;font-family:var(--fs-body);font-size:0.875rem;font-weight:600;cursor:pointer}
-.tut{background:var(--surface);border:1px solid var(--border);padding:1.1rem;margin-bottom:.5rem;line-height:1.75;font-size:0.952rem}
-.tut h3{color:var(--accent);font-size:0.986rem;margin-bottom:.3rem}
-.tut p{margin-bottom:.4rem}
-.tut .pt{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--accent);background:var(--accent-dim)}
-.tut .dg{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--red-bright);background:var(--red-dim);color:var(--red-bright)}
-.tut .mb{font-family:var(--fs-mono);background:var(--bg);padding:.5rem;margin:.4rem 0;font-size:0.875rem;line-height:1.8}
-.tut .mb .pos{color:var(--green-bright)}
-.tut .mb .neg{color:var(--red-bright)}
-.tut .pln{font-family:var(--fs-body);font-size:0.986rem;color:var(--cyan);margin:.3rem 0}
-.disc{background:var(--surface);border:1px solid var(--border2);padding:1rem;margin:1rem 0}
-.disc p{font-family:var(--fs-body);font-size:0.952rem;color:var(--muted);line-height:1.6;margin-bottom:.3rem}
-.disc p strong{color:var(--accent);font-style:normal}
-.calc{background:var(--surface);border:1px solid var(--border);padding:1rem;margin:.5rem 0}
-.calc h3{color:var(--accent);font-size:0.918rem;margin-bottom:.4rem}
-.calc-row{display:flex;gap:.4rem;align-items:center;margin:.3rem 0;flex-wrap:wrap}
-.calc-row label{font-size:0.875rem;color:var(--muted);min-width:100px}
-.calc-row input,.calc-row select{background:var(--bg);border:1px solid var(--border2);padding:.3rem .5rem;color:var(--gold);font-family:var(--fs-mono);font-size:0.896rem;width:100px}
-.calc-result{margin-top:.4rem;padding:.5rem;background:var(--bg);font-family:var(--fs-mono);font-size:0.875rem;line-height:1.8}
-.sp-hud{display:flex;gap:1rem;align-items:center;background:var(--surface);border:1px solid var(--border);padding:.5rem .8rem;margin-bottom:.5rem;font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted)}
-.sp-hud .sp-stat{text-align:center}
-.sp-hud .sp-val{font-size:1rem;font-weight:500;color:var(--accent)}
-.sp-pbar{height:3px;background:var(--border);margin:.3rem 0;overflow:hidden}
-.sp-pfill{height:100%;background:var(--accent);transition:width .3s}
-.sp-q{background:var(--surface);border:1px solid var(--border);padding:1.1rem;margin-bottom:.5rem}
-.sp-q .sp-qt{font-size:0.986rem;line-height:1.6;margin-bottom:.8rem}
-.sp-q input[type=text]{padding:.5rem 1rem;background:var(--surface2);color:var(--text);border:1px solid var(--border);font-family:var(--fs-mono);font-size:0.952rem;width:70%;text-align:center}
-.sp-analysis{background:var(--surface);border:1px solid var(--border);padding:1rem;margin-bottom:.5rem;display:none}
-.sp-analysis.show{display:block}
-.sp-analysis .sp-correct{color:var(--green-bright);font-weight:600}
-.sp-analysis .sp-wrong{color:var(--red-bright);font-weight:600}
-.sp-analysis .sp-detail{font-size:0.896rem;color:var(--muted);margin-top:.4rem;line-height:1.6}
-.sp-result{background:var(--surface);border:1px solid var(--border);padding:1.5rem;text-align:center}
-.sp-result .sp-grade{font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;font-size:1.44rem;color:var(--accent)}
-.sp-result .sp-pct{font-family:var(--fs-mono);font-size:1.2rem;color:var(--text-bright)}
-.tut .gd{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--green-bright);background:var(--green-dim);color:var(--green-bright)}
-.tut h2{color:var(--accent);font-size:1rem;margin-bottom:.5rem}
-.tut ul{margin:.4rem 0 .4rem 1.2rem;color:var(--text)}
-.tut ul li{margin-bottom:.2rem}
-</style>
 </head>
-<body class="fs fs-page fs-course">
+<body class="fs">
 <a class="fs-skip" href="#main">Skip to content</a>
-<script src="/assets/pricing.js"></script>
-<script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
+
 <div class="fs-head t-orange" data-sign="×">
 <p class="fs-crumbs"><a href="/academy/">Academy</a><span aria-hidden="true">/</span><span>Sports Betting Maths</span></p>
 <h1>Sports Betting Maths</h1>
-<p>Understand the odds before you place the bet.</p>
+<p>16 modules on the maths behind betting prices, from reading the odds to pricing a match in play.</p>
+<p>Module 1 is free. Each module ends with questions that are marked as you go.</p>
 <p class="fs-start"><a class="fs-btn" href="/academy/sports-betting/module-1/">Start module 1 for free</a></p>
 </div>
-<div class="outer">
 
-<div id="landing" class="screen active">
 <section class="fs-buy" aria-labelledby="buy-h">
 <h2 id="buy-h">Choose your access</h2>
 <div id="mw-buy-section">
@@ -182,581 +135,24 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="fs-lessons t-orange">
 <a class="mc locked" data-module="12" href="/academy/sports-betting/module-12/"><span class="mc-n" aria-hidden="true">12</span><span class="mn">Partial Kelly</span><span class="md">Fractional Kelly, staking several bets at once, correlated bets, and why small edges add little.</span><span class="mq">Module 12<span class="mq-open">: open</span><span class="mq-locked">: needs Master</span></span></a>
 <a class="mc locked" data-module="13" href="/academy/sports-betting/module-13/"><span class="mc-n" aria-hidden="true">13</span><span class="mn">Exchanges</span><span class="md">Backing and laying, liability, commission on net winnings, and comparing exchange prices.</span><span class="mq">Module 13<span class="mq-open">: open</span><span class="mq-locked">: needs Master</span></span></a>
-<div class="mc locked" data-module="14" onclick="loadMod(13)"><span class="mc-n" aria-hidden="true">14</span><span class="mn">Free bet mathematics</span><span class="md">SNR vs SR, qualifying bets, lay-off extraction. Maximise every offer.</span><span class="mq">Tutorial + 15</span></div>
-<div class="mc locked" data-module="15" onclick="loadMod(14)"><span class="mc-n" aria-hidden="true">15</span><span class="mn">Exchange mathematics</span><span class="md">Back, lay, trade. Commission models. Why exchanges beat bookmakers.</span><span class="mq">Tutorial + 15</span></div>
-<div class="mc locked" data-module="16" onclick="loadMod(15)"><span class="mc-n" aria-hidden="true">16</span><span class="mn">In-play maths & live traps</span><span class="md">Time-adjusted Poisson. Cash-out margins. The speed disadvantage quantified.</span><span class="mq">Tutorial + 15</span></div>
+<a class="mc locked" data-module="14" href="/academy/sports-betting/module-14/"><span class="mc-n" aria-hidden="true">14</span><span class="mn">Free bets</span><span class="md">What a free bet is worth, why its price matters, and laying it off on an exchange.</span><span class="mq">Module 14<span class="mq-open">: open</span><span class="mq-locked">: needs Master</span></span></a>
+<a class="mc locked" data-module="15" href="/academy/sports-betting/module-15/"><span class="mc-n" aria-hidden="true">15</span><span class="mn">Hedging</span><span class="md">Locking in a result partway, what hedging costs, and what a cash-out offer is worth.</span><span class="mq">Module 15<span class="mq-open">: open</span><span class="mq-locked">: needs Master</span></span></a>
+<a class="mc locked" data-module="16" href="/academy/sports-betting/module-16/"><span class="mc-n" aria-hidden="true">16</span><span class="mn">In-play</span><span class="md">Chances from the score and the minute, and why a late goal matters more.</span><span class="mq">Module 16<span class="mq-open">: open</span><span class="mq-locked">: needs Master</span></span></a>
 </div>
+
 <div class="fs-text">
-
-
-
-
-
-<div class="disc">
-<p>This isn't a tipping service. We don't pick winners. We teach you the <strong>mathematics that bookmakers use to guarantee their profit</strong> — so you understand exactly what you're paying every time you place a bet.</p>
-<p>If you bet on sport, you owe it to yourself to understand the numbers. <strong>Every successful bettor in history understood this material.</strong> Every unsuccessful one didn't.</p>
+<h2>What this course is, and isn't</h2>
+<p>This course teaches the arithmetic of betting prices: what a price says about a chance, what the bookmaker's margin costs, how to value a bet against your own estimate, and how much of any record is luck. It doesn't pick bets or predict results.</p>
+<p>Every bookmaker's price carries a margin, so on the market's own chances the average bet loses a little. The modules show how much, and what it takes for a bet to be worth more than it costs.</p>
 </div>
 
-<div style="margin:1rem 0">
-</div>
-
-</div>
 <h2 class="fs-band">More in the Academy</h2>
 <div class="fs-tiles">
 <a class="fs-tile" href="/academy/poker/"><span class="fs-tile-title">Poker School</span><span class="fs-tile-desc">Pot odds are implied probability by another name. Same maths, different table.</span><span class="fs-tile-foot">Open the course</span></a>
 <a class="fs-tile" href="/academy/lottery/"><span class="fs-tile-title">Lottery Maths</span><span class="fs-tile-desc">Accumulators are the lottery of sports betting. The combinatorics explain why.</span><span class="fs-tile-foot">Open the course</span></a>
 <a class="fs-tile" href="/academy/trading/"><span class="fs-tile-title">Trading Maths</span><span class="fs-tile-desc">Bookmaker overround and market spread — two names for the same mathematical edge.</span><span class="fs-tile-foot">Open the course</span></a>
 </div>
-</div>
 
-<div id="lesson" class="screen">
-<div id="content"></div>
-<div id="scenarioArea" style="display:none">
-<div class="sp-hud" id="spHud">
-<div class="sp-stat"><div class="sp-val" id="spProg">0/0</div><div>Progress</div></div>
-<div class="sp-stat"><div class="sp-val" id="spScore">0/0</div><div>Score</div></div>
-<div class="sp-stat"><div class="sp-val" id="spAcc">0%</div><div>Accuracy</div></div>
-<div class="sp-stat"><div class="sp-val" id="spStrk">0</div><div>Streak</div></div>
-</div>
-<div class="sp-pbar"><div class="sp-pfill" id="spFill"></div></div>
-<div id="spQuestion"></div>
-<div class="sp-analysis" id="spAnalysis"></div>
-</div>
-<div id="resultArea" style="display:none"></div>
-<button class="bb" onclick="backToLanding()">← Back</button>
-</div>
-</div>
-
-<script>
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
-function backToLanding(){document.getElementById('scenarioArea').style.display='none';document.getElementById('resultArea').style.display='none';show('landing')}
-
-// Keyed by module number, so a module that moves to its own lesson page
-// (academy/sports-betting/module-N/) is removed without renumbering the rest.
-var MOD_FUNCS={14:modFreeBets,15:modExchange,16:modInPlay};
-
-function loadMod(i){if(window.mwAuth&&!mwAuth.canOpen('sports-betting',i+1))return;show('lesson');document.getElementById('scenarioArea').style.display='none';document.getElementById('resultArea').style.display='none';const c=document.getElementById('content');MOD_FUNCS[i+1](c)}
-
-// ════════════════════════════════════════
-//  SCENARIO PLAYER (question/answer format)
-// ════════════════════════════════════════
-var spList=[],spIdx=0,spCorrect=0,spTotal=0,spStreak=0,spModName='';
-
-function startScenarios(scenarios,modName){
-  spList=[...scenarios];spIdx=0;spCorrect=0;spTotal=0;spStreak=0;spModName=modName;
-  document.getElementById('scenarioArea').style.display='block';
-  document.getElementById('resultArea').style.display='none';
-  loadScenario();
-}
-
-function loadScenario(){
-  if(spIdx>=spList.length){showScenarioResult();return}
-  var s=spList[spIdx];
-  document.getElementById('spProg').textContent=(spIdx+1)+'/'+spList.length;
-  document.getElementById('spScore').textContent=spCorrect+'/'+spTotal;
-  document.getElementById('spAcc').textContent=spTotal>0?Math.round(spCorrect/spTotal*100)+'%':'0%';
-  document.getElementById('spStrk').textContent=spStreak;
-  document.getElementById('spFill').style.width=Math.round(spIdx/spList.length*100)+'%';
-  document.getElementById('spAnalysis').className='sp-analysis';
-  document.getElementById('spAnalysis').innerHTML='';
-
-  var qText=s.q||s.question||'';
-  var html='<div class="sp-q"><div class="sp-qt">'+qText+'</div>';
-  html+='<div style="text-align:center"><input type="text" id="spInput" placeholder="Your answer..." onkeydown="if(event.key===\'Enter\')checkScenarioAnswer()">';
-  html+='<br><button class="nb" style="margin-top:.5rem" onclick="checkScenarioAnswer()">Submit</button>';
-  html+='<button class="bb" style="margin-left:.5rem;margin-top:.5rem" onclick="revealScenarioAnswer()">Show Answer</button></div></div>';
-  document.getElementById('spQuestion').innerHTML=html;
-  setTimeout(function(){var el=document.getElementById('spInput');if(el)el.focus()},100);
-}
-
-function checkScenarioAnswer(){
-  var s=spList[spIdx];
-  var userAns=(document.getElementById('spInput').value||'').trim().toLowerCase();
-  var correctAns=String(s.a||s.answer||'').toLowerCase();
-
-  spTotal++;
-  var correct=false;
-  if(userAns===correctAns) correct=true;
-  else{
-    var ua=userAns.replace(/[^a-z0-9.%-]/g,'');
-    var ca=correctAns.replace(/[^a-z0-9.%-]/g,'');
-    if(ua===ca) correct=true;
-    else if(ca.indexOf(ua)!==-1&&ua.length>2) correct=true;
-    else if(ua.indexOf(ca)!==-1&&ca.length>2) correct=true;
-  }
-
-  if(correct){spCorrect++;spStreak++}else{spStreak=0}
-  document.getElementById('spScore').textContent=spCorrect+'/'+spTotal;
-  document.getElementById('spAcc').textContent=Math.round(spCorrect/spTotal*100)+'%';
-  document.getElementById('spStrk').textContent=spStreak;
-
-  var detail=s.detail||s.explanation||'';
-  var a=document.getElementById('spAnalysis');
-  a.innerHTML='<div class="'+(correct?'sp-correct':'sp-wrong')+'">'+(correct?'Correct!':'Not quite.')+'</div>'+
-    '<div style="margin:.3rem 0"><strong>Answer:</strong> '+(s.a||s.answer)+'</div>'+
-    '<div class="sp-detail">'+detail+'</div>'+
-    '<button class="nb" onclick="spIdx++;loadScenario()">Next &rarr;</button>';
-  a.className='sp-analysis show';
-}
-
-function revealScenarioAnswer(){
-  var s=spList[spIdx];
-  spTotal++;spStreak=0;
-  document.getElementById('spScore').textContent=spCorrect+'/'+spTotal;
-  document.getElementById('spAcc').textContent=spTotal>0?Math.round(spCorrect/spTotal*100)+'%':'0%';
-  document.getElementById('spStrk').textContent=spStreak;
-
-  var detail=s.detail||s.explanation||'';
-  var a=document.getElementById('spAnalysis');
-  a.innerHTML='<div class="sp-wrong">Revealed</div>'+
-    '<div style="margin:.3rem 0"><strong>Answer:</strong> '+(s.a||s.answer)+'</div>'+
-    '<div class="sp-detail">'+detail+'</div>'+
-    '<button class="nb" onclick="spIdx++;loadScenario()">Next &rarr;</button>';
-  a.className='sp-analysis show';
-}
-
-function showScenarioResult(){
-  document.getElementById('scenarioArea').style.display='none';
-  var pct=spTotal>0?Math.round(spCorrect/spTotal*100):0;
-  var grade='Keep Practising';
-  if(pct>=90)grade='Master!';else if(pct>=75)grade='Strong';else if(pct>=60)grade='Getting There';
-  var r=document.getElementById('resultArea');
-  r.style.display='block';
-  r.innerHTML='<div class="sp-result"><div class="sp-grade">'+grade+'</div><div class="sp-pct">'+pct+'%</div>'+
-    '<div style="margin:.5rem 0;font-size:.82rem;color:var(--muted)">'+spModName+'<br>Score: '+spCorrect+'/'+spTotal+'</div>'+
-    '<button class="nb" onclick="backToLanding()">Back to Modules</button></div>';
-}
-
-// ════════════════════════════════════════
-//  TOOL RENDERER
-// ════════════════════════════════════════
-function renderTool(container,toolConfig,calcFn){
-  if(!toolConfig)return;
-  var html='<div class="calc"><h3>'+toolConfig.name+'</h3>';
-  var inputs=toolConfig.inputs||[];
-  inputs.forEach(function(inp){
-    html+='<div class="calc-row"><label>'+inp.label+':</label>';
-    if(inp.type==='select'){
-      html+='<select id="tool-'+inp.id+'" onchange="runTool()">';
-      (inp.options||[]).forEach(function(o){html+='<option value="'+o+'">'+o+'</option>'});
-      html+='</select>';
-    }else{
-      html+='<input id="tool-'+inp.id+'" type="number" value="'+(inp.default||0)+'" step="'+(inp.step||1)+'" onchange="runTool()">';
-    }
-    html+='</div>';
-  });
-  html+='<div class="calc-result" id="toolResult"></div></div>';
-  container.insertAdjacentHTML('beforeend',html);
-
-  window.runTool=function(){
-    var vals={};
-    inputs.forEach(function(inp){
-      var el=document.getElementById('tool-'+inp.id);
-      vals[inp.id]=inp.type==='select'?el.value:parseFloat(el.value)||0;
-    });
-    var result=calcFn(vals);
-    var out='';
-    for(var k in result){out+='<strong>'+k+':</strong> '+result[k]+'<br>'}
-    document.getElementById('toolResult').innerHTML=out;
-  };
-  setTimeout(function(){if(window.runTool)window.runTool()},150);
-}
-
-function modFreeBets(c){
-c.innerHTML=`
-<div class="tut">
-  <h2>Module 14: Free bet mathematics</h2>
-
-  <div class="pt" style="border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem;margin-bottom:1.5rem;">
-    Bookmakers give away millions in free bets. Most punters waste them on accumulators. The maths of free bet extraction is precise — and the optimal strategy maximises every penny.
-  </div>
-
-  <h3>What a free bet is actually worth</h3>
-
-  <div class="mb">A "free £20 bet" is NOT worth £20.
-
-SNR (Stake Not Returned) — the standard type:
-  Value = Face Value × (Odds − 1) / Odds
-
-  At 2.00: £20 × 1/2     = £10.00 (50%)
-  At 3.00: £20 × 2/3     = £13.33 (67%)
-  At 5.00: £20 × 4/5     = £16.00 (80%)
-  At 10.00: £20 × 9/10   = £18.00 (90%)
-
-Higher odds → higher free bet value.
-
-SR (Stake Returned) — rare:
-  Value = Face Value (at any odds) = 100%
-  Use on shortest odds to minimise variance.</div>
-
-  <div class="pln">SNR free bets: back the longshot. SR free bets: back the favourite. The optimal strategy for each is the exact opposite.</div>
-
-  <h3>Qualifying bets — the cost of unlocking</h3>
-
-  <div class="mb">"Bet £20 get £20 free" offer:
-
-Step 1: Qualifying bet
-  £20 at odds 2.00, ~5% overround
-  Expected loss: £20 × 0.05 = £1.00
-
-Step 2: Free bet (SNR)
-  £20 at odds 5.00
-  Expected value: £20 × 4/5 = £16.00
-
-Net profit: £16.00 − £1.00 = £15.00
-Retention: £15 / £20 = 75%
-
-Most sign-up offers yield 60-80% of face value.</div>
-
-  <h3>Lay-off for guaranteed profit</h3>
-
-  <div class="mb">£20 SNR free bet. Back @ 5.00, Lay @ 5.20, 2% commission.
-
-Lay stake = £20 × (5.00−1) / [(5.20−1) + (1−0.02)]
-         = 80 / [4.20 + 0.98] = 80 / 5.18 = £15.44
-
-If selection wins:
-  Bookmaker: +£80 (profit, no stake return)
-  Exchange: −£15.44 × 4.20 = −£64.85
-  Net: +£15.15
-
-If selection loses:
-  Bookmaker: £0
-  Exchange: +£15.44 × 0.98 = +£15.13
-  Net: +£15.13
-
-Guaranteed: ~£15.14 regardless of result.</div>
-
-  <div class="pln">By laying off, you turn a probabilistic free bet into guaranteed cash. This is arithmetic, not gambling.</div>
-
-  <h3>Offer types ranked by value</h3>
-
-  <div class="mb">Expected retention rate by offer type:
-
-1. "Bet X get X free" (SNR):     60-80%
-2. Enhanced odds (e.g. 30/1):     Variable, sometimes 100%+
-3. "Bet X get X in small bets":   50-70%
-4. "Money back if you lose":      30-50%
-5. "Acca insurance":              5-15% ← Worst.</div>
-
-  <div class="dg">If you find yourself spending excessive time or money chasing offers, support is listed at the bottom of this page.</div>
-</div>`;
-
-  // Free bet calculator
-  renderTool(c,{
-    name:'Free bet calculator',
-    inputs:[
-      {id:'fb-face',label:'Free bet face value (£)',type:'number',default:20,step:1},
-      {id:'fb-odds',label:'Odds (decimal)',type:'number',default:5.00,step:0.1},
-      {id:'fb-type',label:'Type',type:'select',options:['SNR','SR']}
-    ]
-  },function(v){
-    var face=v['fb-face'],odds=v['fb-odds'],type=v['fb-type'];
-    if(type==='SR')return{Value:'£'+face.toFixed(2),Retention:'100%',Strategy:'Use on short odds to minimise variance'};
-    var val=face*(odds-1)/odds;
-    return{Value:'£'+val.toFixed(2),Retention:(val/face*100).toFixed(1)+'%',Strategy:odds>=4?'Good odds for SNR':'Use higher odds (4.00+) for better retention'};
-  });
-
-  c.insertAdjacentHTML('beforeend','<button class="nb" style="margin-top:.5rem" onclick="startScenarios(SCENARIOS_14,\'Free Bet Maths\')">Start Practice (15 scenarios)</button>');
-}
-
-// ════════════════════════════════════════
-//  MODULE 15: Exchange Mathematics
-// ════════════════════════════════════════
-var SCENARIOS_15=[
-{q:"You lay Arsenal @ 2.20 for £50. Arsenal win. How much do you pay?",a:"£60",detail:"Liability = £50 × (2.20 − 1) = £50 × 1.20 = £60."},
-{q:"You lay a draw @ 3.50 for £30. The match is a draw. Your loss?",a:"£75",detail:"Liability = £30 × (3.50 − 1) = £30 × 2.50 = £75."},
-{q:"You back at 2.40, £100. Win. Betfair 5% commission. Net profit?",a:"£133",detail:"Gross profit: £140. Commission: £140 × 0.05 = £7. Net: £133."},
-{q:"Same bet on Smarkets (2% commission). Net profit?",a:"£137.20",detail:"Commission: £140 × 0.02 = £2.80. Net: £137.20."},
-{q:"Exchange back price: 3.00. What are the effective odds after 5% Betfair commission?",a:"2.90",detail:"Effective = 1 + (odds − 1) × (1 − commission) = 1 + 2.00 × 0.95 = 2.90."},
-{q:"Bookmaker offers 1.85 on a selection. Exchange back price is 1.92, 2% commission. Effective exchange odds?",a:"1.902",detail:"Effective = 1 + 0.92 × 0.98 = 1.9016. Exchange is better than the bookmaker's 1.85."},
-{q:"Pre-match: Back @ 3.00, £30. In-play: Lay @ 1.80, £?. What lay stake for equal profit?",a:"£50",detail:"Lay stake = (30 × 3.00) / 1.80 = 90 / 1.80 = £50."},
-{q:"From the previous scenario, what is the guaranteed profit (before commission)?",a:"£20",detail:"Win: back returns £90, lay costs £50×0.80=£40. Profit: £90−£30−£40=£20. Lose: lay profit £50, back loss £30. Net £20."},
-{q:"Exchange market: Back 2.10 / Lay 2.14. What is the effective overround?",a:"≈ 1.9%",detail:"Effective spread contributes ~1.9% margin."},
-{q:"You place 300 bets per year at £25. Bookmaker overround 4%, exchange effective overround 1.5%. Annual saving by using the exchange?",a:"£187.50",detail:"Bookmaker: £300. Exchange: £112.50. Saving: £187.50."},
-{q:"You want to lay a 10/1 shot (11.00) for £10. What's your liability?",a:"£100",detail:"Liability = £10 × (11.00 − 1) = £100."},
-{q:"Cash-out offer from bookmaker: £42. True value by laying on exchange: £57. Bookmaker's margin on the cash-out?",a:"26.3%",detail:"(57 − 42) / 57 = 0.263 = 26.3%."},
-{q:"You backed at 4.00, £20. Price shortens to 2.50. Approximate guaranteed profit by laying?",a:"≈ £11.50",detail:"Back profit £60, lay cost ~£48.50, commission ~£0.60. Net ≈ £11.50."},
-{q:"Why don't exchanges restrict winning accounts like bookmakers do?",a:"Exchanges profit from commission regardless of who wins",detail:"The exchange takes commission from the winner. More active, successful traders = more commission revenue."},
-{q:"Bookmaker 1X2: 2.10/3.40/3.60 (overround 4.2%). Exchange midpoints: 2.18/3.55/3.75. Overround?",a:"≈ 1.5%",detail:"1/2.18 + 1/3.55 + 1/3.75 = 0.459 + 0.282 + 0.267 = 1.008. Overround: 0.8%. Plus commission ≈ 1.5%."}
-];
-
-function modExchange(c){
-c.innerHTML=`
-<div class="tut">
-  <h2>Module 15: Exchange mathematics</h2>
-
-  <div class="pt" style="border-left:3px solid var(--accent);background:var(--accent-dim);padding:1rem;margin-bottom:1.5rem;">
-    On an exchange, you bet against other punters, not the bookmaker. The margin drops from 4-8% to 1-3%. That's the single biggest mathematical improvement available to any bettor.
-  </div>
-
-  <h3>Back vs lay</h3>
-
-  <div class="mb">BACK = bet on something to happen (traditional bet)
-LAY  = bet against something (be the bookmaker)
-
-You LAY Arsenal to win @ 2.00 for £20:
-  Arsenal win: you pay £20 to the backer
-  Arsenal don't win: you keep £20 (the backer's stake)
-
-  Liability = stake × (odds − 1) = £20 × 1.0 = £20
-  Potential profit = £20</div>
-
-  <h3>Commission — how exchanges make money</h3>
-
-  <div class="mb">Betfair: 5% on net winning profit per market
-Smarkets: 2% on net winning profit per market
-
-Back Arsenal @ 2.10, £100. Arsenal win.
-  Gross profit: £110
-  Betfair: £110 × 5% = £5.50 → Net: £104.50
-  Smarkets: £110 × 2% = £2.20 → Net: £107.80
-
-Effective odds after commission:
-  Betfair: 2.045 (from 2.10)
-  Smarkets: 2.078 (from 2.10)
-
-Still better than the bookmaker's 0.15+ margin.</div>
-
-  <h3>True overround: exchange vs bookmaker</h3>
-
-  <div class="mb">Man Utd vs Liverpool
-
-Bookmaker:
-  Utd 2.80 | Draw 3.40 | Liverpool 2.60
-  Overround: 3.6%
-
-Exchange (back prices):
-  Utd 2.92 | Draw 3.55 | Liverpool 2.72
-  Effective overround ≈ 1.0%
-
-Per 500 bets at £20: exchange saves £260/year.</div>
-
-  <h3>Trading — backing and laying for locked profit</h3>
-
-  <div class="mb">Pre-match: Back Arsenal @ 2.50, £40
-Arsenal score early.
-In-play: Lay Arsenal @ 1.50, £66.67
-
-If Arsenal win:
-  Back profit: £60, Lay loss: −£33.33
-  Net: +£26.67
-
-If Arsenal don't win:
-  Back loss: −£40, Lay profit: +£66.67
-  Net: +£26.67
-
-Guaranteed profit: £26.67 (before commission)
-
-Lay stake formula for equal profit:
-  Lay stake = (Back stake × Back odds) / Lay odds</div>
-
-  <div class="pln">Trading isn't gambling — it's locking in profit when odds move in your favour.</div>
-
-  <h3>When to use bookmaker vs exchange</h3>
-  <div class="mb">Bookmaker advantages:
-  Enhanced odds offers / free bets
-  Best Odds Guaranteed (horse racing)
-  No commission on winnings
-
-Exchange advantages:
-  Lower margin (1% vs 4%+)
-  Lay betting
-  Trading in-play
-  No account restrictions for winning
-  The closest thing to "true" odds</div>
-
-  <div class="gd">Use bookmakers for: offers, promos, enhanced odds. Use exchanges for: every regular bet where you're paying your own money.</div>
-</div>`;
-
-  // Exchange calculator
-  renderTool(c,{
-    name:'Exchange calculator',
-    inputs:[
-      {id:'ex-type',label:'Action',type:'select',options:['Back','Lay']},
-      {id:'ex-odds',label:'Odds',type:'number',default:2.50,step:0.01},
-      {id:'ex-stake',label:'Stake (£)',type:'number',default:20,step:1},
-      {id:'ex-comm',label:'Commission (%)',type:'number',default:5,step:0.5}
-    ]
-  },function(v){
-    var type=v['ex-type'],odds=v['ex-odds'],stake=v['ex-stake'],comm=v['ex-comm']/100;
-    if(type==='Back'){
-      var gross=(odds-1)*stake;
-      var net=gross*(1-comm);
-      return{'Gross Profit (if win)':'£'+gross.toFixed(2),'Commission':'£'+(gross*comm).toFixed(2),'Net Profit (if win)':'£'+net.toFixed(2),'Loss (if lose)':'£'+stake.toFixed(2),'Effective Odds':(1+(odds-1)*(1-comm)).toFixed(3)};
-    }else{
-      var liability=stake*(odds-1);
-      var profit=stake*(1-comm);
-      return{'Liability (if lose)':'£'+liability.toFixed(2),'Profit (if win)':'£'+profit.toFixed(2),'Commission (on win)':'£'+(stake*comm).toFixed(2)};
-    }
-  });
-
-  c.insertAdjacentHTML('beforeend','<button class="nb" style="margin-top:.5rem" onclick="startScenarios(SCENARIOS_15,\'Exchange Mathematics\')">Start Practice (15 scenarios)</button>');
-}
-
-// ════════════════════════════════════════
-//  MODULE 16: In-Play Mathematics
-// ════════════════════════════════════════
-var SCENARIOS_16=[
-{q:"Arsenal vs Palace. Pre-match: λ_home=1.80, λ_away=0.90. It's 0-0 at 60 minutes. What is Arsenal's updated win probability?",a:"≈ 38.5%",detail:"Remaining: 30/90=0.333. λ_home_remaining=0.60, λ_away_remaining=0.30. P(0-0 remaining)=0.407 (draw most likely). Arsenal win ≈38.5%."},
-{q:"Same match. Arsenal score to make it 1-0 at 70 min. 20 min remain. λ_away_remaining=0.20. Probability Palace equalise?",a:"18.1%",detail:"P(Palace ≥1) = 1 - e^(-0.20) = 0.181. Arsenal win probability ≈85-87%."},
-{q:"It's 75 minutes, 1-1. Home team dominating — 72% possession last 15 min. Home Win at 2.40. Is this likely value?",a:"Almost certainly not",detail:"Short-term possession correlation with goals: r≈0.08. The bookmaker's model uses season-long xG rates. At 2.40 (implied 41.7%) you're likely overpaying."},
-{q:"Match has total xG of 2.80 pre-match. At half-time it's 0-0. P(Over 2.5 total)?",a:"≈ 16.6%",detail:"λ_total_2nd_half = 1.40. P(≥3 goals in 2nd half) = 1 - P(≤2) ≈ 16.6%. Fair odds: ~6.00."},
-{q:"You backed Over 2.5 at 2.10, £15. It's 2-0 at 55 min (λ_remaining ≈ 0.95). Cash-out offered: £19.50. True value?",a:"≈ £19.30",detail:"P(Over wins) = 1 - e^(-0.95) = 61.3%. EV = 0.613 × £31.50 = £19.30. Cash-out is approximately fair."},
-{q:"You backed Man City to win the league at 5.00, £50. Current odds 1.60. Bookmaker cash-out: £120. Cash-out margin?",a:"23.2%",detail:"True value: 0.625 × £250 = £156.25. Cash-out: £120. Margin: (156.25-120)/156.25 = 23.2%."},
-{q:"Pre-match overround: 4%. In-play overround: 10%. Per £100 wagered, how much more do you lose in-play?",a:"£6 more",detail:"Pre-match: £4. In-play: £10. Difference: £6. You lose 2.5× faster in-play."},
-{q:"A PL match in-play. Market suspends for 8 seconds during a corner, then reopens at the same odds. What does this tell you?",a:"Nothing — the corner didn't result in a goal",detail:"96.5% of corners don't produce goals. The suspension is precautionary. The unchanged odds mean nothing happened."},
-{q:"Market suspends and reopens with Home Win shortened from 2.50 to 1.80, no goal scored. What happened?",a:"Most likely a red card for the away team",detail:"A sending-off dramatically changes expected goal rates. The model reprices instantly."},
-{q:"You're watching on a 30-second delay. You see a goal. Can you profit by betting before the bookie suspends?",a:"No — the bookie's data feed is faster than TV",detail:"The bookmaker receives data via low-latency feeds (1-3s delay). Your stream is 15-60s behind."},
-{q:"Time from event to odds update: Bookie algorithm 0.5-2s, You 15-45s. What advantage do you have?",a:"None — the value window closed 30 seconds ago",detail:"By the time you place an in-play bet, the odds have already adjusted 10-20 times."},
-{q:"Over a season (40 weekends, £50/weekend), in-play at 10% overround vs pre-match at 4%. Annual cost of in-play?",a:"£120 more per year",detail:"In-play: 40×£50×10% = £200. Pre-match: 40×£50×4% = £80. Difference: £120."},
-{q:"Bookmaker offers partial cash-out at same margin as full cash-out. When does this make mathematical sense?",a:"Rarely — use an exchange to hedge instead",detail:"Partial cash-out applies the same 15-30% margin. The exchange is almost always better."},
-{q:"You identify pre-match value at 3.20. Don't take it. At 0-0 at HT, same team is now 3.80, edge slightly higher. Was waiting correct?",a:"No — pre-match was the correct time to bet",detail:"In-play overround is higher (7-10% vs 4-5%). Waiting introduced execution risk. Take genuine pre-match value when you see it."},
-{q:"Liverpool vs Everton. λ_home=2.10, λ_away=0.80. Everton score first — 0-1 at 25 min. Approximate P(Liverpool win)?",a:"≈ 42-45%",detail:"Liverpool need ≥2 more than Everton in remaining 65 min. λ_home_rem=1.517, λ_away_rem=0.578. P(Liverpool win from 0-1) ≈ 42-45%."}
-];
-
-function modInPlay(c){
-c.innerHTML=`
-<div class="tut">
-  <h2>Module 16: In-play mathematics & live betting traps</h2>
-
-  <div class="pt" style="border-left-color:var(--red-bright);background:var(--red-dim);">
-    In-play betting is the fastest-growing segment of the betting industry — and the segment where the bookmaker's mathematical advantage is largest. You are betting against algorithms that reprice faster than you can think.
-  </div>
-
-  <h3>How in-play odds are calculated</h3>
-  <p>The core model is a time-adjusted Poisson process — the same Dixon-Coles framework from Module 11, recalculated for remaining match time.</p>
-
-  <div class="mb">Pre-match: Arsenal vs Crystal Palace
-  λ_home = 1.80, λ_away = 0.90
-
-Pre-match: Arsenal win 58.5% | Draw 23.2% | Palace 18.3%
-
-10 min played, 0-0:
-  Remaining: 80/90 = 88.9%
-  λ_home_remaining = 1.80 × 0.889 = 1.60
-  Updated: Arsenal win ~56% | Draw ~27% | Palace ~17%
-
-35 min played, Arsenal 1-0:
-  Remaining: 55/90 = 61.1%
-  λ_away_remaining = 0.90 × 0.611 = 0.55
-  P(Palace score 0) = e^(-0.55) = 0.577
-  Arsenal win probability jumps to ~78%</div>
-
-  <div class="pln">In-play odds aren't guesses — they're calculated by algorithms using Poisson mathematics adjusted for time and score. The model repriced instantly. By the time you see the odds, it may have updated again.</div>
-
-  <h3>The suspension trap</h3>
-
-  <div class="mb">Why bookmakers suspend at key moments:
-
-A penalty is awarded.
-  P(goal from penalty) ≈ 76%
-  If the bookmaker doesn't suspend:
-  A bettor backing at pre-penalty odds has +17.8% edge
-
-A corner kick:
-  P(goal from corner) ≈ 3.5%
-  Smaller edge, but exploitable over thousands.</div>
-
-  <h3>The increased in-play overround</h3>
-
-  <div class="mb">Typical overround comparison:
-
-Pre-match 1X2 market:      3-5%
-In-play 1X2 market:        6-12%
-In-play next goal market:   8-15%
-In-play correct score:      20-40%
-
-At 10% in-play overround vs 4% pre-match:
-  Per £100 wagered: £10 expected loss vs £4
-  You lose 2.5× faster betting in-play.</div>
-
-  <div class="dg">The bookmaker charges double the margin for in-play bets. If you can identify value pre-match, bet pre-match.</div>
-
-  <h3>Cash-out: the hidden margin</h3>
-
-  <div class="mb">You backed Arsenal to win the league at 10.00, £20 stake.
-Current odds: 3.50.
-
-Your bet's mathematical value:
-  P(Arsenal win) = 1/3.50 = 28.6%
-  EV = 0.286 × £200 = £57.14
-
-What the bookmaker offers: £42.00
-
-The gap: 26.5% margin.
-
-Alternative: lay on Betfair at 3.60.
-  Even the exchange (with spread) beats cash-out.</div>
-
-  <div class="pln">Cash-out is the bookmaker buying back your bet at a discount. A 26.5% discount. If you want to lock in profit, lay on an exchange.</div>
-
-  <h3>When in-play betting makes sense</h3>
-
-  <div class="gd">
-    <strong>1. You have information the model doesn't.</strong> Tactical substitution the model won't see for minutes.<br><br>
-    <strong>2. You're trading on an exchange.</strong> Back pre-match, lay in-play. This is arbitrage, not gambling.<br><br>
-    <strong>3. You're closing a losing position</strong> via exchange lay-off (not bookmaker cash-out).
-  </div>
-
-  <h3>The speed disadvantage</h3>
-
-  <div class="mb">Time from event to odds update:
-
-Bookmaker algorithm: 0.5-2 seconds
-Exchange market makers: 1-5 seconds
-You (watching TV + opening app): 15-45 seconds
-
-By the time you place an in-play bet:
-  The value window (if it existed) closed 30 seconds ago.</div>
-
-  <div class="pt">The mathematical reality of in-play betting for retail punters: higher overround, slower execution, emotional decision-making, and algorithmic opponents. Use in-play for exchange trading and position management — not for new speculative bets.</div>
-
-  <p style="margin-top:1.5rem;padding:1rem;background:var(--blue-dim);border-left:3px solid var(--blue);">
-    <strong style="color:var(--blue);">This completes Sports Betting Maths.</strong> Across 16 modules, you've learned: how odds work, implied probability, bookmaker overround, value identification, accumulator traps, market analysis, bankroll management, Asian handicaps, conditional probability, Poisson/Dixon-Coles modelling, common mistakes, discipline and selectivity, free bet extraction, exchange mathematics, and in-play pricing.
-  </p>
-
-  <div class="dg" style="margin-top:1rem;">
-    This is mathematical education, not betting advice.
-  </div>
-</div>`;
-
-  // In-Play Odds Modeller
-  renderTool(c,{
-    name:'In-play odds modeller',
-    inputs:[
-      {id:'ip-lh',label:'Home xG (per 90)',type:'number',default:1.50,step:0.05},
-      {id:'ip-la',label:'Away xG (per 90)',type:'number',default:1.10,step:0.05},
-      {id:'ip-min',label:'Current minute',type:'number',default:45,step:1},
-      {id:'ip-hg',label:'Home goals scored',type:'number',default:1,step:1},
-      {id:'ip-ag',label:'Away goals scored',type:'number',default:0,step:1}
-    ]
-  },function(v){
-    var lh=v['ip-lh'],la=v['ip-la'],min=v['ip-min'],hg=v['ip-hg'],ag=v['ip-ag'];
-    var rem=(90-min)/90;
-    var lhR=lh*rem,laR=la*rem;
-    function poisson(l,k){return Math.pow(l,k)*Math.exp(-l)/([1,1,2,6,24,120,720][k]||1)}
-    var pH=0,pD=0,pA=0;
-    for(var i=0;i<=6;i++)for(var j=0;j<=6;j++){
-      var p=poisson(lhR,i)*poisson(laR,j);
-      var fh=hg+i,fa=ag+j;
-      if(fh>fa)pH+=p;else if(fh===fa)pD+=p;else pA+=p;
-    }
-    var pU25=0;
-    for(var i=0;i<=6;i++)for(var j=0;j<=6;j++){if(hg+i+ag+j<=2)pU25+=poisson(lhR,i)*poisson(laR,j)}
-    return{
-      'Score':hg+'-'+ag+' at '+min+' min',
-      'Remaining xG':'Home '+lhR.toFixed(2)+' / Away '+laR.toFixed(2),
-      'Home Win':((pH*100).toFixed(1))+'% (fair: '+(pH>0?(1/pH).toFixed(2):'n/a')+')',
-      'Draw':((pD*100).toFixed(1))+'% (fair: '+(pD>0?(1/pD).toFixed(2):'n/a')+')',
-      'Away Win':((pA*100).toFixed(1))+'% (fair: '+(pA>0?(1/pA).toFixed(2):'n/a')+')',
-      'Over 2.5 total':(((1-pU25)*100).toFixed(1))+'%'
-    };
-  });
-
-  c.insertAdjacentHTML('beforeend','<button class="nb" style="margin-top:.5rem" onclick="startScenarios(SCENARIOS_16,\'In-Play Maths\')">Start Practice (15 scenarios)</button>');
-}
-</script>
 </main>
 <!-- gen:gambling-notice -->
 <aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
@@ -765,6 +161,8 @@ By the time you place an in-play bet:
 <footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
 <!-- /gen:site-footer -->
 </div>
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
 <!-- gen:cookie-banner -->
 <div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
 <span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>

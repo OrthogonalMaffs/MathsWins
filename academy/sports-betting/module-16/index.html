@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>In-play: Sports Betting Maths Module 16 | MathsWins</title>
+<meta name="description" content="In-play betting maths: the goals still to come, chances from the current score and minute, why a late goal matters more, and in-play value.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/sports-betting/module-16/">
+<meta property="og:title" content="In-play: Sports Betting Maths Module 16">
+<meta property="og:description" content="In-play betting maths: the goals still to come, chances from the current score and minute, why a late goal matters more, and in-play value.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/sports-betting/module-16/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"In-play","description":"In-play betting maths: the goals still to come, chances from the current score and minute, why a late goal matters more, and in-play value.","url":"https://mathswins.co.uk/academy/sports-betting/module-16/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Sports Betting Maths","url":"https://mathswins.co.uk/academy/sports-betting/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/sports-betting/16.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="sports-betting" data-module="16">
+
+<div class="kicker"><a href="/academy/sports-betting/">Sports Betting Maths</a> · Module 16</div>
+<h1>In-play</h1>
+<p class="sub">In-play betting maths: how the chances change as the clock runs, what a goal is worth at different times, and pricing a match from its current score.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Module 6's match: the home side is expected to score 1.620 goals, the away side 0.968. After 35 minutes the home side leads 1–0.</p>
+<p>A bookmaker offers the home win at <strong>1.25</strong>. What chance does the model give it now, and is the price value? And how much is a goal worth at 35 minutes against at 80?</p>
+<p>(The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>In-play, only the goals still to come are uncertain: each side's average shrinks with the time left, so the current score counts for more as the clock runs.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The goals still to come</div>
+<div><b>2</b>Chances from the score</div>
+<div><b>3</b>What a goal is worth</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the share of each side's goals still to come at a given minute.</li>
+<li>Work out the chance of each final result from the score and the minute.</li>
+<li>Explain why the same goal changes the chances more late in a match.</li>
+<li>Value an in-play price against the model's chance, and say what the model leaves out.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Sports Betting Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="sports-betting.basic"></span></div><div class="range"><span data-tier-range="sports-betting.basic"></span></div><a class="buy" href="https://buy.stripe.com/00w9AM1MNeWbf3lbv3cwg0y" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="sports-betting.advanced"></span></div><div class="range"><span data-tier-range="sports-betting.advanced"></span></div><a class="buy" href="https://buy.stripe.com/eVqcMY6339BR6wPdDbcwg0z" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="sports-betting.master"></span></div><div class="range"><span data-tier-range="sports-betting.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQ7sEbnn3dtaN5eHfcwg0A" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/sports-betting/">See everything in Sports Betting Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Prices move fast during a match, and a price that looks long or short is hard to judge by eye. The model from Modules 6 to 8 prices any score at any minute.</div>
+
+<h2><span class="num">1</span>The goals still to come</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>In-play betting</dfn>: betting while the match is being played, at prices that change with the score and the clock.</p></div>
+<p>Only the goals still to come are uncertain. With Module 8's split, 45% of the goals before half-time and the rest after, each spread evenly through its half:</p>
+<div class="mb">After 35 minutes:
+  still to come: 65.0%
+  home 65.0% × 1.620 = 1.053
+  away 65.0% × 0.968 = 0.629
+After 80 minutes: 12.2% still to come</div>
+<p class="pln">After 35 minutes, about 65.0% of each side's goals are still to come; after 80, only 12.2%. The rest of the match is a smaller Poisson match.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Still to come = the share of each half left, weighted by that half's share of the goals.</li>
+<li>The rest of the match is Poisson at those smaller averages.</li></ol></div>
+
+<h2><span class="num">2</span>Chances from the score</h2>
+<p>Add the goals still to come to the current score. From 1–0, the home side wins unless the away side outscores it from here:</p>
+<div class="mb">1–0 after 35 minutes:
+  home win 78.3%
+  draw     16.0%
+  away win 5.6%
+Fair price, home win: <span class="hl">1.28</span></div>
+<p class="pln">From 1–0 after 35 minutes the home side wins 78.3% of the time: a fair price of 1.28. It's the same grid as Module 6, at the smaller averages, shifted by the goal already scored.</p>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>Module 8's draw/home worked the same way: the half-time score plus the second half on its own. In-play just moves the dividing line to any minute.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Final result = the score now plus the goals still to come.</li>
+<li>Fair price = 1 ÷ that chance, as always.</li></ol></div>
+
+<h2><span class="num">3</span>What a goal is worth</h2>
+<p>The same 1–0 lead means more as the clock runs, because less can happen after it:</p>
+<div class="mb">Home win chance:
+After 35 minutes:
+  level 45.2%, a goal up 78.3%
+  the goal adds 33.1 points
+After 80 minutes:
+  level 16.1%, a goal up 90.7%
+  the goal adds <span class="hl">74.6 points</span></div>
+<p class="pln">A home goal at 35 minutes adds 33.1 points to the home side's chance; at 80 minutes it adds 74.6 points. Late in a match, a goal almost decides it.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>At 0–0 after 80 minutes, the draw is likely, so its price must be short. And short prices are safe bets. Right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> The draw is likely, 74.6% here, and its price is short, but a short price isn't safe: one goal from either side ends it. Every price is still a chance and a pay-out, and value depends on whether the chance beats the price (Module 4).</p>
+</details></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">What does the model leave out in-play?</p>
+<p>A lot that a live match shows: red cards, injuries, teams sitting back when ahead or attacking when behind, and goals coming in bursts. Module 6 noted these as limits of the model before kick-off; in-play they matter more, because the time left is short and one event changes it.</p></div>
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>In-play, the goals still to come shrink with the clock, so the score decides more and more: the chance of each result is the score now plus a smaller Poisson match.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A goal is worth more late than early.</li>
+<li>Short prices aren't safe; they're chances like any other.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">1–0 after 35 minutes:
+  home win 78.3%, fair 1.28
+Per £1 at 1.25:
+  78.34% × 1.25 − £1
+  = <span class="hl">−£0.02</span>
+A goal is worth 33.1 points at 35
+  and 74.6 points at 80</div>
+<p class="pln">The model gives the home win 78.3%, a fair price of 1.28. At 1.25, each £1 loses about £0.02 on the model's chance. A goal adds 33.1 points to a side's chance at 35 minutes and 74.6 points at 80.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Two-thirds of the match to come, one goal up: the home side was the stronger side anyway. A bit under four in five. One-twenty-five needs four in five: just short."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> With 45% of the goals before half-time, what share is still to come after 80 minutes?</p>
+<p><strong>Q2.</strong> At 1–0 after 80 minutes, what chance does the model give the home win?</p>
+<p><strong>Q3.</strong> Why does a goal at 80 minutes change the chances more than one at 35?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 12.2%.</strong> The second half's 100% − 45%, times the part of it left: (90 − 80) ÷ 45. That's 12.2%.<br>
+<em>Think: "Ten minutes of a forty-five-minute half that holds fifty-five per cent."</em></p>
+<p><strong>Q2. 90.7%.</strong> The home side wins unless the away side outscores it in the 12.2% still to come: 90.7%.<br>
+<em>Think: "Very few goals left, and the away side needs two of them, or one to draw."</em></p>
+<p><strong>Q3. Fewer goals are still to come to undo it.</strong> At 35 minutes 65.0% of the goals are still to come; at 80, 12.2%. A lead late has less time to be overturned: the goal adds 74.6 points against 33.1 points.<br>
+<em>Think: "Same goal, less time left to answer it."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> spreading the goals still to come evenly over the 90 minutes. <span class="right">Right:</span> more come after half-time; use the share of each half left.</li>
+<li><span class="wrong">Wrong:</span> thinking a goal is worth the same whenever it's scored. <span class="right">Right:</span> it adds 33.1 points at 35 minutes and 74.6 points at 80.</li>
+<li><span class="wrong">Wrong:</span> treating short in-play prices as safe. <span class="right">Right:</span> one goal can end any of them; value still depends on chance against price.</li>
+<li><span class="wrong">Wrong:</span> trusting the model in-play as much as before kick-off. <span class="right">Right:</span> red cards and teams changing how they play matter more with little time left.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Still to come, first half:
+  (1 − share) + share
+  × (minutes left in half ÷ 45)
+Second half:
+  (1 − share) × (minutes left ÷ 45)
+
+Final result = score now
+  + Poisson goals still to come</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The goals still to come shrink with the clock.</li>
+<li>The score counts for more as the match goes on.</li>
+<li>The opening problem: home win 78.3%, fair 1.28; −£0.02 per £1 at 1.25.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="pct1" data-answer="0.65">
+<p class="pq-q"><strong>1.</strong> With 45% of the goals before half-time, what share is still to come after 35 minutes?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>65.0%</strong></p>
+<p>(100% − 45%) + 45% × (45 − 35) ÷ 45 = 65.0%.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec3" data-answer="1.0530000000000002">
+<p class="pq-q"><strong>2.</strong> What is the home side's expected goals still to come after 35 minutes?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>1.053</strong></p>
+<p>65.0% × 1.620 = 1.053.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.7833985667923954">
+<p class="pq-q"><strong>3.</strong> At 1–0 after 35 minutes, what chance does the model give the home win?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>78.3%</strong></p>
+<p>Every result of the goals still to come that leaves the home side ahead: 78.3%.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec2" data-answer="1.2764894427806697">
+<p class="pq-q"><strong>4.</strong> What fair price is that?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>1.28</strong></p>
+<p>1 ÷ 78.34% = 1.28.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.7460062584327652">
+<p class="pq-q"><strong>5.</strong> At 0–0 after 80 minutes, what chance does the model give the draw?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>74.6%</strong></p>
+<p>Neither side outscoring the other in the 12.2% still to come: 74.6%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpSigned" data-answer="-0.02075179150950579">
+<p class="pq-q"><strong>6.</strong> On the model's chance, what is each £1 on the home win at 1.25 worth?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>−£0.02</strong></p>
+<p>78.34% × 1.25 − £1 = −£0.02.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;more than an early goal&quot;,&quot;less than an early goal&quot;,&quot;by the same amount as an early goal&quot;]" data-answer="more than an early goal">
+<p class="pq-q"><strong>7.</strong> A goal late in a match changes the chances…</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>more than an early goal</strong></p>
+<p>Less is still to come to undo it: 74.6 points at 80 minutes against 33.1 points at 35.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="inplay">
+<h2>Tool: In-play calculator</h2>
+<p>Type each side's expected goals, the minutes played, the score and the first half's share of the goals; it gives the chance of each final result and its fair price.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">That's the course. Module 1 is always there for the basics; the tools in each module work on any match you want to price.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/betting-tools.js"></script>
+</body>
+</html>
