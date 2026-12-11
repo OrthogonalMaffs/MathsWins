@@ -13,7 +13,8 @@
  * distribution), a simulated run of draws, and
  * the average share of a jackpot. Module 4: one draw's value from its
  * advertised jackpot, the break-even jackpot and rolldown prize, and
- * syndicates.
+ * syndicates. Module 5: what regular saving grows to. Module 6: two-drum games
+ * such as Powerball, and what a jackpot paid in instalments is worth today.
  *
  * A game is "pick k numbers from n; k numbers are drawn, then (optionally) one
  * bonus ball from the n − k left". Every count is an exact whole number; the
@@ -179,13 +180,46 @@
     };
   }
 
+  // --- Module 5: what regular saving grows to --------------------------------
+  // `yearly` saved at the end of each of `years` years, growing at `rate` a
+  // year: yearly × ((1 + rate)^years − 1) ÷ rate (or yearly × years at 0%).
+  function futureValue(yearly, rate, years) {
+    if (rate === 0) return yearly * years;
+    return yearly * Math.expm1(years * Math.log1p(rate)) / rate;
+  }
+
+  // --- Module 6: two drums, and jackpots paid over years ---------------------
+  // Pick k from n in the first drum and 1 from m in the second. Tiers from
+  // matching all k down to none, each with and without the second ball:
+  // { lines, tiers: [{ match, extra, ways, chance }] }.
+  function twoDrumTiers(n, k, m) {
+    var lines = choose(n, k) * m, out = [];
+    for (var j = k; j >= 0; j--) {
+      var main = choose(k, j) * choose(n - k, k - j);
+      out.push({ match: j, extra: true, ways: main, chance: main / lines });
+      out.push({ match: j, extra: false, ways: main * (m - 1), chance: main * (m - 1) / lines });
+    }
+    return { lines: lines, tiers: out };
+  }
+  // A headline jackpot paid as `payments` yearly payments, the first now, each
+  // `step` larger than the one before, adding up to the headline. Returns the
+  // first and last payments and their present value at `rate` a year: each
+  // payment k years away is worth payment ÷ (1 + rate)^k today.
+  function instalments(headline, payments, step, rate) {
+    var first = step === 0 ? headline / payments : headline * step / Math.expm1(payments * Math.log1p(step));
+    var pv = 0, pay = first;
+    for (var k = 0; k < payments; k++) { pv += pay / Math.pow(1 + rate, k); if (k < payments - 1) pay *= 1 + step; }
+    return { first: first, last: pay, presentValue: pv };
+  }
+
   var api = {
     MOST_BALLS: MOST_BALLS, MOST_DRAWN: MOST_DRAWN, MOST_ROUNDS: MOST_ROUNDS,
     choose: choose, game: game, matchLines: matchLines, tiers: tiers,
     atLeastOnce: atLeastOnce, never: never,
     LOTTO: LOTTO, fixedValue: fixedValue, lineValue: lineValue,
     ballCount: ballCount, MOST_DRAWS: MOST_DRAWS, countOutside: countOutside, simulateCounts: simulateCounts, averageShare: averageShare,
-    drawValue: drawValue, breakEvenJackpot: breakEvenJackpot, breakEvenRolldown: breakEvenRolldown, syndicate: syndicate
+    drawValue: drawValue, breakEvenJackpot: breakEvenJackpot, breakEvenRolldown: breakEvenRolldown, syndicate: syndicate,
+    futureValue: futureValue, twoDrumTiers: twoDrumTiers, instalments: instalments
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwLottery = api;

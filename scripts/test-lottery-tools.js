@@ -104,6 +104,26 @@ if (TOOLS.indexOf('rolldown') !== -1) {
   [['-1', '35', '10', '10'], ['12000000', '35.555', '10', '10'], ['12000000', '35', '0', '10'], ['12000000', '35', '10', '1.5']].forEach(function (rv) { runs++; if (!use('rolldown', rv).error) failures.push('rolldown ' + JSON.stringify(rv) + ': accepted an input it should refuse'); });
 }
 
+if (TOOLS.indexOf('cost') !== -1) {
+  for (var ct = 0; ct < 1500; ct++) {
+    var cv = [String([0.5, 1, 2, 2.5, 4, 10, 25, 1000][rnd2(8)]), String(1 + rnd2(80)), String([0, 41.2, 45.33, 50, 55, 99.99, 100][rnd2(7)]), String([0, 1, 2.5, 4, 7, 12.25, 20][rnd2(7)])];
+    record('cost', cv, [], use('cost', cv), true);
+  }
+  var co = use('cost', ['2', '50', '45.33', '4']);
+  ['A year: £2.00 × 52 = £104.00', 'Spent: £104.00 × 50 = £5,200.00', 'Back: £5,200.00 × 45.33% = £2,357.16', 'Lost: £5,200.00 − £2,357.16 = £2,842.84', 'Pot after 50 years: £15,877.38'].forEach(function (want) { if (co.lines.join('\n').indexOf(want) === -1) failures.push('cost (default): missing "' + want + '"'); });
+  [['0', '50', '45', '4'], ['2', '0', '45', '4'], ['2', '81', '45', '4'], ['2', '50', '101', '4'], ['2', '50', '45', '21'], ['2', '50.5', '45', '4']].forEach(function (cv) { runs++; if (!use('cost', cv).error) failures.push('cost ' + JSON.stringify(cv) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('annuity') !== -1) {
+  for (var at = 0; at < 1500; at++) {
+    var av = [String([1000, 1e6, 3.8e6, 1e8, 1.5e9, 1e10][rnd2(6)]), String(1 + rnd2(50)), String([0, 2, 5, 7.5, 20][rnd2(5)]), String([0, 1, 4, 6.25, 20][rnd2(5)])];
+    record('annuity', av, [], use('annuity', av), true);
+  }
+  var an = use('annuity', ['100,000,000', '30', '5', '4']).text, an0 = use('annuity', ['100,000,000', '30', '0', '4']).text;
+  if (an.indexOf('starts at £1,505,144 and ends at £6,195,375') === -1 || an.indexOf('about £52,053,422 today: 52.1%') === -1) failures.push('annuity (rising 5%): ' + an);
+  if (an0.indexOf('about £59,945,715 today: 59.9%') === -1) failures.push('annuity (level): ' + an0);
+  [['0', '30', '5', '4'], ['1e11', '30', '5', '4'], ['100000000', '0', '5', '4'], ['100000000', '51', '5', '4'], ['100000000', '30', '21', '4'], ['100000000', '30', '5', 'x']].forEach(function (av) { runs++; if (!use('annuity', av).error) failures.push('annuity ' + JSON.stringify(av) + ': accepted an input it should refuse'); });
+}
+
 // Every lottery tool must be run here; a new tool without cases fails.
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-lottery-tools.js'); });
 

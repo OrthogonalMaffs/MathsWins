@@ -44,7 +44,7 @@ academy/                            # Courses (see academy-courses.md)
   craps/
   slots/
   lottery/
-    module-1/ … module-4/           # Lesson pages, as poker/module-1/; Modules 5 and 6 still open inside the course page (see PROJECT.md §Roadmap)
+    module-1/ … module-6/           # Lesson pages, as poker/module-1/; the course page only lists and sells them
   baccarat/
   trading/
   options/
@@ -130,8 +130,8 @@ assets/
   tool-numbers.js                   # The one rounding rule for every figure a tool shows (nearest, decimals, shownSoThat); tested by scripts/test-tool-numbers.js
   betting-engine.js                 # Betting prices (reading, converting, implied probability, profit and returns), markets (book, overround, margin, equal-return stakes, fair probabilities), expected value, accumulators, Poisson goals (score grid, match result, under/over, both teams to score), half-time/full-time, Asian handicap settlement and fair prices, staking (Kelly, bankroll growth, losing runs), how far luck moves a record and closing-line value, Kelly for several bets at once, exchange commission and lay liability, free-bet lay-offs, hedging and cash-out, and in-play chances; tested by scripts/test-betting-engine.js
   betting-tools.js                  # The Sports Betting lesson tools (odds, book, fair, acca, goals, htft, asian, stake, record, kellymulti, exchange, freebet, hedge, inplay), registered with lesson-tools.js
-  lottery-engine.js                 # Lottery games: exact line counts, every prize tier with or without a bonus ball, chances over several rounds, a line's value, ball counts and jackpot shares, rollovers, rolldowns and syndicates; tested by scripts/test-lottery-engine.js
-  lottery-tools.js                  # The Lottery lesson tools (lines, value, hot, rolldown), registered with lesson-tools.js
+  lottery-engine.js                 # Lottery games: exact line counts, every prize tier with or without a bonus ball, chances over several rounds, a line's value, ball counts and jackpot shares, rollovers, rolldowns and syndicates, saving, two-drum games and jackpot instalments; tested by scripts/test-lottery-engine.js
+  lottery-tools.js                  # The Lottery lesson tools (lines, value, hot, rolldown, cost, annuity), registered with lesson-tools.js
   poker-tools.js                    # The poker lesson tools (combos, shove, deal, bubble, bluff, sizing, reads, bankroll, swings, tilt, bully), registered with lesson-tools.js
   poker-engine.js                   # Poker hands, ranges, equity, short-stack sums, ICM, deals, all-in pressure, bluffs, bet sizes, reads, bankroll, swings and the hand ranking; tested by scripts/test-poker-engine.js
   cards.css                         # How a playing card looks; the four-colour deck
