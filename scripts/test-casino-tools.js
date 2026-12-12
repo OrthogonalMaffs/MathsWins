@@ -56,6 +56,39 @@ if (TOOLS.indexOf('martingale') !== -1) {
   [['0', '100', '100', '10'], ['10', '5', '100', '10'], ['10', '2010', '100', '10'], ['10', '100', '5', '10'], ['10', '100', '100', '501'], ['10.5', '100', '100', '10']].forEach(function (v) { runs++; if (!use('martingale', v, ['european']).error) failures.push('martingale ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
 }
 
+if (TOOLS.indexOf('systems') !== -1) {
+  C.SYSTEMS.forEach(function (sy, i) {
+    [['10', '1,000', '5,000', '100'], ['1', '50', '20', '' + (20 + 37 * i)], ['25', '25', '25', '3']].forEach(function (v) { record('systems', v, [sy, i % 2 ? 'american' : 'european'], use('systems', v, [sy, i % 2 ? 'american' : 'european']), true); });
+  });
+  var sy = use('systems', ['10', '1,000', '5,000', '100'], ['flat', 'european']);
+  has(sy, 'staked on average: £1,000.00'); has(sy, '£1,000.00 × 1 ÷ 37 = £27.03');
+  [['0', '100', '100', '10'], ['10', '5', '100', '10'], ['10', '100', '5', '10'], ['10', '100', '100', '501']].forEach(function (v) { runs++; if (!use('systems', v, ['flat', 'european']).error) failures.push('systems ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('streak') !== -1) {
+  for (var st = 0; st < 300; st++) {
+    var sv = [String(1 + rnd(C.MOST_SESSION_SPINS)), String(1 + rnd(50))];
+    record('streak', sv, [['european', 'american'][rnd(2)], ['black', 'notred', 'zero'][rnd(3)]], use('streak', sv, [['european', 'american'][rnd(2)], ['black', 'notred', 'zero'][rnd(3)]]), true);
+  }
+  var sk = use('streak', ['1,000', '8'], ['european', 'black']);
+  has(sk, '= 1 in 319'); has(sk, 'At least one run in 1,000 spins: 80.28%');
+  [['0', '8'], ['10001', '8'], ['1000', '0'], ['1000', '51']].forEach(function (v) { runs++; if (!use('streak', v, ['european', 'black']).error) failures.push('streak ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('session') !== -1) {
+  ['european', 'american'].forEach(function (w) {
+    C.BETS.forEach(function (b) {
+      ['0.01', '1', '5', '7.77', '25', '10000'].forEach(function (stk) {
+        var v = [stk, String([1, 2, 37, 50, 1000, 10000][rnd(6)])];
+        var r = use('session', v, [w, b.id]);
+        if (b.only && b.only !== w) { runs++; if (!r.error) failures.push('session: the five-number bet should be refused on the European wheel'); return; }
+        record('session', v, [w, b.id], r, true);
+      });
+    });
+  });
+  var se = use('session', ['5', '50'], ['european', 'even']);
+  has(se, '£250.00 × 1 ÷ 37 = £6.76'); has(se, 'Finish ahead: 36.95%');
+  [['0', '50'], ['5', '0'], ['5', '10001'], ['5.555', '50']].forEach(function (v) { runs++; if (!use('session', v, ['european', 'even']).error) failures.push('session ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+
 // Every casino tool must be run here; a new tool without cases fails.
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-casino-tools.js'); });
 

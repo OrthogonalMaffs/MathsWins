@@ -50,7 +50,7 @@
     {
       slug: 'roulette', name: "ROULETTE REALITY CHECK", accent: 'var(--red)', modules: 5,
       tiers: { full: 3.99 },
-      desc: "Every system fails. We prove it with 100,000-spin simulations. Martingale, Fibonacci, D'Alembert — all demolished with pure mathematics.",
+      desc: "Every bet's 2.70% edge, the Martingale and other systems worked out exactly, how often streaks happen, and what a session costs on average.",
       stats: [{ num: "2.70%", label: "House edge", color: "var(--red)" }, { num: "0", label: "Systems that work" }, { num: "100k", label: "Simulated spins" }]
     },
     {

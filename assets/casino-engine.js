@@ -7,7 +7,9 @@
  * grows with the courses: each contract adds what its modules' tools need,
  * with its tests. Roulette Modules 1–2: the wheels and every bet on them, a
  * bet's expected value, the chance of a run of losses, and a Martingale session
- * worked out exactly.
+ * worked out exactly. Roulette Modules 3–5: other staking systems played out
+ * at random, runs of one outcome, and a flat-betting session worked out
+ * exactly from the binomial distribution.
  */
 (function (root) {
   'use strict';
@@ -107,10 +109,90 @@
     return out;
   }
 
+  // --- Other staking systems (Roulette Module 3) --------------------------------
+  // One session of even-money bets under a staking system, played with rand()
+  // (a number from 0 up to 1) for each spin. Amounts are in pounds; `base` is
+  // one unit. A bet is never more than the table maximum or the money left;
+  // the session stops when the spins run out or less than one unit is left.
+  //   flat:        always one unit.
+  //   fibonacci:   units 1, 1, 2, 3, 5, 8…; a loss moves one step on, a win two steps back.
+  //   dalembert:   one unit more after a loss, one less after a win (never below one).
+  //   labouchere:  a list 1, 2, 3, 4; bet the first plus the last; a win crosses
+  //                both off, a loss adds the bet to the end; an empty list starts again.
+  //   paroli:      one unit, doubled after each win, back to one after three wins or a loss.
+  // Returns { result, staked }.
+  var SYSTEMS = ['flat', 'fibonacci', 'dalembert', 'labouchere', 'paroli'];
+  var FIB = [1, 1];
+  while (FIB.length < 80) FIB.push(FIB[FIB.length - 1] + FIB[FIB.length - 2]);
+  function playSystem(system, o, rand) {
+    var bank = o.bankroll, staked = 0, i = 0, units = 1, list = [1, 2, 3, 4], wins = 0;
+    for (var s = 0; s < o.spins && bank >= o.base; s++) {
+      var want;
+      if (system === 'flat') want = 1;
+      else if (system === 'fibonacci') want = FIB[i];
+      else if (system === 'dalembert') want = units;
+      else if (system === 'labouchere') want = list.length === 1 ? list[0] : list[0] + list[list.length - 1];
+      else want = Math.pow(2, wins);
+      var bet = Math.min(want * o.base, o.tableMax, bank);
+      staked += bet;
+      var won = rand() < o.p;
+      bank += won ? bet : -bet;
+      if (system === 'fibonacci') i = won ? Math.max(0, i - 2) : Math.min(i + 1, FIB.length - 1);
+      else if (system === 'dalembert') units = won ? Math.max(1, units - 1) : units + 1;
+      else if (system === 'labouchere') {
+        if (won) { list.shift(); if (list.length) list.pop(); if (!list.length) list = [1, 2, 3, 4]; }
+        else list.push(want);
+      } else if (system === 'paroli') wins = won && wins < 2 ? wins + 1 : 0;
+    }
+    return { result: bank - o.bankroll, staked: staked };
+  }
+  // Many sessions: the share ahead, the average result and staked, and the
+  // standard errors that say how far the simulated averages can be out.
+  function simulateSystem(system, o, sessions, rand) {
+    var ahead = 0, sum = 0, sumSq = 0, staked = 0;
+    for (var k = 0; k < sessions; k++) {
+      var r = playSystem(system, o, rand);
+      if (r.result > 0) ahead++;
+      sum += r.result; sumSq += r.result * r.result; staked += r.staked;
+    }
+    var mean = sum / sessions, sd = Math.sqrt(Math.max(0, sumSq / sessions - mean * mean));
+    return { ahead: ahead / sessions, aheadError: Math.sqrt(ahead / sessions * (1 - ahead / sessions) / sessions), average: mean, averageError: sd / Math.sqrt(sessions), staked: staked / sessions };
+  }
+
+  // --- Runs of one outcome (Roulette Module 4) -----------------------------------
+  // The average number of runs of k or more in a row, in n tries with chance q
+  // each: a run starts at the first try, or just after a try that wasn't one.
+  function runsExpected(n, k, q) {
+    if (k > n) return 0;
+    return Math.pow(q, k) * (1 + (n - k) * (1 - q));
+  }
+
+  // --- A flat-betting session, exactly (Roulette Module 5) --------------------------
+  // `spins` bets of `stake` on one roulette bet. Wins W are binomial(spins, p);
+  // the result is stake × (W × (payout + 1) − spins). Returns the average, the
+  // standard deviation, and the chances of finishing ahead, level and behind,
+  // summed over every W in logarithms.
+  var MOST_SESSION_SPINS = 10000;
+  function flatSession(bet, stake, spins) {
+    var p = bet.p, back = bet.payout + 1, logs = [0];
+    for (var i = 1; i <= spins; i++) logs[i] = logs[i - 1] + Math.log(i);
+    var ahead = 0, level = 0, behind = 0;
+    for (var w = 0; w <= spins; w++) {
+      var pr = Math.exp(logs[spins] - logs[w] - logs[spins - w] + w * Math.log(p) + (spins - w) * Math.log(1 - p));
+      var units = w * back - spins;
+      if (units > 0) ahead += pr; else if (units === 0) level += pr; else behind += pr;
+    }
+    var mean = spins * stake * (p * back - 1);
+    var sd = stake * back * Math.sqrt(spins * p * (1 - p));
+    return { average: mean, sd: sd, ahead: ahead, level: level, behind: behind, staked: spins * stake };
+  }
+
   var api = {
     betValue: betValue, WHEELS: WHEELS, BETS: BETS, rouletteBet: rouletteBet,
     runChance: runChance,
-    MOST_MARTINGALE_SPINS: MOST_MARTINGALE_SPINS, MOST_UNITS: MOST_UNITS, martingale: martingale
+    MOST_MARTINGALE_SPINS: MOST_MARTINGALE_SPINS, MOST_UNITS: MOST_UNITS, martingale: martingale,
+    SYSTEMS: SYSTEMS, playSystem: playSystem, simulateSystem: simulateSystem,
+    runsExpected: runsExpected, MOST_SESSION_SPINS: MOST_SESSION_SPINS, flatSession: flatSession
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwCasino = api;
