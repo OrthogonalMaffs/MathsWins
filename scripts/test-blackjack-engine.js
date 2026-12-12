@@ -16,7 +16,11 @@
  *   6. what each rule does to the house edge, against the published effects
  *      (Wizard of Odds, rule variations), within 0.035 percentage points;
  *   7. insurance: the chance of a ten against a count of the shoe;
- *   8. every figure the lessons type from the engine.
+ *   8. every figure the lessons type from the engine;
+ *   9. a round's results: average and spread against rounds dealt from a
+ *      real shoe, with and without other players at the table;
+ *  10. the chance of ruin against sampled paths;
+ *  11. Perfect Pairs, 21+3 and even money against the published figures.
  *
  *   node scripts/test-blackjack-engine.js
  */
@@ -236,8 +240,76 @@ check(B.insurance(B.rules(), [T, T]).ten === 94, 'insurance counts the cards see
     ['Module 3 splitAAv6', o(r, A, A, 5).split, 0.6800], ['Module 3 doubleAAv6', o(r, A, A, 5).double, 0.1900],
     ['Module 3 stand1010v6', o(r, T, T, 5).stand, 0.7028], ['Module 3 split1010v6', o(r, T, T, 5).split, 0.5655],
     ['Module 3 double55v6', o(r, 4, 4, 5).double, 0.5977], ['Module 3 split55v6', o(r, 4, 4, 5).split, 0.1342],
-    ['Module 3 hitAAvA', -o(r, A, A, A).hit, 0.3247], ['Module 3 splitAAvA', -o(r, A, A, A).split, 0.5362]
-  ].forEach(function (x) { check(Number(x[1].toFixed(4)) === x[2], 'lessons type ' + x[0] + ' as ' + x[2] + '; the engine gives ' + x[1].toFixed(6)); });
+    ['Module 3 hitAAvA', -o(r, A, A, A).hit, 0.3247], ['Module 3 splitAAvA', -o(r, A, A, A).split, 0.5362],
+    ['Module 5 edge', B.houseEdge(r), 0.0057],
+    ['Module 6 sd', B.round(r).sd, 1.114, 3], ['Module 6 edge', B.houseEdge(r), 0.0057],
+    ['Module 6 ruin20', B.ruin(r, 20, 1000), 0.6163], ['Module 6 ruin50', B.ruin(r, 50, 1000), 0.1909], ['Module 6 ruin100', B.ruin(r, 100, 1000), 0.0068],
+    ['Module 6 winRound', (function () { var d = B.round(r).dist, w = 0; for (var k in d) if (Number(k) > 0) w += d[k]; return w; })(), 0.4318],
+    ['Module 6 loseRound', (function () { var d = B.round(r).dist, w = 0; for (var k in d) if (Number(k) < 0) w += d[k]; return w; })(), 0.4765],
+    ['Module 6 pushRound', B.round(r).dist[0], 0.0916],
+    ['Module 7 course', B.houseEdge(r), 0.0057], ['Module 7 holeCard', B.houseEdge(hole), 0.0046], ['Module 7 hitSoft17', B.houseEdge(B.rules({ hitSoft17: true })), 0.0078],
+    ['Module 7 noDoubleAfterSplit', B.houseEdge(B.rules({ doubleAfterSplit: false })), 0.0068], ['Module 7 double911', B.houseEdge(B.rules({ double: '9-11' })), 0.0066],
+    ['Module 7 double1011', B.houseEdge(B.rules({ double: '10-11' })), 0.0075], ['Module 7 sixFive', B.houseEdge(B.rules({ blackjackPays: 1.2 })), 0.0193],
+    ['Module 7 eightDecks', B.houseEdge(B.rules({ decks: 8 })), 0.0060], ['Module 7 fourDecks', B.houseEdge(B.rules({ decks: 4 })), 0.0051],
+    ['Module 7 restricted', B.houseEdge(B.rules({ double: '9-11', doubleAfterSplit: false })), 0.0077]
+  ].forEach(function (x) { check(Number(x[1].toFixed(x[3] || 4)) === x[2], 'lessons type ' + x[0] + ' as ' + x[2] + '; the engine gives ' + x[1].toFixed(6)); });
+})();
+
+// 9. A round's results: the average is minus the house edge; the spread and
+// the average against rounds dealt from a real shoe (simulate), with other
+// players at the table playing well, always hitting to 16, or never hitting.
+(function () {
+  var r = B.rules(), rd = B.round(r), total = 0;
+  for (var x in rd.dist) total += rd.dist[x];
+  check(near(total, 1, 1e-9), 'a round\'s result chances add to 1: ' + total);
+  check(near(rd.mean, -B.houseEdge(r), 1e-12), 'a round\'s average is minus the house edge');
+  var rand = (function () { var sd = 99; return function () { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }; })();
+  var alone = B.simulate(r, {}, 50000, rand);
+  check(Math.abs(alone.mean - rd.mean) <= 4 * alone.se, 'simulated rounds: ' + alone.mean + ' ± ' + alone.se + ', engine ' + rd.mean);
+  var simSd = alone.se * Math.sqrt(alone.rounds);
+  check(Math.abs(simSd - rd.sd) <= 0.03, 'spread of a round: simulated ' + simSd.toFixed(4) + ', engine ' + rd.sd.toFixed(4));
+  ['well', 'always', 'never'].forEach(function (rule) {
+    var s2 = B.simulate(r, { before: 2, rule: rule }, 30000, rand);
+    check(Math.abs(s2.mean - rd.mean) <= 4 * s2.se, 'with two players before you who play ' + rule + ': ' + s2.mean + ' ± ' + s2.se);
+  });
+  check(B.simulate(r, {}, 0, rand) === null && B.simulate(r, {}, B.MOST_ROUNDS + 1, rand) === null, 'simulate refuses too few or too many rounds');
+})();
+
+// 10. Ruin, against paths sampled from the same round results.
+(function () {
+  var r = B.rules(), d = B.round(r).dist, keys = Object.keys(d), cum = [], acc = 0;
+  keys.forEach(function (k) { acc += d[k]; cum.push([acc, Number(k)]); });
+  var sd = 5;
+  function rand() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }
+  function step() { var u = rand() * acc; for (var i = 0; i < cum.length; i++) if (u < cum[i][0]) return cum[i][1]; return cum[cum.length - 1][1]; }
+  [[10, 200], [25, 300]].forEach(function (x) {
+    var paths = 20000, lost = 0;
+    for (var p = 0; p < paths; p++) { var bank = x[0]; for (var h = 0; h < x[1]; h++) { bank += step(); if (bank <= 0) { lost++; break; } } }
+    var exact = B.ruin(r, x[0], x[1]), got = lost / paths, se = Math.sqrt(exact * (1 - exact) / paths);
+    check(Math.abs(got - exact) <= 4 * se, 'ruin, ' + x[0] + ' stakes, ' + x[1] + ' hands: sampled ' + got + ', engine ' + exact);
+  });
+  check(B.ruin(r, 0, 10) === null && B.ruin(r, 10, 0) === null && B.ruin(r, 10.5, 10) === null && B.ruin(r, 10, B.MOST_RUIN_HANDS + 1) === null, 'ruin refuses bankrolls and hand counts out of range');
+  check(B.ruin(r, 1000, 10) === null, 'ruin refuses a bankroll above ' + B.MOST_RUIN_UNITS + ' stakes');
+})();
+
+// 11. Side bets against the published figures (Wizard of Odds): Perfect Pairs,
+// 8 decks, 25/12/6: perfect 0.016867, coloured 0.019277, mixed 0.038554, house
+// edge 4.0964%. 21+3, 6 decks: suited trips 0.000207, straight flush 0.002068,
+// trips 0.005041, straight 0.031021, flush 0.058424; 9 to 1 on all four hands
+// 3.24%; 100/35/33/10/5 4.14%; 8 decks, 100/40/30/10/5 3.70%.
+(function () {
+  var pp = B.perfectPairs(8, { perfect: 25, coloured: 12, mixed: 6 });
+  check(pp.perfect.toFixed(6) === '0.016867' && pp.coloured.toFixed(6) === '0.019277' && pp.mixed.toFixed(6) === '0.038554', 'Perfect Pairs chances, 8 decks');
+  check((-pp.value * 100).toFixed(4) === '4.0964', 'Perfect Pairs 25/12/6, 8 decks: ' + (-pp.value * 100).toFixed(4) + '%');
+  var t6 = B.threeCard(6);
+  [['suitedTrips', '0.000207'], ['straightFlush', '0.002068'], ['trips', '0.005041'], ['straight', '0.031021'], ['flush', '0.058424']].forEach(function (x) {
+    check(t6[x[0]].toFixed(6) === x[1], '21+3, 6 decks, ' + x[0] + ': ' + t6[x[0]].toFixed(6) + ', published ' + x[1]);
+  });
+  check((-B.plus3(6, { straightFlush: 9, trips: 9, straight: 9, flush: 9 }).value * 100).toFixed(2) === '3.24', '21+3 at 9 to 1, 6 decks: 3.24%');
+  check((-B.plus3(6, { suitedTrips: 100, straightFlush: 35, trips: 33, straight: 10, flush: 5 }).value * 100).toFixed(2) === '4.14', '21+3 100/35/33/10/5, 6 decks: 4.14%');
+  check((-B.plus3(8, { suitedTrips: 100, straightFlush: 40, trips: 30, straight: 10, flush: 5 }).value * 100).toFixed(2) === '3.70', '21+3 100/40/30/10/5, 8 decks: 3.70%');
+  var em = B.evenMoney(B.rules());
+  check(em.take === 1 && near(em.decline, (1 - 95 / 309) * 1.5), 'even money, 6 decks: declining is worth (1 − 95/309) × 1.5');
 })();
 
 if (failures.length) {

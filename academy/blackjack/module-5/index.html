@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Myths, tested: Blackjack Academy Module 5 | MathsWins</title>
+<meta name="description" content="Blackjack myths tested: other players don't change your average, nothing is &quot;due&quot;, decks matter less than thought, and no system beats the edge.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/blackjack/module-5/">
+<meta property="og:title" content="Myths, tested: Blackjack Academy Module 5">
+<meta property="og:description" content="Blackjack myths tested: other players don't change your average, nothing is &quot;due&quot;, decks matter less than thought, and no system beats the edge.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/blackjack/module-5/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Myths, tested","description":"Blackjack myths tested: other players don't change your average, nothing is \"due\", decks matter less than thought, and no system beats the edge.","url":"https://mathswins.co.uk/academy/blackjack/module-5/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Blackjack Academy","url":"https://mathswins.co.uk/academy/blackjack/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/blackjack/05.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="blackjack" data-module="5">
+
+<div class="kicker"><a href="/academy/blackjack/">Blackjack Academy</a> · Module 5</div>
+<h1>Myths, tested</h1>
+<p class="sub">Other players' choices, "due" cards, the number of decks and betting systems: each claim worked out, or dealt for real.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A player at your table hits a 13 against a dealer 6, takes the 10 that would have busted the dealer, and the dealer makes 21. Everyone loses. "He cost us the hand."</p>
+<p>Did he? Does a bad player at the table change what you win on average? And can a way of sizing bets beat the edge?</p>
+<p>By the end of this module you'll be able to answer both. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>The cards other players take are unseen before they are dealt, so they don't change the chances of the cards you get; past results don't make anything due; and every way of sizing bets loses the same share of what it stakes, the house edge.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Other players</div>
+<div><b>2</b>Nothing is due</div>
+<div><b>3</b>Decks, and betting systems</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Explain why other players' choices don't change your average result.</li>
+<li>Explain why no card or result is "due".</li>
+<li>State how much the number of decks changes the house edge.</li>
+<li>Work out what a betting system costs on average.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Blackjack Academy. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="blackjack.basic"></span></div><div class="range"><span data-tier-range="blackjack.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq9AMezzaFV9J1gPncwg0B" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="blackjack.advanced"></span></div><div class="range"><span data-tier-range="blackjack.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x2aEQ0IJ01h1cv9mVcwg0C" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="blackjack.master"></span></div><div class="range"><span data-tier-range="blackjack.master"></span></div><a class="buy" href="https://buy.stripe.com/14A9AM1MN7tJ08reHfcwg0D" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/blackjack/">See everything in Blackjack Academy</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>These beliefs shape how people play and how much they bet. Each one can be tested, and the tests don't depend on anyone's experience at the table.</div>
+
+<h2><span class="num">1</span>Other players</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>House edge</dfn>: what the casino keeps on average, as a share of each first stake. For the course's game, playing the strategy table, it is 0.57%.</p></div>
+<p>Before a card is dealt, nobody knows what it is. When another player takes a card, it is equally likely to be any card left, and so is the card after it. The cards you and the dealer get are just as likely to be good as before: some hands a bad player's card helps you, some it hurts you, and on average it does neither.</p>
+<p class="pln">You remember the hand where a bad play took the dealer's bust card, and forget the ones where it took the dealer's 21. On average the two balance. The tool below deals tens of thousands of rounds, alone and with two players before you who play well, who always hit to 16, or who never take a card: your average stays within the margin of the exact 0.57 stakes lost per 100 rounds each time.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Third base is the last seat to play before the dealer. Is that seat's play more important to the rest of the table?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> The last player's card is as unknown before it's dealt as anyone's. Whatever they do changes which cards the dealer gets, not their chances.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Other players change which cards you get, not their chances.</li>
+<li>Your average stays 0.57% of each stake lost.</li></ol></div>
+
+<h2><span class="num">2</span>Nothing is due</h2>
+<p>After five dealer bust-free hands, is a bust due? The dealer's chance of busting depends on the upcard and the cards left in the shoe, not on what the dealer did before. The same goes for your wins and losses: a run of losses doesn't make a win more likely.</p>
+<p class="pln">The one way the past matters is through the cards it used: if many small cards have gone, more ten-value cards are left, which changes the chances a little. That is what card counting measures (Module 8), and it has nothing to do with how the last hands came out.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>No result is due; only the cards left matter.</li></ol></div>
+
+<h2><span class="num">3</span>Decks, and betting systems</h2>
+<p>Fewer decks do help the player, but not by much. The published effects, measured from 8 decks: a single deck lowers the house edge by 0.48 points, six decks by 0.02.</p>
+<div class="mb">One deck against six:
+  0.48 − 0.02 = 0.46 points</div>
+<p class="pln">Going from six decks to one lowers the house edge by about 0.46 percentage points. Rules such as whether the dealer hits soft 17 or blackjack pays 6 to 5 can matter as much or more (Module 7).</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Betting system</dfn>: a rule for sizing each bet from the results before, such as doubling after a loss (the Martingale).</p></div>
+<div class="box example"><span class="tag">Worked example: doubling after two losses</span>
+<div class="mb">Bets: £10, £20, £40
+Staked: £10 + £20 + £40 = £70
+Third wins: £40 − £10 − £20 = £10
+Average loss: £70 × 0.57% = <span class="hl">£0.40</span></div>
+<p class="pln">Each bet loses 0.57% of its stake on average, whatever came before, so the sequence loses 0.57% of the £70 it staked: £0.40. The system wins £10 often and loses a lot rarely; it doesn't change the average.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>One deck against six: about 0.46 points.</li>
+<li>Any betting system loses the edge times what it stakes.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Your average, any other players:
+  0.57 stakes lost per 100 rounds
+A system staking £70: £0.40 lost</div>
+<p class="pln">The bad player took a card that would have busted the dealer this time; on another hand the same play takes the dealer's 21. On average your result doesn't change: 0.57 stakes lost per 100 rounds. And no way of sizing bets changes the share of each stake lost: a system that stakes £70 loses £0.40 on average.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Unseen cards are unseen for everyone. The edge applies to every pound staked."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> Does a player who never hits change your average result?</p>
+<p><strong>Q2.</strong> By about how many points does one deck lower the house edge, against six?</p>
+<p><strong>Q3.</strong> A system stakes £70 in all. What does it lose on average?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. No.</strong> The cards they leave are as likely to help you as to hurt you; on average your result is the same.<br>
+<em>Think: "Unknown before dealt."</em></p>
+<p><strong>Q2. 0.46.</strong> From the published effects: 0.48 − 0.02 = 0.46.<br>
+<em>Think: "Half a point."</em></p>
+<p><strong>Q3. £0.40.</strong> £70 × 0.57% = £0.40.<br>
+<em>Think: "Edge times what goes in."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> blaming other players for lost hands. <span class="right">Right:</span> their choices help as often as they hurt.</li>
+<li><span class="wrong">Wrong:</span> betting more because a win is "due". <span class="right">Right:</span> past results don't change the chances.</li>
+<li><span class="wrong">Wrong:</span> thinking decks don't matter at all. <span class="right">Right:</span> one deck against six is worth about 0.46 points.</li>
+<li><span class="wrong">Wrong:</span> thinking a betting system beats the edge. <span class="right">Right:</span> it loses 0.57% of everything it stakes.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Average loss = edge × total staked
+Others' cards: unknown before dealt
+Nothing is due</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Other players don't change your average.</li>
+<li>Nothing is due; only the cards left matter.</li>
+<li>Betting systems lose the edge on every pound.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 5 correct</p>
+<div class="box pq" data-format="pct2" data-answer="0.0057">
+<p class="pq-q"><strong>1.</strong> What is the house edge of the course's game, playing the strategy table?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.57%</strong></p>
+<p>Worked out over every starting hand: 0.57%.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec2" data-answer="0.5700000000000001">
+<p class="pq-q"><strong>2.</strong> How much is lost on average per 100 rounds, in stakes?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.57</strong></p>
+<p>100 × 0.57% = 0.57.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec2" data-answer="0.45999999999999996">
+<p class="pq-q"><strong>3.</strong> By how many points does one deck lower the house edge, against six?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.46</strong></p>
+<p>0.48 − 0.02 = 0.46.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="0.399">
+<p class="pq-q"><strong>4.</strong> Bets of £10, £20 and £40: what do they lose on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£0.40</strong></p>
+<p>£70 × 0.57% = £0.40.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Higher&quot;,&quot;Lower&quot;,&quot;The same&quot;]" data-answer="The same">
+<p class="pq-q"><strong>5.</strong> After five losses in a row, your chance of winning the next hand is:</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The same</strong></p>
+<p>Past results don't change the cards left.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="bjmyth">
+<h2>Tool: Other players simulator</h2>
+<p>Deal rounds alone and with two other players before you, playing well, always hitting to 16, or never taking a card. Compare your averages.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 6, swings and ruin: how far results spread around the average, and the chance of losing a whole bankroll.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/blackjack-engine.js"></script>
+<script src="/assets/blackjack-tools.js"></script>
+</body>
+</html>

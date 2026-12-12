@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swings and ruin: Blackjack Academy Module 6 | MathsWins</title>
+<meta name="description" content="Blackjack swings worked out: the spread of a round, of 100 and 1,000 rounds, and the chance of losing a 20, 50 or 100-stake bankroll in 1,000 rounds.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/blackjack/module-6/">
+<meta property="og:title" content="Swings and ruin: Blackjack Academy Module 6">
+<meta property="og:description" content="Blackjack swings worked out: the spread of a round, of 100 and 1,000 rounds, and the chance of losing a 20, 50 or 100-stake bankroll in 1,000 rounds.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/blackjack/module-6/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Swings and ruin","description":"Blackjack swings worked out: the spread of a round, of 100 and 1,000 rounds, and the chance of losing a 20, 50 or 100-stake bankroll in 1,000 rounds.","url":"https://mathswins.co.uk/academy/blackjack/module-6/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Blackjack Academy","url":"https://mathswins.co.uk/academy/blackjack/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/blackjack/06.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="blackjack" data-module="6">
+
+<div class="kicker"><a href="/academy/blackjack/">Blackjack Academy</a> · Module 6</div>
+<h1>Swings and ruin</h1>
+<p class="sub">How far results spread around the average, why a session says little about the edge, and the chance of losing a whole bankroll.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You play 100 rounds at £10 a round. The house edge says you lose about £5.70 on average.</p>
+<p>How likely is that to be what happens? How far from it do results land? And if you bring £200, how likely are you to lose it all over a long session?</p>
+<p>By the end of this module you'll be able to answer all three. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A round's result spreads about 1.11 stakes either side of an average of less than one hundredth of a stake, so over a session the swings dwarf the edge, and a bankroll of a few dozen stakes is often lost even though each round loses little on average.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>One round</div>
+<div><b>2</b>A session</div>
+<div><b>3</b>Ruin</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Read a round's results as chances of winning, losing and pushing.</li>
+<li>Work out the average and spread of a session.</li>
+<li>Explain why the spread grows more slowly than the average.</li>
+<li>Read the chance of ruin for a bankroll and a session length.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Blackjack Academy. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="blackjack.basic"></span></div><div class="range"><span data-tier-range="blackjack.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq9AMezzaFV9J1gPncwg0B" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="blackjack.advanced"></span></div><div class="range"><span data-tier-range="blackjack.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x2aEQ0IJ01h1cv9mVcwg0C" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="blackjack.master"></span></div><div class="range"><span data-tier-range="blackjack.master"></span></div><a class="buy" href="https://buy.stripe.com/14A9AM1MN7tJ08reHfcwg0D" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/blackjack/">See everything in Blackjack Academy</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>The edge is what blackjack costs on average; the spread is what it feels like. Knowing both is the difference between expecting a small, steady loss and understanding why sessions swing so far.</div>
+
+<h2><span class="num">1</span>One round</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Spread</dfn> (standard deviation): how far results typically land from the average; about two results in three land within one spread of it, and about 19 in 20 within two.</p></div>
+<p>Playing the strategy table in the course's game, a round comes out:</p>
+<div class="tw"><table><thead><tr><th>Result</th><th class="n">Chance</th></tr></thead>
+<tbody><tr><td>Won (by any amount)</td><td class="n">43.18%</td></tr><tr><td>Lost (by any amount)</td><td class="n">47.65%</td></tr><tr><td>Pushed (stake back)</td><td class="n">9.16%</td></tr></tbody></table></div>
+<p class="pln">You lose more rounds than you win, but blackjacks paid 3 to 2 and won doubles make up most of the gap: the average is a loss of 0.57% of a stake. Around that average a single round spreads about 1.11 stakes, about 195 times the average itself.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A round: won 43.18%, lost 47.65%, pushed 9.16%.</li>
+<li>Average −0.57% of a stake; spread 1.11 stakes.</li></ol></div>
+
+<h2><span class="num">2</span>A session</h2>
+<p>Over many rounds the average loss adds up round by round, but the spread grows only with the square root of the number of rounds, because good and bad rounds partly cancel.</p>
+<div class="box example"><span class="tag">Worked example: 100 rounds at £10</span>
+<div class="mb">Average loss: 100 × 0.57% × £10
+  = £5.70
+Spread: 1.114 × √100 × £10
+  = 1.114 × 10 × £10 = £111.40</div>
+<p class="pln">Over 100 rounds you lose £5.70 on average, but results typically land £111.40 either side of that. About 19 sessions in 20 land between losing £228.50 and winning £217.10: the average is a small part of what happens.</p></div>
+<div class="mb">1,000 rounds: average £57.00 lost,
+  spread £352.28</div>
+<p class="pln">Ten times the rounds: the average loss is ten times bigger, the spread only about three times. The longer you play, the more the result looks like the average, but it takes many thousands of rounds before the edge shows clearly.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Average: rounds × edge × stake.</li>
+<li>Spread: spread of a round × √rounds × stake.</li></ol></div>
+
+<h2><span class="num">3</span>Ruin</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Ruin</dfn>: losing the whole bankroll you brought. <dfn>Bankroll</dfn>: the money set aside for playing, here counted in stakes.</p></div>
+<p>Betting one stake a round for 1,000 rounds, following every path a session can take:</p>
+<div class="tw"><table><thead><tr><th>Bankroll</th><th class="n">Chance of ruin</th></tr></thead>
+<tbody><tr><td>20 stakes</td><td class="n">61.63%</td></tr><tr><td>50 stakes</td><td class="n">19.09%</td></tr><tr><td>100 stakes</td><td class="n">0.68%</td></tr></tbody></table></div>
+<p class="pln">With 20 stakes, a session of 1,000 rounds ends in ruin 62% of the time, even though the average loss over those rounds is only £57.00. The spread, not the edge, empties small bankrolls. With 100 stakes it happens 0.68% of the time.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>The average loss over 1,000 rounds at £10 is £57.00. So a £200 bankroll should comfortably last?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: it is lost 62% of the time.</strong> The spread over 1,000 rounds is £352.28, well over the bankroll. Most of the risk comes from the swings, not the edge.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>1,000 rounds: 20 stakes ruined 61.63%, 100 stakes 0.68%.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Average: £5.70 lost
+Spread: £111.40
+£200 over 1,000 rounds:
+  ruined <span class="hl">61.63%</span> of the time</div>
+<p class="pln">After 100 rounds at £10, the average loss is £5.70, but results typically land £111.40 either side, so the average is rarely what happens. Over 1,000 rounds, a £200 bankroll is lost 61.63% of the time.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"The edge is the drift; the spread is the waves. Over a session, the waves win."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is the average loss over 100 rounds at £10?</p>
+<p><strong>Q2.</strong> What is the spread over 100 rounds at £10?</p>
+<p><strong>Q3.</strong> How often is a 50-stake bankroll lost within 1,000 rounds?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £5.70.</strong> 100 × 0.57% × £10 = £5.70.<br>
+<em>Think: "Rounds times edge times stake."</em></p>
+<p><strong>Q2. £111.40.</strong> 1.114 × 10 × £10 = £111.40.<br>
+<em>Think: "Square root of the rounds."</em></p>
+<p><strong>Q3. 19.09% of the time.</strong> Following every path a session can take, the bankroll reaches zero 19.09% of the time.<br>
+<em>Think: "Bigger bankroll, much smaller risk."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> expecting to lose about the average each session. <span class="right">Right:</span> results spread £111.40 either side over 100 rounds.</li>
+<li><span class="wrong">Wrong:</span> judging a strategy by one session. <span class="right">Right:</span> the spread swamps the edge until thousands of rounds.</li>
+<li><span class="wrong">Wrong:</span> thinking a small bankroll lasts because the edge is small. <span class="right">Right:</span> 20 stakes are lost 61.63% of the time in 1,000 rounds.</li>
+<li><span class="wrong">Wrong:</span> thinking the spread grows like the average. <span class="right">Right:</span> it grows with the square root of the rounds.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Average = rounds × edge × stake
+Spread = 1.11 × √rounds × stake
+Ruin: from the bankroll calculator</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A round spreads 1.11 stakes; the edge is 0.57%.</li>
+<li>Over a session, the spread dwarfs the average.</li>
+<li>Small bankrolls are often lost, even though the edge is small.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 4 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="5.700000000000001">
+<p class="pq-q"><strong>1.</strong> What is the average loss over 100 rounds at £10?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£5.70</strong></p>
+<p>100 × 0.57% × £10 = £5.70.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="111.4">
+<p class="pq-q"><strong>2.</strong> What is the spread over 100 rounds at £10?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£111.40</strong></p>
+<p>1.114 × √100 × £10 = £111.40.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="352.27773134275753">
+<p class="pq-q"><strong>3.</strong> What is the spread over 1,000 rounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£352.28</strong></p>
+<p>1.114 × √1,000 × £10 = £352.28.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.6163">
+<p class="pq-q"><strong>4.</strong> How often is a 20-stake bankroll lost within 1,000 rounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>61.63%</strong></p>
+<p>Following every path a session can take: 61.63%.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="bjruin">
+<h2>Tool: Bankroll calculator</h2>
+<p>Type a stake, a bankroll in stakes and a number of rounds. It works out the average result, the spread and the chance of losing the bankroll.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 7, table rules: what each rule does to the house edge, and how to compare two tables.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/blackjack-engine.js"></script>
+<script src="/assets/blackjack-tools.js"></script>
+</body>
+</html>

@@ -690,7 +690,11 @@ var RELIES_ON = {
   'baccarat/04': [],
   'blackjack/01': [],
   'blackjack/02': [],
-  'blackjack/03': []
+  'blackjack/03': [],
+  'blackjack/04': [],
+  'blackjack/05': [],
+  'blackjack/06': [],
+  'blackjack/07': []
 };
 function lessonKey(entry) { return entry.course + '/' + (entry.module < 10 ? '0' : '') + entry.module; }
 // Every input and result a value is built from, itself included.

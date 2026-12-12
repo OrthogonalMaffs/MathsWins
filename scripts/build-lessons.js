@@ -425,6 +425,10 @@ var TOOLS = {
   bjplay: { title: 'Hand calculator', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
   bjsoft: { title: 'Soft hand calculator', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
   bjsplit: { title: 'Split calculator', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
+  bjside: { title: 'Side bet calculator', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
+  bjmyth: { title: 'Other players simulator', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
+  bjruin: { title: 'Bankroll calculator', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
+  bjrules: { title: 'Table rules calculator', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
 };
 
 // The empty tool, with its heading and a line on what it does. Without

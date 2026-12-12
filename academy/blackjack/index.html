@@ -227,14 +227,14 @@ a:hover{text-decoration:underline}
 <a class="mc" data-module="1" href="/academy/blackjack/module-1/"><span class="mc-n" aria-hidden="true">1</span><span class="mc-free">Free: start here</span><span class="mn">Hard hands</span><span class="md">The dealer&#39;s rule, bust chances, and the value of standing, hitting and doubling.</span><span class="mq">Module 1</span></a>
 <a class="mc locked" data-module="2" href="/academy/blackjack/module-2/"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Soft hands</span><span class="md">Hands with an ace counted as 11: why soft 17 is hit, and when soft hands are doubled.</span><span class="mq">Module 2<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
 <a class="mc locked" data-module="3" href="/academy/blackjack/module-3/"><span class="mc-n" aria-hidden="true">3</span><span class="mn">Pairs</span><span class="md">When splitting beats playing the pair as one hand, and the pairs a game with no hole card plays differently.</span><span class="mq">Module 3<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
-<div class="mc locked" data-module="4" onclick="loadMod('m4')"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Insurance & side bets</span><span class="md">EV analysis of every side bet. Spoiler: they're all negative</span><span class="mq">Tutorial + 10</span></div>
+<a class="mc locked" data-module="4" href="/academy/blackjack/module-4/"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Insurance</span><span class="md">Insurance, even money, perfect pairs and 21+3: how often each pays and what each costs.</span><span class="mq">Module 4<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
 </div>
 
 <h2 class="fs-band">Advanced<span data-price="blackjack.advanced"></span><span data-tier-range="blackjack.advanced"></span></h2>
 <div class="fs-lessons t-lime">
-<div class="mc locked" data-module="5" onclick="loadMod('m5')"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Myth destruction lab</span><span class="md">10,000-hand simulations demolishing "he took my card" and other fallacies</span><span class="mq">5 simulations</span></div>
-<div class="mc locked" data-module="6" onclick="loadMod('m6')"><span class="mc-n" aria-hidden="true">6</span><span class="mn">Bankroll & variance</span><span class="md">Ruin probability, Kelly criterion, session simulation</span><span class="mq">Tutorial + sim</span></div>
-<div class="mc locked" data-module="7" onclick="loadMod('m7')"><span class="mc-n" aria-hidden="true">7</span><span class="mn">Casino rules analyser</span><span class="md">Input your casino's rules. See exactly how each shifts the house edge</span><span class="mq">Interactive tool</span></div>
+<a class="mc locked" data-module="5" href="/academy/blackjack/module-5/"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Myths, tested</span><span class="md">Other players, &quot;due&quot; cards, decks and betting systems, each worked out or dealt for real.</span><span class="mq">Module 5<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
+<a class="mc locked" data-module="6" href="/academy/blackjack/module-6/"><span class="mc-n" aria-hidden="true">6</span><span class="mn">Swings and ruin</span><span class="md">How far results spread around the average, and the chance of losing a whole bankroll.</span><span class="mq">Module 6<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
+<a class="mc locked" data-module="7" href="/academy/blackjack/module-7/"><span class="mc-n" aria-hidden="true">7</span><span class="mn">Table rules</span><span class="md">What each rule does to the house edge, and how to compare two tables.</span><span class="mq">Module 7<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
 </div>
 
 <h2 class="fs-band">Master<span data-price="blackjack.master"></span><span data-tier-range="blackjack.master"></span></h2>
@@ -427,48 +427,7 @@ function getOpt(pC,dUp,canSp,canDb){
 function sc(p1,p2,dU,dH,lesson,cat){return{pCards:[mk(p1),mk(p2)],dUp:mk(dU),dHole:mk(dH||'7'),lesson,cat}}
 
 const SCENARIOS={
-  // Modules 1–3 are lesson pages (academy/blackjack/module-1/ to module-3/).
-  m4:[
-sc('10','9','A','10',
-    'You have 19 and the dealer shows an Ace. Insurance is offered. You think "I should protect my good hand." DON\'T. Insurance is a separate bet with a separate (negative) expected value. Your 19 is strong regardless. Decline insurance and play the hand.',
-    'Insurance with strong hand — DECLINE'),
-
-  sc('A','10','A','K',
-    'You have blackjack! Dealer shows Ace. You\'re offered "even money" — a guaranteed 1:1 payout instead of waiting to see if the dealer also has blackjack (which would push). Even money sounds safe. It\'s mathematically identical to insurance. The EV of declining is higher.',
-    'Even money on blackjack — DECLINE'),
-
-  sc('10','6','A','5',
-    'You have 16 (terrible) and dealer shows Ace. Insurance offered. "I\'m going to lose anyway, might as well insure." No. Insurance doesn\'t protect your hand — it\'s a completely separate bet. Two bad bets don\'t make a good one.',
-    'Insurance with weak hand — DECLINE'),
-
-  sc('5','5','A','7',
-    'You have 10 and dealer shows Ace. Good doubling hand, but insurance first? No. The insurance bet has a 7.7% house edge regardless of what you hold. Your hand doesn\'t change the probability of the dealer\'s hole card.',
-    'Insurance with doubling hand — DECLINE'),
-
-  sc('8','8','A','3',
-    'You have 8-8 (should split). Dealer shows Ace. Insurance offered before you act on your hand. Decline insurance, THEN split your 8s. Two separate decisions — don\'t let insurance distract you from the correct play.',
-    'Insurance before splitting — DECLINE'),
-
-  sc('A','6','A','9',
-    'Soft 17 vs dealer Ace. Insurance offered. Decline. Then HIT (soft 17 — always hit). Two correct decisions in one hand.',
-    'Insurance + soft 17 — DECLINE then HIT'),
-
-  sc('10','10','A','Q',
-    'You have 20. Dealer shows Ace. "I should protect my 20 — it\'s almost certainly a winner!" The temptation is highest here. But the maths doesn\'t change: insurance has a −7.7% EV no matter what you hold. Your 20 wins 92% of the time without insurance.',
-    'Insurance with 20 — DECLINE'),
-
-  sc('10','2','A','7',
-    'You have 12 vs dealer Ace. Insurance? No. And then? Hit. 12 vs Ace — hit and hope.',
-    'Insurance + hard 12 — DECLINE then HIT'),
-
-  sc('7','7','A','4',
-    '7-7 vs dealer Ace. Don\'t insure, don\'t split (dealer too strong). Just hit.',
-    'Insurance + pair decision — DECLINE'),
-
-  sc('10','3','A','6',
-    'Hard 13 vs dealer Ace. Decline insurance. Hit. Your 13 can\'t stand against an Ace.',
-    'Insurance + hard 13 — DECLINE then HIT'),
-],
+  // Modules 1–7 are lesson pages (academy/blackjack/module-1/ to module-7/).
   m10:[
 sc('10','6','10','7',
     'TRUE COUNT ≥ 0: Stand on 16 vs 10. Basic strategy says hit. But at TC 0 or above, the extra 10-value cards in the shoe make hitting slightly worse than standing. This is the #1 most valuable deviation — it adds about £3.30 per 100 hours of play.',
@@ -546,207 +505,6 @@ sc('10','6','10','7',
 };
 
 const TUTORIALS={
-  m4:`
-<div class="tut">
-<h3>Insurance: the casino's most profitable trick</h3>
-<p>When the dealer shows an Ace, you're offered "insurance" — a side bet that the dealer has blackjack. It pays 2:1 and costs half your original bet.</p>
-<p>Sounds reasonable. It's a trap. Here's why:</p>
-
-<div class="mb"><strong>The probability:</strong>
-
-Cards that give dealer BJ: 10, J, Q, K = <span class="pos">16 cards</span> per deck
-Cards that don't: everything else = <span class="neg">36 cards</span> per deck
-
-P(dealer blackjack | showing Ace) = 16/51 ≈ <span class="neg">31.4%</span>
-P(no blackjack) = 35/51 ≈ <span class="pos">68.6%</span></div>
-
-<div class="pln">In plain English: roughly 7 times out of 10, the dealer does NOT have blackjack. You lose your insurance bet 7 times out of 10.</div>
-
-<div class="mb"><strong>Expected value of a £10 insurance bet:</strong>
-
-Win (31.4%): +£20 return = <span class="pos">+£10 profit</span>
-Lose (68.6%): <span class="neg">−£10</span>
-
-EV = (0.314 × £10) + (0.686 × −£10)
-EV = £3.14 − £6.86 = <span class="neg">−£3.72</span>
-
-<strong>For every £10 of insurance you take, you lose £3.72 on average.</strong></div>
-
-<div class="pln">That's a house edge of 7.7% on the insurance bet alone — fifteen times worse than basic strategy blackjack (0.5%). The casino LOVES it when you take insurance.</div>
-
-<div class="dg">NEVER take insurance. Not with a good hand. Not with a bad hand. Not with blackjack. Not ever. The expected value is always negative.</div>
-
-<p>"But what about even money?" When you have blackjack and the dealer shows an Ace, taking "even money" is mathematically identical to taking insurance. Same bad bet, different name.</p>
-
-<h3>Side bets: where casinos really make money</h3>
-
-<p>Every side bet in every casino has a negative expected value. They exist to generate revenue, not to give you a chance.</p>
-
-<div class="mb"><strong>House edges compared:</strong>
-
-Blackjack (basic strategy): <span class="neg">0.5%</span> — the best bet in the casino
-Insurance: <span class="neg">7.7%</span> — 15× worse
-Perfect Pairs: <span class="neg">~5.8%</span> — 12× worse
-21+3 (poker-style): <span class="neg">~3.2%</span> — 6× worse
-Lucky Ladies: <span class="neg">~17.4%</span> — 35× worse
-Super 7s: <span class="neg">~12.6%</span> — 25× worse
-Roulette (single zero): <span class="neg">2.7%</span>
-UK slot machines: <span class="neg">2–10%</span>
-Lottery: <span class="neg">~50%</span> — the worst bet in existence</div>
-
-<div class="pt">The side bets with the biggest payouts have the biggest house edges. This is not a coincidence. High payouts fund higher house margins. The casino always wins on side bets — that's how they pay for the building.</div>
-
-<div class="pln">If someone tells you they "always do well" on Perfect Pairs, they're experiencing small-sample luck. Over 10,000 hands, Perfect Pairs will cost them 5.8% of every bet placed. That's not an opinion — it's arithmetic.</div>
-</div>
-`,
-  m6:`
-<div class="tut">
-<h3>Bankroll management: the strategy nobody teaches</h3>
-<p>Most blackjack education focuses on <em>how to play the cards</em>. Almost none focuses on <em>how to manage your money</em>. This is the module that keeps you in the game long enough for the maths to work.</p>
-
-<div class="pt">Even with perfect basic strategy, you will have losing sessions. Lots of them. Variance is real. The question isn't "will I lose?" — it's "can I survive the losing streaks?"</div>
-
-<h3>The numbers that matter</h3>
-
-<div class="mb"><strong>Standard deviation per hand (basic strategy, £25 bet):</strong>
-σ ≈ 1.14 × bet = <span class="pos">£28.50</span>
-
-<strong>Over 100 hands:</strong>
-Expected loss: 100 × £25 × 0.005 = <span class="neg">−£12.50</span>
-Standard deviation: √100 × £28.50 = <span class="pos">£285</span>
-
-This means in a typical 100-hand session:
-• 68% of the time you'll finish between −£297 and +£272
-• 95% of the time you'll finish between −£583 and +£558
-• 5% of the time you'll lose more than £583</div>
-
-<div class="pln">In plain English: even playing perfectly, you can easily lose £300-500 in a single session. That's normal variance, not bad play. If that amount would hurt you, your bet size is too high.</div>
-
-<h3>Risk of ruin</h3>
-
-<p>Risk of ruin is the probability of losing your entire bankroll before a specified goal. For a basic strategy player:</p>
-
-<div class="mb"><strong>Risk of ruin with £500 bankroll, £25 bet (20 units):</strong>
-Ruin probability ≈ <span class="neg">~40%</span> over 1000 hands
-
-<strong>Risk of ruin with £1250 bankroll, £25 bet (50 units):</strong>
-Ruin probability ≈ <span class="neg">~15%</span> over 1000 hands
-
-<strong>Risk of ruin with £2500 bankroll, £25 bet (100 units):</strong>
-Ruin probability ≈ <span class="pos">~2%</span> over 1000 hands</div>
-
-<div class="pt">Rule of thumb: your bankroll should be at least 50× your average bet. Below that, you're gambling with your ability to keep playing.</div>
-
-<h3>The Kelly criterion</h3>
-
-<p>How much should you bet when you have an edge (e.g. card counting)?</p>
-
-<div class="mb"><strong>Kelly fraction:</strong> f* = edge / variance
-
-For a card counter with a 1% edge:
-f* = 0.01 / 1.30 ≈ <span class="pos">0.77% of bankroll</span>
-
-With a £10,000 bankroll: optimal bet = £77
-
-<strong>Half-Kelly (recommended):</strong> £38.50
-Half-Kelly reduces variance dramatically with only a small reduction in growth rate. Most professional counters use half-Kelly or less.</div>
-
-<div class="pln">In plain English: even when the maths is in your favour, you should only bet a tiny fraction of your total bankroll. Professional card counters bet less than 1% of their bankroll per hand. If you're betting 10% of your bankroll per hand, you will go broke — it's just a matter of when.</div>
-
-<h3>Session expectations</h3>
-
-<div class="mb"><strong>A typical 2-hour casino session (80 hands at £25):</strong>
-
-Expected result: 80 × £25 × (−0.005) = <span class="neg">−£10</span>
-Standard deviation: √80 × £28.50 = <span class="pos">±£255</span>
-
-So your result will typically be between −£265 and +£245.
-That's a £510 swing — for an expected loss of just £10.
-
-<strong>This is why blackjack FEELS random even though the maths is precise.</strong></div>
-
-<div class="dg">If you can't afford to lose 10× your expected loss in a single session, you're betting too much. Expected loss of £10? Be prepared to lose £100. Expected loss of £50? Be prepared to lose £500. Variance is not your friend.</div>
-
-<div class="pt">The casino's edge is small (0.5% with basic strategy). But they have infinite bankroll and infinite time. You don't. Bankroll management is the only thing that keeps the small edge from eating you alive through variance.</div>
-</div>
-`,
-  m7:`
-<div class="tut">
-<h3>Casino rules analyser</h3>
-<p>Not all blackjack tables are equal. Each rule variation shifts the house edge. Some cost you fractions of a percent. Others cost you significantly more. Input your casino's rules below to see exactly what you're facing.</p>
-
-<div class="pt">The base house edge for a "standard" 6-deck game with favourable rules is approximately 0.40%. Every unfavourable rule adds to this.</div>
-</div>
-
-<div class="tut" id="rulesCalc">
-<h3>Your casino's rules</h3>
-
-<div style="margin:.4rem 0">
-<label style="font-size:.78rem;display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px solid var(--border)">
-  <span>Number of decks</span>
-  <select id="rc_decks" onchange="calcRules()" style="background:var(--bg);color:var(--gold);border:1px solid var(--border);padding:2px 6px;font-family:var(--fs-mono);font-size:.75rem">
-    <option value="1">1 deck</option>
-    <option value="2">2 decks</option>
-    <option value="6" selected>6 decks</option>
-    <option value="8">8 decks</option>
-  </select>
-</label>
-
-<label style="font-size:.78rem;display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px solid var(--border)">
-  <span>Dealer hits soft 17?</span>
-  <select id="rc_h17" onchange="calcRules()" style="background:var(--bg);color:var(--gold);border:1px solid var(--border);padding:2px 6px;font-family:var(--fs-mono);font-size:.75rem">
-    <option value="stand">Stands (S17) — better for you</option>
-    <option value="hit">Hits (H17) — worse for you</option>
-  </select>
-</label>
-
-<label style="font-size:.78rem;display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px solid var(--border)">
-  <span>Double after split (DAS)?</span>
-  <select id="rc_das" onchange="calcRules()" style="background:var(--bg);color:var(--gold);border:1px solid var(--border);padding:2px 6px;font-family:var(--fs-mono);font-size:.75rem">
-    <option value="yes" selected>Yes — better for you</option>
-    <option value="no">No</option>
-  </select>
-</label>
-
-<label style="font-size:.78rem;display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px solid var(--border)">
-  <span>Double on any two cards?</span>
-  <select id="rc_dbl" onchange="calcRules()" style="background:var(--bg);color:var(--gold);border:1px solid var(--border);padding:2px 6px;font-family:var(--fs-mono);font-size:.75rem">
-    <option value="any" selected>Any two cards — better</option>
-    <option value="910">9, 10, 11 only</option>
-    <option value="1011">10 and 11 only</option>
-  </select>
-</label>
-
-<label style="font-size:.78rem;display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px solid var(--border)">
-  <span>Surrender allowed?</span>
-  <select id="rc_surr" onchange="calcRules()" style="background:var(--bg);color:var(--gold);border:1px solid var(--border);padding:2px 6px;font-family:var(--fs-mono);font-size:.75rem">
-    <option value="late">Late surrender — better for you</option>
-    <option value="no" selected>No surrender</option>
-  </select>
-</label>
-
-<label style="font-size:.78rem;display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px solid var(--border)">
-  <span>Blackjack pays</span>
-  <select id="rc_bj" onchange="calcRules()" style="background:var(--bg);color:var(--gold);border:1px solid var(--border);padding:2px 6px;font-family:var(--fs-mono);font-size:.75rem">
-    <option value="3:2" selected>3:2 — standard</option>
-    <option value="6:5">6:5 — avoid this table</option>
-  </select>
-</label>
-
-<label style="font-size:.78rem;display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px solid var(--border)">
-  <span>Re-split Aces?</span>
-  <select id="rc_rsa" onchange="calcRules()" style="background:var(--bg);color:var(--gold);border:1px solid var(--border);padding:2px 6px;font-family:var(--fs-mono);font-size:.75rem">
-    <option value="yes">Yes — better</option>
-    <option value="no" selected>No</option>
-  </select>
-</label>
-</div>
-
-<div id="rulesResult" style="margin-top:.8rem;padding:.8rem;background:var(--bg);font-family:var(--fs-mono);font-size:.8rem;line-height:1.8"></div>
-
-<div class="pln" style="margin-top:.5rem">The single biggest red flag: <strong>6:5 blackjack</strong>. This alone adds 1.39% to the house edge. Never play at a 6:5 table. Walk away.</div>
-</div>
-`,
   m8:`
 <div class="tut">
 <h3>Card counting: applied probability</h3>
@@ -870,7 +628,7 @@ So your actual hourly result ranges from roughly −£265 to +£305.
 let curMod,scIdx,optP,totD,strk,scList;
 let pCards=[],dCards=[],hAct=false,dRev=false;
 
-const MOD_NAMES={m4:'4: Insurance & side bets',m5:'5: Myth destruction lab',m6:'6: Bankroll & variance',m7:'7: Casino rules analyser',m8:'8: Card counting theory',m9:'9: Counting speed drills',m10:'10: Strategy deviations',m11:'11: Full session replay'};
+const MOD_NAMES={m8:'8: Card counting theory',m9:'9: Counting speed drills',m10:'10: Strategy deviations',m11:'11: Full session replay'};
 
 function loadMod(id){
   if(window.mwAuth&&!mwAuth.canOpen('blackjack',parseInt(String(id).replace(/\D/g,''),10)))return;
@@ -897,13 +655,11 @@ function loadMod(id){
     document.getElementById('actR').style.display='none';
     document.getElementById('hudArea').style.display='none';
     document.getElementById('tutArea').innerHTML=TUTORIALS[id];
-    if (document.getElementById('rulesCalc')) calcRules();
     document.getElementById('lProg').textContent='Tutorial';
     document.getElementById('pFill').style.width='100%';
     return;
   }
   // Simulation modules
-  if(id==='m5'){loadMyth();return}
   if(id==='m9'){loadSpeed();return}
   if(id==='m11'){loadSession();return}
   // Fallback
@@ -1003,155 +759,6 @@ function handEnd(r){
 }
 
 function advSc(){document.getElementById('anl').className='an';scIdx++;loadSc()}
-
-// ════════════════════════════════════════
-//  MYTH LAB (M5) — placeholder
-// ════════════════════════════════════════
-function loadMyth(){
-  document.getElementById('feltArea').style.display='none';
-  document.getElementById('actR').style.display='none';
-  document.getElementById('hudArea').style.display='none';
-  document.getElementById('simA').className='sim';
-  
-  const myths = [
-    {
-      title: '"That player took my card!"',
-      desc: 'The most persistent myth: another player\'s bad decisions cost you money. "He hit on 17 and took the dealer\'s bust card!"',
-      truth: 'Another player\'s decisions are equally likely to HELP you as HURT you. Over thousands of hands, their impact on your expected value is exactly zero.',
-      simLabel1: 'You alone',
-      simLabel2: 'You + terrible player',
-      simColor1: 'var(--green-bright)',
-      simColor2: 'var(--gold)',
-    },
-    {
-      title: '"I\'m due a win"',
-      desc: 'You\'ve lost 8 hands in a row. Surely you\'re "due" a win? The cards must even out?',
-      truth: 'This is the Gambler\'s Fallacy. Cards don\'t have memory. Each hand is independent (in a freshly shuffled shoe). Losing 8 in a row doesn\'t make the 9th hand more likely to win. The probability is exactly the same as it was for hand 1.',
-      simLabel1: 'Win rate after 1 loss',
-      simLabel2: 'Win rate after 8 losses',
-      simColor1: 'var(--green-bright)',
-      simColor2: 'var(--gold)',
-    },
-    {
-      title: '"Third base controls the table"',
-      desc: 'The player sitting at "third base" (last to act before the dealer) supposedly controls the outcome for the whole table.',
-      truth: 'Third base has no more influence on the dealer\'s outcome than any other seat. The next card in the shoe is random. If the third base player "takes the dealer\'s bust card," the NEXT card could just as easily bust the dealer. It balances out.',
-      simLabel1: 'Win rate: you at 1st base',
-      simLabel2: 'Win rate: you at 3rd base',
-      simColor1: 'var(--green-bright)',
-      simColor2: 'var(--gold)',
-    },
-    {
-      title: '"More decks = worse for the player"',
-      desc: 'Casinos use 6 or 8 decks "to beat the players." More decks must be worse, right?',
-      truth: 'More decks DO slightly increase the house edge — but only by about 0.02% per additional deck beyond 1. Going from 1 deck to 6 decks adds about 0.06% to the house edge. That\'s real but tiny. The much bigger factor is the RULES: does the dealer hit soft 17? Can you double after splitting? Those matter 10× more than deck count.',
-      simLabel1: '1-deck house edge',
-      simLabel2: '6-deck house edge',
-      simColor1: 'var(--green-bright)',
-      simColor2: 'var(--gold)',
-    },
-    {
-      title: '"Betting systems beat the house"',
-      desc: 'Martingale, Fibonacci, 1-3-2-6... surely a clever betting pattern can overcome the house edge?',
-      truth: 'No betting system can change the expected value of a negative-expectation game. The Martingale (double after every loss) just trades many small wins for rare catastrophic losses. Over time, every system converges to the same house edge. The only thing that changes your edge is how you PLAY the cards — not how much you BET.',
-      simLabel1: 'Flat betting EV',
-      simLabel2: 'Martingale EV',
-      simColor1: 'var(--green-bright)',
-      simColor2: 'var(--gold)',
-    },
-  ];
-
-  let currentMyth = 0;
-
-  function renderMyth(idx) {
-    const m = myths[idx];
-    document.getElementById('tutArea').innerHTML = `
-      <div class="tut">
-        <h3>Myth ${idx+1}/5: ${m.title}</h3>
-        <p>${m.desc}</p>
-        <div class="pt">${m.truth}</div>
-        <div class="pln">Don't believe the maths? Click below to run 10,000 simulated hands and see for yourself.</div>
-      </div>`;
-    
-    const sim = document.getElementById('simA');
-    sim.className = 'sim show';
-    sim.innerHTML = `
-      <h3>Simulation: ${m.title}</h3>
-      <div class="sbr">
-        <div class="sbc"><div class="sbv" id="sv0">—</div><div class="sbo"><div class="sbi" id="sb0" style="height:0%;background:${m.simColor1}"></div></div><div class="sbl">${m.simLabel1}</div></div>
-        <div class="sbc"><div class="sbv" id="sv1">—</div><div class="sbo"><div class="sbi" id="sb1" style="height:0%;background:${m.simColor2}"></div></div><div class="sbl">${m.simLabel2}</div></div>
-      </div>
-      <div id="simStatus" style="font-family:var(--fs-mono);font-size:.72rem;color:var(--muted);margin:.3rem 0"></div>
-      <button class="nb" id="simRunBtn" onclick="runMythSim(${idx})">Run 10,000 Hands</button>
-      ${idx < myths.length - 1 ? '<button class="nb" style="background:var(--border);color:var(--text);margin-left:.3rem" onclick="nextMyth()">Next Myth →</button>' : '<button class="nb" style="background:var(--border);color:var(--text);margin-left:.3rem" onclick="back()">Finish Module →</button>'}`;
-  }
-
-  window.nextMyth = function() {
-    currentMyth++;
-    if (currentMyth < myths.length) renderMyth(currentMyth);
-  };
-
-  window.runMythSim = function(idx) {
-    const N = 10000;
-    let w1 = 0, t1 = 0, w2 = 0, t2 = 0;
-    document.getElementById('simRunBtn').style.display = 'none';
-    let i = 0;
-
-    function batch() {
-      const bs = 250;
-      for (let j = 0; j < bs && i < N; j++, i++) {
-        mkShoe();
-        // Sim 1: basic scenario
-        const r1 = simBasicHand();
-        t1++; if (r1 > 0) w1++;
-        // Sim 2: variant scenario (depends on myth)
-        mkShoe();
-        if (idx === 0) { 
-          // Bad player draws extra cards first
-          const bad = [dl(), dl()];
-          while (hv(bad) < 21 && Math.random() < 0.5) bad.push(dl());
-        }
-        const r2 = simBasicHand();
-        t2++; if (r2 > 0) w2++;
-      }
-      const p1 = Math.round(w1/t1*1000)/10;
-      const p2 = Math.round(w2/t2*1000)/10;
-      document.getElementById('sb0').style.height = Math.min(p1, 100) + '%';
-      document.getElementById('sv0').textContent = p1 + '%';
-      document.getElementById('sb1').style.height = Math.min(p2, 100) + '%';
-      document.getElementById('sv1').textContent = p2 + '%';
-      document.getElementById('simStatus').textContent = i + ' / ' + N;
-
-      if (i < N) requestAnimationFrame(batch);
-      else {
-        const diff = Math.abs(p1 - p2).toFixed(1);
-        document.getElementById('simStatus').innerHTML = 
-          '<strong>Result:</strong> ' + p1 + '% vs ' + p2 + '%. Difference: ' + diff + '%.<br>' +
-          '<span style="color:var(--gold)">Statistically negligible. The myth is busted.</span>';
-      }
-    }
-    requestAnimationFrame(batch);
-  };
-
-  renderMyth(0);
-}
-
-// Helper: simulate one hand with basic strategy
-function simBasicHand() {
-  const p = [dl(), dl()], d = [dl(), dl()];
-  while (hv(p) < 21) {
-    const opt = getOpt(p, d[0], false, p.length === 2);
-    if (opt.play === 'stand' || opt.play === 'double') break;
-    if (opt.play === 'hit') p.push(dl());
-    else break;
-  }
-  if (hv(p) > 21) return -1;
-  while (hv(d) < 17) d.push(dl());
-  if (hv(d) > 21) return 1;
-  if (hv(p) > hv(d)) return 1;
-  if (hv(p) < hv(d)) return -1;
-  return 0;
-}
 
 // ════════════════════════════════════════
 //  SPEED DRILLS (M9) — placeholder
@@ -1554,59 +1161,6 @@ function showRes(){
   show('results');
 }
 
-function calcRules(){
-  let edge = 0.40; // Base: 6-deck, S17, DAS, 3:2 BJ
-  const decks = parseInt(document.getElementById('rc_decks').value);
-  const h17 = document.getElementById('rc_h17').value;
-  const das = document.getElementById('rc_das').value;
-  const dbl = document.getElementById('rc_dbl').value;
-  const surr = document.getElementById('rc_surr').value;
-  const bj = document.getElementById('rc_bj').value;
-  const rsa = document.getElementById('rc_rsa').value;
-
-  let breakdown = [];
-
-  // Deck adjustment (base is 6)
-  if(decks===1){edge-=0.48;breakdown.push({rule:'1 deck',impact:-0.48})}
-  else if(decks===2){edge-=0.19;breakdown.push({rule:'2 decks',impact:-0.19})}
-  else if(decks===8){edge+=0.02;breakdown.push({rule:'8 decks',impact:+0.02})}
-
-  // Dealer hits soft 17
-  if(h17==='hit'){edge+=0.22;breakdown.push({rule:'Dealer hits soft 17',impact:+0.22})}
-
-  // No DAS
-  if(das==='no'){edge+=0.14;breakdown.push({rule:'No double after split',impact:+0.14})}
-
-  // Double restrictions
-  if(dbl==='910'){edge+=0.09;breakdown.push({rule:'Double 9-11 only',impact:+0.09})}
-  else if(dbl==='1011'){edge+=0.18;breakdown.push({rule:'Double 10-11 only',impact:+0.18})}
-
-  // Surrender
-  if(surr==='late'){edge-=0.08;breakdown.push({rule:'Late surrender',impact:-0.08})}
-
-  // Blackjack payout
-  if(bj==='6:5'){edge+=1.39;breakdown.push({rule:'6:5 blackjack payout',impact:+1.39})}
-
-  // Re-split aces
-  if(rsa==='yes'){edge-=0.08;breakdown.push({rule:'Re-split Aces',impact:-0.08})}
-
-  let html = '<strong>House edge breakdown:</strong><br><br>';
-  html += '<span style="color:var(--muted)">Base (6-deck, S17, DAS, 3:2):</span> <span style="color:var(--red-bright)">0.40%</span><br>';
-  breakdown.forEach(b=>{
-    const col = b.impact > 0 ? 'var(--red-bright)' : 'var(--green-bright)';
-    const sign = b.impact > 0 ? '+' : '';
-    html += '<span style="color:var(--muted)">' + b.rule + ':</span> <span style="color:'+col+'">' + sign + b.impact.toFixed(2) + '%</span><br>';
-  });
-  html += '<br><strong>Total house edge: <span style="color:'+(edge>1?'var(--red-bright)':'var(--gold)')+'">' + edge.toFixed(2) + '%</span></strong>';
-  
-  // Cost per hour
-  const costPerHr = (80 * 25 * edge / 100).toFixed(2);
-  html += '<br><span style="color:var(--muted)">At 80 hands/hr, £25 avg bet:</span> <span style="color:var(--red-bright)">−£' + costPerHr + '/hr</span>';
-
-  if(bj==='6:5') html += '<br><br><span style="color:var(--red-bright);font-weight:700">⚠ 6:5 BLACKJACK DETECTED. This single rule costs you more than all other rules combined. DO NOT PLAY AT THIS TABLE.</span>';
-
-  document.getElementById('rulesResult').innerHTML = html;
-}
 </script>
 </main>
 <!-- gen:gambling-notice -->

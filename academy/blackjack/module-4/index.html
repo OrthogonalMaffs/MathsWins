@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insurance: Blackjack Academy Module 4 | MathsWins</title>
+<meta name="description" content="Blackjack insurance worked out: with 6 decks it costs 7.40% of the insurance stake; even money, perfect pairs and 21+3 counted card by card.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/blackjack/module-4/">
+<meta property="og:title" content="Insurance: Blackjack Academy Module 4">
+<meta property="og:description" content="Blackjack insurance worked out: with 6 decks it costs 7.40% of the insurance stake; even money, perfect pairs and 21+3 counted card by card.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/blackjack/module-4/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Insurance","description":"Blackjack insurance worked out: with 6 decks it costs 7.40% of the insurance stake; even money, perfect pairs and 21+3 counted card by card.","url":"https://mathswins.co.uk/academy/blackjack/module-4/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Blackjack Academy","url":"https://mathswins.co.uk/academy/blackjack/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/blackjack/04.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="blackjack" data-module="4">
+
+<div class="kicker"><a href="/academy/blackjack/">Blackjack Academy</a> · Module 4</div>
+<h1>Insurance</h1>
+<p class="sub">Insurance, even money and two common side bets: how often each pays, what each costs on average, and why.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>The dealer shows an ace and offers insurance: half your stake again, paid 2 to 1 if the dealer's other card is a ten-value card. With 16 of every 52 cards counting ten, it sounds close to a fair bet.</p>
+<p>What does a £10 insurance bet cost on average? And if you have blackjack, is "even money" worth taking?</p>
+<p>By the end of this module you'll be able to work both out, and price any side bet from its pay table. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A side bet's value is what it wins times how often, less what it loses times how often; insurance pays 2 to 1 on a ten-value card that turns up 30.87% of the time, so it costs 7.40% of its stake, and the side bets cost more.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Insurance</div>
+<div><b>2</b>Even money</div>
+<div><b>3</b>Two side bets</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the chance the dealer's ace is joined by a ten-value card.</li>
+<li>Work out the value of insurance and of even money.</li>
+<li>Count perfect pairs and 21+3 hands and price them from a pay table.</li>
+<li>Explain why the pay table, not the name, decides what a side bet costs.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Blackjack Academy. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="blackjack.basic"></span></div><div class="range"><span data-tier-range="blackjack.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq9AMezzaFV9J1gPncwg0B" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="blackjack.advanced"></span></div><div class="range"><span data-tier-range="blackjack.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x2aEQ0IJ01h1cv9mVcwg0C" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="blackjack.master"></span></div><div class="range"><span data-tier-range="blackjack.master"></span></div><a class="buy" href="https://buy.stripe.com/14A9AM1MN7tJ08reHfcwg0D" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/blackjack/">See everything in Blackjack Academy</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Insurance is offered on every dealer ace, and side bets sit on most tables. Each is simple to count, and counting shows what each costs.</div>
+
+<h2><span class="num">1</span>Insurance</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Insurance</dfn>: a side bet, offered when the dealer shows an ace, that the dealer's other card is a ten-value card (ten, jack, queen or king). It pays 2 to 1. <dfn>Side bet</dfn>: a bet beside the main hand, settled on its own.</p></div>
+<p>A 6-deck shoe has 312 cards, 96 of them ten-value. With the dealer's ace out and nothing else counted, 311 cards are left.</p>
+<div class="box example"><span class="tag">Worked example: insurance, 6 decks</span>
+<div class="mb">Ten-value: 96 of 311 = 30.87%
+Won: 2 × 96 = 192
+Lost: 311 − 96 = 215
+Value: (192 − 215) ÷ 311
+  = −<span class="hl">7.40%</span></div>
+<p class="pln">Taken 311 times, once for each card left, an insurance bet of £1 would win 192 pounds and lose 215. It costs 7.40% of the insurance stake on average: £0.74 on £10. A fair payout would need ten-value cards a third of the time; they are 30.87%.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Insurance wins 30.87% of the time and pays 2 to 1.</li>
+<li>It costs 7.40% of the insurance stake.</li></ol></div>
+
+<h2><span class="num">2</span>Even money</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Even money</dfn>: when you have blackjack and the dealer shows an ace, the offer to be paid 1 to 1 at once instead of waiting. It is the same as insuring your blackjack.</p></div>
+<p>Your ace and ten-value card are out too, so 309 cards are left and 95 of them ten-value.</p>
+<div class="mb">Take it: £10 for certain
+Decline: no dealer blackjack
+  214 of 309 times
+Value of declining:
+  1.5 × 214 ÷ 309 = 103.88%</div>
+<p class="pln">Declining pays £10.39 on average on £10: £0.39 more than taking even money. Taking it trades that for certainty.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Even money is insurance on a blackjack.</li>
+<li>Declining is worth 103.88% of the stake; taking it, exactly 100%.</li></ol></div>
+
+<h2><span class="num">3</span>Two side bets</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Perfect pairs</dfn>: pays if your first two cards are a pair: same suit (perfect), same colour (coloured) or different colours (mixed). <dfn>21+3</dfn>: pays if your two cards and the dealer's upcard make a three-card poker hand: a flush, straight, three of a kind, or better.</p></div>
+<p>Each depends on its pay table, which differs from table to table. Two common ones:</p>
+<div class="box example"><span class="tag">Worked example: perfect pairs, paying 25, 12 and 6</span>
+<div class="mb">After your first card: 311 left
+Perfect 5, coloured 6, mixed 12
+Won: 25 × 5 + 12 × 6 + 6 × 12 = 269
+Lost: 288
+Value: (269 − 288) ÷ 311
+  = −6.11%</div>
+<p class="pln">Whatever your first card, 5 of the cards left are the same card in the same suit, 6 the same rank in the other suit of that colour, and 12 the same rank in the other colour. Paying 25, 12 and 6 to 1, the bet costs 6.11% of the stake.</p></div>
+<div class="mb">21+3, paying 9 to 1, sets of three:
+  5,013,320 in all, 485,096 paying
+Won: 9 × 485,096 = 4,365,864
+Lost: 4,528,224
+Value: (4,365,864 − 4,528,224)
+  ÷ 5,013,320 = −3.24%</div>
+<p class="pln">Of the 5,013,320 ways three cards can come from the shoe, 485,096 make a paying hand. At 9 to 1 the bet costs 3.24% of the stake on average. Other pay tables give other figures: the tool below works out two.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>One perfect pairs table pays 25 to 1 for a perfect pair. Another pays 30 to 1. So the second is the better bet?</p>
+<details><summary>Show the answer</summary>
+<p><strong>Not necessarily.</strong> The second table (30, 10, 5) pays less for coloured and mixed pairs, which are far more common. Count the whole table: with 6 decks, 25/12/6 costs 6.11% and 30/10/5 costs 5.79%.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A side bet's cost comes from its whole pay table.</li>
+<li>The perfect pairs bet at 25/12/6: 6.11%. 21+3 at 9 to 1: 3.24%.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Insurance on £10: £0.74 lost
+Even money: declining is worth
+  <span class="hl">£0.39</span> more on £10</div>
+<p class="pln">A £10 insurance bet costs £0.74 on average, because ten-value cards come 30.87% of the time and a fair price would need a third. With blackjack, declining even money is worth £0.39 more on average than taking it. These are averages: taking even money guarantees the win on that hand.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Count the cards that win, times the pay; take away the cards that lose. Then divide."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> With 6 decks and an ace showing, how often is the dealer's other card ten-value?</p>
+<p><strong>Q2.</strong> What does insurance cost, as a share of the insurance stake?</p>
+<p><strong>Q3.</strong> What does 21+3 at 9 to 1 cost on £10?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 30.87%.</strong> 96 ten-value cards among the 311 left: 96 ÷ 311 = 30.87%.<br>
+<em>Think: "Ninety-six in three hundred and eleven."</em></p>
+<p><strong>Q2. 7.40%.</strong> (215 − 192) ÷ 311 = 7.40%.<br>
+<em>Think: "Pays two, needs a third; gets less."</em></p>
+<p><strong>Q3. £0.32 on average.</strong> It costs 3.24% of the stake on average, which on £10 is £0.32.<br>
+<em>Think: "Count the hands, check the pay."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> thinking insurance protects your hand. <span class="right">Right:</span> it is a separate bet on the dealer's card, costing 7.40%.</li>
+<li><span class="wrong">Wrong:</span> counting 16 tens in every 52 cards when an ace is showing. <span class="right">Right:</span> the ace is out: 96 of 311.</li>
+<li><span class="wrong">Wrong:</span> judging a side bet by its top payout. <span class="right">Right:</span> count the whole pay table.</li>
+<li><span class="wrong">Wrong:</span> thinking even money is free money. <span class="right">Right:</span> declining is worth 103.88% of the stake on average.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Value = (won − lost) ÷ ways
+Insurance: 7.40% (six decks)
+Even money = insurance on blackjack
+Side bets: count the whole pay table</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Insurance costs 7.40% of its stake with 6 decks.</li>
+<li>Declining even money is worth more on average than taking it.</li>
+<li>Side bets cost what their pay tables say: count them.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 5 correct</p>
+<div class="box pq" data-format="count" data-answer="311">
+<p class="pq-q"><strong>1.</strong> How many cards are left when the dealer shows an ace, 6 decks, nothing else counted?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>311</strong></p>
+<p>312 − 1 = 311.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.3086816720257235">
+<p class="pq-q"><strong>2.</strong> What is the chance the dealer's other card is ten-value?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>30.87%</strong></p>
+<p>96 ÷ 311 = 30.87%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.07395498392282958">
+<p class="pq-q"><strong>3.</strong> What does insurance cost, as a share of its stake?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>7.40%</strong></p>
+<p>(215 − 192) ÷ 311 = 7.40%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="1.0388349514563107">
+<p class="pq-q"><strong>4.</strong> With blackjack against an ace, what is declining even money worth, as a share of the stake?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>103.88%</strong></p>
+<p>1.5 × 214 ÷ 309 = 103.88%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.06109324758842444">
+<p class="pq-q"><strong>5.</strong> What does the perfect pairs bet paying 25, 12 and 6 cost?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>6.11%</strong></p>
+<p>(288 − 269) ÷ 311 = 6.11%.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="bjside">
+<h2>Tool: Side bet calculator</h2>
+<p>Choose insurance, even money or a side bet, the decks and a stake. It counts every way the cards can come and works out what the bet costs.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 5, myths, tested: other players, "due" cards, seats, decks and betting systems, each worked out or dealt for real.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/blackjack-engine.js"></script>
+<script src="/assets/blackjack-tools.js"></script>
+</body>
+</html>

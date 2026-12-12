@@ -65,6 +65,37 @@ if (TOOLS.indexOf('bjsplit') !== -1) {
   [['0'], ['100001'], ['1.234']].forEach(function (v) { runs++; if (!use('bjsplit', v, ['7', '9', 'no', 'stand', '6']).error) failures.push('bjsplit ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
 }
 
+if (TOOLS.indexOf('bjside') !== -1) {
+  ['insurance', 'evenMoney', 'pp25', 'pp30', 'plus9', 'plus100'].forEach(function (bet) { ['4', '6', '8'].forEach(function (d) { STAKES.forEach(function (stk) { record('bjside', [stk], [bet, d], use('bjside', [stk], [bet, d]), true); }); }); });
+  has(use('bjside', ['10'], ['insurance', '6']), 'On the stake: £10.00 × −7.40% = −£0.74');
+  has(use('bjside', ['10'], ['evenMoney', '6']), 'On the stake: £10.00 × 103.88% = £10.39');
+  has(use('bjside', ['10'], ['pp25', '8']), '  = −4.10%');
+  has(use('bjside', ['10'], ['plus9', '6']), '  ÷ 5,013,320 = −3.24%');
+  [['0'], ['100001'], ['1.234']].forEach(function (v) { runs++; if (!use('bjside', v, ['insurance', '6']).error) failures.push('bjside ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('bjmyth') !== -1) {
+  var my = use('bjmyth', ['5,000'], []);
+  record('bjmyth', ['5,000'], [], my, true);
+  has(my, 'Worked out exactly: −0.57 stakes');
+  [['999'], ['50001'], ['2,000.5']].forEach(function (v) { runs++; if (!use('bjmyth', v, []).error) failures.push('bjmyth ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('bjruin') !== -1) {
+  for (var ru = 0; ru < 40; ru++) { var rv = [STAKES[rnd(STAKES.length)], String(1 + rnd(200)), String(1 + rnd(3000))]; record('bjruin', rv, [], use('bjruin', rv, []), true); }
+  var rn = use('bjruin', ['10', '20', '1,000'], []);
+  has(rn, '  = −£56.58'); has(rn, 'Chance of losing £200.00: 61.63%');
+  [['10', '0', '100'], ['10', '501', '100'], ['10', '20', '0'], ['10', '20', '5001'], ['10', '2.5', '100']].forEach(function (v) { runs++; if (!use('bjruin', v, []).error) failures.push('bjruin ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('bjrules') !== -1) {
+  var DS = ['4', '6', '8'], SO = ['stand', 'hit'], HO = ['no', 'yes'], DB = ['any', '9-11', '10-11'], DA = ['yes', 'no'], BJ = ['1.5', '1.2'];
+  for (var k = 0; k < 12; k++) {
+    var hole = HO[rnd(2)], ch = [DS[rnd(3)], SO[rnd(2)], hole, DB[rnd(3)], DA[rnd(2)], hole === 'yes' && rnd(2) ? 'yes' : 'no', BJ[rnd(2)]], st = STAKES[rnd(STAKES.length)];
+    record('bjrules', [st], ch, use('bjrules', [st], ch), true);
+  }
+  has(use('bjrules', ['10'], ['6', 'stand', 'no', 'any', 'yes', 'no', '1.5']), 'House edge: 0.57%');
+  has(use('bjrules', ['10'], ['6', 'stand', 'no', 'any', 'yes', 'no', '1.2']), 'Difference: 1.93 − 0.57 = 1.36 points');
+  runs++; if (!use('bjrules', ['10'], ['6', 'stand', 'no', 'any', 'yes', 'yes', '1.5']).error) failures.push('bjrules: accepted surrender with no hole card');
+}
+
 // Every blackjack tool must be run here; a new tool without cases fails.
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-blackjack-tools.js'); });
 
