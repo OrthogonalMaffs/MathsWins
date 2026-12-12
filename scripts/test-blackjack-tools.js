@@ -122,6 +122,29 @@ if (TOOLS.indexOf('bjindex') !== -1) {
   has(use('bjindex', [], ['16v10', 'yes']), 'Published index: 0');
 }
 
+if (TOOLS.indexOf('bjsession') !== -1) {
+  ['noDoubles', 'neverBust', 'mimic'].forEach(function (st) { [['50', '10'], ['200', '2.5'], ['1', '100000']].forEach(function (v) { record('bjsession', v, [st], use('bjsession', v, [st]), true); }); });
+  has(use('bjsession', ['100', '10'], ['mimic']), 'This style\'s house edge: 5.67%');
+  has(use('bjsession', ['100', '10'], ['noDoubles']), 'The strategy table\'s: 0.57%');
+  // The cost is a positive amount, and when every differing hand is listed it is their sum, to within the pennies of rounding.
+  for (var k2 = 0; k2 < 20; k2++) (function (lines) {
+    runs++;
+    var costLine = lines.filter(function (l) { return l.indexOf('Cost of the decisions: ') === 0; })[0] || '';
+    if (!/^Cost of the decisions: £\d+\.\d\d$/.test(costLine)) { failures.push('bjsession cost not a positive amount: ' + costLine); return; }
+    if (lines.some(function (l) { return l.indexOf('…and') === 0; })) return;
+    var sum = 0; lines.forEach(function (l) { var m = / not \w+: £(\d+\.\d\d)$|later cards played differently: £(\d+\.\d\d)$/.exec(l); if (m) sum += Number(m[1] || m[2]); });
+    var shown = Number(costLine.split('£')[1]), listed = lines.length - 4;
+    if (Math.abs(shown - sum) > 0.005 * listed + 0.0001) failures.push('bjsession cost ' + shown + ' is not the listed hands\' ' + sum.toFixed(2));
+  })(use('bjsession', ['10', '10'], ['mimic']).lines);
+  // Each listed hand is named as a pair, or as a soft or hard total, against the upcard; a soft 12 can only be a pair of aces.
+  for (var k = 0; k < 20; k++) use('bjsession', ['500', '10'], ['neverBust']).lines.forEach(function (l) {
+    if (/^(Hands|Cost|This style|The strategy|…and)/.test(l)) return;
+    runs++;
+    if (!/^(Pair of (ace|[2-9]|10)s|Soft 1[3-9]|Soft 20|Hard ([5-9]|1[0-9]|20)) against a dealer (ace|[2-9]|10): /.test(l)) failures.push('bjsession hand named wrongly: ' + l);
+  });
+  [['0', '10'], ['501', '10'], ['2.5', '10'], ['100', '0']].forEach(function (v) { runs++; if (!use('bjsession', v, ['mimic']).error) failures.push('bjsession ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+
 // Every blackjack tool must be run here; a new tool without cases fails.
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-blackjack-tools.js'); });
 

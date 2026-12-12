@@ -697,7 +697,8 @@ var RELIES_ON = {
   'blackjack/07': [],
   'blackjack/08': [],
   'blackjack/09': [],
-  'blackjack/10': []
+  'blackjack/10': [],
+  'blackjack/11': []
 };
 function lessonKey(entry) { return entry.course + '/' + (entry.module < 10 ? '0' : '') + entry.module; }
 // Every input and result a value is built from, itself included.

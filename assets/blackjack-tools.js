@@ -3,7 +3,7 @@
  * (/assets/blackjack-engine.js); these tools only take the inputs, call it and
  * show the result. Tools: bjplay (Module 1), bjsoft (Module 2), bjsplit (Module 3),
  * bjside (Module 4), bjmyth (Module 5), bjruin (Module 6), bjrules (Module 7),
- * bjcount (Module 8), bjdrill (Module 9), bjindex (Module 10).
+ * bjcount (Module 8), bjdrill (Module 9), bjindex (Module 10), bjsession (Module 11).
  */
 (function () {
   'use strict';
@@ -379,6 +379,54 @@
     run();
   }
 
+  // Module 11: a dealt session, each first decision priced against the
+  // strategy table by the engine.
+  var STYLE_NAMES = { table: 'The strategy table', noDoubles: 'Never doubles or splits', neverBust: 'Never takes a card that could bust', mimic: 'Plays like the dealer' };
+  var PLAY_NAMES = { stand: 'stand', hit: 'hit', double: 'double', split: 'split', surrender: 'surrender' };
+  function sessionTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Deals a session of hands from a shuffled 6-deck shoe in the course\'s game, played in the style you choose. For every hand it works out the average result of the style\'s play and of the strategy table\'s, and lists the hands where they differ with what the difference costs on average. The total is the average cost of the session\'s decisions, not its result: the cards themselves still decide whether you won.'));
+    var styleIn = select(form, 'Style', B.STYLES.filter(function (x) { return x !== 'table'; }).map(function (x) { return [x, STYLE_NAMES[x]]; }), 'noDoubles');
+    var nIn = field(form, 'Hands', '100');
+    var stakeIn = field(form, 'Stake (£)', '10');
+    button(form, 'Deal the session');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+    function run() {
+      var n = number(nIn.value, 500), stake = pounds(stakeIn.value, 100000), style = styleIn.value;
+      if (!(n >= 1 && n === Math.round(n))) return show(out, [problem('The hands must be a whole number from 1 to 500, such as 100.')]);
+      if (!(stake > 0)) return show(out, [problem('The stake must be an amount of pounds above 0 and no more than 100,000, with at most two decimal places, such as 10.')]);
+      var r = B.rules(), cards = [], total = 0, listed = [], differ = 0;
+      function fill() { cards = []; var c = B.shoe(6); for (var k = 0; k < 10; k++) for (var m = 0; m < c[k]; m++) cards.push(k); }
+      function deal() { var i = Math.floor(Math.random() * cards.length), c = cards[i]; cards[i] = cards[cards.length - 1]; cards.pop(); return c; }
+      fill();
+      for (var g = 0; g < n; g++) {
+        if (cards.length < 78) fill();
+        var a = deal(), up = deal(), b = deal();
+        var best = B.hand(r, a, b, up), mine = B.styleHand(r, a, b, up, style);
+        var cost = best.overall - mine.value;
+        if (cost > 0.00005) {
+          differ++; total += cost;
+          if (listed.length < 10) listed.push([a, b, up, mine.play, best.best, cost]);
+        }
+      }
+      var lines = ['Hands where the play differs: ' + differ + ' of ' + n];
+      listed.forEach(function (x) {
+        var h = B.handTotal([x[0], x[1]]), shown = Number(N.decimals(stake * x[5], 2));
+        lines.push((x[0] === x[1] ? 'Pair of ' + cardName(x[0]) + 's' : (h.soft ? 'Soft ' : 'Hard ') + h.total) + ' against a dealer ' + cardName(x[2]) + ': ' + (x[3] === x[4] ? 'later cards played differently' : PLAY_NAMES[x[3]] + ', not ' + PLAY_NAMES[x[4]]) + ': ' + signedMoney(shown));
+      });
+      if (differ > listed.length) lines.push('…and ' + (differ - listed.length) + ' more');
+      var edge = B.styleEdge(r, style), tableEdge = B.houseEdge(r);
+      lines.push('Cost of the decisions: ' + signedMoney(stake * total));
+      lines.push('This style\'s house edge: ' + fixed(edge * 100, 2) + '%');
+      lines.push('The strategy table\'s: ' + fixed(tableEdge * 100, 2) + '%');
+      var text = 'In this session ' + differ + ' of ' + n + ' hands were played differently from the strategy table, costing ' + signedMoney(stake * total) + ' on average at ' + signedMoney(stake) + ' a hand. Over every possible hand, this style gives the casino ' + fixed(edge * 100, 2) + '% of each stake, against ' + fixed(tableEdge * 100, 2) + '% for the strategy table: ' + signedMoney(100 * stake * (edge - tableEdge)) + ' more per 100 hands on average.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
   T.register('bjplay', function (ui) { playTool(ui, '9', '5', '9'); });
   T.register('bjsoft', function (ui) { playTool(ui, '0', '5', '7'); });
   T.register('bjsplit', splitTool);
@@ -389,4 +437,5 @@
   T.register('bjcount', countTool);
   T.register('bjdrill', drillTool);
   T.register('bjindex', indexTool);
+  T.register('bjsession', sessionTool);
 })();

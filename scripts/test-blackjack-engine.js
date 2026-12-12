@@ -22,7 +22,9 @@
  *  10. the chance of ruin against sampled paths;
  *  11. Perfect Pairs, 21+3 and even money against the published figures;
  *  12. counting: Hi-Lo, the shoe at a true count, the edge by count, and the
- *      Illustrious 18 against the published index numbers.
+ *      Illustrious 18 against the published index numbers;
+ *  13. playing styles, against the strategy table and the published figure
+ *      for playing like the dealer.
  *
  *   node scripts/test-blackjack-engine.js
  */
@@ -260,7 +262,10 @@ check(B.insurance(B.rules(), [T, T]).ten === 94, 'insurance counts the cards see
     ['Module 9 perCount', (B.houseEdge(r, B.atCount(4, 0)) - B.houseEdge(r, B.atCount(4, 3))) / 3, 0.0049],
     ['Module 10 stand0', -B.hand(hole, T, 5, T, B.atCount(4, 0)).options.stand, 0.5412], ['Module 10 hit0', -B.hand(hole, T, 5, T, B.atCount(4, 0)).options.hit, 0.5317],
     ['Module 10 stand3', -B.hand(hole, T, 5, T, B.atCount(4, 3)).options.stand, 0.5543], ['Module 10 hit3', -B.hand(hole, T, 5, T, B.atCount(4, 3)).options.hit, 0.5666],
-    ['Module 10 insurance at +3', B.insurance(hole, [], B.atCount(4, 3)).value, -0.0029]
+    ['Module 10 insurance at +3', B.insurance(hole, [], B.atCount(4, 3)).value, -0.0029],
+    ['Module 11 tableEdge', B.styleEdge(r, 'table'), 0.0057], ['Module 11 noDoublesEdge', B.styleEdge(r, 'noDoubles'), 0.0234],
+    ['Module 11 neverBustEdge', B.styleEdge(r, 'neverBust'), 0.0602], ['Module 11 mimicEdge', B.styleEdge(r, 'mimic'), 0.0567],
+    ['Module 11 stand13', -o(r, T, 2, 6).stand, 0.4746], ['Module 11 hit13', -o(r, T, 2, 6).hit, 0.2695]
   ].forEach(function (x) { check(Number(x[1].toFixed(x[3] || 4)) === x[2], 'lessons type ' + x[0] + ' as ' + x[2] + '; the engine gives ' + x[1].toFixed(6)); });
 })();
 
@@ -357,6 +362,23 @@ check(B.insurance(B.rules(), [T, T]).ten === 94, 'insurance counts the cards see
 [[5, 3, T], [5, 4, A], [5, 3, A]].forEach(function (x) {
   check(B.index(B.rules(), x[0], x[1], x[2], 'double', 'hit', 4) === null, 'no hole card: doubling ' + B.handTotal([x[0], x[1]]).total + ' v ' + B.CARDS[x[2]] + ' never pays from −10 to +10');
 });
+
+// 13. Playing styles: the strategy table's style is the house edge; no style
+// is worth more than the strategy table on any starting hand; playing like
+// the dealer against the published figure (Baldwin, Cantey, Maisel and
+// McDermott: −5.6%; Thorp: −5.73%), within 5.4% to 6.0% for this game.
+(function () {
+  var r = B.rules();
+  check(near(B.styleEdge(r, 'table'), B.houseEdge(r), 1e-12), 'the strategy table style is the house edge');
+  var worse = 0;
+  B.starts(r).forEach(function (s) {
+    var t = B.styleHand(r, s.a, s.b, s.up, 'table').value;
+    ['noDoubles', 'neverBust', 'mimic'].forEach(function (st) { if (B.styleHand(r, s.a, s.b, s.up, st).value > t + 1e-12) worse++; });
+  });
+  check(worse === 0, 'no style beats the strategy table on any starting hand: ' + worse);
+  var mimic = B.styleEdge(r, 'mimic');
+  check(mimic > 0.054 && mimic < 0.060, 'playing like the dealer: ' + (mimic * 100).toFixed(2) + '%');
+})();
 
 if (failures.length) {
   console.log('Blackjack engine:\n  ' + failures.slice(0, 40).join('\n  ') + (failures.length > 40 ? '\n  …and ' + (failures.length - 40) + ' more' : ''));

@@ -432,6 +432,7 @@ var TOOLS = {
   bjcount: { title: 'True count calculator', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
   bjdrill: { title: 'Counting practice', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
   bjindex: { title: 'Index number calculator', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
+  bjsession: { title: 'Session review', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
 };
 
 // The empty tool, with its heading and a line on what it does. Without

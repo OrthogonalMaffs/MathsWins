@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session review: Blackjack Academy Module 11 | MathsWins</title>
+<meta name="description" content="Blackjack session review: what each mistake costs, and the house edge of common styles, from 0.57% (strategy table) to 5.67% (like the dealer).">
+<link rel="canonical" href="https://mathswins.co.uk/academy/blackjack/module-11/">
+<meta property="og:title" content="Session review: Blackjack Academy Module 11">
+<meta property="og:description" content="Blackjack session review: what each mistake costs, and the house edge of common styles, from 0.57% (strategy table) to 5.67% (like the dealer).">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/blackjack/module-11/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Session review","description":"Blackjack session review: what each mistake costs, and the house edge of common styles, from 0.57% (strategy table) to 5.67% (like the dealer).","url":"https://mathswins.co.uk/academy/blackjack/module-11/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Blackjack Academy","url":"https://mathswins.co.uk/academy/blackjack/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/blackjack/11.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="blackjack" data-module="11">
+
+<div class="kicker"><a href="/academy/blackjack/">Blackjack Academy</a> · Module 11</div>
+<h1>Session review</h1>
+<p class="sub">What each kind of mistake costs, which mistakes matter, and what common playing styles cost over a session.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A friend plays like the dealer: hit to 16, stand on 17, never double or split. "If it's good enough for the house, it's good enough for me."</p>
+<p>What does that cost over 100 hands at £10, compared with the strategy table? And which single mistakes cost the most?</p>
+<p>By the end of this module you'll be able to answer both. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A mistake costs the difference between the average results of the best play and the play made; some cost a fraction of a penny per pound, others a third of the stake, and a whole style of play adds them up into its own house edge.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>What a decision costs</div>
+<div><b>2</b>Playing styles</div>
+<div><b>3</b>Where the cost comes from</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out what a single decision costs.</li>
+<li>Tell costly mistakes from cheap ones.</li>
+<li>Read the house edge of a playing style.</li>
+<li>Work out what a style costs over a session.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Blackjack Academy. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="blackjack.basic"></span></div><div class="range"><span data-tier-range="blackjack.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq9AMezzaFV9J1gPncwg0B" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="blackjack.advanced"></span></div><div class="range"><span data-tier-range="blackjack.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x2aEQ0IJ01h1cv9mVcwg0C" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="blackjack.master"></span></div><div class="range"><span data-tier-range="blackjack.master"></span></div><a class="buy" href="https://buy.stripe.com/14A9AM1MN7tJ08reHfcwg0D" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/blackjack/">See everything in Blackjack Academy</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Most of the cost of playing blackjack badly comes from a few kinds of hands. Knowing which ones turns the strategy table from a list to memorise into a short list of what matters.</div>
+
+<h2><span class="num">1</span>What a decision costs</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Cost of a decision</dfn>: the average result of the best play minus that of the play made, for the same hand. It is an average: on the hand itself the cards may well reward the mistake.</p></div>
+<div class="mb">Stand on 16 v 10, not hit:
+  £10 × (57.66% − 57.06%) = £0.06
+Hit 11 v 6, not double:
+  £10 × (68.03% − 34.02%) = £3.40
+Stand on 13 v 7, not hit:
+  £10 × (47.46% − 26.95%) = £2.05</div>
+<p class="pln">Standing on 16 against a 10 is the mistake people worry about most, and it costs £0.06 per £10: the two plays are almost equally bad. Not doubling 11 against a 6 costs £3.40, and standing on 13 against a 7 costs £2.05.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A decision costs the difference in average results.</li>
+<li>Some close calls cost pennies; missed doubles and stiff stands cost pounds.</li></ol></div>
+
+<h2><span class="num">2</span>Playing styles</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Playing style</dfn>: a simple rule some players follow instead of the strategy table.</p></div>
+<p>Each style's house edge, over every starting hand in the course's game:</p>
+<div class="tw"><table><thead><tr><th>Style</th><th class="n">House edge</th></tr></thead>
+<tbody><tr><td>The strategy table</td><td class="n">0.57%</td></tr><tr><td>Never doubles or splits</td><td class="n">2.34%</td></tr><tr><td>Plays like the dealer</td><td class="n">5.67%</td></tr><tr><td>Never takes a card that could bust</td><td class="n">6.02%</td></tr></tbody></table></div>
+<p class="pln">Never doubling or splitting, while playing every hit and stand correctly, quadruples the edge. Playing like the dealer multiplies it nearly ten times: the player busts first, and a hand that busts loses even if the dealer then busts too. Never risking a bust is worse still: it stands on stiff hands the dealer will usually beat.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Strategy table 0.57%; like the dealer 5.67%.</li></ol></div>
+
+<h2><span class="num">3</span>Where the cost comes from</h2>
+<p>Copying the dealer gives the casino one advantage it can't give up: the player acts first. When both would bust, the player's bust has already lost. The dealer gives a little back by paying blackjack 3 to 2, but the player gives up doubling and splitting, which are where most of the player's gains come from.</p>
+<p class="pln">So the most valuable things in the strategy table are the doubles and the splits, and standing on stiff hands against weak upcards: the plays a cautious or copying player leaves out.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>The dealer's rule is fixed by the casino, so it must be the best way to play?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: the casino's edge comes from acting second, not from the rule.</strong> Played by the player, the same rule costs 5.67% of each stake, about 10 times the strategy table's 0.57%.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The dealer's edge comes from acting last.</li>
+<li>Doubles and splits are most of the player's gains.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Like the dealer:
+  100 × £10 × 5.67% = £56.70
+Strategy table:
+  100 × £10 × 0.57% = £5.70
+Extra: <span class="hl">£51.00</span> per 100 hands</div>
+<p class="pln">Playing like the dealer costs £56.70 per 100 hands at £10 on average, against £5.70 with the strategy table: £51.00 more. The single costliest mistakes are missed doubles and splits, and standing on stiff hands against strong upcards; 16 against a 10 hardly matters.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Price the mistake: best average minus mine. Doubles, splits and stiff hands first."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What does standing on 16 against a 10 cost, on £10?</p>
+<p><strong>Q2.</strong> What does hitting 11 against a 6, instead of doubling, cost on £10?</p>
+<p><strong>Q3.</strong> Never doubling or splitting: what house edge?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £0.06.</strong> £10 × (57.66% − 57.06%) = £0.06.<br>
+<em>Think: "Almost a coin toss."</em></p>
+<p><strong>Q2. £3.40.</strong> £10 × (68.03% − 34.02%) = £3.40.<br>
+<em>Think: "Half the gain thrown away."</em></p>
+<p><strong>Q3. 2.34%.</strong> Over every starting hand, playing hits and stands well but never doubling or splitting: 2.34%.<br>
+<em>Think: "Four times the strategy table."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> worrying most about 16 against a 10. <span class="right">Right:</span> it costs £0.06 per £10; missed doubles cost far more.</li>
+<li><span class="wrong">Wrong:</span> copying the dealer. <span class="right">Right:</span> it costs 5.67% of each stake.</li>
+<li><span class="wrong">Wrong:</span> never risking a bust. <span class="right">Right:</span> it costs 6.02%.</li>
+<li><span class="wrong">Wrong:</span> judging a decision by how the hand came out. <span class="right">Right:</span> judge it by its average result.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Cost = best average − average of play
+Session cost = hands × stake × edge
+Biggest gains: doubles and splits</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Each mistake has a price: the difference in average results.</li>
+<li>Styles add their mistakes into their own house edge.</li>
+<li>Doubles, splits and stiff hands matter most.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 4 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="2.051">
+<p class="pq-q"><strong>1.</strong> What does standing on 13 against a 7 cost, on £10?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£2.05</strong></p>
+<p>£10 × (47.46% − 26.95%) = £2.05.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="56.7">
+<p class="pq-q"><strong>2.</strong> What does playing like the dealer cost per 100 hands at £10?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£56.70</strong></p>
+<p>100 × £10 × 5.67% = £56.70.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="51.00000000000001">
+<p class="pq-q"><strong>3.</strong> How much more is that than the strategy table?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£51.00</strong></p>
+<p>100 × £10 × (5.67% − 0.57%) = £51.00.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Standing on 16 against a 10&quot;,&quot;Hitting 11 against a 6 instead of doubling&quot;,&quot;Standing on 13 against a 7&quot;]" data-answer="Hitting 11 against a 6 instead of doubling">
+<p class="pq-q"><strong>4.</strong> Which of these costs the most, on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Hitting 11 against a 6 instead of doubling</strong></p>
+<p>£3.40, against £0.06 and £2.05.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="bjsession">
+<h2>Tool: Session review</h2>
+<p>Choose a playing style and deal a session. It lists the hands the style plays differently from the strategy table and what each costs on average.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">That is the end of the course. Its formula cards together are a summary of everything it has covered.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/blackjack-engine.js"></script>
+<script src="/assets/blackjack-tools.js"></script>
+</body>
+</html>
