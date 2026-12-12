@@ -74,7 +74,7 @@
     {
       slug: 'baccarat', name: "BACCARAT BREAKDOWN", accent: '#b8860b', modules: 4,
       tiers: { full: 1.99 },
-      desc: "The game with no decisions to make — and the casino still wins. Player, Banker, Tie: the full probability breakdown. Why the scorecard is a trap.",
+      desc: "How the cards are dealt, the Banker drawing table, Banker, Player and Tie worked out exactly, what commission does, and how often scorecard runs turn up.",
       stats: [{ num: "1.06%", label: "Banker edge", color: "#b8860b" }, { num: "14.36%", label: "Tie edge", color: "var(--red)" }, { num: "0", label: "Decisions" }]
     },
     {

@@ -276,6 +276,96 @@
     return out({ win: r.win, lose: r.lose, push: r.push, payout: r.payout, value: v });
   }
 
+  // --- Baccarat ------------------------------------------------------------------------
+  // Card values: ace 1, two to nine their number, ten and the court cards 0.
+  // A hand's total is the last digit of the sum of its cards.
+  function handTotal(cards) { var t = 0; for (var i = 0; i < cards.length; i++) t += cards[i]; return t % 10; }
+
+  // Does the Player draw a third card? Not on a natural (either hand 8 or 9);
+  // otherwise on 0 to 5.
+  function playerDraws(player, banker) {
+    if (player >= 8 || banker >= 8) return false;
+    return player <= 5;
+  }
+
+  // Does the Banker draw a third card? p3 is the Player's third card's value, or
+  // null when the Player stood. Never after a natural.
+  function bankerDraws(banker, p3, player) {
+    if (player != null && (player >= 8 || banker >= 8)) return false;
+    if (banker >= 7) return false;
+    if (p3 == null) return banker <= 5;
+    if (banker <= 2) return true;
+    if (banker === 3) return p3 !== 8;
+    if (banker === 4) return p3 >= 2 && p3 <= 7;
+    if (banker === 5) return p3 >= 4 && p3 <= 7;
+    return p3 === 6 || p3 === 7; // banker 6
+  }
+
+  // Deal a coup from given cards (values), following the rules. cards: [p1, p2, b1, b2, ...third cards in order].
+  function playCoup(p1, p2, b1, b2, next) {
+    var player = handTotal([p1, p2]), banker = handTotal([b1, b2]), p3 = null, b3 = null, i = 0;
+    var natural = player >= 8 || banker >= 8;
+    if (playerDraws(player, banker)) { p3 = next[i++]; player = handTotal([p1, p2, p3]); }
+    if (!natural && bankerDraws(banker, p3, null)) { b3 = next[i++]; banker = handTotal([b1, b2, b3]); }
+    return { player: player, banker: banker, p3: p3, b3: b3, natural: natural,
+      result: player > banker ? 'player' : banker > player ? 'banker' : 'tie' };
+  }
+
+  // Exact chances for a shoe of `decks` decks, by going through every order the
+  // rules can use the first six cards in, each weighted by how many ways the shoe
+  // can deal it (cards are not replaced). Returns the chance of each result, the
+  // chance of a tie on each total, and of a Banker win with a total of 6.
+  var shoeCache = {};
+  function shoe(decks) {
+    if (!(decks >= 1 && decks <= 8 && decks === Math.round(decks))) return null;
+    if (shoeCache[decks]) return shoeCache[decks];
+    var count = [16 * decks]; for (var v = 1; v <= 9; v++) count.push(4 * decks);
+    var size = 52 * decks;
+    var banker = 0, player = 0, tie = 0, banker6 = 0, ties = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], naturals = 0;
+    function take(v, left) { var w = count[v] / left; count[v]--; return w; }
+    for (var p1 = 0; p1 < 10; p1++) { var w1 = take(p1, size);
+     for (var b1 = 0; b1 < 10; b1++) { var w2 = w1 * take(b1, size - 1);
+      for (var p2 = 0; p2 < 10; p2++) { var w3 = w2 * take(p2, size - 2);
+       for (var b2 = 0; b2 < 10; b2++) { var w4 = w3 * take(b2, size - 3);
+        var pt = (p1 + p2) % 10, bt = (b1 + b2) % 10;
+        var add = function (w, ptot, btot) {
+          if (ptot > btot) player += w; else if (btot > ptot) { banker += w; if (btot === 6) banker6 += w; } else { tie += w; ties[ptot] += w; }
+        };
+        if (pt >= 8 || bt >= 8) { naturals += w4; add(w4, pt, bt); }
+        else if (pt <= 5) {
+          for (var p3 = 0; p3 < 10; p3++) { var w5 = w4 * take(p3, size - 4); var pt3 = (pt + p3) % 10;
+            if (bankerDraws(bt, p3, null)) {
+              for (var b3 = 0; b3 < 10; b3++) { var w6 = w5 * take(b3, size - 5); add(w6, pt3, (bt + b3) % 10); count[b3]++; }
+            } else add(w5, pt3, bt);
+            count[p3]++; }
+        } else if (bt <= 5) {
+          for (var c3 = 0; c3 < 10; c3++) { var w7 = w4 * take(c3, size - 4); add(w7, pt, (bt + c3) % 10); count[c3]++; }
+        } else add(w4, pt, bt);
+        count[b2]++; }
+       count[p2]++; }
+      count[b1]++; }
+     count[p1]++; }
+    var r = { decks: decks, banker: banker, player: player, tie: tie, banker6: banker6, ties: ties, naturals: naturals };
+    shoeCache[decks] = r;
+    return r;
+  }
+
+  // Each bet's value per pound staked. Banker and Player push on a tie.
+  // commission: the share taken from a Banker win (0.05 usually); halfOn6: a
+  // Banker win with a total of 6 pays half (the usual "no commission" rule).
+  function baccaratBet(decks, bet, o) {
+    var s = shoe(decks); if (!s) return null; o = o || {};
+    if (bet === 'banker') {
+      var c = o.commission == null ? 0.05 : o.commission;
+      var paid = o.halfOn6 ? (s.banker - s.banker6) + 0.5 * s.banker6 : s.banker * (1 - c);
+      var v = paid - s.player;
+      return { win: s.banker, lose: s.player, push: s.tie, value: v, edge: -v };
+    }
+    if (bet === 'player') { var pv = s.player - s.banker; return { win: s.player, lose: s.banker, push: s.tie, value: pv, edge: -pv }; }
+    if (bet === 'tie') { var pays = o.tiePays == null ? 8 : o.tiePays, tv = s.tie * pays - (1 - s.tie); return { win: s.tie, lose: 1 - s.tie, push: 0, value: tv, edge: -tv, pays: pays }; }
+    return null;
+  }
+
   var api = {
     betValue: betValue, WHEELS: WHEELS, BETS: BETS, rouletteBet: rouletteBet,
     runChance: runChance,
@@ -284,7 +374,8 @@
     runsExpected: runsExpected, MOST_SESSION_SPINS: MOST_SESSION_SPINS, flatSession: flatSession,
     diceWays: diceWays, beforeSeven: beforeSeven, POINTS: POINTS, passLine: passLine, dontPass: dontPass,
     rollsPerDecision: rollsPerDecision, oddsPayout: oddsPayout, pointChance: pointChance, passWithOdds: passWithOdds,
-    CRAPS_BETS: CRAPS_BETS, crapsBet: crapsBet
+    CRAPS_BETS: CRAPS_BETS, crapsBet: crapsBet,
+    handTotal: handTotal, playerDraws: playerDraws, bankerDraws: bankerDraws, playCoup: playCoup, shoe: shoe, baccaratBet: baccaratBet
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwCasino = api;

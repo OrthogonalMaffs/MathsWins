@@ -22,7 +22,11 @@
  *      pass lines against exact fractions (244/495; 949/1980, 976/1980) and a
  *      simulation of the rules; every other bet against a direct count over
  *      the dice and the published edges; rolls per decision against 557/165
- *      and a simulation; pass plus odds against the published combined edges.
+ *      and a simulation; pass plus odds against the published combined edges;
+ *   8. baccarat: the drawing rules against the printed table, cell by cell;
+ *      every shoe's chances against a second count that deals six cards
+ *      through playCoup, and against a simulation of shuffled shoes; the
+ *      edges against the published figures for 1, 6 and 8 decks.
  *
  *   node scripts/test-casino-engine.js
  */
@@ -266,8 +270,88 @@ C.POINTS.forEach(function (t) { var p = C.beforeSeven(t); check(near(p * C.oddsP
   check(near(C.passWithOdds(k[0]).lossPerDecision, 7 / 495, 1e-15), 'odds don\'t change the loss per decision');
 });
 
+// 8. Baccarat.
+check(C.handTotal([7, 8]) === 5 && C.handTotal([0, 6]) === 6 && C.handTotal([9, 9, 9]) === 7, 'hand totals are the last digit');
+// The Banker's printed table: rows the Banker's total 0-7, columns the Player's
+// third card 0-9 then "Player stood". D draws, S stands.
+var TABLE = {
+  0: 'DDDDDDDDDD D', 1: 'DDDDDDDDDD D', 2: 'DDDDDDDDDD D',
+  3: 'DDDDDDDDSD D', 4: 'SSDDDDDDSS D', 5: 'SSSSDDDDSS D',
+  6: 'SSSSSSDDSS S', 7: 'SSSSSSSSSS S'
+};
+Object.keys(TABLE).forEach(function (b) {
+  var row = TABLE[b];
+  for (var p3 = 0; p3 <= 9; p3++) check(C.bankerDraws(Number(b), p3, null) === (row[p3] === 'D'), 'Banker on ' + b + ', Player\'s third card ' + p3);
+  check(C.bankerDraws(Number(b), null, null) === (row[11] === 'D'), 'Banker on ' + b + ' when the Player stood');
+});
+for (var pt = 0; pt <= 9; pt++) for (var btt = 0; btt <= 9; btt++) check(C.playerDraws(pt, btt) === (pt <= 5 && btt <= 7), 'Player on ' + pt + ' against ' + btt);
+check(C.playCoup(0, 0, 9, 0, [5, 5]).result === 'banker' && C.playCoup(0, 0, 9, 0, [5, 5]).p3 === null, 'a natural stops the coup');
+check(C.playCoup(2, 2, 3, 0, [8, 9]).b3 === null, 'Banker 3 stands on the Player\'s third card 8');
+// A second count: every six-card start, dealt by playCoup, weighted by the shoe.
+function secondCount(decks) {
+  var count = [16 * decks], size = 52 * decks, out = { banker: 0, player: 0, tie: 0 }, cards = [];
+  for (var v = 1; v <= 9; v++) count.push(4 * decks);
+  // How many cards the rules use, judged from the cards dealt so far.
+  function needed() {
+    if (cards.length < 4) return 99;
+    var pt = (cards[0] + cards[1]) % 10, bt = (cards[2] + cards[3]) % 10;
+    if (pt >= 8 || bt >= 8) return 4;
+    if (pt <= 5) { if (cards.length < 5) return 99; return C.bankerDraws(bt, cards[4], null) ? 6 : 5; }
+    return C.bankerDraws(bt, null, null) ? 5 : 4;
+  }
+  (function deal(w) {
+    if (cards.length === needed()) { out[C.playCoup(cards[0], cards[1], cards[2], cards[3], cards.slice(4)).result] += w; return; }
+    for (var c = 0; c < 10; c++) {
+      if (!count[c]) continue;
+      var ww = w * count[c] / (size - cards.length);
+      count[c]--; cards.push(c); deal(ww); cards.pop(); count[c]++;
+    }
+  })(1);
+  return out;
+}
+[1, 8].forEach(function (d) {
+  var a = C.shoe(d), b = secondCount(d);
+  ['banker', 'player', 'tie'].forEach(function (k) { check(near(a[k], b[k], 1e-12), d + ' deck(s): ' + k + ' ' + a[k] + ', second count ' + b[k]); });
+});
+for (var d = 1; d <= 8; d++) { var sh = C.shoe(d); check(near(sh.banker + sh.player + sh.tie, 1, 1e-11), d + ' deck(s): the chances add to 1'); }
+// A simulation: shuffled one-deck shoes, a fresh shoe for every coup.
+(function () {
+  var seed = 97, coups = 200000, tally = { banker: 0, player: 0, tie: 0 };
+  function rand() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var deck = []; for (var v = 0; v < 52; v++) deck.push(Math.min(Math.floor(v / 4) + 1, 10) % 10);
+  for (var g = 0; g < coups; g++) {
+    for (var i = 0; i < 6; i++) { var j = i + Math.floor(rand() * (52 - i)), t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
+    tally[C.playCoup(deck[0], deck[1], deck[2], deck[3], deck.slice(4, 6)).result]++;
+  }
+  var one = C.shoe(1);
+  ['banker', 'player', 'tie'].forEach(function (k) {
+    var sd = Math.sqrt(one[k] * (1 - one[k]) / coups);
+    check(Math.abs(tally[k] / coups - one[k]) < 4 * sd, 'simulated one-deck ' + k + ': ' + tally[k] / coups + ', exact ' + one[k]);
+  });
+})();
+// Published edges (Wizard of Odds, baccarat basics), to the places published.
+[[8, 'banker', {}, 1.06, 2], [8, 'player', {}, 1.24, 2], [8, 'tie', {}, 14.36, 2], [8, 'tie', { tiePays: 9 }, 4.844, 3],
+ [6, 'banker', {}, 1.06, 2], [6, 'player', {}, 1.24, 2], [6, 'tie', {}, 14.44, 2], [6, 'tie', { tiePays: 9 }, 4.931, 3],
+ [1, 'banker', {}, 1.01, 2], [1, 'player', {}, 1.29, 2], [1, 'tie', {}, 15.75, 2], [1, 'tie', { tiePays: 9 }, 6.385, 3],
+ [8, 'banker', { commission: 0 }, -1.235, 3], [8, 'banker', { halfOn6: true }, 1.46, 2]].forEach(function (x) {
+  var e = C.baccaratBet(x[0], x[1], x[2]).edge * 100;
+  check(Number(e.toFixed(x[4])) === x[3], x[0] + ' deck(s) ' + x[1] + ' ' + JSON.stringify(x[2]) + ': ' + e.toFixed(4) + '%, published ' + x[3] + '%');
+});
+// The figures the Baccarat lessons type, with the engine function each comes from.
+(function () {
+  var s8 = C.shoe(8), s1 = C.shoe(1), q = s8.banker / (s8.banker + s8.player);
+  [[s8.banker, 4585974, 'shoe(8) Banker'], [s8.player, 4462466, 'shoe(8) Player'], [s8.banker6, 538637, 'shoe(8) Banker on 6'],
+   [s1.banker, 4596242, 'shoe(1) Banker'], [s1.player, 4467604, 'shoe(1) Player']].forEach(function (x) {
+    check(Math.round(x[0] * 1e7) === x[1], 'baccarat lessons type ' + x[2] + ' as ' + x[1] + ' per ten million; the engine gives ' + Math.round(x[0] * 1e7));
+  });
+  [[s8.banker, 0.4586], [s8.player, 0.4462], [s8.tie, 0.0952]].forEach(function (x) { check(Number(x[0].toFixed(4)) === x[1], 'baccarat Module 1 types ' + x[1]); });
+  check(Number(C.runChance(70, 6, q).toFixed(4)) === 0.4418, 'baccarat Module 4 types runChance(70, 6, q) as 0.4418: ' + C.runChance(70, 6, q));
+  check(Number(C.runsExpected(70, 6, q).toFixed(2)) === 0.55, 'baccarat Module 4 types runsExpected(70, 6, q) as 0.55: ' + C.runsExpected(70, 6, q));
+})();
+check(C.shoe(0) === null && C.shoe(9) === null && C.shoe(2.5) === null && C.baccaratBet(8, 'dragon') === null, 'shoes and bets out of range are refused');
+
 if (failures.length) {
   console.error('Casino engine:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));
   process.exit(1);
 }
-console.log('casino engine: every roulette bet against exact fractions; runs against every sequence and a simulation; the Martingale against every sequence, the edge rule and a simulation; the other systems, runs and flat sessions against every sequence; craps against the 36 pairs of dice, exact fractions, simulation and the published edges');
+console.log('casino engine: every roulette bet against exact fractions; runs against every sequence and a simulation; the Martingale against every sequence, the edge rule and a simulation; the other systems, runs and flat sessions against every sequence; craps against the 36 pairs of dice, exact fractions, simulation and the published edges; baccarat against the printed table, a second count, simulation and the published edges');

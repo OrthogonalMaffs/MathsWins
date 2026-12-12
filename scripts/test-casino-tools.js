@@ -125,6 +125,41 @@ if (TOOLS.indexOf('crapshour') !== -1) {
   [['0', '5', '3'], ['1001', '5', '3'], ['60.5', '5', '3'], ['60', '0', '3'], ['60', '5', '101']].forEach(function (v) { runs++; if (!use('crapshour', v, []).error) failures.push('crapshour ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
 }
 
+var CARD_VALUES = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+if (TOOLS.indexOf('coup') !== -1) {
+  // Every two-card total for each hand, with varied next cards, and every Banker total against every third card.
+  for (var cp = 0; cp < 300; cp++) {
+    var cc = [0, 1, 2, 3, 4, 5].map(function () { return CARD_VALUES[rnd(10)]; });
+    record('coup', [], cc, use('coup', [], cc), true);
+  }
+  for (var bt0 = 0; bt0 <= 9; bt0++) for (var c3 = 0; c3 <= 9; c3++) { var cv = ['2', '3', String(bt0), '0', String(c3), '5']; record('coup', [], cv, use('coup', [], cv), true); }
+  var cu = use('coup', [], ['2', '3', '4', '0', '6', '5']);
+  has(cu, 'Player: 2 + 3 + 6 = 11, counts as 1'); has(cu, 'Banker on 4, Player drew 6: draws 5'); has(cu, 'Player 1, Banker 9: Banker wins');
+  has(use('coup', [], ['2', '3', '3', '0', '8', '5']), 'Banker on 3, Player drew 8: stands');
+  has(use('coup', [], ['4', '4', '0', '0', '6', '5']), 'A natural (8 or 9): no more cards');
+}
+if (TOOLS.indexOf('shoe') !== -1) {
+  ['1', '2', '4', '6', '8'].forEach(function (d) { crapsStakes.forEach(function (stk) { record('shoe', [stk], [d], use('shoe', [stk], [d]), true); }); });
+  var sh8 = use('shoe', ['10'], ['8']);
+  has(sh8, '45.8597% × 0.95 − 44.6247% = −1.06%'); has(sh8, '9.5156% × 8 − 90.4844% = −14.36%');
+  has(use('shoe', ['10'], ['1']), '44.6760% − 45.9624% = −1.29%');
+  [['0'], ['100001'], ['1.234']].forEach(function (v) { runs++; if (!use('shoe', v, ['8']).error) failures.push('shoe ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('commission') !== -1) {
+  ['0', '1', '2.5', '4', '5', '5.25', '10', '100'].forEach(function (c) { crapsStakes.forEach(function (stk) { record('commission', [c, stk], ['commission'], use('commission', [c, stk], ['commission']), true); }); });
+  crapsStakes.forEach(function (stk) { record('commission', ['5', stk], ['half6'], use('commission', ['5', stk], ['half6']), true); });
+  has(use('commission', ['5', '100'], ['commission']), '45.85974% × (100% − 5%) = 43.5668%');
+  has(use('commission', ['0', '100'], ['commission']), 'Banker gains £1.24');
+  has(use('commission', ['5', '100'], ['half6']), '43.1666% − 44.6247% = −1.46%');
+  [['-1', '100'], ['101', '100'], ['5.123', '100'], ['5', '0']].forEach(function (v) { runs++; if (!use('commission', v, ['commission']).error) failures.push('commission ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('scorecard') !== -1) {
+  for (var sc = 0; sc < 120; sc++) { var sv = [String(1 + rnd(500)), String(1 + rnd(20))], side = rnd(2) ? 'banker' : 'player'; record('scorecard', sv, [side], use('scorecard', sv, [side]), true); }
+  var sk = use('scorecard', ['70', '6'], ['banker']);
+  has(sk, '45.8597% ÷ (45.8597% + 44.6247%)'); has(sk, '= 50.68%'); has(sk, 'At least one run in 70 hands: 44.18%');
+  [['0', '6'], ['70', '0'], ['70.5', '6'], ['70', '51']].forEach(function (v) { runs++; if (!use('scorecard', v, ['banker']).error) failures.push('scorecard ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+
 // Every casino tool must be run here; a new tool without cases fails.
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-casino-tools.js'); });
 

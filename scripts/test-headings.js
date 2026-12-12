@@ -58,7 +58,6 @@ var EXCEPTIONS = {
   'games/dont-press-it/index.html': { '*': 'the button shouts: it is the game' },
   'games/rps-vs-machine/index.html': { 'YOU WIN': 'the round result is shouted: it is the game', 'MACHINE WINS': 'as above', 'DRAW': 'as above' },
   'everyday/mortgages/index.html': { 'YOUR HOME MAY BE REPOSSESSED IF YOU DO NOT KEEP UP REPAYMENTS ON YOUR MORTGAGE': 'the statutory warning, printed in capitals by convention' },
-  'academy/baccarat/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
   'academy/blackjack/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
   'academy/crypto-trading/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
   'academy/options/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
