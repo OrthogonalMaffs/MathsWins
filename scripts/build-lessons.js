@@ -422,6 +422,9 @@ var TOOLS = {
   shoe: { title: 'Shoe calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
   commission: { title: 'Commission calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
   scorecard: { title: 'Scorecard run calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
+  bjplay: { title: 'Hand calculator', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
+  bjsoft: { title: 'Soft hand calculator', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
+  bjsplit: { title: 'Split calculator', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
 };
 
 // The empty tool, with its heading and a line on what it does. Without

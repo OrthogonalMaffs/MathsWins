@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hard hands: Blackjack Academy Module 1 | MathsWins</title>
+<meta name="description" content="Blackjack hard hands worked out: dealer bust chances by upcard, why 16 against a 10 is hit and 16 against a 6 stood on, and when doubling pays.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/blackjack/module-1/">
+<meta property="og:title" content="Hard hands: Blackjack Academy Module 1">
+<meta property="og:description" content="Blackjack hard hands worked out: dealer bust chances by upcard, why 16 against a 10 is hit and 16 against a 6 stood on, and when doubling pays.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/blackjack/module-1/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Hard hands","description":"Blackjack hard hands worked out: dealer bust chances by upcard, why 16 against a 10 is hit and 16 against a 6 stood on, and when doubling pays.","url":"https://mathswins.co.uk/academy/blackjack/module-1/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Blackjack Academy","url":"https://mathswins.co.uk/academy/blackjack/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/blackjack/01.js. Do not edit by hand. -->
+<main class="lesson" data-course="blackjack" data-module="1">
+
+<div class="kicker"><a href="/academy/blackjack/">Blackjack Academy</a> · Module 1</div>
+<h1>Hard hands</h1>
+<p class="sub">The dealer's fixed rule, how often each upcard busts, and how to work out whether to stand, hit or double with a hand that has no ace counted as 11.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You have a 10 and a 6: hard 16. The dealer shows a 10. Hit, and any card from 6 up busts you. Stand, and the dealer will often beat 16 anyway.</p>
+<p>Which loses less on average, and by how much on a £10 stake? Does the answer change if the dealer shows a 6?</p>
+<p>By the end of this module you'll be able to answer both. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>The dealer must draw to 16 and stand on 17, so a weak upcard busts often; every play's value is its average result over all the ways the hand can go, and the best play is the one with the highest value, even when every play loses.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The game and the dealer's rule</div>
+<div><b>2</b>The chance of busting</div>
+<div><b>3</b>Doubling</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>State the dealer's rule and how often each upcard busts.</li>
+<li>Work out the chance of busting when you hit.</li>
+<li>Compare standing and hitting by their average results.</li>
+<li>Explain when doubling is worth more than hitting.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Hard hands are most of the hands you are dealt. Choosing the play with the best average result for each one is the whole of basic strategy for them, and the difference between choosing well and badly is larger than any table rule.</div>
+
+<h2><span class="num">1</span>The game and the dealer's rule</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Hard hand</dfn>: a hand with no ace, or with an ace that has to count as 1. <dfn>Bust</dfn>: going over 21, which loses at once. <dfn>Upcard</dfn>: the dealer's card that you can see. <dfn>Double</dfn>: double your stake and take exactly one more card. <dfn>Split</dfn>: turn a pair into two hands, each with its own stake (Module 3). <dfn>Value</dfn>: a play's average result per £1 staked, over every way the hand can go.</p></div>
+<p>This course uses one game throughout: 6 decks shuffled together, the dealer stands on soft 17, you may double on any two cards and after a split, blackjack pays 3 to 2, and the dealer takes a second card only after every player has finished (no hole card), so doubles and splits lose in full to a dealer blackjack. The tools let you change the rules.</p>
+<p>The dealer has no choices: they draw until they reach 17 or more. So the dealer's chance of busting depends only on the upcard and the cards that come.</p>
+<div class="tw"><table><thead><tr><th>Dealer shows</th><th class="n">Dealer busts</th></tr></thead>
+<tbody><tr><td>2</td><td class="n">35.35%</td></tr><tr><td>5</td><td class="n">41.84%</td></tr><tr><td>6</td><td class="n">42.28%</td></tr><tr><td>10</td><td class="n">21.25%</td></tr></tbody></table></div>
+<p class="pln">A dealer showing a 5 or 6 busts about four times in ten; one showing a 10 only about twice in ten. These come from following every way the dealer's cards can fall in a 6-deck shoe (the hand calculator below shows any upcard).</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The dealer draws to 16 and stands on 17.</li>
+<li>A 5 or 6 up busts about 42% of the time; a 10 up about 21%.</li></ol></div>
+
+<h2><span class="num">2</span>The chance of busting</h2>
+<p>A 6-deck shoe holds 312 cards: 96 count ten (the tens, jacks, queens and kings) and 24 of each other kind of card. Three cards are out: your 10 and 6, and the dealer's 10. Any card from 6 up busts you, and one 6 and two ten-value cards are already gone.</p>
+<div class="box example"><span class="tag">Worked example: hitting 16</span>
+<div class="mb">Cards left: 312 − 3 = 309
+Sixes to nines left:
+  24 × 4 − 1 = 95
+Ten-value cards left: 96 − 2 = 94
+Bust cards: 95 + 94 = 189
+Chance: 189 ÷ 309 = <span class="hl">61.17%</span></div>
+<p class="pln">Hitting 16 busts you 61.17% of the time. That sounds decisive, but it is only half the comparison: standing loses too whenever the dealer finishes on 17 or more.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Bust chance = cards that bust you ÷ cards left.</li>
+<li>Hitting 16 busts 61.17% of the time.</li></ol></div>
+
+<h2><span class="num">3</span>Doubling</h2>
+<p>Doubling suits hands that one card is likely to make strong, against a dealer likely to do badly. With 5 and 6 (hard 11) against a 6:</p>
+<div class="mb">Hit: £10 × 34.02% = £3.40
+Double: £10 × 68.03% = £6.80</div>
+<p class="pln">Hitting 11 against a 6 gains £3.40 on average per £10; doubling gains £6.80, twice as much, because the stake is twice as big and one card is all 11 needs. Against a dealer 10 in this game, hitting 11 gains 3.30% of the stake and doubling only 1.15%: a dealer blackjack would take the whole doubled stake.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Double when one card is likely to make a strong hand against a weak upcard.</li>
+<li>11 against a 6: double. 11 against a 10, with no hole card: hit.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">16 against a 10, on £10:
+  Stand: £10 × 57.66% = £5.77 lost
+  Hit: £10 × 57.06% = £5.71 lost
+  Hitting saves £0.06
+16 against a 6: standing saves <span class="hl">£2.68</span></div>
+<p class="pln">Against a 10, both plays lose more than half the stake on average, and hitting loses £0.06 less on £10: a small margin, but the better play. Against a 6 the answer flips and the gap is large: the dealer busts 42% of the time, so standing loses only 15.75% of the stake against 42.58% for hitting.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Hitting 16 busts you 61.17% of the time. So standing must be better?</p>
+<details><summary>Show the answer</summary>
+<p><strong>Not against a 10.</strong> Standing on 16 only wins when the dealer busts, about 21% of the time. Hitting busts often, but when it doesn't you can still win. Compare the plays by their average results, not by one way of losing.</p>
+</details></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Compare the plays, not the dangers. Weak upcard: let the dealer bust. Strong upcard: improve your hand."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> How often does a dealer showing a 6 bust?</p>
+<p><strong>Q2.</strong> What does hitting 16 against a 10 cost on average, on £10?</p>
+<p><strong>Q3.</strong> With 11 against a 6, how much more does doubling gain than hitting, on £10?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 42.28%.</strong> Following every way the dealer's cards can fall: 42.28%, the most of any upcard.<br>
+<em>Think: "Six: four times in ten."</em></p>
+<p><strong>Q2. £5.71.</strong> £10 × 57.06% = £5.71, against £5.77 for standing.<br>
+<em>Think: "Both bad; hitting slightly less bad."</em></p>
+<p><strong>Q3. Twice as much: £6.80 against £3.40.</strong> Doubling puts twice the stake on one card, and one card is all 11 needs.<br>
+<em>Think: "Strong hand, weak dealer: more money in."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> never hitting a hand that could bust. <span class="right">Right:</span> against a strong upcard, standing on 12 to 16 loses more on average.</li>
+<li><span class="wrong">Wrong:</span> judging a play by its bust chance alone. <span class="right">Right:</span> compare the average results of the plays.</li>
+<li><span class="wrong">Wrong:</span> doubling 11 against a 10 in a game with no hole card. <span class="right">Right:</span> a dealer blackjack takes the doubled stake; hitting is worth more there.</li>
+<li><span class="wrong">Wrong:</span> playing differently because of the last few hands. <span class="right">Right:</span> the best play depends only on your cards, the upcard and the rules.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Bust chance = bust cards ÷ cards left
+Value of a play = its average result
+Best play = the highest value
+Double: two stakes, one card</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The dealer draws to 16 and stands on 17; a 5 or 6 up busts most often.</li>
+<li>Choose the play with the best average result, even if every play loses.</li>
+<li>Played this way, the course's game has a house edge of 0.57%: £0.0570 per £10 hand on average.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="count" data-answer="96">
+<p class="pq-q"><strong>1.</strong> How many cards in a 6-deck shoe count ten?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>96</strong></p>
+<p>6 × 4 × 4 = 96: the tens, jacks, queens and kings.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.6116504854368932">
+<p class="pq-q"><strong>2.</strong> With 10 and 6 against a dealer 10, what is the chance that hitting busts you?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>61.17%</strong></p>
+<p>189 ÷ 309 = 61.17%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="0.06000000000000005">
+<p class="pq-q"><strong>3.</strong> How much does hitting 16 against a 10 save over standing, on £10?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£0.06</strong></p>
+<p>£10 × (57.66% − 57.06%) = £0.06.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Stand&quot;,&quot;Hit&quot;]" data-answer="Stand">
+<p class="pq-q"><strong>4.</strong> 16 against a dealer 6: what is the better play?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Stand</strong></p>
+<p>Standing loses 15.75% of the stake on average, hitting 42.58%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="6.803">
+<p class="pq-q"><strong>5.</strong> With 11 against a 6, what does doubling gain on average, on £10?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£6.80</strong></p>
+<p>£10 × 68.03% = £6.80.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Double&quot;,&quot;Hit&quot;]" data-answer="Hit">
+<p class="pq-q"><strong>6.</strong> 11 against a dealer 10, no hole card: what is the better play?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Hit</strong></p>
+<p>Hitting gains 3.30% of the stake on average, doubling 1.15%: a dealer blackjack takes the doubled stake.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="bjplay">
+<h2>Tool: Hand calculator</h2>
+<p>Choose your two cards and the dealer's upcard. It works out the average result of every play and shows the best one.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 2, soft hands: hands with an ace counted as 11, why they can be hit more boldly, and when to double them.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/blackjack-engine.js"></script>
+<script src="/assets/blackjack-tools.js"></script>
+</body>
+</html>
