@@ -13,6 +13,8 @@
  *     the course's lowest tier in /assets/pricing.js;
  *   - exactly one <h1>;
  *   - no internal link to a page that does not exist;
+ *   - no "coming soon": a page that is live is linked as live, and one that
+ *     is not is not mentioned (labels go stale once the page is published);
  *   - the gambling and financial notices its partials require.
  * Every indexable page is linked from another page (no orphans).
  */
@@ -28,6 +30,7 @@ var OG = ['og:title', 'og:description', 'og:url', 'og:type', 'og:image'];
 
 function pageProblems(p) {
   var out = [];
+  if (p.comingSoon) out.push('says "coming soon" ' + p.comingSoon + ' time(s): link the live page as live, or leave out a page that does not exist');
   if (p.noindex) return out;
   if (p.titles.length !== 1) out.push(p.titles.length + ' <title> tags');
   else if (p.titles[0].length > TITLE_MAX) out.push('title is ' + p.titles[0].length + ' characters (most ' + TITLE_MAX + '): "' + p.titles[0] + '"');
@@ -82,6 +85,9 @@ assert.strictEqual(variant(function (p) { p.canon = []; }), 1, 'a missing canoni
 assert.strictEqual(variant(function (p) { delete p.og['og:type']; }), 1, 'a missing og:type is caught');
 assert.strictEqual(variant(function (p) { p.og['og:url'] = SITE + '/x'; }), 1, 'og:url that differs from the canonical is caught');
 assert.strictEqual(variant(function (p) { p.noindex = true; p.titles = []; p.og = {}; }), 0, 'a noindex page is not held to these');
+assert.strictEqual(variant(function (p) { p.comingSoon = 1; }), 1, '"coming soon" is caught');
+assert.strictEqual(audit.pageFromHtml('<p>Mortgage maths: Coming\n  Soon</p><!-- COMING SOON -->', 'x/index.html').comingSoon, 1, 'the reader counts "coming soon" in the page, across a line break, and not in a comment');
+assert.strictEqual(variant(function (p) { p.noindex = true; p.titles = []; p.og = {}; p.comingSoon = 2; }), 1, '"coming soon" is caught on a noindex page too');
 
 if (failures.length) {
   failures.forEach(function (f) { console.error('FAIL ' + f); });

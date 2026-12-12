@@ -149,10 +149,12 @@ function resolve(p, fsx) {
 
 /* ---------- reading one page ---------- */
 
-function readPage(root, file) {
-  var html = fs.readFileSync(path.join(root, file), 'utf8');
+function readPage(root, file) { return pageFromHtml(fs.readFileSync(path.join(root, file), 'utf8'), file); }
+
+function pageFromHtml(html, file) {
   var doc = scan(html);
   var p = { file: file, path: urlPath(file), errors: doc.errors, og: {} };
+  p.comingSoon = (html.replace(/<!--[\s\S]*?-->/g, '').match(/coming\s+soon/gi) || []).length;
   function all(n) { return doc.tags.filter(function (t) { return t.name === n; }); }
   function metas(key, val) {
     return all('meta').filter(function (t) { return (t.attrs[key] || '').toLowerCase() === val; })
@@ -466,7 +468,7 @@ function toMarkdown(a) {
   return out;
 }
 
-module.exports = { runAudit: runAudit, toMarkdown: toMarkdown, scan: scan };
+module.exports = { runAudit: runAudit, toMarkdown: toMarkdown, scan: scan, pageFromHtml: pageFromHtml };
 
 if (require.main === module) {
   var audit = runAudit(ROOT);
