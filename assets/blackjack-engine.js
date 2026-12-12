@@ -118,17 +118,27 @@
   // shoe.
   // base: the shoe before these cards come out (a full shoe if not given; a
   // shoe at a true count from atCount() for counting).
-  function hand(r, a, b, up, base) {
+  // What every play needs for a starting hand: the shoe left, the chance of
+  // each next card, the dealer's results, and the value of standing on a total.
+  function situation(r, a, b, up, base) {
     var full = base || shoe(r.decks), comp = without(full, [up, a, b]);
     for (var i = 0; i < 10; i++) if (comp[i] < 0) return null;
     var n = 0; for (i = 0; i < 10; i++) n += comp[i];
-    var q = comp.map(function (x) { return x / n; });
-    var d = dealer(r, comp, up), pBJ = dealerBlackjack(comp, up);
-    function stand(total) {
-      var v = d.bust - d.blackjack;
-      for (var t = 17; t <= 21; t++) v += total > t ? d[t] : total < t ? -d[t] : 0;
-      return v;
-    }
+    var d = dealer(r, comp, up);
+    return {
+      comp: comp, q: comp.map(function (x) { return x / n; }), d: d, pBJ: dealerBlackjack(comp, up),
+      stand: function (total) {
+        var v = d.bust - d.blackjack;
+        for (var t = 17; t <= 21; t++) v += total > t ? d[t] : total < t ? -d[t] : 0;
+        return v;
+      }
+    };
+  }
+
+  function hand(r, a, b, up, base) {
+    var sit = situation(r, a, b, up, base);
+    if (!sit) return null;
+    var comp = sit.comp, q = sit.q, d = sit.d, pBJ = sit.pBJ, stand = sit.stand;
     var bestMemo = {}, hitMemo = {};
     function best(total, soft) {
       var key = total + '|' + soft;
@@ -554,11 +564,59 @@
     return null;
   }
 
+  // Playing styles other than the strategy table, for the session review.
+  //   table: the strategy table (every play at its best);
+  //   noDoubles: the best of hitting and standing, never doubling or splitting;
+  //   neverBust: never take a card that could bust the hand: hit hard 11 or
+  //     less and soft 17 or less, stand otherwise; never double or split;
+  //   mimic: play like the dealer: hit 16 or less, stand on 17 or more (and
+  //     hit soft 17 if the dealer does), never double or split.
+  var STYLES = ['table', 'noDoubles', 'neverBust', 'mimic'];
+  // The value of a starting hand played in a style, per £1 (folding in the
+  // dealer's check, as `overall` does), and the first play the style makes.
+  function styleHand(r, a, b, up, style, base) {
+    if (style === 'table') { var h0 = hand(r, a, b, up, base); return { value: h0.overall, play: h0.best, natural: h0.natural }; }
+    var sit = situation(r, a, b, up, base), q = sit.q, stand = sit.stand, memo = {};
+    var start = handTotal([a, b]);
+    if (start.total === 21) { var hn = hand(r, a, b, up, base); return { value: hn.overall, play: 'stand', natural: true }; }
+    function hits(total, soft) {
+      if (style === 'neverBust') return soft ? total <= 17 : total <= 11;
+      if (style === 'mimic') return total <= 16 || (total === 17 && soft && r.hitSoft17);
+      return null;
+    }
+    function value(total, soft) {
+      var key = total + '|' + soft;
+      if (key in memo) return memo[key];
+      var st = stand(total), h = null;
+      if (total < 21) {
+        h = 0;
+        for (var c = 0; c < 10; c++) { var t = addCard(total, soft, c); h += q[c] * (t[0] > 21 ? -1 : value(t[0], t[1])); }
+      }
+      var rule = hits(total, soft), v = rule === null ? (h === null ? st : Math.max(st, h)) : (rule && h !== null ? h : st);
+      return (memo[key] = v);
+    }
+    var v = value(start.total, start.soft), firstHit;
+    var rule0 = hits(start.total, start.soft);
+    if (rule0 === null) { var stand0 = stand(start.total); firstHit = v > stand0 + 1e-15; } else firstHit = rule0;
+    var overall = r.holeCard && (up === 0 || up === 9) ? -sit.pBJ + (1 - sit.pBJ) * v : v;
+    return { value: overall, play: firstHit ? 'hit' : 'stand', natural: false };
+  }
+  // The house edge of a style: minus its average result over every starting hand.
+  var styleMemo = {};
+  function styleEdge(r, style) {
+    var key = JSON.stringify(r) + '|' + style;
+    if (key in styleMemo) return styleMemo[key];
+    var total = 0;
+    starts(r).forEach(function (s) { total += s.p * styleHand(r, s.a, s.b, s.up, style).value; });
+    return (styleMemo[key] = -total);
+  }
+
   var api = {
     CARDS: CARDS, UPCARDS: UPCARDS, REFERENCE: REFERENCE, rules: rules, shoe: shoe, addCard: addCard, handTotal: handTotal,
     dealer: dealer, dealerBlackjack: dealerBlackjack, dealerBust: dealerBust, hand: hand, starts: starts,
     houseEdge: houseEdge, chart: chart, insurance: insurance,
     round: round, ruin: ruin, MOST_RUIN_HANDS: MOST_RUIN_HANDS, MOST_RUIN_UNITS: MOST_RUIN_UNITS,
+    STYLES: STYLES, styleHand: styleHand, styleEdge: styleEdge,
     HI_LO: HI_LO, runningCount: runningCount, atCount: atCount, index: index,
     perfectPairs: perfectPairs, threeCard: threeCard, plus3: plus3, evenMoney: evenMoney, simulate: simulate, MOST_ROUNDS: MOST_ROUNDS
   };

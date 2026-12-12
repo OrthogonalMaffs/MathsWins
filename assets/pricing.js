@@ -30,8 +30,8 @@
       slug: 'blackjack', name: "BLACKJACK ACADEMY", accent: 'var(--gold)', modules: 11,
       tiers: { basic: 6.99, advanced: 12.99, master: 17.99 },
       unlocks: { basic: 4, advanced: 7, master: 11 },
-      desc: "Basic strategy, splitting, insurance maths, card counting theory, 10,000-hand simulations, session replay with EV analysis. Every decision has a mathematically correct answer — learn them all.",
-      stats: [{ num: "78+", label: "Scenarios" }, { num: "−0.5%", label: "Optimal edge", color: "var(--gold)" }, { num: "5", label: "Interactive tools" }]
+      desc: "The value of every play, worked out hand by hand; insurance and side bets; what each table rule costs; swings and ruin; and card counting with index plays.",
+      stats: [{ num: "11", label: "Modules" }, { num: "Free", label: "Module 1", color: "var(--gold)" }, { num: "3", label: "Tiers" }]
     },
     {
       slug: 'poker', name: "POKER SCHOOL", accent: 'var(--green)', modules: 21,
