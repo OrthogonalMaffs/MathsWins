@@ -176,6 +176,65 @@
     for (var k in out.options) if (out.options[k] > out.options[bestPlay]) bestPlay = k;
     out.best = bestPlay;
     out.value = out.options[bestPlay];
+
+    // The chance of each result of the round, in stakes, for the best play
+    // (used for the spread of results and the chance of ruin). The player hits
+    // while hitting is worth more than standing, as in best(). The two hands
+    // of a split share the dealer's cards; their results are combined here as
+    // if they were independent, which leaves the average exact and the
+    // spread very slightly off.
+    function finals(total, soft) {
+      var res = {};
+      if (total >= 21 || stand(total) >= hit(total, soft)) { res[total] = 1; return res; }
+      for (var c2 = 0; c2 < 10; c2++) {
+        var t2 = addCard(total, soft, c2);
+        if (t2[0] > 21) { res.bust = (res.bust || 0) + q[c2]; continue; }
+        var sub = finals(t2[0], t2[1]);
+        for (var f in sub) res[f] = (res[f] || 0) + q[c2] * sub[f];
+      }
+      return res;
+    }
+    function settle(fin, stake) {
+      var res = {};
+      function put(x, p) { res[x] = (res[x] || 0) + p; }
+      for (var f in fin) {
+        if (f === 'bust') { put(-stake, fin[f]); continue; }
+        var t3 = Number(f);
+        put(-stake, fin[f] * d.blackjack);
+        put(stake, fin[f] * d.bust);
+        for (var dt = 17; dt <= 21; dt++) put(t3 > dt ? stake : t3 < dt ? -stake : 0, fin[f] * d[dt]);
+      }
+      return res;
+    }
+    function oneCard(total, soft, then) {
+      var res = {};
+      for (var c3 = 0; c3 < 10; c3++) {
+        var t4 = addCard(total, soft, c3), sub = then(t4[0], t4[1]);
+        for (var x in sub) res[x] = (res[x] || 0) + q[c3] * sub[x];
+      }
+      return res;
+    }
+    var dist;
+    if (natural) { dist = {}; dist[0] = pBJ; dist[r.blackjackPays] = (dist[r.blackjackPays] || 0) + 1 - pBJ; }
+    else if (bestPlay === 'surrender') dist = { '-0.5': 1 };
+    else if (bestPlay === 'stand') { var f0 = {}; f0[h.total] = 1; dist = settle(f0, 1); }
+    else if (bestPlay === 'hit') dist = oneCard(h.total, h.soft, function (t, sf) { return settle(t > 21 ? { bust: 1 } : finals(t, sf), 1); });
+    else if (bestPlay === 'double') dist = oneCard(h.total, h.soft, function (t) { var f1 = {}; f1[t > 21 ? 'bust' : t] = 1; return settle(f1, 2); });
+    else {
+      var one = oneCard.apply(null, (function () { var t0 = addCard(0, false, a); return [t0[0], t0[1]]; })().concat([function (t, sf) {
+        if (a === 0) { var f2 = {}; f2[t] = 1; return settle(f2, 1); }
+        if (r.doubleAfterSplit && canDouble(r, t, sf) && double(t, sf) > best(t, sf)) return oneCard(t, sf, function (t5) { var f3 = {}; f3[t5 > 21 ? 'bust' : t5] = 1; return settle(f3, 2); });
+        return settle(finals(t, sf), 1);
+      }]));
+      dist = {};
+      for (var x1 in one) for (var x2 in one) { var sum = Number(x1) + Number(x2); dist[sum] = (dist[sum] || 0) + one[x1] * one[x2]; }
+    }
+    if (r.holeCard && !natural && (up === 0 || up === 9)) {
+      var withCheck = {}; withCheck[-1] = pBJ;
+      for (var y in dist) withCheck[y] = (withCheck[y] || 0) + (1 - pBJ) * dist[y];
+      dist = withCheck;
+    }
+    out.outcomes = dist;
     out.overall = r.holeCard && !natural ? -pBJ + (1 - pBJ) * out.value : r.holeCard && natural ? (1 - pBJ) * r.blackjackPays : out.value;
     return out;
   }
@@ -208,7 +267,10 @@
   // The strategy table: for each kind of hand and upcard, the play with the
   // best value averaged over the two-card hands of that kind, each weighted by
   // its chance. Rows: hard 5 to 17 (not pairs), soft 13 to 20, and pairs.
+  var chartMemo = {};
   function chart(r) {
+    var key = JSON.stringify(r);
+    if (key in chartMemo) return chartMemo[key];
     var groups = {};
     starts(r).forEach(function (s) {
       var h = handTotal([s.a, s.b]);
@@ -233,7 +295,7 @@
       if (!table[row]) table[row] = {};
       table[row][up] = { play: bestPlay, values: values };
     });
-    return table;
+    return (chartMemo[key] = table);
   }
 
   // The chance the dealer busts with an upcard, from a full shoe less the
@@ -249,10 +311,214 @@
     return { ten: comp[9], left: n, chance: p, value: 2 * p - (1 - p) };
   }
 
+  // The chance of each result of a round (in stakes), over every starting
+  // hand, playing the best play; with its average and standard deviation.
+  var roundMemo = {};
+  function round(r) {
+    var key = JSON.stringify(r);
+    if (key in roundMemo) return roundMemo[key];
+    var dist = {};
+    starts(r).forEach(function (s) {
+      var o = hand(r, s.a, s.b, s.up).outcomes;
+      for (var x in o) dist[x] = (dist[x] || 0) + s.p * o[x];
+    });
+    var mean = 0, sq = 0;
+    for (var x in dist) { mean += Number(x) * dist[x]; sq += Number(x) * Number(x) * dist[x]; }
+    return (roundMemo[key] = { dist: dist, mean: mean, sd: Math.sqrt(sq - mean * mean) });
+  }
+
+  // The chance of losing a bankroll of `units` stakes within `hands` rounds,
+  // betting one stake a round, by following every running total (in half
+  // stakes) through the rounds. The bankroll is lost once it reaches zero or
+  // below (a round's loss is allowed to take it below zero).
+  var MOST_RUIN_HANDS = 5000, MOST_RUIN_UNITS = 500;
+  function ruin(r, units, hands) {
+    if (!(units > 0 && units <= MOST_RUIN_UNITS && hands >= 1 && hands <= MOST_RUIN_HANDS && units === Math.round(units) && hands === Math.round(hands))) return null;
+    var steps = [], d = round(r).dist, most = 0;
+    for (var x in d) if (d[x] > 0) { steps.push([Math.round(Number(x) * 2), d[x]]); most = Math.max(most, Math.round(Number(x) * 2)); }
+    // Running totals in half stakes, from 1 (just above ruin) upwards. Only the
+    // range that still holds any chance is followed; chances below 1e-16 at the
+    // edges are let go (they can't change the answer at the places shown).
+    var size = units * 2 + most * hands + 1, cur = new Float64Array(size), gone = 0, lo = units * 2, hi = units * 2;
+    cur[units * 2] = 1;
+    for (var n = 0; n < hands; n++) {
+      var next = new Float64Array(size), nlo = size, nhi = 0;
+      for (var i = lo; i <= hi; i++) {
+        var p = cur[i]; if (!p) continue;
+        for (var k = 0; k < steps.length; k++) {
+          var j = i + steps[k][0];
+          if (j <= 0) gone += p * steps[k][1];
+          else { next[j] += p * steps[k][1]; if (j < nlo) nlo = j; if (j > nhi) nhi = j; }
+        }
+      }
+      while (nhi > nlo && next[nhi] < 1e-16) nhi--;
+      cur = next; lo = nlo; hi = nhi;
+    }
+    return gone;
+  }
+
+  // Side bets, from a shoe of `decks` decks of 52 distinct cards. Cards here
+  // are 0 to 51: rank = card % 13 (0 ace, 1 two, … 9 ten, 10 jack, 11 queen,
+  // 12 king), suit = floor(card / 13); suits 0 and 1 red, 2 and 3 black.
+  // Perfect Pairs: the player's first two cards. pays: { perfect, coloured, mixed }.
+  function perfectPairs(decks, pays) {
+    var n = 52 * decks, same = decks - 1, colour = decks, other = 2 * decks;
+    var p = { perfect: same / (n - 1), coloured: colour / (n - 1), mixed: other / (n - 1) };
+    p.none = 1 - p.perfect - p.coloured - p.mixed;
+    p.value = pays.perfect * p.perfect + pays.coloured * p.coloured + pays.mixed * p.mixed - p.none;
+    return p;
+  }
+  // 21+3: the player's two cards and the dealer's upcard as a three-card
+  // poker hand. Straights may be ace low (A-2-3) or ace high (Q-K-A).
+  // pays: { suitedTrips, straightFlush, trips, straight, flush }; a missing
+  // entry falls to the next hand down (suited trips counts as trips, a
+  // straight flush as a straight or flush), as a pay table says.
+  var threeMemo = {};
+  function threeCard(decks) {
+    if (threeMemo[decks]) return threeMemo[decks];
+    var counts = { suitedTrips: 0, straightFlush: 0, trips: 0, straight: 0, flush: 0, none: 0 }, total = 0;
+    // every set of three cards from the shoe, counted by the ways to pick them
+    for (var i = 0; i < 52; i++) for (var j = i; j < 52; j++) for (var k = j; k < 52; k++) {
+      var w;
+      if (i === j && j === k) w = decks * (decks - 1) * (decks - 2) / 6;
+      else if (i === j) w = decks * (decks - 1) / 2 * decks;
+      else if (j === k) w = decks * decks * (decks - 1) / 2;
+      else w = decks * decks * decks;
+      if (!w) continue;
+      total += w;
+      var ra = [i % 13, j % 13, k % 13].sort(function (x, y) { return x - y; }), su = [Math.floor(i / 13), Math.floor(j / 13), Math.floor(k / 13)];
+      var flush = su[0] === su[1] && su[1] === su[2], trips = ra[0] === ra[2];
+      var straight = !trips && ra[0] !== ra[1] && ra[1] !== ra[2] && ((ra[2] - ra[0] === 2) || (ra[0] === 0 && ra[1] === 11 && ra[2] === 12));
+      if (trips && flush) counts.suitedTrips += w;
+      else if (straight && flush) counts.straightFlush += w;
+      else if (trips) counts.trips += w;
+      else if (straight) counts.straight += w;
+      else if (flush) counts.flush += w;
+      else counts.none += w;
+    }
+    var p = { counts: counts, total: total };
+    for (var c in counts) p[c] = counts[c] / total;
+    return (threeMemo[decks] = p);
+  }
+  function plus3(decks, pays) {
+    var p = threeCard(decks), v = -p.none, order = ['suitedTrips', 'straightFlush', 'trips', 'straight', 'flush'];
+    // a hand the table doesn't name is paid as the next one down it does
+    var fallback = { suitedTrips: ['suitedTrips', 'trips', 'flush'], straightFlush: ['straightFlush', 'straight', 'flush'], trips: ['trips'], straight: ['straight'], flush: ['flush'] };
+    order.forEach(function (h) {
+      var pay = null;
+      fallback[h].some(function (f) { if (pays[f] != null) { pay = pays[f]; return true; } return false; });
+      v += pay == null ? -p[h] : pay * p[h];
+    });
+    var out = { value: v, pays: {} }; for (var x in p) out[x] = p[x];
+    order.forEach(function (h) { var pay = null; fallback[h].some(function (f) { if (pays[f] != null) { pay = pays[f]; return true; } return false; }); out.pays[h] = pay; });
+    return out;
+  }
+
+  // Even money: a player blackjack against a dealer ace. Taking it pays 1 for
+  // certain; declining pays 3 to 2 (or the table's rate) unless the dealer has
+  // blackjack, when the stake comes back.
+  function evenMoney(r) {
+    var ins = insurance(r, [0, 9]);
+    return { take: 1, decline: (1 - ins.chance) * r.blackjackPays, ten: ins.chance };
+  }
+
+  // Rounds dealt from a real shoe, for the myths: the player plays the
+  // strategy table; others at the table (before or after the player) take
+  // cards by their own rule. The shoe is reshuffled when three quarters is
+  // used. rand: a function giving numbers in [0, 1). Returns the player's
+  // results: average per round and its standard error.
+  var MOST_ROUNDS = 50000;
+  function simulate(r, o, rounds, rand) {
+    if (!(rounds >= 1 && rounds <= MOST_ROUNDS)) return null;
+    o = o || {};
+    var table = chart(r), cards = [], left = 0, cut = Math.floor(52 * r.decks / 4);
+    function fill() { cards = []; var c = shoe(r.decks); for (var k = 0; k < 10; k++) for (var m = 0; m < c[k]; m++) cards.push(k); left = cards.length; }
+    function deal() { var i = Math.floor(rand() * left), c = cards[i]; cards[i] = cards[left - 1]; left--; return c; }
+    function playOther(h, up, rule) {
+      for (;;) {
+        var t = handTotal(h);
+        if (t.total >= 21) return;
+        if (rule === 'never') return;
+        if (rule === 'always' && t.total <= 16) { h.push(deal()); continue; }
+        if (rule === 'always') return;
+        if (decide(h, up, false, true) !== 'hit') return;
+        h.push(deal());
+      }
+    }
+    // The table's play for a hand; a hand that may not double takes hit or
+    // stand, whichever is worth more; noPair: a pair that may not be split again.
+    function decide(h, up, canDbl, noPair) {
+      var t = handTotal(h);
+      if (t.total >= 21) return 'stand';
+      var row = !noPair && h.length === 2 && h[0] === h[1] ? 'pair:' + CARDS[h[0]] : (t.soft ? 'soft:' : 'hard:') + t.total;
+      var cell = table[row] && table[row][up];
+      var play = cell ? cell.play : (t.soft ? (t.total <= 17 ? 'hit' : 'stand') : (t.total <= 11 ? 'hit' : 'stand'));
+      if (play === 'double' && !canDbl) {
+        var hv = cell.values;
+        play = (hv.hit != null && hv.hit > hv.stand) ? 'hit' : 'stand';
+      }
+      return play;
+    }
+    function dealerPlay(dh) {
+      for (;;) {
+        var t = handTotal(dh);
+        if (t.total > 21) return 'bust';
+        if (t.total > 17 || (t.total === 17 && !(r.hitSoft17 && t.soft))) return dh.length === 2 && t.total === 21 ? 'blackjack' : t.total;
+        dh.push(deal());
+      }
+    }
+    function settleHand(h, stake, d) {
+      var t = handTotal(h).total;
+      if (t > 21) return -stake;
+      if (d === 'blackjack') return -stake;
+      if (d === 'bust' || t > d) return stake;
+      return t < d ? -stake : 0;
+    }
+    fill();
+    var sum = 0, sq = 0, before = o.before || 0, after = o.after || 0;
+    for (var g = 0; g < rounds; g++) {
+      if (left < cut) fill();
+      var others = [], k2, i2;
+      for (k2 = 0; k2 < before + after; k2++) others.push([deal()]);
+      var mine = [deal()], up = deal();
+      others.forEach(function (h) { h.push(deal()); });
+      mine.push(deal());
+      var hole = deal(), dh = [up, hole];
+      var dealerBJ = handTotal(dh).total === 21;
+      for (i2 = 0; i2 < before; i2++) if (!(r.holeCard && dealerBJ)) playOther(others[i2], up, o.rule || 'well');
+      var result = 0, myT = handTotal(mine);
+      if (myT.total === 21) result = dealerBJ ? 0 : r.blackjackPays;
+      else if (r.holeCard && dealerBJ) result = -1;
+      else {
+        var play = decide(mine, up, true), hands = [];
+        if (play === 'split') {
+          var h1 = [mine[0], deal()], h2 = [mine[1], deal()];
+          [h1, h2].forEach(function (h) {
+            if (mine[0] === 0) { hands.push([h, 1]); return; }
+            var t2 = handTotal(h), p2 = decide(h, up, r.doubleAfterSplit && canDouble(r, t2.total, t2.soft), true);
+            if (p2 === 'double') { h.push(deal()); hands.push([h, 2]); return; }
+            while (p2 === 'hit') { h.push(deal()); p2 = decide(h, up, false, true); }
+            hands.push([h, 1]);
+          });
+        } else if (play === 'double') { mine.push(deal()); hands.push([mine, 2]); }
+        else { while (play === 'hit') { mine.push(deal()); play = decide(mine, up, false, true); } hands.push([mine, 1]); }
+        for (i2 = before; i2 < before + after; i2++) playOther(others[i2], up, o.rule || 'well');
+        var allBust = hands.every(function (h) { return handTotal(h[0]).total > 21; });
+        var d = allBust ? null : dealerPlay(dh);
+        hands.forEach(function (h) { result += allBust ? -h[1] : settleHand(h[0], h[1], d); });
+      }
+      sum += result; sq += result * result;
+    }
+    var mean = sum / rounds;
+    return { rounds: rounds, mean: mean, se: Math.sqrt((sq / rounds - mean * mean) / rounds) };
+  }
+
   var api = {
     CARDS: CARDS, UPCARDS: UPCARDS, REFERENCE: REFERENCE, rules: rules, shoe: shoe, addCard: addCard, handTotal: handTotal,
     dealer: dealer, dealerBlackjack: dealerBlackjack, dealerBust: dealerBust, hand: hand, starts: starts,
-    houseEdge: houseEdge, chart: chart, insurance: insurance
+    houseEdge: houseEdge, chart: chart, insurance: insurance,
+    round: round, ruin: ruin, MOST_RUIN_HANDS: MOST_RUIN_HANDS, MOST_RUIN_UNITS: MOST_RUIN_UNITS,
+    perfectPairs: perfectPairs, threeCard: threeCard, plus3: plus3, evenMoney: evenMoney, simulate: simulate, MOST_ROUNDS: MOST_ROUNDS
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwBlackjack = api;

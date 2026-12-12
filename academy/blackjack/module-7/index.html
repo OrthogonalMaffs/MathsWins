@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Table rules: Blackjack Academy Module 7 | MathsWins</title>
+<meta name="description" content="Blackjack rules worked out: 6 to 5 blackjack adds 1.36 points to the house edge, hitting soft 17 0.21, and one deck against six saves 0.46.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/blackjack/module-7/">
+<meta property="og:title" content="Table rules: Blackjack Academy Module 7">
+<meta property="og:description" content="Blackjack rules worked out: 6 to 5 blackjack adds 1.36 points to the house edge, hitting soft 17 0.21, and one deck against six saves 0.46.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/blackjack/module-7/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Table rules","description":"Blackjack rules worked out: 6 to 5 blackjack adds 1.36 points to the house edge, hitting soft 17 0.21, and one deck against six saves 0.46.","url":"https://mathswins.co.uk/academy/blackjack/module-7/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Blackjack Academy","url":"https://mathswins.co.uk/academy/blackjack/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/blackjack/07.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="blackjack" data-module="7">
+
+<div class="kicker"><a href="/academy/blackjack/">Blackjack Academy</a> · Module 7</div>
+<h1>Table rules</h1>
+<p class="sub">What each rule does to the house edge, which rules matter most, and how to compare two tables.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Two tables, same stakes. One pays blackjack 3 to 2; the other pays 6 to 5 but says nothing else is different. A blackjack comes about once every 21 hands.</p>
+<p>How much does the 6 to 5 table cost over 100 rounds at £10, compared with the other? And which other rules matter as much?</p>
+<p>By the end of this module you'll be able to compare any two tables by their rules. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Each rule moves the house edge by a fixed amount you can work out; 6 to 5 blackjack is by far the costliest change, adding 1.36%, the dealer hitting soft 17 adds 0.21%, and the number of decks matters less than most rules.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The course's game, and the rules that change it</div>
+<div><b>2</b>The rules that matter most</div>
+<div><b>3</b>Decks</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Read the house edge of the course's game and what each rule changes.</li>
+<li>Work out what a rule costs over a session.</li>
+<li>Rank rules by how much they change the edge.</li>
+<li>Compare two tables from their rules.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Blackjack Academy. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="blackjack.basic"></span></div><div class="range"><span data-tier-range="blackjack.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq9AMezzaFV9J1gPncwg0B" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="blackjack.advanced"></span></div><div class="range"><span data-tier-range="blackjack.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x2aEQ0IJ01h1cv9mVcwg0C" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="blackjack.master"></span></div><div class="range"><span data-tier-range="blackjack.master"></span></div><a class="buy" href="https://buy.stripe.com/14A9AM1MN7tJ08reHfcwg0D" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/blackjack/">See everything in Blackjack Academy</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Rules differ from table to table and casino to casino, often in small print. A few of them change what the game costs more than anything a player does at the table.</div>
+
+<h2><span class="num">1</span>The course's game, and the rules that change it</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>House edge</dfn>: what the casino keeps on average, as a share of each first stake, playing the best strategy for the rules. <dfn>Points</dfn>: percentage points, the difference between two percentages.</p></div>
+<p>The course's game, played with the strategy table, has a house edge of 0.57%. Changing one rule at a time, and playing the best strategy for the new rules:</p>
+<div class="tw"><table><thead><tr><th>Change from the course's game</th><th class="n">House edge</th></tr></thead>
+<tbody><tr><td>None (the course's game)</td><td class="n">0.57%</td></tr><tr><td>Dealer checks for blackjack (hole card)</td><td class="n">0.46%</td></tr><tr><td>4 decks</td><td class="n">0.51%</td></tr><tr><td>8 decks</td><td class="n">0.60%</td></tr><tr><td>Double on 9, 10 or 11 only</td><td class="n">0.66%</td></tr><tr><td>No doubling after a split</td><td class="n">0.68%</td></tr><tr><td>Double on 10 or 11 only</td><td class="n">0.75%</td></tr><tr><td>Dealer hits soft 17</td><td class="n">0.78%</td></tr><tr><td>Blackjack pays 6 to 5</td><td class="n">1.93%</td></tr></tbody></table></div>
+<p class="pln">Most rules move the edge by a tenth or two of a point. A hole card helps the player, by 0.11%, because doubles and splits no longer lose to a dealer blackjack. Paying blackjack 6 to 5 instead of 3 to 2 is in a class of its own.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Course's game: 0.57%.</li>
+<li>Each rule moves the edge by a fixed amount.</li></ol></div>
+
+<h2><span class="num">2</span>The rules that matter most</h2>
+<div class="mb">6 to 5 blackjack:
+  1.93% − 0.57% = 1.36%
+Dealer hits soft 17:
+  0.78% − 0.57% = 0.21%
+No doubling after a split:
+  0.68% − 0.57% = 0.11%</div>
+<p class="pln">Paying 6 to 5 takes 0.3 of a stake off every blackjack, and blackjacks come often enough that the edge rises by 1.36%, more than tripling it. A dealer who hits soft 17 adds 0.21%; losing double after split, 0.11%.</p>
+<p>Some tables restrict doubling to 9, 10 or 11 and allow no doubling after a split:</p>
+<div class="mb">Both together: 0.77%
+  0.77% − 0.57% = 0.20%</div>
+<p class="pln">Together they add 0.20%: a little less than the two separately would suggest, because they overlap (a split hand you can't double isn't affected by the doubling rule).</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>6 to 5: +1.36%. Hits soft 17: +0.21%.</li></ol></div>
+
+<h2><span class="num">3</span>Decks</h2>
+<p>The engine works for 4 to 8 decks; for fewer, the published effects, measured from 8 decks, are: one deck 0.48 points lower, two decks 0.19, six decks 0.02.</p>
+<div class="mb">One deck against six:
+  0.48 − 0.02 = 0.46 points lower</div>
+<p class="pln">A single-deck game is about 0.46 points cheaper than a six-deck one with the same rules. A single-deck table that pays 6 to 5 gives that saving back nearly three times over.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>A single-deck table pays blackjack 6 to 5. Fewer decks help the player, so is it better than a six-deck table paying 3 to 2?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> One deck saves about 0.46 points; 6 to 5 costs about 1.36%. The 6 to 5 single-deck game costs more.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>One deck against six: about 0.46 points.</li>
+<li>6 to 5 outweighs it.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">100 rounds at £10, 3 to 2:
+  100 × £10 × 0.57% = £5.70
+6 to 5: 100 × £10 × 1.93% = £19.30
+Difference: <span class="hl">£13.60</span></div>
+<p class="pln">Over 100 rounds at £10, the 3 to 2 table costs £5.70 on average and the 6 to 5 table £19.30: £13.60 more, about 3.4 times as much. No other single rule comes close.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Check the blackjack payout first, then soft 17, then doubling."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What does 6 to 5 blackjack add to the course's house edge?</p>
+<p><strong>Q2.</strong> Does a hole card help or hurt the player?</p>
+<p><strong>Q3.</strong> Over 100 rounds at £10, how much more does the 6 to 5 table cost?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 1.36%.</strong> 1.93% − 0.57% = 1.36%.<br>
+<em>Think: "The biggest rule there is."</em></p>
+<p><strong>Q2. It helps, by 0.11%.</strong> With a hole card the dealer checks for blackjack first, so doubles and splits don't lose to it.<br>
+<em>Think: "Checked first, nothing extra lost."</em></p>
+<p><strong>Q3. £13.60.</strong> 100 × £10 × (1.93% − 0.57%) = £13.60.<br>
+<em>Think: "Edge difference times what's staked."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> choosing a table for its number of decks. <span class="right">Right:</span> check the blackjack payout and soft 17 first.</li>
+<li><span class="wrong">Wrong:</span> thinking 6 to 5 is a small change. <span class="right">Right:</span> it adds 1.36%, more than tripling the edge.</li>
+<li><span class="wrong">Wrong:</span> adding rule effects without checking. <span class="right">Right:</span> some overlap: work out the combination.</li>
+<li><span class="wrong">Wrong:</span> thinking a hole card makes no difference. <span class="right">Right:</span> it lowers the edge by 0.11%.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Cost = rounds × stake × house edge
+Six to five: +1.36%
+Hits soft seventeen: +0.21%
+One deck against six: −0.46 points</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Each rule moves the house edge by a fixed amount.</li>
+<li>6 to 5 blackjack is by far the costliest.</li>
+<li>Compare tables by their rules, then by stakes.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 5 correct</p>
+<div class="box pq" data-format="pct2" data-answer="0.0057">
+<p class="pq-q"><strong>1.</strong> What is the house edge of the course's game?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.57%</strong></p>
+<p>Worked out over every starting hand: 0.57%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.013600000000000001">
+<p class="pq-q"><strong>2.</strong> What does 6 to 5 blackjack add to the house edge?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>1.36%</strong></p>
+<p>1.93% − 0.57% = 1.36%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.0020999999999999994">
+<p class="pq-q"><strong>3.</strong> What does the dealer hitting soft 17 add to the house edge?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.21%</strong></p>
+<p>0.78% − 0.57% = 0.21%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="13.600000000000001">
+<p class="pq-q"><strong>4.</strong> Over 100 rounds at £10, how much more does 6 to 5 cost?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£13.60</strong></p>
+<p>100 × £10 × (1.93% − 0.57%) = £13.60.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec2" data-answer="0.45999999999999996">
+<p class="pq-q"><strong>5.</strong> About how many points cheaper is one deck than six?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.46</strong></p>
+<p>0.48 − 0.02 = 0.46.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="bjrules">
+<h2>Tool: Table rules calculator</h2>
+<p>Set a table's rules and a stake. It works out the house edge, the cost per hand, and the difference from the course's game.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 8, card counting: how the cards left in the shoe change the edge, and how the Hi-Lo count measures it.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/blackjack-engine.js"></script>
+<script src="/assets/blackjack-tools.js"></script>
+</body>
+</html>
