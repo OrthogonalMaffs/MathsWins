@@ -179,7 +179,7 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 [ ] Courses: Module 1 free, rest gated
 [ ] No MaffsGames content or links (except the About line)
 [ ] Sitemap regenerated (noindex pages are left out: 404, terms, account, restore, qf-dapp); indexing requested in Search Console
-[ ] `scripts/test-seo.js` passes (titles, descriptions, canonical, Open Graph, JSON-LD and course prices, one h1, links, notices)
+[ ] `scripts/test-seo.js` passes (titles, descriptions, canonical, Open Graph, JSON-LD and course prices, one h1, links, notices, no "coming soon": a live page is linked as live, and a page that does not exist is not mentioned)
 [ ] No console errors
 ```
 

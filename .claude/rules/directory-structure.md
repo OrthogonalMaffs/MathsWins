@@ -171,7 +171,7 @@ scripts/
   tool-harness.js                   # Runs lesson tools in Node in a stand-in page; used by test-betting-tools.js, test-lottery-tools.js and test-casino-tools.js
   test-headings.js                  # No heading or module tile name is typed in capitals
   test-tax-rates.js                 # Tools read tax figures from tax-rates.js; no page types one or shows an earlier year's
-  test-seo.js                       # Every indexable page has a short title, description, canonical, Open Graph tags; JSON-LD parses and course prices match; one h1; no broken links
+  test-seo.js                       # Every indexable page has a short title, description, canonical, Open Graph tags; JSON-LD parses and course prices match; one h1; no broken links; no "coming soon" on any page
   audit-seo.js                      # The full SEO report (node scripts/audit-seo.js); test-seo.js uses its readers
   test-poker-engine.js              # /assets/poker-engine.js against independent counts, a separate evaluator, a simulation and the lessons' own figures
   test-betting-tools.js             # Runs the Sports Betting tools on thousands of inputs; every line of working must give the result shown (working-check.js)
