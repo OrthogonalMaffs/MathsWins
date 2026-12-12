@@ -17,7 +17,12 @@
  *      edge times the average staked; simulations agree within their margin;
  *   5. runs: the average number of runs matches a count over every sequence;
  *   6. a flat session: against every sequence of results for short sessions,
- *      and its average is the edge times the stake.
+ *      and its average is the edge times the stake;
+ *   7. craps: every total against the 36 pairs of dice; the pass and don't
+ *      pass lines against exact fractions (244/495; 949/1980, 976/1980) and a
+ *      simulation of the rules; every other bet against a direct count over
+ *      the dice and the published edges; rolls per decision against 557/165
+ *      and a simulation; pass plus odds against the published combined edges.
  *
  *   node scripts/test-casino-engine.js
  */
@@ -200,8 +205,69 @@ check(near(C.runChance(1000, 8, 18 / 37), 0.80281807, 1e-7), 'a run of eight bla
 var f50 = C.flatSession(C.rouletteBet('european', 'even'), 5, 50);
 check(near(f50.average, -250 / 37, 1e-9) && near(f50.ahead, 0.3694581166, 1e-9), '£5 on red for 50 spins: −£6.76, 36.95% ahead');
 
+// 7. Craps, from the 36 pairs of dice.
+var pairs = [];
+for (var d1 = 1; d1 <= 6; d1++) for (var d2 = 1; d2 <= 6; d2++) pairs.push([d1, d2]);
+function waysOf(test) { return pairs.filter(test).length; }
+for (var t = 1; t <= 13; t++) check(C.diceWays(t) === waysOf(function (pr) { return pr[0] + pr[1] === t; }), 'diceWays(' + t + ')');
+check(near(C.passLine().win, 244 / 495, 1e-15), 'pass line wins 244/495');
+var dp = C.dontPass();
+check(near(dp.win, 949 / 1980, 1e-15) && near(dp.lose, 976 / 1980, 1e-15) && near(dp.push, 55 / 1980, 1e-15), 'don\'t pass: 949, 976 and 55 in 1,980');
+check(near(C.rollsPerDecision(), 557 / 165, 1e-14), 'rolls per pass decision: 557/165');
+(function () {
+  var seed = 31, wins = 0, rolls = 0, games = 200000, dWins = 0, dLoses = 0;
+  function die() { seed = (seed * 16807) % 2147483647; return 1 + Math.floor(seed / 2147483647 * 6); }
+  for (var g = 0; g < games; g++) {
+    var r = die() + die(); rolls++;
+    var pass;
+    if (r === 7 || r === 11) pass = 1; else if (r === 2 || r === 3 || r === 12) pass = r === 12 ? 'push12' : 0;
+    else { var pt = r; for (;;) { var n = die() + die(); rolls++; if (n === pt) { pass = 1; break; } if (n === 7) { pass = 0; break; } } }
+    if (pass === 1) wins++;
+    if (pass === 0) dWins++; else if (pass === 1) dLoses++;
+  }
+  // A 12 on the come-out loses the pass line and pushes don't pass.
+  var passWins = wins / games, sd = Math.sqrt(0.25 / games);
+  check(Math.abs(passWins - 244 / 495) < 4 * sd, 'simulated pass line: ' + passWins);
+  check(Math.abs(dWins / games - 949 / 1980) < 4 * sd && Math.abs(dLoses / games - 976 / 1980) < 4 * sd, 'simulated don\'t pass');
+  check(Math.abs(rolls / games - 557 / 165) < 0.03, 'simulated rolls per decision: ' + rolls / games);
+})();
+// Every other bet, counted over the dice.
+function count(totals) { return waysOf(function (pr) { return totals.indexOf(pr[0] + pr[1]) !== -1; }); }
+function before(win, lose) { return win / (win + lose); }
+var want = {
+  pass: -7 / 495,
+  dontpass: 949 / 1980 - 976 / 1980,
+  place6: before(count([6]), count([7])) * 7 / 6 - before(count([7]), count([6])),
+  place5: before(count([5]), count([7])) * 7 / 5 - before(count([7]), count([5])),
+  place4: before(count([4]), count([7])) * 9 / 5 - before(count([7]), count([4])),
+  big6: before(count([6]), count([7])) - before(count([7]), count([6])),
+  field: (count([3, 4, 9, 10, 11]) + 2 * count([2]) + 2 * count([12]) - count([5, 6, 7, 8])) / 36,
+  field3: (count([3, 4, 9, 10, 11]) + 2 * count([2]) + 3 * count([12]) - count([5, 6, 7, 8])) / 36,
+  hard6: (function () { var hard = waysOf(function (pr) { return pr[0] === 3 && pr[1] === 3; }), easy = count([6]) - hard, seven = count([7]); return (9 * hard - easy - seven) / (hard + easy + seven); })(),
+  hard4: (function () { var hard = waysOf(function (pr) { return pr[0] === 2 && pr[1] === 2; }), easy = count([4]) - hard, seven = count([7]); return (7 * hard - easy - seven) / (hard + easy + seven); })(),
+  anycraps: (7 * count([2, 3, 12]) - (36 - count([2, 3, 12]))) / 36,
+  yo: (15 * count([11]) - (36 - count([11]))) / 36,
+  aces: (30 * count([2]) - (36 - count([2]))) / 36,
+  hilo: (15 * count([2, 12]) - (36 - count([2, 12]))) / 36,
+  any7: (4 * count([7]) - (36 - count([7]))) / 36,
+  horn: (count([2, 12]) * (30 - 3) / 4 + count([3, 11]) * (15 - 3) / 4 - (36 - count([2, 3, 11, 12]))) / 36
+};
+var published = { pass: 1.414, dontpass: 1.364, place6: 1.515, place5: 4.000, place4: 6.667, big6: 9.091, field: 5.556, field3: 2.778, hard6: 9.091, hard4: 11.111, anycraps: 11.111, yo: 11.111, aces: 13.889, hilo: 11.111, any7: 16.667, horn: 12.500 };
+C.CRAPS_BETS.forEach(function (b) {
+  var r = C.crapsBet(b.id);
+  check(near(r.value, want[b.id], 1e-14), 'craps ' + b.id + ': ' + r.value + ', counted ' + want[b.id]);
+  check(Number((r.edge * 100).toFixed(3)) === published[b.id], 'craps ' + b.id + ': edge ' + (r.edge * 100).toFixed(3) + '%, published ' + published[b.id] + '%');
+});
+check(C.crapsBet('nonsense') === null, 'unknown craps bets are refused');
+[[4, 2], [5, 1.5], [6, 1.2], [8, 1.2], [9, 1.5], [10, 2]].forEach(function (o) { check(near(C.oddsPayout(o[0]), o[1]), 'odds on ' + o[0] + ' pay ' + o[1] + ' to 1'); });
+C.POINTS.forEach(function (t) { var p = C.beforeSeven(t); check(near(p * C.oddsPayout(t) - (1 - p), 0, 1e-15), 'odds on ' + t + ' have no edge'); });
+[[1, 0.848], [2, 0.606], [3, 0.471], [5, 0.326], [10, 0.184], [100, 0.021]].forEach(function (k) {
+  check(Number((C.passWithOdds(k[0]).edge * 100).toFixed(3)) === k[1], 'pass + ' + k[0] + '× odds: ' + (C.passWithOdds(k[0]).edge * 100).toFixed(3) + '%, published ' + k[1] + '%');
+  check(near(C.passWithOdds(k[0]).lossPerDecision, 7 / 495, 1e-15), 'odds don\'t change the loss per decision');
+});
+
 if (failures.length) {
   console.error('Casino engine:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));
   process.exit(1);
 }
-console.log('casino engine: every roulette bet against exact fractions; runs against every sequence and a simulation; the Martingale against every sequence, the edge rule and a simulation; the other systems, runs and flat sessions against every sequence');
+console.log('casino engine: every roulette bet against exact fractions; runs against every sequence and a simulation; the Martingale against every sequence, the edge rule and a simulation; the other systems, runs and flat sessions against every sequence; craps against the 36 pairs of dice, exact fractions, simulation and the published edges');

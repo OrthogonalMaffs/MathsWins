@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odds bets: Craps Decoded Module 3 | MathsWins</title>
+<meta name="description" content="Craps odds bets pay true odds and have no edge. Taking 3× odds cuts the edge per pound wagered to 0.47%, but not the pounds lost.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/craps/module-3/">
+<meta property="og:title" content="Odds bets: Craps Decoded Module 3">
+<meta property="og:description" content="Craps odds bets pay true odds and have no edge. Taking 3× odds cuts the edge per pound wagered to 0.47%, but not the pounds lost.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/craps/module-3/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Odds bets","description":"Craps odds bets pay true odds and have no edge. Taking 3× odds cuts the edge per pound wagered to 0.47%, but not the pounds lost.","url":"https://mathswins.co.uk/academy/craps/module-3/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Craps Decoded","url":"https://mathswins.co.uk/academy/craps/","offers":{"@type":"Offer","price":"3.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/craps/03.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="craps" data-module="3">
+
+<div class="kicker"><a href="/academy/craps/">Craps Decoded</a> · Module 3</div>
+<h1>Odds bets</h1>
+<p class="sub">The bet behind the pass line that pays true odds: why it has no edge, what it does to the edge per pound, and what it doesn't change.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A player bets £10 on the pass line and, whenever a point is set, adds 3 times that in odds. The odds bet has no edge, so the edge on the whole bet falls a long way.</p>
+<p>Does the player lose less money than with the pass line alone?</p>
+<p>By the end of this module you'll be able to say exactly what the odds bet changes and what it doesn't. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>An odds bet is paid at the true odds, so it has no edge: it adds money wagered without adding cost, which cuts the edge per pound wagered but leaves the pounds lost on average exactly where they were.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>True odds</div>
+<div><b>2</b>The edge per pound</div>
+<div><b>3</b>What odds do change</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Explain what an odds bet is and when it can be made.</li>
+<li>Work out the true odds on each point and show that an odds bet has no edge.</li>
+<li>Work out the combined edge of pass plus odds per pound wagered.</li>
+<li>Explain why odds don't change the average loss per round.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Craps Decoded. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="full"><div class="name">Full course</div><div class="price"><span data-price="craps.full"></span></div><div class="range">Every module</div><a class="buy" href="https://buy.stripe.com/dRm6oA1MN7tJ5sL6aJcwg0u" target="_blank" rel="noopener">Get the full course</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/craps/">See everything in Craps Decoded</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>The odds bet is often called the best bet in the casino, and "the edge falls to under half a per cent" is true. What that figure means for a player's money is less obvious, and it is easy to draw the wrong conclusion from it.</div>
+
+<h2><span class="num">1</span>True odds</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Odds bet</dfn>: an extra bet placed behind a pass bet once a point is set. It wins if the point comes before a 7 and is paid at the true odds. <dfn>True odds</dfn>: a payout that makes a bet break even on average: the ways it loses to the ways it wins.</p></div>
+<p>A point of 4 has 3 ways against the 7's 6, so it loses two times for every win, and true odds are 2 to 1. Points of 5 and 9 pay 3 to 2, and 6 and 8 pay 6 to 5.</p>
+<div class="box example"><span class="tag">Worked example: odds on a point of 4</span>
+<div class="mb">Pays: 6 ÷ 3 = 2.0 to 1
+Wins: 3 ÷ (3 + 6) = 33.33%
+Back on average, £10 bet:
+  £10 × 3 ÷ (3 + 6) × (1 + 6 ÷ 3)
+= <span class="hl">£10</span></div>
+<p class="pln">A £10 odds bet on a 4 wins 33.33% of the time and returns its stake and 2.0 times it when it does: £10 back on average, exactly the stake. It has no edge.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Laying odds</dfn>: the odds bet behind don't pass. It wins if the 7 comes first and is paid the other way round: 1 to 2 on a 4 or 10. It has no edge either.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Odds pay true odds: 2 to 1 on 4 or 10, 3 to 2 on 5 or 9, 6 to 5 on 6 or 8.</li>
+<li>Taking or laying odds: no edge.</li></ol></div>
+
+<h2><span class="num">2</span>The edge per pound</h2>
+<p>An odds bet is only made when a point is set, 66.67% of rounds. So with 3× odds a round wagers the pass bet plus, on average, 66.67% of the odds bet.</p>
+<div class="mb">Odds, on average:
+  3 × £10 × 24 ÷ 36 = £20
+Wagered: £10 + £20 = £30
+Loss: £10 × 7 ÷ 495 = £0.1414
+Per pound: £0.1414 ÷ £30
+= <span class="hl">0.47%</span></div>
+<p class="pln">Each round wagers £30 on average and loses £0.1414 on average, all of it on the pass bet. Per pound wagered that is 0.47%, against 1.41% for the pass line alone. With 100× odds, offered at a few casinos, it falls to 0.02%.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>The edge per pound falls from 1.41% to 0.47%. So the player loses about a third as much?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: the same, £0.1414 a round.</strong> The edge per pound falls because the odds add pounds wagered that cost nothing, not because the pass bet costs less. The loss on average stays £0.1414 a round; only the money at risk goes up.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Pass + 3× odds: 0.47% per pound wagered.</li>
+<li>The loss a round doesn't change: £0.1414 on a £10 pass bet.</li></ol></div>
+
+<h2><span class="num">3</span>What odds do change</h2>
+<p>With no edge, the odds bet changes only how far results spread. A £30 odds bet on a 4 wins £30 × 2.0 or loses £30, so each round's result can be several times larger than the pass bet alone.</p>
+<p class="pln">Odds make a session swing more, up and down, for the same average cost. Whether that is worth it is a question of taste, not of edge: a player who wants more at stake for no more cost takes odds; one who wants smaller swings doesn't.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Odds add spread, not cost.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Pass alone: loss £0.1414, edge 1.41%
+With 3× odds:
+  wagered £30, loss £0.1414
+  per pound <span class="hl">0.47%</span></div>
+<p class="pln">With 3× odds the player wagers £30 a round on average instead of £10, and the edge per pound falls to 0.47%. The loss on average is £0.1414 a round either way: odds don't make the player lose less, they make the stakes bigger at no extra cost.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"The odds are free money on the table, not money off the bill."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What are the true odds on a point of 6?</p>
+<p><strong>Q2.</strong> What does a £10 odds bet on a 6 give back on average?</p>
+<p><strong>Q3.</strong> A £10 pass bet with 3× odds: what is lost a round on average?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 6 to 5.</strong> A 6 has 5 ways against the 7's 6: 6 ÷ 5 = 1.2 to 1, which is 6 to 5.<br>
+<em>Think: "Six ways to lose, five to win."</em></p>
+<p><strong>Q2. £10.</strong> £10 × 5 ÷ (5 + 6) × (1 + 6 ÷ 5) = £10: its stake, so no edge.<br>
+<em>Think: "True odds: breaks even."</em></p>
+<p><strong>Q3. £0.1414.</strong> All the cost is on the pass bet: £10 × 7 ÷ 495 = £0.1414. The odds add nothing to it.<br>
+<em>Think: "Same as without them."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> a lower edge per pound means losing less. <span class="right">Right:</span> the loss a round stays £0.1414; more is wagered at no cost.</li>
+<li><span class="wrong">Wrong:</span> the odds bet is the only bet with no edge. <span class="right">Right:</span> laying odds behind don't pass has no edge too.</li>
+<li><span class="wrong">Wrong:</span> odds can be bet on their own. <span class="right">Right:</span> they can only go behind a pass or don't pass bet once a point is set.</li>
+<li><span class="wrong">Wrong:</span> odds make a session safer. <span class="right">Right:</span> they make results swing more for the same cost.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">True odds = sevens' ways ÷ point's
+Odds edge: none
+Per pound = pass loss ÷ wagered
+Loss a round: pass loss only</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Odds pay true odds and have no edge.</li>
+<li>They cut the edge per pound, not the pounds lost.</li>
+<li>They add spread.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="dec1" data-answer="2">
+<p class="pq-q"><strong>1.</strong> What do odds on a point of 4 pay, to 1?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>2.0</strong></p>
+<p>6 ÷ 3 = 2.0: 2 to 1.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.6666666666666666">
+<p class="pq-q"><strong>2.</strong> What is the chance a point is set on the come-out?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>66.67%</strong></p>
+<p>24 ÷ 36 = 66.67%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="30">
+<p class="pq-q"><strong>3.</strong> With 3× odds on a £10 pass bet, how much is wagered a round on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£30</strong></p>
+<p>£10 + 3 × £10 × 24 ÷ 36 = £30.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.0047138047138047135">
+<p class="pq-q"><strong>4.</strong> What is the combined edge per pound wagered?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.47%</strong></p>
+<p>£0.1414 ÷ £30 = 0.47%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Lower&quot;,&quot;The same&quot;,&quot;Higher&quot;]" data-answer="The same">
+<p class="pq-q"><strong>5.</strong> Compared with the pass line alone, the loss a round with odds is:</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The same</strong></p>
+<p>The odds have no edge, so the loss stays £0.1414 a round.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Laying odds behind don't pass&quot;,&quot;Don't pass&quot;,&quot;Place 6&quot;]" data-answer="Laying odds behind don't pass">
+<p class="pq-q"><strong>6.</strong> Which of these has no edge?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Laying odds behind don't pass</strong></p>
+<p>Laid odds are paid at true odds, the other way round.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="oddsbet">
+<h2>Tool: Odds bet calculator</h2>
+<p>Type a pass stake and how many times it you take in odds. It works out the money wagered a round on average, the loss, and the edge per pound wagered.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 4, every bet ranked: the edge on every other bet at the table, from place bets to one-roll bets.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/casino-engine.js"></script>
+<script src="/assets/casino-tools.js"></script>
+</body>
+</html>

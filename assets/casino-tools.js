@@ -12,7 +12,8 @@
  * sent.
  *
  * Tools: wheel (Roulette Module 1), martingale (Roulette Module 2), systems
- * (Roulette Module 3), streak (Roulette Module 4), session (Roulette Module 5).
+ * (Roulette Module 3), streak (Roulette Module 4), session (Roulette Module 5),
+ * dice, passline, oddsbet, crapsbet, crapshour (Craps Modules 1–5).
  */
 (function () {
   'use strict';
@@ -213,9 +214,153 @@
     run();
   }
 
+  // --- Craps Module 1: two dice ----------------------------------------------------------
+  function diceTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Choose a total. It counts the ways two dice can make it out of 36, its chance on one roll, and its chance of coming before a 7 when only that total and 7 end the wait, as with a point.'));
+    var tIn = select(form, 'Total', [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (t) { return [t, String(t)]; }), 6);
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+    function run() {
+      var t = Number(tIn.value), w = C.diceWays(t);
+      var lines = ['Ways to roll ' + t + ': ' + w + ' of 36', 'Chance: ' + w + ' ÷ 36 = ' + fixed(w / 36 * 100, 2) + '%', 'About 1 roll in ' + fixed(36 / w, 1)];
+      if (t !== 7) lines.push('Before a 7: ' + w + ' ÷ (' + w + ' + 6) = ' + fixed(C.beforeSeven(t) * 100, 2) + '%');
+      var text = t + ' can be rolled ' + w + (w === 1 ? ' way' : ' ways') + ' out of 36: ' + fixed(w / 36 * 100, 2) + '% of rolls. ' + (t === 7 ? '7 is the most likely total, with 6 ways.' : 'Waiting for ' + t + ' or a 7, the ' + t + ' comes first ' + fixed(C.beforeSeven(t) * 100, 1) + '% of the time, because 7 has 6 ways to its ' + w + '.');
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Craps Module 2: the pass and don't pass lines -------------------------------------
+  function passTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'The pass line wins on a come-out 7 or 11 and loses on 2, 3 or 12; any other total becomes the point, which must come again before a 7. Don\'t pass is the opposite, except that a come-out 12 is a push (the stake comes back). Choose a line and type a stake.'));
+    var lineIn = select(form, 'Bet', [['pass', 'Pass line'], ['dont', 'Don\'t pass (bar 12)']], 'pass');
+    var stakeIn = field(form, 'Stake (£)', '10');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+    function run() {
+      var stake = pounds(stakeIn.value, 100000);
+      if (!(stake > 0)) return show(out, [problem('The stake must be an amount of pounds above 0 and no more than 100,000, with at most two decimal places, such as 10.')]);
+      var pl = C.passLine(), lines, text;
+      if (lineIn.value === 'pass') {
+        // Every part as a count out of 1,980 (36 × 55), so the parts add up exactly.
+        var outOf = [440].concat(pl.parts.map(function (x) { return Math.round(x.win * 1980); }));
+        lines = ['Out of every 1,980 bets:', 'Come-out 7 or 11: 8 ÷ 36 = 440 ÷ 1,980'];
+        pl.parts.forEach(function (x, i) { var w = C.diceWays(x.point); lines.push('Point ' + x.point + ': ' + w + ' ÷ 36 × ' + w + ' ÷ ' + (w + 6) + ' = ' + outOf[i + 1] + ' ÷ 1,980'); });
+        lines.push('Wins: ' + outOf.join(' + ') + ' = 976');
+        lines.push('Win chance: 976 ÷ 1,980 = ' + fixed(pl.win * 100, 2) + '%');
+        lines.push('Average loss: ' + money(stake) + ' × 7 ÷ 495 = ' + money(stake * 7 / 495, 2));
+        text = 'The pass line wins 244 bets in 495, ' + fixed(pl.win * 100, 2) + '%, and loses the rest. A ' + money(stake) + ' bet loses ' + money(stake * 7 / 495) + ' on average: an edge of ' + fixed(700 / 495, 2) + '%.';
+      } else {
+        var d = C.dontPass();
+        lines = ['Win: 949 ÷ 1,980 = ' + fixed(d.win * 100, 2) + '%', 'Lose: 976 ÷ 1,980 = ' + fixed(d.lose * 100, 2) + '%', 'Push (come-out 12): 55 ÷ 1,980 = ' + fixed(d.push * 100, 2) + '%',
+          'Average loss:', '  ' + money(stake) + ' × (976 − 949) ÷ 1,980 = ' + money(stake * 27 / 1980, 2)];
+        text = 'Don\'t pass wins 949 times and loses 976 times in 1,980, with 55 pushes on a come-out 12. A ' + money(stake) + ' bet loses ' + money(stake * 27 / 1980) + ' on average: an edge of ' + fixed(2700 / 1980, 2) + '% per bet made.';
+      }
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Craps Module 3: odds bets ---------------------------------------------------------
+  function oddsTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Once a point is set, a pass bet can be backed with odds: a further bet paid at true odds, with no edge. Type a pass stake and how many times it you take in odds (0 for none). The odds are only bet when a point is set, 24 come-out rolls in 36.'));
+    var stakeIn = field(form, 'Pass stake (£)', '10');
+    var kIn = field(form, 'Odds, times the pass stake', '3');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+    function run() {
+      var stake = pounds(stakeIn.value, 100000), k = number(kIn.value, 100);
+      if (!(stake > 0)) return show(out, [problem('The pass stake must be an amount of pounds above 0 and no more than 100,000, with at most two decimal places, such as 10.')]);
+      if (!(k >= 0 && k === Math.round(k))) return show(out, [problem('The odds must be a whole number of times the pass stake, from 0 to 100, such as 3.')]);
+      var r = C.passWithOdds(k), wagered = stake * r.wagered;
+      var lines = [
+        'Odds pay 2 to 1 on 4 or 10,',
+        '  3 to 2 on 5 or 9, 6 to 5 on 6 or 8',
+        'Wagered on average:',
+        '  ' + money(stake) + ' + ' + k + ' × ' + money(stake) + ' × 24 ÷ 36 = ' + money(wagered),
+        'Average loss: ' + money(stake) + ' × 7 ÷ 495 = ' + money(stake * 7 / 495),
+        'Edge per pound wagered:',
+        '  7 ÷ 495 ÷ (1 + ' + k + ' × 24 ÷ 36) = ' + fixed(r.edge * 100, 3) + '%'
+      ];
+      var text = 'With ' + k + '× odds, each decision wagers ' + money(wagered) + ' on average and still loses ' + money(stake * 7 / 495) + ' on average: the odds add money at no edge, so the edge per pound wagered falls to ' + fixed(r.edge * 100, 3) + '%, while the pounds lost stay the same.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Craps Module 4: every bet ----------------------------------------------------------
+  function betsTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Choose a bet and type a stake. It shows the chance the bet wins and loses (and pushes, where it can), what it pays, and the edge: the share of each stake it loses on average. Place, hard and big bets stay up until they win or lose; one-roll bets settle on the next roll.'));
+    var betIn = select(form, 'Bet', C.CRAPS_BETS.map(function (b) { return [b.id, b.name]; }), 'place6');
+    var stakeIn = field(form, 'Stake (£)', '12');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+    function run() {
+      var stake = pounds(stakeIn.value, 100000), b = C.crapsBet(betIn.value);
+      if (!(stake > 0)) return show(out, [problem('The stake must be an amount of pounds above 0 and no more than 100,000, with at most two decimal places, such as 12.')]);
+      var lines = ['Wins: ' + fixed(b.win * 100, 2) + '%', 'Loses: ' + fixed(b.lose * 100, 2) + '%'];
+      if (b.push) lines.push('Pushes: ' + fixed(b.push * 100, 2) + '%');
+      if (b.pays) lines.push('Pays: ' + b.pays);
+      lines.push('Edge: ' + fixed(b.edge * 100, 2) + '% of each stake');
+      lines.push('On ' + money(stake) + ', average loss: ' + money(stake * b.edge));
+      var text = b.name + ': loses ' + fixed(b.edge * 100, 2) + '% of each stake on average, ' + money(stake * b.edge) + ' on ' + money(stake) + '.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Craps Module 5: the cost of play ---------------------------------------------------
+  function hourTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'A pass bet every decision, backed with odds whenever a point is set. Type the rolls an hour at your table, the pass stake and the odds (0 for none). A pass decision takes 557 ÷ 165, about 3.4, rolls on average.'));
+    var rIn = field(form, 'Rolls an hour', '60');
+    var stakeIn = field(form, 'Pass stake (£)', '5');
+    var kIn = field(form, 'Odds, times the pass stake', '3');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+    function run() {
+      var rolls = number(rIn.value, 1000), stake = pounds(stakeIn.value, 100000), k = number(kIn.value, 100);
+      if (!(rolls >= 1 && rolls === Math.round(rolls))) return show(out, [problem('The rolls an hour must be a whole number from 1 to 1,000, such as 60.')]);
+      if (!(stake > 0)) return show(out, [problem('The pass stake must be an amount of pounds above 0 and no more than 100,000, with at most two decimal places, such as 5.')]);
+      if (!(k >= 0 && k === Math.round(k))) return show(out, [problem('The odds must be a whole number of times the pass stake, from 0 to 100, such as 3.')]);
+      var decisions = rolls / C.rollsPerDecision(), r = C.passWithOdds(k);
+      var loss = decisions * stake * 7 / 495, wagered = decisions * stake * r.wagered;
+      var lines = [
+        'Decisions an hour:',
+        '  ' + rolls + ' × 165 ÷ 557 = ' + fixed(decisions, 2),
+        'Wagered an hour: ' + money(wagered),
+        'Average loss an hour: ' + money(loss),
+        '  the same with or without odds',
+        'Edge per pound wagered: ' + fixed(r.edge * 100, 3) + '%'
+      ];
+      var text = 'At ' + rolls + ' rolls an hour there are about ' + fixed(decisions, 1) + ' pass decisions. A ' + money(stake) + ' pass bet loses about ' + money(loss) + ' an hour on average. ' + (k > 0 ? 'Adding ' + k + '× odds raises the money wagered to ' + money(wagered) + ' an hour and cuts the edge per pound to ' + fixed(r.edge * 100, 3) + '%, but the pounds lost an hour stay at ' + money(loss) + ', because the odds have no edge.' : 'Odds would add money at no edge: the pounds lost an hour would stay the same.');
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
   T.register('wheel', wheelTool);
   T.register('martingale', martingaleTool);
   T.register('systems', systemsTool);
   T.register('streak', streakTool);
   T.register('session', sessionTool);
+  T.register('dice', diceTool);
+  T.register('passline', passTool);
+  T.register('oddsbet', oddsTool);
+  T.register('crapsbet', betsTool);
+  T.register('crapshour', hourTool);
 })();

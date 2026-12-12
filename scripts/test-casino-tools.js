@@ -89,6 +89,42 @@ if (TOOLS.indexOf('session') !== -1) {
   [['0', '50'], ['5', '0'], ['5', '10001'], ['5.555', '50']].forEach(function (v) { runs++; if (!use('session', v, ['european', 'even']).error) failures.push('session ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
 }
 
+if (TOOLS.indexOf('dice') !== -1) {
+  [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].forEach(function (t) { record('dice', [], [String(t)], use('dice', [], [String(t)]), true); });
+  var dc = use('dice', [], ['6']);
+  has(dc, 'Ways to roll 6: 5 of 36'); has(dc, 'Before a 7: 5 ÷ (5 + 6) = 45.45%');
+}
+var crapsStakes = ['0.01', '1', '2.5', '5', '7.77', '10', '12', '99.99', '1,000', '100000'];
+if (TOOLS.indexOf('passline') !== -1) {
+  ['pass', 'dont'].forEach(function (l) { crapsStakes.forEach(function (stk) { record('passline', [stk], [l], use('passline', [stk], [l]), true); }); });
+  var ps = use('passline', ['10'], ['pass']);
+  has(ps, 'Wins: 440 + 55 + 88 + 125 + 125 + 88 + 55 = 976'); has(ps, 'Win chance: 976 ÷ 1,980 = 49.29%'); has(ps, '£10.00 × 7 ÷ 495 = £0.14');
+  has(use('passline', ['10'], ['dont']), 'Push (come-out 12): 55 ÷ 1,980 = 2.78%');
+  [['0'], ['-1'], ['100001'], ['1.234'], ['ten']].forEach(function (v) { runs++; if (!use('passline', v, ['pass']).error) failures.push('passline ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('oddsbet') !== -1) {
+  crapsStakes.forEach(function (stk) { [0, 1, 2, 3, 5, 10, 100].forEach(function (k) { record('oddsbet', [stk, String(k)], [], use('oddsbet', [stk, String(k)], []), true); }); });
+  var od = use('oddsbet', ['10', '3'], []);
+  has(od, '£10.00 + 3 × £10.00 × 24 ÷ 36 = £30.00'); has(od, '7 ÷ 495 ÷ (1 + 3 × 24 ÷ 36) = 0.471%');
+  [['0', '3'], ['10', '-1'], ['10', '1.5'], ['10', '101']].forEach(function (v) { runs++; if (!use('oddsbet', v, []).error) failures.push('oddsbet ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('crapsbet') !== -1) {
+  C.CRAPS_BETS.forEach(function (b) { crapsStakes.forEach(function (stk) { record('crapsbet', [stk], [b.id], use('crapsbet', [stk], [b.id]), true); }); });
+  var bt = use('crapsbet', ['12'], ['place6']);
+  has(bt, 'Pays: 7 to 6'); has(bt, 'Edge: 1.52% of each stake'); has(bt, 'On £12.00, average loss: £0.18');
+  has(use('crapsbet', ['10'], ['any7']), 'Edge: 16.67% of each stake');
+  [['0'], ['100001'], ['1.234']].forEach(function (v) { runs++; if (!use('crapsbet', v, ['field']).error) failures.push('crapsbet ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('crapshour') !== -1) {
+  for (var h = 0; h < 120; h++) {
+    var hv = [String(1 + rnd(1000)), crapsStakes[rnd(crapsStakes.length)], String([0, 1, 2, 3, 5, 10, 100][rnd(7)])];
+    record('crapshour', hv, [], use('crapshour', hv, []), true);
+  }
+  var hr = use('crapshour', ['60', '5', '3'], []);
+  has(hr, '60 × 165 ÷ 557 = 17.77'); has(hr, 'Average loss an hour: £1.26'); has(hr, 'Edge per pound wagered: 0.471%');
+  [['0', '5', '3'], ['1001', '5', '3'], ['60.5', '5', '3'], ['60', '0', '3'], ['60', '5', '101']].forEach(function (v) { runs++; if (!use('crapshour', v, []).error) failures.push('crapshour ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+
 // Every casino tool must be run here; a new tool without cases fails.
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-casino-tools.js'); });
 

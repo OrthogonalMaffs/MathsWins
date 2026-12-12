@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two dice: Craps Decoded Module 1 | MathsWins</title>
+<meta name="description" content="Two-dice probability for craps: the 36 outcomes, the chance of every total from 2 to 12, and the chance a 6 or a 4 comes before a 7.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/craps/module-1/">
+<meta property="og:title" content="Two dice: Craps Decoded Module 1">
+<meta property="og:description" content="Two-dice probability for craps: the 36 outcomes, the chance of every total from 2 to 12, and the chance a 6 or a 4 comes before a 7.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/craps/module-1/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Two dice","description":"Two-dice probability for craps: the 36 outcomes, the chance of every total from 2 to 12, and the chance a 6 or a 4 comes before a 7.","url":"https://mathswins.co.uk/academy/craps/module-1/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Craps Decoded","url":"https://mathswins.co.uk/academy/craps/","offers":{"@type":"Offer","price":"3.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/craps/01.js. Do not edit by hand. -->
+<main class="lesson" data-course="craps" data-module="1">
+
+<div class="kicker"><a href="/academy/craps/">Craps Decoded</a> · Module 1</div>
+<h1>Two dice</h1>
+<p class="sub">The 36 ways two dice can land, the chance of every total, and the chance one total comes before another.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A shooter needs a 6 before a 7. A 6 and a 7 are neighbours, and both are common totals, so it feels close to an even chance.</p>
+<p>How likely is the 6 to come first? And how much worse is it for a shooter who needs a 4?</p>
+<p>By the end of this module you'll be able to work out both. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Two dice land in 36 equally likely ways; a total's chance is its number of ways out of 36, and the chance it comes before a 7 is its ways out of its ways plus the 7's six.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The 36 outcomes</div>
+<div><b>2</b>Which comes first?</div>
+<div><b>3</b>How often a total turns up</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Count the ways two dice make each total, and turn the count into a chance.</li>
+<li>Explain why 7 is the most common total.</li>
+<li>Work out the chance one total comes before another when the dice are rolled until one of them appears.</li>
+<li>Explain why past rolls don't change the next roll.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Every bet at a craps table is a bet on totals of two dice. Once you can count the ways, every chance in the game follows, and the rest of the course rests on it.</div>
+
+<h2><span class="num">1</span>The 36 outcomes</h2>
+<p>Each die shows one of 6 faces, each equally likely. Think of the dice as two different colours: every face of the first can go with every face of the second, so there are 36 equally likely pairs.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Total</dfn>: the sum of the two faces. Most totals can be made by more than one pair: a 4 is 1 and 3, 2 and 2, or 3 and 1.</p></div>
+<div class="box example"><span class="tag">Worked example: the chance of a 7</span>
+<div class="mb">Pairs: 6 × 6 = 36
+Ways to make 7: 6
+Chance: 6 ÷ 36 = <span class="hl">16.67%</span></div>
+<p class="pln">Whatever the first die shows, exactly one face of the second makes 7, so a 7 has 6 ways out of 36: 16.67% of rolls, one roll in 6.0 on average.</p></div>
+<div class="tw"><table><thead><tr><th>Total</th><th class="n">Ways</th><th class="n">Chance</th></tr></thead>
+<tbody><tr><td>2 or 12</td><td class="n">1 each</td><td class="n">2.78% each</td></tr><tr><td>3 or 11</td><td class="n">2 each</td><td class="n">5.56% each</td></tr><tr><td>4 or 10</td><td class="n">3 each</td><td class="n">8.33% each</td></tr><tr><td>5 or 9</td><td class="n">4 each</td><td class="n">11.11% each</td></tr><tr><td>6 or 8</td><td class="n">5 each</td><td class="n">13.89% each</td></tr><tr><td>7</td><td class="n">6</td><td class="n">16.67%</td></tr></tbody></table></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Two dice: 36 equally likely pairs.</li>
+<li>Chance of a total = its ways ÷ 36.</li>
+<li>7 is the most common total: 6 ways, 16.67%.</li></ol></div>
+
+<h2><span class="num">2</span>Which comes first?</h2>
+<p>Many craps bets are a race: the dice are rolled until either one total or a 7 appears, and every other roll is ignored. Only the rolls that end the race matter, so the chance the total wins is its ways out of the ways that end the race.</p>
+<div class="box example"><span class="tag">Worked example: a 6 before a 7</span>
+<div class="mb">Ways that end the race:
+  5 + 6 = 11
+6 first: 5 ÷ 11 = <span class="hl">45.45%</span>
+7 first: 6 ÷ 11 = 54.55%</div>
+<p class="pln">Of the 11 ways a roll can end the race, 5 are a 6, so the 6 comes first 45.45% of the time. The 7 is a little more likely, because it has one more way.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>The shooter needs a 6 and has rolled ten times without a 6 or a 7. Is the 6 now more likely to come first?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: still 45.45%.</strong> The dice have no memory. Each roll has the same 36 equally likely pairs, so the race is exactly where it started, however long it has run.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Total before a 7 = its ways ÷ (its ways + 6).</li>
+<li>6 before 7: 45.45%. Past rolls don't change it.</li></ol></div>
+
+<h2><span class="num">3</span>How often a total turns up</h2>
+<p>A total with few ways turns up rarely. On average a total turns up once every 36 ÷ (its ways) rolls.</p>
+<div class="mb">A 7: 36 ÷ 6 = one roll in 6.0
+A 2: 36 ÷ 1 = one roll in 36</div>
+<p class="pln">A 7 turns up every 6.0 rolls on average; a 2 (or a 12) only once in 36. "On average" matters: a 2 can turn up twice running, or not for a hundred rolls.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>On average, a total turns up once every 36 ÷ (its ways) rolls.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">6 before 7: 5 ÷ 11 = 45.45%
+4 before 7: 3 ÷ 9 = <span class="hl">33.33%</span></div>
+<p class="pln">A shooter who needs a 6 makes it first 45.45% of the time, a little under even. One who needs a 4 makes it first only 33.33% of the time: a 4 has 3 ways against the 7's 6.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Count the ways. Its ways against the seven's six."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is the chance of rolling a 6 with two dice?</p>
+<p><strong>Q2.</strong> What is the chance a 4 comes before a 7?</p>
+<p><strong>Q3.</strong> Seven rolls in a row have not been a 7. Is a 7 due?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 13.89%.</strong> 5 ways (1 and 5, 2 and 4, 3 and 3, 4 and 2, 5 and 1) out of 36: 5 ÷ 36 = 13.89%.<br>
+<em>Think: "Five ways in thirty-six."</em></p>
+<p><strong>Q2. 33.33%.</strong> 3 ways against 6: 3 ÷ 9 = 33.33%.<br>
+<em>Think: "Three against six: one in three."</em></p>
+<p><strong>Q3. No.</strong> Every roll has the same 36 pairs, so the next roll is a 7 with chance 16.67%, as always.<br>
+<em>Think: "Dice don't remember."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> there are 11 totals, so each has a chance of 1 in 11. <span class="right">Right:</span> the totals are not equally likely; count the ways out of 36.</li>
+<li><span class="wrong">Wrong:</span> 2 and 2 counts once, so 1 and 3 should too. <span class="right">Right:</span> with two dice of different colours, 1 and 3 and 3 and 1 are different pairs; 2 and 2 is only one.</li>
+<li><span class="wrong">Wrong:</span> a 6 and a 7 are equally likely to come first. <span class="right">Right:</span> a 7 has 6 ways to the 6's 5: the 6 comes first 45.45% of the time.</li>
+<li><span class="wrong">Wrong:</span> a total that hasn't come up for a while is due. <span class="right">Right:</span> every roll has the same chances, whatever came before.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Chance of a total = ways ÷ 36
+Total before a 7:
+  ways ÷ (ways + 6)
+Rolls per total, on average:
+  36 ÷ ways</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Two dice: 36 pairs; 7 is the most common total.</li>
+<li>A total before a 7: its ways against the 7's 6.</li>
+<li>The dice have no memory.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="int" data-answer="36">
+<p class="pq-q"><strong>1.</strong> How many equally likely pairs can two dice show?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>36</strong></p>
+<p>6 × 6 = 36.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.16666666666666666">
+<p class="pq-q"><strong>2.</strong> What is the chance of rolling a 7?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>16.67%</strong></p>
+<p>6 ÷ 36 = 16.67%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.027777777777777776">
+<p class="pq-q"><strong>3.</strong> What is the chance of rolling a 2?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>2.78%</strong></p>
+<p>1 ÷ 36 = 2.78%: only 1 and 1 makes it.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.45454545454545453">
+<p class="pq-q"><strong>4.</strong> What is the chance a 6 comes before a 7?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>45.45%</strong></p>
+<p>5 ÷ (5 + 6) = 45.45%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.3333333333333333">
+<p class="pq-q"><strong>5.</strong> What is the chance a 4 comes before a 7?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>33.33%</strong></p>
+<p>3 ÷ (3 + 6) = 33.33%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Higher than usual&quot;,&quot;Lower than usual&quot;,&quot;The same as always&quot;]" data-answer="The same as always">
+<p class="pq-q"><strong>6.</strong> After ten rolls without a 7, the chance the next roll is a 7 is:</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The same as always</strong></p>
+<p>Each roll has the same 36 pairs: 16.67%.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="dice">
+<h2>Tool: Two-dice calculator</h2>
+<p>Choose a total. It counts the ways, works out the chance on one roll, and the chance the total comes before a 7.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 2, the pass line: the main bet at the table, its exact chance of winning, and what it costs.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/casino-engine.js"></script>
+<script src="/assets/casino-tools.js"></script>
+</body>
+</html>

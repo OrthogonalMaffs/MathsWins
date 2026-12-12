@@ -56,7 +56,7 @@
     {
       slug: 'craps', name: "CRAPS DECODED", accent: 'var(--gold)', modules: 5,
       tiers: { full: 3.99 },
-      desc: "The most intimidating game in the casino has the best and worst bets, inches apart. The odds bet has 0% house edge — the only fair bet in any casino.",
+      desc: "Two-dice chances, the pass line worked out exactly, why odds bets have no edge, the edge on every bet from 1.36% to 16.67%, and what an hour of play costs.",
       stats: [{ num: "0%", label: "Odds bet edge", color: "var(--green)" }, { num: "16.67%", label: "\"Any 7\" edge", color: "var(--red)" }, { num: "36", label: "Dice outcomes" }]
     },
     {
