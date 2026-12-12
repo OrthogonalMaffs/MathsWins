@@ -63,7 +63,6 @@ var EXCEPTIONS = {
   'academy/craps/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
   'academy/crypto-trading/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
   'academy/options/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
-  'academy/roulette/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
   'academy/slots/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
   'academy/trading/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
   '*': { 'SEND + MORE = MONEY': 'the best-known cryptarithm: the puzzle is written in capitals', 'AA KK QQ JJ': 'a list of poker hands', 'AK AJ KQ': 'a list of poker hands', 'A · Source': 'the pegs of Towers of Hanoi are named', 'B · Spare': 'as above', 'C · Target': 'as above' }

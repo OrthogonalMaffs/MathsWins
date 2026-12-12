@@ -10,7 +10,14 @@
  *   3. the Martingale: against every sequence of wins and losses for short
  *      sessions, the average result equals the edge times the average staked
  *      (the rule that no staking plan changes the edge), and a simulation of
- *      longer sessions agrees.
+ *      longer sessions agrees;
+ *   4. the other staking systems: known sequences give their known results
+ *      (Paroli's three wins +7 units, a Labouchère list cancelled +10 units),
+ *      and over every sequence of short sessions the average result is the
+ *      edge times the average staked; simulations agree within their margin;
+ *   5. runs: the average number of runs matches a count over every sequence;
+ *   6. a flat session: against every sequence of results for short sessions,
+ *      and its average is the edge times the stake.
  *
  *   node scripts/test-casino-engine.js
  */
@@ -122,8 +129,79 @@ function brute(o) {
   check(Math.abs(ahead / sessions - e.ahead) < 4 * sd, 'simulated Martingale sessions ahead: ' + ahead / sessions + ', engine ' + e.ahead);
 })();
 
+// 4. Other systems. A rand() that replays a fixed sequence: 0 wins, 0.999 loses.
+function replay(bits) { var i = 0; return function () { return bits[i++] ? 0 : 0.999; }; }
+var big = { base: 10, bankroll: 100000, tableMax: 1e9, p: 18 / 37 };
+function known(system, bits, want, label) {
+  var o = Object.assign({ spins: bits.length }, big);
+  var r = C.playSystem(system, o, replay(bits));
+  check(r.result === want, system + ' ' + label + ': ' + r.result + ', expected ' + want);
+}
+known('paroli', [1, 1, 1], 70, 'three wins: +7 units');
+known('paroli', [1, 1, 0], -10, 'win, win, loss: −1 unit');
+known('labouchere', [0, 1, 1, 1], 100, 'loss then the list cancelled: +10 units');
+known('fibonacci', [0, 0, 0, 1], -10, 'three losses then a win: 1+1+2 lost, 3 won, one unit down');
+known('dalembert', [0, 0, 1], 0, 'lose 1, lose 2, win 3: level');
+known('flat', [1, 0, 0], -10, 'flat: win one, lose two');
+C.SYSTEMS.forEach(function (system) {
+  [{ spins: 10, bankroll: 60, tableMax: 40 }, { spins: 12, bankroll: 1000, tableMax: 1e6 }].forEach(function (lim) {
+    var o = { base: 10, bankroll: lim.bankroll, tableMax: lim.tableMax, spins: lim.spins, p: 18 / 37 }, avg = 0, staked = 0;
+    for (var m = 0; m < (1 << o.spins); m++) {
+      var bits = [], pr = 1;
+      for (var i = 0; i < o.spins; i++) { bits.push((m >> i) & 1); pr *= bits[i] ? o.p : 1 - o.p; }
+      var r = C.playSystem(system, o, replay(bits));
+      avg += pr * r.result; staked += pr * r.staked;
+    }
+    check(near(avg, (2 * o.p - 1) * staked, 1e-9 * Math.max(1, staked)), system + ' ' + JSON.stringify(lim) + ': average ' + avg + ' should be the edge × staked ' + (2 * o.p - 1) * staked);
+  });
+  var seed = 21;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var sim = C.simulateSystem(system, { base: 10, bankroll: 1000, tableMax: 5000, spins: 100, p: 18 / 37 }, 20000, rnd);
+  check(Math.abs(sim.average - (2 * 18 / 37 - 1) * sim.staked) < 4 * sim.averageError + 1, system + ': simulated average ' + sim.average + ' against edge × staked ' + (2 * 18 / 37 - 1) * sim.staked);
+});
+
+// 5. Average number of runs, against every sequence.
+for (var nn = 1; nn <= 12; nn++) for (var kk = 1; kk <= nn; kk++) {
+  [0.5, 18 / 37, 0.2].forEach(function (q) {
+    var total = 0;
+    for (var m = 0; m < (1 << nn); m++) {
+      var pr = 1, runs = 0, run = 0;
+      for (var i = 0; i < nn; i++) {
+        var one = (m >> i) & 1;
+        pr *= one ? q : 1 - q;
+        if (one) { run++; if (run === kk) runs++; } else run = 0;
+      }
+      total += pr * runs;
+    }
+    check(near(C.runsExpected(nn, kk, q), total, 1e-12), 'runsExpected(' + nn + ', ' + kk + ', ' + q + ') = ' + C.runsExpected(nn, kk, q) + ', counted ' + total);
+  });
+}
+check(near(C.runChance(1000, 8, 18 / 37), 0.80281807, 1e-7), 'a run of eight blacks in 1,000 spins: 80.3%');
+
+// 6. A flat session, against every sequence.
+['even', 'straight', 'dozen'].forEach(function (id) {
+  ['european', 'american'].forEach(function (w) {
+    var bet = C.rouletteBet(w, id);
+    for (var n = 1; n <= 12; n++) {
+      var ahead = 0, level = 0, mean = 0, sq = 0;
+      for (var m = 0; m < (1 << n); m++) {
+        var pr = 1, res = 0;
+        for (var i = 0; i < n; i++) { var win = (m >> i) & 1; pr *= win ? bet.p : 1 - bet.p; res += win ? bet.payout : -1; }
+        if (res > 0) ahead += pr; else if (res === 0) level += pr;
+        mean += pr * res * 5; sq += pr * res * res * 25;
+      }
+      var f = C.flatSession(bet, 5, n);
+      check(near(f.ahead, ahead, 1e-12) && near(f.level, level, 1e-12), w + ' ' + id + ' ' + n + ' spins: ahead ' + f.ahead + ' / ' + ahead);
+      check(near(f.average, mean, 1e-9) && near(f.sd, Math.sqrt(sq - mean * mean), 1e-9), w + ' ' + id + ' ' + n + ' spins: average and spread');
+      check(near(f.average, f.staked * bet.value, 1e-9), w + ' ' + id + ': average is the edge times the stake');
+    }
+  });
+});
+var f50 = C.flatSession(C.rouletteBet('european', 'even'), 5, 50);
+check(near(f50.average, -250 / 37, 1e-9) && near(f50.ahead, 0.3694581166, 1e-9), '£5 on red for 50 spins: −£6.76, 36.95% ahead');
+
 if (failures.length) {
   console.error('Casino engine:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));
   process.exit(1);
 }
-console.log('casino engine: every roulette bet against exact fractions; runs against every sequence and a simulation; the Martingale against every sequence, the edge rule and a simulation');
+console.log('casino engine: every roulette bet against exact fractions; runs against every sequence and a simulation; the Martingale against every sequence, the edge rule and a simulation; the other systems, runs and flat sessions against every sequence');

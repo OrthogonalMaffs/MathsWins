@@ -675,7 +675,10 @@ var RELIES_ON = {
   'lottery/05': [],
   'lottery/06': [],
   'roulette/01': [],
-  'roulette/02': []
+  'roulette/02': [],
+  'roulette/03': [],
+  'roulette/04': [],
+  'roulette/05': []
 };
 function lessonKey(entry) { return entry.course + '/' + (entry.module < 10 ? '0' : '') + entry.module; }
 // Every input and result a value is built from, itself included.

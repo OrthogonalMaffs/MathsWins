@@ -410,6 +410,9 @@ var TOOLS = {
   annuity: { title: 'Jackpot instalments calculator', scripts: ['/assets/lottery-engine.js', '/assets/lottery-tools.js'] },
   wheel: { title: 'Roulette bet calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
   martingale: { title: 'Martingale calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
+  systems: { title: 'Staking system simulator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
+  streak: { title: 'Streak calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
+  session: { title: 'Session calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
 };
 
 // The empty tool, with its heading and a line on what it does. Without

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session costs: Roulette Reality Check Module 5 | MathsWins</title>
+<meta name="description" content="What a roulette session costs on average, how far results spread, and how the chance of finishing ahead falls as the spins add up.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/roulette/module-5/">
+<meta property="og:title" content="Session costs: Roulette Reality Check Module 5">
+<meta property="og:description" content="What a roulette session costs on average, how far results spread, and how the chance of finishing ahead falls as the spins add up.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/roulette/module-5/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Session costs","description":"What a roulette session costs on average, how far results spread, and how the chance of finishing ahead falls as the spins add up.","url":"https://mathswins.co.uk/academy/roulette/module-5/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Roulette Reality Check","url":"https://mathswins.co.uk/academy/roulette/","offers":{"@type":"Offer","price":"3.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/roulette/05.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="roulette" data-module="5">
+
+<div class="kicker"><a href="/academy/roulette/">Roulette Reality Check</a> · Module 5</div>
+<h1>Session costs</h1>
+<p class="sub">What a session at the wheel costs on average, how far results spread around that, and how often a session ends ahead.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A player bets £5 on red, 50 times. Another bets £5 on a single number, 50 times. A third bets £5 on red all night: 1,000 spins.</p>
+<p>What does each session cost on average? How often does each end ahead?</p>
+<p>By the end of this module you'll be able to work it out for any session. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A session costs the edge times what it stakes on average; the spread around that grows more slowly than the cost, so the longer the session, the less often it ends ahead.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The average cost</div>
+<div><b>2</b>The spread</div>
+<div><b>3</b>Half back on a zero</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out what a session costs on average from its stake and spins.</li>
+<li>Explain what the spread of session results means, and why some bets spread more than others.</li>
+<li>Explain why the chance of finishing ahead falls as a session gets longer.</li>
+<li>Work out the edge on an even-money bet when half the stake comes back on a zero.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Roulette Reality Check. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="full"><div class="name">Full course</div><div class="price"><span data-price="roulette.full"></span></div><div class="range">Every module</div><a class="buy" href="https://buy.stripe.com/cNi14gfDD6pF3kD56Fcwg0v" target="_blank" rel="noopener">Get the full course</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/roulette/">See everything in Roulette Reality Check</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>The average cost is the one figure that matters most over time, and it is the one easiest to forget during a session. Putting it next to the spread shows why short sessions often end ahead and long ones rarely do.</div>
+
+<h2><span class="num">1</span>The average cost</h2>
+<p>Every bet loses the edge on average, whatever came before, so a session costs the edge times everything it stakes.</p>
+<div class="box example"><span class="tag">Worked example: £5 on red, 50 spins</span>
+<div class="mb">Staked: £5 × 50 = £250.00
+Average cost:
+  £250.00 × 1 ÷ 37
+= <span class="hl">£6.76</span></div>
+<p class="pln">Fifty spins at £5 stake £250.00 and cost £6.76 on average, the edge, 2.70%, of what is staked. Betting the same £5 on a single number instead costs exactly the same on average.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>A player bets £5 on red 50 times and finishes £15 ahead. So the session cost nothing?</p>
+<details><summary>Show the answer</summary>
+<p><strong>It cost £6.76 on average; this one happened to land above it.</strong> The average cost is what the session costs over many sessions like it. Any one session lands somewhere around that, ahead or behind; the next section shows how far.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Average cost = stake × spins × edge.</li>
+<li>The bet chosen doesn't change the average cost.</li></ol></div>
+
+<h2><span class="num">2</span>The spread</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Standard deviation</dfn>: a measure of how far a result usually lands from its average. Most sessions finish within about one standard deviation of the average cost, either way, and nearly all within two.</p></div>
+<p>Worked out exactly over every possible session (the module's tool does this):</p>
+<div class="tw"><table><thead><tr><th>£5 a spin, European wheel</th><th class="n">Average cost</th><th class="n">Standard deviation</th><th class="n">Ends ahead</th></tr></thead>
+<tbody><tr><td>Red, 50 spins</td><td class="n">£6.76</td><td class="n">£35.34</td><td class="n">37.0%</td></tr><tr><td>One number, 50 spins</td><td class="n">£6.76</td><td class="n">£206.40</td><td class="n">39.3%</td></tr><tr><td>Red, 1,000 spins</td><td class="n">£135.14</td><td class="n">£158.06</td><td class="n">18.8%</td></tr></tbody></table></div>
+<p class="pln">After 50 spins on red the average cost is £6.76, but results usually land within about £35.34 of it, so 37.0% of sessions end ahead. A single number spreads far more, because it wins rarely and pays a lot.</p>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Why does a long session end ahead so much less often?</p>
+<p>The average cost grows in step with the spins: twenty times the spins, twenty times the cost. The spread grows only with the square root of the spins: twenty times the spins, about four and a half times the spread. Over 1,000 spins the average cost, £135.14, catches up with the spread, £158.06, and only 18.8% of sessions end ahead.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Spread: most sessions end within one standard deviation of the average cost.</li>
+<li>Cost grows with the spins; spread with their square root.</li>
+<li>The longer the session, the less often it ends ahead.</li></ol></div>
+
+<h2><span class="num">3</span>Half back on a zero</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>La partage</dfn>: a rule on some European tables: when the zero comes up, an even-money bet loses only half its stake.</p></div>
+<p>The zero is what costs an even-money bet its edge: the bet is fair on the other 36 pockets. Halve what the zero takes, and the edge halves:</p>
+<div class="mb">Edge, no rule: 1 ÷ 37 = 2.70%
+Half back on a zero:
+  1 ÷ 37 ÷ 2 = <span class="hl">1.35%</span></div>
+<p class="pln">Where the rule applies, an even-money bet's edge is 1.35%. It applies only to even-money bets; every other bet keeps the 2.70% edge.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>La partage halves the edge on even-money bets: 1.35%.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Red, 50 spins: £6.76; ahead 37.0%
+One number, 50 spins: £6.76;
+  ahead 39.3%
+Red, 1,000 spins: £135.14;
+  ahead 18.8%</div>
+<p class="pln">Both 50-spin sessions cost £6.76 on average; the single number ends ahead a little more often because its results spread more. The all-night session costs £135.14 on average and ends ahead only 18.8% of the time.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Cost: stake times spins over thirty-seven. Spread: grows slower. Short sessions are a coin toss; long ones aren't."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What does 1,000 spins at £5 cost on average on a European wheel?</p>
+<p><strong>Q2.</strong> Does betting a single number instead of red change the average cost of a session?</p>
+<p><strong>Q3.</strong> What is the edge on an even-money bet with la partage?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £135.14.</strong> £5 × 1,000 = £5,000.00 staked; £5,000.00 × 1 ÷ 37 = £135.14.<br>
+<em>Think: "Five thousand staked, a thirty-seventh of it."</em></p>
+<p><strong>Q2. No.</strong> Every bet has the same edge, 2.70%, so the average cost is the same; only the spread changes.<br>
+<em>Think: "Same edge, same cost."</em></p>
+<p><strong>Q3. 1.35%.</strong> Half of what the zero takes: 1 ÷ 37 ÷ 2 = 1.35%.<br>
+<em>Think: "Half of two point seven."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> a winning session means the maths didn't apply. <span class="right">Right:</span> over 50 spins, 37.0% of red sessions end ahead; the cost shows over many sessions.</li>
+<li><span class="wrong">Wrong:</span> a longer session gives the luck time to turn. <span class="right">Right:</span> the longer it runs, the less often it ends ahead: 18.8% over 1,000 spins.</li>
+<li><span class="wrong">Wrong:</span> some bets cost less. <span class="right">Right:</span> every bet costs 2.70% of its stake; only the spread differs.</li>
+<li><span class="wrong">Wrong:</span> la partage helps every bet. <span class="right">Right:</span> it halves the edge on even-money bets only.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Average cost = stake × spins × edge
+Spread grows with √spins
+La partage, even money:
+  edge ÷ 2 = 1.35%</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A session costs the edge times what it stakes, whatever the bet.</li>
+<li>Short sessions often end ahead; long ones rarely do.</li>
+<li>La partage halves the edge on even-money bets.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="250">
+<p class="pq-q"><strong>1.</strong> How much do 50 spins at £5 stake?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£250.00</strong></p>
+<p>£5 × 50 = £250.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="6.756756756756757">
+<p class="pq-q"><strong>2.</strong> What do they cost on average on a European wheel?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£6.76</strong></p>
+<p>£250.00 × 1 ÷ 37 = £6.76.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="135.13513513513513">
+<p class="pq-q"><strong>3.</strong> What do 1,000 spins at £5 cost on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£135.14</strong></p>
+<p>£5,000.00 × 1 ÷ 37 = £135.14.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.013513513513513514">
+<p class="pq-q"><strong>4.</strong> What is the edge on an even-money bet with la partage?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>1.35%</strong></p>
+<p>1 ÷ 37 ÷ 2 = 1.35%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;It rises&quot;,&quot;It falls&quot;,&quot;It stays the same&quot;]" data-answer="It falls">
+<p class="pq-q"><strong>5.</strong> As a session gets longer, what happens to the chance of ending ahead?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>It falls</strong></p>
+<p>The average cost grows with the spins, the spread only with their square root.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Red&quot;,&quot;A single number&quot;,&quot;They all cost the same&quot;]" data-answer="They all cost the same">
+<p class="pq-q"><strong>6.</strong> Which bet costs the least on average per pound staked on a European wheel?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>They all cost the same</strong></p>
+<p>Every European bet has the same edge, 2.70%.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="session">
+<h2>Tool: Session calculator</h2>
+<p>Choose a wheel and a bet, and type a stake and the spins. It works out exactly the average cost, the spread and the chance of finishing ahead.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">That is the end of the course. Its formula cards together are a summary of everything it has covered.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/casino-engine.js"></script>
+<script src="/assets/casino-tools.js"></script>
+</body>
+</html>
