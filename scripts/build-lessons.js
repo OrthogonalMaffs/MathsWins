@@ -413,6 +413,11 @@ var TOOLS = {
   systems: { title: 'Staking system simulator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
   streak: { title: 'Streak calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
   session: { title: 'Session calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
+  dice: { title: 'Two-dice calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
+  passline: { title: 'Pass line calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
+  oddsbet: { title: 'Odds bet calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
+  crapsbet: { title: 'Craps bet calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
+  crapshour: { title: 'Cost per hour calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
 };
 
 // The empty tool, with its heading and a line on what it does. Without

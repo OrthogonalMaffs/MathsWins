@@ -60,7 +60,6 @@ var EXCEPTIONS = {
   'everyday/mortgages/index.html': { 'YOUR HOME MAY BE REPOSSESSED IF YOU DO NOT KEEP UP REPAYMENTS ON YOUR MORTGAGE': 'the statutory warning, printed in capitals by convention' },
   'academy/baccarat/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
   'academy/blackjack/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
-  'academy/craps/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
   'academy/crypto-trading/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
   'academy/options/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
   'academy/slots/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
