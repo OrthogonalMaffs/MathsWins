@@ -201,7 +201,7 @@ a:hover{text-decoration:underline}
 <div class="fs-head t-orange" data-sign="×">
 <p class="fs-crumbs"><a href="/academy/">Academy</a><span aria-hidden="true">/</span><span>Blackjack Academy</span></p>
 <h1>Blackjack Academy</h1>
-<p class="fs-start"><button type="button" class="fs-btn" onclick="loadMod('m1')">Start module 1 for free</button></p>
+<p class="fs-start"><a class="fs-btn" href="/academy/blackjack/module-1/">Start module 1 for free</a></p>
 </div>
 <div class="outer">
 
@@ -224,9 +224,9 @@ a:hover{text-decoration:underline}
 
 <h2 class="fs-band">Basic<span data-price="blackjack.basic"></span><span data-tier-range="blackjack.basic"></span></h2>
 <div class="fs-lessons">
-<div class="mc" data-module="1" onclick="loadMod('m1')"><span class="mc-n" aria-hidden="true">1</span><span class="mn">Hard hands masterclass</span><span class="md">When to hit, stand, or double — and the exact EV of each decision</span><span class="mq">20 scenarios</span></div>
-<div class="mc locked" data-module="2" onclick="loadMod('m2')"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Soft hands</span><span class="md">"You CANNOT bust." Why standing on soft 17 is the costliest mistake</span><span class="mq">15 scenarios</span></div>
-<div class="mc locked" data-module="3" onclick="loadMod('m3')"><span class="mc-n" aria-hidden="true">3</span><span class="mn">Splitting pairs</span><span class="md">Turn one losing hand into two winning ones</span><span class="mq">15 scenarios</span></div>
+<a class="mc" data-module="1" href="/academy/blackjack/module-1/"><span class="mc-n" aria-hidden="true">1</span><span class="mc-free">Free: start here</span><span class="mn">Hard hands</span><span class="md">The dealer&#39;s rule, bust chances, and the value of standing, hitting and doubling.</span><span class="mq">Module 1</span></a>
+<a class="mc locked" data-module="2" href="/academy/blackjack/module-2/"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Soft hands</span><span class="md">Hands with an ace counted as 11: why soft 17 is hit, and when soft hands are doubled.</span><span class="mq">Module 2<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
+<a class="mc locked" data-module="3" href="/academy/blackjack/module-3/"><span class="mc-n" aria-hidden="true">3</span><span class="mn">Pairs</span><span class="md">When splitting beats playing the pair as one hand, and the pairs a game with no hole card plays differently.</span><span class="mq">Module 3<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
 <div class="mc locked" data-module="4" onclick="loadMod('m4')"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Insurance & side bets</span><span class="md">EV analysis of every side bet. Spoiler: they're all negative</span><span class="mq">Tutorial + 10</span></div>
 </div>
 
@@ -427,218 +427,7 @@ function getOpt(pC,dUp,canSp,canDb){
 function sc(p1,p2,dU,dH,lesson,cat){return{pCards:[mk(p1),mk(p2)],dUp:mk(dU),dHole:mk(dH||'7'),lesson,cat}}
 
 const SCENARIOS={
-  m1:[
-sc('10','6','10','7',
-    'Hard 16 vs dealer 10. The most feared hand in blackjack. Every instinct says stand — "I\'ll probably bust." The maths says hit. Standing on 16 vs 10 loses about 77% of the time. Hitting loses about 74%. That 3% difference, over thousands of hands, is real money.',
-    'Hard 16 vs 10'),
-
-  sc('10','6','7','10',
-    'Hard 16 vs dealer 7. The dealer\'s 7 will probably become 17 (the hidden card is a 10-value about 31% of the time). Your 16 can\'t beat 17. You must hit.',
-    'Hard 16 vs 7'),
-
-  sc('10','6','6','10',
-    'Hard 16 vs dealer 6. NOW you stand. Why? Because the dealer\'s 6 is weak — they bust about 42% of the time. When the dealer is likely to destroy themselves, let them. Don\'t take unnecessary risk.',
-    'Hard 16 vs 6 — STAND'),
-
-  sc('9','7','A','10',
-    'Hard 16 vs dealer Ace. Hit. The Ace is the strongest card the dealer can show. They\'ll make 17+ most of the time. Your 16 is hopeless if you stand.',
-    'Hard 16 vs A'),
-
-  sc('10','6','5','10',
-    'Hard 16 vs dealer 5. Stand. Dealer 5 is the WEAKEST showing card in the entire deck — they bust about 43% of the time. Stand and let them self-destruct.',
-    'Hard 16 vs 5 — STAND'),
-
-  
-  sc('10','5','10','7',
-    'Hard 15 vs dealer 10. Hit. Same logic as 16 vs 10 — your 15 can\'t beat the dealer\'s likely 20. Yes, you might bust (58% chance), but standing is worse.',
-    'Hard 15 vs 10'),
-
-  sc('10','5','5','10',
-    'Hard 15 vs dealer 5. Stand. Weak dealer. Let them bust.',
-    'Hard 15 vs 5 — STAND'),
-
-  sc('10','5','9','8',
-    'Hard 15 vs dealer 9. Hit. Dealer 9 is strong — they\'ll likely finish with 19. Your 15 can\'t beat that standing.',
-    'Hard 15 vs 9'),
-
-  
-  sc('10','4','9','8',
-    'Hard 14 vs dealer 9. Hit. Dealer is strong. Your 14 needs to improve.',
-    'Hard 14 vs 9'),
-
-  sc('10','4','4','10',
-    'Hard 14 vs dealer 4. Stand. Dealer 4 is weak. Let them take the risk.',
-    'Hard 14 vs 4 — STAND'),
-
-  sc('10','3','3','10',
-    'Hard 13 vs dealer 3. Stand. The threshold: stand on 13+ vs dealer 2-6. Dealer 3 is weak enough.',
-    'Hard 13 vs 3 — STAND'),
-
-  sc('10','3','8','9',
-    'Hard 13 vs dealer 8. Hit. Dealer 8 will likely make 18. Your 13 is miles away from competitive.',
-    'Hard 13 vs 8'),
-
-  
-  sc('10','2','2','10',
-    'Hard 12 vs dealer 2. HIT. This surprises people. "But 2 is low!" True, but 2 is NOT weak enough to stand against with only 12. Only stand on 12 against 4, 5, or 6.',
-    'Hard 12 vs 2 — HIT'),
-
-  sc('10','2','3','10',
-    'Hard 12 vs dealer 3. HIT. Same reasoning — 3 is borderline but not weak enough. The maths says hit.',
-    'Hard 12 vs 3 — HIT'),
-
-  sc('10','2','4','10',
-    'Hard 12 vs dealer 4. STAND. Here\'s the threshold. Dealer 4, 5, and 6 are weak enough that you stand on 12. Only one card busts you (a 10-value, ~31% chance).',
-    'Hard 12 vs 4 — STAND'),
-
-  
-  sc('5','6','6','10',
-    'Hard 11 vs dealer 6. DOUBLE. This is the single best doubling hand vs the weakest dealer card. About 31% of the time you\'ll make 21. About 54% of the time you\'ll make 19, 20, or 21. Maximise your profit.',
-    'Hard 11 — DOUBLE'),
-
-  sc('5','6','10','7',
-    'Hard 11 vs dealer 10. DOUBLE. Even against a strong dealer card, your 11 is favoured. You\'re likely to end up with 19-21.',
-    'Hard 11 vs 10 — DOUBLE'),
-
-  sc('6','4','7','10',
-    'Hard 10 vs dealer 7. DOUBLE. Your 10 will probably become 20. The dealer\'s 7 will probably become 17. You\'re a heavy favourite.',
-    'Hard 10 — DOUBLE'),
-
-  sc('6','4','10','8',
-    'Hard 10 vs dealer 10. HIT (don\'t double). Both of you have strong positions. Just hit normally — doubling is too risky when the dealer is also likely to make 20.',
-    'Hard 10 vs 10 — HIT only'),
-
-  
-  sc('10','7','A','10',
-    'Hard 17 vs dealer Ace. STAND. Always. The bust probability if you hit hard 17 is 69% — roughly 7 out of 10 times you\'ll go over 21 and lose immediately. That\'s worse than any possible outcome from standing.',
-    'Hard 17 — ALWAYS STAND'),
-],
-  m2:[
-sc('A','6','8','10',
-    'Soft 17 vs dealer 8. ALWAYS HIT. This is the single most misplayed hand in blackjack. People think "17 is decent" — it\'s not. Here\'s the key insight: you CANNOT bust. If you draw a 10, your Ace drops from 11 to 1, giving you hard 17 — exactly the same as standing. Every other card (A through 9) improves your hand. There is literally zero downside to hitting.',
-    'Soft 17 — THE key lesson'),
-
-  sc('A','6','10','7',
-    'Soft 17 vs dealer 10. HIT. Dealer will likely make 20. Your 17 can\'t compete. Hit — can\'t bust.',
-    'Soft 17 vs 10'),
-
-  sc('A','6','4','10',
-    'Soft 17 vs dealer 4. DOUBLE (if allowed), otherwise hit. Dealer is weak. You can\'t bust. Doubling maximises your profit against a struggling dealer.',
-    'Soft 17 vs weak — DOUBLE'),
-
-  sc('A','6','5','10',
-    'Soft 17 vs dealer 5. DOUBLE. Dealer 5 is the weakest card. Exploit it.',
-    'Soft 17 vs 5 — DOUBLE'),
-
-  sc('A','6','6','10',
-    'Soft 17 vs dealer 6. DOUBLE. Three cards (4, 5, 6) where you double soft 17. Against everything else, just hit.',
-    'Soft 17 vs 6 — DOUBLE'),
-
-  
-  sc('A','7','9','8',
-    'Soft 18 vs dealer 9. HIT. This shocks people. "But I have 18!" Yes, and the dealer\'s 9 likely becomes 19. Your 18 is an underdog. Hit — you can\'t bust, and you might improve to 19, 20, or 21.',
-    'Soft 18 vs 9 — HIT'),
-
-  sc('A','7','10','8',
-    'Soft 18 vs dealer 10. HIT. Same reasoning. Dealer likely makes 20. Your 18 needs improvement.',
-    'Soft 18 vs 10 — HIT'),
-
-  sc('A','7','A','10',
-    'Soft 18 vs dealer Ace. HIT. Ace is the strongest showing card. Hit your 18.',
-    'Soft 18 vs A — HIT'),
-
-  sc('A','7','6','10',
-    'Soft 18 vs dealer 6. DOUBLE. Weak dealer + good hand = maximum exploitation. Your 18 is already decent, and the dealer will often bust.',
-    'Soft 18 vs 6 — DOUBLE'),
-
-  sc('A','7','7','10',
-    'Soft 18 vs dealer 7. STAND. Dealer 7 usually makes 17. Your 18 beats 17. Job done.',
-    'Soft 18 vs 7 — STAND'),
-
-  sc('A','7','2','10',
-    'Soft 18 vs dealer 2. STAND. 18 is fine against dealer 2, 7, or 8.',
-    'Soft 18 vs 2 — STAND'),
-
-  
-  sc('A','8','6','10',
-    'Soft 19. ALWAYS STAND. 19 beats most dealer outcomes. Don\'t get greedy.',
-    'Soft 19 — STAND'),
-
-  
-  sc('A','5','5','10',
-    'Soft 16 vs dealer 5. DOUBLE (if allowed), otherwise hit. Weak dealer, can\'t bust, maximise.',
-    'Soft 16 vs 5'),
-
-  sc('A','3','10','7',
-    'Soft 14 vs dealer 10. HIT. Weak soft hand vs strong dealer. Must improve. Can\'t bust.',
-    'Soft 14 vs 10'),
-
-  sc('A','2','6','10',
-    'Soft 13 vs dealer 6. DOUBLE. Weakest dealer card, you can\'t bust, doubling maximises expected value.',
-    'Soft 13 vs 6 — DOUBLE'),
-],
-  m3:[
-sc('8','8','10','7',
-    '8-8 vs dealer 10. SPLIT. Hard 16 is the worst hand in blackjack. It loses no matter what you do. But two separate 8s? Each one aims for 18, which is competitive. Splitting turns a guaranteed disaster into two fighting chances. Yes, even against a 10.',
-    'Always split 8s — even vs 10'),
-
-  sc('8','8','6','10',
-    '8-8 vs dealer 6. SPLIT. Against a weak dealer it\'s even more profitable. Two 8s vs a likely-to-bust dealer. Beautiful.',
-    'Always split 8s — vs weak'),
-
-  sc('8','8','A','10',
-    '8-8 vs dealer Ace. SPLIT. The worst case: 8s vs Ace. You still split. 16 is THAT bad. Two 8s at least have a pulse.',
-    'Always split 8s — even vs Ace'),
-
-  sc('A','A','9','8',
-    'A-A vs dealer 9. ALWAYS SPLIT. Two chances at 21 vs one hand of soft 12. This is the most profitable split in blackjack. Soft 12 is a mediocre hand. Two Aces each looking for a 10? That\'s two shots at blackjack-strength hands.',
-    'Always split Aces'),
-
-  sc('A','A','6','10',
-    'A-A vs dealer 6. SPLIT. Against a weak dealer, splitting Aces is even more devastating.',
-    'Always split Aces — vs weak'),
-
-  sc('10','10','6','10',
-    '10-10 vs dealer 6. STAND. You have 20! That\'s the second-best hand in blackjack. Only 21 beats it. Splitting turns one near-certain win into two uncertain outcomes. This is the greed trap — "but I could have TWO twenties!" Mathematically, the risk isn\'t worth it.',
-    'Never split 10s — even vs 6'),
-
-  sc('10','10','5','10',
-    '10-10 vs dealer 5. STAND. Still 20. Still don\'t split. The dealer\'s 5 makes it tempting, but 20 is 20.',
-    'Never split 10s'),
-
-  sc('5','5','7','10',
-    '5-5 vs dealer 7. HIT (or double if allowed). NEVER split 5s. You have hard 10 — that\'s a strong hand with doubling potential. Two separate 5s are both terrible starting points. Keep the 10.',
-    'Never split 5s'),
-
-  sc('5','5','5','10',
-    '5-5 vs dealer 5. DOUBLE. You have 10 vs a weak dealer. This is a premium doubling situation. Splitting would ruin it.',
-    'Never split 5s — DOUBLE the 10'),
-
-  
-  sc('9','9','7','10',
-    '9-9 vs dealer 7. STAND. You have 18. The dealer\'s 7 will most likely become 17 (they hit on 16 or less, stand on 17+). Your 18 beats 17. Don\'t overthink this.',
-    '9-9 vs 7 — STAND'),
-
-  sc('9','9','5','10',
-    '9-9 vs dealer 5. SPLIT. Weak dealer. Two 9s can each make 19, which is better than standing on 18 against a dealer who might bust anyway.',
-    '9-9 vs 5 — SPLIT'),
-
-  sc('9','9','10','7',
-    '9-9 vs dealer 10. STAND. 18 isn\'t great against a 10, but splitting into two 9s doesn\'t help — each hand is still fighting a strong dealer. Stand and accept the 18.',
-    '9-9 vs 10 — STAND'),
-
-  sc('7','7','3','10',
-    '7-7 vs dealer 3. SPLIT. Dealer is weak. Two 7s give you two shots at 17 — not amazing, but better than hard 14.',
-    '7-7 vs weak — SPLIT'),
-
-  sc('4','4','5','10',
-    '4-4 vs dealer 5. HIT. Don\'t split 4s. Hard 8 is a reasonable starting point that can reach 18. Two separate 4s are both awkward — too low to stand, too low to double effectively.',
-    'Don\'t split 4s'),
-
-  sc('2','2','4','10',
-    '2-2 vs dealer 4. SPLIT. Small pairs (2s, 3s) split against weak dealers (2-7). The logic: hard 4 is going nowhere. Two fresh hands starting with 2 at least have a chance to build something against a weak dealer.',
-    '2-2 vs weak — SPLIT'),
-],
+  // Modules 1–3 are lesson pages (academy/blackjack/module-1/ to module-3/).
   m4:[
 sc('10','9','A','10',
     'You have 19 and the dealer shows an Ace. Insurance is offered. You think "I should protect my good hand." DON\'T. Insurance is a separate bet with a separate (negative) expected value. Your 19 is strong regardless. Decline insurance and play the hand.',
@@ -1081,7 +870,7 @@ So your actual hourly result ranges from roughly −£265 to +£305.
 let curMod,scIdx,optP,totD,strk,scList;
 let pCards=[],dCards=[],hAct=false,dRev=false;
 
-const MOD_NAMES={m1:'1: Hard hands',m2:'2: Soft hands',m3:'3: Splitting',m4:'4: Insurance & side bets',m5:'5: Myth destruction lab',m6:'6: Bankroll & variance',m7:'7: Casino rules analyser',m8:'8: Card counting theory',m9:'9: Counting speed drills',m10:'10: Strategy deviations',m11:'11: Full session replay'};
+const MOD_NAMES={m4:'4: Insurance & side bets',m5:'5: Myth destruction lab',m6:'6: Bankroll & variance',m7:'7: Casino rules analyser',m8:'8: Card counting theory',m9:'9: Counting speed drills',m10:'10: Strategy deviations',m11:'11: Full session replay'};
 
 function loadMod(id){
   if(window.mwAuth&&!mwAuth.canOpen('blackjack',parseInt(String(id).replace(/\D/g,''),10)))return;
