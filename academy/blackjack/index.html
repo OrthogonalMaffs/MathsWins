@@ -239,9 +239,9 @@ a:hover{text-decoration:underline}
 
 <h2 class="fs-band">Master<span data-price="blackjack.master"></span><span data-tier-range="blackjack.master"></span></h2>
 <div class="fs-lessons t-orange">
-<div class="mc locked" data-module="8" onclick="loadMod('m8')"><span class="mc-n" aria-hidden="true">8</span><span class="mn">Card counting theory</span><span class="md">Hi-Lo system. Running count, true count, bet spread</span><span class="mq">Tutorial</span></div>
-<div class="mc locked" data-module="9" onclick="loadMod('m9')"><span class="mc-n" aria-hidden="true">9</span><span class="mn">Counting speed drills</span><span class="md">Flash cards at increasing speed. Maintain the count under pressure</span><span class="mq">4 speed tiers</span></div>
-<div class="mc locked" data-module="10" onclick="loadMod('m10')"><span class="mc-n" aria-hidden="true">10</span><span class="mn">Strategy deviations</span><span class="md">The "Illustrious 18" — when the count changes the correct play</span><span class="mq">18 scenarios</span></div>
+<a class="mc locked" data-module="8" href="/academy/blackjack/module-8/"><span class="mc-n" aria-hidden="true">8</span><span class="mn">Card counting</span><span class="md">Why the cards left change the edge, the Hi-Lo count, and the edge at each true count.</span><span class="mq">Module 8<span class="mq-open">: open</span><span class="mq-locked">: needs Master</span></span></a>
+<a class="mc locked" data-module="9" href="/academy/blackjack/module-9/"><span class="mc-n" aria-hidden="true">9</span><span class="mn">Counting practice</span><span class="md">Counting quickly and accurately, estimating the decks left, and what errors cost.</span><span class="mq">Module 9<span class="mq-open">: open</span><span class="mq-locked">: needs Master</span></span></a>
+<a class="mc locked" data-module="10" href="/academy/blackjack/module-10/"><span class="mc-n" aria-hidden="true">10</span><span class="mn">Count deviations</span><span class="md">How an index number arises, the Illustrious 18, and insurance by the count.</span><span class="mq">Module 10<span class="mq-open">: open</span><span class="mq-locked">: needs Master</span></span></a>
 <div class="mc locked" data-module="11" onclick="loadMod('m11')"><span class="mc-n" aria-hidden="true">11</span><span class="mn">Full session replay</span><span class="md">50-hand session with complete post-analysis and EV impact report</span><span class="mq">Session + report</span></div>
 </div>
 <div class="fs-text">
@@ -427,199 +427,10 @@ function getOpt(pC,dUp,canSp,canDb){
 function sc(p1,p2,dU,dH,lesson,cat){return{pCards:[mk(p1),mk(p2)],dUp:mk(dU),dHole:mk(dH||'7'),lesson,cat}}
 
 const SCENARIOS={
-  // Modules 1–7 are lesson pages (academy/blackjack/module-1/ to module-7/).
-  m10:[
-sc('10','6','10','7',
-    'TRUE COUNT ≥ 0: Stand on 16 vs 10. Basic strategy says hit. But at TC 0 or above, the extra 10-value cards in the shoe make hitting slightly worse than standing. This is the #1 most valuable deviation — it adds about £3.30 per 100 hours of play.',
-    'I18 #1: Stand 16 vs 10 at TC≥0'),
-
-  sc('10','5','10','7',
-    'TRUE COUNT ≥ +4: Stand on 15 vs 10. Normally you hit 15 vs 10. But at TC +4, the shoe is so rich in 10s that your bust rate climbs significantly. Stand and hope the dealer busts too.',
-    'I18 #2: Stand 15 vs 10 at TC≥+4'),
-
-  sc('10','10','5','10',
-    'TRUE COUNT ≥ +5: Split 10s vs 5. Yes, really. At TC +5, the shoe is so rich that each 10 is likely to draw another 10 (making 20), and the dealer is very likely to bust on their 5. This deviation is high-risk but mathematically correct at extreme counts.',
-    'I18 #3: Split 10s vs 5 at TC≥+5'),
-
-  sc('10','10','6','10',
-    'TRUE COUNT ≥ +4: Split 10s vs 6. Same logic as vs 5, but the threshold is lower because 6 is an even weaker dealer card. At TC +4, splitting 10s vs 6 has positive expected value.',
-    'I18 #4: Split 10s vs 6 at TC≥+4'),
-
-  
-  sc('10','8','A','10',
-    'TRUE COUNT ≥ +3: TAKE INSURANCE. Normally insurance is always wrong (−7.7% EV). But at TC +3, the ratio of 10-value cards remaining is high enough that insurance becomes +EV. This is the single most profitable deviation for bet sizing.',
-    'I18 #5: Take insurance at TC≥+3'),
-
-  sc('10','2','4','10',
-    'TRUE COUNT < 0: Hit 12 vs 4. Basic strategy says stand. But at negative counts (shoe rich in low cards), the dealer is LESS likely to bust. Hit your 12.',
-    'I18 #6: Hit 12 vs 4 at TC<0'),
-
-  sc('10','2','2','10',
-    'TRUE COUNT ≥ +3: Stand on 12 vs 2. Normally hit. At TC +3, enough high cards remain that standing becomes correct — the dealer is more likely to bust.',
-    'I18 #7: Stand 12 vs 2 at TC≥+3'),
-
-  sc('10','2','3','10',
-    'TRUE COUNT ≥ +2: Stand on 12 vs 3. Normally hit. At TC +2, stand. The count has shifted the bust probabilities enough.',
-    'I18 #8: Stand 12 vs 3 at TC≥+2'),
-
-  sc('5','6','A','10',
-    'TRUE COUNT ≥ +1: Double 11 vs Ace. Basic strategy in most games says hit (not double) vs Ace. But at TC +1, the extra 10s make doubling correct.',
-    'I18 #9: Double 11 vs A at TC≥+1'),
-
-  sc('10','3','2','10',
-    'TRUE COUNT ≥ +1: Stand on 13 vs 2. Normally hit. At TC +1, stand. The dealer\'s bust rate with 2 showing increases with the count.',
-    'I18 #10: Stand 13 vs 2 at TC≥+1'),
-
-  sc('5','4','2','10',
-    'TRUE COUNT ≥ +1: Double 9 vs 2. Normally hit. At +1, the extra 10s make doubling 9 vs 2 correct.',
-    'I18 #11: Double 9 vs 2 at TC≥+1'),
-
-  sc('6','4','10','7',
-    'TRUE COUNT ≥ +4: Double 10 vs 10. Normally just hit. At TC +4, the concentration of 10-value cards makes doubling profitable even against the dealer\'s strong 10.',
-    'I18 #12: Double 10 vs 10 at TC≥+4'),
-
-  sc('6','4','A','10',
-    'TRUE COUNT ≥ +4: Double 10 vs Ace. Same logic. Extreme count = double even against the strongest dealer card.',
-    'I18 #13: Double 10 vs A at TC≥+4'),
-
-  sc('5','4','7','10',
-    'TRUE COUNT ≥ +3: Double 9 vs 7. Normally hit. At TC +3, doubling becomes correct.',
-    'I18 #14: Double 9 vs 7 at TC≥+3'),
-
-  sc('10','6','9','8',
-    'TRUE COUNT ≥ +1: Stand on 16 vs 9. Basic strategy says hit. At TC +1, the extra high cards make standing marginally better.',
-    'I18 #15: Stand 16 vs 9 at TC≥+1'),
-
-  sc('10','3','3','10',
-    'TRUE COUNT < −1: Hit 13 vs 3. Normally stand. At negative counts, the dealer is less likely to bust. Hit.',
-    'I18 #16: Hit 13 vs 3 at TC<−1'),
-
-  sc('10','2','5','10',
-    'TRUE COUNT < −2: Hit 12 vs 5. Normally stand. At very negative counts, even dealer 5 isn\'t busting enough. Hit.',
-    'I18 #17: Hit 12 vs 5 at TC<−2'),
-
-  sc('10','2','6','10',
-    'TRUE COUNT < −1: Hit 12 vs 6. Normally stand. At negative counts, hit. The shoe is full of low cards — the dealer won\'t bust as often.',
-    'I18 #18: Hit 12 vs 6 at TC<−1'),
-],
+  // Modules 1–10 are lesson pages; Module 11 is replaced with the course page.
 };
 
 const TUTORIALS={
-  m8:`
-<div class="tut">
-<h3>Card counting: applied probability</h3>
-<p>Card counting isn't illegal. It isn't cheating. It's applied mathematics — tracking the ratio of high to low cards remaining in the shoe to identify when the odds favour the player.</p>
-
-<div class="pt">The principle: when the remaining shoe is rich in 10s and Aces (high cards), the player has a statistical advantage. When it's rich in small cards (2-6), the casino has a larger advantage. Card counting tracks this shift.</div>
-
-<h3>Why high cards help the player</h3>
-
-<div class="mb"><strong>High cards (10, J, Q, K, A) benefit the player because:</strong>
-
-1. <span class="pos">Blackjack pays 3:2</span> — more 10s and Aces = more blackjacks for both player and dealer, but only the PLAYER gets paid 3:2. The dealer just wins 1:1.
-
-2. <span class="pos">Better doubles</span> — doubling on 10 or 11 is most profitable when the next card is likely a 10.
-
-3. <span class="pos">Dealer busts more</span> — the dealer MUST hit on 16 or less. With more 10s in the shoe, the dealer busts more often on stiff hands (12-16).
-
-4. <span class="pos">Insurance becomes profitable</span> — at high counts, the ratio of 10-value cards increases, making the insurance bet (normally terrible) actually +EV.</div>
-
-<div class="pln">In plain English: the rules of blackjack slightly favour the player when the remaining cards are mostly high. The dealer has to hit on bad hands — and high cards bust those hands. You get paid extra for blackjack — and high cards make blackjack more likely.</div>
-
-<h3>The Hi-Lo system</h3>
-
-<div class="mb"><strong>Card values:</strong>
-
-2, 3, 4, 5, 6 → <span class="pos">+1</span> (low card gone = good for player)
-7, 8, 9 → 0 (neutral — ignore these)
-10, J, Q, K, A → <span class="neg">−1</span> (high card gone = bad for player)
-
-<strong>Logic:</strong> When a low card is dealt, the remaining shoe gets relatively richer in high cards (good for you), so the count goes UP. When a high card is dealt, the shoe gets poorer in high cards (bad for you), so the count goes DOWN.</div>
-
-<h3>Worked example</h3>
-
-<div class="mb"><strong>Cards dealt in order:</strong>
-5, K, 3, 8, A, 6, 2, Q, 4, 7
-
-<strong>Running count:</strong>
-5 → <span class="pos">+1</span> (running: +1)
-K → <span class="neg">−1</span> (running: 0)
-3 → <span class="pos">+1</span> (running: +1)
-8 → 0 (running: +1)
-A → <span class="neg">−1</span> (running: 0)
-6 → <span class="pos">+1</span> (running: +1)
-2 → <span class="pos">+1</span> (running: +2)
-Q → <span class="neg">−1</span> (running: +1)
-4 → <span class="pos">+1</span> (running: +2)
-7 → 0 (running: <span class="pos">+2</span>)
-
-<strong>Final running count: +2</strong></div>
-
-<h3>True count</h3>
-
-<p>The running count alone isn't enough. A running count of +4 means something very different with 5 decks remaining vs 1 deck remaining. The true count adjusts for this:</p>
-
-<div class="mb"><strong>True count = Running count ÷ Decks remaining</strong>
-
-Running count: +6, Decks remaining: 3
-True count: +6 ÷ 3 = <span class="pos">+2</span>
-
-Running count: +6, Decks remaining: 1
-True count: +6 ÷ 1 = <span class="pos">+6</span> (much stronger!)
-
-You estimate decks remaining by looking at the discard tray.</div>
-
-<div class="pln">In plain English: the true count tells you how "rich" the remaining shoe is per deck. A true count of +2 means roughly 2 extra high cards per deck remaining — regardless of how many decks are left.</div>
-
-<h3>What the count tells you</h3>
-
-<div class="mb"><strong>True count vs player edge (approximate, 6-deck, basic strategy):</strong>
-
-True count −2 or below: House edge <span class="neg">~1.0%+</span> (sit out or bet minimum)
-True count −1: House edge <span class="neg">~0.75%</span>
-True count 0: House edge <span class="neg">~0.50%</span> (basic strategy)
-True count +1: House edge <span class="neg">~0.0%</span> (roughly breakeven)
-True count +2: Player edge <span class="pos">~+0.5%</span>
-True count +3: Player edge <span class="pos">~+1.0%</span>
-True count +4: Player edge <span class="pos">~+1.5%</span>
-True count +5+: Player edge <span class="pos">~+2.0%+</span>
-
-Each +1 in true count shifts the edge by approximately 0.5%.</div>
-
-<div class="pt">At true count +2 or higher, the mathematical edge shifts to the player. This is when a card counter increases their bet size. At true count 0 or below, they bet the minimum.</div>
-
-<h3>Bet spread</h3>
-
-<div class="mb"><strong>A typical 1-12 spread (£10 minimum):</strong>
-
-TC ≤ +1: £10 (minimum)
-TC +2: £20 (2 units)
-TC +3: £40 (4 units)
-TC +4: £80 (8 units)
-TC +5+: £120 (12 units)
-
-You bet MORE when the maths favours you, LESS when it doesn't.</div>
-
-<div class="pln">This is the core of card counting: you're not trying to predict individual cards. You're adjusting your bet size based on when the remaining shoe statistically favours the player. Bigger bets when the edge is yours, minimum bets when it isn't.</div>
-
-<h3>Realistic expectations</h3>
-
-<div class="dg">Card counting does NOT guarantee wins. The edge is small (typically 0.5% to 1.5%) and the variance is enormous. You will have losing sessions — many of them. Over thousands of hands, the edge manifests. Over 50 hands, anything can happen.</div>
-
-<div class="mb"><strong>Expected hourly income for a skilled counter:</strong>
-
-£25 average bet × 80 hands/hr × 1% edge = <span class="pos">£20/hr</span>
-
-But the standard deviation per hour is approximately <span class="neg">±£285</span>.
-So your actual hourly result ranges from roughly −£265 to +£305.
-
-<strong>You need 200+ hours before the edge reliably shows up in your results.</strong></div>
-
-<div class="pt">Casinos will ask you to leave if they suspect you're counting. This is their legal right — they're private businesses. Card counting is not illegal, but casinos don't have to let you play. Welcome to the free market.</div>
-
-<div class="pln">The practical reality: card counting is mentally exhausting, socially isolating, and financially volatile. The edge is real but small. Most people who try it quit within a few months. We teach it because the MATHEMATICS is fascinating, not because it's a career path.</div>
-</div>
-`,
 };
 
 // ════════════════════════════════════════
@@ -628,7 +439,7 @@ So your actual hourly result ranges from roughly −£265 to +£305.
 let curMod,scIdx,optP,totD,strk,scList;
 let pCards=[],dCards=[],hAct=false,dRev=false;
 
-const MOD_NAMES={m8:'8: Card counting theory',m9:'9: Counting speed drills',m10:'10: Strategy deviations',m11:'11: Full session replay'};
+const MOD_NAMES={m11:'11: Full session replay'};
 
 function loadMod(id){
   if(window.mwAuth&&!mwAuth.canOpen('blackjack',parseInt(String(id).replace(/\D/g,''),10)))return;
@@ -660,7 +471,6 @@ function loadMod(id){
     return;
   }
   // Simulation modules
-  if(id==='m9'){loadSpeed();return}
   if(id==='m11'){loadSession();return}
   // Fallback
   document.getElementById('feltArea').style.display='none';
@@ -759,186 +569,6 @@ function handEnd(r){
 }
 
 function advSc(){document.getElementById('anl').className='an';scIdx++;loadSc()}
-
-// ════════════════════════════════════════
-//  SPEED DRILLS (M9) — placeholder
-// ════════════════════════════════════════
-function loadSpeed() {
-  document.getElementById('feltArea').style.display = 'none';
-  document.getElementById('actR').style.display = 'none';
-  document.getElementById('hudArea').style.display = 'none';
-  document.getElementById('simA').className = 'sim';
-
-  let speed = 3000; // ms per card
-  let speedLabel = 'Beginner';
-  let cardsDealt = 0;
-  let runningCount = 0;
-  let userCorrect = 0;
-  let userTotal = 0;
-  let checkInterval = 10; // Check every N cards
-  let drillActive = false;
-  let currentCard = null;
-  let drillTimeout = null;
-
-  function getHiLo(card) {
-    const v = cv(card);
-    if (v >= 2 && v <= 6) return +1; // Note: cv returns 11 for A, 10 for face
-    if (v >= 10) return -1; // 10, J, Q, K, A
-    return 0; // 7, 8, 9
-  }
-  // Fix: cv returns 11 for Ace, so Ace is caught by v>=10. Good.
-  // But 2-6 need rank check since cv gives 2-6 directly.
-  function hiLo(card) {
-    const r = card.rank;
-    if ('2345678910JQKA'.indexOf(r) === -1) return 0;
-    if (['2','3','4','5','6'].includes(r)) return +1;
-    if (['7','8','9'].includes(r)) return 0;
-    return -1; // 10, J, Q, K, A
-  }
-
-  function startDrill(spd, label) {
-    speed = spd;
-    speedLabel = label;
-    cardsDealt = 0;
-    runningCount = 0;
-    userCorrect = 0;
-    userTotal = 0;
-    drillActive = true;
-    mkShoe();
-    
-    document.getElementById('tutArea').innerHTML = `
-      <div class="tut" style="text-align:center">
-        <h3>Speed drill — ${label}</h3>
-        <p style="font-size:.78rem;color:var(--muted)">Cards flash at ${spd/1000}s intervals. Every ${checkInterval} cards, you'll be asked for the running count. ${label === 'Beginner' ? 'Take your time — accuracy matters more than speed.' : label === 'Elite' ? 'This is professional speed. Good luck.' : 'Focus.'}</p>
-        <div class="cnt-card" id="drillCardArea"></div>
-        <div style="font-family:var(--fs-mono);font-size:1.2rem;margin:.3rem 0" id="drillCardCount">Cards: 0</div>
-        <div style="font-family:var(--fs-mono);font-size:.8rem;color:var(--muted)" id="drillScore">Checks passed: 0/0</div>
-        <div id="drillPrompt"></div>
-      </div>`;
-    
-    dealNext();
-  }
-
-  function dealNext() {
-    if (!drillActive) return;
-    if (cardsDealt >= 52) { endDrill(); return; } // One deck drill
-    
-    currentCard = dl();
-    runningCount += hiLo(currentCard);
-    cardsDealt++;
-
-    // Show card
-    document.getElementById('drillCardArea').innerHTML = rc(currentCard);
-    document.getElementById('drillCardCount').textContent = 'Cards: ' + cardsDealt;
-
-    // Check point?
-    if (cardsDealt % checkInterval === 0) {
-      drillActive = false;
-      document.getElementById('drillPrompt').innerHTML = `
-        <div style="margin-top:.5rem">
-          <div style="font-size:.85rem;color:var(--gold);font-weight:600;margin-bottom:.3rem">What's the running count?</div>
-          <div class="cnt-input">
-            <input type="number" id="countGuess" style="width:60px" autofocus>
-            <button onclick="checkCount()">Submit</button>
-          </div>
-        </div>`;
-      document.getElementById('countGuess').focus();
-      document.getElementById('countGuess').addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') checkCount();
-      });
-      return;
-    }
-
-    drillTimeout = setTimeout(dealNext, speed);
-  }
-
-  window.checkCount = function() {
-    const guess = parseInt(document.getElementById('countGuess').value);
-    userTotal++;
-    const correct = guess === runningCount;
-    if (correct) userCorrect++;
-
-    document.getElementById('drillScore').textContent = 'Checks passed: ' + userCorrect + '/' + userTotal;
-    
-    const col = correct ? 'var(--green-bright)' : 'var(--red-bright)';
-    document.getElementById('drillPrompt').innerHTML = `
-      <div style="margin-top:.4rem;padding:.4rem;background:${correct?'var(--green-dim)':'var(--red-dim)'};color:${col};font-weight:600;font-size:.82rem">
-        ${correct ? '✓ Correct! Running count is ' + runningCount : '✗ Wrong. Running count is ' + runningCount + '. You said ' + guess + '.'}
-      </div>
-      <button class="nb" style="margin-top:.3rem" onclick="resumeDrill()">Continue →</button>`;
-  };
-
-  window.resumeDrill = function() {
-    drillActive = true;
-    document.getElementById('drillPrompt').innerHTML = '';
-    drillTimeout = setTimeout(dealNext, speed);
-  };
-
-  function endDrill() {
-    // Final check
-    document.getElementById('drillPrompt').innerHTML = `
-      <div style="margin-top:.5rem">
-        <div style="font-size:.85rem;color:var(--gold);font-weight:600;margin-bottom:.3rem">Final count after 52 cards?</div>
-        <div class="cnt-input">
-          <input type="number" id="finalGuess">
-          <button onclick="checkFinal()">Submit</button>
-        </div>
-      </div>`;
-    document.getElementById('finalGuess').focus();
-    document.getElementById('finalGuess').addEventListener('keypress', function(e) {
-      if (e.key === 'Enter') checkFinal();
-    });
-  }
-
-  window.checkFinal = function() {
-    const guess = parseInt(document.getElementById('finalGuess').value);
-    userTotal++;
-    const correct = guess === runningCount;
-    if (correct) userCorrect++;
-
-    const pct = Math.round(userCorrect / userTotal * 100);
-    document.getElementById('drillPrompt').innerHTML = `
-      <div style="margin-top:.5rem;text-align:center">
-        <div style="font-family:var(--fs-display);font-weight:800;font-size:1.8rem;color:var(--gold)">${pct}% Accuracy</div>
-        <div style="font-size:.8rem;color:var(--muted);margin:.3rem 0">
-          ${userCorrect}/${userTotal} checks correct at ${speedLabel} speed (${speed/1000}s/card)<br>
-          Final count: ${runningCount} | You said: ${guess} ${correct?'✓':'✗'}
-        </div>
-        <div style="font-family:var(--fs-body);font-size:.82rem;color:var(--cyan);margin:.4rem 0">
-          ${pct >= 90 ? 'Excellent. You can maintain the count at this speed.' :
-            pct >= 70 ? 'Good, but you\'re losing the count occasionally. More practice needed.' :
-            'You\'re losing the count too often. Slow down and rebuild accuracy before increasing speed.'}
-        </div>
-        <button class="nb" onclick="showSpeedMenu()">Try Again</button>
-      </div>`;
-  };
-
-  function showSpeedMenu() {
-    document.getElementById('tutArea').innerHTML = `
-      <div class="tut" style="text-align:center">
-        <h3>Counting speed drills</h3>
-        <p>52 cards dealt at speed. Every 10 cards, you report the running count. Get it wrong and you'll know exactly where you lost track.</p>
-        <div style="margin-top:.6rem">
-          <div class="mb" style="text-align:left"><strong>Hi-Lo values (reminder):</strong>
-2, 3, 4, 5, 6 → <span class="pos">+1</span>
-7, 8, 9 → 0
-10, J, Q, K, A → <span class="neg">−1</span></div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:.3rem;margin-top:.6rem">
-          <button class="ab" style="width:100%" onclick="startDrill(3000,'Beginner')">Beginner — 3.0s per card</button>
-          <button class="ab" style="width:100%" onclick="startDrill(1500,'Intermediate')">Intermediate — 1.5s per card</button>
-          <button class="ab" style="width:100%" onclick="startDrill(700,'Pro')">Pro — 0.7s per card</button>
-          <button class="ab" style="width:100%" onclick="startDrill(400,'Elite')">Elite — 0.4s per card</button>
-        </div>
-      </div>`;
-  }
-
-  // Expose functions to window
-  window.startDrill = startDrill;
-  window.showSpeedMenu = showSpeedMenu;
-
-  showSpeedMenu();
-}
 
 // ════════════════════════════════════════
 //  SESSION REPLAY (M11) — placeholder

@@ -20,7 +20,9 @@
  *   9. a round's results: average and spread against rounds dealt from a
  *      real shoe, with and without other players at the table;
  *  10. the chance of ruin against sampled paths;
- *  11. Perfect Pairs, 21+3 and even money against the published figures.
+ *  11. Perfect Pairs, 21+3 and even money against the published figures;
+ *  12. counting: Hi-Lo, the shoe at a true count, the edge by count, and the
+ *      Illustrious 18 against the published index numbers.
  *
  *   node scripts/test-blackjack-engine.js
  */
@@ -251,7 +253,14 @@ check(B.insurance(B.rules(), [T, T]).ten === 94, 'insurance counts the cards see
     ['Module 7 noDoubleAfterSplit', B.houseEdge(B.rules({ doubleAfterSplit: false })), 0.0068], ['Module 7 double911', B.houseEdge(B.rules({ double: '9-11' })), 0.0066],
     ['Module 7 double1011', B.houseEdge(B.rules({ double: '10-11' })), 0.0075], ['Module 7 sixFive', B.houseEdge(B.rules({ blackjackPays: 1.2 })), 0.0193],
     ['Module 7 eightDecks', B.houseEdge(B.rules({ decks: 8 })), 0.0060], ['Module 7 fourDecks', B.houseEdge(B.rules({ decks: 4 })), 0.0051],
-    ['Module 7 restricted', B.houseEdge(B.rules({ double: '9-11', doubleAfterSplit: false })), 0.0077]
+    ['Module 7 restricted', B.houseEdge(B.rules({ double: '9-11', doubleAfterSplit: false })), 0.0077],
+    ['Module 8 edgeMinus1', B.houseEdge(r, B.atCount(4, -1)), 0.0100], ['Module 8 edge0', B.houseEdge(r, B.atCount(4, 0)), 0.0051],
+    ['Module 8 edge1', B.houseEdge(r, B.atCount(4, 1)), 0.0001], ['Module 8 player2', -B.houseEdge(r, B.atCount(4, 2)), 0.0048],
+    ['Module 8 player3', -B.houseEdge(r, B.atCount(4, 3)), 0.0096],
+    ['Module 9 perCount', (B.houseEdge(r, B.atCount(4, 0)) - B.houseEdge(r, B.atCount(4, 3))) / 3, 0.0049],
+    ['Module 10 stand0', -B.hand(hole, T, 5, T, B.atCount(4, 0)).options.stand, 0.5412], ['Module 10 hit0', -B.hand(hole, T, 5, T, B.atCount(4, 0)).options.hit, 0.5317],
+    ['Module 10 stand3', -B.hand(hole, T, 5, T, B.atCount(4, 3)).options.stand, 0.5543], ['Module 10 hit3', -B.hand(hole, T, 5, T, B.atCount(4, 3)).options.hit, 0.5666],
+    ['Module 10 insurance at +3', B.insurance(hole, [], B.atCount(4, 3)).value, -0.0029]
   ].forEach(function (x) { check(Number(x[1].toFixed(x[3] || 4)) === x[2], 'lessons type ' + x[0] + ' as ' + x[2] + '; the engine gives ' + x[1].toFixed(6)); });
 })();
 
@@ -311,6 +320,43 @@ check(B.insurance(B.rules(), [T, T]).ten === 94, 'insurance counts the cards see
   var em = B.evenMoney(B.rules());
   check(em.take === 1 && near(em.decline, (1 - 95 / 309) * 1.5), 'even money, 6 decks: declining is worth (1 − 95/309) × 1.5');
 })();
+
+// 12. Counting. Hi-Lo tags; the shoe at a true count; the edge falling about
+// half a point per true count (the usual rule of thumb); insurance breaking
+// even a little above +3; and the Illustrious 18 index numbers published by
+// Wizard of Odds (Schlesinger's list, hole-card game), which the engine's
+// average-shoe method must reproduce within two.
+(function () {
+  check(B.runningCount([4, 9, 1, 8, A, 5, 2, 9]) === 1, 'running count of 5, 10, 2, 9, A, 6, 3, 10 is +1');
+  var c = B.atCount(4, 3), low = 0, high = c[0] + c[9], total = 0;
+  for (var i = 1; i <= 5; i++) low += c[i];
+  for (i = 0; i < 10; i++) total += c[i];
+  check(near(total, 208, 1e-9), 'the shoe at true count +3 with 4 decks left holds 208 cards');
+  check(near(high - low, 12, 1e-9), 'high minus low cards at +3, 4 decks left: ' + (high - low));
+  check(B.atCount(4, 50) === null, 'atCount refuses a count the shoe can\'t hold');
+  var r = B.rules(), prev = null;
+  for (var t = -1; t <= 5; t++) {
+    var e = B.houseEdge(r, B.atCount(4, t));
+    if (prev !== null) check(prev - e > 0.0045 && prev - e < 0.0055, 'edge falls about half a point from ' + (t - 1) + ' to ' + t + ': ' + ((prev - e) * 100).toFixed(3));
+    prev = e;
+  }
+  var hole = B.rules({ holeCard: true });
+  check(B.insurance(hole, [], B.atCount(4, 3)).value < 0 && B.insurance(hole, [], B.atCount(4, 3.5)).value > 0, 'insurance breaks even between +3 and +3.5');
+  [['16 v 10', T, 5, T, 'stand', 'hit', 0], ['15 v 10', T, 4, T, 'stand', 'hit', 4], ['10,10 v 5', T, T, 4, 'split', 'stand', 5], ['10,10 v 6', T, T, 5, 'split', 'stand', 4],
+   ['10 v 10', 5, 3, T, 'double', 'hit', 4], ['12 v 3', T, 1, 2, 'stand', 'hit', 2], ['12 v 2', T, 1, 1, 'stand', 'hit', 3], ['11 v A', 5, 4, A, 'double', 'hit', 1],
+   ['9 v 2', 5, 2, 1, 'double', 'hit', 1], ['10 v A', 5, 3, A, 'double', 'hit', 4], ['9 v 7', 5, 2, 6, 'double', 'hit', 3], ['16 v 9', T, 5, 8, 'stand', 'hit', 5],
+   ['13 v 2', T, 2, 1, 'stand', 'hit', -1], ['12 v 4', T, 1, 3, 'stand', 'hit', 0], ['12 v 5', T, 1, 4, 'stand', 'hit', -2], ['12 v 6', T, 1, 5, 'stand', 'hit', -1], ['13 v 3', T, 2, 2, 'stand', 'hit', -2]
+  ].forEach(function (x) {
+    var got = B.index(hole, x[1], x[2], x[3], x[4], x[5], 4);
+    check(got !== null && Math.abs(got - x[6]) <= 2, 'index ' + x[0] + ': engine ' + got + ', published ' + x[6]);
+  });
+})();
+
+// Module 10 says the no-hole-card game never doubles 10 v 10, 11 v A or 10 v A
+// by count: the engine finds no true count from −10 to +10 where it pays.
+[[5, 3, T], [5, 4, A], [5, 3, A]].forEach(function (x) {
+  check(B.index(B.rules(), x[0], x[1], x[2], 'double', 'hit', 4) === null, 'no hole card: doubling ' + B.handTotal([x[0], x[1]]).total + ' v ' + B.CARDS[x[2]] + ' never pays from −10 to +10');
+});
 
 if (failures.length) {
   console.log('Blackjack engine:\n  ' + failures.slice(0, 40).join('\n  ') + (failures.length > 40 ? '\n  …and ' + (failures.length - 40) + ' more' : ''));

@@ -96,6 +96,32 @@ if (TOOLS.indexOf('bjrules') !== -1) {
   runs++; if (!use('bjrules', ['10'], ['6', 'stand', 'no', 'any', 'yes', 'yes', '1.5']).error) failures.push('bjrules: accepted surrender with no hole card');
 }
 
+if (TOOLS.indexOf('bjcount') !== -1) {
+  [['−7', '2.5'], ['-1', '0.5'], ['0', '6'], ['+5', '1'], ['13', '4'], ['8', '1.5']].forEach(function (v) { record('bjcount', v, [], use('bjcount', v, []), true); });
+  runs++; if (!use('bjcount', ['30', '0.5'], []).error) failures.push('bjcount: accepted a true count of +60');
+  var cn = use('bjcount', ['8', '4'], []);
+  has(cn, 'True count: +8 ÷ 4 = +2.00'); has(cn, 'House edge at that count: −0.48%');
+  [['1.5', '4'], ['ten', '4'], ['201', '4'], ['8', '0'], ['8', '2.3'], ['8', '9']].forEach(function (v) { runs++; if (!use('bjcount', v, []).error) failures.push('bjcount ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('bjdrill') !== -1) {
+  var LETTERS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+  for (var dr = 0; dr < 80; dr++) {
+    var n = 1 + rnd(40), list = [];
+    for (var j = 0; j < n; j++) list.push(LETTERS[rnd(13)]);
+    var dv = ['0.5', '1', '1.5', '3', '6'][rnd(5)];
+    record('bjdrill', [list.join(rnd(2) ? ' ' : ', '), dv], [], use('bjdrill', [list.join(' '), dv], []), true);
+  }
+  var dl = use('bjdrill', ['5 K 2 9 A 6 3 10', '3'], []);
+  has(dl, 'Cards 1 to 8: 1 − 1 + 1 + 0 − 1 + 1 + 1 − 1 = 1'); has(dl, 'True count: 1 ÷ 3 = +0.33');
+  [['5 X 2', '3'], ['', '3'], ['5 K', '0']].forEach(function (v) { runs++; if (!use('bjdrill', v, []).error) failures.push('bjdrill ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('bjindex') !== -1) {
+  ['16v10', '15v10', '1010v5', '1010v6', '10v10', '12v3', '12v2', '11vA', '9v2', '10vA', '9v7', '16v9', '13v2', '12v4', '12v5', '12v6', '13v3'].forEach(function (pl) {
+    ['yes', 'no'].forEach(function (g) { record('bjindex', [], [pl, g], use('bjindex', [], [pl, g]), true); });
+  });
+  has(use('bjindex', [], ['16v10', 'yes']), 'Published index: 0');
+}
+
 // Every blackjack tool must be run here; a new tool without cases fails.
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-blackjack-tools.js'); });
 

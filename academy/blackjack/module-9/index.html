@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Counting practice: Blackjack Academy Module 9 | MathsWins</title>
+<meta name="description" content="Card counting practice: count in pairs and groups, estimate the decks left from the discards, convert to a true count, and see what an error of two costs.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/blackjack/module-9/">
+<meta property="og:title" content="Counting practice: Blackjack Academy Module 9">
+<meta property="og:description" content="Card counting practice: count in pairs and groups, estimate the decks left from the discards, convert to a true count, and see what an error of two costs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/blackjack/module-9/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Counting practice","description":"Card counting practice: count in pairs and groups, estimate the decks left from the discards, convert to a true count, and see what an error of two costs.","url":"https://mathswins.co.uk/academy/blackjack/module-9/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Blackjack Academy","url":"https://mathswins.co.uk/academy/blackjack/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/blackjack/09.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="blackjack" data-module="9">
+
+<div class="kicker"><a href="/academy/blackjack/">Blackjack Academy</a> · Module 9</div>
+<h1>Counting practice</h1>
+<p class="sub">Counting quickly and accurately, estimating the decks left, turning the count into a true count, and what mistakes cost.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Halfway through a shoe you have counted to +7. The discard tray holds about 2.5 decks of a 6-deck shoe.</p>
+<p>What is the true count? And if your running count was 2 off with 2 decks left, how much would that error matter?</p>
+<p>By the end of this module you'll be able to work both out, and practise counting with the tool. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Count in pairs that cancel and in small groups, estimate the decks left from the discards, divide; an error in the running count is divided by the decks left too, so the same error matters more late in the shoe.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Counting quickly</div>
+<div><b>2</b>Decks left, and the true count</div>
+<div><b>3</b>What an error costs</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Count a run of cards quickly by cancelling pairs.</li>
+<li>Estimate the decks left from the discard tray.</li>
+<li>Convert a running count to a true count.</li>
+<li>Work out what an error in the count costs.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Blackjack Academy. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="blackjack.basic"></span></div><div class="range"><span data-tier-range="blackjack.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq9AMezzaFV9J1gPncwg0B" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="blackjack.advanced"></span></div><div class="range"><span data-tier-range="blackjack.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x2aEQ0IJ01h1cv9mVcwg0C" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="blackjack.master"></span></div><div class="range"><span data-tier-range="blackjack.master"></span></div><a class="buy" href="https://buy.stripe.com/14A9AM1MN7tJ08reHfcwg0D" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/blackjack/">See everything in Blackjack Academy</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Module 8 showed what the count measures. A count is only useful if it's right, and the step that most often goes wrong is the division.</div>
+
+<h2><span class="num">1</span>Counting quickly</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Cancelling pair</dfn>: a low card (2 to 6) and a high card (ten-value or ace) seen together: they add to nothing, so they can be skipped.</p></div>
+<p>Most counters look at the cards on the table a hand at a time rather than one by one. A 5 and a king cancel; two 4s and a queen add one; a 7, 8 and 9 add nothing.</p>
+<p class="pln">Counting by cancelling pairs means far fewer steps: a hand of 5, K, 2, 9 is just "+1", not four separate steps. The tool below counts any run of cards in groups of eight, so you can check yourself.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Cancel low and high pairs; count what's left.</li></ol></div>
+
+<h2><span class="num">2</span>Decks left, and the true count</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Discard tray</dfn>: where dealt cards go until the reshuffle. Its height shows how much of the shoe has gone.</p></div>
+<div class="box example"><span class="tag">Worked example: a 6-deck shoe</span>
+<div class="mb">Decks left: 6 − 2.5 = 3.5
+True count: 7 ÷ 3.5 = <span class="hl">2.0</span></div>
+<p class="pln">With about 2.5 decks in the tray, about 3.5 are left, so a running count of +7 is a true count of about 2.0. Estimating to the nearest half deck is accurate enough: the count itself is only an estimate of the shoe.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Decks left = shoe − tray.</li>
+<li>True count = running count ÷ decks left.</li></ol></div>
+
+<h2><span class="num">3</span>What an error costs</h2>
+<p>An error in the running count is divided by the decks left, like the count itself.</p>
+<div class="mb">Off by 2, 2 decks left:
+  2 ÷ 2 = 1 point of true count
+Edge error: 1 × 0.49% = 0.49%</div>
+<p class="pln">Miscounting by 2 with 2 decks left puts the true count 1 point out, which misjudges the edge by about 0.49%: roughly the whole edge a counter is trying to find. Rounding a true count to a whole number puts it out by up to half a point.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>An error of 2 in the running count is small. Does it matter?</p>
+<details><summary>Show the answer</summary>
+<p><strong>It depends when.</strong> Early in a six-deck shoe it shifts the true count by about a third of a point; with 2 decks left, by 1. Errors matter more as the shoe runs down, when the count matters most.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Count errors are divided by the decks left.</li>
+<li>Late in the shoe, an error of 2 can be a whole point.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">True count: 7 ÷ 3.5 = 2.0
+Error of 2, 2 decks left: <span class="hl">0.49%</span></div>
+<p class="pln">With 3.5 decks left, +7 is a true count of about 2.0. An error of 2 with 2 decks left would misjudge the edge by about 0.49%. Accuracy matters more than speed.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Cancel the pairs, read the tray, divide. Check late in the shoe."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> A 6-deck shoe with 2.5 decks in the tray: how many decks are left?</p>
+<p><strong>Q2.</strong> A running count of +7 with 3.5 decks left: what is the true count?</p>
+<p><strong>Q3.</strong> An error of 2 with 2 decks left: how far off is the edge?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 3.5.</strong> 6 − 2.5 = 3.5.<br>
+<em>Think: "Shoe minus tray."</em></p>
+<p><strong>Q2. About 2.0.</strong> 7 ÷ 3.5 = 2.0.<br>
+<em>Think: "Divide by what's left."</em></p>
+<p><strong>Q3. About 0.49%.</strong> 2 ÷ 2 = 1 point of true count; 1 × 0.49% = 0.49%.<br>
+<em>Think: "One point, half a per cent."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> counting every card separately. <span class="right">Right:</span> cancel low and high pairs.</li>
+<li><span class="wrong">Wrong:</span> dividing by the decks in the shoe at the start. <span class="right">Right:</span> divide by the decks left.</li>
+<li><span class="wrong">Wrong:</span> thinking small errors don't matter. <span class="right">Right:</span> late in the shoe an error of 2 is a point of true count.</li>
+<li><span class="wrong">Wrong:</span> practising speed before accuracy. <span class="right">Right:</span> a fast wrong count is worse than none.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Decks left = shoe − tray
+True count = running ÷ decks left
+True count error = error ÷ decks left</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Cancel pairs; count in groups.</li>
+<li>Estimate the decks left, then divide.</li>
+<li>Errors grow as the shoe runs down.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 3 correct</p>
+<div class="box pq" data-format="dec1" data-answer="3.5">
+<p class="pq-q"><strong>1.</strong> A 6-deck shoe with 2.5 decks in the tray: how many decks are left?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>3.5</strong></p>
+<p>6 − 2.5 = 3.5.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec1" data-answer="2">
+<p class="pq-q"><strong>2.</strong> What is the true count for +7 with 3.5 decks left?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>2.0</strong></p>
+<p>7 ÷ 3.5 = 2.0.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.0049">
+<p class="pq-q"><strong>3.</strong> An error of 2 with 2 decks left: by how much is the edge misjudged?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.49%</strong></p>
+<p>2 ÷ 2 × 0.49% = 0.49%.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="bjdrill">
+<h2>Tool: Counting practice</h2>
+<p>Press "Deal me cards", count them in your head, then press "Check my count", or type cards of your own.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 10, count deviations: the plays that change with the count, and why.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/blackjack-engine.js"></script>
+<script src="/assets/blackjack-tools.js"></script>
+</body>
+</html>

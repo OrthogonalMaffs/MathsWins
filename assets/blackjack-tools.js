@@ -2,7 +2,8 @@
  * (/assets/lesson-tools.js). Every figure comes from the blackjack engine
  * (/assets/blackjack-engine.js); these tools only take the inputs, call it and
  * show the result. Tools: bjplay (Module 1), bjsoft (Module 2), bjsplit (Module 3),
- * bjside (Module 4), bjmyth (Module 5), bjruin (Module 6), bjrules (Module 7).
+ * bjside (Module 4), bjmyth (Module 5), bjruin (Module 6), bjrules (Module 7),
+ * bjcount (Module 8), bjdrill (Module 9), bjindex (Module 10).
  */
 (function () {
   'use strict';
@@ -259,6 +260,125 @@
     run();
   }
 
+  // Counting, in the course's game. The edge at a true count is worked out for
+  // the average shoe at that count with 4 decks left (the engine's atCount).
+  var COUNT_DECKS_LEFT = 4;
+  function signedNumber(x, dp) { return (Number(N.decimals(x, dp)) < 0 ? '−' : Number(N.decimals(x, dp)) > 0 ? '+' : '') + fixed(Math.abs(x), dp); }
+  function decksLeftOk(text) { var d = number(text, 8); return d >= 0.5 && d <= 8 && Math.round(d * 2) === d * 2 ? d : NaN; }
+
+  // Module 8: from running count to true count, and the edge at that count.
+  function countTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Type a running count (the Hi-Lo total of the cards seen: +1 for each 2 to 6, −1 for each ten-value card or ace) and the decks left to deal, to the nearest half deck. It works out the true count and the house edge in the course\'s game for a shoe at that count. A negative edge means the player has the advantage.'));
+    var rcIn = field(form, 'Running count', '8');
+    var dIn = field(form, 'Decks left', '4');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+    function run() {
+      var rcText = String(rcIn.value).trim().replace(/^[−-]/, '-'), rc = /^[+-]?\d+$/.test(rcText) ? Number(rcText) : NaN, d = decksLeftOk(dIn.value);
+      if (!(rc === Math.round(rc) && Math.abs(rc) <= 200)) return show(out, [problem('The running count must be a whole number from −200 to 200, such as 8 or −3.')]);
+      if (isNaN(d)) return show(out, [problem('The decks left must be from 0.5 to 8, in half decks, such as 4 or 2.5.')]);
+      var tc = rc / d, base = B.atCount(COUNT_DECKS_LEFT, tc);
+      if (!base) return show(out, [problem('A true count of ' + signedNumber(tc, 1) + ' is further from zero than a shoe can reach with every kind of card still in it. Check the running count and the decks left.')]);
+      var e = B.houseEdge(B.rules(), base), full = B.houseEdge(B.rules());
+      var lines = ['True count: ' + signedNumber(rc, 0) + ' ÷ ' + fixed(d, d === Math.round(d) ? 0 : 1) + ' = ' + signedNumber(tc, 2),
+        'House edge at that count: ' + signedNumber(e * 100, 2) + '%', 'Full shoe, no count: ' + fixed(full * 100, 2) + '%'];
+      var text = 'A running count of ' + signedNumber(rc, 0) + ' with ' + fixed(d, d === Math.round(d) ? 0 : 1) + ' decks left is a true count of ' + signedNumber(tc, 2) + '. ' + (e < 0 ? 'At that count the player has the edge: about ' + fixed(-e * 100, 2) + '% of each first stake on average.' : 'At that count the house still has the edge: about ' + fixed(e * 100, 2) + '% of each first stake on average.') + ' The edge moves about half a point for each true count.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // Module 9: count a run of cards, then turn it into a true count.
+  var CARD_TEXT = { a: 0, ace: 0, '1': 0, '2': 1, '3': 2, '4': 3, '5': 4, '6': 5, '7': 6, '8': 7, '9': 8, '10': 9, t: 9, j: 9, q: 9, k: 9, jack: 9, queen: 9, king: 9 };
+  function readCards(text) {
+    var bits = String(text).toLowerCase().split(/[\s,]+/).filter(Boolean), cards = [];
+    for (var i = 0; i < bits.length; i++) { if (!(bits[i] in CARD_TEXT)) return null; cards.push(CARD_TEXT[bits[i]]); }
+    return cards;
+  }
+  function drillTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Type the cards seen, separated by spaces or commas (A, 2 to 10, J, Q, K), and the decks left. Or press "Deal me cards" for a random run of cards to count in your head first, then press "Check my count". It counts each card (+1 for 2 to 6, 0 for 7 to 9, −1 for ten-value cards and aces), in groups of eight, and turns the running count into a true count.'));
+    var cardsIn = field(form, 'Cards seen', '5 K 2 9 A 6 3 10');
+    var dIn = field(form, 'Decks left', '3');
+    var deal = el('button', 'tool-btn', 'Deal me cards'); deal.type = 'button';
+    form.appendChild(deal);
+    button(form, 'Check my count');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+    var NAMES = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10'], FACES = ['10', 'J', 'Q', 'K'];
+    deal.addEventListener('click', function () {
+      var c = B.shoe(6), list = [], n = 16 + Math.floor(Math.random() * 9);
+      for (var i = 0; i < n; i++) { var k = Math.floor(Math.random() * 13); list.push(k === 0 ? 'A' : k < 9 ? NAMES[k] : FACES[k - 9]); }
+      cardsIn.value = list.join(' ');
+      show(out, [plain('Count these ' + n + ' cards in your head, then press "Check my count".')]);
+    });
+    function run() {
+      var cards = readCards(cardsIn.value), d = decksLeftOk(dIn.value);
+      if (!cards || !cards.length || cards.length > 200) return show(out, [problem('Type up to 200 cards, separated by spaces or commas, using A, 2 to 10, J, Q and K, such as 5 K 2 9.')]);
+      if (isNaN(d)) return show(out, [problem('The decks left must be from 0.5 to 8, in half decks, such as 3 or 2.5.')]);
+      var lines = [], subtotals = [];
+      for (var i = 0; i < cards.length; i += 8) {
+        var chunk = cards.slice(i, i + 8), tags = chunk.map(function (c) { return B.HI_LO[c]; }), sum = B.runningCount(chunk);
+        var expr = tags.map(function (t, j) { return j === 0 ? (t < 0 ? '−1' : t > 0 ? '1' : '0') : (t < 0 ? ' − 1' : t > 0 ? ' + 1' : ' + 0'); }).join('');
+        lines.push((chunk.length === 1 ? 'Card ' + (i + 1) : 'Cards ' + (i + 1) + ' to ' + (i + chunk.length)) + ': ' + expr + ' = ' + (sum < 0 ? '−' : '') + Math.abs(sum));
+        subtotals.push(sum);
+      }
+      var rc = B.runningCount(cards);
+      if (subtotals.length > 1) lines.push('Running count: ' + subtotals.map(function (x, j) { return j === 0 ? (x < 0 ? '−' : '') + Math.abs(x) : (x < 0 ? ' − ' : ' + ') + Math.abs(x); }).join('') + ' = ' + (rc < 0 ? '−' : '') + Math.abs(rc));
+      lines.push('True count: ' + (rc < 0 ? '−' : '') + Math.abs(rc) + ' ÷ ' + fixed(d, d === Math.round(d) ? 0 : 1) + ' = ' + signedNumber(rc / d, 2));
+      show(out, [mathsBox(lines), plain('These ' + cards.length + ' cards count ' + signedNumber(rc, 0) + '. With ' + fixed(d, d === Math.round(d) ? 0 : 1) + ' decks left, that is a true count of ' + signedNumber(rc / d, 2) + '.')]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // Module 10: how an index number arises: two plays' values as the count rises.
+  var I18 = [
+    ['16v10', '16 against 10: stand or hit', 9, 5, 9, 'stand', 'hit', 0],
+    ['15v10', '15 against 10: stand or hit', 9, 4, 9, 'stand', 'hit', 4],
+    ['1010v5', '10,10 against 5: split or stand', 9, 9, 4, 'split', 'stand', 5],
+    ['1010v6', '10,10 against 6: split or stand', 9, 9, 5, 'split', 'stand', 4],
+    ['10v10', '10 against 10: double or hit', 5, 3, 9, 'double', 'hit', 4],
+    ['12v3', '12 against 3: stand or hit', 9, 1, 2, 'stand', 'hit', 2],
+    ['12v2', '12 against 2: stand or hit', 9, 1, 1, 'stand', 'hit', 3],
+    ['11vA', '11 against ace: double or hit', 5, 4, 0, 'double', 'hit', 1],
+    ['9v2', '9 against 2: double or hit', 5, 2, 1, 'double', 'hit', 1],
+    ['10vA', '10 against ace: double or hit', 5, 3, 0, 'double', 'hit', 4],
+    ['9v7', '9 against 7: double or hit', 5, 2, 6, 'double', 'hit', 3],
+    ['16v9', '16 against 9: stand or hit', 9, 5, 8, 'stand', 'hit', 5],
+    ['13v2', '13 against 2: stand or hit', 9, 2, 1, 'stand', 'hit', -1],
+    ['12v4', '12 against 4: stand or hit', 9, 1, 3, 'stand', 'hit', 0],
+    ['12v5', '12 against 5: stand or hit', 9, 1, 4, 'stand', 'hit', -2],
+    ['12v6', '12 against 6: stand or hit', 9, 1, 5, 'stand', 'hit', -1],
+    ['13v3', '13 against 3: stand or hit', 9, 2, 2, 'stand', 'hit', -2]
+  ];
+  function indexTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Choose one of the Illustrious 18 plays and the game. For true counts from −3 to +7, it works out the average result of each of the two plays, for the average shoe at that count with 4 decks left, and shows the count at which the first becomes worth at least as much as the second. The published index numbers come from simulating real shoes, with a hole card, and are rounded; this method lands within a point or two of them.'));
+    var playIn = select(form, 'Play', I18.map(function (x) { return [x[0], x[1]]; }), '16v10');
+    var holeIn = select(form, 'Game', [['yes', 'Dealer checks for blackjack (hole card)'], ['no', 'The course\'s game (no hole card)']], 'yes');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+    function run() {
+      var p = I18.filter(function (x) { return x[0] === playIn.value; })[0], r = B.rules({ holeCard: holeIn.value === 'yes' });
+      var lines = [NAMES[p[5]] + ' against ' + NAMES[p[6]].toLowerCase() + ', per £1:'], found = null;
+      for (var t = -3; t <= 7; t++) {
+        var o = B.hand(r, p[2], p[3], p[4], B.atCount(COUNT_DECKS_LEFT, t)).options, a = o[p[5]], b = o[p[6]];
+        lines.push('  ' + (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(t) + ': ' + signedNumber(a * 100, 2) + '% against ' + signedNumber(b * 100, 2) + '%');
+        if (found === null && a >= b) found = t;
+      }
+      lines.push('Published index: ' + (p[7] > 0 ? '+' : p[7] < 0 ? '−' : '') + Math.abs(p[7]));
+      var text = found === null ? 'In this game ' + NAMES[p[5]].toLowerCase() + ' never becomes worth as much as ' + NAMES[p[6]].toLowerCase() + ' at these counts, so the play doesn\'t apply.' + (p[5] === 'double' ? ' With no hole card a dealer blackjack takes the doubled stake, which outweighs the count.' : '') : 'Here ' + NAMES[p[5]].toLowerCase() + ' becomes worth at least as much as ' + NAMES[p[6]].toLowerCase() + ' from a true count of ' + (found > 0 ? '+' : found < 0 ? '−' : '') + Math.abs(found) + '; the published index is ' + (p[7] > 0 ? '+' : p[7] < 0 ? '−' : '') + Math.abs(p[7]) + '. Near the index the two plays are worth almost the same, so a point either way costs very little.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
   T.register('bjplay', function (ui) { playTool(ui, '9', '5', '9'); });
   T.register('bjsoft', function (ui) { playTool(ui, '0', '5', '7'); });
   T.register('bjsplit', splitTool);
@@ -266,4 +386,7 @@
   T.register('bjmyth', mythTool);
   T.register('bjruin', ruinTool);
   T.register('bjrules', rulesTool);
+  T.register('bjcount', countTool);
+  T.register('bjdrill', drillTool);
+  T.register('bjindex', indexTool);
 })();
