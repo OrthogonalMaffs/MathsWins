@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Count deviations: Blackjack Academy Module 10 | MathsWins</title>
+<meta name="description" content="Blackjack count deviations: how an index number arises, the published Illustrious 18, and why insurance pays only above a true count of about +3.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/blackjack/module-10/">
+<meta property="og:title" content="Count deviations: Blackjack Academy Module 10">
+<meta property="og:description" content="Blackjack count deviations: how an index number arises, the published Illustrious 18, and why insurance pays only above a true count of about +3.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/blackjack/module-10/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Count deviations","description":"Blackjack count deviations: how an index number arises, the published Illustrious 18, and why insurance pays only above a true count of about +3.","url":"https://mathswins.co.uk/academy/blackjack/module-10/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Blackjack Academy","url":"https://mathswins.co.uk/academy/blackjack/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/blackjack/10.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="blackjack" data-module="10">
+
+<div class="kicker"><a href="/academy/blackjack/">Blackjack Academy</a> · Module 10</div>
+<h1>Count deviations</h1>
+<p class="sub">The plays that change with the count, how an index number arises, the Illustrious 18, and which apply in a game with no hole card.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Basic strategy says hit 16 against a 10. Counters say stand when the true count is 0 or more. Both can't always be right.</p>
+<p>Why would the count change the play, and how much does it matter? And when does insurance, which costs £10-stake players money every time in Module 4, become worth taking?</p>
+<p>By the end of this module you'll be able to explain both. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A play's value changes with the cards left; the index number is the true count at which another play becomes worth as much, and near it the two plays are worth almost the same, so the gain from deviating is small.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>How the count changes a play</div>
+<div><b>2</b>The Illustrious 18</div>
+<div><b>3</b>Insurance by the count</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Explain how the count changes the value of a play.</li>
+<li>Explain what an index number is.</li>
+<li>Read the Illustrious 18.</li>
+<li>Work out when insurance breaks even.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Blackjack Academy. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="blackjack.basic"></span></div><div class="range"><span data-tier-range="blackjack.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq9AMezzaFV9J1gPncwg0B" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="blackjack.advanced"></span></div><div class="range"><span data-tier-range="blackjack.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x2aEQ0IJ01h1cv9mVcwg0C" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="blackjack.master"></span></div><div class="range"><span data-tier-range="blackjack.master"></span></div><a class="buy" href="https://buy.stripe.com/14A9AM1MN7tJ08reHfcwg0D" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/blackjack/">See everything in Blackjack Academy</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Index plays are where counting changes decisions, not just bets. Seeing how close the two plays are near an index shows how much, and how little, they are worth.</div>
+
+<h2><span class="num">1</span>How the count changes a play</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Index number</dfn>: the true count at or above which a different play is worth more than the basic-strategy one. <dfn>Deviation</dfn>: making that different play.</p></div>
+<p>With a hole card, 16 against a 10, for the average shoe at each count with 4 decks left:</p>
+<div class="mb">True count 0, as losses per £1:
+  stand 54.12%, hit 53.17%
+True count +3:
+  stand 55.43%, hit 56.66%</div>
+<p class="pln">A rich count means more ten-value cards to bust a hit 16, and more to give the dealer a stiff total that might bust. At 0 hitting loses less; by +3 standing does. Somewhere between, the two cross: that count is the index.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The count changes plays as well as bets.</li>
+<li>An index is where two plays' values cross.</li></ol></div>
+
+<h2><span class="num">2</span>The Illustrious 18</h2>
+<p>The best-known list of index plays, worked out by Don Schlesinger by simulating real shoes, for games with a hole card. Stand, double or split when the true count is at the index or above; otherwise play basic strategy.</p>
+<div class="tw"><table><thead><tr><th>Play</th><th>Index</th></tr></thead>
+<tbody><tr><td>Insurance</td><td>+3</td></tr><tr><td>16 v 10 (stand)</td><td>0</td></tr><tr><td>15 v 10 (stand)</td><td>+4</td></tr><tr><td>10,10 v 5 (split)</td><td>+5</td></tr><tr><td>10,10 v 6 (split)</td><td>+4</td></tr><tr><td>10 v 10 (double)</td><td>+4</td></tr><tr><td>12 v 3 (stand)</td><td>+2</td></tr><tr><td>12 v 2 (stand)</td><td>+3</td></tr><tr><td>11 v A (double)</td><td>+1</td></tr><tr><td>9 v 2 (double)</td><td>+1</td></tr><tr><td>10 v A (double)</td><td>+4</td></tr><tr><td>9 v 7 (double)</td><td>+3</td></tr><tr><td>16 v 9 (stand)</td><td>+5</td></tr><tr><td>13 v 2 (stand)</td><td>−1</td></tr><tr><td>12 v 4 (stand)</td><td>0</td></tr><tr><td>12 v 5 (stand)</td><td>−2</td></tr><tr><td>12 v 6 (stand)</td><td>−1</td></tr><tr><td>13 v 3 (stand)</td><td>−2</td></tr></tbody></table></div>
+<p class="pln">Some indices are negative: at low counts, small cards left make hitting a stiff hand safer, so 13 against a 2 is hit below −1 and 13 against a 3 below −2. In the course's game, with no hole card, the three doubles against a 10 or an ace (10 v 10, 11 v A, 10 v A) never become worth it: a dealer blackjack would take the doubled stake, and high counts make one more likely.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Stand, double or split at the index or above.</li>
+<li>No hole card: the doubles against a 10 or an ace don't apply.</li></ol></div>
+
+<h2><span class="num">3</span>Insurance by the count</h2>
+<p>Insurance pays 2 to 1, so it breaks even when a third of the cards left are ten-value. At true count +3 with 4 decks left, the running count is 12, and the shoe has about 0.4 of a ten-value card extra for each point of it:</p>
+<div class="mb">Ten-value cards: 64 + 0.4 × 12 = 68.80
+Cards left: 207
+Chance: 68.80 ÷ 207 = 33.24%
+Not ten-value: 207 − 68.80 = 138.20
+Value: (2 × 68.80 − 138.20) ÷ 207
+  = <span class="hl">-0.29%</span></div>
+<p class="pln">At exactly +3 insurance still loses -0.29% of its stake on average: ten-value cards are 33.24%, just short of a third. It pays a little above +3, and the published index rounds that to +3.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Insurance is a bad bet (Module 4). Can it ever be a good one?</p>
+<details><summary>Show the answer</summary>
+<p><strong>Yes, at high counts.</strong> Its cost depends only on the share of ten-value cards left. Above a true count of about +3 that share passes a third, and insurance gains on average.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Insurance breaks even when a third of the cards left are ten-value: about +3.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Count 0: hitting saves £0.10
+Count +3: standing saves <span class="hl">£0.12</span></div>
+<p class="pln">At a true count of 0, hitting 16 against a 10 loses £0.10 less per £10 than standing; at +3, standing loses £0.12 less. Near the index the two are worth almost the same, so the published 0 and the engine's crossing a point or two higher cost very little either way. Insurance becomes worth taking a little above +3.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"At the index, both plays are worth the same. Far from it, the count decides."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is the published index for standing on 16 against a 10?</p>
+<p><strong>Q2.</strong> At what true count is 13 against a 3 hit?</p>
+<p><strong>Q3.</strong> At +3 with 4 decks left, what is the chance the dealer's ace has a ten-value card underneath?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 0.</strong> Stand when the true count is 0 or more; otherwise hit.<br>
+<em>Think: "Sixteen against ten: zero."</em></p>
+<p><strong>Q2. Below −2.</strong> Its index is −2: stand at −2 or above, hit below.<br>
+<em>Think: "Low count, small cards left: hit."</em></p>
+<p><strong>Q3. 33.24%.</strong> 68.80 ÷ 207 = 33.24%.<br>
+<em>Think: "Just short of a third."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> using the running count for an index. <span class="right">Right:</span> indices use the true count.</li>
+<li><span class="wrong">Wrong:</span> thinking a deviation gains a lot. <span class="right">Right:</span> near the index the plays are worth almost the same.</li>
+<li><span class="wrong">Wrong:</span> using hole-card indices for doubles in a no-hole-card game. <span class="right">Right:</span> doubles against a 10 or an ace don't apply there.</li>
+<li><span class="wrong">Wrong:</span> treating insurance as always bad. <span class="right">Right:</span> above about +3 it gains on average.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">At or above the index: deviate
+Insurance: worth it when tens
+  are over a third of the cards left</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>An index is where two plays' values cross.</li>
+<li>The Illustrious 18 lists the plays that matter most.</li>
+<li>Insurance pays above a true count of about +3.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 4 correct</p>
+<div class="box pq" data-format="int" data-answer="12">
+<p class="pq-q"><strong>1.</strong> At true count +3 with 4 decks left, what is the running count?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>12</strong></p>
+<p>3 × 4 = 12.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec2" data-answer="68.8">
+<p class="pq-q"><strong>2.</strong> How many ten-value cards are left, on average, at +3 with 4 decks left?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>68.80</strong></p>
+<p>64 + 0.4 × 12 = 68.80.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="-0.002898550724637654">
+<p class="pq-q"><strong>3.</strong> What is insurance worth at exactly +3, as a share of its stake?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>-0.29%</strong></p>
+<p>(2 × 68.80 − 138.20) ÷ 207 = -0.29%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Yes, from +1&quot;,&quot;Not at any count the engine checks&quot;]" data-answer="Not at any count the engine checks">
+<p class="pq-q"><strong>4.</strong> In a game with no hole card, is 11 against an ace ever doubled by count?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Not at any count the engine checks</strong></p>
+<p>A dealer blackjack takes the doubled stake, and high counts make one more likely.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="bjindex">
+<h2>Tool: Index number calculator</h2>
+<p>Choose one of the Illustrious 18 and the game. It shows the two plays' values at each true count and where they cross.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 11, session review: a dealt session, with each decision's real cost worked out.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/blackjack-engine.js"></script>
+<script src="/assets/blackjack-tools.js"></script>
+</body>
+</html>

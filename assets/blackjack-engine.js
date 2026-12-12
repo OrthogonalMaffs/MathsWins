@@ -116,8 +116,10 @@
   // decide); `overall` folds the check back in. Without one, the values carry
   // the risk of a dealer blackjack. Returns null for cards that aren't in the
   // shoe.
-  function hand(r, a, b, up) {
-    var full = shoe(r.decks), comp = without(full, [up, a, b]);
+  // base: the shoe before these cards come out (a full shoe if not given; a
+  // shoe at a true count from atCount() for counting).
+  function hand(r, a, b, up, base) {
+    var full = base || shoe(r.decks), comp = without(full, [up, a, b]);
     for (var i = 0; i < 10; i++) if (comp[i] < 0) return null;
     var n = 0; for (i = 0; i < 10; i++) n += comp[i];
     var q = comp.map(function (x) { return x / n; });
@@ -241,8 +243,9 @@
 
   // Every starting hand, with its chance: two player cards (in either order)
   // and an upcard, dealt from the full shoe.
-  function starts(r) {
-    var full = shoe(r.decks), N = 52 * r.decks, list = [];
+  function starts(r, base) {
+    var full = base || shoe(r.decks), N = 0, list = [];
+    for (var i = 0; i < 10; i++) N += full[i];
     for (var up = 0; up < 10; up++) for (var a = 0; a < 10; a++) for (var b = a; b < 10; b++) {
       var c = full.slice(), p = c[up] / N; c[up]--;
       p *= c[a] / (N - 1); c[a]--;
@@ -256,11 +259,11 @@
   // The house edge: minus the average result per £1 of first stake, playing
   // the best play for every starting hand.
   var edgeMemo = {};
-  function houseEdge(r) {
-    var key = JSON.stringify(r);
+  function houseEdge(r, base) {
+    var key = JSON.stringify(r) + (base ? '|' + base.join(',') : '');
     if (key in edgeMemo) return edgeMemo[key];
     var total = 0;
-    starts(r).forEach(function (s) { total += s.p * hand(r, s.a, s.b, s.up).overall; });
+    starts(r, base).forEach(function (s) { total += s.p * hand(r, s.a, s.b, s.up, base).overall; });
     return (edgeMemo[key] = -total);
   }
 
@@ -304,8 +307,8 @@
 
   // Insurance against an ace: pays 2 to 1 if the dealer's other card is a ten.
   // known: cards already seen besides the ace (the player's, say).
-  function insurance(r, known) {
-    var comp = without(shoe(r.decks), [0].concat(known || []));
+  function insurance(r, known, base) {
+    var comp = without(base || shoe(r.decks), [0].concat(known || []));
     var n = 0; for (var i = 0; i < 10; i++) n += comp[i];
     var p = comp[9] / n;
     return { ten: comp[9], left: n, chance: p, value: 2 * p - (1 - p) };
@@ -513,11 +516,50 @@
     return { rounds: rounds, mean: mean, se: Math.sqrt((sq / rounds - mean * mean) / rounds) };
   }
 
+  // Counting (Hi-Lo): 2 to 6 count +1, 7 to 9 count 0, ten-value cards and
+  // aces count −1, as each is seen. The true count is the running count
+  // divided by the decks left to deal.
+  var HI_LO = [-1, 1, 1, 1, 1, 1, 0, 0, 0, -1];
+  function runningCount(cards) { var c = 0; for (var i = 0; i < cards.length; i++) c += HI_LO[cards[i]]; return c; }
+  // The shoe left at a true count: `decksLeft` decks of cards in their usual
+  // mix, except that the cards already seen held more low cards than high
+  // ones, by the running count (true count × decks left). So the shoe left
+  // is short of low cards by half the running count, spread evenly over 2 to
+  // 6, and has half the running count more high cards, spread over tens and
+  // aces in their usual 4 to 1 mix: its high cards outnumber its low cards by
+  // the running count. This is the average shoe at that count; card counts
+  // can be fractions. Published index numbers come from simulating real
+  // shoes and are rounded, so this method lands within a point or two of them.
+  function atCount(decksLeft, trueCount) {
+    var rc = trueCount * decksLeft, c = shoe(decksLeft);
+    for (var i = 1; i <= 5; i++) c[i] -= rc / 2 / 5;
+    c[9] += rc / 2 * 4 / 5; c[0] += rc / 2 / 5;
+    // at least three of every kind, so any starting hand (two cards and an
+    // upcard) can still be dealt from it
+    for (i = 0; i < 10; i++) if (c[i] < 3) return null;
+    return c;
+  }
+  // The true count at which a play becomes worth more than another, for a
+  // two-card hand against an upcard, searched in steps of one from −10 to
+  // +10: the lowest whole count at which `play` is worth at least as much as
+  // `instead`, or null if it never is. With a hole card the values are after
+  // the dealer's check.
+  function index(r, a, b, up, play, instead, decksLeft) {
+    for (var t = -10; t <= 10; t++) {
+      var base = atCount(decksLeft, t);
+      if (!base) continue;
+      var o = hand(r, a, b, up, base).options;
+      if (o[play] != null && o[instead] != null && o[play] >= o[instead]) return t;
+    }
+    return null;
+  }
+
   var api = {
     CARDS: CARDS, UPCARDS: UPCARDS, REFERENCE: REFERENCE, rules: rules, shoe: shoe, addCard: addCard, handTotal: handTotal,
     dealer: dealer, dealerBlackjack: dealerBlackjack, dealerBust: dealerBust, hand: hand, starts: starts,
     houseEdge: houseEdge, chart: chart, insurance: insurance,
     round: round, ruin: ruin, MOST_RUIN_HANDS: MOST_RUIN_HANDS, MOST_RUIN_UNITS: MOST_RUIN_UNITS,
+    HI_LO: HI_LO, runningCount: runningCount, atCount: atCount, index: index,
     perfectPairs: perfectPairs, threeCard: threeCard, plus3: plus3, evenMoney: evenMoney, simulate: simulate, MOST_ROUNDS: MOST_ROUNDS
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
