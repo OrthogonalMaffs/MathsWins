@@ -30,7 +30,27 @@
     return decimals(value, places);
   }
 
-  var api = { nearest: nearest, decimals: decimals, shownSoThat: shownSoThat };
+  // The fewest places, from `least` (at most 9), at which every sum in `sums`
+  // gives its answer when worked from the figures as shown. Each sum is
+  // { of: [...], op, by, is }: op '+' adds the figures in `of`, '-' takes the
+  // second from the first, '*' and '/' multiply or divide the first by `by`;
+  // `is` is the exact answer. Shared by the tools of every course, so working
+  // made of several rounded figures always adds up.
+  function placesForSums(sums, least) {
+    for (var dp = least; dp < 10; dp++) {
+      var ok = sums.every(function (s) {
+        var shown = function (x) { return Number(decimals(x, dp)); };
+        var got = s.op === '+' ? s.of.reduce(function (a, x) { return a + shown(x); }, 0)
+          : s.op === '-' ? shown(s.of[0]) - shown(s.of[1])
+          : s.op === '*' ? shown(s.of[0]) * s.by : shown(s.of[0]) / s.by;
+        return decimals(got, dp) === decimals(s.is, dp);
+      });
+      if (ok) return dp;
+    }
+    return 10;
+  }
+
+  var api = { nearest: nearest, decimals: decimals, shownSoThat: shownSoThat, placesForSums: placesForSums };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwNumbers = api;
 })(this);

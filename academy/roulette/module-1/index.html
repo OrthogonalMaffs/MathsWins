@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The wheel: Roulette Reality Check Module 1 | MathsWins</title>
+<meta name="description" content="Every roulette bet's chance and payout, what each gives back on average, and why every bet on a European wheel has the same 2.70% edge.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/roulette/module-1/">
+<meta property="og:title" content="The wheel: Roulette Reality Check Module 1">
+<meta property="og:description" content="Every roulette bet's chance and payout, what each gives back on average, and why every bet on a European wheel has the same 2.70% edge.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/roulette/module-1/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"The wheel","description":"Every roulette bet's chance and payout, what each gives back on average, and why every bet on a European wheel has the same 2.70% edge.","url":"https://mathswins.co.uk/academy/roulette/module-1/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Roulette Reality Check","url":"https://mathswins.co.uk/academy/roulette/","offers":{"@type":"Offer","price":"3.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/roulette/01.js. Do not edit by hand. -->
+<main class="lesson" data-course="roulette" data-module="1">
+
+<div class="kicker"><a href="/academy/roulette/">Roulette Reality Check</a> · Module 1</div>
+<h1>The wheel</h1>
+<p class="sub">Every bet on the wheel, its chance, what it pays, and the edge: the same on every bet, and why.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A single number pays 35 to 1. Red pays 1 to 1. A dozen pays 2 to 1. Some bets win often and pay little; some win rarely and pay a lot.</p>
+<p>Is any bet on the wheel better value than the others? And does covering lots of numbers at once help?</p>
+<p>By the end of this module you'll be able to work out what any bet gives back on average. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Every bet on a European wheel is paid as if the zero weren't there, so every bet, and every mix of bets, gives back 36 parts in 37 on average.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The wheel and its bets</div>
+<div><b>2</b>What a bet gives back</div>
+<div><b>3</b>Why every bet has the same edge</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the chance of any roulette bet winning.</li>
+<li>Work out what a bet gives back on average, and its edge.</li>
+<li>Explain why every European bet has the same edge, and why combining bets doesn't change it.</li>
+<li>Compare the European and American wheels.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Every system, every session and every strategy in this course rests on one number: the share of each stake the wheel keeps on average. Once you can work it out for any bet, no claim about roulette can hide from you.</div>
+
+<h2><span class="num">1</span>The wheel and its bets</h2>
+<p>A European wheel has 37 pockets: the numbers 1 to 36, half red and half black, and a green zero. Each spin the ball lands in one pocket, each equally likely.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Pays 35 to 1</dfn>: a winning bet gets 35 times the stake as winnings, and the stake back. A £1 bet that wins at 35 to 1 returns £36.</p></div>
+<div class="tw"><table><thead><tr><th>Bet</th><th class="n">Numbers</th><th class="n">Pays</th><th class="n">Chance</th></tr></thead>
+<tbody><tr><td>Straight up</td><td class="n">1</td><td class="n">35 to 1</td><td class="n">2.70%</td></tr><tr><td>Split</td><td class="n">2</td><td class="n">17 to 1</td><td class="n"></td></tr><tr><td>Street</td><td class="n">3</td><td class="n">11 to 1</td><td class="n"></td></tr><tr><td>Corner</td><td class="n">4</td><td class="n">8 to 1</td><td class="n"></td></tr><tr><td>Six line</td><td class="n">6</td><td class="n">5 to 1</td><td class="n"></td></tr><tr><td>Dozen or column</td><td class="n">12</td><td class="n">2 to 1</td><td class="n">32.43%</td></tr><tr><td>Red, black, odd, even, high, low</td><td class="n">18</td><td class="n">1 to 1</td><td class="n">48.65%</td></tr></tbody></table></div>
+<p class="pln">A bet's chance is the numbers it covers out of 37. Red covers 18: 18 ÷ 37 = 48.65%, a little under half, because the zero is neither red nor black.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>37 pockets: 1 to 36 and a zero.</li>
+<li>A bet's chance: the numbers it covers ÷ 37.</li></ol></div>
+
+<h2><span class="num">2</span>What a bet gives back</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The edge</dfn>: the share of every stake a game keeps on average. If £10 bets give back £9.73 on average, the edge is the £0.27 kept, as a share of the £10.</p></div>
+<p>Over many spins, a bet gives back its return when it wins, times how often it wins. Work it out for a straight-up bet: it wins 1 spin in 37 and returns 36 times the stake.</p>
+<div class="box example"><span class="tag">Worked example: £10 on one number</span>
+<div class="mb">Back on average:
+  £10 × 36 ÷ 37
+= £9.73
+Loss: £10 − £9.73
+= <span class="hl">£0.27</span>
+Edge: 1 ÷ 37 = 2.70%</div>
+<p class="pln">A £10 bet on one number gives back £9.73 on average and loses £0.27: an edge of 2.70%, or £2.70 for every £100 staked.</p></div>
+<div class="box example"><span class="tag">Worked example: £10 on red</span>
+<div class="mb">Back on average:
+  £10 × 18 × 2 ÷ 37
+= £9.73
+Loss: £10 − £9.73
+= <span class="hl">£0.27</span></div>
+<p class="pln">Red wins far more often and pays far less, and gives back exactly the same on average: £9.73 for every £10.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"One number: thirty-six back, one time in thirty-seven. Red: two back, eighteen times in thirty-seven, which is thirty-six in thirty-seven again. Same."</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>A single number pays 35 to 1. That's a huge payout: isn't it better value than red?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> It pays a lot because it wins rarely. On average it gives back £9.73 for every £10, exactly as red does. It is only riskier: most spins lose, and a few win big.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Back on average: stake × return × chance.</li>
+<li>A £10 bet on one number or on red gives back £9.73; the edge is 2.70%.</li></ol></div>
+
+<h2><span class="num">3</span>Why every bet has the same edge</h2>
+<p>Look at what each bet returns. A straight-up bet returns 36 times the stake: the fair return if there were only 36 pockets. Red returns 2 times the stake: fair if 18 of 36 pockets were red. Every bet is paid as if the zero weren't there.</p>
+<div class="mb">Pockets paid for: 36
+Pockets on the wheel: 37
+Kept: 37 − 36 = 1
+Edge: 1 ÷ 37 = 2.70%</div>
+<p class="pln">Every bet gives back 36 parts in 37 on average. The one part kept, the zero, is the edge, 2.70%, whichever bet you make.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>If you cover 35 numbers with single-number bets, you win 94.6% of spins. Surely that beats the wheel?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> Each of those bets gives back 36 parts in 37 on average, so all 35 together do too. You win most spins, by a little, and the spins you lose cost 35 stakes at once. Averages add: a mix of bets has the same edge as each bet in it.</p>
+</details></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The American wheel</dfn>: a wheel with two zeros, 0 and 00, and 38 pockets, paying the same odds as a European wheel.</p></div>
+<p>On an American wheel each bet is still paid for 36 pockets, so it keeps 2 parts in 38: an edge of 5.26%. One bet is worse still: the five-number bet on 0, 00, 1, 2 and 3 pays 6 to 1, which is fair for 35 pockets, so it keeps 3 in 38, 7.89%.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Every bet is paid as if there were 36 pockets; the zero is the edge.</li>
+<li>European: 2.70% on every bet. American: 5.26%, and 7.89% on the five-number bet.</li>
+<li>Combining bets never changes the edge: averages add.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">One number: £10 gives back £9.73
+Red: £10 gives back £9.73
+Edge on every bet: 2.70%</div>
+<p class="pln">No bet on a European wheel is better value than another: each gives back the same on average, and so does any mix of them. Bets differ only in how often they win and how much they pay. On an American wheel the edge is 5.26%, nearly twice as much.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is the chance of a dozen bet winning on a European wheel?</p>
+<p><strong>Q2.</strong> You bet £10 on red. What does it give back on average?</p>
+<p><strong>Q3.</strong> What is the edge on an American wheel?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 32.43%.</strong> 12 ÷ 37 = 32.43%.<br>
+<em>Think: "Twelve numbers out of thirty-seven: about a third."</em></p>
+<p><strong>Q2. £9.73.</strong> It returns 2 times the stake 18 times in 37: £10 × 18 × 2 ÷ 37 = £9.73.<br>
+<em>Think: "Thirty-six in thirty-seven of ten pounds."</em></p>
+<p><strong>Q3. 5.26%.</strong> Each bet is paid for 36 pockets of 38, so 2 are kept: 2 ÷ 38 = 5.26%.<br>
+<em>Think: "Two zeros, two pockets kept."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> a big payout means better value. <span class="right">Right:</span> a single number gives back the same on average as red: £9.73 per £10.</li>
+<li><span class="wrong">Wrong:</span> covering more numbers beats the wheel. <span class="right">Right:</span> averages add; any mix of bets has the same 2.70% edge.</li>
+<li><span class="wrong">Wrong:</span> red is an even chance. <span class="right">Right:</span> the zero makes it 48.65%.</li>
+<li><span class="wrong">Wrong:</span> the two wheels are the same game. <span class="right">Right:</span> the American wheel's second zero takes the edge to 5.26%.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Chance: numbers covered ÷ pockets
+Back on average:
+  stake × return × chance
+European edge: 1 ÷ 37 = 2.70%
+American edge: 2 ÷ 38
+  = 5.26%
+  five-number bet: 3 ÷ 38</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Every European bet gives back 36 parts in 37 on average: an edge of 2.70%.</li>
+<li>Bets differ in how often they win and how much they pay, not in what they give back.</li>
+<li>No mix of bets changes the edge.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="pct2" data-answer="0.4864864864864865">
+<p class="pq-q"><strong>1.</strong> What is the chance of red winning on a European wheel?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>48.65%</strong></p>
+<p>18 ÷ 37 = 48.65%.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="36">
+<p class="pq-q"><strong>2.</strong> What does a £1 bet at 35 to 1 return when it wins, stake included?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>36</strong></p>
+<p>35 times the stake as winnings, plus the stake: 36.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="9.72972972972973">
+<p class="pq-q"><strong>3.</strong> You bet £10 on one number. What does it give back on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£9.73</strong></p>
+<p>£10 × 36 ÷ 37 = £9.73.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.02702702702702703">
+<p class="pq-q"><strong>4.</strong> What is the edge on every European bet?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>2.70%</strong></p>
+<p>1 ÷ 37 = 2.70%: every bet is paid for 36 pockets of 37.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Yes, it lowers it&quot;,&quot;No, it stays the same&quot;,&quot;Yes, it raises it&quot;]" data-answer="No, it stays the same">
+<p class="pq-q"><strong>5.</strong> You put £1 on each of 35 numbers. Does that change the edge?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>No, it stays the same</strong></p>
+<p>Averages add: each bet has the same edge, so all of them together do.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.05263157894736842">
+<p class="pq-q"><strong>6.</strong> What is the edge on an American wheel (except the five-number bet)?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>5.26%</strong></p>
+<p>2 ÷ 38 = 5.26%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="2.7027027027027026">
+<p class="pq-q"><strong>7.</strong> How much is lost on average for every £100 staked on a European wheel?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£2.70</strong></p>
+<p>The edge is 2.70% of every stake, so £2.70 of every £100 on average.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="wheel">
+<h2>Tool: Roulette bet calculator</h2>
+<p>Choose a wheel, a bet and a stake, and see the chance of winning, what the bet gives back on average and its edge.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 2, the Martingale: doubling after every loss, and what it really does to your chances and your losses.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/casino-engine.js"></script>
+<script src="/assets/casino-tools.js"></script>
+</body>
+</html>

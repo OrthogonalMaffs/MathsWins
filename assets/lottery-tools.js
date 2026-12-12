@@ -119,22 +119,8 @@
   function money(x, dp) { return '£' + fixed(x, dp); }
   // A prize as typed: £1,000,000 or £12.34.
   function prizeText(x) { return x === Math.round(x) ? money(x, 0) : money(x, 2); }
-  // The fewest places, from `least`, at which every sum in `sums` gives its
-  // answer when worked from the figures as shown: each sum is [inputs..., op,
-  // answer] with op '+' (add the inputs), '*k' (times k) or '/k' (divided by k).
-  function placesFor(sums, least) {
-    for (var dp = least; dp < 10; dp++) {
-      var ok = sums.every(function (s) {
-        var shown = function (x) { return Number(N.decimals(x, dp)); };
-        var got = s.op === '+' ? s.of.reduce(function (a, x) { return a + shown(x); }, 0)
-          : s.op === '-' ? shown(s.of[0]) - shown(s.of[1])
-          : s.op === '*' ? shown(s.of[0]) * s.by : shown(s.of[0]) / s.by;
-        return N.decimals(got, dp) === N.decimals(s.is, dp);
-      });
-      if (ok) return dp;
-    }
-    return 10;
-  }
+  // Working made of rounded figures: the shared rule in tool-numbers.js.
+  var placesFor = N.placesForSums;
   // An amount of pounds typed in a field (commas allowed), or NaN.
   function pounds(text, most) { var n = number(text, most); return /\.\d{3,}\s*$/.test(String(text)) ? NaN : n; }
 

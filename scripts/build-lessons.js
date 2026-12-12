@@ -408,6 +408,8 @@ var TOOLS = {
   rolldown: { title: 'Rollover and rolldown calculator', scripts: ['/assets/lottery-engine.js', '/assets/lottery-tools.js'] },
   cost: { title: 'Weekly cost calculator', scripts: ['/assets/lottery-engine.js', '/assets/lottery-tools.js'] },
   annuity: { title: 'Jackpot instalments calculator', scripts: ['/assets/lottery-engine.js', '/assets/lottery-tools.js'] },
+  wheel: { title: 'Roulette bet calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
+  martingale: { title: 'Martingale calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
 };
 
 // The empty tool, with its heading and a line on what it does. Without
