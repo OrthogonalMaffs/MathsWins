@@ -48,6 +48,7 @@ academy/                            # Courses (see academy-courses.md)
   lottery/
     module-1/ … module-6/           # Lesson pages, as poker/module-1/; the course page only lists and sells them
   baccarat/
+    module-1/ … module-4/           # Lesson pages, as poker/module-1/; the course page only lists and sells them
   trading/
   options/
   crypto-trading/                   # index.html plus modules/ (each module a .js file the page loads)
@@ -134,8 +135,8 @@ assets/
   betting-tools.js                  # The Sports Betting lesson tools (odds, book, fair, acca, goals, htft, asian, stake, record, kellymulti, exchange, freebet, hedge, inplay), registered with lesson-tools.js
   lottery-engine.js                 # Lottery games: exact line counts, every prize tier with or without a bonus ball, chances over several rounds, a line's value, ball counts and jackpot shares, rollovers, rolldowns and syndicates, saving, two-drum games and jackpot instalments; tested by scripts/test-lottery-engine.js
   lottery-tools.js                  # The Lottery lesson tools (lines, value, hot, rolldown, cost, annuity), registered with lesson-tools.js
-  casino-engine.js                  # Roulette, craps and baccarat: bets and their edges, the wheels, runs, Martingale sessions, other staking systems, flat sessions, every craps bet, the pass line, odds and rolls per decision; tested by scripts/test-casino-engine.js
-  casino-tools.js                   # The casino lesson tools (wheel, martingale, systems, streak, session, dice, passline, oddsbet, crapsbet, crapshour), registered with lesson-tools.js
+  casino-engine.js                  # Roulette, craps and baccarat: bets and their edges, the wheels, runs, Martingale sessions, other staking systems, flat sessions, every craps bet, the pass line, odds and rolls per decision, the baccarat drawing rules and every shoe's chances; tested by scripts/test-casino-engine.js
+  casino-tools.js                   # The casino lesson tools (wheel, martingale, systems, streak, session, dice, passline, oddsbet, crapsbet, crapshour, coup, shoe, commission, scorecard), registered with lesson-tools.js
   poker-tools.js                    # The poker lesson tools (combos, shove, deal, bubble, bluff, sizing, reads, bankroll, swings, tilt, bully), registered with lesson-tools.js
   poker-engine.js                   # Poker hands, ranges, equity, short-stack sums, ICM, deals, all-in pressure, bluffs, bet sizes, reads, bankroll, swings and the hand ranking; tested by scripts/test-poker-engine.js
   cards.css                         # How a playing card looks; the four-colour deck

@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Baccarat Breakdown — the maths of baccarat | MathsWins</title>
-<meta name="description" content="4 modules analysing baccarat mathematics. Banker edge: 1.06%. Tie edge: 14.36%. The scorecard is a trap. Full probability breakdowns for every bet.">
+<meta name="description" content="4 modules on the maths of baccarat: how it is dealt, the three bets and their edges, commission, and what scorecard runs mean.">
 <meta property="og:title" content="Baccarat Breakdown — the maths of baccarat">
-<meta property="og:description" content="No decisions to make and the casino still wins. Banker 1.06%, Player 1.24%, Tie 14.36%. The complete probability analysis of baccarat.">
+<meta property="og:description" content="4 modules on the maths of baccarat: how it is dealt, the three bets and their edges, commission, and what scorecard runs mean.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mathswins.co.uk/academy/baccarat/">
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mathswins.co.uk/academy/baccarat/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"Baccarat Breakdown","description":"4 modules analysing baccarat mathematics","provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"offers":{"@type":"Offer","price":"1.99","priceCurrency":"GBP"},"educationalLevel":"Adult Education","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"Self-paced"}}
+{"@context":"https://schema.org","@type":"Course","name":"Baccarat Breakdown","description":"4 modules on the maths of baccarat: how it is dealt, the three bets and their edges, commission, and scorecard runs","provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"offers":{"@type":"Offer","price":"1.99","priceCurrency":"GBP"},"educationalLevel":"Adult Education","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"Self-paced"}}
 </script>
 <!-- gen:fonts -->
 <link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -81,17 +81,6 @@ function mwTrack(eventName,params){
 if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
-<style>
-.tut{background:var(--surface);border:1px solid var(--border);padding:1.1rem;margin-bottom:.5rem;line-height:1.75;font-size:0.952rem}
-.tut h3{color:var(--accent);font-size:0.986rem;margin-bottom:.3rem}
-.tut p{margin-bottom:.4rem}
-.tut .pt{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--accent);background:var(--accent-dim)}
-.tut .dg{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--red-bright);background:var(--red-dim);color:var(--red-bright)}
-.tut .mb{font-family:var(--fs-mono);background:var(--bg);padding:.5rem;margin:.4rem 0;font-size:0.875rem;line-height:1.8}
-.tut .mb .pos{color:var(--green-bright)}
-.tut .mb .neg{color:var(--red-bright)}
-.tut .pln{font-family:var(--fs-body);font-size:0.986rem;color:var(--cyan);margin:.3rem 0}
-</style>
 </head>
 <body class="fs fs-page fs-course">
 <a class="fs-skip" href="#main">Skip to content</a>
@@ -102,190 +91,39 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="fs-head t-orange" data-sign="×">
 <p class="fs-crumbs"><a href="/academy/">Academy</a><span aria-hidden="true">/</span><span>Baccarat Breakdown</span></p>
 <h1>Baccarat Breakdown</h1>
-<p>Three bets. One correct answer. The simplest maths in the casino.</p>
-<p class="fs-start"><button type="button" class="fs-btn" onclick="loadMod(0)">Start module 1 for free</button></p>
+<p>4 modules on the maths of baccarat: how the cards are dealt, the three bets and what each costs, commission, and what the runs on a scorecard mean.</p>
+<p>Module 1 is free. Each module ends with questions that are marked as you go.</p>
+<p class="fs-start"><a class="fs-btn" href="/academy/baccarat/module-1/">Start module 1 for free</a></p>
 </div>
-<div class="outer">
 
-<div id="landing" class="screen active">
 <section class="fs-buy" aria-labelledby="buy-h">
 <h2 id="buy-h">Choose your access</h2>
 <div id="mw-buy-section">
-<p><a class="fs-btn" href="https://buy.stripe.com/dRm7sE2QR6pFg7pbv3cwg0l" target="_blank" rel="noopener">Get full access: <span data-price="baccarat"></span></a></p>
-<p>Lifetime access to all 4 modules. Pay once. Learn forever.</p>
+<p data-tier="full"><a class="fs-btn" href="https://buy.stripe.com/dRm7sE2QR6pFg7pbv3cwg0l" target="_blank" rel="noopener">Get full access: <span data-price="baccarat"></span></a></p>
+<p>All 4 modules. One payment, no subscription.</p>
 </div>
 <p>Want every course? <a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" target="_blank" rel="noopener">MathsWins Premium</a> opens all of them.</p>
 </section>
 
 <h2 class="fs-band">Modules</h2>
 <div class="fs-lessons">
-<div class="mc" data-module="1" onclick="loadMod(0)"><span class="mc-n" aria-hidden="true">1</span><span class="mn">How baccarat works</span><span class="md">The rules, the draw table, and why you make zero decisions.</span></div>
-<div class="mc locked" data-module="2" onclick="loadMod(1)"><span class="mc-n" aria-hidden="true">2</span><span class="mn">The three bets — analysed</span><span class="md">Player, Banker, Tie. The full probability breakdown.</span></div>
-<div class="mc locked" data-module="3" onclick="loadMod(2)"><span class="mc-n" aria-hidden="true">3</span><span class="mn">The commission trap</span><span class="md">Banker pays 5% commission. Is it still the best bet? Yes. Here's why.</span></div>
-<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Scorecards & pattern tracking</span><span class="md">The casino gives you a card to track results. They WANT you to track patterns. Here's why.</span></div>
+<a class="mc" data-module="1" href="/academy/baccarat/module-1/"><span class="mc-n" aria-hidden="true">1</span><span class="mc-free">Free: start here</span><span class="mn">How it&#39;s dealt</span><span class="md">How cards count, the Player&#39;s rule and the Banker&#39;s drawing table, and why Banker wins more often.</span><span class="mq">Module 1</span></a>
+<a class="mc locked" data-module="2" href="/academy/baccarat/module-2/"><span class="mc-n" aria-hidden="true">2</span><span class="mn">The three bets</span><span class="md">Banker, Player and Tie: how often each wins, what each pays, and what each costs on average.</span><span class="mq">Module 2<span class="mq-open">: open</span><span class="mq-locked">: needs the full course</span></span></a>
+<a class="mc locked" data-module="3" href="/academy/baccarat/module-3/"><span class="mc-n" aria-hidden="true">3</span><span class="mn">Commission</span><span class="md">Why Banker is paid less than even money, and what &quot;no commission&quot; tables charge instead.</span><span class="mq">Module 3<span class="mq-open">: open</span><span class="mq-locked">: needs the full course</span></span></a>
+<a class="mc locked" data-module="4" href="/academy/baccarat/module-4/"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Scorecards</span><span class="md">How often runs turn up by chance, and what they say about the next hand.</span><span class="mq">Module 4<span class="mq-open">: open</span><span class="mq-locked">: needs the full course</span></span></a>
 </div>
 <div class="fs-text">
-
-
-
-
-
-<div style="margin:1rem 0">
-
-
-
-
+<h2>What this course is, and isn't</h2>
+<p>This course teaches the arithmetic of baccarat: how the cards are dealt, how often Banker, Player and Tie win, what each bet costs, what commission does, and how often runs turn up on a scorecard.</p>
+<p>Every bet has an edge against the player, so on average every session loses money. The modules show how much, and why.</p>
 </div>
 
-</div>
 <h2 class="fs-band">More in the Academy</h2>
 <div class="fs-tiles">
-<a class="fs-tile" href="/academy/blackjack/"><span class="fs-tile-title">Blackjack Academy</span><span class="fs-tile-desc">Same card game family. Add player decisions and the house edge drops from 1.06% to 0.5%.</span><span class="fs-tile-foot">Open the course</span></a>
-<a class="fs-tile" href="/academy/craps/"><span class="fs-tile-title">Craps Decoded</span><span class="fs-tile-desc">Another game where bet selection matters more than anything else at the table.</span><span class="fs-tile-foot">Open the course</span></a>
-<a class="fs-tile" href="/academy/roulette/"><span class="fs-tile-title">Roulette Reality Check</span><span class="fs-tile-desc">Baccarat scorecards are the roulette system of card games. Both are pattern-seeking traps.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/academy/blackjack/"><span class="fs-tile-title">Blackjack Academy</span><span class="fs-tile-desc">A card game with decisions: how basic strategy brings the house edge down to around 0.5%.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/academy/craps/"><span class="fs-tile-title">Craps Decoded</span><span class="fs-tile-desc">Two dice and bets with edges from 0% to 16.67% on the same table.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/academy/roulette/"><span class="fs-tile-title">Roulette Reality Check</span><span class="fs-tile-desc">A wheel where every bet has the same 2.70% edge, and how often streaks turn up.</span><span class="fs-tile-foot">Open the course</span></a>
 </div>
-</div>
-
-<div id="lesson" class="screen">
-<div id="content"></div>
-<button class="bb" onclick="show('landing')">← Back</button>
-</div>
-</div>
-
-<script>
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
-function loadMod(i){if(window.mwAuth&&!mwAuth.canOpen('baccarat',i+1))return;show('lesson');const c=document.getElementById('content');[modHow,modBets,modComm,modScore][i](c)}
-
-function modHow(c){c.innerHTML=`
-<div class="tut">
-<h3>How baccarat works</h3>
-<p>Baccarat is the simplest table game in the casino. You make one decision (Player, Banker, or Tie), then cards are dealt according to fixed rules. You have NO further decisions. The game plays itself.</p>
-
-<div class="mb"><strong>Card values:</strong>
-Ace = 1, 2-9 = face value, 10/J/Q/K = 0
-Hand value = sum of cards, take the last digit only.
-Example: 7 + 8 = 15 → hand value = <span class="pos">5</span>
-Example: K + 6 = 6 → hand value = <span class="pos">6</span>
-Best hand: 9 ("natural nine")</div>
-
-<div class="mb"><strong>The draw rules (you don't choose — these are automatic):</strong>
-
-<span class="pos">Natural:</span> If Player or Banker has 8 or 9, no more cards. Highest wins.
-<span class="pos">Player:</span> Stands on 6-7. Draws on 0-5.
-<span class="pos">Banker:</span> Depends on Banker's total AND what the Player drew. Complex table — but the point is YOU DON'T DECIDE. The dealer follows the rules automatically.</div>
-
-<div class="pln">In plain English: baccarat is the only casino card game where the player makes ZERO strategic decisions after the initial bet. There is no skill, no strategy, no card counting that changes the outcome. You pick a side and watch.</div>
-
-<div class="pt">This makes baccarat the purest test of house edge. No player error can make it worse (unlike blackjack where bad strategy costs you). What you see in the house edge numbers is exactly what you get.</div>
-</div>`}
-
-function modBets(c){c.innerHTML=`
-<div class="tut">
-<h3>The three bets — full probability breakdown</h3>
-
-<div class="mb"><strong>Using an 8-deck shoe:</strong>
-
-P(Banker wins) = <span class="pos">45.86%</span>
-P(Player wins) = <span class="pos">44.62%</span>
-P(Tie) = <span class="pos">9.52%</span>
-
-Total: 100% ✓</div>
-
-<div class="pt">Banker wins more often than Player. This is because of the draw rules — Banker acts second and its draw decision depends on what the Player drew. This gives Banker a slight information advantage, similar to the dealer's advantage in blackjack.</div>
-
-<h3>Bet 1: Banker (best bet)</h3>
-<div class="mb">Pays: 1:1 minus 5% commission (so you get 0.95:1)
-P(win): 45.86%
-P(lose): 44.62% (ties push — you get your bet back)
-
-EV = (0.4586 × 0.95) − (0.4462 × 1) = 0.4357 − 0.4462 = <span class="neg">−0.0106</span>
-House edge: <span class="neg">1.06%</span></div>
-
-<h3>Bet 2: Player (second best)</h3>
-<div class="mb">Pays: 1:1 (no commission)
-P(win): 44.62%
-P(lose): 45.86%
-
-EV = (0.4462 × 1) − (0.4586 × 1) = <span class="neg">−0.0124</span>
-House edge: <span class="neg">1.24%</span></div>
-
-<h3>Bet 3: Tie (the trap)</h3>
-<div class="mb">Pays: 8:1
-P(win): 9.52%
-P(lose): 90.48%
-
-EV = (0.0952 × 8) − (0.9048 × 1) = 0.7616 − 0.9048 = <span class="neg">−0.1432</span>
-House edge: <span class="neg">14.36%</span></div>
-
-<div class="dg">The Tie bet has a 14.36% house edge — worse than American roulette (5.26%), worse than most slot machines. Never bet Tie. The 8:1 payout looks attractive. The probability makes it a disaster.</div>
-
-<div class="pln">In plain English: Banker bet loses about £1.06 per £100 wagered. Player bet loses £1.24. Tie bet loses £14.36. The Tie bet is 13× worse than the Banker bet. The casino prominently displays the Tie bet because it's their most profitable offering.</div>
-</div>`}
-
-function modComm(c){c.innerHTML=`
-<div class="tut">
-<h3>The commission trap — and why Banker is still best</h3>
-<p>"But Banker charges 5% commission! Surely Player is better because there's no commission?"</p>
-
-<div class="pt">No. The commission exists BECAUSE Banker wins more often. Without commission, Banker would be a +EV bet (the player would have the edge). The 5% commission is exactly calibrated to give the casino a thin margin while still making Banker the best bet.</div>
-
-<div class="mb"><strong>Without commission:</strong>
-Banker EV = 0.4586 − 0.4462 = <span class="pos">+0.0124 (+1.24%)</span> — player has the edge!
-
-<strong>With 5% commission:</strong>
-Banker EV = (0.4586 × 0.95) − 0.4462 = <span class="neg">−0.0106 (−1.06%)</span> — casino's edge
-
-<strong>Player (no commission):</strong>
-Player EV = 0.4462 − 0.4586 = <span class="neg">−0.0124 (−1.24%)</span>
-
-Banker with commission: <span class="neg">−1.06%</span>
-Player without commission: <span class="neg">−1.24%</span>
-
-<strong>Banker is STILL better despite the commission.</strong></div>
-
-<div class="pln">The commission sounds like a penalty but it's just the price of being on the winning side more often. Even after paying 5% on every win, the Banker bet has a lower house edge than the commission-free Player bet. The maths is clear: always bet Banker.</div>
-
-<div class="mb"><strong>"No commission" baccarat tables:</strong>
-
-Some casinos offer "no commission" baccarat where Banker pays 1:1 like Player... BUT Banker wins on a 6 only pay 0.5:1 (half).
-
-This changes the house edge to approximately <span class="neg">1.46%</span> — WORSE than standard commission baccarat (1.06%) and worse than Player (1.24%).
-
-<span class="neg">"No commission" is a marketing trick that costs you more.</span></div>
-
-<div class="pt">The optimal baccarat strategy is the simplest in any casino game: bet Banker every hand. That's it. No pattern tracking, no alternating, no "follow the streak." Just Banker, every time, at 1.06% house edge.</div>
-</div>`}
-
-function modScore(c){c.innerHTML=`
-<div class="tut">
-<h3>Scorecards: the casino wants you to track patterns</h3>
-<p>Every baccarat table provides scorecards and pens. Electronic displays show the history of results — "Big Road," "Bead Plate," "Big Eye Boy." The casino actively encourages you to track patterns.</p>
-
-<div class="dg">Why would the casino help you find patterns that could beat them? Because patterns DON'T exist. And tracking them keeps you at the table longer.</div>
-
-<div class="mb"><strong>The truth about baccarat patterns:</strong>
-
-Each hand is dealt from the same shoe — but the shoe contains hundreds of cards.
-The outcome of hand #47 has no meaningful correlation with hand #48.
-"Banker has won 5 in a row" does not make Player more likely on hand #6.
-"The pattern says BBPBBP" tells you nothing about the next result.
-
-The scorecard is the gambler's fallacy, made physical.</div>
-
-<div class="pln">In plain English: the casino gives you a scorecard because it WANTS you to believe in patterns. A player who thinks they've spotted a pattern bets bigger and stays longer. A player who bets Banker every hand for 2 hours and leaves is the casino's nightmare — low edge, short session, minimum revenue.</div>
-
-<div class="mb"><strong>Can you count cards in baccarat?</strong>
-
-Technically, yes. The composition of the remaining shoe slightly affects the probability of Banker vs Player.
-Practically, no. The edge gained from baccarat card counting is approximately <span class="neg">0.01%</span> — one hundredth of one percent. You'd need to play millions of hands to see any benefit.
-
-Compare to blackjack counting: ~1-2% edge.
-Baccarat counting: ~0.01% edge.
-It's not worth the effort. The game simply doesn't have enough decision-dependent variability.</div>
-
-<div class="pt">Baccarat is the most honest game in the casino: there's nothing you can do to change the outcome. The house edge is low (1.06% on Banker), the game is fast, and no skill can help or hurt you. It's pure mathematics playing out in real time. Bet Banker. Ignore the scorecard. Accept the 1.06% cost of entertainment.</div>
-</div>`}
-</script>
 </main>
 <!-- gen:gambling-notice -->
 <aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>

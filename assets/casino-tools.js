@@ -13,7 +13,8 @@
  *
  * Tools: wheel (Roulette Module 1), martingale (Roulette Module 2), systems
  * (Roulette Module 3), streak (Roulette Module 4), session (Roulette Module 5),
- * dice, passline, oddsbet, crapsbet, crapshour (Craps Modules 1–5).
+ * dice, passline, oddsbet, crapsbet, crapshour (Craps Modules 1–5),
+ * coup, shoe, commission, scorecard (Baccarat Modules 1–4).
  */
 (function () {
   'use strict';
@@ -353,6 +354,153 @@
     run();
   }
 
+  // --- Baccarat ---------------------------------------------------------------------------
+  var CARDS = [['1', 'Ace (1)'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5'], ['6', '6'], ['7', '7'], ['8', '8'], ['9', '9'], ['0', '10, jack, queen or king (0)']];
+  var DECKS = [1, 2, 4, 6, 8].map(function (d) { return [String(d), d === 1 ? '1 deck' : d + ' decks']; });
+  function sum(cards) { return cards.join(' + '); }
+  function pc4(x) { return fixed(x * 100, 4) + '%'; }
+  function signedPct(x, dp) { return (x < 0 ? '−' : '') + fixed(x * 100, dp) + '%'; }
+  function totalLine(who, cards) {
+    var raw = cards.reduce(function (a, b) { return a + b; }, 0);
+    return who + ': ' + sum(cards) + ' = ' + raw + (raw >= 10 ? ', counts as ' + raw % 10 : '');
+  }
+
+  // Baccarat Module 1: deal a coup by the rules.
+  function coupTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Choose the cards in the order the shoe deals them: the Player\'s two, the Banker\'s two, then the next two cards in the shoe. The rules decide whether either hand takes a third card; the tool shows each step and the result. A hand counts the last digit of its total.'));
+    var p1 = select(form, 'Player\'s first card', CARDS, '2');
+    var p2 = select(form, 'Player\'s second card', CARDS, '3');
+    var b1 = select(form, 'Banker\'s first card', CARDS, '4');
+    var b2 = select(form, 'Banker\'s second card', CARDS, '0');
+    var n1 = select(form, 'Next card in the shoe', CARDS, '6');
+    var n2 = select(form, 'The card after that', CARDS, '5');
+    button(form, 'Deal it');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+    function run() {
+      var v = [p1, p2, b1, b2, n1, n2].map(function (x) { return Number(x.value); });
+      var r = C.playCoup(v[0], v[1], v[2], v[3], [v[4], v[5]]);
+      var pt = C.handTotal([v[0], v[1]]), bt = C.handTotal([v[2], v[3]]);
+      var lines = [totalLine('Player', [v[0], v[1]]), totalLine('Banker', [v[2], v[3]])], why;
+      if (r.natural) { lines.push('A natural (8 or 9): no more cards'); why = 'A hand of 8 or 9 on two cards is a natural, so neither hand draws.'; }
+      else {
+        if (r.p3 != null) { lines.push('Player has 0 to 5: draws ' + r.p3); lines.push('  ' + totalLine('Player', [v[0], v[1], r.p3])); }
+        else lines.push('Player has 6 or 7: stands');
+        if (r.b3 != null) { lines.push('Banker on ' + bt + (r.p3 != null ? ', Player drew ' + r.p3 : ', Player stood') + ': draws ' + r.b3); lines.push('  ' + totalLine('Banker', [v[2], v[3], r.b3])); }
+        else lines.push('Banker on ' + bt + (r.p3 != null ? ', Player drew ' + r.p3 : ', Player stood') + ': stands');
+        why = r.p3 == null ? 'The Player stood, so the Banker draws on 0 to 5 and stands on 6 or 7.' : 'The Player drew a ' + r.p3 + ', so the Banker\'s table decides: on ' + bt + ' the Banker ' + (C.bankerDraws(bt, r.p3, null) ? 'draws' : 'stands') + ' against a third card of ' + r.p3 + '.';
+      }
+      lines.push('Player ' + r.player + ', Banker ' + r.banker + ': ' + (r.result === 'tie' ? 'a tie' : (r.result === 'banker' ? 'Banker' : 'Player') + ' wins'));
+      show(out, [mathsBox(lines), plain(why + ' ' + (r.result === 'tie' ? 'The totals are equal: a tie, so Player and Banker bets are returned.' : (r.result === 'banker' ? 'Banker' : 'Player') + ' has the higher total and wins.'))]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // Baccarat Module 2: the three bets for a shoe of any size.
+  function shoeTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Choose how many decks are in the shoe and type a stake. It works out exactly how often Banker, Player and Tie win, by going through every order the rules can deal the cards in, and what each bet costs on average: Banker paid 19 to 20 (a 5% commission), Player 1 to 1, Tie 8 to 1. Banker and Player bets are returned on a tie.'));
+    var dIn = select(form, 'Decks', DECKS, '8');
+    var stakeIn = field(form, 'Stake (£)', '10');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+    function run() {
+      var stake = pounds(stakeIn.value, 100000), d = Number(dIn.value);
+      if (!(stake > 0)) return show(out, [problem('The stake must be an amount of pounds above 0 and no more than 100,000, with at most two decimal places, such as 10.')]);
+      var s = C.shoe(d), b = C.baccaratBet(d, 'banker'), p = C.baccaratBet(d, 'player'), t = C.baccaratBet(d, 'tie');
+      var lines = [
+        'Banker wins: ' + fixed(s.banker * 100, 4) + '%',
+        'Player wins: ' + fixed(s.player * 100, 4) + '%',
+        'Tie: ' + fixed(s.tie * 100, 4) + '%',
+        'Banker, per pound:',
+        '  ' + pc4(s.banker) + ' × 0.95 − ' + pc4(s.player) + ' = ' + signedPct(b.value, 2),
+        'Player, per pound:',
+        '  ' + pc4(s.player) + ' − ' + pc4(s.banker) + ' = ' + signedPct(p.value, 2),
+        'Tie, per pound:',
+        '  ' + pc4(s.tie) + ' × 8 − ' + pc4(1 - s.tie) + ' = ' + signedPct(t.value, 2),
+        'On ' + money(stake) + ': Banker ' + money(stake * b.edge) + ', Player ' + money(stake * p.edge) + ',',
+        '  Tie ' + money(stake * t.edge)
+      ];
+      var text = 'With ' + (d === 1 ? 'one deck' : d + ' decks') + ', a ' + money(stake) + ' bet loses on average ' + money(stake * b.edge) + ' on Banker, ' + money(stake * p.edge) + ' on Player and ' + money(stake * t.edge) + ' on Tie. Banker has the lowest edge per pound, ' + fixed(b.edge * 100, 2) + '%; Tie the highest, ' + fixed(t.edge * 100, 2) + '%.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // Baccarat Module 3: what the commission does.
+  function commissionTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'The Banker bet wins more often than Player, so it is paid less. Choose how it is paid: a commission taken from each win (type the percentage, 5 usually), or the "no commission" rule where a Banker win with a total of 6 pays half. It works out the Banker bet\'s edge, against Player\'s, for an 8-deck shoe.'));
+    var ruleIn = select(form, 'Banker is paid', [['commission', 'Less a commission'], ['half6', 'No commission, a 6 pays half']], 'commission');
+    var cIn = field(form, 'Commission (%)', '5');
+    var stakeIn = field(form, 'Stake (£)', '100');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+    function run() {
+      var stake = pounds(stakeIn.value, 100000), c = number(cIn.value, 100);
+      if (!(stake > 0)) return show(out, [problem('The stake must be an amount of pounds above 0 and no more than 100,000, with at most two decimal places, such as 100.')]);
+      if (ruleIn.value === 'commission' && !(c >= 0 && c <= 100 && /^\s*\d+(\.\d{1,2})?\s*$/.test(cIn.value))) return show(out, [problem('The commission must be a percentage from 0 to 100, with at most two decimal places, such as 5.')]);
+      var s = C.shoe(8), half = ruleIn.value === 'half6';
+      var b = C.baccaratBet(8, 'banker', half ? { halfOn6: true } : { commission: c / 100 }), p = C.baccaratBet(8, 'player');
+      var lines;
+      if (half) {
+        lines = ['Banker wins, not on 6: ' + pc4(s.banker - s.banker6), 'Banker wins on 6: ' + pc4(s.banker6) + ', paid half',
+          'Banker loses: ' + pc4(s.player),
+          'Banker paid, on average:', '  ' + pc4(s.banker - s.banker6) + ' + ' + pc4(s.banker6) + ' ÷ 2 = ' + pc4(s.banker - s.banker6 / 2),
+          'Banker, per pound:', '  ' + pc4(s.banker - s.banker6 / 2) + ' − ' + pc4(s.player) + ' = ' + signedPct(b.value, 2)];
+      } else {
+        var paid = s.banker * (1 - c / 100);
+        var bankerShown = N.shownSoThat(s.banker * 100, 4, function (x) { return N.decimals(x * (100 - c) / 100, 4) === N.decimals(paid * 100, 4); });
+        lines = ['Banker paid, after ' + fixed(c, c === Math.round(c) ? 0 : 2) + '%:', '  ' + bankerShown + '% × (100% − ' + fixed(c, c === Math.round(c) ? 0 : 2) + '%) = ' + pc4(paid),
+          'Banker, per pound:', '  ' + pc4(paid) + ' − ' + pc4(s.player) + ' = ' + signedPct(b.value, 2)];
+      }
+      lines.push('Player, per pound:');
+      lines.push('  ' + pc4(s.player) + ' − ' + pc4(s.banker) + ' = ' + signedPct(p.value, 2));
+      lines.push('On ' + money(stake) + ': Banker ' + (b.value <= 0 ? 'loses ' + money(-b.value * stake) : 'gains ' + money(b.value * stake)) + ', Player loses ' + money(p.edge * stake));
+      var text = (b.value <= 0 ? 'Paid this way, the Banker bet loses ' + fixed(b.edge * 100, 2) + '% of each stake on average' : 'Paid this way, the Banker bet would gain ' + fixed(b.value * 100, 2) + '% of each stake on average: no casino pays it so') + ', against ' + fixed(p.edge * 100, 2) + '% on Player. ' + (b.edge < p.edge ? 'Banker has the lower edge per pound.' : 'Player has the lower edge per pound.');
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // Baccarat Module 4: runs on the scorecard.
+  function scorecardTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'How likely is a run on the scorecard? A scorecard marks each hand Banker or Player; ties are noted but don\'t break a run. Choose a side, and type how many hands are decided (not tied) and how long a run. Each hand is treated as independent of the last: removing a few cards from a big shoe changes the chances very little.'));
+    var sideIn = select(form, 'Side', [['banker', 'Banker'], ['player', 'Player']], 'banker');
+    var nIn = field(form, 'Hands decided', '70');
+    var kIn = field(form, 'Run of at least', '6');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+    function run() {
+      var n = number(nIn.value, C.MOST_SESSION_SPINS), k = number(kIn.value, 50);
+      if (!(n >= 1 && n === Math.round(n))) return show(out, [problem('The hands must be a whole number from 1 to ' + grouped(C.MOST_SESSION_SPINS) + ', such as 70.')]);
+      if (!(k >= 1 && k === Math.round(k))) return show(out, [problem('The run must be a whole number from 1 to 50, such as 6.')]);
+      var s = C.shoe(8), side = s[sideIn.value], q = side / (s.banker + s.player), name = sideIn.value === 'banker' ? 'Banker' : 'Player';
+      var chance = C.runChance(n, k, q), runs = C.runsExpected(n, k, q), inRow = Math.pow(q, k);
+      var lines = [
+        name + ', of hands decided:',
+        '  ' + pc4(side) + ' ÷ (' + pc4(s.banker) + ' + ' + pc4(s.player) + ')',
+        '  = ' + fixed(q * 100, 2) + '%',
+        k + ' in a row from a given hand:',
+        '  1 in ' + grouped(Math.round(1 / inRow)),
+        'At least one run in ' + grouped(n) + ' hands: ' + fixed(chance * 100, 2) + '%',
+        'Runs on average: ' + fixed(runs, 2)
+      ];
+      var text = 'Any particular ' + k + ' hands all go ' + name + ' about 1 time in ' + grouped(Math.round(1 / inRow)) + ', but over ' + grouped(n) + ' decided hands the chance of at least one ' + name + ' run of ' + k + ' or more is ' + fixed(chance * 100, 1) + '%. A run on the card says nothing about the next hand.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
   T.register('wheel', wheelTool);
   T.register('martingale', martingaleTool);
   T.register('systems', systemsTool);
@@ -363,4 +511,8 @@
   T.register('oddsbet', oddsTool);
   T.register('crapsbet', betsTool);
   T.register('crapshour', hourTool);
+  T.register('coup', coupTool);
+  T.register('shoe', shoeTool);
+  T.register('commission', commissionTool);
+  T.register('scorecard', scorecardTool);
 })();

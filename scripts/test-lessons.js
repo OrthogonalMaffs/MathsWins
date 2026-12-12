@@ -683,7 +683,11 @@ var RELIES_ON = {
   'craps/02': [],
   'craps/03': [],
   'craps/04': [],
-  'craps/05': []
+  'craps/05': [],
+  'baccarat/01': [],
+  'baccarat/02': [],
+  'baccarat/03': [],
+  'baccarat/04': []
 };
 function lessonKey(entry) { return entry.course + '/' + (entry.module < 10 ? '0' : '') + entry.module; }
 // Every input and result a value is built from, itself included.

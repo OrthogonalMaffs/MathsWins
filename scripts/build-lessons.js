@@ -418,6 +418,10 @@ var TOOLS = {
   oddsbet: { title: 'Odds bet calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
   crapsbet: { title: 'Craps bet calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
   crapshour: { title: 'Cost per hour calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
+  coup: { title: 'Baccarat dealer', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
+  shoe: { title: 'Shoe calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
+  commission: { title: 'Commission calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
+  scorecard: { title: 'Scorecard run calculator', scripts: ['/assets/casino-engine.js', '/assets/casino-tools.js'] },
 };
 
 // The empty tool, with its heading and a line on what it does. Without
