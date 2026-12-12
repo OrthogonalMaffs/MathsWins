@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soft hands: Blackjack Academy Module 2 | MathsWins</title>
+<meta name="description" content="Blackjack soft hands worked out: why soft 17 is hit, when soft 18 is hit or stood on, and when doubling a soft hand gains most.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/blackjack/module-2/">
+<meta property="og:title" content="Soft hands: Blackjack Academy Module 2">
+<meta property="og:description" content="Blackjack soft hands worked out: why soft 17 is hit, when soft 18 is hit or stood on, and when doubling a soft hand gains most.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/blackjack/module-2/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Soft hands","description":"Blackjack soft hands worked out: why soft 17 is hit, when soft 18 is hit or stood on, and when doubling a soft hand gains most.","url":"https://mathswins.co.uk/academy/blackjack/module-2/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Blackjack Academy","url":"https://mathswins.co.uk/academy/blackjack/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/blackjack/02.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="blackjack" data-module="2">
+
+<div class="kicker"><a href="/academy/blackjack/">Blackjack Academy</a> · Module 2</div>
+<h1>Soft hands</h1>
+<p class="sub">Hands with an ace counted as 11: why one card can't bust them, why soft 17 is hit, and when soft hands are doubled.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You have an ace and a 6: soft 17. The dealer shows an 8. Seventeen sounds respectable, and many players stand.</p>
+<p>What does standing cost on average, on a £10 stake, against hitting? And is it true, as often said, that hitting can only improve the hand?</p>
+<p>By the end of this module you'll be able to answer both. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A soft hand can't bust on one card, because the ace drops to 1, but it can get worse; it is hit or doubled more often than a hard hand of the same total because the risk of hitting is lower, and the play is chosen by average result as always.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>What makes a hand soft</div>
+<div><b>2</b>Soft 17 and soft 18</div>
+<div><b>3</b>Doubling soft hands</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Explain what makes a hand soft, and why one card can't bust it.</li>
+<li>Work out what one card does to soft 17.</li>
+<li>Compare standing, hitting and doubling soft hands by their average results.</li>
+<li>Explain why soft 18 is hit against a strong upcard.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Blackjack Academy. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="blackjack.basic"></span></div><div class="range"><span data-tier-range="blackjack.basic"></span></div><a class="buy" href="https://buy.stripe.com/eVq9AMezzaFV9J1gPncwg0B" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="blackjack.advanced"></span></div><div class="range"><span data-tier-range="blackjack.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x2aEQ0IJ01h1cv9mVcwg0C" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="blackjack.master"></span></div><div class="range"><span data-tier-range="blackjack.master"></span></div><a class="buy" href="https://buy.stripe.com/14A9AM1MN7tJ08reHfcwg0D" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/blackjack/">See everything in Blackjack Academy</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Soft hands are where players most often stand too early. The play that loses least is often not the one that feels safe, and the gap can be large.</div>
+
+<h2><span class="num">1</span>What makes a hand soft</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Soft hand</dfn>: a hand with an ace counted as 11, such as an ace and a 6 (soft 17). If a card would take it over 21, the ace counts as 1 instead, and the hand becomes hard.</p></div>
+<p>So one card can never bust a soft hand. It can still make the hand worse: an ace and a 6 that draws a 5 becomes hard 12.</p>
+<div class="box example"><span class="tag">Worked example: one card on soft 17</span>
+<div class="mb">Cards left: 312 − 3 = 309
+Ace, 2, 3 or 4, making 18 to 21:
+  24 × 4 − 1 = 95
+A ten-value card, making hard 17: 96
+5 to 9, making hard 12 to 16:
+  24 × 5 − 2 = 118
+Better 30.74%, same 31.07%,
+  worse <span class="hl">38.19%</span></div>
+<p class="pln">With an ace and a 6 against a dealer 8, one card makes the hand better 30.74% of the time, leaves it at 17 31.07% of the time, and makes it worse 38.19% of the time. Hitting can make a soft hand worse; the reason to hit is that a worse hand can keep drawing, and 17 wins too rarely to stand on.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>One card can't bust a soft hand, but it can make it worse.</li>
+<li>Soft 17 plus one card: better 30.74%, worse 38.19%.</li></ol></div>
+
+<h2><span class="num">2</span>Soft 17 and soft 18</h2>
+<p>Seventeen only wins when the dealer busts or finishes lower, and a dealer never finishes below 17. So standing on 17 wins only when the dealer busts.</p>
+<div class="mb">Soft 17 against an 8, on £10:
+  Stand: £10 × 38.26% = £3.83 lost
+  Hit: £10 × 7.22% = £0.72 lost</div>
+<p class="pln">Standing on soft 17 against an 8 loses £3.83 on average; hitting loses £0.72. Hitting saves £3.10 per £10 hand.</p>
+<p>Soft 18 is stronger, but against a 9, a 10 or an ace the dealer often finishes on 19 or 20:</p>
+<div class="mb">Soft 18 against a 9, as losses:
+  Stand 18.26%, hit 9.92%</div>
+<p class="pln">Against a 9, hitting soft 18 loses 9.92% of the stake on average and standing 18.26%: hitting saves £0.83 on £10. Against a 2, standing on soft 18 gains 12.40% of the stake, a little more than doubling (12.05%).</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Soft 17: always hit or double, never stand.</li>
+<li>Soft 18: stand against 2, 7 or 8; double against 3 to 6; hit against 9, 10 or an ace.</li></ol></div>
+
+<h2><span class="num">3</span>Doubling soft hands</h2>
+<p>Against a 5 or 6 the dealer busts about four times in ten (Module 1), so a soft hand that one card can't bust is worth doubling.</p>
+<div class="mb">Soft 17 against a 5, on £10:
+  Hit: £10 × 9.98% = £1.00
+  Double: £10 × 19.95% = £2.00</div>
+<p class="pln">Doubling soft 17 against a 5 gains £2.00 on average per £10, twice what hitting gains; standing would lose 3.73% of the stake. In this game soft 13 to 16 are doubled against 4, 5 or 6 (13 and 14 only against 5 and 6), and soft 17 and 18 against 3 to 6.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Doubling means you take only one card. Isn't that a waste of a soft hand, which could keep drawing safely?</p>
+<details><summary>Show the answer</summary>
+<p><strong>Not against a 5 or 6.</strong> The dealer busts so often that the extra stake is worth more than the chance to draw again: soft 17 doubled against a 5 gains 19.95% of the first stake on average, against 9.98% for hitting.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Double soft hands against weak upcards.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Stand: £3.83 lost on average
+Hit: £0.72 lost on average
+Hitting saves <span class="hl">£3.10</span>
+One card makes it worse: 38.19%</div>
+<p class="pln">Standing on soft 17 against an 8 costs £3.83 per £10 on average, hitting £0.72: hitting saves £3.10. And it isn't true that hitting can only improve the hand: 38.19% of the time one card makes it worse. Hitting wins on average anyway, because 17 wins only when the dealer busts.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Seventeen wins only if the dealer busts. A soft hand can't bust on one card, so take it."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> An ace, a 6 and a 5: what is the total?</p>
+<p><strong>Q2.</strong> Soft 18 against a dealer 10: stand or hit?</p>
+<p><strong>Q3.</strong> Soft 17 against a 5: what does doubling gain on £10?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. Hard 12.</strong> Counting the ace as eleven would take the hand over twenty-one, so it counts as one: one, six and five make twelve, and the hand is hard.<br>
+<em>Think: "Over 21? The ace drops to one."</em></p>
+<p><strong>Q2. Hit.</strong> Against a strong upcard the dealer often finishes on 19 or 20, and one card can't bust soft 18.<br>
+<em>Think: "Eighteen isn't enough against a ten."</em></p>
+<p><strong>Q3. £2.00 on average.</strong> £10 × 19.95% = £2.00, against £1.00 for hitting.<br>
+<em>Think: "Weak dealer, safe hand: double."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> standing on soft 17. <span class="right">Right:</span> it wins only when the dealer busts; hitting or doubling is worth more.</li>
+<li><span class="wrong">Wrong:</span> saying every card improves soft 17. <span class="right">Right:</span> 38.19% of the time one card makes it a worse hard hand.</li>
+<li><span class="wrong">Wrong:</span> standing on soft 18 against a 9, 10 or ace. <span class="right">Right:</span> hitting loses less on average.</li>
+<li><span class="wrong">Wrong:</span> never doubling soft hands. <span class="right">Right:</span> against a 4, 5 or 6 many soft hands are worth doubling.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Soft: an ace counted as eleven
+Over twenty-one? The ace counts one
+Soft seventeen: hit, or double
+  against a three to a six
+Soft eighteen: hit against a nine,
+  a ten or an ace</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>One card can't bust a soft hand, but it can make it worse.</li>
+<li>Soft 17 is never stood on; soft 18 is hit against strong upcards.</li>
+<li>Soft hands are doubled against weak upcards.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 5 correct</p>
+<div class="box pq" data-format="count" data-answer="95">
+<p class="pq-q"><strong>1.</strong> Soft 17 against an 8: how many of the cards left make it 18 to 21?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>95</strong></p>
+<p>24 × 4 − 1 = 95: the aces, 2s, 3s and 4s, one ace being out.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.3818770226537217">
+<p class="pq-q"><strong>2.</strong> What is the chance one card makes soft 17 worse?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>38.19%</strong></p>
+<p>118 ÷ 309 = 38.19%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="3.104">
+<p class="pq-q"><strong>3.</strong> How much does hitting soft 17 against an 8 save over standing, on £10?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£3.10</strong></p>
+<p>£10 × (38.26% − 7.22%) = £3.10.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Stand&quot;,&quot;Hit&quot;]" data-answer="Hit">
+<p class="pq-q"><strong>4.</strong> Soft 18 against a 9: what is the better play?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Hit</strong></p>
+<p>Hitting loses 9.92% of the stake on average, standing 18.26%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="1.995">
+<p class="pq-q"><strong>5.</strong> Soft 17 against a 5: what does doubling gain on average, on £10?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£2.00</strong></p>
+<p>£10 × 19.95% = £2.00.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="bjsoft">
+<h2>Tool: Soft hand calculator</h2>
+<p>Choose an ace and another card to make a soft hand, and the dealer's upcard. It works out the average result of every play and shows the best one.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 3, pairs: when splitting a pair into two hands is worth more than playing it as one.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/blackjack-engine.js"></script>
+<script src="/assets/blackjack-tools.js"></script>
+</body>
+</html>
