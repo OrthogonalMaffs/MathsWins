@@ -179,3 +179,127 @@ SUCCESS CONDITION:
 
 STOP IF: Q4 isn't merged; any page uses `stats` after all (the build changes a page); any existing test fails.
 ```
+
+---
+
+## Q6. Trading Maths, Modules 1–3
+
+Branch: `pc/trading-a` (PC's). If `main` is still at its parent, open the pull request straight from it, and GitHub deletes it on merge; if `main` has moved, cherry-pick its commit onto `q/trading-a` from `main` instead.
+
+```
+TASK: Land PC's commit 0ea926f (Trading Maths Modules 1–3 as lesson pages on a new trading engine, "Capital at risk." on Trading and Options) on main through a pull request.
+
+ROOT CAUSE: Trading Modules 1–3 teach from in-page text with errors (a EUR/USD pip given as £10 a lot rather than $10; 50:1 leverage, above the FCA's 30:1 retail cap; "70% win rate with 1:3 R:R — a guaranteed loser" and notation that contradicts itself; ruin figures with no working; "never risk more than 1–2%" as advice), and Trading and Options carry no capital-at-risk line (Jon's decision, 13 Dec 2026).
+
+CLASS CHECK: Yes. The arithmetic goes in a shared, tested engine (assets/trading-engine.js and scripts/test-trading-engine.js), which Options and Crypto Trading will build on, with the tools on the shared runner (assets/trading-tools.js). The capital-at-risk line is a partial (scripts/partials/risk-notice.html) listed in build-partials.js's PAGE_PARTIALS, so it reaches the course pages and every lesson page of both courses. Two shared-layer gaps found on the way are closed in the same commit: a `dec4` lesson format (added to FORMATS, SHOW, practice-check and the standard), and a test that no tool name is listed twice in build-lessons.js's TOOLS (a second "sizing" had silently replaced Poker's tool).
+
+EXACT CHANGE:
+1. Confirm origin/pc/trading-a is at 0ea926f06174f2cf96bb852f77dfb3de4eb3db5a, one commit on 1d5f475 (#69), with tree 9bcde6fa71b439d28fdd5b31221e01e1a5236629. If origin/main is 1d5f475, use the branch as it is; otherwise `git checkout -b q/trading-a origin/main`, `git cherry-pick 0ea926f`, and check the tree is the one main's tree plus the commit gives (it must build and pass all tests; STOP IF it conflicts).
+2. The commit changes 27 files: new assets/trading-engine.js, assets/trading-tools.js, scripts/test-trading-engine.js, scripts/test-trading-tools.js, scripts/partials/risk-notice.html, scripts/data/lessons/trading/01.js–03.js and academy/trading/module-1/ to module-3/; scripts/build-lessons.js (TOOLS tradecost, rr, possize; FORMATS dec4), scripts/test-lessons.js (dec4, RELIES_ON, the duplicate-name check), assets/practice-check.js (dec4), scripts/build-partials.js and scripts/test-partials.js (risk-notice), scripts/audit-seo.js (its string), scripts/test-headings.js (COBS, Plan A, Plan B); academy/trading/index.html (cards 1–3 and the start button are links, old modules 1–3 removed, new header lines, risk-notice markers) and academy/options/index.html (risk-notice markers); assets/pricing.js (Trading's description); generated index.html, academy/index.html, sitemap.xml; PROJECT.md (compliance, roadmap, a 13 Dec decision, Open Item 5 closed), .claude/rules/directory-structure.md, .claude/rules/lesson-standard.md.
+3. Run `node scripts/build.js --check`, then `for f in cloudflare-worker/test-*.mjs scripts/test-*.js; do node "$f" || echo FAILED; done`.
+4. Mutations, one at a time, each restored after: (a) assets/trading-engine.js `if (w * up + l * down <= floor) fell` → `if (w * up + l * down < floor - 0.01) fell` must fail scripts/test-trading-engine.js; (b) assets/trading-tools.js `if (lev > R.FCA_MOST_LEVERAGE) return` → `if (lev > 1000) return` must fail scripts/test-trading-tools.js; (c) scripts/build-lessons.js `  possize: { title: 'Position sizing calculator'` → `  sizing: { title: 'Position sizing calculator'` must fail scripts/test-lessons.js.
+5. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: the old in-page Trading Modules 4–6 (replaced in a later batch); the Options page beyond its notice markers; other pc/ branches.
+
+SUCCESS CONDITION:
+- The commit and tree hashes match (or the cherry-pick applies cleanly).
+- The build check is clean and every test passes; test-lessons reports 78 pages; test-trading-tools lists tradecost, rr and possize.
+- `grep -c 'class="mc[^"]*" data-module="[0-9]" href="/academy/trading/' academy/trading/index.html` = 3.
+- `grep -c "Capital at risk." academy/trading/index.html academy/options/index.html academy/trading/module-1/index.html` gives 1 for each.
+- All three mutations fail and are restored.
+
+STOP IF: the branch isn't at 0ea926f; a cherry-pick conflicts; any test fails other than under a mutation; a mutation passes; the build check changes files.
+```
+
+---
+
+Q7 to Q9 are built by CC from the contract. Each starts from `main` as the contract before it left it.
+
+## Q7. Course pages' meta and Open Graph descriptions generated from pricing.js
+
+Branch: `q/course-meta`.
+
+```
+TASK: Generate each course page's <meta name="description"> and og:description from a new `meta` field in assets/pricing.js.
+
+ROOT CAUSE: The 11 course pages' meta and Open Graph descriptions are hand-written and have drifted: Trading's og:description says "80% of traders lose… taught by a mathematician" while its meta says something else; Lottery's two differ; Crypto Trading's promises "rug pull detection" and "129 scenarios". After Q3 and Q4, they are the last hand-written course data on the course pages.
+
+CLASS CHECK: Yes: the same hand-written pair on 11 pages, holding text whose one source should be pricing.js, as the cards, tiles and JSON-LD now are. One generator writes all of them.
+
+EXACT CHANGE:
+1. assets/pricing.js: give every course a `meta` (at most 155 characters, no "!"). Use these:
+   - poker: "21 modules on poker maths: pot odds, equity and ranges, push/fold and ICM, bluffing frequencies, bankroll and the Kelly criterion. Module 1 free."
+   - sports-betting: "16 modules: odds and the bookmaker's margin, value, Poisson goal models, Asian handicaps, staking, exchanges, free bets and in-play. Module 1 free."
+   - trading: "6 modules on the arithmetic of trading: costs and leverage, reward and risk, position sizing, knowing an edge, survivorship and drawdowns."
+   - options: "10 modules on options maths: payoffs, the binomial model, Black-Scholes, the Greeks, implied volatility and multi-leg strategies. Module 1 free."
+   - crypto-trading: "10 modules on crypto trading maths: volatility, leverage and liquidation, impermanent loss, funding rates, yield and risk. Module 1 free."
+   - roulette, craps, baccarat, blackjack, slots, lottery: the page's current <meta name="description"> text, unchanged (decode any HTML entity).
+2. Extend the generator approach of scripts/build-course-jsonld.js (a new scripts/build-course-meta.js, or a second block in that file if it stays small; reuse loadPrices and esc). It rewrites the content attribute of the existing `<meta name="description">` and `<meta property="og:description">` on academy/<slug>/index.html (and `twitter:description` if a page has one) to the course's `meta`, escaped for an attribute. It throws if a page lacks either tag or has two. Add it to scripts/build.js, including --check.
+3. Run `node scripts/build.js`.
+4. New checks (in scripts/test-course-jsonld.js or a new test-course-meta.js): every course has a `meta` of at most 155 characters with no "!"; each course page's two (or three) descriptions equal it; changing a `meta` in a copy of pricing.js changes the page.
+5. Docs: .claude/rules/academy-courses.md "Generated blocks" (add the descriptions), .claude/rules/directory-structure.md.
+
+DO NOT TOUCH: page titles; lesson pages (their descriptions come from their content files); the JSON-LD descriptions (from `desc`, Q4); the `desc` and `tile` fields.
+
+SUCCESS CONDITION:
+- The build check is clean and every test passes; `node scripts/audit-seo.js` reports no description over 160 characters.
+- `grep -c "80% of traders lose\|129 scenarios\|rug pull" academy/*/index.html` gives 0 for every page.
+- Mutation: edit one course page's meta description by hand; the build check or the new test fails. Restore.
+
+STOP IF: main doesn't contain Q6's merge; a course page has no og:description or more than one; any existing test fails.
+```
+
+---
+
+## Q8. The SEO audit's notice strings cover every notice partial
+
+Branch: `q/notice-strings`.
+
+```
+TASK: Make scripts/audit-seo.js fail clearly, not crash, when a notice partial has no expected string, and take the strings from the partials themselves where possible.
+
+ROOT CAUSE: NOTICE_STRINGS in scripts/audit-seo.js is a hand-kept list keyed by notice name. When PC added the risk-notice partial in Q6, the audit crashed with "Cannot read properties of undefined (reading 'forEach')" inside test-seo.js until a string was added by hand. Any new notice will do the same.
+
+CLASS CHECK: Yes: a hand-kept list that must follow another list (PAGE_PARTIALS in scripts/build-partials.js) by hand, in shared test infrastructure. The fix is to derive the check from PAGE_PARTIALS and fail with a clear message.
+
+EXACT CHANGE:
+1. scripts/audit-seo.js: for every notice name in build-partials.js's PAGE_PARTIALS, the audit must know what string to look for. Keep NOTICE_STRINGS for the strings (the gambling notice needs two), but read the list of notices from PAGE_PARTIALS, and for a notice with no NOTICE_STRINGS entry use the text of its <strong> element in scripts/partials/<name>.html. If a partial has neither, report it as a problem in the notices section instead of throwing.
+2. scripts/test-seo.js: add a self-check that a notice listed in PAGE_PARTIALS with no NOTICE_STRINGS entry still gets checked (feed the audit's notice function a stand-in).
+
+DO NOT TOUCH: the partials' wording; which pages carry which notice; the rest of the audit.
+
+SUCCESS CONDITION:
+- The build check is clean and every test passes.
+- Mutation: delete the 'risk-notice' line from NOTICE_STRINGS; test-seo still passes (the string comes from the partial). Restore.
+- Mutation: delete the <strong> text from scripts/partials/risk-notice.html as well (in a scratch copy of the audit's input, not the real partial, or restore immediately); the audit reports the notice as a problem rather than crashing. Restore.
+
+STOP IF: main doesn't contain Q7's merge; any existing test fails.
+```
+
+---
+
+## Q9. A test that refuses marketing phrases in the course copy
+
+Branch: `q/copy-guard`.
+
+```
+TASK: Add a test that fails if a course's description, tile or meta text in assets/pricing.js uses a marketing phrase the standing rules forbid.
+
+ROOT CAUSE: The standing rules say "No marketing language", but nothing checks it. Marketing copy has had to be found and removed by hand in every rebuild ("The ugly truth", "the variance that kills accounts", "80% of traders lose", "Watch £500 evaporate", "129 scenarios"), and the copy now feeds the cards, tiles, JSON-LD and meta of every course.
+
+CLASS CHECK: Yes: missing safety in shared data that every generated block reads. The check belongs at the source, pricing.js, once.
+
+EXACT CHANGE:
+1. New scripts/test-course-copy.js. For every course in assets/pricing.js, read `name`, `desc`, `tile` and `meta`, and fail (naming the course, the field and the phrase) on any of: "!", "secret", "guarantee", "they don't want", "truth", "kills", "exposing", "evaporate", "demolish", "brutal", "taught by", "scenarios", "of traders lose", "Here's what". Matching is case-insensitive. Keep the list at the top of the file with one line saying why it exists.
+2. Self-checks in the same file: a stand-in course with "The ugly truth!" fails twice; the current pricing.js passes.
+3. .claude/rules/directory-structure.md: the new test.
+
+DO NOT TOUCH: pricing.js wording (if the current copy fails, STOP: PC rewords it); pages; other tests.
+
+SUCCESS CONDITION:
+- The build check is clean and every test passes, including the new one.
+- Mutation: add "!" to one course's tile; the new test fails. Restore.
+
+STOP IF: main doesn't contain Q8's merge; the current pricing.js fails the new test (report which phrase, and stop; PC will reword it).
+```
