@@ -140,6 +140,100 @@ check(near(K.impermanentLoss(2), -0.0572, 5e-5) && near(K.impermanentLoss(3), -0
   check(Math.abs(hits / runs - want) < 4 * se, 'false signals against a simulation: ' + hits / runs + ' against ' + want);
 })();
 
+// 6b. Modules 7-10: trades ahead, cascades, correlation, yield, fat tails.
+(function () {
+  function near(a, b, tol, what) { check(Math.abs(a - b) <= tol, what + ': ' + a + ' against ' + b); }
+  // A trade placed ahead: the second buyer's cost is what both together cost
+  // less what the first paid, by the pool's own sum.
+  [[1000, 3e6, 5, 10], [200, 1e5, 1, 50], [1e6, 5e9, 1e4, 3e5]].forEach(function (c) {
+    var a = K.aheadCost(c[0], c[1], c[2], c[3]);
+    near(a.after, K.poolBuyCost(c[0], c[1], c[2] + c[3]) - K.poolBuyCost(c[0], c[1], c[2]), 1e-6 * a.after, 'second buyer\'s cost ' + c);
+    near(a.alone, c[1] * c[0] / (c[0] - c[3]) - c[1], 1e-6 * a.alone, 'cost alone ' + c);
+    check(a.extra > 0, 'a trade placed ahead always raises the cost: ' + c);
+  });
+  near(K.aheadCost(1000, 3e6, 5, 10).extra, 306.8720003645867, 1e-6, 'the example trade placed ahead');
+  // The cascade against a separate fixed-point search: the smallest fall f
+  // with f = start + impact × (all bands at or above... reached by f).
+  function fixedPoint(start, impact, bands) {
+    var f = start;
+    for (var i = 0; i < 100; i++) { var sold = bands.filter(function (b) { return b.at <= f + 1e-12; }).reduce(function (t, b) { return t + b.size; }, 0); var g = start + impact * sold; if (Math.abs(g - f) < 1e-15) break; f = g; }
+    return f;
+  }
+  var bandsEx = [{ at: 0.02, size: 20 }, { at: 0.04, size: 30 }, { at: 0.07, size: 40 }, { at: 0.12, size: 50 }];
+  for (var trial = 0; trial < 300; trial++) {
+    var bands = [], at = 0;
+    for (var b = 0; b < 1 + (trial % 6); b++) { at += 0.005 + ((trial * 7 + b * 13) % 17) / 400; bands.push({ at: at, size: 1 + ((trial + b * 5) % 40) }); }
+    var st = ((trial * 3) % 50) / 1000, im = ((trial % 9) + 1) / 2000, c = K.cascade(st, im, bands);
+    near(c.fall, fixedPoint(st, im, bands), 1e-12, 'cascade against a fixed-point search, trial ' + trial);
+    near(c.fall, st + im * c.sold, 1e-12, 'cascade fall = start + impact × sold, trial ' + trial);
+  }
+  var ce = K.cascade(0.02, 0.001, bandsEx);
+  check(ce.rounds.length === 3 && Math.abs(ce.fall - 0.11) < 1e-12 && ce.sold === 90, 'the example cascade: three rounds, 11%, 90');
+  check(K.cascade(0.019, 0.001, bandsEx).sold === 0, 'just short of the first band, nothing is sold');
+  // Portfolio spread: the two-asset limits, and the equal-correlation form
+  // against the full sum.
+  near(K.twoSd(0.3, 0.7, 0.9, 1), 0.3 * 0.7 + 0.7 * 0.9, 1e-12, 'correlation 1: the weighted average');
+  near(K.twoSd(0.5, 0.7, 0.9, -1), Math.abs(0.35 - 0.45), 1e-12, 'correlation −1: the difference');
+  near(K.twoSd(0.5, 0.7, 0.9, 0), Math.sqrt(0.25 * 0.49 + 0.25 * 0.81), 1e-12, 'correlation 0');
+  [[0.8, 0.8, 30], [0.5, 0.2, 7], [1.2, 0, 4], [0.3, 1, 10]].forEach(function (c) {
+    var n = c[2], w = [], s = [], rho = [];
+    for (var i = 0; i < n; i++) { w.push(1 / n); s.push(c[0]); rho.push([]); for (var j = 0; j < n; j++) rho[i].push(i === j ? 1 : c[1]); }
+    near(K.equalSd(c[0], c[1], n), K.portfolioSd(w, s, rho), 1e-12, 'equal-correlation spread ' + c);
+    near(K.equalSd(c[0], c[1], n), c[0] / Math.sqrt(K.effectiveBets(n, c[1])), 1e-12, 'effective bets ' + c);
+  });
+  // Correlated draws: the spread of a simulated 50/50 portfolio.
+  var seed = 7; function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed + 0.5) / 2147483648; }
+  function gauss() { return Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd()); }
+  var draws = [];
+  for (var d = 0; d < 200000; d++) { var z1 = gauss(), z2 = 0.85 * z1 + Math.sqrt(1 - 0.85 * 0.85) * gauss(); draws.push(0.5 * 0.7 * z1 + 0.5 * 0.9 * z2); }
+  near(K.sd(draws), K.twoSd(0.5, 0.7, 0.9, 0.85), 0.005, 'the 50/50 spread against a simulation');
+  var rb = K.rebalance(10000, 0.5, [0.3, -0.3]);
+  check(Math.abs(rb.held - 9550) < 1e-9 && Math.abs(rb.rebalanced - 9775) < 1e-9, 'rebalancing up then down, by hand: 9,550 and 9,775');
+  var rt = K.rebalance(10000, 0.5, [0.3, 0.3]);
+  check(Math.abs(rt.held - 13450) < 1e-9 && Math.abs(rt.rebalanced - 13225) < 1e-9, 'rebalancing up then up, by hand: 13,450 and 13,225');
+  // APY against payment by payment, and its limit.
+  [[1, 1], [1, 4], [1, 12], [1, 365], [0.1, 52], [5, 365]].forEach(function (c) {
+    var v = 1; for (var i = 0; i < c[1]; i++) v *= 1 + c[0] / c[1];
+    near(K.apy(c[0], c[1]), v - 1, 1e-9 * v, 'APY payment by payment ' + c);
+  });
+  near(K.apy(1, 1e7), K.apyLimit(1), 1e-6, 'APY approaches e^APR − 1');
+  [0.8, 2, 10].forEach(function (y) { near(K.tokenReturn(y, -K.breakEvenFall(y)), 0, 1e-12, 'the break-even fall leaves nothing at ' + y); });
+  // Compounding against costs: period by period, and the best number by brute force.
+  [[10000, 0.1, 3, 5], [10000, 0.1, 12, 5], [500, 0.5, 52, 0.5]].forEach(function (c) {
+    var v = c[0]; for (var i = 0; i < c[2]; i++) v += v * c[1] / c[2];
+    near(K.compoundGain(c[0], c[1], c[2], c[3]), v - c[0] * (1 + c[1]) - c[2] * c[3], 1e-6, 'compounding gain period by period ' + c);
+  });
+  var bc = K.bestCompounding(10000, 0.1, 5, 365), brute = 1;
+  for (var n = 1; n <= 365; n++) if (K.compoundGain(10000, 0.1, n, 5) > K.compoundGain(10000, 0.1, brute, 5)) brute = n;
+  check(bc.n === brute && bc.n === 3, 'best compounding: ' + bc.n + ' a year (brute force ' + brute + ')');
+  // The normal curve's quantiles against published values; expected
+  // shortfall against numerical integration.
+  near(K.normQuantile(0.95), 1.6448536, 2e-6, 'z at 95%'); near(K.normQuantile(0.99), 2.3263479, 2e-6, 'z at 99%'); near(K.normQuantile(0.999), 3.0902323, 2e-6, 'z at 99.9%');
+  function integrate(f, a, b, steps) { var h = (b - a) / steps, t = (f(a) + f(b)) / 2; for (var i = 1; i < steps; i++) t += f(a + i * h); return t * h; }
+  [0.95, 0.99].forEach(function (c) {
+    var z = K.normQuantile(c);
+    near(K.esNormal(1, c), integrate(function (x) { return x * K.normPdf(x); }, z, 40, 400000) / (1 - c), 1e-5, 'normal expected shortfall at ' + c);
+  });
+  // Student's t with 3 degrees of freedom: its density integrates to its
+  // distribution; published quantiles; its variance is 3; expected shortfall
+  // by integration.
+  [-5, -1, 0, 0.7, 2.35].forEach(function (t) { near(K.t3Cdf(t) - K.t3Cdf(-30), integrate(K.t3Pdf, -30, t, 400000), 1e-7, 't(3) distribution at ' + t); });
+  near(K.t3Quantile(0.95), 2.353363, 2e-6, 't(3) at 95%'); near(K.t3Quantile(0.99), 4.540703, 2e-6, 't(3) at 99%'); near(K.t3Quantile(0.999), 10.21453, 2e-5, 't(3) at 99.9%');
+  near(2 * integrate(function (t) { return t * t * K.t3Pdf(t); }, 0, 1e5, 4000000) + 2 * 6 * Math.sqrt(3) / Math.PI / 1e5, 3, 2e-3, 't(3) variance');
+  [0.95, 0.99].forEach(function (c) {
+    var q = K.t3Quantile(c);
+    near(K.esT3(Math.sqrt(3), c), integrate(function (t) { return t * K.t3Pdf(t); }, q, 1e5, 4000000) / (1 - c) + 6 * Math.sqrt(3) / Math.PI / 2 / 1e5 / (1 - c), 2e-3, 't(3) expected shortfall at ' + c);
+  });
+  near(K.varT3(0.035, 0.99), 0.035 / Math.sqrt(3) * K.t3Quantile(0.99), 1e-15, 't(3) value at risk scales');
+  near(K.fallT3(0.035, 0.15), 1 - K.t3Cdf(0.15 / (0.035 / Math.sqrt(3))), 1e-12, 't(3) is symmetric');
+  // Kelly: the growth rate is highest at the Kelly fraction, and half of it
+  // gives three quarters of the extra growth.
+  var kf = K.kellyFraction(0.5, 0.05, 0.7), top = -1, at = 0;
+  for (var f = 0; f <= 2.5; f += 0.0001) { var g = K.growthRate(f, 0.5, 0.05, 0.7); if (g > top) { top = g; at = f; } }
+  near(at, kf, 2e-4, 'growth highest at the Kelly fraction');
+  near(K.growthRate(kf / 2, 0.5, 0.05, 0.7) - 0.05, 0.75 * (K.growthRate(kf, 0.5, 0.05, 0.7) - 0.05), 1e-12, 'half Kelly: three quarters of the extra growth');
+})();
+
 // 7. The lessons' own figures, as the builder works them out, against the engine.
 var path = require('path'), fs = require('fs');
 var B = require('./build-lessons.js');
@@ -214,6 +308,64 @@ if (v6) {
   check(v6.limit === 21e6 && K.bitcoinTotal() < v6.limit && v6.limit - K.bitcoinTotal() < 1, 'Module 6: Bitcoin\'s issuance approaches ' + v6.limit + ' from below');
   var fs6 = K.falseSignals(v6.tests, v6.alpha);
   same(v6.expectedFalse, fs6.expected, 'Module 6 false signals on average'); same(v6.anyFalse, fs6.atLeastOne, 'Module 6 at least one false signal');
+}
+
+var v7 = lessonValues('07');
+if (v7) {
+  same(v7.pay, K.poolBuyCost(v7.coins, v7.cash, v7.buy), 'Module 7 cost of the swap alone');
+  same(v7.avg / (v7.cash / v7.coins) - 1, v7.above, 'Module 7 average above the pool price');
+  var a7 = K.aheadCost(v7.coins, v7.cash, v7.ahead, v7.buy);
+  same(v7.pay2, a7.after, 'Module 7 cost with a trade ahead'); same(v7.extra, a7.extra, 'Module 7 extra'); same(v7.extraPct, a7.share, 'Module 7 extra as a share');
+  check(a7.share > v7.limit, 'Module 7: the trade ahead adds more than the price limit, so the swap fails');
+  var bands7 = [[v7.b1, v7.s1], [v7.b2, v7.s2], [v7.b3, v7.s3], [v7.b4, v7.s4]].map(function (b) { return { at: b[0], size: b[1] }; });
+  var c7 = K.cascade(v7.start, v7.impact, bands7);
+  check(c7.rounds.length === 3, 'Module 7: the cascade runs three rounds');
+  same(v7.f1, c7.rounds[0].fall, 'Module 7 round 1'); same(v7.f2, c7.rounds[1].fall, 'Module 7 round 2'); same(v7.f3, c7.fall, 'Module 7 where the cascade ends');
+  check(v7.t3 === c7.sold, 'Module 7 sold in all: ' + v7.t3 + ', engine ' + c7.sold);
+  check(K.cascade(v7.shy, v7.impact, bands7).sold === 0, 'Module 7: the smaller opening fall liquidates nothing');
+  check(K.cascade(v7.start, v7.impact, bands7.map(function (b) { return { at: b.at * 2, size: b.size }; })).sold === 0, 'Module 7: with every band twice as far, nothing is liquidated');
+}
+var v8 = lessonValues('08');
+if (v8) {
+  same(v8.sd1, K.twoSd(v8.w, v8.sA, v8.sB, v8.rho), 'Module 8 two coins');
+  same(v8.sd2, K.twoSd(v8.w, v8.sA, v8.sC, v8.rhoC), 'Module 8 a coin and an index');
+  same(v8.sdN, K.equalSd(v8.sN, v8.rhoN, v8.n), 'Module 8 many coins');
+  same(v8.floorN, K.equalSd(v8.sN, v8.rhoN, 1e12), 'Module 8 the least');
+  same(v8.eff, K.effectiveBets(v8.n, v8.rhoN), 'Module 8 effective bets');
+  var r8 = K.rebalance(v8.start, v8.w, [v8.up, -v8.down]), u8 = K.rebalance(v8.start, v8.w, [v8.up, v8.up]);
+  same(v8.heldDown, r8.held, 'Module 8 held, up then down'); same(v8.rebDown, r8.rebalanced, 'Module 8 rebalanced, up then down');
+  same(v8.heldUp, u8.held, 'Module 8 held, up then up'); same(v8.rebUp, u8.rebalanced, 'Module 8 rebalanced, up then up');
+}
+var v9 = lessonValues('09');
+if (v9) {
+  [['q1', 'n1'], ['q4', 'n4'], ['q12', 'n12'], ['q365', 'n365']].forEach(function (x) { same(v9[x[0]], K.apy(v9.apr, v9[x[1]]), 'Module 9 ' + x[0]); });
+  same(v9.qLim, K.apyLimit(v9.apr), 'Module 9 the limit');
+  same(-v9.tokLoss, K.tokenReturn(v9.tokY, -v9.fall), 'Module 9 the token yield in pounds');
+  [['bef', 'tokY'], ['bef2', 'y2'], ['bef5', 'y5'], ['bef10', 'y10']].forEach(function (x) { same(v9[x[0]], K.breakEvenFall(v9[x[1]]), 'Module 9 ' + x[0]); });
+  var b9 = K.bestCompounding(v9.dep, v9.rate, v9.cost, v9.n365);
+  check(b9.n === v9.best, 'Module 9 types the best number of compoundings as ' + v9.best + '; the engine gives ' + b9.n);
+  same(v9.net3, K.compoundGain(v9.dep, v9.rate, v9.best, v9.cost), 'Module 9 the best, after costs');
+  same(-v9.loss365, K.compoundGain(v9.dep, v9.rate, v9.n365, v9.cost), 'Module 9 daily, after costs');
+  same(-v9.loss12, K.compoundGain(v9.dep, v9.rate, v9.n12, v9.cost), 'Module 9 monthly, after costs');
+}
+var v10 = lessonValues('10');
+if (v10) {
+  // Typed to six places: each within half a unit in the sixth place of the engine's.
+  [['z95', K.normQuantile(0.95)], ['z99', K.normQuantile(0.99)], ['z999', K.normQuantile(0.999)], ['q95', K.t3Quantile(0.95)], ['q99', K.t3Quantile(0.99)], ['q999', K.t3Quantile(0.999)]].forEach(function (x) {
+    check(Math.abs(v10[x[0]] - x[1]) <= 0.0000005, 'Module 10 types ' + x[0] + ' as ' + v10[x[0]] + '; the engine gives ' + x[1]);
+  });
+  check(Math.abs(v10.tFall - K.fallT3(v10.sd, v10.fall)) <= 5e-8, 'Module 10 types tFall as ' + v10.tFall + '; the engine gives ' + K.fallT3(v10.sd, v10.fall));
+  check(v10.tail95 === 0.05 && v10.tail99 === 0.01, 'Module 10 tail shares');
+  // Worked from the typed points, the figures match the engine's to the places shown.
+  [['v95', K.varNormal(v10.sd, 0.95)], ['v99', K.varNormal(v10.sd, 0.99)], ['es95', K.esNormal(v10.sd, 0.95)], ['es99', K.esNormal(v10.sd, 0.99)],
+   ['t95', K.varT3(v10.sd, 0.95)], ['t99', K.varT3(v10.sd, 0.99)], ['t999', K.varT3(v10.sd, 0.999)], ['tes99', K.esT3(v10.sd, 0.99)]].forEach(function (x) {
+    check((v10[x[0]] * 100).toFixed(2) === (x[1] * 100).toFixed(2), 'Module 10 ' + x[0] + ': lesson ' + v10[x[0]] + ', engine ' + x[1]);
+  });
+  same(v10.nYear, v10.days * K.fallNormal(v10.sd, v10.fall), 'Module 10 large falls a year, normal');
+  same(v10.kelly, K.kellyFraction(v10.mu, v10.r, v10.vol), 'Module 10 Kelly'); same(v10.kellyLow, K.kellyFraction(v10.muLow, v10.r, v10.vol), 'Module 10 Kelly at the lower μ');
+  same(v10.grow, K.growthRate(v10.kelly, v10.mu, v10.r, v10.vol), 'Module 10 growth at Kelly');
+  same(v10.growHalf, K.growthRate(v10.kelly / 2, v10.mu, v10.r, v10.vol), 'Module 10 growth at half Kelly');
+  same(-v10.shrink, K.growthRate(v10.kelly, v10.muLow, v10.r, v10.vol), 'Module 10 growth when μ is overestimated');
 }
 
 if (failures.length) {
