@@ -178,7 +178,7 @@ assert.ok(breaks(sample.replace('</body>', closed)), 'GambleAware is caught');
 var terms = fs.readFileSync(path.join(ROOT, 'terms/index.html'), 'utf8');
 assert.deepStrictEqual(gen.lint(terms.replace('</body>', number), partials, 'terms/index.html'), [], 'Terms may carry the helpline number');
 assert.ok(gen.lint(terms.replace('</body>', closed), partials, 'terms/index.html').length > 0, 'Terms may not name GambleAware');
-assert.ok(gen.loadedScripts('<script src="modules/crypto-m4-amm-il.js"></script><script src="/assets/pricing.js"></script><script src="https://example.com/x.js"></script>', 'academy/crypto-trading/index.html').join() === 'academy/crypto-trading/modules/crypto-m4-amm-il.js,assets/pricing.js', 'the scripts a page loads are found');
+assert.ok(gen.loadedScripts('<script src="modules/crypto-m7-predatory.js"></script><script src="/assets/pricing.js"></script><script src="https://example.com/x.js"></script>', 'academy/crypto-trading/index.html').join() === 'academy/crypto-trading/modules/crypto-m7-predatory.js,assets/pricing.js', 'the scripts a page loads are found');
 var readFile = fs.readFileSync;
 fs.readFileSync = function (p) { return /pricing\.js$/.test(String(p)) ? 'x = "0808 8020 133"' : readFile.apply(fs, arguments); };
 try {

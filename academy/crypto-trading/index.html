@@ -199,13 +199,13 @@ a:hover{text-decoration:underline}
 <a class="mc" data-module="1" href="/academy/crypto-trading/module-1/"><span class="mc-n" aria-hidden="true">1</span><span class="mc-free">Free: start here</span><span class="mn">Tokens and costs</span><span class="md">What a fixed network fee costs a small trade, the band a stablecoin's price stays in, and when a crypto-backed loan is liquidated.</span><span class="mq">Module 1</span></a>
 <a class="mc locked" data-module="2" href="/academy/crypto-trading/module-2/"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Volatility</span><span class="md">Simple and log returns, scaling a daily swing to a year, what a normal curve says about extreme days, and volatility drag.</span><span class="mq">Module 2<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
 <a class="mc locked" data-module="3" href="/academy/crypto-trading/module-3/"><span class="mc-n" aria-hidden="true">3</span><span class="mn">Liquidation</span><span class="md">The UK ban on crypto-derivatives for retail consumers, liquidation prices, how fast the chance of touching one builds, and funding costs.</span><span class="mq">Module 3<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
-<div class="mc locked" data-module="4" onclick="loadMod('c4')"><span class="mc-n" aria-hidden="true">4</span><span class="mn">AMM &amp; impermanent loss</span><span class="md">Constant product formula, IL derivation, concentrated liquidity, fee break-even</span><span class="mq">12 Scenarios + Tool</span></div>
+<a class="mc locked" data-module="4" href="/academy/crypto-trading/module-4/"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Liquidity pools</span><span class="md">How a constant-product pool sets its price, the cost of a trade in it, impermanent loss, and the days of fees that cover it.</span><span class="mq">Module 4<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
 </div>
 
 <h2 class="fs-band">Advanced<span data-price="crypto-trading.advanced"></span><span data-tier-range="crypto-trading.advanced"></span></h2>
 <div class="fs-lessons t-lime">
-<div class="mc locked" data-module="5" onclick="loadMod('c5')"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Funding rates &amp; perpetual swaps</span><span class="md">Funding mechanics, annualised cost, carry trade arbitrage, sentiment signals</span><span class="mq">12 Scenarios + Tool</span></div>
-<div class="mc locked" data-module="6" onclick="loadMod('c6')"><span class="mc-n" aria-hidden="true">6</span><span class="mn">Token supply &amp; on-chain analytics</span><span class="md">FDV, unlock schedules, inflation, Metcalfe&rsquo;s Law, MVRV, overfitting</span><span class="mq">12 Scenarios + Tool</span></div>
+<a class="mc locked" data-module="5" href="/academy/crypto-trading/module-5/"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Funding rates</span><span class="md">Funding on a perpetual future over a day, a month and a year, against the margin at leverage, and the cash-and-carry.</span><span class="mq">Module 5<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
+<a class="mc locked" data-module="6" href="/academy/crypto-trading/module-6/"><span class="mc-n" aria-hidden="true">6</span><span class="mn">Token supply</span><span class="md">Market value and fully diluted value, unlocks, Bitcoin&rsquo;s issuance and its limit, and signals found by chance.</span><span class="mq">Module 6<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
 <div class="mc locked" data-module="7" onclick="loadMod('c7')"><span class="mc-n" aria-hidden="true">7</span><span class="mn">Predatory market mechanics</span><span class="md">Stop hunting, liquidation cascades, rug pulls, oracle attacks, sandwich MEV</span><span class="mq">12 Scenarios + Tool</span></div>
 </div>
 
@@ -276,9 +276,6 @@ Module 1 is free. <strong>Basic</strong>: <span data-tier-range="crypto-trading.
 
 </div>
 
-<script src="modules/crypto-m4-amm-il.js"></script>
-<script src="modules/crypto-m5-funding.js"></script>
-<script src="modules/crypto-m6-supply-onchain.js"></script>
 <script src="modules/crypto-m7-predatory.js"></script>
 <script src="modules/crypto-m8-correlation.js"></script>
 <script src="modules/crypto-m9-yield.js"></script>
@@ -296,9 +293,6 @@ function back(){show('landing')}
 //  MODULE NAMES
 // ════════════════════════════════════════
 var MOD_NAMES = {
-  c4: 'AMM & impermanent loss',
-  c5: 'Funding rates & perpetual swaps',
-  c6: 'Token supply & on-chain analytics',
   c7: 'Predatory market mechanics',
   c8: 'Correlation & portfolio mathematics',
   c9: 'Stablecoin & yield mathematics',
@@ -306,8 +300,7 @@ var MOD_NAMES = {
 };
 
 var MOD_NEXT = {
-  c4:'c5', c5:'c6',
-  c6:'c7', c7:'c8', c8:'c9', c9:'c10', c10:null
+  c7:'c8', c8:'c9', c9:'c10', c10:null
 };
 
 // ════════════════════════════════════════
@@ -316,180 +309,6 @@ var MOD_NEXT = {
 var TUTORIALS = {};
 var SCENARIOS = {};
 var TOOLS = {};
-
-// ════════════════════════════════════════
-//  MODULE 4 DATA
-// ════════════════════════════════════════
-TUTORIALS.c4 = CRYPTO_MODULE_4.tutorial;
-SCENARIOS.c4 = CRYPTO_MODULE_4.scenarios;
-TOOLS.c4 = {
-  id: 'il-calc',
-  title: 'Impermanent loss calculator',
-  render: function(container) {
-    var html = '<div class="tool-box"><h3>Impermanent loss calculator</h3>';
-    html += '<p>Calculate IL, fee income, and net LP return vs holding for any pool position.</p>';
-    html += '<div class="tool-grid"><div class="tool-input">';
-    html += '<label>Deposit Value ($)</label><input type="number" id="il-dep" value="10000" min="1">';
-    html += '<label>Price Ratio (new/old)</label><input type="number" id="il-ratio" value="1.50" min="0.01" step="0.01">';
-    html += '<label>Fee Tier (%)</label><input type="number" id="il-fee" value="0.30" min="0" step="0.01">';
-    html += '<label>Daily Volume ($)</label><input type="number" id="il-vol" value="5000000" min="0">';
-    html += '<label>Your Pool Share (%)</label><input type="number" id="il-share" value="0.10" min="0.001" step="0.01">';
-    html += '<label>Holding Period (days)</label><input type="number" id="il-days" value="30" min="1">';
-    html += '</div><div class="tool-output"><div class="to-head">Results</div><div id="il-out"></div></div></div></div>';
-    container.innerHTML = html;
-
-    function calc(){
-      var dep=parseFloat(document.getElementById('il-dep').value)||10000;
-      var r=parseFloat(document.getElementById('il-ratio').value)||1.50;
-      var fee=parseFloat(document.getElementById('il-fee').value)||0.30;
-      var vol=parseFloat(document.getElementById('il-vol').value)||5000000;
-      var share=parseFloat(document.getElementById('il-share').value)||0.10;
-      var days=parseFloat(document.getElementById('il-days').value)||30;
-      var il=2*Math.sqrt(r)/(1+r)-1;
-      var vHold=dep/2*r+dep/2;
-      var vLP=vHold*(1+il);
-      var ilDollar=vHold-vLP;
-      var dailyFees=vol*fee/100*share/100;
-      var totalFees=dailyFees*days;
-      var netReturn=vLP+totalFees-dep;
-      var holdReturn=vHold-dep;
-      var vsHold=netReturn-holdReturn;
-      var breakVol=ilDollar/(days*fee/100*share/100);
-      var apr=((totalFees-ilDollar)/dep)*(365/days)*100;
-      var o='';
-      o+='<div class="to-line" style="color:var(--accent);font-size:1.1rem;">IL: '+(il*100).toFixed(2)+'% ($'+ilDollar.toFixed(2)+')</div>';
-      o+='<div class="to-line">V(hold): $'+vHold.toFixed(2)+'</div>';
-      o+='<div class="to-line">V(LP before fees): $'+vLP.toFixed(2)+'</div>';
-      o+='<div class="to-line" style="margin-top:.5rem;">Fee income ('+days+'d): $'+totalFees.toFixed(2)+'</div>';
-      o+='<div class="to-line">Daily fee income: $'+dailyFees.toFixed(2)+'</div>';
-      o+='<div class="to-line" style="margin-top:.5rem;color:'+(vsHold>=0?'var(--green-bright)':'var(--red-bright)')+';">Net vs holding: '+(vsHold>=0?'+':'')+' $'+vsHold.toFixed(2)+'</div>';
-      o+='<div class="to-line">Equivalent APR after IL: '+(apr>0?'+':'')+apr.toFixed(1)+'%</div>';
-      o+='<div class="to-line" style="color:var(--muted);font-size:.8rem;">Break-even daily volume: $'+(breakVol>0?breakVol.toFixed(0):'N/A')+'</div>';
-      document.getElementById('il-out').innerHTML=o;
-    }
-    ['il-dep','il-ratio','il-fee','il-vol','il-share','il-days'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
-    calc();
-  }
-};
-
-// ════════════════════════════════════════
-//  MODULE 5 DATA
-// ════════════════════════════════════════
-TUTORIALS.c5 = CRYPTO_MODULE_5.tutorial;
-SCENARIOS.c5 = CRYPTO_MODULE_5.scenarios;
-TOOLS.c5 = {
-  id: 'fund-calc',
-  title: 'Funding rate calculator',
-  render: function(container) {
-    var html = '<div class="tool-box"><h3>Funding rate calculator</h3>';
-    html += '<p>Calculate funding costs, carry trade yields, and break-even price movements.</p>';
-    html += '<div class="tool-grid"><div class="tool-input">';
-    html += '<label>Position Size ($)</label><input type="number" id="fr-pos" value="50000" min="1">';
-    html += '<label>Leverage (&times;)</label><input type="number" id="fr-lev" value="5" min="1">';
-    html += '<label>Funding Rate (%/8hr)</label><input type="number" id="fr-rate" value="0.01" step="0.001">';
-    html += '<label>Holding Period (days)</label><input type="number" id="fr-days" value="30" min="1">';
-    html += '<label>Strategy</label><select id="fr-dir"><option value="pay">Long (paying funding)</option><option value="recv">Short (receiving funding)</option><option value="carry">Cash &amp; carry (delta-neutral)</option></select>';
-    html += '</div><div class="tool-output"><div class="to-head">Results</div><div id="fr-out"></div></div></div></div>';
-    container.innerHTML = html;
-
-    function calc(){
-      var pos=parseFloat(document.getElementById('fr-pos').value)||50000;
-      var lev=parseFloat(document.getElementById('fr-lev').value)||5;
-      var rate=parseFloat(document.getElementById('fr-rate').value)||0.01;
-      var days=parseFloat(document.getElementById('fr-days').value)||30;
-      var dir=document.getElementById('fr-dir').value;
-      var margin=pos/lev;
-      var per8h=pos*rate/100;
-      var daily=per8h*3;
-      var total=daily*days;
-      var annual=daily*365;
-      var pctMargin=(annual/margin*100);
-      var breakeven=(total/pos*100);
-      var o='';
-      o+='<div class="to-line">Margin: $'+margin.toLocaleString()+'</div>';
-      if(dir==='carry'){
-        var spotCap=pos;
-        var totalCap=spotCap+margin;
-        var yield_pct=(annual/totalCap*100);
-        o+='<div class="to-line" style="margin-top:.5rem;color:var(--accent);font-size:1.1rem;">Cash &amp; carry</div>';
-        o+='<div class="to-line">Spot leg: $'+spotCap.toLocaleString()+'</div>';
-        o+='<div class="to-line">Short margin: $'+margin.toLocaleString()+'</div>';
-        o+='<div class="to-line">Total capital: $'+totalCap.toLocaleString()+'</div>';
-        o+='<div class="to-line" style="margin-top:.5rem;">Funding income ('+days+'d): $'+total.toFixed(2)+'</div>';
-        o+='<div class="to-line">Annualised income: $'+annual.toFixed(2)+'</div>';
-        o+='<div class="to-line" style="color:var(--green-bright);">Annualised yield: '+yield_pct.toFixed(1)+'%</div>';
-      } else {
-        var label=dir==='pay'?'cost':'income';
-        o+='<div class="to-line" style="margin-top:.5rem;">Per 8hr: $'+per8h.toFixed(2)+'</div>';
-        o+='<div class="to-line">Daily '+label+': $'+daily.toFixed(2)+'</div>';
-        o+='<div class="to-line">'+days+'-day '+label+': $'+total.toFixed(2)+'</div>';
-        o+='<div class="to-line">Annual '+label+': $'+annual.toFixed(2)+'</div>';
-        o+='<div class="to-line" style="color:var(--accent);">Annual as % of margin: '+pctMargin.toFixed(0)+'%</div>';
-        o+='<div class="to-line" style="color:var(--muted);font-size:.8rem;">Break-even move ('+days+'d): '+breakeven.toFixed(2)+'%</div>';
-      }
-      document.getElementById('fr-out').innerHTML=o;
-    }
-    ['fr-pos','fr-lev','fr-rate','fr-days'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
-    document.getElementById('fr-dir').addEventListener('change',calc);
-    calc();
-  }
-};
-
-// ════════════════════════════════════════
-//  MODULE 6 DATA
-// ════════════════════════════════════════
-TUTORIALS.c6 = CRYPTO_MODULE_6.tutorial;
-SCENARIOS.c6 = CRYPTO_MODULE_6.scenarios;
-TOOLS.c6 = {
-  id: 'supply-calc',
-  title: 'Token supply analyser',
-  render: function(container) {
-    var html = '<div class="tool-box"><h3>Token supply analyser</h3>';
-    html += '<p>Analyse supply schedules, dilution rates, and FDV/MC ratios.</p>';
-    html += '<div class="tool-grid"><div class="tool-input">';
-    html += '<label>Circulating Supply</label><input type="number" id="ts-circ" value="100000000" min="1">';
-    html += '<label>Total / Max Supply</label><input type="number" id="ts-total" value="1000000000" min="1">';
-    html += '<label>Current Price ($)</label><input type="number" id="ts-price" value="1.00" step="0.01" min="0.0001">';
-    html += '<label>Annual Emission Rate (%)</label><input type="number" id="ts-emit" value="10" min="0">';
-    html += '<label>Annual Burn Rate (%)</label><input type="number" id="ts-burn" value="0" min="0">';
-    html += '<label>Next Unlock (months)</label><input type="number" id="ts-unlock-m" value="6" min="0">';
-    html += '<label>Unlock Size (% of total)</label><input type="number" id="ts-unlock-p" value="15" min="0">';
-    html += '</div><div class="tool-output"><div class="to-head">Results</div><div id="ts-out"></div></div></div></div>';
-    container.innerHTML = html;
-
-    function calc(){
-      var circ=parseFloat(document.getElementById('ts-circ').value)||100000000;
-      var total=parseFloat(document.getElementById('ts-total').value)||1000000000;
-      var price=parseFloat(document.getElementById('ts-price').value)||1;
-      var emit=parseFloat(document.getElementById('ts-emit').value)||0;
-      var burn=parseFloat(document.getElementById('ts-burn').value)||0;
-      var unlockM=parseFloat(document.getElementById('ts-unlock-m').value)||6;
-      var unlockP=parseFloat(document.getElementById('ts-unlock-p').value)||15;
-      var mc=circ*price;
-      var fdv=total*price;
-      var ratio=fdv/mc;
-      var netInflation=emit-burn;
-      var newCirc12=circ*(1+emit/100)*(1-burn/100);
-      var priceIf=mc/newCirc12;
-      var unlockTokens=total*unlockP/100;
-      var unlockValue=unlockTokens*price;
-      var sellPressure=unlockValue*0.50;
-      var demandGrowth=netInflation;
-      var o='';
-      o+='<div class="to-line">Market Cap: $'+(mc/1e6).toFixed(1)+'M</div>';
-      o+='<div class="to-line">FDV: $'+(fdv/1e6).toFixed(1)+'M</div>';
-      o+='<div class="to-line" style="color:var(--accent);font-size:1.1rem;">FDV/MC Ratio: '+ratio.toFixed(1)+'&times;'+(ratio>5?' (significant dilution ahead)':'')+'</div>';
-      o+='<div class="to-line" style="margin-top:.5rem;">Net annual inflation: '+(netInflation>0?'+':'')+netInflation.toFixed(1)+'%</div>';
-      o+='<div class="to-line">Projected price (12mo, flat demand): $'+priceIf.toFixed(4)+'</div>';
-      o+='<div class="to-line" style="margin-top:.5rem;">Unlock in '+unlockM+'mo: '+(unlockTokens/1e6).toFixed(1)+'M tokens ($'+(unlockValue/1e6).toFixed(1)+'M)</div>';
-      o+='<div class="to-line">Est. sell pressure (50%): $'+(sellPressure/1e6).toFixed(1)+'M</div>';
-      o+='<div class="to-line" style="color:var(--muted);font-size:.8rem;">Demand growth needed to maintain price: '+demandGrowth.toFixed(1)+'%/year</div>';
-      document.getElementById('ts-out').innerHTML=o;
-    }
-    ['ts-circ','ts-total','ts-price','ts-emit','ts-burn','ts-unlock-m','ts-unlock-p'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
-    calc();
-  }
-};
 
 // ════════════════════════════════════════
 //  MODULE 7 DATA
