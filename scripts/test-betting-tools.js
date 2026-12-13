@@ -237,6 +237,65 @@ if (TOOLS.indexOf('inplay') !== -1) {
   want.forEach(function (w) { if (page.indexOf(w) === -1) failures.push('tools/free-bet-calculator: missing "' + w + '" (its examples must match the engine and it must use the freebet tool)'); });
   ['removes all gambling', 'guaranteed', 'optimal', 'less commission and the gap'].forEach(function (w) { if (page.toLowerCase().indexOf(w) !== -1) failures.push('tools/free-bet-calculator: says "' + w + '"'); });
 })();
+// The overround and accumulator calculator pages use the book and acca tools, and their worked examples are
+// written by hand: every figure in them must be what the engine gives.
+(function () {
+  var E = context.mwBetting, N2 = context.mwNumbers;
+  function d(x, n) { return N2.decimals(x, n); }
+  function pc(x) { return d(x * 100, 2) + '%'; }
+  function pence(x) { return d(x * 100, 2) + 'p'; }
+  function check(file, want) {
+    var page = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    want.forEach(function (w) { if (page.indexOf(w) === -1) failures.push(file + ': missing "' + w + '" (its examples must match the engine and it must use its course tool)'); });
+    ['guaranteed', 'optimal', 'removes all'].forEach(function (w) { if (page.toLowerCase().indexOf(w) !== -1) failures.push(file + ': says "' + w + '"'); });
+    [/data-tool="/g, /<script src="\/assets\/betting-tools\.js"><\/script>/g].forEach(function (re) {
+      var n = (page.match(re) || []).length;
+      if (n !== 1) failures.push(file + ': ' + n + ' of ' + re + '; expected one');
+    });
+  }
+  var coin = [1.91, 1.91], liv = [2.10, 3.40, 3.50], five = Math.pow(1.05, 5), ten = Math.pow(1.05, 10);
+  check('tools/overround/index.html', [
+    '<section class="tool" data-tool="book">',
+    'Now each implied probability is ' + pc(1 / 1.91) + ', totalling ' + pc(E.book(coin)) + '. That extra ' + pc(E.overround(coin)) + ' is the overround',
+    'Home 2.10 &rarr; 1/2.10 = ' + pc(E.implied(2.10)),
+    'Draw 3.40 &rarr; 1/3.40 = ' + pc(E.implied(3.40)),
+    'Away 3.50 &rarr; 1/3.50 = ' + pc(E.implied(3.50)),
+    'Total implied probability = ' + pc(E.book(liv)),
+    'Overround = ' + pc(E.book(liv)) + ' &minus; 100% = ' + pc(E.overround(liv)),
+    'keep &pound;' + d(100 * E.margin(liv), 2) + ' and pay out &pound;' + d(100 / E.book(liv), 2),
+    'At 5% overround:  100/105 = &pound;' + d(E.accumulatorReturn(1.05, 1), 3),
+    'At 10% overround: 100/110 = &pound;' + d(E.accumulatorReturn(1.10, 1), 3),
+    'At 20% overround: 100/120 = &pound;' + d(E.accumulatorReturn(1.20, 1), 3),
+    'keeps ' + pence(1 - E.accumulatorReturn(1.05, 1)) + ' of every &pound;1, nearly twice',
+    '= ' + d(five, 4) + ' &times; 100 &minus; 100',
+    '= ' + d((five - 1) * 100, 2) + '%',
+    'Back per &pound;1 = 1 &divide; ' + d(five, 4) + ' = ' + pence(E.accumulatorReturn(1.05, 5)),
+    'Kept per &pound;1 = 100p &minus; ' + pence(E.accumulatorReturn(1.05, 5)) + ' = ' + pence(1 - E.accumulatorReturn(1.05, 5)),
+    'has a combined overround of ' + d((ten - 1) * 100, 2) + '%. You are expected to lose ' + pence(1 - E.accumulatorReturn(1.05, 10)),
+    'a 5-leg accumulator has a combined overround of ' + d((five - 1) * 100, 2) + '%, not 25%, and the bookmaker keeps ' + pence(1 - E.accumulatorReturn(1.05, 5)),
+    'A 10-leg acca at the same overround keeps ' + pence(1 - E.accumulatorReturn(1.05, 10))
+  ]);
+  var legs = [2.00, 2.50, 1.80], three = E.accumulatorReturn(1.05, 3);
+  check('tools/accumulator-calculator/index.html', [
+    '<section class="tool" data-tool="acca">',
+    'Price = 2.00 × 2.50 × 1.80\n  = ' + d(E.accumulator(legs), 2),
+    'Pays: £10 × ' + d(E.accumulator(legs), 2) + ' = £' + d(E.returns(10, E.accumulator(legs)), 2),
+    '100 ÷ 105% = ' + pence(E.accumulatorReturn(1.05, 1)) + ' per £1',
+    '1 ÷ 1.05³ = ' + pence(three) + ' per £1',
+    'Lost on £10, on average: £' + d(10 * (1 - three), 2),
+    'gives back ' + pence(E.accumulatorReturn(1.05, 1)) + ' of every £1 on average. Three legs together give back ' + pence(three) + ', so the bookmaker keeps ' + pence(1 - three) + ' of every £1 instead of ' + pence(1 - E.accumulatorReturn(1.05, 1)),
+    '5 legs: 1 ÷ 1.05⁵ = ' + pence(E.accumulatorReturn(1.05, 5)),
+    '10 legs: 1 ÷ 1.05¹⁰ = ' + pence(E.accumulatorReturn(1.05, 10)),
+    'a 5-fold keeps ' + pence(1 - E.accumulatorReturn(1.05, 5)) + ' of every £1 staked on it and a 10-fold ' + pence(1 - E.accumulatorReturn(1.05, 10)),
+    'give combined odds of ' + d(E.accumulator([2, 1.5, 3]), 2),
+    'becomes a ' + pc(1 - E.accumulatorReturn(1 / 0.95, 5)) + ' margin on a 5-fold: 0.95⁵ gives back ' + pence(E.accumulatorReturn(1 / 0.95, 5))
+  ]);
+  // The page's example, run through the tool, gives the page's figures.
+  var ex = use('acca', ['2.00, 2.50, 1.80', '10', '105']).lines.join('\n');
+  ['= £' + d(E.returns(10, E.accumulator(legs)), 2), 'All 3 together: ' + pence(three) + ' per £1', 'Lost on £10.00, on average: £' + d(10 * (1 - three), 2)].forEach(function (w) {
+    if (ex.indexOf(w) === -1) failures.push('acca: the accumulator page\'s example is not what the tool gives: missing "' + w + '"');
+  });
+})();
 // Every betting tool must be run here; a new tool without cases fails.
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-betting-tools.js'); });
 

@@ -23,6 +23,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/content.css">
 
 <style>
@@ -365,7 +366,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 {"@context":"https://schema.org","@type":"WebApplication","name":"Bookmaker Overround Calculator","url":"https://mathswins.co.uk/tools/overround/","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good overround percentage?","acceptedAnswer":{"@type":"Answer","text":"Under 103% is excellent and very competitive. 103-106% is good and typical for major football or tennis markets. Above 110%, you should shop around for better prices."}},{"@type":"Question","name":"How does overround affect accumulators?","acceptedAnswer":{"@type":"Answer","text":"Overround compounds with each leg of an accumulator. A 5% overround per leg across 5 selections gives the bookmaker a 27.6% edge, not 25%. The more legs, the worse the value."}},{"@type":"Question","name":"What is the difference between overround and vig?","acceptedAnswer":{"@type":"Answer","text":"They are the same thing. Overround is the UK term, vig (short for vigorish) is the US term. Both describe the bookmaker's built-in profit margin on a market."}},{"@type":"Question","name":"Do betting exchanges have overround?","acceptedAnswer":{"@type":"Answer","text":"Betting exchanges typically have very low overround, between 100-102%, because prices are set by other bettors rather than a bookmaker. Instead, exchanges charge a commission (usually 2-5%) on winning bets."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good overround percentage?","acceptedAnswer":{"@type":"Answer","text":"Under 103% is excellent and very competitive. 103-106% is good and typical for major football or tennis markets. Above 110%, you should shop around for better prices."}},{"@type":"Question","name":"How does overround affect accumulators?","acceptedAnswer":{"@type":"Answer","text":"Overround compounds with each leg of an accumulator. A 5% overround per leg across 5 selections gives a combined overround of 27.63%, not 25%, and the bookmaker keeps 21.65p of every £1 staked on it. The more legs, the worse the value."}},{"@type":"Question","name":"What is the difference between overround and vig?","acceptedAnswer":{"@type":"Answer","text":"They are the same thing. Overround is the UK term, vig (short for vigorish) is the US term. Both describe the bookmaker's built-in profit margin on a market."}},{"@type":"Question","name":"Do betting exchanges have overround?","acceptedAnswer":{"@type":"Answer","text":"Betting exchanges typically have very low overround, between 100-102%, because prices are set by other bettors rather than a bookmaker. Instead, exchanges charge a commission (usually 2-5%) on winning bets."}}]}
 </script>
 </head>
 <body class="fs fs-page fs-tool">
@@ -376,40 +377,26 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="fs-head t-ink" data-sign="−">
 <p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Bookmaker overround calculator</span></p>
 <h1>Bookmaker overround calculator</h1>
-<p>Enter the odds for any market. See the bookmaker's real margin, the true fair odds, and a plain-English verdict on how competitive the prices are.</p>
+<p>Type the price of every result in a market, fractional or decimal. See what the prices add up to, the overround, the bookmaker's margin, and the stakes that pay the same whichever result happens.</p>
 <p class="fs-start"><a class="fs-btn" href="/academy/sports-betting/">Sports Betting Maths Course &rarr;</a></p>
 </div>
 <div class="container">
 
-  <!-- Nav -->
-    <!-- Hero -->
-    <!-- Calculator -->
-  <div class="calc-panel">
-    <div class="panel-title">Odds format</div>
-    <div class="format-row">
-      <button class="format-btn active" data-format="decimal">Decimal</button>
-      <button class="format-btn" data-format="fractional">Fractional</button>
-      <button class="format-btn" data-format="american">American</button>
-    </div>
-
-    <div class="panel-title">Outcomes</div>
-    <div id="outcomes"></div>
-    <div class="btn-row">
-      <button class="btn-add" id="btn-add-outcome">+ Add outcome</button>
-      <button class="btn-add" id="btn-clear">Clear all</button>
-    </div>
+  <div class="lesson">
+  <section class="tool" data-tool="book">
+  <h2>Overround calculator</h2>
+  <div class="tool-ui"></div>
+  <noscript><p>This calculator needs JavaScript. The maths it uses is set out below.</p></noscript>
+  </section>
   </div>
-
-  <!-- Results (always visible, updates live) -->
-  <div class="results" id="results" style="display:none"></div>
 
   <!-- Educational Content -->
   <div class="how-section">
     <h2>What is overround?</h2>
 
-    <p>Every bookmaker builds a profit margin into their odds. They shorten every price slightly so the implied probabilities add up to more than 100%. The amount above 100% is the overround &mdash; and it represents the bookmaker's guaranteed edge.</p>
+    <p>Every bookmaker builds a profit margin into their odds. They shorten every price slightly so the implied probabilities add up to more than 100%. The amount above 100% is the overround.</p>
 
-    <div class="pln">Think of it this way: if a fair coin toss should pay 2.00 on heads and 2.00 on tails (each 50%, totalling 100%), a bookmaker might offer 1.91 on both. Now each implied probability is 52.4%, totalling 104.8%. That extra 4.8% is the overround &mdash; the bookmaker's built-in profit margin.</div>
+    <div class="pln">Think of it this way: if a fair coin toss should pay 2.00 on heads and 2.00 on tails (each 50%, totalling 100%), a bookmaker might offer 1.91 on both. Now each implied probability is 52.36%, totalling 104.71%. That extra 4.71% is the overround &mdash; the bookmaker's built-in profit margin.</div>
 
     <div class="mb">Implied probability = 1 &divide; decimal odds &times; 100
 
@@ -421,7 +408,7 @@ Example: Liverpool vs Man City
 Total implied probability = 105.60%
 Overround = 105.60% &minus; 100% = 5.60%</div>
 
-    <div class="pln">The bookmaker has built a 5.6% margin into this market. For every &pound;100 staked across all outcomes in proportion, the bookmaker expects to keep &pound;5.30 and pay out &pound;94.70.</div>
+    <div class="pln">The bookmaker has built a 5.6% margin into this market. For every &pound;100 staked across all outcomes in proportion, the bookmaker expects to keep &pound;5.31 and pay out &pound;94.69.</div>
 
     <h2>Why it matters</h2>
 
@@ -433,7 +420,7 @@ At 5% overround:  100/105 = &pound;0.952 per &pound;1 staked
 At 10% overround: 100/110 = &pound;0.909 per &pound;1 staked
 At 20% overround: 100/120 = &pound;0.833 per &pound;1 staked</div>
 
-    <div class="pln">Overround is the betting equivalent of the house edge in a casino. A roulette wheel has a 2.7% house edge. A football match-result market at 5% overround has a roughly similar cost per bet. But some markets &mdash; like correct score or first goalscorer &mdash; can have overrounds above 30%.</div>
+    <div class="pln">The margin is the betting equivalent of the house edge in a casino. A roulette wheel has a 2.70% house edge. A football match-result market at 5% overround keeps 4.76p of every &pound;1, nearly twice as much. But some markets &mdash; like correct score or first goalscorer &mdash; can have overrounds above 30%.</div>
 
     <div class="pt"><strong>Practical tip:</strong> Always check the overround before placing a bet. Two bookmakers might both offer 2.10 on Liverpool, but if one has 104% total book and the other has 108%, the first is giving you fairer value across the market.</div>
 
@@ -448,11 +435,14 @@ Where each book = total implied probability / 100
 Example: 5 legs, each with 5% overround (book = 1.05)
 Combined = 1.05&sup5; &times; 100 &minus; 100
          = 1.2763 &times; 100 &minus; 100
-         = 27.6%
+         = 27.63%
 
-The bookmaker's edge is 27.6% &mdash; not 25%.</div>
+Back per &pound;1 = 1 &divide; 1.2763 = 78.35p
+Kept per &pound;1 = 100p &minus; 78.35p = 21.65p</div>
 
-    <div class="dg"><strong>Danger:</strong> A 10-leg accumulator where each market has just 5% overround gives the bookmaker a combined edge of 62.9%. You are expected to lose 62.9p of every &pound;1 staked. This is worse than almost any casino game. Bookmakers promote accumulators for a reason &mdash; they are the most profitable product in the shop.</div>
+    <div class="pln">The combined overround is 27.63%, not 25%. What the bookmaker keeps is the margin: 21.65p of every &pound;1 staked, against 4.76p on a single bet at 5% overround.</div>
+
+    <div class="dg"><strong>Danger:</strong> A 10-leg accumulator where each market has just 5% overround has a combined overround of 62.89%. You are expected to lose 38.61p of every &pound;1 staked. This is worse than almost any casino game. Bookmakers promote accumulators for a reason &mdash; they are the most profitable product in the shop.</div>
 
     <h2>How to use this information</h2>
 
@@ -475,7 +465,7 @@ The bookmaker's edge is 27.6% &mdash; not 25%.</div>
     </a>
     <a href="/tools/free-bet-calculator/" class="cross-link">
       <h4>Free bet calculator</h4>
-      <p>Calculate what your free bet is really worth and the optimal strategy for using it.</p>
+      <p>Work out what a free bet is worth, and what laying it off keeps.</p>
     </a>
     <a href="/academy/sports-betting/" class="cross-link">
       <h4>Sports Betting Maths course</h4>
@@ -494,7 +484,7 @@ The bookmaker's edge is 27.6% &mdash; not 25%.</div>
   <div class="faq-section">
     <h2 class="faq-title">Frequently asked questions</h2>
     <details class="faq-item"><summary>What is a good overround percentage?</summary><p>Under 103% is excellent and typically found on major football match-result markets at competitive bookmakers or betting exchanges. 103&ndash;106% is good and standard for most mainstream markets. Above 110%, you are paying a significant margin and should consider shopping around for better odds.</p></details>
-    <details class="faq-item"><summary>How does overround affect accumulators?</summary><p>Overround compounds with each leg. If each market has 5% overround, a 5-leg accumulator gives the bookmaker a 27.6% edge &mdash; not 25%. A 10-leg acca at the same overround gives a 62.9% edge. This is why bookmakers aggressively promote accumulators.</p></details>
+    <details class="faq-item"><summary>How does overround affect accumulators?</summary><p>Overround compounds with each leg. If each market has 5% overround, a 5-leg accumulator has a combined overround of 27.63%, not 25%, and the bookmaker keeps 21.65p of every &pound;1 staked on it. A 10-leg acca at the same overround keeps 38.61p of every &pound;1. This is why bookmakers aggressively promote accumulators.</p></details>
     <details class="faq-item"><summary>What is the difference between overround and vig?</summary><p>They are the same concept with different names. Overround is the standard UK and European term. Vig (short for vigorish) or juice is the US term. Both describe the bookmaker's built-in profit margin &mdash; the amount by which implied probabilities exceed 100%.</p></details>
     <details class="faq-item"><summary>Do betting exchanges have overround?</summary><p>Exchanges typically have very low overround, usually 100&ndash;102%, because prices are set by other bettors rather than a bookmaker. Instead of overround, exchanges charge a commission (usually 2&ndash;5%) on net winnings. The total cost to the bettor is generally lower than traditional bookmaker overround.</p></details>
   </div>
@@ -509,240 +499,12 @@ The bookmaker's edge is 27.6% &mdash; not 25%.</div>
   <!-- Footer -->
   </div>
 
-<script>
-(function() {
-  // --- State ---
-  let oddsFormat = 'decimal';
-  let outcomes = [
-    { label: 'Home', odds: '2.10' },
-    { label: 'Draw', odds: '3.40' },
-    { label: 'Away', odds: '3.50' }
-  ];
-
-  // --- Format buttons ---
-  const formatBtns = document.querySelectorAll('.format-btn');
-  formatBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      formatBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      oddsFormat = btn.dataset.format;
-      renderOutcomes();
-      calculate();
-    });
-  });
-
-  // --- Odds conversion ---
-  function toDecimal(input, format) {
-    const s = String(input).trim();
-    if (!s) return NaN;
-
-    if (format === 'decimal') {
-      return parseFloat(s);
-    }
-
-    if (format === 'fractional') {
-      const parts = s.split('/');
-      if (parts.length !== 2) return NaN;
-      const num = parseFloat(parts[0]);
-      const den = parseFloat(parts[1]);
-      if (!num || !den || den === 0) return NaN;
-      return (num / den) + 1;
-    }
-
-    if (format === 'american') {
-      const n = parseFloat(s);
-      if (isNaN(n)) return NaN;
-      if (n > 0) return (n / 100) + 1;
-      if (n < 0) return (100 / Math.abs(n)) + 1;
-      return NaN;
-    }
-
-    return NaN;
-  }
-
-  function fromDecimal(dec, format) {
-    if (isNaN(dec) || dec <= 1) return '';
-
-    if (format === 'decimal') {
-      return dec.toFixed(2);
-    }
-
-    if (format === 'fractional') {
-      const frac = dec - 1;
-      // Find a clean fraction
-      for (let den = 1; den <= 100; den++) {
-        const num = frac * den;
-        if (Math.abs(num - Math.round(num)) < 0.01) {
-          return Math.round(num) + '/' + den;
-        }
-      }
-      return frac.toFixed(2) + '/1';
-    }
-
-    if (format === 'american') {
-      if (dec >= 2) return '+' + Math.round((dec - 1) * 100);
-      return '-' + Math.round(100 / (dec - 1));
-    }
-
-    return dec.toFixed(2);
-  }
-
-  // --- Render outcomes ---
-  function renderOutcomes() {
-    const el = document.getElementById('outcomes');
-    let placeholder = 'e.g. 2.10';
-    if (oddsFormat === 'fractional') placeholder = 'e.g. 11/10';
-    if (oddsFormat === 'american') placeholder = 'e.g. +110';
-
-    el.innerHTML = outcomes.map((o, i) => `<div class="outcome-row">
-      <span class="outcome-num">${i + 1}.</span>
-      <input type="text" placeholder="Label (optional)" value="${o.label}" data-idx="${i}" data-field="label">
-      <input type="text" class="odds-input" placeholder="${placeholder}" value="${o.odds}" data-idx="${i}" data-field="odds">
-      ${outcomes.length > 2 ? `<button class="outcome-remove" data-idx="${i}">&times;</button>` : ''}
-    </div>`).join('');
-
-    // Attach events
-    el.querySelectorAll('input[data-field="label"]').forEach(inp => {
-      inp.addEventListener('input', function() {
-        outcomes[parseInt(this.dataset.idx)].label = this.value;
-      });
-    });
-
-    el.querySelectorAll('input[data-field="odds"]').forEach(inp => {
-      inp.addEventListener('input', function() {
-        outcomes[parseInt(this.dataset.idx)].odds = this.value;
-        calculate();
-      });
-    });
-
-    el.querySelectorAll('.outcome-remove').forEach(btn => {
-      btn.addEventListener('click', function() {
-        outcomes.splice(parseInt(this.dataset.idx), 1);
-        renderOutcomes();
-        calculate();
-      });
-    });
-  }
-
-  // --- Add / Clear ---
-  document.getElementById('btn-add-outcome').addEventListener('click', () => {
-    if (outcomes.length >= 20) return;
-    outcomes.push({ label: '', odds: '' });
-    renderOutcomes();
-  });
-
-  document.getElementById('btn-clear').addEventListener('click', () => {
-    outcomes = [
-      { label: '', odds: '' },
-      { label: '', odds: '' }
-    ];
-    renderOutcomes();
-    document.getElementById('results').style.display = 'none';
-  });
-
-  // --- Calculate ---
-  function calculate() {
-    const r = document.getElementById('results');
-
-    // Convert all odds to decimal
-    const parsed = outcomes.map(o => ({
-      label: o.label,
-      decimal: toDecimal(o.odds, oddsFormat)
-    }));
-
-    const valid = parsed.filter(o => !isNaN(o.decimal) && o.decimal > 1);
-    if (valid.length < 2) {
-      r.style.display = 'none';
-      return;
-    }
-
-    // Calculate implied probabilities
-    const impliedProbs = valid.map(o => (1 / o.decimal) * 100);
-    const totalImplied = impliedProbs.reduce((a, b) => a + b, 0);
-    const overround = totalImplied - 100;
-
-    // True (fair) probabilities
-    const trueProbs = impliedProbs.map(p => (p / totalImplied) * 100);
-
-    // Fair odds (removing margin)
-    const fairOdds = trueProbs.map(p => 100 / p);
-
-    // Margin per outcome (how much each price is inflated)
-    const marginPerOutcome = valid.map((o, i) => {
-      return ((fairOdds[i] - o.decimal) / fairOdds[i]) * 100;
-    });
-
-    // Expected payout per pound
-    const payoutPerPound = 100 / totalImplied;
-
-    // Verdict
-    let verdictText, verdictClass;
-    if (totalImplied < 100) {
-      verdictText = 'Arbitrage opportunity — the implied probabilities sum to less than 100%. Check the odds carefully.';
-      verdictClass = 'excellent';
-    } else if (totalImplied <= 103) {
-      verdictText = 'Excellent — very competitive market. This overround is typical of betting exchanges or sharp bookmakers on major events.';
-      verdictClass = 'excellent';
-    } else if (totalImplied <= 106) {
-      verdictText = 'Good — typical for major football or tennis match-result markets at mainstream bookmakers.';
-      verdictClass = 'good';
-    } else if (totalImplied <= 110) {
-      verdictText = 'Average — reasonable margin. Standard for less popular markets or smaller bookmakers.';
-      verdictClass = 'average';
-    } else if (totalImplied <= 120) {
-      verdictText = 'Poor — consider shopping around. This margin significantly reduces your expected value.';
-      verdictClass = 'poor';
-    } else {
-      verdictText = 'Very high — heavily favours the bookmaker. Markets like correct score, first goalscorer, or novelty bets often have this level of margin.';
-      verdictClass = 'terrible';
-    }
-
-    // Build output
-    let html = `<div class="results-title">Market analysis</div>`;
-    html += `<div class="result-row"><span class="result-label">Total implied probability</span><span class="result-value ${totalImplied <= 103 ? 'positive' : totalImplied <= 106 ? 'accent' : 'negative'}">${totalImplied.toFixed(2)}%</span></div>`;
-    html += `<div class="result-row"><span class="result-label">Overround</span><span class="result-value ${overround <= 3 ? 'positive' : overround <= 6 ? 'accent' : 'negative'}">${overround.toFixed(2)}%</span></div>`;
-    html += `<div class="result-row"><span class="result-label">Expected payout per &pound;1</span><span class="result-value ${payoutPerPound >= 0.97 ? 'positive' : payoutPerPound >= 0.94 ? 'neutral' : 'negative'}">&pound;${payoutPerPound.toFixed(3)}</span></div>`;
-    html += `<div class="result-row"><span class="result-label">Bookmaker keeps per &pound;1</span><span class="result-value negative">&pound;${(1 - payoutPerPound).toFixed(3)}</span></div>`;
-
-    // Verdict
-    html += `<div class="verdict-box ${verdictClass}">${verdictText}</div>`;
-
-    // Breakdown table
-    html += `<table class="breakdown-table">
-      <thead><tr>
-        <th>Outcome</th>
-        <th>Odds</th>
-        <th>Implied Prob</th>
-        <th>True Prob</th>
-        <th>Fair odds</th>
-        <th>Margin</th>
-      </tr></thead><tbody>`;
-
-    valid.forEach((o, i) => {
-      const label = o.label || ('Outcome ' + (i + 1));
-      html += `<tr>
-        <td>${label}</td>
-        <td>${o.decimal.toFixed(2)}</td>
-        <td>${impliedProbs[i].toFixed(2)}%</td>
-        <td>${trueProbs[i].toFixed(2)}%</td>
-        <td>${fromDecimal(fairOdds[i], oddsFormat)}</td>
-        <td style="color:var(--red-bright)">${marginPerOutcome[i].toFixed(1)}%</td>
-      </tr>`;
-    });
-
-    html += `</tbody></table>`;
-
-    r.innerHTML = html;
-    r.style.display = 'block';
-  }
-
-  // --- Init ---
-  renderOutcomes();
-  calculate();
-})();
-</script>
 
 </main>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/betting-tools.js"></script>
 <!-- gen:gambling-notice -->
 <aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
 <!-- /gen:gambling-notice -->

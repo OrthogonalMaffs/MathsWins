@@ -100,7 +100,7 @@ To change a price: **any new Stripe price must be added to `PRICE_MAP` in `worke
 
 **Everyday Maths (6, free, accent sky #0ea5e9):** UK Tax, Compound Interest & Debt, Mortgages, Pensions, Inflation & Real Returns, Everyday Probability.
 
-**Tools (28, free):** accumulator, child benefit, childcare costs, compound interest, crypto liquidation, debt snowball, dividend vs salary, emergency fund, free bet, habit cost, impermanent loss, invoice tax reserve, IR35, life insurance, mileage & expenses, mortgage overpayment, overround, pension gap, poker odds, rent vs buy, salary sacrifice, savings goal, self-employment tax, side hustle tax, stamp duty, student loan, take-home pay, VAT threshold. Hub at `/tools/`.
+**Tools (28, free):** accumulator, child benefit, childcare costs, compound interest, crypto liquidation, debt snowball, dividend vs salary, emergency fund, free bet, habit cost, impermanent loss, invoice tax reserve, IR35, life insurance, mileage & expenses, mortgage overpayment, overround, pension gap, poker odds, rent vs buy, salary sacrifice, savings goal, self-employment tax, side hustle tax, stamp duty, student loan, take-home pay, VAT threshold. Hub at `/tools/`. The free bet, overround and accumulator calculators mount the Sports Betting course's tested tools (`freebet`, `book`, `acca`) rather than their own arithmetic (overround and accumulator moved 13 Dec 2026; American odds dropped, as in the course).
 
 **Games (7, free):** Countdown Numbers, Cryptarithmetic Club, Don't Press It, Memory Matrix, RPS vs Machine, Sudoku Duel, Towers of Hanoi.
 
