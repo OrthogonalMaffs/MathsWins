@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volatility: Crypto Trading Maths Module 2 | MathsWins</title>
+<meta name="description" content="Simple and log returns, scaling a daily swing in a crypto price to a year, what a normal curve says about extreme days, and volatility drag.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/crypto-trading/module-2/">
+<meta property="og:title" content="Volatility: Crypto Trading Maths Module 2">
+<meta property="og:description" content="Simple and log returns, scaling a daily swing in a crypto price to a year, what a normal curve says about extreme days, and volatility drag.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/crypto-trading/module-2/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Volatility","description":"Simple and log returns, scaling a daily swing in a crypto price to a year, what a normal curve says about extreme days, and volatility drag.","url":"https://mathswins.co.uk/academy/crypto-trading/module-2/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Crypto Trading Maths","url":"https://mathswins.co.uk/academy/crypto-trading/","offers":{"@type":"Offer","price":"9.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/crypto-trading/02.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="crypto-trading" data-module="2">
+
+<div class="kicker"><a href="/academy/crypto-trading/">Crypto Trading Maths</a> · Module 2</div>
+<h1>Volatility</h1>
+<p class="sub">How to measure a swing in price: simple and log returns, scaling a day to a year, what a normal curve says about extreme days, and the drag that swings put on growth.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A coin goes from $30,000 to $60,000 and back. Its price moves by 3.5% on a typical day, and one day it moves by 3 times that. Separately, a holding rises 10% one day and falls 10% the next, 15 times over.</p>
+<p>What were the two moves, as simple and as log returns? How big is the typical swing over a year, and how often would a normal curve give a day of 3 typical swings? How much of the holding is left?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 5.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Swings are measured in log returns, grow with the square root of time, come larger and more often than a normal curve predicts, and drag down growth even when the ups and downs are equal.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Simple and log returns</div>
+<div><b>2</b>From a day to a year</div>
+<div><b>3</b>Extreme days and the normal curve</div>
+<div><b>4</b>Volatility drag</div>
+<div><b>5</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out a simple and a log return, and say why log returns add up.</li>
+<li>Scale a daily standard deviation to a year.</li>
+<li>Work out how often a normal curve gives a day beyond a number of standard deviations.</li>
+<li>Work out what equal rises and falls do to a holding, with and without leverage.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Crypto Trading Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="crypto-trading.basic"></span></div><div class="range"><span data-tier-range="crypto-trading.basic"></span></div><a class="buy" href="https://buy.stripe.com/fZu28kgHHaFV5sLdDbcwg0E" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="crypto-trading.advanced"></span></div><div class="range"><span data-tier-range="crypto-trading.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228kdvvaFVg7pbv3cwg0G" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="crypto-trading.master"></span></div><div class="range"><span data-tier-range="crypto-trading.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQ5kwcrrcO38EXdDbcwg0F" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/crypto-trading/">See everything in Crypto Trading Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Every later sum about risk, from a position's size to the chance of liquidation, starts from how far the price swings. Measuring it wrongly gets everything after it wrong.</div>
+
+<h2><span class="num">1</span>Simple and log returns</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Return</dfn>: the change in a price as a share of where it started. <dfn>Log return</dfn>: the natural logarithm of the end price divided by the start price; for small moves it is close to the simple return.</p></div>
+<div class="box example"><span class="tag">Worked example: up and back</span>
+<div class="mb">Up: $60,000 ÷ $30,000 − 1 = 100%
+Back: 1 − $30,000 ÷ $60,000
+= 50%, a fall
+Log return up:
+  ln($60,000 ÷ $30,000)
+= 69.3%
+Log return back: the same, negative</div>
+<p class="pln">As simple returns the move was a rise of 100% then a fall of 50%, which don't cancel on paper though the price ends where it began. As log returns it was 69.3% up and 69.3% down, which add up to nothing, as they should.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>A coin rises 100% and then falls 100%. Is it back where it started?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: it is worth nothing.</strong> A rise of 100% doubles it; a fall of 100% takes all of it. Simple returns do not add; log returns do.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Simple return = end ÷ start − 1.</li>
+<li>Log return = ln(end ÷ start); log returns over days add up.</li></ol></div>
+
+<h2><span class="num">2</span>From a day to a year</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Standard deviation</dfn>: a measure of how far results usually land from their average. <dfn>Volatility</dfn>: the standard deviation of a price's returns over a period, here a day or a year.</p></div>
+<p>If each day's log return is independent of the others, the spreads add as squares, so the standard deviation over a number of days is the daily one times the square root of the days. Crypto trades every day of the year; most share markets open on about 252 days. Suppose a daily standard deviation of 3.5%.</p>
+<div class="box example"><span class="tag">Worked example: 3.5% a day</span>
+<div class="mb">Square root of 365: 19.105
+A year of crypto:
+  3.5% × 19.105 = <span class="hl">66.9%</span>
+Square root of 252: 15.875
+Over share-market days:
+  3.5% × 15.875 = 55.6%</div>
+<p class="pln">A swing of 3.5% a day comes to 66.9% over a year of 365 trading days. Counting only 252 days, as for shares, would give 55.6%, too low for a market that never closes.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Four times the days is only twice the swing. So I scale by the square root of the days, and I count the days the market actually trades."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Volatility over n days = daily volatility × √n, if days are independent.</li>
+<li>Crypto trades every day: use 365.</li></ol></div>
+
+<h2><span class="num">3</span>Extreme days and the normal curve</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Normal curve</dfn>: the bell-shaped spread of results that many sums assume. <dfn>Fat tails</dfn>: more very large moves than a normal curve predicts.</p></div>
+<p>Under a normal curve, a fixed share of days lands more than a given number of standard deviations from the average, in either direction. The shares below are what the curve predicts, not counts from any market.</p>
+<div class="box example"><span class="tag">Worked example: beyond 2 and 3 standard deviations</span>
+<div class="mb">Beyond 2 sd: 4.55% of days
+A year: 365 × 4.55% = 16.6
+Beyond 3 sd: 0.27% of days
+A year: 365 × 0.27% = 1.0</div>
+<p class="pln">If the days followed a normal curve, a move beyond 2 typical swings would come about 16.6 times a year, and one beyond 3 about 1.0 time a year.</p></div>
+<div class="tw"><table><thead><tr><th>Beyond</th><th>Share of days</th><th>Under the curve, about</th></tr></thead>
+<tbody><tr><td>2 sd</td><td>4.55%</td><td>16.6 days a year</td></tr><tr><td>3 sd</td><td>0.27%</td><td>1.0 day a year</td></tr><tr><td>4 sd</td><td>tiny</td><td>once in 43.3 years</td></tr><tr><td>5 sd</td><td>tinier</td><td>once in 4,779 years</td></tr></tbody></table></div>
+<p class="pln">Under the curve, a 5-standard-deviation day should come once in about 4,779 years of daily trading.</p>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Do real prices follow the normal curve?</p>
+<p>Not well. Studies of share, currency and crypto prices have long found more very large days than the curve predicts: fat tails. So treat the curve's figures as a floor for how often extreme days come, not a forecast, and never take a 5-sd day to be a once-in-4,779-years event.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Normal curve: 4.55% of days beyond 2 sd, 0.27% beyond 3 sd.</li>
+<li>Real markets have fatter tails: extreme days come more often.</li></ol></div>
+
+<h2><span class="num">4</span>Volatility drag</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Volatility drag</dfn>: the loss in growth that comes from swings alone, because a fall takes a share of a bigger sum than the rise added to.</p></div>
+<p>Suppose a holding rises 10% one day and falls 10% the next, and so on for 30 days. With leverage of 3 times, kept the same each day, every move is 3 times bigger.</p>
+<div class="box example"><span class="tag">Worked example: equal ups and downs</span>
+<div class="mb">A pair: 110% × 90% = 99%
+Fifteen pairs: 99%, 15 times over
+= <span class="hl">86.0%</span>
+At 3 times: 130% × 70% = 91%
+Fifteen pairs: 91%, 15 times
+= 24.3%</div>
+<p class="pln">Each pair of equal moves leaves 99% of the money, so after 30 days 86.0% is left though the price is back where it began. At 3 times leverage, reset each day, each pair leaves 91% and only 24.3% survives.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Up ten, down ten is not nothing: it is one per cent gone. The bigger the swings, the bigger the drag, and leverage makes the swings bigger."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A rise then an equal fall leaves (1 + x)(1 − x), less than 1.</li>
+<li>Leverage multiplies the drag.</li></ol></div>
+
+<h2><span class="num">5</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Simple: up 100%, back 50%
+Log: up 69.3%, back 69.3%
+A year: 66.9%
+Beyond 3 sd, a year: 1.0
+After 30 days: 86.0%</div>
+<p class="pln">The moves were 100% up and 50% back as simple returns, 69.3% each way as log returns. A 3.5% daily swing is 66.9% a year; a normal curve gives a 3-sd day about 1.0 time a year, and real markets more. The holding keeps 86.0%.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is a daily swing of 3.5% over a year of 365 trading days?</p>
+<p><strong>Q2.</strong> Under a normal curve, on how many days a year is a move beyond 2 sd?</p>
+<p><strong>Q3.</strong> What does a rise of 10% and a fall of 10% leave?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 66.9%.</strong> 3.5% × 19.105 = 66.9%.<br>
+<em>Think: "Times the square root of the days, not the days."</em></p>
+<p><strong>Q2. About 16.6.</strong> 365 × 4.55% = 16.6.<br>
+<em>Think: "About one day in twenty-two, every day of the year."</em></p>
+<p><strong>Q3. 99%.</strong> 110% × 90% = 99%.<br>
+<em>Think: "A tenth up, then a tenth of the bigger sum down."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> adding simple returns over days. <span class="right">Right:</span> add log returns, or multiply growth factors.</li>
+<li><span class="wrong">Wrong:</span> scaling a daily swing by the number of days. <span class="right">Right:</span> scale by its square root: × 19.105 for a year.</li>
+<li><span class="wrong">Wrong:</span> trusting the normal curve for extreme days. <span class="right">Right:</span> real prices have fatter tails: such days come more often.</li>
+<li><span class="wrong">Wrong:</span> thinking equal ups and downs cancel. <span class="right">Right:</span> each pair leaves 99%; leverage makes it worse.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Simple = end ÷ start − 1
+Log = ln(end ÷ start)
+Over n days: daily sd × √n
+Beyond 2 sd: 4.55%; 3 sd: 0.27%
+Up then down: (1 + x) × (1 − x)</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Measure moves in log returns; scale by the square root of time.</li>
+<li>The normal curve understates extreme days.</li>
+<li>Swings drag on growth, and leverage magnifies the drag.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="pct1" data-answer="0.6931471805599453">
+<p class="pq-q"><strong>1.</strong> A coin goes from $30,000 to $60,000. What is the log return?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>69.3%</strong></p>
+<p>ln($60,000 ÷ $30,000) = 69.3%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="0.5">
+<p class="pq-q"><strong>2.</strong> It then falls back to $30,000. What is the fall, as a simple return?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>50%</strong></p>
+<p>1 − $30,000 ÷ $60,000 = 50%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.6686740611089981">
+<p class="pq-q"><strong>3.</strong> A daily swing is 3.5%. What is it over a year of 365 trading days?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>66.9%</strong></p>
+<p>3.5% × 19.105 = 66.9%.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec1" data-answer="0.9854255630900566">
+<p class="pq-q"><strong>4.</strong> Under a normal curve, about how many days a year move beyond 3 sd, in a market open 365 days a year?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>1.0</strong></p>
+<p>365 × 0.27% = 1.0.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.8600583546412899">
+<p class="pq-q"><strong>5.</strong> A holding rises 10% then falls 10%, 15 times. What share is left?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>86.0%</strong></p>
+<p>Each pair leaves 99%; 15 pairs leave 86.0%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Less often&quot;,&quot;About as often&quot;,&quot;More often&quot;]" data-answer="More often">
+<p class="pq-q"><strong>6.</strong> Compared with a normal curve, how often do real market prices have very large days?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>More often</strong></p>
+<p>Fat tails: studies of share, currency and crypto prices find more extreme days than the curve predicts.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="cryptovol">
+<h2>Tool: Crypto volatility calculator</h2>
+<p>Type a daily standard deviation, the trading days a year, a number of standard deviations, and a daily move and leverage. It scales the swing to a year, gives how often a normal curve puts a day beyond that many standard deviations, and shows the drag.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 3 turns to leverage: the UK rules, the price at which a leveraged position is liquidated, how fast the chance of reaching it builds, and funding costs.</p>
+</div>
+</main>
+<!-- gen:crypto-notice -->
+<aside class="mw-notice" role="note"><strong>Cryptoassets are not regulated in the UK. Capital at risk.</strong></aside>
+<!-- /gen:crypto-notice -->
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/crypto-engine.js"></script>
+<script src="/assets/crypto-tools.js"></script>
+</body>
+</html>
