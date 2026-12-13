@@ -25,10 +25,11 @@ Which courses exist, their module counts, tiers, prices and accent colours: PROJ
 - No hand-written prices or tier ranges. Use `data-price="<slug>.<tier>"` (or `data-price="<slug>"` for the card label) and `data-tier-range="<slug>.<tier>"`; `pricing.js` fills them in.
 
 ## Generated blocks
-Three blocks are written from `assets/pricing.js` by a generator and never edited by hand; change `pricing.js` and run `node scripts/build.js`:
+Four things are written from `assets/pricing.js` by a generator and never edited by hand; change `pricing.js` and run `node scripts/build.js`:
 - the course cards on `index.html` and `academy/index.html` (`COURSE-CARDS` markers, `scripts/build-course-cards.js`);
 - the "More in the Academy" tiles on each course page (`RELATED-TILES` markers, `scripts/build-related-tiles.js`);
 - the Course JSON-LD in each course page's `<head>` (`COURSE-JSONLD` markers, `scripts/build-course-jsonld.js`): name, description and entry price (the lowest tier) for crawlers, which cannot read prices filled in by script. `scripts/test-course-jsonld.js` checks it, and `scripts/test-seo.js` checks the price a second time.
+- the description tags of each course page (`<meta name="description">`, `<meta property="og:description">`, and `twitter:description` where there is one), from the course's `meta` (`scripts/build-course-meta.js`, checked by `scripts/test-course-meta.js`). A module count written in `meta` must equal the course's `modules`.
 
 ## Adding or changing a module
 1. Add the card and the content to the course page (or a module file, where the course uses them).
