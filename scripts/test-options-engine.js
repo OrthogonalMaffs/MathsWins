@@ -13,7 +13,11 @@
  *   7. convergence: the Cox-Ross-Rubinstein tree closes in on Black-Scholes;
  *   8. simulation: risk-neutral share prices priced by averaging, and the
  *      share of prices inside a range;
- *   9. the figures the Options lessons type.
+ *   9. the figures the Options lessons type;
+ *  10. the Greeks: against Hull's published example (S 49, K 50, r 5%,
+ *      sigma 20%, 20 weeks: delta 0.522, gamma 0.066, theta −4.31 a year,
+ *      vega 12.1, rho 8.91), against finite differences of the price at many
+ *      figures, the Black-Scholes equation, and call-put relations.
  *
  *   node scripts/test-options-engine.js
  */
@@ -153,8 +157,72 @@ if (fs.existsSync(path.join(__dirname, 'data', 'lessons', 'options', '03.js'))) 
   check(typed >= 3, 'Options Module 3 types at least three tree prices');
 }
 
+// 10. The Greeks.
+var hg = O.greeks('call', 49, 50, 0.05, 0.2, 20 / 52);
+check(Number(hg.delta.toFixed(3)) === 0.522, 'Hull: delta 0.522; the engine gives ' + hg.delta);
+check(Number(hg.gamma.toFixed(3)) === 0.066, 'Hull: gamma 0.066; the engine gives ' + hg.gamma);
+check(Number(hg.theta.toFixed(2)) === -4.31, 'Hull: theta −4.31 a year; the engine gives ' + hg.theta);
+check(Number(hg.vega.toFixed(1)) === 12.1, 'Hull: vega 12.1; the engine gives ' + hg.vega);
+check(Number(hg.rho.toFixed(2)) === 8.91, 'Hull: rho 8.91; the engine gives ' + hg.rho);
+check(near(O.normPdf(0), 1 / Math.sqrt(2 * Math.PI), 1e-15) && near(O.normPdf(1), 0.24197072451914337, 1e-15), 'the normal curve\'s height at 0 and 1');
+var greekCases = 0;
+[42, 49, 80, 100, 120].forEach(function (S) {
+  [40, 50, 100, 110].forEach(function (K) {
+    [0, 0.04, 0.1].forEach(function (r) {
+      [0.15, 0.2, 0.45].forEach(function (sigma) {
+        [7 / 365, 0.25, 1, 2].forEach(function (T) {
+          ['call', 'put'].forEach(function (type) {
+            greekCases++;
+            var g = O.greeks(type, S, K, r, sigma, T), f = function (s, rr, v, t) { return O.blackScholes(type, s, K, rr, v, t).price; };
+            var h = S * 1e-4, scale = Math.max(1, g.price);
+            var dS = (f(S + h, r, sigma, T) - f(S - h, r, sigma, T)) / (2 * h);
+            var gS = (f(S + h, r, sigma, T) - 2 * g.price + f(S - h, r, sigma, T)) / (h * h);
+            var dV = (f(S, r, sigma + 1e-5, T) - f(S, r, sigma - 1e-5, T)) / 2e-5;
+            var dR = (f(S, r + 1e-5, sigma, T) - f(S, r - 1e-5, sigma, T)) / 2e-5;
+            var dT = -(f(S, r, sigma, T + 1e-6) - f(S, r, sigma, T - 1e-6)) / 2e-6;
+            var tag = type + ' S ' + S + ' K ' + K + ' r ' + r + ' sigma ' + sigma + ' T ' + T.toFixed(4) + ': ';
+            check(Math.abs(g.delta - dS) < 1e-6, tag + 'delta against a finite difference');
+            check(Math.abs(g.gamma - gS) < 1e-4 * Math.max(1, g.gamma), tag + 'gamma against a second difference');
+            check(Math.abs(g.vega - dV) < 1e-5 * scale * 10, tag + 'vega against a finite difference');
+            check(Math.abs(g.rho - dR) < 1e-5 * scale * 10, tag + 'rho against a finite difference');
+            check(Math.abs(g.theta - dT) < 1e-4 * scale * 10, tag + 'theta against a finite difference');
+            // The Black-Scholes equation: theta + half sigma² S² gamma + r S delta = r × price.
+            check(Math.abs(g.theta + 0.5 * sigma * sigma * S * S * g.gamma + r * S * g.delta - r * g.price) < 1e-9 * Math.max(1, S), tag + 'the Black-Scholes equation');
+          });
+          var c = O.greeks('call', S, K, r, sigma, T), p = O.greeks('put', S, K, r, sigma, T);
+          check(near(c.delta - p.delta, 1, 1e-12), 'call delta − put delta = 1 at S ' + S + ', K ' + K);
+          check(near(c.gamma, p.gamma, 1e-15) && near(c.vega, p.vega, 1e-12), 'calls and puts share gamma and vega at S ' + S + ', K ' + K);
+          check(near(c.rho - p.rho, T * K * Math.exp(-r * T), 1e-9), 'call rho − put rho = T K e^(−rT) at S ' + S + ', K ' + K);
+        });
+      });
+    });
+  });
+});
+check(greekCases === 1440, 'the Greeks were checked at every figure');
+check(O.greeks('call', 100, 100, 0.05, 0, 1) === null && O.greeks('call', 100, 100, 0.05, 0.2, 0) === null, 'no Greeks without volatility or time');
+
+// The figures the Options lessons work out with the builder's own formulas
+// (phi, exp, ln, sqrt) are checked against the engine.
+var lessonFigures = 0;
+if (fs.existsSync(path.join(__dirname, 'data', 'lessons', 'options', '04.js'))) {
+  var B = require('./build-lessons.js');
+  ['04', '05', '06'].forEach(function (nn) {
+    var file = path.join(__dirname, 'data', 'lessons', 'options', nn + '.js');
+    if (!fs.existsSync(file)) return;
+    var lesson = require(file), v = B.compute(lesson).values, checks = lesson.engineChecks || [];
+    checks.forEach(function (c) {
+      lessonFigures++;
+      // The first argument is the option type, never a figure; the rest are named figures or numbers.
+      var a = c.args.map(function (x, i) { return i > 0 && typeof x === 'string' && x in v ? v[x] : x; });
+      var g = O.greeks.apply(null, a), want = c.scale ? g[c.greek] * c.scale : g[c.greek];
+      check(Math.abs(v[c.name] - want) < 1e-9 * Math.max(1, Math.abs(want)), 'Options Module ' + Number(nn) + ': ' + c.name + ' is ' + v[c.name] + '; the engine gives ' + want);
+    });
+    check(checks.length >= 3, 'Options Module ' + Number(nn) + ' checks at least three of its figures against the engine');
+  });
+}
+
 if (failures.length) {
   console.error('Options engine:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));
   process.exit(1);
 }
-console.log('options engine: payoffs against their definitions; the normal curve against published values; Black-Scholes against Hull and its bounds; parity for every model; trees against every path; convergence; simulation');
+console.log('options engine: payoffs against their definitions; the normal curve against published values; Black-Scholes against Hull and its bounds; parity for every model; trees against every path; convergence; simulation; the Greeks against Hull, finite differences and the Black-Scholes equation at ' + greekCases + ' figures; ' + lessonFigures + ' lesson figure(s) against the engine');

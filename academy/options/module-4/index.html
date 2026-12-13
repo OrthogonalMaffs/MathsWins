@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Black-Scholes price: Options Maths Module 4 | MathsWins</title>
+<meta name="description" content="The Black-Scholes formula piece by piece: a call priced by hand, the put from parity, what each input does, and the assumptions that break.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/options/module-4/">
+<meta property="og:title" content="The Black-Scholes price: Options Maths Module 4">
+<meta property="og:description" content="The Black-Scholes formula piece by piece: a call priced by hand, the put from parity, what each input does, and the assumptions that break.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/options/module-4/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"The Black-Scholes price","description":"The Black-Scholes formula piece by piece: a call priced by hand, the put from parity, what each input does, and the assumptions that break.","url":"https://mathswins.co.uk/academy/options/module-4/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Options Maths","url":"https://mathswins.co.uk/academy/options/","offers":{"@type":"Offer","price":"9.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/options/04.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="options" data-module="4">
+
+<div class="kicker"><a href="/academy/options/">Options Maths</a> · Module 4</div>
+<h1>The Black-Scholes price</h1>
+<p class="sub">The formula that prices a European option in one step: each of its parts, a call worked by hand, the put from put-call parity, what each input does, and where the model is wrong.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A share is at £100. A European call on it has a strike of £100 and three months to run. Suppose the share's volatility is 20% a year and money in the bank earns 4% a year, taken continuously.</p>
+<p>What is the call worth today, and what is the put with the same strike worth? If the volatility doubled, would the call's price double too?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>The Black-Scholes price of a call is the share price times N(d₁) less the strike's value today times N(d₂): the risk-neutral average payoff, discounted, which Module 3's trees close in on.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The formula</div>
+<div><b>2</b>Pricing the call</div>
+<div><b>3</b>The put, and the five inputs</div>
+<div><b>4</b>Where the model is wrong</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out d₁ and d₂ from the five inputs.</li>
+<li>Price a call with the formula, and the put from put-call parity.</li>
+<li>Say what N(d₂) is, and what it is not.</li>
+<li>Explain which way each input moves a call and a put, and where the model's assumptions fail.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Options Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="options.basic"></span></div><div class="range"><span data-tier-range="options.basic"></span></div><a class="buy" href="https://buy.stripe.com/6oU14gcrrdS76wPgPncwg0H" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="options.advanced"></span></div><div class="range"><span data-tier-range="options.advanced"></span></div><a class="buy" href="https://buy.stripe.com/5kQ7sEdvvbJZf3l6aJcwg0J" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="options.master"></span></div><div class="range"><span data-tier-range="options.master"></span></div><a class="buy" href="https://buy.stripe.com/14A28k7778xN4oHaqZcwg0I" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/options/">See everything in Options Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>The prices a broker or exchange shows as "theoretical" come from this formula or ones built on it. Knowing what goes in, and what it leaves out, is how to read them.</div>
+
+<h2><span class="num">1</span>The formula</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>N(x)</dfn>: the share of a standard normal curve below x standard deviations: N(0) is 50%. <dfn>d₁ and d₂</dfn>: two distances, in standard deviations of the log price at expiry, that the formula feeds to N.</p></div>
+<p>In 1973 Fischer Black and Myron Scholes, with Robert Merton, published the price of a European option on a share with no dividends, in a model where the log of the share price moves smoothly with a fixed volatility and money earns a fixed rate. Merton and Scholes received the 1997 prize in economic sciences for it; Black had died in 1995.</p>
+<div class="mb">Call = S × N(d₁) − K e^(−rT) × N(d₂)
+d₁ = (ln(S ÷ K)
+  + (r + σ² ÷ 2) × T) ÷ (σ√T)
+d₂ = d₁ − σ√T</div>
+<p class="pln">S is the share price, K the strike, T the years to expiry, r the yearly rate taken continuously and σ the volatility. K e^(−rT) is the strike's value today, as in Module 1's put-call parity.</p>
+<p>Work d₁ and d₂ first. Three months is 0.25 of a year.</p>
+<div class="box example"><span class="tag">Worked example: d₁ and d₂</span>
+<div class="mb">Square root of the years:
+  square root of 0.25
+= 0.500000
+σ√T: 0.20 × 0.500000 = 0.100000
+ln(S ÷ K): ln(£100 ÷ £100)
+= 0.000000
+Half σ²: 0.20 × 0.20 ÷ 2 = 0.020000
+Drift: (0.04 + 0.020000) × 0.25
+= 0.015000
+d₁: (0.000000 + 0.015000) ÷ 0.100000
+= <span class="hl">0.1500</span>
+d₂: 0.1500 − 0.100000 = <span class="hl">0.0500</span></div>
+<p class="pln">At the money the log of S ÷ K is nought, so d₁ is just the drift over the spread: 0.1500 standard deviations. d₂ is one spread, 0.100000, lower: 0.0500.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"How far up is the share, plus the drift, in units of the spread. Then one spread less for d₂."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>d₁ = (ln(S ÷ K) + (r + half σ²)T) ÷ σ√T.</li>
+<li>d₂ = d₁ − σ√T.</li>
+<li>At the money, ln(S ÷ K) is nought.</li></ol></div>
+
+<h2><span class="num">2</span>Pricing the call</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Discount factor</dfn>: what a pound paid at expiry is worth today, e^(−rT) at a rate r taken continuously.</p></div>
+<p>Feed d₁ and d₂ to N, take the strike back to today, and subtract.</p>
+<div class="box example"><span class="tag">Worked example: the call</span>
+<div class="mb">N(d₁): N(0.1500) = 0.5596
+N(d₂): N(0.0500) = 0.5199
+Strike today: £100 × e to the
+  power −(0.04 × 0.25)
+= £99.0050
+S × N(d₁): £100 × N(0.1500)
+= £55.9618
+K today × N(d₂): £99.0050 × N(0.0500)
+= £51.4765
+Call: £55.9618 − £51.4765
+= <span class="hl">£4.49</span></div>
+<p class="pln">The call is worth £4.49. It is at the money, so all of that is time value: the price of the chance that the share ends above £100. The pieces are worked to four places so that the subtraction gives the price to the penny.</p></div>
+<p>The two pieces have a meaning. In the risk-neutral world of Module 3, N(d₂) is the chance that the call ends in the money, so the strike's value today times N(d₂) is what the holder expects to pay, discounted. S × N(d₁) is the discounted average of the share's value at expiry over the cases where it ends above the strike. The price is the difference: the risk-neutral average payoff, discounted.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>N(d₂) here is 0.5199. So is there a 51.99% chance that this call pays out?</p>
+<details><summary>Show the answer</summary>
+<p><strong>Not as a forecast.</strong> 51.99% is the chance in the risk-neutral world, where the share grows on average only as fast as money in the bank. Real investors expect more from a share than the bank pays, so the real chance is usually higher, and nobody knows it exactly. The price doesn't need it, as Module 3 showed.</p>
+</details></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Where do the trees of Module 3 come in?</p>
+<p>A Cox, Ross and Rubinstein tree with more and more steps gives prices that close in on this one: Module 3's table did it for Hull's example. The formula is the limit of the trees, worked once.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Call = S × N(d₁) − strike today × N(d₂).</li>
+<li>N(d₂) is the risk-neutral chance of ending in the money.</li>
+<li>The price is an average in the risk-neutral world, discounted.</li></ol></div>
+
+<h2><span class="num">3</span>The put, and the five inputs</h2>
+<p>Put-call parity (Module 1) gives the put with the same strike and expiry without a second formula: call − put = S − K e^(−rT), so put = call − S + K e^(−rT).</p>
+<div class="box example"><span class="tag">Worked example: the put</span>
+<div class="mb">Put: £4.4852 − £100 + £99.0050
+= <span class="hl">£3.49</span></div>
+<p class="pln">The put is worth £3.49, less than the call's £4.49 although both are at the money: at a rate above nought the strike's value today, £99.0050, is below the share price, and parity puts the gap between the call and the put at exactly that difference.</p></div>
+<p>Each row of the table changes one input from the example and works both prices again with the formula.</p>
+<div class="tw"><table><thead><tr><th>Changed</th><th class="n">Call</th><th class="n">Put</th></tr></thead>
+<tbody><tr><td>None</td><td class="n">£4.49</td><td class="n">£3.49</td></tr><tr><td>Share £105</td><td class="n">£7.75</td><td class="n">£1.75</td></tr><tr><td>Strike £105</td><td class="n">£2.39</td><td class="n">£6.35</td></tr><tr><td>Six months</td><td class="n">£6.63</td><td class="n">£4.65</td></tr><tr><td>Volatility 25%</td><td class="n">£5.47</td><td class="n">£4.48</td></tr><tr><td>Rate 5%</td><td class="n">£4.61</td><td class="n">£3.37</td></tr></tbody></table></div>
+<p class="pln">A higher share price lifts the call and lowers the put; a higher strike does the reverse. More time and more volatility lift both, because both widen the spread of outcomes and an option's payoff can't go below nought. A higher rate lowers the strike's value today, which lifts the call and lowers the put a little. Here a £5 rise in the share moves the call more than 5% points of volatility do.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>If the volatility doubles from 20% to 40%, does the call's price double from £4.49 to £8.97?</p>
+<details><summary>Show the answer</summary>
+<p><strong>Nearly, not exactly.</strong> The formula gives £8.43. For an at-the-money option the price is close to proportional to the volatility, but the drift term and the curve's shape stop it being exact.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Put = call − S + strike today.</li>
+<li>Time and volatility lift calls and puts alike.</li>
+<li>The share price and the strike push them in opposite directions.</li></ol></div>
+
+<h2><span class="num">4</span>Where the model is wrong</h2>
+<p>Every assumption the formula makes is broken by real markets, which is why its price is a reference, not a fact about the option:</p>
+<div class="tw"><table><thead><tr><th>The model assumes</th><th>Real markets</th></tr></thead>
+<tbody><tr><td>A fixed volatility</td><td>Volatility changes, and options at different strikes trade at different implied volatilities (Module 7).</td></tr><tr><td>The log price moves smoothly, like a normal curve</td><td>Prices jump, and large moves come more often than a normal curve allows.</td></tr><tr><td>No costs, and trading at any moment</td><td>Spreads and commissions are paid, and markets close.</td></tr><tr><td>A fixed interest rate</td><td>Rates change; for a few months the effect is small.</td></tr><tr><td>European exercise, no dividends</td><td>Many traded share options can be exercised early, and many shares pay dividends.</td></tr></tbody></table></div>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">d₁: (0.000000 + 0.015000) ÷ 0.100000
+= 0.1500
+d₂: 0.1500 − 0.100000 = 0.0500
+Call: £55.9618 − £51.4765
+= £4.49
+Put: £4.4852 − £100 + £99.0050
+= £3.49</div>
+<p class="pln">The call is worth £4.49 and the put £3.49. Doubling the volatility to 40% takes the call to £8.43: close to twice £4.49, which is £8.97, but not exactly.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> With d₁ = 0.1500 and σ√T = 0.100000, what is d₂?</p>
+<p><strong>Q2.</strong> The call is worth £4.4852 and the strike today £99.0050. What is the put on a share at £100?</p>
+<p><strong>Q3.</strong> Someone says N(d₂) = 0.5199 means the call pays out 51.99% of the time. Are they right?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 0.0500.</strong> 0.1500 − 0.100000 = 0.0500.<br>
+<em>Think: "One spread below d₁."</em></p>
+<p><strong>Q2. £3.49.</strong> £4.4852 − £100 + £99.0050 = £3.49.<br>
+<em>Think: "Parity: put = call − S + strike today."</em></p>
+<p><strong>Q3. No.</strong> It is the chance in the risk-neutral world the price is worked in, not a forecast of what will happen.<br>
+<em>Think: "Risk-neutral, not real."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> N(d₂) is the real chance of ending in the money. <span class="right">Right:</span> it is the risk-neutral chance, 51.99% here.</li>
+<li><span class="wrong">Wrong:</span> subtract the strike, not its value today. <span class="right">Right:</span> use the strike today, £99.0050.</li>
+<li><span class="wrong">Wrong:</span> work the price from pieces rounded to the penny. <span class="right">Right:</span> keep the pieces to four places: £55.9618 − £51.4765 = £4.49.</li>
+<li><span class="wrong">Wrong:</span> twice the volatility, twice the price. <span class="right">Right:</span> nearly: £8.43 against £8.97.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">d₁ = (ln(S ÷ K)
+  + (r + σ² ÷ 2) × T) ÷ (σ√T)
+d₂ = d₁ − σ√T
+Call = S × N(d₁) − K e^(−rT) × N(d₂)
+Put = K e^(−rT) × N(−d₂)
+  − S × N(−d₁)
+Put = call − S + K e^(−rT)</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The price comes from five inputs and two values of N.</li>
+<li>Its assumptions never hold exactly.</li>
+<li>It is a reference, not a forecast.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="dec6" data-answer="0.1">
+<p class="pq-q"><strong>1.</strong> What is σ√T for a volatility of 20% and three months?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.100000</strong></p>
+<p>0.20 × 0.500000 = 0.100000.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec4" data-answer="0.15">
+<p class="pq-q"><strong>2.</strong> What is d₁ in the example?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.1500</strong></p>
+<p>(0.000000 + 0.015000) ÷ 0.100000 = 0.1500.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec4" data-answer="0.04999999999999999">
+<p class="pq-q"><strong>3.</strong> What is d₂ in the example?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.0500</strong></p>
+<p>0.1500 − 0.100000 = 0.0500.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="4.485236409022086">
+<p class="pq-q"><strong>4.</strong> What is the call worth?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£4.49</strong></p>
+<p>£55.9618 − £51.4765 = £4.49.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="3.4902197839388975">
+<p class="pq-q"><strong>5.</strong> What is the put with the same strike worth?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£3.49</strong></p>
+<p>£4.4852 − £100 + £99.0050 = £3.49.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;The real chance the call ends in the money&quot;,&quot;The risk-neutral chance the call ends in the money&quot;,&quot;The call's delta&quot;]" data-answer="The risk-neutral chance the call ends in the money">
+<p class="pq-q"><strong>6.</strong> What is N(d₂)?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The risk-neutral chance the call ends in the money</strong></p>
+<p>N(0.0500) = 0.5199, in the world where the share grows only as fast as money in the bank.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;the call dearer and the put cheaper&quot;,&quot;both dearer&quot;,&quot;both cheaper&quot;]" data-answer="both dearer">
+<p class="pq-q"><strong>7.</strong> More volatility makes:</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>both dearer</strong></p>
+<p>At 25%: call £5.47, put £4.48, against £4.49 and £3.49.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="bsprice">
+<h2>Tool: Black-Scholes calculator</h2>
+<p>Choose a call or a put and type the five inputs. It works out d₁, d₂, the price and the price of the other option from put-call parity.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 5 takes the first of the Greeks, delta: how far the price moves with the share, and how many shares hedge an option.</p>
+</div>
+</main>
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:risk-notice -->
+<aside class="mw-notice" role="note"><strong>Capital at risk.</strong> The value of an investment can fall as well as rise, and leveraged products can lose more than the money first put in, or lose it quickly.</aside>
+<!-- /gen:risk-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/options-engine.js"></script>
+<script src="/assets/options-tools.js"></script>
+</body>
+</html>

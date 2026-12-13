@@ -11,7 +11,8 @@
  * learner types is shown with textContent, never as HTML. Nothing is stored or
  * sent.
  *
- * Tools: optpayoff (Options Module 1), optrange (Module 2), optbinom (Module 3).
+ * Tools: optpayoff (Options Module 1), optrange (Module 2), optbinom (Module 3),
+ * bsprice (Module 4), optdelta (Module 5), greeks (Module 6).
  */
 (function () {
   'use strict';
@@ -207,7 +208,234 @@
     run();
   }
 
+  // --- The Black-Scholes inputs, shared by Modules 4 to 6 -----------------------------------------------
+  // Reads the five inputs; returns them, or an error message.
+  function bsInputs(v) {
+    var S = number(v.S.value, 1000000), K = number(v.K.value, 10000000), m = number(v.m.value, 60),
+      vol = number(v.vol.value, 200), rate = number(v.rate.value, 20);
+    if (!(S > 0) || !placesOk(v.S.value, 2)) return { error: 'The share price must be an amount of pounds above 0 and no more than 1,000,000, with at most two decimal places, such as 100.' };
+    if (!(K > 0) || !placesOk(v.K.value, 2)) return { error: 'The strike must be an amount of pounds above 0 and no more than 10,000,000, with at most two decimal places, such as 100.' };
+    if (K < S / 10 || K > S * 10) return { error: 'The strike must be between a tenth of the share price and ten times it: further out, the option is all but certain to be exercised or not.' };
+    if (!(m >= 1 && m === Math.round(m))) return { error: 'The months to expiry must be a whole number from 1 to 60, such as 3.' };
+    if (!(vol >= 1) || !placesOk(v.vol.value, 1)) return { error: 'The volatility must be a percentage from 1 to 200, with at most one decimal place, such as 20.' };
+    if (!(rate >= 0) || !placesOk(v.rate.value, 2)) return { error: 'The interest rate must be a percentage from 0 to 20, with at most two decimal places, such as 4.' };
+    return { S: S, K: K, m: m, years: m / 12, sigma: vol / 100, r: rate / 100, volText: typed(vol, v.vol.value), rateText: typed(rate, v.rate.value) };
+  }
+  function bsFields(form, S, K, m) {
+    return {
+      S: field(form, 'Share price (£)', S || '100'), K: field(form, 'Strike (£)', K || '100'), m: field(form, 'Months to expiry', m || '3'),
+      vol: field(form, 'Volatility (% a year)', '20'), rate: field(form, 'Interest (% a year, taken continuously)', '4')
+    };
+  }
+  var BS_HELP = 'A European option on a share with no dividends, in the Black-Scholes model: the log of the share price moves smoothly with the volatility you type, fixed, and money earns the rate you type, taken continuously. No costs.';
+  // The working of d₁ and d₂. Each figure is shown with enough places (four at
+  // least) that every line of working gives the result shown.
+  function signedDec(x, dp) { return (Number(N.decimals(x, dp)) < 0 ? '−' : '') + fixed(Math.abs(x), dp); }
+  function dLines(x) {
+    var root = Math.sqrt(x.years), sd = x.sigma * root, logSK = Math.log(x.S / x.K), half = x.sigma * x.sigma / 2, drift = (x.r + half) * x.years;
+    var d1 = (logSK + drift) / sd, d2 = d1 - sd, p, sdS, logS, driftS, rootS, halfS;
+    // The places for the spread, ln(S ÷ K) and the drift: the fewest at which
+    // the d₁ line gives d₁, and d₁, shown with enough places, less the spread
+    // gives d₂.
+    var d1S;
+    for (p = 4; p <= 14; p++) {
+      sdS = Number(N.decimals(sd, p)); logS = Number(N.decimals(logSK, p)); driftS = Number(N.decimals(drift, p));
+      if (!roundsTo((logS + driftS) / sdS, d1, 4)) continue;
+      d1S = N.shownSoThat(d1, 4, function (q) { return roundsTo(q - sdS, d2, 4); });
+      if (roundsTo(Number(d1S) - sdS, d2, 4)) break;
+    }
+    if (p > 14) { p = 14; sdS = Number(N.decimals(sd, p)); d1S = N.shownSoThat(d1, 4, function (q) { return roundsTo(q - sdS, d2, 4); }); }
+    var places = p;
+    rootS = N.shownSoThat(root, 4, function (q) { return roundsTo(x.sigma * q, sd, places); });
+    halfS = N.shownSoThat(half, 4, function (h) { return roundsTo((x.r + h) * x.m / 12, drift, places); });
+    var sigmaS = N.decimals(x.sigma, 3), rS = N.decimals(x.r, 4);
+    var lines = [
+      'Years: ' + x.m + ' ÷ 12 = ' + N.decimals(x.years, 4),
+      'Square root of the years:',
+      '  ' + rootS,
+      'σ√T: ' + sigmaS + ' × ' + rootS + ' = ' + N.decimals(sd, places),
+      'ln(S ÷ K): ln(' + money(x.S) + ' ÷ ' + money(x.K) + ')',
+      '= ' + signedDec(logSK, places),
+      'Half σ²: ' + sigmaS + ' × ' + sigmaS + ' ÷ 2 = ' + halfS,
+      'Drift: (' + rS + ' + ' + halfS + ') × ' + x.m + ' ÷ 12',
+      '= ' + N.decimals(drift, places),
+      'd₁: (' + signedDec(logSK, places) + ' + ' + N.decimals(drift, places) + ') ÷ ' + N.decimals(sd, places),
+      '= ' + signedDec(d1, 4),
+      'd₂: ' + (Number(d1S) < 0 ? '−' : '') + d1S.replace('-', '') + ' − ' + N.decimals(sd, places) + ' = ' + signedDec(d2, 4)
+    ];
+    return { lines: lines, d1: d1, d2: d2, sd: sd };
+  }
+  // The fewest places, from two, at which a − b, as shown, rounds to `is` to the penny.
+  function placesFor(a, b, is) {
+    for (var dp = 2; dp <= 8; dp++) if (roundsTo(Number(N.decimals(a, dp)) - Number(N.decimals(b, dp)), is, 2)) return dp;
+    return 8;
+  }
+
+  // --- Options Module 4: the Black-Scholes price ---------------------------------------------------------
+  function bsTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', BS_HELP + ' Choose a call or a put and type the five inputs. It works out d₁ and d₂, the price, and the price of the other option from put-call parity.'));
+    var typeIn = select(form, 'Option', [['call', 'Call'], ['put', 'Put']], 'call');
+    var f = bsFields(form);
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var type = typeIn.value === 'put' ? 'put' : 'call', x = bsInputs(f);
+      if (x.error) return show(out, [problem(x.error)]);
+      var g = O.greeks(type, x.S, x.K, x.r, x.sigma, x.years), other = O.blackScholes(type === 'call' ? 'put' : 'call', x.S, x.K, x.r, x.sigma, x.years);
+      var w = dLines(x), pv = x.K * Math.exp(-x.r * x.years);
+      var partA = x.S * g.n1, partB = pv * g.n2;
+      var callP = type === 'call' ? g.price : other.price, putP = type === 'call' ? other.price : g.price;
+      var dp = placesFor(partA, partB, callP);
+      // Parity: put = call − S + strike today, with the call and the strike today shown to enough places.
+      var dq = 2;
+      while (dq < 8 && !roundsTo(Number(N.decimals(callP, dq)) - x.S + Number(N.decimals(pv, Math.max(dp, dq))), putP, 2)) dq++;
+      var pvPlaces = Math.max(dp, dq);
+      var lines = w.lines.concat([
+        'N(d₁): N(' + signedDec(w.d1, 4) + ') = ' + fixed(g.n1, 4),
+        'N(d₂): N(' + signedDec(w.d2, 4) + ') = ' + fixed(g.n2, 4),
+        'Strike today: ' + money(x.K) + ' × e to the',
+        '  power −(' + N.decimals(x.r, 4) + ' × ' + N.decimals(x.years, 4) + ')',
+        '= ' + money(pv, pvPlaces),
+        'S × N(d₁): ' + money(x.S) + ' × N(' + signedDec(w.d1, 4) + ')',
+        '= ' + money(partA, dp),
+        'Strike today × N(d₂):',
+        '  ' + money(pv, pvPlaces) + ' × N(' + signedDec(w.d2, 4) + ')',
+        '= ' + money(partB, dp),
+        'Call: ' + money(partA, dp) + ' − ' + money(partB, dp),
+        '= ' + money(callP),
+        'Put: ' + money(callP, dq) + ' − ' + money(x.S) + ' + ' + money(pv, pvPlaces),
+        '= ' + money(putP)
+      ]);
+      var name = type === 'call' ? 'call' : 'put', otherName = type === 'call' ? 'put' : 'call';
+      var text = 'With ' + x.m + (x.m === 1 ? ' month' : ' months') + ' to run, a volatility of ' + x.volText + '% and interest of ' + x.rateText + '%, the ' + name + ' with a strike of ' + money(x.K) + ' on a share at ' + money(x.S) + ' is worth ' + money(g.price) +
+        ', and the ' + otherName + ' with the same strike ' + money(other.price) + '. N(d₂), ' + fixed(g.n2 * 100, 2) + '%, is the chance the call ends in the money in the risk-neutral world the price is worked in, not a forecast. The model\'s assumptions (fixed volatility, smooth prices, no costs) never hold exactly.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    typeIn.addEventListener('change', run);
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Options Module 5: delta ---------------------------------------------------------------------------
+  function deltaTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', BS_HELP + ' Choose a call or a put, type the five inputs, a move in the share price (a fall with a minus sign) and a number of options sold. It works out delta, the change delta estimates, the change the formula gives, and the shares that hedge the options sold.'));
+    var typeIn = select(form, 'Option', [['call', 'Call'], ['put', 'Put']], 'call');
+    var f = bsFields(form);
+    var moveIn = field(form, 'Move in the share (£)', '1');
+    var countIn = field(form, 'Options sold', '1,000');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var type = typeIn.value === 'put' ? 'put' : 'call', x = bsInputs(f);
+      if (x.error) return show(out, [problem(x.error)]);
+      var mv = Number(String(moveIn.value).replace(/[£,\s]/g, '').replace('−', '-')), n = number(countIn.value, 1000000);
+      if (!isFinite(mv) || mv === 0 || !placesOk(moveIn.value, 2) || x.S + mv <= 0 || Math.abs(mv) > x.S) return show(out, [problem('The move must be an amount of pounds other than nought, with at most two decimal places, that leaves the share price above nought, such as 1 or −1.')]);
+      if (!(n >= 1 && n === Math.round(n))) return show(out, [problem('The options sold must be a whole number from 1 to 1,000,000, such as 1,000.')]);
+      var g = O.greeks(type, x.S, x.K, x.r, x.sigma, x.years), after = O.blackScholes(type, x.S + mv, x.K, x.r, x.sigma, x.years).price;
+      var est = g.delta * mv, change = after - g.price, hedge = n * g.delta;
+      var dS = N.shownSoThat(g.delta, 4, function (q) { return roundsTo(q * mv, est, 2) && roundsTo(n * q, hedge, 2); });
+      var dp = placesFor(after, g.price, change);
+      var signed = function (v, places) { return (Number(N.decimals(v, places)) < 0 ? '−' : '') + fixed(Math.abs(v), places); };
+      var dText = (g.delta < 0 ? '−' : '') + dS.replace('-', '');
+      var mvText = mv < 0 ? '(−' + money(-mv) + ')' : money(mv);
+      var lines = [
+        'd₁: ' + signedDec(g.d1, 4),
+        type === 'call' ? 'Delta: N(d₁) = ' + dText : 'Delta: N(d₁) − 1 = ' + dText,
+        'Estimate: ' + dText + ' × ' + mvText + ' = ' + (est < 0 ? '−' : '') + money(Math.abs(est)),
+        'Price now, by the formula:',
+        '  ' + money(g.price, dp),
+        'Price at ' + money(x.S + mv) + ', by the formula:',
+        '  ' + money(after, dp),
+        'Change: ' + money(after, dp) + ' − ' + money(g.price, dp),
+        '= ' + (change < 0 ? '−' : '') + money(Math.abs(change)),
+        'Hedge: ' + fixed(n, 0) + ' × ' + dText,
+        '= ' + signed(hedge, 2) + ' shares'
+      ];
+      var name = type === 'call' ? 'call' : 'put';
+      var text = 'The ' + name + '\'s delta is ' + dText + ': its price moves about ' + fixed(Math.abs(g.delta), 4) + ' of a pound for each pound the share moves' + (g.delta < 0 ? ', the other way' : '') + '. For a move of ' + (mv < 0 ? '−' : '') + money(Math.abs(mv)) + ' delta estimates ' + (est < 0 ? '−' : '') + money(Math.abs(est)) + ' and the formula gives ' + (change < 0 ? '−' : '') + money(Math.abs(change)) + '; the gap grows with the size of the move. ' +
+        'Someone who has sold ' + fixed(n, 0) + ' of these ' + name + 's ' + (hedge >= 0 ? 'holds ' + signed(hedge, 2) + ' shares' : 'sells ' + fixed(-hedge, 2) + ' shares short') + ' to hedge them, and must redo it as delta changes. Delta is not the chance the option pays.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    typeIn.addEventListener('change', run);
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Options Module 6: the Greeks ---------------------------------------------------------------------
+  function greeksTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', BS_HELP + ' Choose a call or a put and type the five inputs. It works out delta, gamma, theta for a calendar day (a year\'s theta divided by 365), and vega and rho for one point (a hundredth), and checks the Black-Scholes equation.'));
+    var typeIn = select(form, 'Option', [['call', 'Call'], ['put', 'Put']], 'call');
+    var f = bsFields(form);
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var type = typeIn.value === 'put' ? 'put' : 'call', x = bsInputs(f);
+      if (x.error) return show(out, [problem(x.error)]);
+      var g = O.greeks(type, x.S, x.K, x.r, x.sigma, x.years), root = Math.sqrt(x.years), sd = x.sigma * root;
+      var sgn = function (v, dp) { return (Number(N.decimals(v, dp)) < 0 ? '−' : '') + fixed(Math.abs(v), dp); };
+      var gDp = 4; while (gDp < 12 && Number(N.decimals(g.gamma, gDp)) === 0) gDp++;
+      var sdS = N.decimals(sd, 8), rootS = N.decimals(root, 8);
+      var vega = g.vega / 100, vDp = vega >= 1 ? 2 : 4; while (vDp < 12 && Number(N.decimals(vega, vDp)) === 0) vDp++;
+      // One height of the curve, shown with enough places for both the gamma line and the vega line.
+      var hS = N.shownSoThat(g.pdf, 6, function (h) {
+        return roundsTo(h / (x.S * Number(sdS)), g.gamma, gDp) && roundsTo(x.S * Number(rootS) * h / 100, vega, vDp);
+      });
+      var thetaDay = g.theta / 365, tDp = 4; while (tDp < 12 && Number(N.decimals(thetaDay, tDp)) === 0) tDp++;
+      var thS = N.shownSoThat(g.theta, 4, function (q) { return roundsTo(q / 365, thetaDay, tDp); });
+      var rho = g.rho / 100, rhs = x.r * g.price;
+      var lhs = g.theta + x.sigma * x.sigma * x.S * x.S * g.gamma / 2 + x.r * x.S * g.delta;
+      var pS = N.shownSoThat(g.price, 4, function (q) { return roundsTo(x.r * q, rhs, 6); });
+      // Far enough from the strike, the curve's height is nought to twelve places and gamma and vega with it.
+      var tiny = Number(hS) === 0;
+      var lines = [
+        'd₁: ' + sgn(g.d1, 4) + '; σ√T: ' + sdS,
+        'Delta' + (type === 'call' ? ': N(d₁)' : ': N(d₁) − 1') + ' = ' + sgn(g.delta, 4),
+        'Height of the curve at d₁:',
+        '  e to the power −d₁² ÷ 2, over √(2π)',
+        '= ' + hS
+      ].concat(tiny ? ['Gamma and vega: below 0.000000000001'] : [
+        'Gamma: ' + hS + ' ÷ (' + money(x.S) + ' × ' + sdS + ')',
+        '= ' + N.decimals(g.gamma, gDp)
+      ], [
+        'Theta a year, by the formula:',
+        '  ' + (Number(thS) < 0 ? '−' : '') + thS.replace('-', ''),
+        'A day: ' + (Number(thS) < 0 ? '−' : '') + thS.replace('-', '') + ' ÷ 365',
+        '= ' + (thetaDay < 0 ? '−' : '') + money(Math.abs(thetaDay), tDp),
+      ], tiny ? [] : [
+        'Vega a point:',
+        '  ' + money(x.S) + ' × ' + rootS + ' × ' + hS + ' ÷ 100',
+        '= ' + money(vega, vDp)
+      ], [
+        'Rho a point, by the formula:',
+        '  ' + (rho < 0 ? '−' : '') + money(Math.abs(rho), 4),
+        'Equation, left: θ + ½σ²S²Γ + rSΔ',
+        '= ' + sgn(lhs, 6),
+        'Right: ' + N.decimals(x.r, 4) + ' × ' + pS + ' = ' + sgn(rhs, 6)
+      ]);
+      var name = type === 'call' ? 'call' : 'put';
+      var text = 'The ' + name + ' is worth ' + money(g.price) + '. ' + (tiny ? 'It is so far from the strike that its delta barely moves with the share (gamma below a trillionth); ' : 'Its delta moves by about ' + N.decimals(g.gamma, gDp) + ' for each pound the share moves (gamma); ') +
+        (thetaDay < 0 ? 'it loses about ' + money(-thetaDay, tDp) + ' a day as time passes, nothing else changing' : 'it gains about ' + money(thetaDay, tDp) + ' a day as time passes, as a put deep in the money can') + '; a point of volatility is worth ' + (tiny ? 'next to nothing' : 'about ' + money(vega, vDp)) +
+        ' and a point of interest about ' + (rho < 0 ? '−' : '') + money(Math.abs(rho), 4) + '. Both sides of the Black-Scholes equation come to ' + sgn(rhs, 6) + ': in the model, what a delta hedge gains from moves through gamma, it pays in theta.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    typeIn.addEventListener('change', run);
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
   T.register('optpayoff', payoffTool);
   T.register('optrange', rangeTool);
   T.register('optbinom', binomialTool);
+  T.register('bsprice', bsTool);
+  T.register('optdelta', deltaTool);
+  T.register('greeks', greeksTool);
 })();

@@ -3,8 +3,8 @@
  * Payoffs and profits for calls and puts, bought or sold; intrinsic and time
  * value; put-call parity; price ranges for a lognormal share price; the
  * binomial model (one step with its hedge, any number of steps with stated up
- * and down moves, and the Cox-Ross-Rubinstein tree from a volatility); and the
- * Black-Scholes price. European options, no dividends, continuous interest.
+ * and down moves, and the Cox-Ross-Rubinstein tree from a volatility); the
+ * Black-Scholes price and its Greeks (delta, gamma, theta, vega, rho). European options, no dividends, continuous interest.
  *
  * Every function is plain arithmetic with no rounding: figures are rounded for
  * display only, by /assets/tool-numbers.js. scripts/test-options-engine.js
@@ -77,6 +77,31 @@
     return { price: price, d1: d1, d2: d2, n1: normCdf(d1), n2: normCdf(d2) };
   }
 
+  // The height of the standard normal curve at x.
+  function normPdf(x) { return Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI); }
+
+  // --- The Greeks ------------------------------------------------------------------------------------
+  // How the Black-Scholes price moves with each input, for one option on one
+  // share. Per unit of each input: delta per £1 of share price, gamma per £1
+  // (the change in delta), theta per year that passes (negative when the
+  // price falls as time passes), vega per 1.00 of volatility (100 points),
+  // rho per 1.00 of the yearly rate. The lessons and tools divide theta by 365
+  // for a calendar day and vega and rho by 100 for one point.
+  function greeks(type, S, K, r, sigma, T) {
+    var b = blackScholes(type, S, K, r, sigma, T);
+    if (!b) return null;
+    var root = Math.sqrt(T), pdf = normPdf(b.d1), disc = K * Math.exp(-r * T), call = type === 'call';
+    var decay = -S * pdf * sigma / (2 * root);
+    return {
+      price: b.price, d1: b.d1, d2: b.d2, n1: b.n1, n2: b.n2, pdf: pdf,
+      delta: call ? b.n1 : b.n1 - 1,
+      gamma: pdf / (S * sigma * root),
+      theta: call ? decay - r * disc * b.n2 : decay + r * disc * normCdf(-b.d2),
+      vega: S * root * pdf,
+      rho: call ? T * disc * b.n2 : -T * disc * normCdf(-b.d2)
+    };
+  }
+
   // --- The binomial model --------------------------------------------------------------------------
   // One step: the share goes from S to S u or S d, and money in the bank grows
   // by the factor `growth` (e^(r dt) for a rate r a year taken continuously over
@@ -113,7 +138,7 @@
 
   var api = {
     payoff: payoff, profit: profit, breakEven: breakEven, intrinsic: intrinsic, timeValue: timeValue,
-    parityGap: parityGap, spread: spread, range: range, normCdf: normCdf, blackScholes: blackScholes,
+    parityGap: parityGap, spread: spread, range: range, normCdf: normCdf, normPdf: normPdf, blackScholes: blackScholes, greeks: greeks,
     movesOk: movesOk, oneStep: oneStep, MOST_STEPS: MOST_STEPS, tree: tree, crr: crr
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
