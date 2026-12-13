@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progressive jackpots: Slots Maths Module 6 | MathsWins</title>
+<meta name="description" content="How a slot's progressive jackpot is funded, how the return to player rises with the pot, the break-even pot, and how few players ever win it.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/slots/module-6/">
+<meta property="og:title" content="Progressive jackpots: Slots Maths Module 6">
+<meta property="og:description" content="How a slot's progressive jackpot is funded, how the return to player rises with the pot, the break-even pot, and how few players ever win it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/slots/module-6/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Progressive jackpots","description":"How a slot's progressive jackpot is funded, how the return to player rises with the pot, the break-even pot, and how few players ever win it.","url":"https://mathswins.co.uk/academy/slots/module-6/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Slots Maths","url":"https://mathswins.co.uk/academy/slots/","offers":{"@type":"Offer","price":"1.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/slots/06.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="slots" data-module="6">
+
+<div class="kicker"><a href="/academy/slots/">Slots Maths</a> · Module 6</div>
+<h1>Progressive jackpots</h1>
+<p class="sub">Where a growing jackpot's money comes from, how a game's return to player rises with the pot, the pot at which it gives back all it takes, and who gets that return.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>On the course's example game, suppose three sevens pay a growing jackpot pot instead of 1,000 times the stake, and 2% of every stake goes into the pot.</p>
+<p>What does the game return when the pot is 1,000 stakes? At what pot does it give back all it takes? And how likely is one player to win it in 10,000 spins?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A progressive jackpot's return to player rises with the pot, but almost all of it is paid to the few who hit it; everyone else plays the game without it.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Where the pot comes from</div>
+<div><b>2</b>The return at a given pot</div>
+<div><b>3</b>Who gets the return</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Explain where a progressive jackpot's money comes from.</li>
+<li>Work out a game's return to player at a given pot.</li>
+<li>Work out the pot at which a game returns all it takes.</li>
+<li>Work out the chance of hitting a jackpot at least once in a number of spins.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Slots Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="full"><div class="name">Full course</div><div class="price"><span data-price="slots.full"></span></div><div class="range">Every module</div><a class="buy" href="https://buy.stripe.com/8x29AM633aFVaN5cz7cwg0t" target="_blank" rel="noopener">Get the full course</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/slots/">See everything in Slots Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>A large jackpot figure is shown to make the game look generous. The sums show what it adds to the return, and to whom.</div>
+
+<h2><span class="num">1</span>Where the pot comes from</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Progressive jackpot</dfn>: a top prize that grows, because a share of every stake is added to it, until someone wins it; then it starts again from a set amount.</p></div>
+<p>Suppose 2% of every stake goes into the pot. Over all players and a very long time, everything added comes back out as jackpots, so the game returns its other lines plus that share:</p>
+<div class="box example"><span class="tag">Worked example: the return without the jackpot</span>
+<div class="mb">No sevens: 31,405 − 1,000 = 30,405
+RTP without the jackpot:
+  30,405 ÷ 32,768 = <span class="hl">92.79%</span>
+All players, long run:
+  92.79% + 2% = 94.79%
+Pot growth between jackpots:
+  2% × 32,768 = 655.36 stakes</div>
+<p class="pln">Without the jackpot the game returns 92.79%. Over all players, the pot adds back the 2% it collected, 94.79% in all. Between jackpots, a pot grows by 655.36 stakes on average.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The pot is made of players' stakes.</li>
+<li>All players together get back the other lines plus what the pot collects.</li></ol></div>
+
+<h2><span class="num">2</span>The return at a given pot</h2>
+<p>For one spin, the pot is a prize like any other: the one outcome in 32,768 that hits it returns the pot.</p>
+<div class="box example"><span class="tag">Worked example: two pots</span>
+<div class="mb">Pot of 1,000: 30,405 + 1,000 = 31,405
+  31,405 ÷ 32,768 = 95.84%
+Pot of 5,000: 30,405 + 5,000 = 35,405
+  35,405 ÷ 32,768 = 108.05%
+Break-even pot:
+  32,768 − 30,405 = <span class="hl">2,363</span></div>
+<p class="pln">At a pot of 1,000 stakes the game returns 95.84%; at 5,000, 108.05%. Above 2,363 stakes it returns more than it takes, on average, for each spin played while the pot is that size.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Everything else returns thirty thousand four hundred and five. Add the pot. Divide by thirty-two thousand seven hundred and sixty-eight."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>RTP at a pot = (other lines + pot) ÷ outcomes.</li>
+<li>Break-even pot = outcomes − what the other lines return.</li></ol></div>
+
+<h2><span class="num">3</span>Who gets the return</h2>
+<p>The jackpot's share of the return goes only to the players who hit it. The chance of missing on one spin is 32,767 in 32,768; to miss on every one of 10,000 spins, that chance happens 10,000 times over.</p>
+<div class="box example"><span class="tag">Worked example: 10,000 spins</span>
+<div class="mb">Miss on one spin: 32,767 ÷ 32,768
+Miss all: that, to the power 10,000
+Miss them all: 73.70%
+At least one: 100% − 73.70% = <span class="hl">26.30%</span></div>
+<p class="pln">In 10,000 spins, a player hits the jackpot at least once 26.30% of the time. The other 73.70% never do, and get back only the 92.79% the other lines return.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>The pot is 5,000 stakes, so the game returns 108.05%. Will most players come out ahead?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> The 108.05% is an average that includes the jackpot. Even over 10,000 spins, 73.70% of players never hit it and play a 92.79% game. And when someone else wins the pot, it starts again from its set amount: on a game shared by many players, the pot, and so the figure, changes from one spin to the next.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Most players never hit the jackpot.</li>
+<li>Without it, they play the game's lower base return.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Pot of 1,000: 31,405 ÷ 32,768 = 95.84%
+Break-even: 32,768 − 30,405 = 2,363
+Hit in 10,000 spins: 26.30%</div>
+<p class="pln">At 1,000 stakes the game returns 95.84%, as the example game does. It would take a pot of 2,363 stakes to return all it takes, and one player hits it in 10,000 spins only 26.30% of the time.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What does the game return without the jackpot?</p>
+<p><strong>Q2.</strong> What does it return when the pot is 5,000 stakes?</p>
+<p><strong>Q3.</strong> In 10,000 spins, how often does a player never hit the jackpot?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 92.79%.</strong> 30,405 ÷ 32,768 = 92.79%.<br>
+<em>Think: "Take the sevens out."</em></p>
+<p><strong>Q2. 108.05%.</strong> 30,405 + 5,000 = 35,405; 35,405 ÷ 32,768 = 108.05%.<br>
+<em>Think: "Add the pot back in."</em></p>
+<p><strong>Q3. 73.70% of the time.</strong> The chance of missing on every spin; 100% − 26.30% = 73.70%.<br>
+<em>Think: "Nearly three in four never see it."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> a big pot is free money from the casino. <span class="right">Right:</span> it is made of players' stakes.</li>
+<li><span class="wrong">Wrong:</span> a return above 100% means most players win. <span class="right">Right:</span> most never hit the pot: 73.70% over 10,000 spins.</li>
+<li><span class="wrong">Wrong:</span> the advertised return is what every player gets. <span class="right">Right:</span> without the jackpot it is 92.79% here.</li>
+<li><span class="wrong">Wrong:</span> the pot's size is fixed while you play. <span class="right">Right:</span> on a shared game it resets whenever anyone wins it.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">RTP at a pot = (other lines + pot)
+  ÷ outcomes
+Break-even pot = outcomes
+  − other lines' return
+At least one hit = 100% − miss chance
+  to the power of the spins</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The pot raises the average return, not the typical one.</li>
+<li>Most of a jackpot's return goes to very few players.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="pct2" data-answer="0.927886962890625">
+<p class="pq-q"><strong>1.</strong> What does the game return without the jackpot?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>92.79%</strong></p>
+<p>30,405 ÷ 32,768 = 92.79%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="1.080474853515625">
+<p class="pq-q"><strong>2.</strong> What does it return at a pot of 5,000 stakes?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>108.05%</strong></p>
+<p>35,405 ÷ 32,768 = 108.05%.</p>
+</details>
+</div>
+<div class="box pq" data-format="count" data-answer="2363">
+<p class="pq-q"><strong>3.</strong> At what pot, in stakes, does it return all it takes?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>2,363</strong></p>
+<p>32,768 − 30,405 = 2,363.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.2630096186457004">
+<p class="pq-q"><strong>4.</strong> How likely is a player to hit the jackpot at least once in 10,000 spins?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>26.30%</strong></p>
+<p>100% − 73.70% = 26.30%.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec2" data-answer="655.36">
+<p class="pq-q"><strong>5.</strong> By how many stakes does the pot grow between jackpots, on average, if 2% of every stake goes into it?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>655.36</strong></p>
+<p>2% × 32,768 = 655.36.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;The casino's profits&quot;,&quot;A share of players' stakes&quot;,&quot;A separate prize fund&quot;]" data-answer="A share of players' stakes">
+<p class="pq-q"><strong>6.</strong> Where does a progressive jackpot's money come from?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>A share of players' stakes</strong></p>
+<p>A share of every stake is added to the pot until someone wins it.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="jackpot">
+<h2>Tool: Jackpot calculator</h2>
+<p>Type a pot, in stakes, and a number of spins. It works out the return to player at that pot, the break-even pot, and the chance of hitting the jackpot at least once.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 7 puts the course together over a whole session: what it costs, how results spread, and how a session looks spin by spin.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/casino-engine.js"></script>
+<script src="/assets/casino-tools.js"></script>
+</body>
+</html>

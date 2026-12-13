@@ -62,8 +62,8 @@
     {
       slug: 'slots', name: "SLOTS MATHS", accent: '#e040fb', modules: 7,
       tiers: { full: 1.99 },
-      desc: "RTP doesn't mean what you think. Near misses are programmed. Bonus features are priced in. We run 1,000 spins live and watch the maths do its thing.",
-      stats: [{ num: "2-15%", label: "House edge", color: "#e040fb" }, { num: "0", label: "Strategies" }, { num: "1k", label: "Live sim spins" }]
+      desc: "What a return to player means, counted from the reels and pay table; near misses on fair reels; volatility; free spins and jackpots valued; a whole session worked out exactly.",
+      stats: [{ num: "7", label: "Modules" }, { num: "Free", label: "Module 1", color: "#e040fb" }, { num: "1", label: "Tier" }]
     },
     {
       slug: 'lottery', name: "LOTTERY MATHS", accent: '#facc15', modules: 6,
