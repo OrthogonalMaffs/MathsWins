@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tokens and costs: Crypto Trading Maths Module 1 | MathsWins</title>
+<meta name="description" content="What a fixed network fee costs a small crypto trade, why a stablecoin's price stays in a band, and when a loan against crypto is liquidated.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/crypto-trading/module-1/">
+<meta property="og:title" content="Tokens and costs: Crypto Trading Maths Module 1">
+<meta property="og:description" content="What a fixed network fee costs a small crypto trade, why a stablecoin's price stays in a band, and when a loan against crypto is liquidated.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/crypto-trading/module-1/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Tokens and costs","description":"What a fixed network fee costs a small crypto trade, why a stablecoin's price stays in a band, and when a loan against crypto is liquidated.","url":"https://mathswins.co.uk/academy/crypto-trading/module-1/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Crypto Trading Maths","url":"https://mathswins.co.uk/academy/crypto-trading/","offers":{"@type":"Offer","price":"9.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/crypto-trading/01.js. Do not edit by hand. -->
+<main class="lesson" data-course="crypto-trading" data-module="1">
+
+<div class="kicker"><a href="/academy/crypto-trading/">Crypto Trading Maths</a> · Module 1</div>
+<h1>Tokens and costs</h1>
+<p class="sub">What a fixed network fee costs a small trade, the band a stablecoin's price stays in, and the price at which a loan against crypto is liquidated.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Someone buys $200 of a coin on a blockchain where each transaction costs a fixed $5, and sells it later. Separately, they hold 1 coin worth $3,000 and borrow $1,500 against it, from a lender that liquidates the loan if the coin's value falls below 150% of the loan.</p>
+<p>What share of the trade do the fees take, and how far must the price rise just to get the $200 back? At what price is the loan liquidated?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A fixed fee weighs most on a small trade, a stablecoin holds its price only within the cost of swapping it back, and a loan against crypto is liquidated at a price you can work out in advance.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Tokens and fixed fees</div>
+<div><b>2</b>Stablecoins and the peg</div>
+<div><b>3</b>Loans against crypto</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out a fixed fee as a share of a trade, and the rise needed to break even.</li>
+<li>Work out the band a redeemable stablecoin's price stays in.</li>
+<li>Work out the collateral ratio of a loan against crypto, the price at which it is liquidated, and the fall that takes it there.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>These sums are settled before any view on the price: the fees decide how far a trade starts behind, and the liquidation price decides how much of a fall a loan can stand.</div>
+
+<h2><span class="num">1</span>Tokens and fixed fees</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Blockchain</dfn>: a shared record of who holds what, kept by many computers and added to in blocks. <dfn>Token</dfn>: a balance on a blockchain, recorded against an address; a coin is the blockchain's own token. <dfn>Network fee</dfn>: what a transaction pays to be added to the record, often a fixed sum whatever the size of the trade.</p></div>
+<p>A percentage fee costs every trade the same share. A fixed fee does not: the smaller the trade, the bigger the share it takes. Suppose a fee of $5 on each transaction, paid once to buy and once to sell, on a trade of $200.</p>
+<div class="box example"><span class="tag">Worked example: $5 each way on $200</span>
+<div class="mb">Each way: $5 ÷ $200 = 2.50%
+Both ways:
+  2 × $5 ÷ $200 = 5.00%
+Coins bought: $200 − $5 = $195
+Rise to get $200 back:
+  ($200 + $5) ÷ ($200 − $5) − 1
+= <span class="hl">5.13%</span></div>
+<p class="pln">Only $195 of coins are bought. To sell for enough to pay the $5 and still have $200, they must be worth $200 + $5, a rise of 5.13%: more than the 5.00% the two fees come to, because the rise is on the smaller sum.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"A fixed fee is a share of the trade. On a small trade it is a big share, so I work it out before the trade, not after."</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Is a $5 fee as costly on a $5,000 trade?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> Both ways it is 0.20% of $5,000, and the rise to break even is 0.20%, against 5.13% on $200.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A fixed fee as a share = fee ÷ trade.</li>
+<li>Rise to break even = (trade + fee) ÷ (trade − fee) − 1.</li></ol></div>
+
+<h2><span class="num">2</span>Stablecoins and the peg</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Stablecoin</dfn>: a token meant to keep a fixed price, usually one US dollar, often because its issuer will swap it for a dollar on request. <dfn>Peg</dfn>: the price it is meant to keep. <dfn>Arbitrage</dfn>: buying in one place and selling in another to take a price gap that costs nothing in risk.</p></div>
+<p>Suppose a stablecoin can be swapped with its issuer for exactly $1, and that buying or selling it and swapping it costs 0.3% of the sum in all. If the market price falls below $1 by more than the cost, a trader can buy it cheap and swap it for $1; if it rises above by more than the cost, a trader can get one for $1 and sell it dear. Each trade pushes the price back.</p>
+<div class="box example"><span class="tag">Worked example: the band</span>
+<div class="mb">Bottom: $1 − 0.3% = $0.997
+Top: $1 + 0.3% = $1.003</div>
+<p class="pln">Between $0.997 and $1.003, a swap gains less than it costs, so nobody gains by trading the price back. Outside that band, they do.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Can a stablecoin's price leave the band?</p>
+<p>Yes. The band rests on being able to swap the coin for a dollar. If traders doubt the issuer can pay, or swapping is paused or limited to some customers, the arbitrage stops working and nothing holds the price. A stablecoin is only as stable as the promise to swap it.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Band = $1 ± the cost of the round trip.</li>
+<li>It holds only while the coin can be swapped for a dollar.</li></ol></div>
+
+<h2><span class="num">3</span>Loans against crypto</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Collateral</dfn>: what a borrower puts up to secure a loan. <dfn>Collateral ratio</dfn>: the collateral's value divided by the loan. <dfn>Liquidation</dfn>: the lender selling the collateral to repay the loan, when the ratio falls below a set threshold.</p></div>
+<p>Some lenders, including programs that run on a blockchain, lend against crypto only if the collateral is worth more than the loan, and liquidate it when the ratio falls to a threshold. Suppose 1 coin worth $3,000, a loan of $1,500, and a threshold of 150%, leaving aside interest and fees.</p>
+<div class="box example"><span class="tag">Worked example: when the loan is liquidated</span>
+<div class="mb">Collateral: 1 × $3,000 = $3,000
+Ratio: $3,000 ÷ $1,500 = 200%
+Liquidated at:
+  $1,500 × 150% ÷ 1 = $2,250
+Fall to there:
+  1 − $2,250 ÷ $3,000
+= <span class="hl">25%</span></div>
+<p class="pln">The coin is worth 200% of the loan. The lender sells it if the coin falls to $2,250, a fall of 25%, so the borrower loses the coin on a fall of that size even if the price comes back the next day.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"The liquidation price is fixed the moment I borrow: loan times threshold, divided by the coins. Everything after is how likely the price is to get there."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Collateral ratio = collateral ÷ loan.</li>
+<li>Liquidation price = loan × threshold ÷ coins.</li>
+<li>Fall to it = 1 − liquidation price ÷ price now.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Fees, both ways: 5.00%
+Rise to break even: 5.13%
+Liquidated at: $2,250
+A fall of: 25%</div>
+<p class="pln">The fees take 5.00% of the $200 trade, and the coin must rise 5.13% just to get the $200 back. The loan is liquidated if the coin falls to $2,250, a fall of 25%.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> On a $200 trade, what share do two fees of $5 take?</p>
+<p><strong>Q2.</strong> If swapping a stablecoin for a dollar costs 0.3% in all, where is the top of the band?</p>
+<p><strong>Q3.</strong> At what price is the $1,500 loan liquidated?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 5.00%.</strong> 2 × $5 ÷ $200 = 5.00%.<br>
+<em>Think: "Ten dollars out of two hundred."</em></p>
+<p><strong>Q2. $1.003.</strong> $1 + 0.3% = $1.003.<br>
+<em>Think: "A dollar plus the cost of the round trip."</em></p>
+<p><strong>Q3. $2,250.</strong> $1,500 × 150% ÷ 1 = $2,250.<br>
+<em>Think: "The loan times the threshold."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> treating a fixed fee as small because the sum is small. <span class="right">Right:</span> divide it by the trade: 5.00% of $200 both ways.</li>
+<li><span class="wrong">Wrong:</span> thinking the price need only rise by the fees to break even. <span class="right">Right:</span> it must rise 5.13%, because only $195 of coins were bought.</li>
+<li><span class="wrong">Wrong:</span> thinking a stablecoin is always worth a dollar. <span class="right">Right:</span> it stays near one only while it can be swapped for one.</li>
+<li><span class="wrong">Wrong:</span> thinking a loan is safe until the coin is worth less than the loan. <span class="right">Right:</span> it is liquidated at the threshold: after a fall of 25% here.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Fee share = fee ÷ trade
+Break even = (trade + fee) ÷
+  (trade − fee) − 1
+Peg band = $1 ± round-trip cost
+Liquidation = loan × threshold ÷ coins</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Fixed fees weigh most on small trades.</li>
+<li>A stablecoin's band rests on swapping it for a dollar.</li>
+<li>A loan's liquidation price is known the moment it is taken.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="pct2" data-answer="0.025">
+<p class="pq-q"><strong>1.</strong> What share of a $200 trade is one $5 fee?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>2.50%</strong></p>
+<p>$5 ÷ $200 = 2.50%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.05128205128205132">
+<p class="pq-q"><strong>2.</strong> How far must the price rise for a $200 trade, with $5 to buy and $5 to sell, to get the $200 back?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>5.13%</strong></p>
+<p>($200 + $5) ÷ ($200 − $5) − 1 = 5.13%.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec3" data-answer="0.997">
+<p class="pq-q"><strong>3.</strong> If swapping a stablecoin for a dollar costs 0.3% in all, where is the bottom of its band, in dollars?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.997</strong></p>
+<p>$1 − 0.3% = $0.997.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="2">
+<p class="pq-q"><strong>4.</strong> What is the collateral ratio of a $1,500 loan against 1 coin worth $3,000?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>200%</strong></p>
+<p>$3,000 ÷ $1,500 = 200%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="0.25">
+<p class="pq-q"><strong>5.</strong> How far must the coin fall for the loan to be liquidated at a threshold of 150%?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>25%</strong></p>
+<p>1 − $2,250 ÷ $3,000 = 25%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;A law that fixes its price&quot;,&quot;Traders who can swap it with the issuer for a dollar&quot;,&quot;The blockchain it runs on&quot;]" data-answer="Traders who can swap it with the issuer for a dollar">
+<p class="pq-q"><strong>6.</strong> What holds a stablecoin's price near a dollar?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Traders who can swap it with the issuer for a dollar</strong></p>
+<p>Arbitrage against the swap keeps it within the cost of the round trip: $0.997 to $1.003 here.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="chaincost">
+<h2>Tool: Fees, pegs and loans calculator</h2>
+<p>Type a trade and its fixed fee, then a loan against coins and its liquidation threshold. It works out the fees' share, the rise to break even, and the price at which the loan is liquidated.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 2 measures how far crypto prices swing: simple and log returns, scaling a daily swing to a year, extreme days, and volatility drag.</p>
+</div>
+</main>
+<!-- gen:crypto-notice -->
+<aside class="mw-notice" role="note"><strong>Cryptoassets are not regulated in the UK. Capital at risk.</strong></aside>
+<!-- /gen:crypto-notice -->
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/crypto-engine.js"></script>
+<script src="/assets/crypto-tools.js"></script>
+</body>
+</html>

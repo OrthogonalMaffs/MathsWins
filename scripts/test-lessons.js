@@ -703,6 +703,9 @@ var RELIES_ON = {
   'trading/04': [],
   'trading/05': [],
   'trading/06': [],
+  'crypto-trading/01': [],
+  'crypto-trading/02': [],
+  'crypto-trading/03': [],
   'craps/01': [],
   'craps/02': [],
   'craps/03': [],
@@ -1065,6 +1068,8 @@ var EMPTY_ASSUMES = {
 // penny or a point. Listed by lesson, then 'maths box "<first line>", line N:
 // <line>' or '<question>: <working>'. The list may only shrink.
 var NUDGE_ONLY = {
+  // Seen once working-check.js read dollar sums (they were skipped as words before):
+  // the month's spreads are worked from the pip value rounded to the cent.
   'poker/10': [
     'maths box "All chips:", line 4: A:  {{aChips}} × {{pool}} = {{aCev}}',
     'maths box "First:   {{p1|gbp}} × {{bFirst}} = {{b1v}}", line 1: First:   {{p1|gbp}} × {{bFirst}} = {{b1v}}',

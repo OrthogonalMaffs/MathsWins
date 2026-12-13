@@ -16,12 +16,16 @@
 'use strict';
 
 var inputs = {
-  lots: 1, lot: 100000, pip: 0.0001, rate: 1.27, spread: 1.2, trades: 100,
+  lots: 1, rate: 1.27, spread: 1.2, trades: 100,
   pos: 10000, lev: 30, closeOut: 0.5, onePct: 0.01, whole: 1,
   igPct: 0.70, cmcPct: 0.69, plusPct: 0.76
 };
 
 var results = {
+  // A standard lot and a pip are definitions, not example figures: results of
+  // nothing, so the nudge test never moves them.
+  lot: { is: '100000', as: 'count' },
+  pip: { is: '0.0001', as: 'dec4' },
   pipQuote: { is: 'lots * lot * pip', as: 'dec2' },
   spreadEach: { is: 'spread * pipQuote / rate', as: 'gbpAbs', sign: 'positive' },
   monthCost: { is: 'trades * spread * pipQuote / rate', as: 'gbpAbs', sign: 'positive' },
