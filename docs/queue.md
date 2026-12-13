@@ -609,29 +609,29 @@ STOP IF: a page loads one of the four engines without tool-numbers.js and adding
 
 ---
 
-## Q19. One rounding rule for working and its check, and the builder's far tails
+## Q19. One rounding rule for working and its check, and the builder's far tails (reissued 13 Dec, 20:15)
 
-CC builds this one. Branch `q/numerics` from `main` after Q18.
+CC builds this one. Continue on the existing local branch `q/numerics` if one exists (made from `main` after Q18, #82), keeping anything already built for step 3 (phi); otherwise branch from `main`. Reissued after the first run paused: step 1 as first written contradicted itself (a strict comparison of rounded digits, plus an allowance of 1e-9 × |value| that is £0.48 on a £480m figure and would pass wrong figures). PC's scoping error. Neither of the run's options A or B is taken.
 
 ```
-TASK: Make scripts/working-check.js accept a result by the same rounding rule tool-numbers.js shows it with, so no tool needs its own place-choosing workaround, and make the lesson builder's phi work far tails instead of returning 0 below −8.
+TASK: Make scripts/working-check.js accept a correctly rounded result at any size of figure, so no tool needs its own place-choosing workaround, and make the lesson builder's phi work far tails instead of returning 0 below −8.
 
-ROOT CAUSE: (1) working-check.js line 69 refuses working when |working − shown| > unit ÷ 2 + 1e-9. The allowance is a fixed 1e-9, so on large figures ordinary floating-point error breaks an exact half: £960,770,611.31 × 50% is 480,385,305.655, shown by tool-numbers.js as …305.66 (halves away from zero), but the computed value carries error above 1e-9 and the check refuses it. placesForSums then picks places the check refuses, and crypto-tools.js added a local `placesHolding`/`inputPlaces` pair to work round it (Q17). (2) scripts/build-lessons.js `phi` returns 0 for x < −8 and 1 above 8, so a lesson cannot compute a far tail; Options Module 9 types its one (1.65512e-21) from the engine instead.
+ROOT CAUSE: (1) working-check.js refuses working when |working − shown| > unit ÷ 2 + 1e-9. The allowance for floating-point error is a fixed 1e-9, but that error grows with the size of the figure, so on large figures a true tie fails: £960,770,611.31 × 50% is 480,385,305.655, held as 480,385,305.65499997…; tool-numbers.js shows …305.66, which is a correct rounding of the tie, but its difference from the working (0.00500003) exceeds 0.005 + 1e-9. placesForSums then picks places the check refuses, and crypto-tools.js added a local `placesHolding`/`inputPlaces` pair to work round it (Q17). (2) scripts/build-lessons.js `phi` returns 0 for x < −8 and 1 above 8, so a lesson cannot compute a far tail; Options Module 9 types its one (1.65512e-21) from the engine instead.
 
-CLASS CHECK: Yes, both: working-check.js is shared by every lesson page and every course's tool tests, and phi is the builder's shared function for every lesson. The fixes are at those two places; the crypto workaround is removed, not kept.
+CLASS CHECK: Yes, both: working-check.js is shared by every lesson page and every course's tool tests, and phi is the builder's shared function for every lesson. The fixes are at those two places; the crypto workaround is removed, not kept. The check's job is whether the working gives the shown figure: a tie rounded either way is a correct rounding, so the check accepts both and does not enforce one tie-breaking direction. Making every tool and lesson break ties the same way (the run's option A) would change displayed figures across the site for no gain in correctness, so it is not part of this contract.
 
 EXACT CHANGE:
-1. scripts/working-check.js: decide whether working gives the shown result by rounding the working's value with tool-numbers.js's `decimals` to the shown figure's places and comparing with the shown digits, with the same relative float allowance `nearest` uses (scale the 1e-6 to the figure: an allowance of 1e-9 × max(1, |value|) on top of the half-unit, so a true half at any size passes and a real error of a unit in the last place still fails). Keep the error message. Add cases to whichever test covers working-check (or a new scripts/test-working-check.js): 960770611.31 × 0.5 shown as 480,385,305.66 passes; shown as 480,385,305.65 fails; 2.005 × 1 shown as 2.01 passes; 2.004 shown as 2.01 fails.
-2. assets/crypto-tools.js: remove `placesHolding` and `inputPlaces`; their callers use `placesForSums` (or `shownSoThat`) from tool-numbers.js like every other tool. scripts/test-crypto-tools.js must still pass on all its inputs.
-3. scripts/build-lessons.js `phi`: for x below −5 (and above 5 by symmetry, as 1 − tail) work the tail directly with a continued fraction or asymptotic series, as assets/options-engine.js's normCdf now does for its lower tail, returning a positive number down to where doubles underflow. Test it in scripts/test-lessons.js (or wherever phi is tested) against Abramowitz and Stegun: Φ(−9) ≈ 1.1286e-19, Φ(−10) ≈ 7.6199e-24, relative error under 1e-6, and the existing points unchanged.
+1. scripts/working-check.js: the allowance becomes relative to the figure: refuse when |working − shown| > unit ÷ 2 + 1e-13 × max(1, |working|). (Floating-point error in these sums is about 1e-16 of the figure; 1e-13 leaves a thousandfold margin, and stays far below half a unit at any figure the site shows: £0.00005 on £480m.) Keep the error message. Add cases to the test that covers working-check (or a new scripts/test-working-check.js): "960,770,611.31 × 50% = 480,385,305.66" passes; "… = 480,385,305.65" passes (the tie the other way); "… = 480,385,305.64" fails; "… = 480,385,305.67" fails; "2.10 × 3 = 6.30" passes; "2.10 × 3 = 6.31" fails.
+2. assets/crypto-tools.js: remove `placesHolding` and `inputPlaces`; their callers use `placesForSums` (or `shownSoThat`) from tool-numbers.js like every other tool. scripts/test-crypto-tools.js must still pass on all its inputs, including the £960,770,611.31 × 50% case that motivated the pair (add it if absent).
+3. scripts/build-lessons.js `phi`: for x below −5 (and above 5 by symmetry, as 1 − tail) work the tail directly with a continued fraction or asymptotic series, as assets/options-engine.js's normCdf does for its lower tail, returning a positive number down to where doubles underflow. Test it in scripts/test-lessons.js (or wherever phi is tested) against Abramowitz and Stegun: Φ(−9) ≈ 1.1286e-19, Φ(−10) ≈ 7.6199e-24, relative error under 1e-6, and the existing points unchanged.
 
-DO NOT TOUCH: any lesson's content or typed figures (Options Module 9's typed tail stays; it can become a formula in a later content change); any engine; tool-numbers.js's rounding rule itself; the percent formatter from Q18.
+DO NOT TOUCH: any lesson's content or typed figures (Options Module 9's typed tail stays; it can become a formula in a later content change); any engine; tool-numbers.js's rounding rule itself; how any tool or lesson rounds ties; the percent formatter and shared reader from Q18.
 
 SUCCESS CONDITION:
 - `grep -n "placesHolding\|inputPlaces" assets/*.js` finds nothing.
-- The four working-check cases pass as stated, and the two phi points are within 1e-6 relative.
-- `node scripts/build.js --check` clean; every test passes; test-lessons still reports 101 pages; the tools' working counts in each tools test are no lower than before.
-- Mutations, each restored: (a) put the fixed `+ 1e-9` back in working-check.js: the 960770611.31 case fails; (b) make phi return 0 below −8 again: the Φ(−9) test fails.
+- The six working-check cases behave as stated, and the two phi points are within 1e-6 relative.
+- `node scripts/build.js --check` clean; every test passes; test-lessons still reports 101 pages; each tools test's count of working lines checked is no lower than before.
+- Mutations, each restored: (a) put the fixed `+ 1e-9` back in working-check.js: the "…305.66" case fails; (b) make the allowance 1e-9 × |working|: the "…305.64" case passes, so the test fails; (c) make phi return 0 below −8 again: the Φ(−9) test fails.
 
 STOP IF: removing the crypto pair makes any crypto tool's working fail the check (report the tool, inputs and line); any lesson's built page changes; any test fails other than under a mutation.
 ```
