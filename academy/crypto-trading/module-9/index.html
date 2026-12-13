@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APR and APY: Crypto Trading Maths Module 9 | MathsWins</title>
+<meta name="description" content="APR against APY, a yield paid in a token whose price falls, fee yield against new tokens, and when compounding more often costs more than it earns.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/crypto-trading/module-9/">
+<meta property="og:title" content="APR and APY: Crypto Trading Maths Module 9">
+<meta property="og:description" content="APR against APY, a yield paid in a token whose price falls, fee yield against new tokens, and when compounding more often costs more than it earns.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/crypto-trading/module-9/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"APR and APY","description":"APR against APY, a yield paid in a token whose price falls, fee yield against new tokens, and when compounding more often costs more than it earns.","url":"https://mathswins.co.uk/academy/crypto-trading/module-9/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Crypto Trading Maths","url":"https://mathswins.co.uk/academy/crypto-trading/","offers":{"@type":"Offer","price":"9.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/crypto-trading/09.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="crypto-trading" data-module="9">
+
+<div class="kicker"><a href="/academy/crypto-trading/">Crypto Trading Maths</a> · Module 9</div>
+<h1>APR and APY</h1>
+<p class="sub">What the same rate comes to when it is paid once a year, monthly or daily and reinvested, what a yield paid in a falling token is worth in pounds, where a headline yield comes from, and when compounding more often costs more than it earns.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A rate of 100% a year, paid monthly and reinvested: what does it come to over a year? And a yield of 80% a year paid in a token that falls 70%: what is that in pounds?</p>
+<p>Separately: £10,000 at 10% a year, where each reinvestment costs £5. How often is it worth reinvesting?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>APY is APR with its payments reinvested, a yield is only worth what its token fetches, a headline yield can be mostly new tokens, and compounding more often pays only while each compounding earns more than it costs.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>APR and APY</div>
+<div><b>2</b>A yield paid in a token</div>
+<div><b>3</b>Compounding against a cost</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out APY from APR and the number of payments a year.</li>
+<li>Work out what a yield paid in a falling token is worth, and the fall that wipes it out.</li>
+<li>Split a headline yield into fees and new tokens.</li>
+<li>Work out the gain from compounding after a fixed cost each time, and find the best number.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Crypto Trading Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="crypto-trading.basic"></span></div><div class="range"><span data-tier-range="crypto-trading.basic"></span></div><a class="buy" href="https://buy.stripe.com/fZu28kgHHaFV5sLdDbcwg0E" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="crypto-trading.advanced"></span></div><div class="range"><span data-tier-range="crypto-trading.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228kdvvaFVg7pbv3cwg0G" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="crypto-trading.master"></span></div><div class="range"><span data-tier-range="crypto-trading.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQ5kwcrrcO38EXdDbcwg0F" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/crypto-trading/">See everything in Crypto Trading Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Yields are advertised as one large number. Which rate it is, what it is paid in and what each compounding costs decide what it is worth.</div>
+
+<h2><span class="num">1</span>APR and APY</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>APR</dfn> (annual percentage rate): a year's rate before any payment is reinvested. <dfn>APY</dfn> (annual percentage yield): what that rate comes to over a year when each payment is reinvested: (1 + APR ÷ n) to the power n, less 1, for n payments a year.</p></div>
+<div class="box example"><span class="tag">Worked example: 100% APR paid monthly</span>
+<div class="mb">Each month: 1 + 100% ÷ 12 = 1.083333
+A year: 1.083333 to the power 12
+= 2.6130
+APY: 2.6130 − 1 = <span class="hl">161.30%</span></div>
+<p class="pln">Paid monthly and reinvested, 100% APR comes to 161.30% APY. It is the same rate, quoted after compounding.</p></div>
+<div class="tw"><table><thead><tr><th class="n">Payments a year</th><th class="n">APY at 100% APR</th></tr></thead>
+<tbody><tr><td class="n">1</td><td class="n">100.00%</td></tr><tr><td class="n">4</td><td class="n">144.14%</td></tr><tr><td class="n">12</td><td class="n">161.30%</td></tr><tr><td class="n">365</td><td class="n">171.46%</td></tr></tbody></table></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Paid more and more often, can 100% APR grow without limit?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> It approaches e to the power APR, less 1: 171.83% at 100%. Daily payment, 171.46%, is already close.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>APY = (1 + APR ÷ n) to the power n − 1.</li>
+<li>An APY is larger than its APR; ask which is quoted.</li></ol></div>
+
+<h2><span class="num">2</span>A yield paid in a token</h2>
+<p>A yield paid in the token being held is a number of tokens. In pounds it is worth what those tokens fetch. Suppose 80% a year in tokens, and the token's price falls 70% over the year.</p>
+<div class="box example"><span class="tag">Worked example: 80% in a token that falls 70%</span>
+<div class="mb">Worth at the end, per £1:
+  (1 + 80%) × (1 − 70%) = 0.54
+Loss: 1 − 0.54 = <span class="hl">46%</span>
+Fall that wipes out the yield:
+  1 − 1 ÷ (1 + 80%)
+= 44.44%</div>
+<p class="pln">The holder ends with more tokens, each worth less: 0.54 for every £1, a loss of 46%. Any fall beyond 44.44% leaves them with less than they started with.</p></div>
+<div class="tw"><table><thead><tr><th class="n">Yield in tokens</th><th class="n">Fall that wipes it out</th></tr></thead>
+<tbody><tr><td class="n">80%</td><td class="n">44.44%</td></tr><tr><td class="n">200%</td><td class="n">66.67%</td></tr><tr><td class="n">500%</td><td class="n">83.33%</td></tr><tr><td class="n">1000%</td><td class="n">90.91%</td></tr></tbody></table></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"More tokens times a lower price. If the price falls by more than one minus one over (one plus the yield), I'm behind."</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Emissions</dfn>: new tokens a project creates and pays out as yield, as opposed to fees, which come from people paying to use it.</p></div>
+<p>Suppose a pool holds £100m and pays out £5m a year from fees and £25m in new tokens. The headline yield is 30%; 5% comes from fees and 25% from emissions, which are worth what the new tokens fetch, and more tokens in circulation weigh on their price (Module 6).</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>In pounds: (1 + yield) × (1 + price change) − 1.</li>
+<li>A headline yield can be mostly new tokens.</li></ol></div>
+
+<h2><span class="num">3</span>Compounding against a cost</h2>
+<p>On a blockchain, each reinvestment is a transaction with a fee. Suppose £10,000 at 10% a year, and £5 for each compounding. Compounding n times a year gains £10,000 × ((1 + rate ÷ n) to the power n − 1 − rate) over simple interest, and costs n × £5. Worked out for every n from 1 to 365, the most after costs comes at 3 times a year.</p>
+<div class="box example"><span class="tag">Worked example: 3 times a year</span>
+<div class="mb">Each period: 1 + 10% ÷ 3 = 1.033333
+A year: 1.033333 to the power 3
+= 1.103370
+Gain over simple interest:
+  £10,000 × (1.103370 − 1 − 10%)
+= £34
+Costs: 3 × £5 = £15
+After costs: £34 − £15
+= <span class="hl">£19</span></div>
+<p class="pln">Compounding 3 times a year gains £34 over simple interest and costs £15, leaving £19: the most of any number of compoundings at these figures.</p></div>
+<div class="box example"><span class="tag">Worked example: daily</span>
+<div class="mb">Gain over simple interest:
+  £10,000 × (1.105156 − 1 − 10%)
+= £52
+Costs: 365 × £5 = £1,825
+Behind: £1,825 − £52
+= <span class="hl">£1,773</span></div>
+<p class="pln">Daily compounding gains £52 and costs £1,825: £1,773 behind simple interest. More often is not better when each time costs the same.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Then is compounding ever worth it at small sizes?</p>
+<p>It depends on the deposit, the rate and the cost together. The gain grows with the deposit; the cost doesn't. At £10,000 and 10%, even monthly compounding is £13 behind; on a larger deposit, or with a smaller cost, the best number rises. The tool works it out for any figures.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Compounding gains on the deposit and costs per time.</li>
+<li>The best number is where the next compounding would earn less than it costs.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">APY, monthly: 161.30%
+Token yield in pounds: loss 46%
+Best: 3 times, £19</div>
+<p class="pln">100% APR paid monthly is 161.30% APY. A 80% yield in a token that falls 70% loses 46% in pounds. On £10,000 at 10% with £5 a compounding, 3 times a year gives the most, £19 over simple interest.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is 100% APR paid daily, as APY?</p>
+<p><strong>Q2.</strong> A yield of 200% in tokens: what fall in the token wipes it out?</p>
+<p><strong>Q3.</strong> On £10,000 at 10% with £5 a time, is monthly compounding ahead of simple interest?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 171.46%.</strong> (1 + 100% ÷ 365) to the power 365, less 1, is 171.46%.<br>
+<em>Think: "Reinvested every day: close to the limit of 171.83%."</em></p>
+<p><strong>Q2. 66.67%.</strong> 1 − 1 ÷ (1 + 200%) = 66.67%.<br>
+<em>Think: "One over one plus the yield."</em></p>
+<p><strong>Q3. No: £13 behind.</strong> It gains £47 and costs £60.<br>
+<em>Think: "Twelve fees against a small gain."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> comparing an APY with an APR. <span class="right">Right:</span> 100% APR is 161.30% APY paid monthly.</li>
+<li><span class="wrong">Wrong:</span> counting a token yield in tokens. <span class="right">Right:</span> in pounds it lost 46% here.</li>
+<li><span class="wrong">Wrong:</span> treating new tokens as income like fees. <span class="right">Right:</span> 25% of the 30% here is emissions.</li>
+<li><span class="wrong">Wrong:</span> compounding as often as possible. <span class="right">Right:</span> daily is £1,773 behind here; 3 times a year is best.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">APY = (1 + APR ÷ n)ⁿ − 1
+Limit: e to the power APR − 1
+Token yield in pounds:
+  (1 + y)(1 + change) − 1
+Wiped out by a fall of:
+  1 − 1 ÷ (1 + y)
+Compounding: gain − n × cost</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Ask which rate, paid in what, compounded at what cost.</li>
+<li>The number advertised is rarely the number received.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="pct2" data-answer="1.44140625">
+<p class="pq-q"><strong>1.</strong> What is 100% APR paid quarterly, as APY?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>144.14%</strong></p>
+<p>(1 + 100% ÷ 4) to the power 4, less 1, is 144.14%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="1.718281828459045">
+<p class="pq-q"><strong>2.</strong> What is the most that 100% APR can come to, however often it is paid?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>171.83%</strong></p>
+<p>e to the power 100%, less 1: 171.83%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="0.45999999999999985">
+<p class="pq-q"><strong>3.</strong> A 80% yield in a token that falls 70%: what share of the money is lost in pounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>46%</strong></p>
+<p>1 − (1 + 80%) × (1 − 70%) = 46%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.8333333333333334">
+<p class="pq-q"><strong>4.</strong> What fall in the token wipes out a 500% yield?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>83.33%</strong></p>
+<p>1 − 1 ÷ (1 + 500%) = 83.33%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="0.05">
+<p class="pq-q"><strong>5.</strong> A pool of £100m pays out £5m a year from fees and £25m in new tokens. What yield comes from fees?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>5%</strong></p>
+<p>£5m ÷ £100m = 5%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;always earns more&quot;,&quot;earns more only while each extra compounding gains more than its fee&quot;,&quot;never earns more&quot;]" data-answer="earns more only while each extra compounding gains more than its fee">
+<p class="pq-q"><strong>6.</strong> Each compounding costs the same fixed fee. Compounding more often:</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>earns more only while each extra compounding gains more than its fee</strong></p>
+<p>Here 3 times a year leaves £19; daily is £1,773 behind.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="apycalc">
+<h2>Tool: APR, APY and compounding calculator</h2>
+<p>Type an APR and the payments a year; a yield in tokens and the token's change in price; then a deposit, a rate and the cost of each compounding. It works out the APY, the yield in pounds, and the best number of compoundings.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 10 turns to the worst days: value at risk, expected shortfall, fat tails and the Kelly fraction.</p>
+</div>
+</main>
+<!-- gen:crypto-notice -->
+<aside class="mw-notice" role="note"><strong>Cryptoassets are not regulated in the UK. Capital at risk.</strong></aside>
+<!-- /gen:crypto-notice -->
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/crypto-engine.js"></script>
+<script src="/assets/crypto-tools.js"></script>
+</body>
+</html>

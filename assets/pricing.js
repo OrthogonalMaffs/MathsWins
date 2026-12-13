@@ -112,7 +112,7 @@
       slug: 'crypto-trading', name: "CRYPTO TRADING MATHS", accent: '#f97316', modules: 10,
       tiers: { basic: 9.99, advanced: 14.99, master: 24.99 },
       unlocks: { basic: 4, advanced: 7, master: 10 },
-      desc: "Volatility, leverage, AMMs, impermanent loss, funding rates, MEV, and risk management — the mathematics behind every crypto trade.",
+      desc: "Fees and pegs, volatility, leverage and liquidation, liquidity pools and impermanent loss, funding rates, token supply, forced selling, correlation, APR and APY, and fat tails.",
       tile: "Volatility, leverage, funding rates and impermanent loss, worked out.",
       meta: "10 modules on crypto trading maths: volatility, leverage and liquidation, impermanent loss, funding rates, yield and risk. Module 1 free.",
       related: ['trading', 'options', 'sports-betting']
