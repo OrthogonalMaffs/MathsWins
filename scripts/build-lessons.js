@@ -65,10 +65,25 @@ function tierLinks(courseHtml, course) {
 
 // The functions a formula may call, each of one number: sqrt(x), exp(x), ln(x)
 // and phi(x), the share of a normal curve below x standard deviations.
-// phi is summed as a series here; the test works it out a different way.
+// phi is summed as a series here, and beyond 5 standard deviations its tail is
+// worked directly by a continued fraction, so a far tail is a true small number
+// (phi(-9) is 1.1286e-19) down to where doubles underflow, never 0. The test
+// works it out a different way.
+function phiTail(x) {
+  // The share below x, for x < 0: erfc(|x| ÷ √2) ÷ 2, with erfc by its continued
+  // fraction (Lentz), as /assets/options-engine.js's normCdf works its lower tail.
+  var z = -x / Math.SQRT2, f = z, C = z, D = 0, tiny = 1e-300;
+  for (var i = 1; i < 300; i++) {
+    var a = i / 2;
+    D = z + a * D; if (Math.abs(D) < tiny) D = tiny; D = 1 / D;
+    C = z + a / C; if (Math.abs(C) < tiny) C = tiny;
+    var delta = C * D; f *= delta; if (Math.abs(delta - 1) < 1e-16) break;
+  }
+  return Math.exp(-z * z) / Math.sqrt(Math.PI) / f / 2;
+}
 function phi(x) {
-  if (x < -8) return 0;
-  if (x > 8) return 1;
+  if (x < -5) return phiTail(x);
+  if (x > 5) return 1 - phiTail(-x);
   var term = x, total = x;
   for (var k = 1; k < 400 && Math.abs(term) > 1e-17 * Math.abs(total); k++) { term = term * x * x / (2 * k + 1); total += term; }
   return 0.5 + total * Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI);

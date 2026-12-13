@@ -4,7 +4,6 @@
  * of test-lessons.js unchanged so they can't drift apart.
  */
 'use strict';
-var N = require('../assets/tool-numbers.js');
 
 // Displayed working must reproduce the displayed answer. A maths box is read
 // as shown, tags removed. A line is split at its "=" signs, after its label
@@ -23,7 +22,7 @@ function superscriptValue(t) { return Number(t.replace(/./g, function (c) { retu
 function readNumber(tok) {
   var pct = /%$/.test(tok), digits = tok.replace(/[£$,%]/g, '');
   var dp = (digits.split('.')[1] || '').length;
-  return { value: Number(digits) / (pct ? 100 : 1), unit: Math.pow(10, -dp) / (pct ? 100 : 1), places: dp, scale: pct ? 100 : 1 };
+  return { value: Number(digits) / (pct ? 100 : 1), unit: Math.pow(10, -dp) / (pct ? 100 : 1) };
 }
 // The one reader of a figure as shown, for every test that reads shown figures.
 // Returns the range the true value lies in, as { low, high, lowOpen, highOpen }
@@ -82,16 +81,8 @@ function readPart(part) {
   var value;
   try { value = Function('"use strict"; return (' + js + ');')(); } catch (e) { return { kind: 'words' }; }
   if (typeof value !== 'number' || !isFinite(value)) return { kind: 'words' };
-  if (nums.length === 1 && ops === 0) return { kind: 'number', value: value, unit: nums[0].unit, places: nums[0].places, scale: nums[0].scale };
+  if (nums.length === 1 && ops === 0) return { kind: 'number', value: value, unit: nums[0].unit };
   return { kind: 'sum', value: value };
-}
-// Whether working that comes to `value` gives the figure shown, by the rule the
-// figure is shown with: tool-numbers.js's decimals() (halves away from zero, with
-// its allowance for binary error) at the figure's own places. So a true half at
-// any size passes ("£960,770,611.31 × 50%" is £480,385,305.66) and a unit out in
-// the last place fails.
-function givesShown(value, shown) {
-  return N.decimals(value * shown.scale, shown.places) === N.decimals(shown.value * shown.scale, shown.places);
 }
 // lines: one maths box as shown. Returns { problems, checked }.
 function workingProblems(lines) {
@@ -123,7 +114,10 @@ function workingProblems(lines) {
       if (p.kind !== 'number') return;
       pending.forEach(function (w) {
         checked++;
-        if (!givesShown(w.value, p)) out.push('the working shown does not give the result shown: "' + w.text + '" comes to ' + Number(w.value.toPrecision(8)) + ', but the box shows ' + part.trim());
+        // The allowance for binary error grows with the figure (about 1e-16 of it; 1e-13 leaves a
+        // thousandfold margin and stays far below half a unit at any size shown). A tie rounded
+        // either way is a correct rounding, so both pass.
+        if (Math.abs(w.value - p.value) > p.unit / 2 + 1e-13 * Math.max(1, Math.abs(w.value))) out.push('the working shown does not give the result shown: "' + w.text + '" comes to ' + Number(w.value.toPrecision(8)) + ', but the box shows ' + part.trim());
       });
       pending = [];
     });

@@ -207,6 +207,26 @@ assert.deepStrictEqual(Object.keys(FORMULA_FUNCTIONS).sort(), Object.keys(builde
   assert.ok(Math.abs(phiByArea(x) - builder.FUNCTIONS.phi(x)) < 1e-12, 'phi(' + x + ') agrees between the builder and the test');
 });
 assert.ok(Math.abs(phiByArea(1.959964) - 0.975) < 1e-6 && Math.abs(phiByArea(-1) - 0.158655254) < 1e-8, 'phi matches the normal table');
+// Far tails: the builder's phi gives a true small number, not 0, checked against the published values
+// (Abramowitz and Stegun, 26.2: Q(9) = 1.1285884e-19, Q(10) = 7.6198530e-24) to 1e-6 relative.
+[[-9, 1.1285884e-19], [-10, 7.6198530e-24]].forEach(function (c) {
+  var got = builder.FUNCTIONS.phi(c[0]);
+  assert.ok(got > 0 && Math.abs(got - c[1]) / c[1] < 1e-6, 'phi(' + c[0] + ') is ' + c[1] + ' within 1e-6 relative, not ' + got);
+});
+// Beyond the table's five figures: the tail agrees with a second sum, the asymptotic series, to 1e-6 relative.
+function phiAsymptotic(x) {
+  var y = -x, sum = 1, term = 1;
+  for (var k = 1; k < 12; k++) { term *= -(2 * k - 1) / (y * y); sum += term; }
+  return Math.exp(-y * y / 2) / (y * Math.sqrt(2 * Math.PI)) * sum;
+}
+[-9, -10, -12, -20, -37].forEach(function (x) {
+  var got = builder.FUNCTIONS.phi(x), want = phiAsymptotic(x);
+  assert.ok(Math.abs(got - want) / want < 1e-6, 'phi(' + x + ') is ' + want + ' within 1e-6 relative, not ' + got);
+});
+assert.ok(Math.abs(builder.FUNCTIONS.phi(9) - (1 - 1.1286e-19)) < 1e-15 && builder.FUNCTIONS.phi(6) < 1 && builder.FUNCTIONS.phi(-6) > 0, 'phi above 5 is one less the tail');
+[-5.5, -5, -4.99, 5, 5.5].forEach(function (x) {
+  assert.ok(Math.abs(builder.FUNCTIONS.phi(x) - (x < 0 ? phiAsymptotic(x) : 1 - phiAsymptotic(-x))) < 1e-9, 'phi is continuous where the tail takes over, at ' + x);
+});
 assert.strictEqual(builder.evaluate('sqrt(a * a) + exp(ln(b)) - phi(0)', { a: 3, b: 2 }), 4.5, 'functions in a formula');
 assert.throws(function () { builder.evaluate('sqrt(0 - 1)', {}); }, 'the root of a negative number is refused');
 assert.throws(function () { builder.evaluate('sqrt + 1', {}); }, 'a function needs brackets');

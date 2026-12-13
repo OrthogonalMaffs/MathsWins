@@ -319,32 +319,6 @@
   }
 
   // --- Crypto Module 7: a swap, a trade placed ahead, and a cascade ------------------------
-  // The fewest places, from `least`, at which each line of working, worked out
-  // from its figures as shown, lands within half a unit of its result as shown
-  // (the test working-check.js applies); exact half-pennies are avoided.
-  function placesHolding(least, rows) {
-    for (var p = least; p < 8; p++) {
-      var ok = rows.every(function (r) {
-        var got = r.calc(function (x) { return Number(N.decimals(x, p)); });
-        return Math.abs(got - Number(N.decimals(r.is, p))) < Math.pow(10, -p) / 2 - 1e-9;
-      });
-      if (ok) return p;
-    }
-    return 8;
-  }
-  // The fewest places, from `least`, to show a figure that working multiplies
-  // up, so that the results, shown at `places`, still come out within half a
-  // unit when worked from it.
-  function inputPlaces(least, places, rows) {
-    for (var q = least; q < 12; q++) {
-      var ok = rows.every(function (r) {
-        var got = r.calc(function (x) { return Number(N.decimals(x, q)); });
-        return Math.abs(got - Number(N.decimals(r.is, places))) < Math.pow(10, -places) / 2 - 1e-9;
-      });
-      if (ok) return q;
-    }
-    return 12;
-  }
   function forcedSellTool(ui) {
     var form = el('form', 'tool-form');
     form.appendChild(el('p', 'tool-help', 'Part one: a constant-product pool with no fee, a swap that buys coins from it, a trade that buys first, and the swap\'s price limit, worked from the buyer\'s side. Part two is a model of a liquidation cascade: an opening fall, the extra fall each £1m of forced selling causes (a straight line, which real markets are not), and up to four bands of leveraged longs with the fall that liquidates each and what it sells (0 for a band not used). It shows how forced selling feeds itself, not how far a real fall will go.'));
@@ -381,7 +355,8 @@
       }
       // Part one: the swap.
       var x = coins, dx = buy, left = x - dx, kk = x * cash, pay = K.poolBuyCost(x, cash, dx), after = cash + pay, avg = pay / dx;
-      var dp = placesHolding(2, [{ calc: function (sh) { return sh(after) - cash; }, is: pay }, { calc: function (sh) { return sh(pay) / dx; }, is: avg }, { calc: function (sh) { return kk / left; }, is: after }]);
+      // Places for the swap's working, by the shared rule: after − cash gives pay, and pay ÷ coins gives the average.
+      var dp = N.placesForSums([{ of: [after, cash], op: '-', is: pay }, { of: [pay], op: '/', by: dx, is: avg }], 2);
       var KK = fixed(kk, placesOf(String(cashIn.value).replace(/,/g, '')) ? 2 : 0);
       var lines = [
         'Coins × pounds: ' + grouped(x) + ' × ' + money(cash),
@@ -396,7 +371,8 @@
       var text1;
       if (ahead > 0) {
         var a = K.aheadCost(x, cash, ahead, dx), l2 = x - ahead, l3 = x - ahead - dx, prodA = x * left, den = l2 * l3, gap = prodA - den;
-        var dq = inputPlaces(dp, dp, [{ calc: function (sh) { return sh(pay) * prodA / den; }, is: a.after }, { calc: function (sh) { return sh(pay) * gap / den; }, is: a.extra }]);
+        // What you pay, shown with enough places that the two lines worked from it give their results at dp.
+        var dq = placesOf(N.shownSoThat(pay, dp, function (v) { return N.decimals(v * prodA / den, dp) === N.decimals(a.after, dp) && N.decimals(v * gap / den, dp) === N.decimals(a.extra, dp); }));
         lines.push('Coins before × after, alone:', '  ' + grouped(x) + ' × ' + grouped(left) + ' = ' + grouped(prodA),
           'With theirs first:', '  ' + grouped(l2) + ' × ' + grouped(l3) + ' = ' + grouped(den),
           'You pay with theirs first:', '  ' + money(pay, dq) + ' × ' + grouped(prodA) + ' ÷ ' + grouped(den), '= ' + money(a.after, dp),
@@ -407,7 +383,7 @@
       } else {
         text1 = 'Alone, the ' + grouped(dx) + ' coins cost ' + money(pay, dp) + ', ' + pct(dx / left) + ' above the pool\'s price. No trade is placed ahead.';
       }
-      var cap = pay * limit / 100, dc = inputPlaces(dp, dp, [{ calc: function (sh) { return sh(pay) * limit / 100; }, is: cap }]);
+      var cap = pay * limit / 100, dc = placesOf(N.shownSoThat(pay, dp, function (v) { return N.decimals(v * limit / 100, dp) === N.decimals(cap, dp); }));
       lines.push('Most a ' + typed(limit) + '% limit lets a trade ahead add:', '  ' + money(pay, dc) + ' × ' + typed(limit) + '% = ' + money(cap, dp));
       // Part two: the cascade, round by round.
       var c = K.cascade(start / 100, impact / 100, bands), S = typed(start), I = typed(impact);
