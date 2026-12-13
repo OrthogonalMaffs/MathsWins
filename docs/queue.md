@@ -303,3 +303,36 @@ SUCCESS CONDITION:
 
 STOP IF: main doesn't contain Q8's merge; the current pricing.js fails the new test (report which phrase, and stop; PC will reword it).
 ```
+
+---
+
+## Q10. The overround and accumulator calculators use the tested betting tools
+
+Branch: `q/betting-pages`. Built by CC from the contract (Jon approved this on 13 Dec 2026; PC recommended it on 11 Dec, item 10i). Starts from `main` as Q9 left it.
+
+```
+TASK: Replace the hand-written calculators on tools/overround/ and tools/accumulator-calculator/ with the Sports Betting course's tested tools (`book` and `acca`), as tools/free-bet-calculator/ already uses `freebet`, and check their worked examples against the engine.
+
+ROOT CAUSE: Both pages do their own arithmetic in inline scripts (their own odds parsing, fraction finding, overround and accumulator sums, and an inline overround removal) that nothing tests, while the same sums exist in /assets/betting-engine.js, tested by scripts/test-betting-engine.js and shown with checked working by /assets/betting-tools.js. The free-bet page was moved onto its tool on 11 Dec for the same reason; these two were left.
+
+CLASS CHECK: Yes: the same bug shape (a free tool page duplicating engine arithmetic untested) on two pages, already fixed once on a third. The fix is the shared layer: each page mounts the course tool through /assets/lesson-tools.js and loads the engine, so there is one implementation, and a test ties each page's hand-written examples to the engine, as for the free-bet page.
+
+EXACT CHANGE:
+1. Read tools/free-bet-calculator/index.html and the free-bet block in scripts/test-betting-tools.js (around "The free-bet calculator page uses the same freebet tool") and follow the same pattern exactly.
+2. tools/overround/index.html: replace the calculator markup and its inline script with `<section class="tool" data-tool="book">…<div class="tool-ui"></div>…</section>` (heading and a one-line intro, as on the free-bet page) and load, in this order, /assets/tool-numbers.js, /assets/lesson-tools.js, /assets/betting-engine.js, /assets/betting-tools.js. Remove the page's own odds-conversion, fraction and overround code. The `book` tool takes fractional and decimal prices only; American odds go (the Sports Betting course left them out too, PROJECT.md §Decisions, item 9). Keep the page's explanatory text, FAQ and JSON-LD, but correct any figure in them that the engine contradicts, and any wording that says a method is "optimal", "guaranteed" or removes risk.
+3. tools/accumulator-calculator/index.html: the same with `data-tool="acca"`. Remove its own render/calculate code and the inline overround removal.
+4. Analytics: if either page called mwTrack from its old calculator, do what the free-bet page does now (if it no longer tracks, drop the calls).
+5. scripts/test-betting-tools.js: add a block for each page, like the free-bet one: the page must contain its `<section class="tool" data-tool="…">` and the betting-tools script tag, every worked figure written in the page's explanatory text must equal what the engine gives (build the expected strings from the engine, as the free-bet block does), and the page must not say "guaranteed", "optimal" or "removes all".
+6. scripts/data/tools.js: update the two cards' text if it describes a feature that is gone (American odds).
+7. Docs: .claude/rules/tools-list.md (a line: tool pages whose calculator is a course tool mount it with data-tool and load the engine, never reimplement it), PROJECT.md (the tools section or the 11 Dec item 10i: done 13 Dec).
+
+DO NOT TOUCH: assets/betting-engine.js and assets/betting-tools.js (if a page needs something the tools can't do, STOP); the Sports Betting lessons; the free-bet page; other tool pages.
+
+SUCCESS CONDITION:
+- The build check is clean and every test passes; scripts/test-tool-cards.js and scripts/test-seo.js still pass for both pages.
+- `grep -c "function toDecimal\|function calculate\|function render" tools/overround/index.html tools/accumulator-calculator/index.html` gives 0 for both.
+- Each page has exactly one `data-tool=` section and loads /assets/betting-tools.js once.
+- Mutation: change one worked figure in the overround page's text by a penny or a point; scripts/test-betting-tools.js fails. Restore.
+
+STOP IF: main doesn't contain Q9's merge; either page needs a calculation the `book` or `acca` tools don't offer; the gambling notice or any compliance text would be lost; any existing test fails.
+```
