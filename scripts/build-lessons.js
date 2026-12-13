@@ -168,6 +168,7 @@ function compute(lesson) {
   Object.keys(lesson.results || {}).forEach(function (k) {
     var r = lesson.results[k];
     if (k in values) throw new Error('"' + k + '" is defined twice');
+    if (Object.prototype.hasOwnProperty.call(FUNCTIONS, k)) throw new Error('"' + k + '" is a function; give the result another name');
     if (!FORMATS[r.as]) throw new Error('result "' + k + '": unknown format "' + r.as + '"');
     values[k] = evaluate(r.is, values); formats[k] = r.as;
     // A result whose direction is said in words ("loses {{ev|gbpAbs}}", "{{gap}} more") declares
@@ -433,6 +434,9 @@ var TOOLS = {
   tradecost: { title: 'Trading costs calculator', scripts: ['/assets/trading-engine.js', '/assets/trading-tools.js'] },
   rr: { title: 'Reward and risk calculator', scripts: ['/assets/trading-engine.js', '/assets/trading-tools.js'] },
   possize: { title: 'Position sizing calculator', scripts: ['/assets/trading-engine.js', '/assets/trading-tools.js'] },
+  tradeedge: { title: 'Edge calculator', scripts: ['/assets/trading-engine.js', '/assets/trading-tools.js'] },
+  survivors: { title: 'Survivorship calculator', scripts: ['/assets/trading-engine.js', '/assets/trading-tools.js'] },
+  drawdown: { title: 'Drawdown calculator', scripts: ['/assets/trading-engine.js', '/assets/trading-tools.js'] },
   bjplay: { title: 'Hand calculator', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
   bjsoft: { title: 'Soft hand calculator', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
   bjsplit: { title: 'Split calculator', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },

@@ -13,7 +13,9 @@
  *   6. Kelly: the growth rate is highest at the Kelly fraction, by a search;
  *   7. falling to a level: against every sequence of wins and losses for short
  *      runs, followed trade by trade, and against a simulation of longer ones;
- *   8. the figures the Trading lessons type.
+ *   8. the figures the Trading lessons type;
+ *   9. edges: the average and spread against every sequence of trades; luck
+ *      alone against every sequence; survivors against a simulation.
  *
  *   node scripts/test-trading-engine.js
  */
@@ -99,6 +101,31 @@ check(T.growth(0.55, 2, 2 * T.kelly(0.55, 2)) < 0.001 && T.growth(0.55, 2, 0.02)
 })();
 check(T.fallChance(0.55, 2, 0, 10, 0.5) === null && T.fallChance(0.55, 2, 0.1, T.MOST_TRADES + 1, 0.5) === null, 'out-of-range sizing is refused');
 
+// 9. Edges and survivorship.
+(function () {
+  var seed = 3; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  [[0.45, 200, 100, 10], [0.55, 100, 100, 0], [0.3, 300, 100, 5]].forEach(function (x) {
+    var e = T.edgeStats(x[0], x[1], x[2], x[3], 100, 2), n = 6, m = 0, sq = 0;
+    for (var mask = 0; mask < (1 << n); mask++) {
+      var p = 1, tot = 0;
+      for (var i = 0; i < n; i++) { if (mask & (1 << i)) { p *= x[0]; tot += x[1] - x[3]; } else { p *= 1 - x[0]; tot -= x[2] + x[3]; } }
+      m += p * tot / n; sq += p * tot * tot;
+    }
+    var sdN = Math.sqrt(sq - Math.pow(m * n, 2));
+    check(near(e.mean, m, 1e-9) && near(e.sd * Math.sqrt(n), sdN, 1e-9), 'edgeStats(' + x + ') against every sequence of 6 trades');
+    check(near(e.se, e.sd / 10, 1e-12) && near(Math.sqrt(e.needed) * e.mean, 2 * e.sd, 1e-9), 'edgeStats: standard error and trades needed');
+  });
+  for (var n = 1; n <= 14; n++) {
+    var ahead = 0;
+    for (var mask = 0; mask < (1 << n); mask++) { var w = 0; for (var i = 0; i < n; i++) if (mask & (1 << i)) w++; if (2 * w > n) ahead++; }
+    check(near(T.aheadByLuck(n), ahead / (1 << n), 1e-12), 'aheadByLuck(' + n + ') against every sequence');
+  }
+  var sims = 20000, hits = 0;
+  for (var s2 = 0; s2 < sims; s2++) { var any = false; for (var t = 0; t < 50 && !any; t++) { var ok = true; for (var y = 0; y < 5; y++) if (rnd() >= 0.5) { ok = false; break; } if (ok) any = true; } if (any) hits++; }
+  var sv = T.survivors(50, 5, 0.5), se = Math.sqrt(sv.atLeastOne * (1 - sv.atLeastOne) / sims);
+  check(near(T.survivors(1000, 5, 0.5).expected, 31.25, 1e-9) && Math.abs(hits / sims - sv.atLeastOne) < 4 * se, 'survivors: 31.25 of 1,000; at least one of 50, against a simulation');
+})();
+
 // 8. The figures the Trading lessons type are checked here as lessons arrive.
 var lessonsDir = require('path').join(__dirname, 'data', 'lessons', 'trading');
 if (require('fs').existsSync(lessonsDir)) {
@@ -108,6 +135,13 @@ if (require('fs').existsSync(lessonsDir)) {
     check(Number(x[0].toFixed(x[2])) === x[1], 'Trading Module 3 types ' + x[3] + ' as ' + x[1] + '; the engine gives ' + x[0]);
   });
   check(T.fallChance(m3.win, m3.reward, 0.02, m3.trades, m3.half) < 1e-9, 'Trading Module 3 says risking 2% a trade, halving in ' + m3.trades + ' trades is below one in a billion; the engine gives ' + T.fallChance(m3.win, m3.reward, 0.02, m3.trades, m3.half));
+  var m6 = require('./data/lessons/trading/06.js').inputs;
+  [['s10', m6.small, m6.f10], ['b10', m6.big, m6.f10], ['s20', m6.small, m6.f20], ['b20', m6.big, m6.f20], ['s30', m6.small, m6.f30], ['b30', m6.big, m6.f30]].forEach(function (x) {
+    var v = T.fallChance(m6.win, m6.reward, x[1], m6.trades, 1 - x[2]);
+    check(Number(v.toFixed(4)) === m6[x[0]], 'Trading Module 6 types ' + x[0] + ' as ' + m6[x[0]] + '; the engine gives ' + v);
+  });
+  var m4 = require('./data/lessons/trading/04.js').inputs;
+  check(Number(T.aheadByLuck(m4.coinTrades).toFixed(4)) === m4.coinAhead, 'Trading Module 4 types aheadByLuck as ' + m4.coinAhead + '; the engine gives ' + T.aheadByLuck(m4.coinTrades));
   var m2 = require('./data/lessons/trading/02.js').inputs;
   check(Number(T.lossRun(m2.longTrades, m2.runLength, 1 - m2.winB).toFixed(4)) === m2.runChance, 'Trading Module 2 types lossRun as ' + m2.runChance + '; the engine gives ' + T.lossRun(m2.longTrades, m2.runLength, 1 - m2.winB));
 }
