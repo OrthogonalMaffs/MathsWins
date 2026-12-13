@@ -11,13 +11,14 @@
 // the sum of the line above. A part made only of shown numbers, + − × ÷ / and
 // brackets is working: it is worked out from those shown numbers and must
 // round to the next single number shown, at that number's own precision
-// ("19.6%" to a tenth of a percent, "−£10.87" to the penny). A unit word may
+// ("19.6%" to a tenth of a percent, "−£10.87" or "$10.87" to the cent or
+// penny: a sum in dollars is read as one in pounds). A unit word may
 // follow a number ("4 calls × £50", "9 outs"). A shown comparison ("19.6% <
 // 25.0%") must be true of the numbers shown. Parts with other words in them
 // ("eq × (pot + bet)") are formulas, not working, and are left alone.
-var NUM = /^£?\d[\d,]*(?:\.\d+)?%?/;
+var NUM = /^[£$]?\d[\d,]*(?:\.\d+)?%?/;
 function readNumber(tok) {
-  var pct = /%$/.test(tok), digits = tok.replace(/[£,%]/g, '');
+  var pct = /%$/.test(tok), digits = tok.replace(/[£$,%]/g, '');
   var dp = (digits.split('.')[1] || '').length;
   return { value: Number(digits) / (pct ? 100 : 1), unit: Math.pow(10, -dp) / (pct ? 100 : 1) };
 }
