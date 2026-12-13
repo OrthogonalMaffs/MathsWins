@@ -469,9 +469,41 @@ STOP IF: the branch isn't at 564010e; Q13 is not on main; the cherry-pick confli
 
 ---
 
-## Q15. Percentages never round to a certainty they aren't
+## Q15. Options Maths, Modules 4–6
 
-CC builds this one. Branch `q/percent` from `main` after Q14, so the Crypto and Options tools are migrated too.
+Branch: `pc/options-b2` (PC's), one commit on top of `pc/crypto-b`. Always cherry-picked: onto `q/options-b` from `main` after Q14.
+
+```
+TASK: Land PC's commit c38b8d5 (Options Maths Modules 4–6 as lesson pages: Black-Scholes, delta and hedging, the other Greeks) on main through a pull request.
+
+ROOT CAUSE: Options Modules 4–6 teach from in-page text with wrong figures and claims: a Black-Scholes call of £4.62 at 5% printed from rounded pieces (it is £4.61, 4.61499…); doubling volatility giving £8.77 (it is £8.55); an at-the-money put of £3.38 (£3.37); delta called the chance of ending in the money (that is the risk-neutral N(d₂), 52.0% against delta's 56.0%); an at-the-money straddle's delta given as nought (it is 0.1192); "the last 30 days account for more decay than the first 150" (false for this call); "Black Monday happened on a Tuesday"; volatility "by far" the most sensitive input; and advice ("buy with plenty of time", "sell with 30–45 days to expiry", "Consult a qualified financial adviser").
+
+CLASS CHECK: Yes. The arithmetic goes in the shared, tested options engine (normPdf and greeks(), checked against Hull, finite differences and the Black-Scholes equation), with the tools on the shared runner. Two shared-layer additions close gaps rather than patch one lesson: a `dec6` lesson format (FORMATS, test-lessons SHOW and STEP, practice-check.js, the standard), because Black-Scholes working needs its pieces to six places for d₁ at four to hold at nudged figures, with nothing added to NUDGE_ONLY; and an `engineChecks` field in lesson content files that scripts/test-options-engine.js works out with the engine and compares, so every engine-worked Greek a lesson types is checked.
+
+EXACT CHANGE:
+1. Confirm origin/pc/options-b2 is at c38b8d5c96ecaaa29012511764c0f5a4744675c1, one commit on 564010e, with tree 1adc5a7a7e835e5e417103bdb3a287f7340ff329. Confirm main contains Q14 (academy/crypto-trading/module-6/index.html exists). Then `git checkout -b q/options-b origin/main` and `git cherry-pick c38b8d5`.
+2. The commit changes 18 files: new scripts/data/lessons/options/04.js–06.js and academy/options/module-4/ to module-6/; assets/options-engine.js, assets/options-tools.js (bsprice, optdelta, greeks), assets/practice-check.js (dec6), scripts/build-lessons.js (TOOLS, dec6), scripts/test-lessons.js (dec6, RELIES_ON), scripts/test-options-engine.js, scripts/test-options-tools.js; academy/options/index.html (cards 4–6 are links; modules 7–10 still open in the page); sitemap.xml; PROJECT.md (roadmap; §Decisions item 6), .claude/rules/directory-structure.md, .claude/rules/lesson-standard.md.
+3. Run `node scripts/build.js`; commit anything it regenerates (generated blocks only) in a second commit; then `node scripts/build.js --check`, then the full test loop.
+4. Mutations, one at a time, each restored after: (a) in assets/options-engine.js remove σ from gamma's denominator: scripts/test-options-engine.js must fail; (b) in scripts/data/lessons/options/06.js halve the formula for `vegaPt`: scripts/test-options-engine.js must fail; (c) give card 5 of academy/options/index.html `onclick="loadMod('om5')"` in place of its link: scripts/test-access-ladder.mjs must fail.
+5. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: options modules 7–10 (including their cards' typed counts, which go with their rebuild); the Trading and Crypto pages; other pc/ branches.
+
+SUCCESS CONDITION:
+- The commit and tree hashes match, and the cherry-pick applies without conflict.
+- The build check is clean and every test passes; test-lessons reports 93 pages; test-options-tools lists optpayoff, optrange, optbinom, bsprice, optdelta and greeks.
+- `grep -c 'class="mc[^"]*" data-module="[0-9]*" href="/academy/options/' academy/options/index.html` = 6.
+- `grep -c "Capital at risk." academy/options/module-6/index.html` = 1.
+- All three mutations fail and are restored.
+
+STOP IF: the branch isn't at c38b8d5; Q14 is not on main; the cherry-pick conflicts; the build regenerates anything other than generated blocks; any test fails other than under a mutation; a mutation passes.
+```
+
+---
+
+## Q16. Percentages never round to a certainty they aren't
+
+CC builds this one. Branch `q/percent` from `main` after Q15, so the Crypto and Options tools are migrated too.
 
 ```
 TASK: Make every percentage a lesson or tool shows refuse to round a value strictly between nothing and a whole to "0%" or "100%", through one shared formatter.
@@ -493,7 +525,7 @@ DO NOT TOUCH: any engine's arithmetic; any lesson's content or typed figures; th
 SUCCESS CONDITION:
 - `grep -cE "\* 100, [0-9]\) \+ '%'" assets/*-tools.js assets/lesson-tools.js` gives 0 for every file, and the new test fails if one such line is put back.
 - On academy/trading/module-5/ the survivors tool on its defaults shows "At least one: more than 99.99%" (in Node, through scripts/tool-harness.js, if no browser).
-- `node scripts/build.js --check` clean; every test passes, with test-lessons still reporting 90 pages.
+- `node scripts/build.js --check` clean; every test passes, with test-lessons still reporting 93 pages.
 - Mutations, each restored: (a) in percent, drop the "more than" branch: test-tool-numbers fails; (b) in pct2, drop the throw: the new builder test fails (add one with a lesson-shaped input if none exists).
 
 STOP IF: working-check.js or any tool test rejects a working line because a figure now reads "more than …" or "less than …" (report which tools and lines; PC will decide whether those lines show more places instead); a site can't be clearly classified as a percentage or not; any lesson trips the new builder rule; any test fails other than under a mutation.
