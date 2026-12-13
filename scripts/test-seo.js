@@ -21,7 +21,9 @@
 'use strict';
 var path = require('path');
 var assert = require('assert');
+var fs = require('fs');
 var audit = require('./audit-seo.js');
+var PAGE_PARTIALS = require('./build-partials.js').PAGE_PARTIALS;
 
 var ROOT = path.join(__dirname, '..');
 var SITE = 'https://mathswins.co.uk';
@@ -88,6 +90,25 @@ assert.strictEqual(variant(function (p) { p.noindex = true; p.titles = []; p.og 
 assert.strictEqual(variant(function (p) { p.comingSoon = 1; }), 1, '"coming soon" is caught');
 assert.strictEqual(audit.pageFromHtml('<p>Mortgage maths: Coming\n  Soon</p><!-- COMING SOON -->', 'x/index.html').comingSoon, 1, 'the reader counts "coming soon" in the page, across a line break, and not in a comment');
 assert.strictEqual(variant(function (p) { p.noindex = true; p.titles = []; p.og = {}; p.comingSoon = 2; }), 1, '"coming soon" is caught on a noindex page too');
+
+// Self-checks: every notice in PAGE_PARTIALS is checked. A notice with no
+// NOTICE_STRINGS entry is checked for its partial's <strong> text; one with
+// neither is reported as a problem, never a crash.
+var standIn = function (body) { return audit.pageFromHtml('<html><head><title>t</title></head><body>' + body + '</body></html>', 'x/index.html'); };
+var partials = { 'stand-in-notice': '<aside><strong>Stand-in&nbsp;notice.</strong> More text.</aside>', 'bare-notice': '<aside>No strong text.</aside>' };
+var opts = function (notices) {
+  var pp = {}; notices.forEach(function (n) { pp[n] = ['x/index.html']; });
+  return { pagePartials: pp, strings: {}, readPartial: function (n) { return partials[n] || null; } };
+};
+assert.deepStrictEqual(audit.noticeStrings('stand-in-notice', {}, opts([]).readPartial), ['Stand-in notice.'], "a notice with no NOTICE_STRINGS entry takes its partial's <strong> text");
+assert.strictEqual(audit.noticeCheck([standIn('<p>Stand-in notice. More text.</p>')], opts(['stand-in-notice'])).count, 0, 'the partial text on the page passes');
+assert.strictEqual(audit.noticeCheck([standIn('<p>Something else.</p>')], opts(['stand-in-notice'])).count, 1, 'the partial text missing from the page is caught');
+var bare = audit.noticeCheck([standIn('<p>Anything.</p>')], opts(['bare-notice', 'missing-notice']));
+assert.deepStrictEqual(bare.unknown, ['bare-notice', 'missing-notice'], 'a notice with no string to check is reported');
+assert.strictEqual(bare.count, 2, 'and counted as a problem');
+Object.keys(PAGE_PARTIALS).forEach(function (n) {
+  assert.ok(audit.noticeStrings(n, audit.NOTICE_STRINGS, function (x) { return fs.readFileSync(path.join(__dirname, 'partials', x + '.html'), 'utf8'); }), n + ': the audit knows what string to check');
+});
 
 if (failures.length) {
   failures.forEach(function (f) { console.error('FAIL ' + f); });
