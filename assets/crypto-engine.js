@@ -6,7 +6,11 @@
  * volatility drag, leverage and liquidation prices, the chance a price
  * touches a level within some days in a random-walk model, funding, the
  * constant-product pool and impermanent loss, funding over time and the
- * cash-and-carry, and token supply, unlocks and false signals.
+ * cash-and-carry, token supply, unlocks and false signals, a trade placed
+ * ahead of another and a liquidation cascade in a stated model, portfolio
+ * spread and correlation, APR, APY and compounding against a fixed cost,
+ * and value at risk and expected shortfall under a normal and a fat-tailed
+ * (Student's t) model, with the continuous Kelly fraction.
  *
  * Every function is plain arithmetic with no rounding: figures are rounded for
  * display only, by /assets/tool-numbers.js. scripts/test-crypto-engine.js
@@ -151,6 +155,105 @@
   // that at least one does.
   function falseSignals(tests, alpha) { return { expected: tests * alpha, atLeastOne: 1 - Math.pow(1 - alpha, tests) }; }
 
+  // --- Forced selling and trades placed ahead (Module 7) ---------------------------------
+  // The extra a buyer of dx coins pays when someone else buys `ahead` coins
+  // from the same pool first: the same constant-product sum from the pool as
+  // the other buyer leaves it. Seen from the buyer's side only.
+  function aheadCost(x, y, ahead, dx) {
+    var alone = poolBuyCost(x, y, dx);
+    if (ahead + dx >= x) return { alone: alone, after: Infinity, extra: Infinity, share: Infinity };
+    var x2 = x - ahead, y2 = x * y / x2, after = poolBuyCost(x2, y2, dx);
+    return { alone: alone, after: after, extra: after - alone, share: after / alone - 1 };
+  }
+  // A liquidation cascade in a stated model: an opening fall `start` (a
+  // share of the price); every pound of forced selling deepens the fall by
+  // `impact` (a share of the price per unit sold); `bands` are leveraged
+  // longs, each { at: the fall that liquidates it, size: what it sells }.
+  // Round by round, every band the fall has reached sells, and the fall
+  // becomes start + impact × everything sold so far, until a round
+  // liquidates nothing more. Real impact isn't linear and buyers arrive;
+  // the model shows only how forced selling feeds itself.
+  function cascade(start, impact, bands) {
+    var done = bands.map(function () { return false; }), sold = 0, fall = start, rounds = [];
+    for (;;) {
+      var more = 0;
+      bands.forEach(function (b, i) { if (!done[i] && b.at <= fall + 1e-12) { done[i] = true; more += b.size; } });
+      if (!more) break;
+      sold += more; fall = start + impact * sold; rounds.push({ sold: more, total: sold, fall: fall });
+    }
+    return { fall: fall, sold: sold, rounds: rounds };
+  }
+
+  // --- Correlation (Module 8) -------------------------------------------------------------
+  // Spread of a portfolio with weights w, spreads s and correlations rho
+  // (rho[i][j], with rho[i][i] = 1): the square root of
+  // Σ Σ w_i w_j rho_ij s_i s_j.
+  function portfolioSd(w, s, rho) {
+    var v = 0;
+    for (var i = 0; i < w.length; i++) for (var j = 0; j < w.length; j++) v += w[i] * w[j] * rho[i][j] * s[i] * s[j];
+    return Math.sqrt(v);
+  }
+  function twoSd(w1, s1, s2, rho) { return portfolioSd([w1, 1 - w1], [s1, s2], [[1, rho], [rho, 1]]); }
+  // n assets, equal weights, the same spread s and every pair correlated rho:
+  // s × √(rho + (1 − rho) ÷ n), which falls towards s × √rho however many.
+  function equalSd(s, rho, n) { return s * Math.sqrt(rho + (1 - rho) / n); }
+  // How many independent assets would give the same spread: n ÷ (1 + (n − 1) rho).
+  function effectiveBets(n, rho) { return n / (1 + (n - 1) * rho); }
+  // `start` split between a coin (share w) and a stablecoin worth a steady
+  // £1, through the coin's returns `rets`: held as it was bought, and put
+  // back to the share w after every return.
+  function rebalance(start, w, rets) {
+    var coin = start * w, cash = start * (1 - w), rc = coin, rs = cash;
+    rets.forEach(function (r) { coin *= 1 + r; rc *= 1 + r; var t = rc + rs; rc = t * w; rs = t * (1 - w); });
+    return { held: coin + cash, rebalanced: rc + rs };
+  }
+
+  // --- Yield (Module 9) -------------------------------------------------------------------
+  // APR paid n times a year and reinvested: APY = (1 + APR ÷ n)^n − 1; the
+  // limit for ever more frequent payments is e^APR − 1.
+  function apy(apr, n) { return Math.pow(1 + apr / n, n) - 1; }
+  function apyLimit(apr) { return Math.exp(apr) - 1; }
+  // A yield paid in a token whose price changes by `change`: the return in
+  // pounds, and the fall in price that leaves the holder where they began.
+  function tokenReturn(y, change) { return (1 + y) * (1 + change) - 1; }
+  function breakEvenFall(y) { return 1 - 1 / (1 + y); }
+  // `deposit` at `apr`, compounded n times a year, each compounding costing a
+  // fixed `cost` paid separately: the gain over simple interest, after costs.
+  function compoundGain(deposit, apr, n, cost) { return deposit * (Math.pow(1 + apr / n, n) - 1 - apr) - n * cost; }
+  // The number of compoundings a year, from 1 to `most`, that gives the most.
+  function bestCompounding(deposit, apr, cost, most) {
+    var best = 1, gain = compoundGain(deposit, apr, 1, cost);
+    for (var n = 2; n <= (most || 365); n++) { var g = compoundGain(deposit, apr, n, cost); if (g > gain + 1e-9) { best = n; gain = g; } }
+    return { n: best, gain: gain };
+  }
+
+  // --- Fat tails (Module 10) --------------------------------------------------------------
+  function normPdf(z) { return Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI); }
+  // The z with phi(z) = p, by bisection (phi is accurate to about 1e-7).
+  function normQuantile(p) { var lo = -40, hi = 40; for (var i = 0; i < 200; i++) { var m = (lo + hi) / 2; if (phi(m) < p) lo = m; else hi = m; } return (lo + hi) / 2; }
+  // One day's value at risk and expected shortfall at confidence c, for a
+  // normal day with spread sd (no drift), as shares of the position.
+  function varNormal(sd, c) { return sd * normQuantile(c); }
+  function esNormal(sd, c) { return sd * normPdf(normQuantile(c)) / (1 - c); }
+  // A fat-tailed model: Student's t with 3 degrees of freedom, scaled to the
+  // same spread sd (its own variance is 3, so the scale is sd ÷ √3).
+  // Distribution and density in closed form.
+  function t3Cdf(t) { var u = t / Math.sqrt(3); return 0.5 + (u / (1 + u * u) + Math.atan(u)) / Math.PI; }
+  function t3Pdf(t) { return 6 * Math.sqrt(3) / (Math.PI * Math.pow(3 + t * t, 2)); }
+  function t3Quantile(p) { var lo = -1e6, hi = 1e6; for (var i = 0; i < 300; i++) { var m = (lo + hi) / 2; if (t3Cdf(m) < p) lo = m; else hi = m; } return (lo + hi) / 2; }
+  function varT3(sd, c) { return sd / Math.sqrt(3) * t3Quantile(c); }
+  // Expected shortfall of a t with ν degrees of freedom: scale × (ν + q²) ÷
+  // (ν − 1) × density(q) ÷ (1 − c).
+  function esT3(sd, c) { var q = t3Quantile(c); return sd / Math.sqrt(3) * (3 + q * q) / 2 * t3Pdf(q) / (1 - c); }
+  // The chance of a day falling more than `fall` (a share), in each model.
+  function fallNormal(sd, fall) { return phi(-fall / sd); }
+  function fallT3(sd, fall) { return t3Cdf(-fall / (sd / Math.sqrt(3))); }
+  // The Kelly fraction for a continuously traded asset with average return mu,
+  // a safe rate r and spread sd: (mu − r) ÷ sd²; and the growth of a fraction
+  // f: r + f (mu − r) − f² sd² ÷ 2.
+  function kellyFraction(mu, r, sd) { return (mu - r) / (sd * sd); }
+  function growthRate(f, mu, r, sd) { return r + f * (mu - r) - f * f * sd * sd / 2; }
+
   var api = {
     feeShare: feeShare, breakEvenRise: breakEvenRise, pegBand: pegBand, loan: loan,
     simpleReturn: simpleReturn, logReturn: logReturn, scaleVol: scaleVol, sd: sd,
@@ -158,7 +261,13 @@
     liquidationPrice: liquidationPrice, touchChance: touchChance, longGap: longGap, shortGap: shortGap, funding: funding,
     poolBuyCost: poolBuyCost, poolValue: poolValue, impermanentLoss: impermanentLoss, feeIncome: feeIncome,
     fundingShare: fundingShare, carry: carry,
-    marketCap: marketCap, priceAtSameValue: priceAtSameValue, circulatingAt: circulatingAt, bitcoinTotal: bitcoinTotal, falseSignals: falseSignals
+    marketCap: marketCap, priceAtSameValue: priceAtSameValue, circulatingAt: circulatingAt, bitcoinTotal: bitcoinTotal, falseSignals: falseSignals,
+    aheadCost: aheadCost, cascade: cascade,
+    portfolioSd: portfolioSd, twoSd: twoSd, equalSd: equalSd, effectiveBets: effectiveBets, rebalance: rebalance,
+    apy: apy, apyLimit: apyLimit, tokenReturn: tokenReturn, breakEvenFall: breakEvenFall, compoundGain: compoundGain, bestCompounding: bestCompounding,
+    normPdf: normPdf, normQuantile: normQuantile, varNormal: varNormal, esNormal: esNormal,
+    t3Cdf: t3Cdf, t3Pdf: t3Pdf, t3Quantile: t3Quantile, varT3: varT3, esT3: esT3, fallNormal: fallNormal, fallT3: fallT3,
+    kellyFraction: kellyFraction, growthRate: growthRate
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwCrypto = api;
