@@ -437,9 +437,41 @@ STOP IF: the branch isn't at f478b16; Q12 is not on main; the cherry-pick confli
 
 ---
 
-## Q14. Percentages never round to a certainty they aren't
+## Q14. Crypto Trading Maths, Modules 4–6
 
-CC builds this one. Branch `q/percent` from `main` after Q13, so the Crypto and Options tools are migrated too.
+Branch: `pc/crypto-b` (PC's), one commit on top of `pc/options-a2`. Always cherry-picked: onto `q/crypto-b` from `main` after Q13.
+
+```
+TASK: Land PC's commit 564010e (Crypto Trading Maths Modules 4–6 as lesson pages, with three tools on the crypto engine) on main through a pull request.
+
+ROOT CAUSE: Crypto Modules 4–6 teach from in-page module files with a wrong figure (impermanent loss at ten times the price given as −42.54%; it is 2√10 ÷ 11 − 1 = −42.50%), unsourced claims (a 45–55% chance of a correction after high funding, "volume 3–5× spot", FDV ratios "across crypto", "40–60% of unlocked tokens sold within 30 days", exchange-flow, whale and MVRV thresholds, Ethereum burn statistics) and advice ("reduce or close", "a REAL arbitrage used by professional desks").
+
+CLASS CHECK: Yes. The arithmetic goes in the shared, tested crypto engine (a pool traded swap by swap, the cash-and-carry, token unlocks, Bitcoin's issuance, false signals), with every figure the lessons show checked by scripts/test-crypto-engine.js, and the tools on the shared runner. One local guard in crypto-tools.js (`chance`) is a stopgap that Q15 replaces with the shared formatter.
+
+EXACT CHANGE:
+1. Confirm origin/pc/crypto-b is at 564010ed754c169bc11286b4333224a11b4989b3, one commit on f478b16, with tree 00abff7eb7b4abdd576f580d8eba483f53018771. Confirm main contains Q13 (assets/options-engine.js exists). Then `git checkout -b q/crypto-b origin/main` and `git cherry-pick 564010e`.
+2. The commit changes 21 files: new scripts/data/lessons/crypto-trading/04.js–06.js and academy/crypto-trading/module-4/ to module-6/; assets/crypto-engine.js, assets/crypto-tools.js (poolloss, fundcost, tokensupply), scripts/test-crypto-engine.js, scripts/test-crypto-tools.js; academy/crypto-trading/index.html (cards 4–6 are links; their in-page entries removed); deleted academy/crypto-trading/modules/crypto-m4-amm-il.js, crypto-m5-funding.js, crypto-m6-supply-onchain.js; scripts/build-lessons.js (TOOLS), scripts/test-lessons.js (RELIES_ON), scripts/test-partials.js (fixture pointed at crypto-m7-predatory.js); sitemap.xml; PROJECT.md (roadmap; §Decisions item 6), .claude/rules/lesson-standard.md, .claude/rules/directory-structure.md.
+3. Run `node scripts/build.js`; commit anything it regenerates (generated blocks only) in a second commit; then `node scripts/build.js --check`, then the full test loop.
+4. Mutations, one at a time, each restored after: (a) in assets/crypto-engine.js change impermanent loss to √r ÷ (1 + r) − 1: scripts/test-crypto-engine.js must fail; (b) in the pool's buy cost divide by (x + dx) instead of (x − dx): scripts/test-crypto-engine.js must fail; (c) turn card 5 of academy/crypto-trading/index.html back into a `loadMod('c5')` div: scripts/test-access-ladder.mjs must fail.
+5. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: crypto modules 7–10 and their files (including the Module 7 card's wording); the Trading and Options pages; other pc/ branches.
+
+SUCCESS CONDITION:
+- The commit and tree hashes match, and the cherry-pick applies without conflict.
+- The build check is clean and every test passes; test-lessons reports 90 pages; test-crypto-tools lists chaincost, cryptovol, liqprice, poolloss, fundcost and tokensupply.
+- `grep -c 'class="mc[^"]*" data-module="[0-9]*" href="/academy/crypto-trading/' academy/crypto-trading/index.html` = 6.
+- `ls academy/crypto-trading/modules/` lists no crypto-m4, crypto-m5 or crypto-m6 file.
+- All three mutations fail and are restored.
+
+STOP IF: the branch isn't at 564010e; Q13 is not on main; the cherry-pick conflicts; the build regenerates anything other than generated blocks; any test fails other than under a mutation; a mutation passes.
+```
+
+---
+
+## Q15. Percentages never round to a certainty they aren't
+
+CC builds this one. Branch `q/percent` from `main` after Q14, so the Crypto and Options tools are migrated too.
 
 ```
 TASK: Make every percentage a lesson or tool shows refuse to round a value strictly between nothing and a whole to "0%" or "100%", through one shared formatter.
@@ -450,7 +482,7 @@ CLASS CHECK: Yes, all three criteria: the same shape in every course's tools, in
 
 EXACT CHANGE:
 1. assets/tool-numbers.js: add `percent(fraction, places)`, exported. It returns the text of fraction × 100 to `places` decimals with "%", by `decimals`, except: when 0 < fraction < 1 and the text would be all zeros, it returns "less than 0.01%" (the smallest step at `places`: "less than 1%" at 0 places, "less than 0.1%" at 1); when 0 < fraction < 1 and the text would be 100, "more than 99.99%" (likewise by places); for a negative fraction greater than −1 whose text would be all zeros, "between −0.01% and 0%" (by places). Exactly 0 and exactly 1 show as "0%"/"100%" to their places. Add its cases to scripts/test-tool-numbers.js: 1 − 1.6e-14 at 2 places → "more than 99.99%"; 0.00004 at 2 → "less than 0.01%"; 0.004 at 0 → "less than 1%"; −0.00004 at 2 → "between −0.01% and 0%"; 0 at 2 → "0.00%"; 1 at 2 → "100.00%"; 0.5 at 2 → "50.00%"; 1.25 at 1 → "125.0%".
-2. assets/lesson-tools.js: `pct(x)` calls `N.percent(x, 1)`; expose `percent` to the course tools the way `fixed` is exposed.
+2. assets/lesson-tools.js: `pct(x)` calls `N.percent(x, 1)`; expose `percent` to the course tools the way `fixed` is exposed. Two partial guards already exist and must go, their callers moving to `percent`: lesson-tools.js's own `chance(x)` (guards only the low end: "less than 0.01%") and crypto-tools.js's local `chance(p, dp)` (added in Q14 for one line). After this, `grep -n "function chance" assets/*.js` finds nothing; where a caller relied on `chance`'s choice of one or two places, keep that choice in the call.
 3. Every `fixed(<fraction> * 100, n) + '%'` in assets/*-tools.js and assets/lesson-tools.js becomes `percent(<fraction>, n)`. Classify each of the 64 sites by reading it: only sites that turn a fraction into a percentage change. Sites that multiply by 100 for pence, stakes per 100 rounds, or points stay as they are.
 4. scripts/build-lessons.js FORMATS pct0, pct1, pct2: throw "<value> would show as <text>; show more places or say it in words" when 0 < |value| < 1 and the text would be 0 or ±100 to those places. (PC checked every current lesson: none trips this.) Mirror the rule in test-lessons.js's SHOW for pct and in assets/practice-check.js if it formats percentages the same way.
 5. A test in scripts/test-tool-numbers.js (or test-lessons.js, wherever it reads TOOLS sources already) that reads assets/*-tools.js and assets/lesson-tools.js and fails on the pattern /\* 100, [0-9]\) \+ '%'/.
@@ -461,7 +493,7 @@ DO NOT TOUCH: any engine's arithmetic; any lesson's content or typed figures; th
 SUCCESS CONDITION:
 - `grep -cE "\* 100, [0-9]\) \+ '%'" assets/*-tools.js assets/lesson-tools.js` gives 0 for every file, and the new test fails if one such line is put back.
 - On academy/trading/module-5/ the survivors tool on its defaults shows "At least one: more than 99.99%" (in Node, through scripts/tool-harness.js, if no browser).
-- `node scripts/build.js --check` clean; every test passes, with test-lessons still reporting 87 pages.
+- `node scripts/build.js --check` clean; every test passes, with test-lessons still reporting 90 pages.
 - Mutations, each restored: (a) in percent, drop the "more than" branch: test-tool-numbers fails; (b) in pct2, drop the throw: the new builder test fails (add one with a lesson-shaped input if none exists).
 
 STOP IF: working-check.js or any tool test rejects a working line because a figure now reads "more than …" or "less than …" (report which tools and lines; PC will decide whether those lines show more places instead); a site can't be clearly classified as a percentage or not; any lesson trips the new builder rule; any test fails other than under a mutation.
