@@ -21,6 +21,7 @@ Which courses exist, their module counts, tiers, prices and accent colours: PROJ
 - If any card opens in the page: one `loadMod` function, whose first statement is the access guard for this course: `if(window.mwAuth&&!mwAuth.canOpen('<slug>',<module number>))return;`. If every module has a lesson page (Poker): no `loadMod`, no `TUTORIALS`, `SCENARIOS` or `TOOLS`, no in-page answer checker and no button that calls them; the page keeps its landing screen only.
 - No access check of its own, and no read of a purchase flag. `mw-auth.js` locks and unlocks the cards (`applyModuleLocks()`).
 - Exactly one buy section with `id="mw-buy-section"`. On a tiered course it holds one box per tier, marked `data-tier="<tier>"`.
+- The "More in the Academy" tiles are generated, never edited by hand: they sit between the `RELATED-TILES` markers inside `<div class="fs-tiles">`, written by `scripts/build-related-tiles.js` from each course's `tile` and `related` in `assets/pricing.js`. Change those and run `node scripts/build.js`; `scripts/test-related-tiles.js` checks this.
 - No hand-written prices or tier ranges. Use `data-price="<slug>.<tier>"` (or `data-price="<slug>"` for the card label) and `data-tier-range="<slug>.<tier>"`; `pricing.js` fills them in.
 
 ## The one hand-kept copy

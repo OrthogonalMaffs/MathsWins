@@ -255,7 +255,7 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 
 **Done 7 Dec 2026:** static course cards (PR #2), consent-first analytics + accurate privacy notice (PR #3). Self-hosted fonts and KaTeX (PR #4). PRs #8–#14: facts in PROJECT.md only (#8); SEO audit script (#9); shared .mb rule (#10); generated sitemap (#11); Poker Module 21 (#12); Poker lessons visible again (#13); generated compliance notices (#14).
 
-**Then — SEO and site quality (high priority):** generate everything currently hand-written (JSON-LD offers, sitemap, related-course links, nav, footers, notices) from one source; full SEO audit (crawlable links everywhere, internal linking, meta/canonical, Search Console); design refresh once the structure is right.
+**Then — SEO and site quality (high priority):** generate everything currently hand-written (JSON-LD offers, sitemap, related-course links, nav, footers, notices) from one source (related-course links: generated from pricing.js, 13 Dec 2026); full SEO audit (crawlable links everywhere, internal linking, meta/canonical, Search Console); design refresh once the structure is right.
 
 ---
 
