@@ -366,6 +366,81 @@
     return null;
   }
 
+  // --- Slots -------------------------------------------------------------------------
+  // The rules for online slots in Great Britain that the lessons and tools use:
+  // at most £5 a game cycle (£2 for 18 to 24-year-olds), from 9 April and 21 May
+  // 2025, and at least 2.5 seconds between the starts of two game cycles (RTS
+  // 14D, from 31 October 2021), so at most 1,440 spins an hour.
+  var GB_MOST_STAKE = 5, GB_MOST_STAKE_UNDER_25 = 2, GB_LEAST_SECONDS = 2.5;
+  var MOST_SPINS_AN_HOUR = 3600 / GB_LEAST_SECONDS;
+
+  // What a run of spins costs on average: the edge (1 − RTP) on everything staked.
+  function slotCost(rtp, stake, spins) { var staked = stake * spins; return { staked: staked, back: staked * rtp, cost: staked * (1 - rtp) }; }
+
+  // The example game (Slots Modules 2 and 3): three reels, each with the same
+  // strip of 32 stops in this order (the stop on the line is drawn at random
+  // for each reel; the stops either side show above and below it).
+  var SLOT_SYMBOLS = [
+    { id: 'seven', name: 'Seven' }, { id: 'bar', name: 'BAR' }, { id: 'bell', name: 'Bell' },
+    { id: 'cherry', name: 'Cherry' }, { id: 'blank', name: 'Blank' }
+  ];
+  var EXAMPLE_STRIP = ['seven', 'cherry', 'bell', 'cherry', 'bar', 'cherry', 'bell', 'cherry',
+    'bar', 'bell', 'cherry', 'bell', 'bar', 'cherry', 'bell', 'cherry']
+    .reduce(function (a, sym) { a.push(sym, 'blank'); return a; }, []);
+  // What each line returns, as a multiple of the stake (the stake included).
+  var EXAMPLE_PAYS = { seven: 1000, bar: 125, bell: 25, cherry: 10, twoCherries: 2, oneCherry: 1 };
+  var PAY_LINES = [
+    { id: 'seven', name: 'Seven, Seven, Seven' }, { id: 'bar', name: 'BAR, BAR, BAR' },
+    { id: 'bell', name: 'Bell, Bell, Bell' }, { id: 'cherry', name: 'Cherry, Cherry, Cherry' },
+    { id: 'twoCherries', name: 'Exactly two cherries' }, { id: 'oneCherry', name: 'Exactly one cherry' }
+  ];
+  function stripCounts(strip) {
+    var c = {}; SLOT_SYMBOLS.forEach(function (x) { c[x.id] = 0; });
+    strip.forEach(function (x) { c[x]++; });
+    return c;
+  }
+  // The line a set of three symbols (one per reel, on the line) wins, or null.
+  function slotLine(a, b, c) {
+    if (a === b && b === c && a !== 'blank') return a;
+    var cherries = (a === 'cherry') + (b === 'cherry') + (c === 'cherry');
+    return cherries === 2 ? 'twoCherries' : cherries === 1 ? 'oneCherry' : null;
+  }
+  // Every line's ways, chance and share of the return, counted over every
+  // combination of stops: `counts` is each reel's count of each symbol (the
+  // same on all three reels), `pays` what each line returns. Also the RTP, the
+  // chance of any line (hit rate), and the standard deviation of one spin's
+  // return per £1 staked.
+  function payTable(counts, pays) {
+    var ids = SLOT_SYMBOLS.map(function (x) { return x.id; }), stops = 0;
+    ids.forEach(function (id) { stops += counts[id] || 0; });
+    if (!(stops > 0)) return null;
+    var ways = {}; PAY_LINES.forEach(function (l) { ways[l.id] = 0; });
+    ids.forEach(function (a) { ids.forEach(function (b) { ids.forEach(function (c) {
+      var line = slotLine(a, b, c); if (line) ways[line] += (counts[a] || 0) * (counts[b] || 0) * (counts[c] || 0);
+    }); }); });
+    var outcomes = stops * stops * stops, rtp = 0, square = 0, hit = 0;
+    var lines = PAY_LINES.map(function (l) {
+      var p = ways[l.id] / outcomes, r = pays[l.id] || 0;
+      rtp += p * r; square += p * r * r; hit += p;
+      return { id: l.id, name: l.name, ways: ways[l.id], chance: p, returns: r, share: p * r };
+    });
+    return { stops: stops, outcomes: outcomes, lines: lines, rtp: rtp, edge: 1 - rtp, hit: hit,
+      hitWays: Math.round(hit * outcomes), sd: Math.sqrt(square - rtp * rtp) };
+  }
+
+  // Near misses (Slots Module 3): on reels of `stops` stops, each with `sevens`
+  // sevens at least three stops apart (so no stop is next to two sevens), a
+  // seven is on the line with
+  // chance sevens ÷ stops, and one stop above or below it with chance
+  // 2 × sevens ÷ stops. A near miss is two sevens on the line and the third
+  // reel's seven one stop away; any of the three reels can be the one that misses.
+  function nearMiss(sevens, stops) {
+    if (!(sevens >= 1 && stops >= 3 * sevens)) return null;
+    var on = sevens / stops, beside = 2 * sevens / stops;
+    var jackpot = on * on * on, miss = 3 * on * on * beside;
+    return { on: on, beside: beside, jackpot: jackpot, nearMiss: miss, ratio: miss / jackpot };
+  }
+
   var api = {
     betValue: betValue, WHEELS: WHEELS, BETS: BETS, rouletteBet: rouletteBet,
     runChance: runChance,
@@ -375,7 +450,10 @@
     diceWays: diceWays, beforeSeven: beforeSeven, POINTS: POINTS, passLine: passLine, dontPass: dontPass,
     rollsPerDecision: rollsPerDecision, oddsPayout: oddsPayout, pointChance: pointChance, passWithOdds: passWithOdds,
     CRAPS_BETS: CRAPS_BETS, crapsBet: crapsBet,
-    handTotal: handTotal, playerDraws: playerDraws, bankerDraws: bankerDraws, playCoup: playCoup, shoe: shoe, baccaratBet: baccaratBet
+    handTotal: handTotal, playerDraws: playerDraws, bankerDraws: bankerDraws, playCoup: playCoup, shoe: shoe, baccaratBet: baccaratBet,
+    GB_MOST_STAKE: GB_MOST_STAKE, GB_MOST_STAKE_UNDER_25: GB_MOST_STAKE_UNDER_25, GB_LEAST_SECONDS: GB_LEAST_SECONDS,
+    MOST_SPINS_AN_HOUR: MOST_SPINS_AN_HOUR, slotCost: slotCost, SLOT_SYMBOLS: SLOT_SYMBOLS, EXAMPLE_STRIP: EXAMPLE_STRIP,
+    EXAMPLE_PAYS: EXAMPLE_PAYS, PAY_LINES: PAY_LINES, stripCounts: stripCounts, slotLine: slotLine, payTable: payTable, nearMiss: nearMiss
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwCasino = api;

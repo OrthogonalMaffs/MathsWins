@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What RTP means: Slots Maths Module 1 | MathsWins</title>
+<meta name="description" content="What a slot's return to player means, why the cost is a share of everything staked, and what an hour costs at the GB speed and stake limits.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/slots/module-1/">
+<meta property="og:title" content="What RTP means: Slots Maths Module 1">
+<meta property="og:description" content="What a slot's return to player means, why the cost is a share of everything staked, and what an hour costs at the GB speed and stake limits.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/slots/module-1/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"What RTP means","description":"What a slot's return to player means, why the cost is a share of everything staked, and what an hour costs at the GB speed and stake limits.","url":"https://mathswins.co.uk/academy/slots/module-1/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Slots Maths","url":"https://mathswins.co.uk/academy/slots/","offers":{"@type":"Offer","price":"1.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/slots/01.js. Do not edit by hand. -->
+<main class="lesson" data-course="slots" data-module="1">
+
+<div class="kicker"><a href="/academy/slots/">Slots Maths</a> · Module 1</div>
+<h1>What RTP means</h1>
+<p class="sub">What a slot's return to player says, what it costs on everything you stake, and how the speed of play and the stake limits set the cost of an hour.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A player pays in £100 and plays £1 spins on a slot with a return to player of 96%, 500 times, staking winnings again as they come.</p>
+<p>Another plays £0.50 spins, 600 an hour.</p>
+<p>What does each cost on average? By the end of this module you'll be able to work it out. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A slot keeps its edge, one minus its return to player, of every pound staked on average, so the cost is set by how much is staked, and speed is what makes that a lot.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>What the figure says</div>
+<div><b>2</b>Staked, not paid in</div>
+<div><b>3</b>Speed and the limits</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Explain what a return to player of 96% does and doesn't say.</li>
+<li>Work out the average cost of a run of spins from the stake, the spins and the return to player.</li>
+<li>Explain why money won and staked again is charged again.</li>
+<li>Work out what an hour of play stakes and costs, and the most the GB rules allow.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>The return to player is the one figure every slot publishes. Read as a share of what is paid in, it looks harmless; read as a share of what is staked, it is the cost of play.</div>
+
+<h2><span class="num">1</span>What the figure says</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Return to player (RTP)</dfn>: the share of everything staked on a game that it pays back on average, over a very large number of spins. <dfn>Edge</dfn>: the rest, the share it keeps on average.</p></div>
+<p>A game's return to player is set by its design: the symbols on its reels and what each winning line pays. Module 2 counts one. Here it is taken as given.</p>
+<div class="box example"><span class="tag">Worked example: one spin of £1</span>
+<div class="mb">Edge: 100% − 96% = 4%
+Back on average:
+  £1 × 96% = <span class="hl">£0.96</span>
+Kept on average:
+  £1 × 4% = £0.04</div>
+<p class="pln">Each £1 spin pays back £0.96 on average and keeps £0.04. No single spin pays £0.96: most pay nothing, some pay a few pounds, a few pay a lot. £0.96 is the average over all of them.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>A player pays in £100 on a game with a return to player of 96%. Will they leave with about £96?</p>
+<details><summary>Show the answer</summary>
+<p><strong>Only if every pound is staked once and then they stop.</strong> The return to player is a share of what is staked, not of what is paid in. Most players stake their money many times over, and each time the game keeps its edge. The next section shows how much that adds up to.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Return to player: the share of every stake paid back on average.</li>
+<li>Edge = 100% − RTP: the share kept on average.</li></ol></div>
+
+<h2><span class="num">2</span>Staked, not paid in</h2>
+<p>Winnings staked again are staked again: the game keeps its edge on them too. So the average cost is the edge times everything staked, however many times the same money goes round.</p>
+<div class="box example"><span class="tag">Worked example: £100 paid in, 500 spins at £1</span>
+<div class="mb">Staked: £1 × 500 = £500.00
+Average cost:
+  £500.00 × 4% = <span class="hl">£20.00</span>
+Left on average:
+  £100 − £20.00 = £80.00</div>
+<p class="pln">500 spins at £1 stake £500.00: the £100 paid in goes round 5 times on average. The game keeps 4% of the £500.00, £20.00, so the player is left with £80.00 on average, not £96.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Why doesn't winning money back reduce the cost?</p>
+<p>Each spin is a new bet with the same edge, whatever the money staked was before. A pound won and staked again costs £0.04 on average, exactly like a pound paid in. The game doesn't know which is which, and the average doesn't care.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Average cost = everything staked × edge.</li>
+<li>Money won and staked again is charged again.</li></ol></div>
+
+<h2><span class="num">3</span>Speed and the limits</h2>
+<p>What is staked depends on the stake and on how many spins are played, and online slots are fast. In Great Britain the rules for online slots set two limits:</p>
+<ul><li>At least 2.5 seconds from the start of one spin to the start of the next, and no autoplay: each spin must be started by the player. (Gambling Commission, Remote gambling and software technical standards, requirements 2E and 14D, in force from 31 October 2021.)</li>
+<li>At most £5 a spin, and £2 for players aged 18 to 24. (Gambling Commission, Online slots stake limit guidance: the £5 limit from 9 April 2025, the £2 limit from 21 May 2025.)</li></ul>
+<div class="box example"><span class="tag">Worked example: an hour of play</span>
+<div class="mb">Staked: £0.50 × 600 = £300.00
+Average cost:
+  £300.00 × 4% = <span class="hl">£12.00</span>
+Most spins an hour:
+  3,600 ÷ 2.5 = 1,440
+Most staked: £5 × 1,440
+= £7,200.00
+Its average cost:
+  £7,200.00 × 4% = £288.00</div>
+<p class="pln">600 spins of £0.50 stake £300.00 in an hour and cost £12.00 on average. The rules allow at most 1,440 spins an hour at £5: £7,200.00 staked, £288.00 on average at this return to player.</p></div>
+<p>The edge alone doesn't compare games. Suppose £1 a bet on each, with these rates: a slot at 600 spins an hour; European roulette at 30 spins an hour, edge one in 37; and blackjack played by the strategy table at 80 hands an hour, edge 0.57% (the Blackjack course's game).</p>
+<div class="tw"><table><thead><tr><th>£1 a bet</th><th class="n">Bets an hour</th><th class="n">Edge</th><th class="n">Average cost an hour</th></tr></thead>
+<tbody><tr><td>Slot</td><td class="n">600</td><td class="n">4%</td><td class="n">£24.00</td></tr><tr><td>Roulette</td><td class="n">30</td><td class="n">1 in 37</td><td class="n">£0.81</td></tr><tr><td>Blackjack</td><td class="n">80</td><td class="n">0.57%</td><td class="n">£0.46</td></tr></tbody></table></div>
+<p class="pln">At the same stake, an hour of the slot costs £24.00 on average, against £0.81 at roulette and £0.46 at blackjack. The slot's edge is higher, but most of the difference is speed: it settles far more bets an hour.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Cost an hour = stake × spins an hour × edge.</li>
+<li>GB online slots: a spin every 2.5 seconds at most, £5 a spin at most (£2 for 18 to 24).</li>
+<li>Speed, more than the edge, sets the cost of an hour.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">500 spins at £1:
+  £500.00 × 4% = £20.00
+An hour at £0.50, 600 spins:
+  £300.00 × 4% = £12.00</div>
+<p class="pln">The first player stakes £500.00 from £100 paid in and loses £20.00 on average, leaving £80.00. The second stakes £300.00 an hour and loses £12.00 an hour on average.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Four per cent, but of what? Of everything staked. How much is that? Stake times spins."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> A game returns 96%. What does it keep of £500.00 staked, on average?</p>
+<p><strong>Q2.</strong> Does a pound won and staked again cost less than a pound paid in?</p>
+<p><strong>Q3.</strong> What is the most a player aged 30 can stake in an hour of online slots in Great Britain?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £20.00.</strong> The edge is 100% − 96% = 4%; £500.00 × 4% = £20.00.<br>
+<em>Think: "Four per cent of five hundred."</em></p>
+<p><strong>Q2. No.</strong> Every pound staked loses the edge on average, wherever it came from: £0.04 a pound here.<br>
+<em>Think: "The game can't tell them apart."</em></p>
+<p><strong>Q3. £7,200.00.</strong> A spin at most every 2.5 seconds is 1,440 spins an hour; at £5 each, £7,200.00.<br>
+<em>Think: "Fourteen hundred and forty fives."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> a return to player of 96% means getting 96% of the money paid in back. <span class="right">Right:</span> it is 96% of everything staked, and money goes round many times.</li>
+<li><span class="wrong">Wrong:</span> winnings are free money to play with. <span class="right">Right:</span> staked again, they cost the edge again: £0.04 a pound on average.</li>
+<li><span class="wrong">Wrong:</span> a higher return to player always means a cheaper hour. <span class="right">Right:</span> the cost an hour is stake × spins × edge; speed matters as much as the edge.</li>
+<li><span class="wrong">Wrong:</span> a 96% return means most spins pay back £0.96. <span class="right">Right:</span> £0.96 is an average over spins that mostly pay nothing.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Edge = 100% − RTP
+Average cost = staked × edge
+Staked = stake × spins
+GB: a spin every 2.5 s or more,
+  £5 a spin at most;
+  under 25: £2</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The return to player is a share of what is staked.</li>
+<li>The cost is the edge times everything staked, winnings included.</li>
+<li>Speed and stake set what an hour costs.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="pct0" data-answer="0.040000000000000036">
+<p class="pq-q"><strong>1.</strong> What is the edge on a game with a return to player of 96%?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>4%</strong></p>
+<p>100% − 96% = 4%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="500">
+<p class="pq-q"><strong>2.</strong> How much do 500 spins at £1 stake?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£500.00</strong></p>
+<p>£1 × 500 = £500.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="20.000000000000018">
+<p class="pq-q"><strong>3.</strong> What do they cost on average at a return to player of 96%?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£20.00</strong></p>
+<p>£500.00 × 4% = £20.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="12.00000000000001">
+<p class="pq-q"><strong>4.</strong> What do 600 spins of £0.50 cost on average at that return to player?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£12.00</strong></p>
+<p>£0.50 × 600 = £300.00; £300.00 × 4% = £12.00.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;1&quot;,&quot;2.5&quot;,&quot;5&quot;]" data-answer="2.5">
+<p class="pq-q"><strong>5.</strong> At least how many seconds must pass between the starts of two spins of an online slot in Great Britain?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>2.5</strong></p>
+<p>The Gambling Commission's technical standards set a minimum game cycle of 2.5 seconds: at most 1,440 spins an hour.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;£2&quot;,&quot;£5&quot;,&quot;£10&quot;]" data-answer="£2">
+<p class="pq-q"><strong>6.</strong> What is the most a player aged 21 may stake on one spin of an online slot in Great Britain?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£2</strong></p>
+<p>The limit is £2 for players aged 18 to 24, and £5 from 25.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="slotcost">
+<h2>Tool: Slots cost calculator</h2>
+<p>Type a return to player, a stake, the spins an hour and the hours. It works out what is staked and what that costs on average, and holds to the GB limits.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 2 opens up a game: its reels, its pay table, and how its return to player is counted from them.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/casino-engine.js"></script>
+<script src="/assets/casino-tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Near misses: Slots Maths Module 3 | MathsWins</title>
+<meta name="description" content="How often a slot shows a near miss on fair reels, counted exactly; what a near miss is worth; and the GB rules on random results and near misses.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/slots/module-3/">
+<meta property="og:title" content="Near misses: Slots Maths Module 3">
+<meta property="og:description" content="How often a slot shows a near miss on fair reels, counted exactly; what a near miss is worth; and the GB rules on random results and near misses.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/slots/module-3/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Near misses","description":"How often a slot shows a near miss on fair reels, counted exactly; what a near miss is worth; and the GB rules on random results and near misses.","url":"https://mathswins.co.uk/academy/slots/module-3/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Slots Maths","url":"https://mathswins.co.uk/academy/slots/","offers":{"@type":"Offer","price":"1.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/slots/03.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="slots" data-module="3">
+
+<div class="kicker"><a href="/academy/slots/">Slots Maths</a> · Module 3</div>
+<h1>Near misses</h1>
+<p class="sub">How often the jackpot symbol stops just above or below the line on fair reels, counted, and what a near miss is worth.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>On the example game, each reel has 32 stops and 1 seven, with a blank either side of it. A player sees two sevens on the line and the third just above it.</p>
+<p>How often does that happen, compared with three sevens? And what does it say about the next spin?</p>
+<p>By the end of this module you'll be able to count it. (The answers are in section 3.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>On fair reels a seven stops beside the line twice as often as on it, so near misses come several times as often as the jackpot by chance alone, and each one is just a losing spin.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>On the line, and beside it</div>
+<div><b>2</b>Jackpots and near misses, counted</div>
+<div><b>3</b>What a near miss is worth</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the chance of a symbol landing on the line, and beside it.</li>
+<li>Count the jackpots and near misses of a three-reel game.</li>
+<li>Explain what a near miss returns and what it says about the next spin.</li>
+<li>State what the GB rules require of random results and near misses.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Slots Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="full"><div class="name">Full course</div><div class="price"><span data-price="slots.full"></span></div><div class="range">Every module</div><a class="buy" href="https://buy.stripe.com/8x29AM633aFVaN5cz7cwg0t" target="_blank" rel="noopener">Get the full course</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/slots/">See everything in Slots Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>A near miss feels like nearly winning. Counting how often fair reels produce one shows that the feeling measures nothing: it is built into the geometry of the reels.</div>
+
+<h2><span class="num">1</span>On the line, and beside it</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Near miss</dfn>: here, two sevens on the line and the third reel's seven one stop above or below it.</p></div>
+<p>A reel shows three stops: the one drawn, on the line, and its neighbours above and below. The seven is on the line when its own stop is drawn, and beside the line when either neighbour is drawn.</p>
+<div class="box example"><span class="tag">Worked example: one reel</span>
+<div class="mb">Seven on the line: 1 ÷ 32 = 3.13%
+Stops beside a seven: 2 × 1 = 2
+Seven beside the line:
+  2 ÷ 32 = <span class="hl">6.25%</span></div>
+<p class="pln">Every seven has two neighbours, so a seven shows just above or below the line twice as often as on it: 6.25% of spins against 3.13%, on reels that stop fairly at random.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A symbol is on the line with chance its stops ÷ all stops.</li>
+<li>It is beside the line twice as often: it has two neighbours.</li></ol></div>
+
+<h2><span class="num">2</span>Jackpots and near misses, counted</h2>
+<p>Over the 32,768 outcomes, three sevens need the seven drawn on every reel. A near miss needs it on two reels and a neighbour of it on the third, and the third can be any of the three reels.</p>
+<div class="box example"><span class="tag">Worked example: every outcome</span>
+<div class="mb">Outcomes: 32 × 32 × 32
+= 32,768
+Jackpots: 1 × 1 × 1 = 1
+Near misses:
+  3 × 1 × 1 × 2 = 6
+Per jackpot: 6 ÷ 1 = <span class="hl">6</span></div>
+<p class="pln">Of the 32,768 outcomes, 1 is three sevens and 6 are near misses: 6 near misses for every jackpot, on fair reels, by chance alone.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"One way on, two ways beside. Two reels on and one beside, and any reel can be the one beside: three times two, six."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Near misses = 3 reels × on × on × beside.</li>
+<li>On these reels, 6 near misses for every jackpot.</li></ol></div>
+
+<h2><span class="num">3</span>What a near miss is worth</h2>
+<p>On the example strip the stops beside the seven are blanks, so a near miss shows seven, seven, blank on the line. No line pays that: a near miss returns nothing, like any other losing spin.</p>
+<p>Nor does it say anything about the next spin. Each spin draws its stops afresh, and every stop is as likely as before, so the chance of three sevens on the next spin is still one in 32,768.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>A player gets three near misses in ten spins. Is the jackpot close?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> The next spin has the same 32,768 outcomes, one of them the jackpot, as every spin. Near misses come 6 times as often as jackpots on fair reels; a run of them is chance, and the reels don't remember it.</p>
+</details></div>
+<p>The rules in Great Britain cover both points. The Gambling Commission's technical standards require results to be acceptably random and do not allow a compensated game, one that changes its chances to make up for earlier results (requirement 7A). They also prohibit designs that mislead players about the likelihood of a result: a game may not falsely display near-miss results, and a simulated reel must show the real chances (requirement 7C).</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A near miss returns what any losing spin returns: nothing here.</li>
+<li>It changes nothing about the next spin.</li>
+<li>GB rules: results random, no compensation, no false near misses.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">A jackpot every:
+  32,768 ÷ 1 = 32,768 spins
+A near miss every:
+  32,768 ÷ 6 = 5,461 spins
+Per jackpot: 6 ÷ 1 = 6</div>
+<p class="pln">On average a near miss comes once in 5,461 spins and the jackpot once in 32,768: 6 near misses for each jackpot. The next spin's chance of the jackpot is one in 32,768 whatever came before.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> On one reel of the example game, what is the chance that the seven shows just above or below the line?</p>
+<p><strong>Q2.</strong> How many near misses does the example game have among its 32,768 outcomes?</p>
+<p><strong>Q3.</strong> After a near miss, is the next spin more likely to hit the jackpot?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 6.25%.</strong> 2 stops beside it, out of 32: 2 ÷ 32 = 6.25%.<br>
+<em>Think: "Two neighbours out of thirty-two."</em></p>
+<p><strong>Q2. 6.</strong> 3 × 1 × 1 × 2 = 6.<br>
+<em>Think: "Any of three reels misses, two ways each."</em></p>
+<p><strong>Q3. No.</strong> Every spin draws its stops afresh: one in 32,768, as always.<br>
+<em>Think: "The reels don't remember."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> a near miss means the game nearly paid. <span class="right">Right:</span> it is a losing spin; fair reels give 6 of them per jackpot.</li>
+<li><span class="wrong">Wrong:</span> near misses mean the jackpot is due. <span class="right">Right:</span> each spin is drawn afresh: one in 32,768, every time.</li>
+<li><span class="wrong">Wrong:</span> a seven beside the line is as rare as one on it. <span class="right">Right:</span> it is twice as common: 6.25% against 3.13%.</li>
+<li><span class="wrong">Wrong:</span> games may show near misses as often as they like. <span class="right">Right:</span> GB rules forbid falsely displayed near misses.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">On the line = its stops ÷ all stops
+Beside the line = twice that
+Near misses = 3 × on × on × beside
+Next spin: unchanged</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Near misses are built into fair reels.</li>
+<li>Each is a losing spin and predicts nothing.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="pct2" data-answer="0.03125">
+<p class="pq-q"><strong>1.</strong> What is the chance that one reel of the example game shows the seven on the line?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>3.13%</strong></p>
+<p>1 ÷ 32 = 3.13%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.0625">
+<p class="pq-q"><strong>2.</strong> And just above or below the line?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>6.25%</strong></p>
+<p>2 ÷ 32 = 6.25%.</p>
+</details>
+</div>
+<div class="box pq" data-format="count" data-answer="6">
+<p class="pq-q"><strong>3.</strong> How many near misses does the example game have?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>6</strong></p>
+<p>3 × 1 × 1 × 2 = 6.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="6">
+<p class="pq-q"><strong>4.</strong> How many near misses come for each jackpot, on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>6</strong></p>
+<p>6 ÷ 1 = 6.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Nothing&quot;,&quot;The stake&quot;,&quot;Half the jackpot&quot;]" data-answer="Nothing">
+<p class="pq-q"><strong>5.</strong> What does a near miss on the example game return?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Nothing</strong></p>
+<p>Seven, seven, blank is on no line of the pay table: it is a losing spin.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Yes&quot;,&quot;No&quot;]" data-answer="No">
+<p class="pq-q"><strong>6.</strong> Under the GB technical standards, may a game display a near miss that isn't its real result?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>No</strong></p>
+<p>Requirement 7C: a game may not falsely display near-miss results.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="nearmiss">
+<h2>Tool: Near miss counter</h2>
+<p>Type the stops on each reel and the sevens on each. It counts the jackpots and near misses among every outcome.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 4 compares two games with the same return to player that behave very differently: volatility.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/casino-engine.js"></script>
+<script src="/assets/casino-tools.js"></script>
+</body>
+</html>

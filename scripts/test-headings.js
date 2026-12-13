@@ -49,7 +49,7 @@ var NAMES = ['Three Card Brag', 'Ltd', 'Scottish', 'PhD', 'Sept', 'Aug', 'Apr', 
   'Countdown Numbers', 'Sudoku Duel', 'Towers of Hanoi', 'Cryptarithmetic Club', 'Memory Matrix', "Don't Press It",
   'RPS vs Machine', 'Hall of Resistance', 'Poker School', 'Blackjack Academy', 'Sports Betting Maths', 'Trading Maths',
   'Options Maths', 'Crypto Trading Maths', 'Lottery Maths', 'Everyday Maths', 'Roulette Reality Check', 'Craps Decoded',
-  'Baccarat Breakdown', 'Slots: The Ugly Truth', 'Maths Always Wins', 'MathsWins', 'Academy', 'Alice', 'Bob', 'Google', 'Stripe', 'GamCare'];
+  'Baccarat Breakdown', 'Slots Maths', 'Maths Always Wins', 'MathsWins', 'Academy', 'Alice', 'Bob', 'Google', 'Stripe', 'GamCare'];
 
 // Text allowed as it is: { page: { text: reason } }. A text matches if it
 // contains the listed text. Use '*' for every page.

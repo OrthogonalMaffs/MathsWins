@@ -161,6 +161,37 @@ if (TOOLS.indexOf('scorecard') !== -1) {
 }
 
 // Every casino tool must be run here; a new tool without cases fails.
+if (TOOLS.indexOf('slotcost') !== -1) {
+  var rtps = ['96', '94.5', '88.12', '99.99', '50', '1'], stakesS = ['0.01', '0.1', '0.5', '1', '2', '2.5', '5'], rates = ['1', '60', '600', '720', '1,440'], hoursS = ['0.5', '1', '2.5', '4', '24'];
+  for (var q = 0; q < 300; q++) {
+    var vs = [rtps[rnd(rtps.length)], stakesS[rnd(stakesS.length)], rates[rnd(rates.length)], hoursS[rnd(hoursS.length)]];
+    var rs = use('slotcost', vs, []);
+    if (rs.error && /whole number of spins/.test(rs.error)) { runs++; ran.slotcost = true; continue; }
+    record('slotcost', vs, [], rs, true);
+  }
+  var s1 = use('slotcost', ['96', '0.50', '600', '1'], []);
+  has(s1, 'Staked: £0.50 × 600 = £300.00'); has(s1, 'Edge: 100% − 96% = 4%'); has(s1, '£300.00 × 4% = £12.00');
+  has(use('slotcost', ['96', '5', '1,440', '1'], []), '£7,200.00 × 4% = £288.00');
+  [['0', '1', '600', '1'], ['100', '1', '600', '1'], ['96.123', '1', '600', '1'], ['96', '5.01', '600', '1'], ['96', '0', '600', '1'], ['96', '1', '1441', '1'], ['96', '1', '600.5', '1'], ['96', '1', '600', '0'], ['96', '1', '600', '25'], ['96', '1', '600', '1.234']].forEach(function (v) { runs++; if (!use('slotcost', v, []).error) failures.push('slotcost ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('paytable') !== -1) {
+  var ex = use('paytable', ['1', '3', '5', '7', '16', '1000', '125', '25', '10', '2', '1'], []);
+  record('paytable', ['example'], [], ex, true);
+  has(ex, 'Outcomes: 32 × 32 × 32 = 32,768'); has(ex, 'Two cherries, ways: 3 × 7 × 7 × 25 = 3,675'); has(ex, 'RTP: 31,405 ÷ 32,768 = 95.84%');
+  has(ex, 'Edge: 100% − 95.84% = 4.16%'); has(ex, 'Hit rate: 17,296 ÷ 32,768 = 52.78%');
+  for (var pq = 0; pq < 150; pq++) {
+    var pv = [String(rnd(4)), String(rnd(8)), String(rnd(10)), String(rnd(12)), String(1 + rnd(40)), String(rnd(5000)), String(rnd(500)), String(rnd(100)), String(rnd(30)), String(rnd(6)), String(rnd(3))];
+    record('paytable', pv, [], use('paytable', pv, []), true);
+  }
+  [['0', '0', '0', '0', '0', '1', '1', '1', '1', '1', '1'], ['1', '3', '5', '7', '1.5', '1', '1', '1', '1', '1', '1'], ['1', '3', '5', '7', '101', '1', '1', '1', '1', '1', '1'], ['1', '3', '5', '7', '16', '1', '1', '1', '1', '1', '0.5'], ['1', '3', '5', '7', '16', '100001', '1', '1', '1', '1', '1']].forEach(function (v) { runs++; if (!use('paytable', v, []).error) failures.push('paytable ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('nearmiss') !== -1) {
+  for (var nk = 1; nk <= 20; nk += 3) for (var nn = 3 * nk; nn <= 200; nn += 7 + nk) { var nv = [String(nk), String(nn)]; record('nearmiss', nv, [], use('nearmiss', nv, []), true); }
+  var nm = use('nearmiss', ['1', '32'], []);
+  has(nm, 'Jackpots: 1 × 1 × 1 = 1'); has(nm, '3 × 1 × 1 × 2 = 6'); has(nm, 'Near misses per jackpot: 6 ÷ 1 = 6'); has(nm, 'A jackpot every: 32,768 ÷ 1 = 32,768 spins');
+  [['0', '32'], ['1.5', '32'], ['2', '5'], ['1', '2'], ['21', '200'], ['1', '201']].forEach(function (v) { runs++; if (!use('nearmiss', v, []).error) failures.push('nearmiss ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-casino-tools.js'); });
 
 if (failures.length) {

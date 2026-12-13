@@ -60,7 +60,7 @@
       stats: [{ num: "0%", label: "Odds bet edge", color: "var(--green)" }, { num: "16.67%", label: "\"Any 7\" edge", color: "var(--red)" }, { num: "36", label: "Dice outcomes" }]
     },
     {
-      slug: 'slots', name: "SLOTS: THE UGLY TRUTH", accent: '#e040fb', modules: 7,
+      slug: 'slots', name: "SLOTS MATHS", accent: '#e040fb', modules: 7,
       tiers: { full: 1.99 },
       desc: "RTP doesn't mean what you think. Near misses are programmed. Bonus features are priced in. We run 1,000 spins live and watch the maths do its thing.",
       stats: [{ num: "2-15%", label: "House edge", color: "#e040fb" }, { num: "0", label: "Strategies" }, { num: "1k", label: "Live sim spins" }]
