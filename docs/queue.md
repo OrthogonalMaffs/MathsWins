@@ -369,3 +369,35 @@ SUCCESS CONDITION:
 
 STOP IF: the branch isn't at 3edb793; Q6 is not on main; the cherry-pick conflicts; the build regenerates anything other than generated blocks; any test fails other than under a mutation; a mutation passes.
 ```
+
+---
+
+## Q12. Percentages never round to a certainty they aren't
+
+CC builds this one. Branch `q/percent` from `main` after Q11.
+
+```
+TASK: Make every percentage a lesson or tool shows refuse to round a value strictly between nothing and a whole to "0%" or "100%", through one shared formatter.
+
+ROOT CAUSE: Tools turn fractions into percentages ad hoc, as `fixed(x * 100, n) + '%'` (62 sites across assets/*-tools.js and lesson-tools.js, plus lesson-tools' own `pct`), and the lesson builder's pct0, pct1 and pct2 formats do the same with toFixed. Nothing stops a chance that isn't certain printing as certain: Trading Module 5's survivors tool on its defaults shows "At least one: 100.00%" for 1 − (1 − 0.03125)^1000, which is 1 − 1.6 × 10⁻¹⁴. A tiny chance or edge prints "0.00%" the same way.
+
+CLASS CHECK: Yes, all three criteria: the same shape in every course's tools, in the shared lesson builder's formats, and in the shared runner's pct helper. The fix is one formatter in the shared rounding module and one rule in the builder, with a test that bans the ad hoc pattern; no tool gets its own guard.
+
+EXACT CHANGE:
+1. assets/tool-numbers.js: add `percent(fraction, places)`, exported. It returns the text of fraction × 100 to `places` decimals with "%", by `decimals`, except: when 0 < fraction < 1 and the text would be all zeros, it returns "less than 0.01%" (the smallest step at `places`: "less than 1%" at 0 places, "less than 0.1%" at 1); when 0 < fraction < 1 and the text would be 100, "more than 99.99%" (likewise by places); the same for negatives with "−" before "less than". Exactly 0 and exactly 1 show as "0%"/"100%" to their places. Add its cases to scripts/test-tool-numbers.js, including 1 − 1.6e-14 → "more than 99.99%" at 2 places, 0.00004 → "less than 0.01%", 0 → "0.00%", 1 → "100.00%", 0.5 → "50.00%", −0.00004 → "−less than 0.01%" is wrong, so use "less than −0.01%"? No: write it as "more than −0.01%", i.e. state the bound in words that are true; add the test for whichever form you choose and report it.
+2. assets/lesson-tools.js: `pct(x)` calls `N.percent(x, 1)`; expose `percent` to the course tools the way `fixed` is exposed.
+3. Every `fixed(<fraction> * 100, n) + '%'` in assets/*-tools.js and assets/lesson-tools.js becomes `percent(<fraction>, n)`. Classify each of the 62 sites by reading it: only sites that turn a fraction into a percentage change. Sites that multiply by 100 for pence, stakes per 100 rounds, or points stay as they are.
+4. scripts/build-lessons.js FORMATS pct0, pct1, pct2: throw "<value> would show as <text>; show more places or say it in words" when 0 < |value| < 1 and the text would be 0 or ±100 to those places. (PC checked every current lesson: none trips this.) Mirror the rule in test-lessons.js's SHOW for pct and in assets/practice-check.js if it formats percentages the same way.
+5. A test in scripts/test-tool-numbers.js (or test-lessons.js, wherever it reads TOOLS sources already) that reads assets/*-tools.js and assets/lesson-tools.js and fails on the pattern /\* 100, [0-9]\) \+ '%'/.
+6. .claude/rules/lesson-standard.md: one line under the tool rules: percentages go through `percent`, which never rounds an uncertain chance to certain.
+
+DO NOT TOUCH: any engine's arithmetic; any lesson's content or typed figures; the working-line format other than the figure text; pages outside assets/, scripts/ and the generated lesson pages; the Options and Crypto branches.
+
+SUCCESS CONDITION:
+- `grep -cE "\* 100, [0-9]\) \+ '%'" assets/*-tools.js assets/lesson-tools.js` gives 0 for every file, and the new test fails if one such line is put back.
+- On academy/trading/module-5/ the survivors tool on its defaults shows "At least one: more than 99.99%" (in Node, through scripts/tool-harness.js, if no browser).
+- `node scripts/build.js --check` clean; every test passes, with test-lessons still reporting 81 pages (or more, if Options or Crypto batches merged first).
+- Mutations, each restored: (a) in percent, drop the "more than" branch: test-tool-numbers fails; (b) in pct2, drop the throw: the new builder test fails (add one with a lesson-shaped input if none exists).
+
+STOP IF: working-check.js or any tool test rejects a working line because a figure now reads "more than …" or "less than …" (report which tools and lines; PC will decide whether those lines show more places instead); a site can't be clearly classified as a percentage or not; any lesson trips the new builder rule; any test fails other than under a mutation.
+```
