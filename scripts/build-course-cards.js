@@ -110,6 +110,6 @@ function main(argv) {
   return 0;
 }
 
-module.exports = { PAGES: PAGES, START: START, END: END, loadPrices: loadPrices, renderCards: renderCards, applyToHtml: applyToHtml };
+module.exports = { PAGES: PAGES, START: START, END: END, loadPrices: loadPrices, esc: esc, titleCase: titleCase, renderCards: renderCards, applyToHtml: applyToHtml };
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
