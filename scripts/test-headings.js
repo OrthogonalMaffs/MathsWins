@@ -32,7 +32,7 @@ var ROOT = path.resolve(__dirname, '..');
 
 // Ordinary words of two or three letters that are only ever in capitals when shouted.
 var SHOUTED = ['AND', 'NOT', 'ANY', 'ALL', 'OR', 'IF', 'NO', 'BUT', 'THE', 'CAN', 'ARE', 'IS', 'YOU', 'YES', 'ONE', 'TWO', 'NOW', 'BIG', 'WAS', 'HAS', 'DO', 'TO', 'AT', 'ON', 'IN', 'OF', 'BE', 'WE', 'OUR', 'OUT', 'OFF', 'TOO', 'NEW', 'WIN', 'WON', 'LOW', 'HOW', 'WHY', 'BET', 'PAY', 'GET', 'SO', 'UP', 'MY', 'HE', 'SHE', 'ITS', 'FOR', 'BY', 'AS', 'AN'];
-var ABBREVIATIONS = ['COBS', 'VPIP', 'PFR', 'AF', 'MPAA', 'HODL', 'COVID', 'PECR', 'GDPR', 'MDF', 'ONS', 'BTTS', 'LEAPS', 'HMRC', 'SDLT', 'LBTT', 'IR35', 'LISA', 'SIPP', 'PAYE', 'HICBC', 'VWAP', 'TWAP',
+var ABBREVIATIONS = ['COBS', 'SIFMA', 'VPIP', 'PFR', 'AF', 'MPAA', 'HODL', 'COVID', 'PECR', 'GDPR', 'MDF', 'ONS', 'BTTS', 'LEAPS', 'HMRC', 'SDLT', 'LBTT', 'IR35', 'LISA', 'SIPP', 'PAYE', 'HICBC', 'VWAP', 'TWAP',
   'MACD', 'EBITDA', 'ISAs', 'NICs', 'NFTs', 'ETFs', 'CFDs', 'RSUs', 'LDWs', 'FAQs', 'GCSE', 'UK', 'US', 'EU', 'VAT', 'ISA', 'APR', 'AER', 'LTV', 'CGT', 'IHT', 'ROI', 'RTP', 'RNG', 'ICM',
   'GTO', 'SPR', 'AMM', 'DeFi', 'ETF', 'BTC', 'ETH', 'USD', 'GBP', 'MEV', 'FAQ', 'NFT', 'DCA', 'ATR', 'RSI', 'VIX', 'OTM', 'ITM',
   'ATM', 'CFD', 'KS3', 'DEX', 'CEX', 'VaR', 'DTE', 'CPI', 'CPIH', 'RPI', 'UFPLS', 'STPCD', 'NHS', 'DWP', 'FCA', 'GDP', 'USDT',
@@ -59,7 +59,6 @@ var EXCEPTIONS = {
   'games/rps-vs-machine/index.html': { 'YOU WIN': 'the round result is shouted: it is the game', 'MACHINE WINS': 'as above', 'DRAW': 'as above' },
   'everyday/mortgages/index.html': { 'YOUR HOME MAY BE REPOSSESSED IF YOU DO NOT KEEP UP REPAYMENTS ON YOUR MORTGAGE': 'the statutory warning, printed in capitals by convention' },
   'academy/crypto-trading/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
-  'academy/options/index.html': { '*': 'in-page course still to be rebuilt as module pages; the rebuild brings it under this test' },
   '*': { 'SEND + MORE = MONEY': 'the best-known cryptarithm: the puzzle is written in capitals', 'AA KK QQ JJ': 'a list of poker hands', 'AK AJ KQ': 'a list of poker hands', 'A · Source': 'the pegs of Towers of Hanoi are named', 'B · Spare': 'as above', 'C · Target': 'as above' }
 };
 

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three cases: Options Maths Module 10 | MathsWins</title>
+<meta name="description" content="Options case studies: an earnings announcement and its implied move, early exercise before a dividend, and March 2020 worked through the model.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/options/module-10/">
+<meta property="og:title" content="Three cases: Options Maths Module 10">
+<meta property="og:description" content="Options case studies: an earnings announcement and its implied move, early exercise before a dividend, and March 2020 worked through the model.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/options/module-10/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Three cases","description":"Options case studies: an earnings announcement and its implied move, early exercise before a dividend, and March 2020 worked through the model.","url":"https://mathswins.co.uk/academy/options/module-10/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Options Maths","url":"https://mathswins.co.uk/academy/options/","offers":{"@type":"Offer","price":"9.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/options/10.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="options" data-module="10">
+
+<div class="kicker"><a href="/academy/options/">Options Maths</a> · Module 10</div>
+<h1>Three cases</h1>
+<p class="sub">An earnings announcement read through the straddle, an early exercise before a dividend, and the options market in March 2020, each worked with the course's maths.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A company reports its results tomorrow. Its share is at £150; the call and put at £150, two days to expiry, cost £6.50 and £6.00. On its last eight results days the share moved 5%, 3%, 7%, 2%, 4%, 6%, 4% and 3%, one way or the other.</p>
+<p>What move do the prices imply, and how does it compare with those eight? Where does the call alone break even?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 1.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Each case is the same few sums: the straddle for the move priced in, intrinsic and time value for early exercise, and the formula repriced for a crisis.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>An earnings announcement</div>
+<div><b>2</b>Early exercise before a dividend</div>
+<div><b>3</b>March 2020</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out an implied move from a straddle and compare it with past moves.</li>
+<li>Find a call's break-even, and separate it from the straddle's.</li>
+<li>Decide whether early exercise before a dividend gains, from the dividend and the time value.</li>
+<li>Reprice options for a fall in the share and a rise in volatility.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Options Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="options.basic"></span></div><div class="range"><span data-tier-range="options.basic"></span></div><a class="buy" href="https://buy.stripe.com/6oU14gcrrdS76wPgPncwg0H" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="options.advanced"></span></div><div class="range"><span data-tier-range="options.advanced"></span></div><a class="buy" href="https://buy.stripe.com/5kQ7sEdvvbJZf3l6aJcwg0J" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="options.master"></span></div><div class="range"><span data-tier-range="options.master"></span></div><a class="buy" href="https://buy.stripe.com/14A28k7778xN4oHaqZcwg0I" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/options/">See everything in Options Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Every module so far worked one idea at a time. Real decisions mix them; these cases show which sum answers which question.</div>
+
+<h2><span class="num">1</span>An earnings announcement</h2>
+<p>All the figures in this case are supposed. A straddle at the money, Module 7 showed, prices the size of move either way.</p>
+<div class="box example"><span class="tag">Worked example: the implied move</span>
+<div class="mb">Straddle: £6.50 + £6.00 = £12.50
+Implied move: £12.50 ÷ £150
+= <span class="hl">8.33%</span>
+Past eight: 34% ÷ 8
+= 4.25%</div>
+<p class="pln">The prices pay for a move of 8.33% either way; the last eight results days averaged 4.25%. In two days, a call at £6.50 implies a volatility of 146% a year (the formula gives £6.50 at it): the whole year's worth of spread is squeezed into the announcement.</p></div>
+<div class="box example"><span class="tag">Worked example: the call's break-even</span>
+<div class="mb">Call: £150 + £6.50 = £156.50
+A rise of £6.50 ÷ £150 = 4.33%
+Up 5%: £157.50 − £150 − £6.50
+= +£1.00
+Up 3%: £154.50 − £150 − £6.50
+= −£2.00</div>
+<p class="pln">Bought alone, the call breaks even at £156.50, a rise of 4.33%. A rise of 5% makes +£1.00; a rise of 3% loses −£2.00, though the share went the way the buyer wanted.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>The old version of this case said the call needs the share above £162.50 to break even. Is that right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> £162.50 is the straddle's upper break-even, £150 + £12.50. The call alone breaks even at £156.50.</p>
+</details></div>
+<p>Eight past moves say little about the next one, and prices that imply more than the past average don't show that the options are dear: the past eight may not include the kind of news this one brings.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Implied move = straddle ÷ share price.</li>
+<li>Call break-even = strike + premium; straddle = strike ± both.</li>
+<li>A short history is a weak guide.</li></ol></div>
+
+<h2><span class="num">2</span>Early exercise before a dividend</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>American option</dfn>: one that can be exercised on any day up to expiry, not only at expiry. <dfn>Ex-dividend date</dfn>: the first day a buyer of the share no longer gets the next dividend; the share price usually falls by about the dividend that day.</p></div>
+<p>Exercising a call early gives up its time value (Module 1): it is worth the price less the intrinsic value. The night before the ex-dividend date, exercising gets the share, and so the dividend. With interest on the strike left out, early exercise gains when the dividend is more than the time value given up.</p>
+<div class="box example"><span class="tag">Worked example: exercise or hold? (supposed figures)</span>
+<div class="mb">Intrinsic: £42 − £40 = £2.00
+Time value: £2.30 − £2.00
+= £0.30
+Gain: £0.50 − £0.30
+= <span class="hl">+£0.20</span></div>
+<p class="pln">The call costs £2.30, of which £0.30 is time value. Exercising before the £0.50 dividend gains +£0.20 over holding. Whoever sold that call, covered by shares, then delivers the shares the night before and doesn't get the dividend.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Is selling calls each month extra income?</p>
+<p>The premiums come in, but each one pays for the rise above the strike that month, which goes to the buyer. At prices the model gives, Module 8 showed, the average profit from selling a call is nought; adding twelve premiums to the dividend counts what comes in and not what is given up.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Exercising early gives up the time value.</li>
+<li>Before a dividend, it gains when dividend > time value.</li>
+<li>Interest on the strike is left out here.</li></ol></div>
+
+<h2><span class="num">3</span>March 2020</h2>
+<p>The S&P 500 closed at 3386.15 on 19 February 2020 and 2237.40 on 23 March (SIFMA). The VIX, a measure of the volatility implied by options on the index, closed at 14.38 on 19 February and 82.69 on 16 March, its highest close (SIFMA).</p>
+<div class="box example"><span class="tag">Worked example: the fall and the VIX</span>
+<div class="mb">Fall: (3386.15 − 2237.40) ÷ 3386.15
+= 33.9%
+VIX: 82.69 ÷ 14.38 = 5.8 times</div>
+<p class="pln">The index fell 33.9% in just over a month, and the volatility its options implied rose 5.8 times.</p></div>
+<p>To see what that does to options, reprice Module 4's three-month options (strike £100, interest 4%) after the share falls from £100 to £90, first at the same 20%, then at 60%. This puts different volatilities into a model that assumes one, which is how traders use it: as a way of quoting prices.</p>
+<div class="tw"><table><thead><tr><th></th><th class="n">Before</th><th class="n">Share £90</th><th class="n">And 60%</th></tr></thead>
+<tbody><tr><td>Call</td><td class="n">£4.49</td><td class="n">£0.86</td><td class="n">£7.33</td></tr><tr><td>Put</td><td class="n">£3.49</td><td class="n">£9.86</td><td class="n">£16.33</td></tr></tbody></table></div>
+<div class="box example"><span class="tag">Worked example: the call in the fall</span>
+<div class="mb">At 20%: £4.49 → £0.86
+At 60%: £4.49 → £7.33
+Change: £7.3253 − £4.4852
+= +£2.84</div>
+<p class="pln">With the volatility unchanged, the fall takes the call from £4.49 to £0.86. With it at 60%, the call is worth £7.33: it gained +£2.84 though the share fell, because the rise in volatility (vega, Module 6) outweighed the fall (delta, Module 5).</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Two inputs moved at once. Delta says what the fall alone does; vega says what the volatility alone does; repricing does both."</p></div>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Implied move: £12.50 ÷ £150
+= 8.33%
+Past average: 34% ÷ 8 = 4.25%
+Call break-even: £150 + £6.50
+= £156.50</div>
+<p class="pln">The prices imply 8.33%, against an average of 4.25% on the last eight; the call alone breaks even at £156.50.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> A straddle costs £12.50 on a share at £150. What move does it imply?</p>
+<p><strong>Q2.</strong> A call at £2.30 has a strike of £40 on a share at £42; the dividend is £0.50. Does exercising before it gain, and by how much?</p>
+<p><strong>Q3.</strong> How far did the S&P 500 fall from 19 February to 23 March 2020?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 8.33%.</strong> £12.50 ÷ £150 = 8.33%.<br>
+<em>Think: "The straddle over the share."</em></p>
+<p><strong>Q2. Yes: +£0.20.</strong> Time value £2.30 − £2.00 = £0.30; £0.50 − £0.30 = +£0.20.<br>
+<em>Think: "Dividend against time value."</em></p>
+<p><strong>Q3. 33.9%.</strong> (3386.15 − 2237.40) ÷ 3386.15 = 33.9%.<br>
+<em>Think: "The fall over where it started."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> the call breaks even at the straddle's break-even. <span class="right">Right:</span> £156.50, not £162.50.</li>
+<li><span class="wrong">Wrong:</span> right on direction means a profit. <span class="right">Right:</span> up 3%, the call loses −£2.00.</li>
+<li><span class="wrong">Wrong:</span> exercise early whenever the call is in the money. <span class="right">Right:</span> only if the dividend beats the time value.</li>
+<li><span class="wrong">Wrong:</span> a call always loses when the share falls. <span class="right">Right:</span> here it gained +£2.84 as volatility rose.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Implied move = (C + P) ÷ S
+Call break-even = K + C
+Straddle break-evens = K ± (C + P)
+Time value = price − intrinsic
+Exercise before a dividend
+  if dividend > time value
+Reprice: change every input that moved</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Straddle for the move priced in.</li>
+<li>Time value for early exercise.</li>
+<li>Reprice for a crisis.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="pct2" data-answer="0.08333333333333333">
+<p class="pq-q"><strong>1.</strong> What move does the straddle imply?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>8.33%</strong></p>
+<p>(£6.50 + £6.00) ÷ £150 = 8.33%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.042499999999999996">
+<p class="pq-q"><strong>2.</strong> What was the average of the eight past moves?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>4.25%</strong></p>
+<p>34% ÷ 8 = 4.25%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="156.5">
+<p class="pq-q"><strong>3.</strong> Where does the call alone break even?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£156.50</strong></p>
+<p>£150 + £6.50 = £156.50.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="0.2999999999999998">
+<p class="pq-q"><strong>4.</strong> What is the call's time value in the dividend case?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£0.30</strong></p>
+<p>£2.30 − (£42 − £40) = £0.30.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpSigned" data-answer="0.20000000000000018">
+<p class="pq-q"><strong>5.</strong> By how much does early exercise gain before the dividend?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>+£0.20</strong></p>
+<p>£0.50 − £0.30 = +£0.20.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;delta is negative for a call&quot;,&quot;the rise in volatility outweighed the fall&quot;,&quot;interest rates rose&quot;]" data-answer="the rise in volatility outweighed the fall">
+<p class="pq-q"><strong>6.</strong> In the repricing, the call gained although the share fell because:</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>the rise in volatility outweighed the fall</strong></p>
+<p>At 20% the fall takes it to £0.86; at 60% it is £7.33.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="optcase">
+<h2>Tool: Earnings move calculator</h2>
+<p>Type a share price, a call and put at the money, and a list of past moves. It works out the implied move, the average past move, and the call's and the straddle's break-evens.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">That is the end of the course. Its formula cards together are a summary of everything it has covered.</p>
+</div>
+</main>
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:risk-notice -->
+<aside class="mw-notice" role="note"><strong>Capital at risk.</strong> The value of an investment can fall as well as rise, and leveraged products can lose more than the money first put in, or lose it quickly.</aside>
+<!-- /gen:risk-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/options-engine.js"></script>
+<script src="/assets/options-tools.js"></script>
+</body>
+</html>
