@@ -70,6 +70,47 @@ if (TOOLS.indexOf('optbinom') !== -1) {
   refuses('optbinom', [['0', '100', '20', '20', '0.5', '1'], ['100.5', '100', '20', '20', '0.5', '1'], ['100', '0', '20', '20', '0.5', '1'], ['100', '100', '0', '20', '0.5', '1'], ['100', '100', '20.5', '20', '0.5', '1'], ['100', '100', '20', '100', '0.5', '1'], ['100', '100', '20', '20', '25', '1'], ['100', '100', '20', '20', '0.5', '0'], ['100', '100', '20', '20', '0.5', '2001']], ['call']);
 }
 
+var BS_VALUES = function () {
+  var S = pick(['100', '42', '49', '1', '12.34', '2,500', '999,999.99', '80', '120']), n = Number(S.replace(/,/g, ''));
+  var K = pick([S, String(Math.round(n * 0.85 * 100) / 100), String(Math.round(n * 1.2 * 100) / 100), String(Math.round(n * 0.101 * 100) / 100), String(Math.round(n * 9.9 * 100) / 100), String(Math.round(n * 1.03 * 100) / 100)]);
+  return [S, K,
+    pick(['1', '3', '5', '6', '12', '24', '60']), pick(['1', '15', '20', '25.5', '45', '80', '200']), pick(['0', '4', '5', '0.25', '10', '20'])];
+};
+if (TOOLS.indexOf('bsprice') !== -1) {
+  for (var q = 0; q < 1500; q++) {
+    var c4 = [pick(['call', 'put'])], v4 = BS_VALUES();
+    record('bsprice', v4, c4, use('bsprice', v4, c4), true);
+  }
+  var bs = use('bsprice', ['100', '100', '3', '20', '4'], ['call']);
+  has(bs, '= 0.1500'); has(bs, 'd₂: 0.1500 − 0.1000 = 0.0500'); has(bs, 'N(d₁): N(0.1500) = 0.5596'); has(bs, '= £4.49'); has(bs, '= £3.49');
+  var bsHull = use('bsprice', ['42', '40', '6', '20', '10'], ['call']);
+  has(bsHull, '= £4.76'); has(bsHull, '= £0.81');
+  refuses('bsprice', [['0', '100', '3', '20', '4'], ['100', '0', '3', '20', '4'], ['100', '100', '0', '20', '4'], ['100', '100', '2.5', '20', '4'], ['100', '100', '61', '20', '4'], ['100', '100', '3', '0.5', '4'], ['100', '100', '3', '20.25', '4'], ['100', '100', '3', '20', '21'], ['100', '100', '3', '20', '4.001'], ['100.001', '100', '3', '20', '4'], ['100', '9.99', '3', '20', '4'], ['100', '1,000.01', '3', '20', '4']], ['call']);
+}
+if (TOOLS.indexOf('optdelta') !== -1) {
+  for (var q5 = 0; q5 < 1200; q5++) {
+    var c5 = [pick(['call', 'put'])], v5 = BS_VALUES();
+    v5.push(pick(['1', '-1', '5', '-5', '0.5', '-0.25', '12.34']), pick(['1', '100', '1,000', '7', '1,000,000']));
+    var S5 = Number(v5[0].replace(/,/g, '')), mv5 = Number(v5[5]);
+    record('optdelta', v5, c5, use('optdelta', v5, c5), S5 + mv5 > 0 && Math.abs(mv5) <= S5);
+  }
+  var od = use('optdelta', ['100', '100', '3', '20', '4', '1', '1,000'], ['call']);
+  has(od, 'Delta: N(d₁) = 0.55962'); has(od, 'Estimate: 0.55962 × £1.00 = £0.56'); has(od, '= £0.58'); has(od, '= 559.62 shares');
+  has(use('optdelta', ['100', '100', '3', '20', '4', '-1', '1,000'], ['put']), 'Delta: N(d₁) − 1 = −0.44038');
+  refuses('optdelta', [['100', '100', '3', '20', '4', '0', '1'], ['100', '100', '3', '20', '4', '-100', '1'], ['100', '100', '3', '20', '4', '1.001', '1'], ['100', '100', '3', '20', '4', '1', '0'], ['100', '100', '3', '20', '4', '1', '1.5'], ['100', '100', '3', '20', '4', '1', '1,000,001']], ['call']);
+}
+if (TOOLS.indexOf('greeks') !== -1) {
+  for (var q6 = 0; q6 < 1500; q6++) {
+    var c6 = [pick(['call', 'put'])], v6 = BS_VALUES();
+    record('greeks', v6, c6, use('greeks', v6, c6), true);
+  }
+  var gk = use('greeks', ['100', '100', '3', '20', '4'], ['call']);
+  has(gk, 'Delta: N(d₁) = 0.5596'); has(gk, '= 0.0394'); has(gk, '= −£0.0273'); has(gk, '= £0.1972'); has(gk, '  £0.1287');
+  // Five months, not Hull's 20 weeks: a check that the inputs reach the engine (Hull's Greeks are checked in test-options-engine.js).
+  var gh = use('greeks', ['49', '50', '5', '20', '5'], ['call']);
+  has(gh, 'Delta: N(d₁) = 0.5277'); has(gh, '= 0.0629');
+  refuses('greeks', [['0', '100', '3', '20', '4'], ['100', '100', '0', '20', '4'], ['100', '100', '3', '0', '4'], ['100', '100', '3', '20', '21']], ['put']);
+}
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-options-tools.js'); });
 if (failures.length) {
   console.error('Options tools: working that does not give the result shown, or valid input refused:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));
