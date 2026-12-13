@@ -12,7 +12,8 @@
  * sent.
  *
  * Tools: optpayoff (Options Module 1), optrange (Module 2), optbinom (Module 3),
- * bsprice (Module 4), optdelta (Module 5), greeks (Module 6).
+ * bsprice (Module 4), optdelta (Module 5), greeks (Module 6), impliedvol (Module 7),
+ * optstrategy (Module 8), optrisk (Module 9), optcase (Module 10).
  */
 (function () {
   'use strict';
@@ -432,10 +433,209 @@
     run();
   }
 
+  // Pounds shown with enough places (from two) that the sum of the shown figures,
+  // with their signs, rounds to `is` to the penny.
+  function placesForTotal(parts, is) {
+    for (var dp = 2; dp <= 8; dp++) {
+      var t = parts.reduce(function (a, p) { return a + p.sign * Number(N.decimals(p.value, dp)); }, 0);
+      if (roundsTo(t, is, 2)) return dp;
+    }
+    return 8;
+  }
+  // A percentage to two places that never shows a chance that isn't certain as 0% or 100%.
+  function chanceText(p) {
+    var t = N.decimals(p * 100, 2);
+    if (p > 0 && Number(t) === 0) return 'less than 0.01%';
+    if (p < 1 && Number(t) === 100) return 'more than 99.99%';
+    return fixed(p * 100, 2) + '%';
+  }
+
+  // --- Options Module 7: implied volatility ----------------------------------------------------------
+  function impliedTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', BS_HELP.replace(' with the volatility you type, fixed,', '') + ' Choose a call or a put, type four inputs and the option\'s traded price. It finds the volatility at which the formula gives that price, then the straddle at that volatility, the move it implies, and its break-evens.'));
+    var typeIn = select(form, 'Option', [['call', 'Call'], ['put', 'Put']], 'call');
+    var S = field(form, 'Share price (£)', '100'), K = field(form, 'Strike (£)', '100'), m = field(form, 'Months to expiry', '3'),
+      rate = field(form, 'Interest (% a year, taken continuously)', '4'), traded = field(form, 'Traded price (£)', '6.50');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var type = typeIn.value === 'put' ? 'put' : 'call';
+      var x = bsInputs({ S: S, K: K, m: m, vol: { value: '20' }, rate: rate });
+      if (x.error) return show(out, [problem(x.error)]);
+      var price = number(traded.value, 10000000);
+      if (!(price > 0) || !placesOk(traded.value, 2)) return show(out, [problem('The traded price must be an amount of pounds above 0, with at most two decimal places, such as 6.50.')]);
+      var iv = O.impliedVol(type, x.S, x.K, x.r, x.years, price);
+      if (iv === null) {
+        var lo = O.blackScholes(type, x.S, x.K, x.r, O.IV_LOW, x.years).price, hi = O.blackScholes(type, x.S, x.K, x.r, O.IV_HIGH, x.years).price;
+        return show(out, [problem('No volatility from 0.1% to 500% gives that price: at these inputs the formula gives between ' + money(lo) + ' and ' + money(hi) + '.')]);
+      }
+      var st = O.straddle(x.S, x.K, x.r, iv, x.years);
+      var dp = placesForTotal([{ value: st.call, sign: 1 }, { value: st.put, sign: 1 }], st.price);
+      var sp = N.shownSoThat(st.price, 2, function (q) { return roundsTo(q / x.S, st.share, 4) && roundsTo(x.K - q, x.K - st.price, 2) && roundsTo(x.K + q, x.K + st.price, 2); });
+      var lines = [
+        'Implied volatility: ' + fixed(iv * 100, 2) + '%',
+        'Check: the formula at it gives ' + money(price),
+        'Straddle: ' + money(st.call, dp) + ' + ' + money(st.put, dp),
+        '= ' + money(st.price),
+        'Implied move: £' + fixed(Number(sp), placesOf(sp)) + ' ÷ ' + money(x.S),
+        '= ' + fixed(st.share * 100, 2) + '%',
+        'Break-evens: ' + money(x.K) + ' − £' + fixed(Number(sp), placesOf(sp)),
+        '= ' + money(x.K - st.price),
+        '  and ' + money(x.K) + ' + £' + fixed(Number(sp), placesOf(sp)),
+        '= ' + money(x.K + st.price)
+      ];
+      var text = 'A ' + type + ' at ' + money(price) + ' implies a volatility of ' + fixed(iv * 100, 2) + '% a year. At that volatility the call and put with this strike cost ' + money(st.price) + ' together, ' + fixed(st.share * 100, 2) + '% of the share price: the move either way the price pays for. Implied volatility reads a price; it is not a forecast.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    typeIn.addEventListener('change', run);
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+  function placesOf(t) { return (String(t).split('.')[1] || '').length; }
+
+  // --- Options Module 8: strategies --------------------------------------------------------------------
+  var STRATEGIES = {
+    covered: { name: 'Covered call', legs: function (S, g, w) { return [{ kind: 'share', side: 1, K: 0 }, { kind: 'call', side: -1, K: S + g }]; } },
+    bull: { name: 'Bull call spread', legs: function (S, g, w) { return [{ kind: 'call', side: 1, K: S }, { kind: 'call', side: -1, K: S + g }]; } },
+    bear: { name: 'Bear put spread', legs: function (S, g, w) { return [{ kind: 'put', side: 1, K: S }, { kind: 'put', side: -1, K: S - g }]; } },
+    straddle: { name: 'Bought straddle', legs: function (S, g, w) { return [{ kind: 'call', side: 1, K: S }, { kind: 'put', side: 1, K: S }]; } },
+    condor: { name: 'Iron condor', legs: function (S, g, w) { return [{ kind: 'put', side: -1, K: S - g }, { kind: 'put', side: 1, K: S - g - w }, { kind: 'call', side: -1, K: S + g }, { kind: 'call', side: 1, K: S + g + w }]; } }
+  };
+  function strategyTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', BS_HELP + ' Choose a strategy and type the share price, the gap from it to the sold strike (and, for the condor, the wing), and the other inputs. Every leg is priced by the formula; profits are at expiry, per share, with the interest on premiums left out. The chance is the model\'s (risk-neutral), not a forecast.'));
+    var kindIn = select(form, 'Strategy', Object.keys(STRATEGIES).map(function (k) { return [k, STRATEGIES[k].name]; }), 'condor');
+    var S = field(form, 'Share price (£)', '100'), gap = field(form, 'Gap to the sold strike (£)', '10'), wing = field(form, 'Wing, condor only (£)', '5'),
+      m = field(form, 'Months to expiry', '3'), vol = field(form, 'Volatility (% a year)', '20'), rate = field(form, 'Interest (% a year, taken continuously)', '4');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var kind = STRATEGIES[kindIn.value] ? kindIn.value : 'condor';
+      var x = bsInputs({ S: S, K: S, m: m, vol: vol, rate: rate });
+      if (x.error) return show(out, [problem(x.error)]);
+      var g = number(gap.value, 1000000), w = number(wing.value, 1000000);
+      if (!(g > 0) || !placesOk(gap.value, 2) || g >= x.S * 0.9) return show(out, [problem('The gap must be an amount of pounds above 0 and below nine tenths of the share price, with at most two decimal places, such as 10.')]);
+      if (kind === 'condor' && (!(w > 0) || !placesOk(wing.value, 2) || g + w >= x.S * 0.9)) return show(out, [problem('The wing must be an amount of pounds above 0, with the gap and the wing together below nine tenths of the share price, such as 5.')]);
+      var legs = STRATEGIES[kind].legs(x.S, g, w).map(function (l) {
+        l.cost = l.kind === 'share' ? x.S : O.blackScholes(l.kind, x.S, l.K, x.r, x.sigma, x.years).price;
+        return l;
+      });
+      var shape = O.strategyShape(legs), chance = O.chanceProfit(legs, x.S, x.r, x.sigma, x.years);
+      var paid = legs.filter(function (l) { return l.side > 0; }), got = legs.filter(function (l) { return l.side < 0; });
+      var all = legs.map(function (l) { return { value: l.cost, sign: l.side }; });
+      var dp = Math.max(4, placesForTotal(all, shape.net),
+        placesForTotal(paid.map(function (l) { return { value: l.cost, sign: 1 }; }), paid.reduce(function (a, l) { return a + l.cost; }, 0)),
+        placesForTotal(got.map(function (l) { return { value: l.cost, sign: 1 }; }), got.reduce(function (a, l) { return a + l.cost; }, 0)));
+      var name = function (l) { return (l.side > 0 ? 'Buy ' : 'Sell ') + (l.kind === 'share' ? 'the share' : money(l.K) + ' ' + l.kind); };
+      var lines = legs.map(function (l) { return name(l) + ': ' + money(l.cost, dp); });
+      var paidT = paid.reduce(function (a, l) { return a + Number(N.decimals(l.cost, dp)); }, 0), gotT = got.reduce(function (a, l) { return a + Number(N.decimals(l.cost, dp)); }, 0);
+      if (paid.length > 1) lines.push('Paid: ' + paid.map(function (l) { return money(l.cost, dp); }).join(' + '), '= ' + money(paidT, dp));
+      if (got.length > 1) lines.push('Received: ' + got.map(function (l) { return money(l.cost, dp); }).join(' + '), '= ' + money(gotT, dp));
+      if (got.length) lines.push(shape.net > 0 ? 'Net paid: ' + money(paidT, dp) + ' − ' + money(gotT, dp) : 'Net received: ' + money(gotT, dp) + ' − ' + money(paidT, dp), '= ' + money(Math.abs(shape.net)));
+      lines.push('Most profit: ' + (shape.mostProfit === Infinity ? 'no limit' : money(shape.mostProfit)));
+      lines.push('Most loss: ' + (shape.mostLoss === Infinity ? 'no limit' : money(shape.mostLoss)));
+      shape.breakEvens.forEach(function (b) { lines.push('Break-even: ' + money(b)); });
+      lines.push('Model chance of a profit: ' + chanceText(chance));
+      var text = 'The ' + STRATEGIES[kind].name.toLowerCase() + (shape.net > 0 ? ' costs ' + money(shape.net) : ' brings in ' + money(-shape.net)) +
+        '. It makes at most ' + (shape.mostProfit === Infinity ? 'any amount' : money(shape.mostProfit)) + ' and loses at most ' + (shape.mostLoss === Infinity ? 'any amount' : money(shape.mostLoss)) +
+        ' a share, and makes a profit ' + chanceText(chance) + ' of the time in the model. In that model, its average profit, with premiums grown at interest, is nought: the chance of a profit says nothing about an edge.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    kindIn.addEventListener('change', run);
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Options Module 9: position risk -----------------------------------------------------------------
+  function riskTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Type an account, the most a contract can lose and the premium it brings in (what it keeps if it wins), the share of the account you would put at risk, and a win chance. It works out the contracts that fit, what ten losses in a row at that share leave, and the Kelly fraction for a bet that either keeps the premium or loses the most. The win chance is yours to suppose; Kelly is only as good as it is.'));
+    var acc = field(form, 'Account (£)', '10,000'), most = field(form, 'Most loss a contract (£)', '392.35'), prem = field(form, 'Premium a contract (£)', '107.65'),
+      share = field(form, 'Share of the account at risk (%)', '5'), win = field(form, 'Win chance (%)', '70');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var A = number(acc.value, 1000000000), L = number(most.value, 100000000), W = number(prem.value, 100000000), f = number(share.value, 100), p = number(win.value, 100);
+      if (!(A > 0) || !placesOk(acc.value, 2)) return show(out, [problem('The account must be an amount of pounds above 0, with at most two decimal places, such as 10,000.')]);
+      if (!(L > 0) || !placesOk(most.value, 2)) return show(out, [problem('The most loss must be an amount of pounds above 0, with at most two decimal places, such as 392.35.')]);
+      if (!(W > 0) || !placesOk(prem.value, 2)) return show(out, [problem('The premium must be an amount of pounds above 0, with at most two decimal places, such as 107.65.')]);
+      if (!(f >= 1 && f < 100 && f === Math.round(f))) return show(out, [problem('The share at risk must be a whole percentage from 1 to 99, such as 5.')]);
+      if (!(p >= 1 && p <= 99 && p === Math.round(p))) return show(out, [problem('The win chance must be a whole percentage from 1 to 99, such as 70.')]);
+      // The budget is money, so it is worked to the penny, and the contracts from that.
+      var budget = Number(N.decimals(A * f / 100, 2)), fits = budget / L, whole = Math.floor(fits + 1e-12), left = O.afterRun(f / 100, 10), k = O.kellyRisk(p / 100, W, L);
+      var fitsS = N.shownSoThat(fits, 2, function (q) { return Math.floor(q + 1e-12) === whole; });
+      var lines = [
+        'Budget: ' + money(A) + ' × ' + f + '% = ' + money(budget),
+        'Fits: ' + money(budget) + ' ÷ ' + money(L),
+        '= ' + fixed(fits, placesOf(fitsS)),
+        'Whole contracts: ' + whole,
+        'Ten losses: (1 − ' + f + '%) to the power 10',
+        '= ' + fixed(left * 100, 2) + '% left',
+        'Kelly: ' + p + '% − ' + (100 - p) + '% × ' + money(L) + ' ÷ ' + money(W),
+        '= ' + (Number(N.decimals(k * 100, 2)) < 0 ? '−' : '') + fixed(Math.abs(k) * 100, 2) + '%'
+      ];
+      var text = 'With ' + money(budget) + ' at risk, ' + whole + (whole === 1 ? ' contract fits' : ' contracts fit') + ' at a most loss of ' + money(L) + ' each. Ten losses in a row of ' + f + '% of what is left would leave ' + fixed(left * 100, 2) + '% of the account. ' +
+        (k > 0 ? 'At a win chance of ' + p + '%, Kelly would put ' + fixed(k * 100, 2) + '% of the account at risk.' : 'At a win chance of ' + p + '%, the bet loses on average, and Kelly puts nothing at risk.') + ' A two-outcome bet is a simplification: a real position can end anywhere between its limits.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Options Module 10: an earnings case -------------------------------------------------------------
+  function caseTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Type a share price, the call and put at the money, and the share\'s past moves on similar days, as percentages, either way, separated by commas. It works out the move the straddle implies, the average past move, and the break-evens of the call alone and of the straddle. Costs are left out.'));
+    var S = field(form, 'Share price (£)', '150'), c = field(form, 'Call at the money (£)', '6.50'), p = field(form, 'Put at the money (£)', '6.00'),
+      past = field(form, 'Past moves (%)', '5, 3, 7, 2, 4, 6, 4, 3');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var s = number(S.value, 10000000), cv = number(c.value, 10000000), pv = number(p.value, 10000000);
+      if (!(s > 0) || !placesOk(S.value, 2)) return show(out, [problem('The share price must be an amount of pounds above 0, with at most two decimal places, such as 150.')]);
+      if (!(cv > 0) || !placesOk(c.value, 2) || cv >= s) return show(out, [problem('The call must be an amount of pounds above 0 and below the share price, with at most two decimal places, such as 6.50.')]);
+      if (!(pv > 0) || !placesOk(p.value, 2) || pv >= s) return show(out, [problem('The put must be an amount of pounds above 0 and below the share price, with at most two decimal places, such as 6.00.')]);
+      var moves = String(past.value).split(',').map(function (t) { return t.trim().replace(/^[−-]/, '').replace(/%$/, ''); }).filter(function (t) { return t !== ''; });
+      if (!moves.length || moves.length > 40 || moves.some(function (t) { return !/^\d{1,2}(\.\d)?$/.test(t); })) return show(out, [problem('The past moves must be from 1 to 40 percentages below 100, with at most one decimal place, separated by commas, such as 5, 3, 7.')]);
+      var vals = moves.map(Number), total = vals.reduce(function (a, b) { return a + b; }, 0), avg = total / vals.length, st = cv + pv;
+      var lines = [
+        'Straddle: ' + money(cv) + ' + ' + money(pv) + ' = ' + money(st),
+        'Implied move: ' + money(st) + ' ÷ ' + money(s),
+        '= ' + fixed(st / s * 100, 2) + '%',
+        'Past moves added: ' + tidy(total, 1) + '%',
+        'Past average: ' + tidy(total, 1) + '% ÷ ' + vals.length,
+        '= ' + fixed(avg, 2) + '%',
+        'Call break-even: ' + money(s) + ' + ' + money(cv),
+        '= ' + money(s + cv),
+        'Straddle break-evens:',
+        '  ' + money(s) + ' − ' + money(st) + ' = ' + money(s - st),
+        '  and ' + money(s) + ' + ' + money(st) + ' = ' + money(s + st)
+      ];
+      var text = 'The prices pay for a move of ' + fixed(st / s * 100, 2) + '% either way, against an average of ' + fixed(avg, 2) + '% over ' + vals.length + (vals.length === 1 ? ' past move' : ' past moves') + '. The call alone breaks even at ' + money(s + cv) + '; the straddle below ' + money(s - st) + ' or above ' + money(s + st) + '. A short history is a weak guide to the next move.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+  function tidy(n, dp) { return Math.abs(n - Math.round(n)) < 1e-9 ? fixed(n, 0) : fixed(n, dp); }
+
   T.register('optpayoff', payoffTool);
   T.register('optrange', rangeTool);
   T.register('optbinom', binomialTool);
   T.register('bsprice', bsTool);
   T.register('optdelta', deltaTool);
   T.register('greeks', greeksTool);
+  T.register('impliedvol', impliedTool);
+  T.register('optstrategy', strategyTool);
+  T.register('optrisk', riskTool);
+  T.register('optcase', caseTool);
 })();

@@ -14,6 +14,7 @@
 var workingProblems = require('./working-check.js').workingProblems;
 var BUILD_TOOLS = require('./build-lessons.js').TOOLS;
 var TOOLS = Object.keys(BUILD_TOOLS).filter(function (name) { return BUILD_TOOLS[name].scripts.indexOf('/assets/options-tools.js') !== -1; });
+var O7 = require('../assets/options-engine.js');
 var use = require('./tool-harness.js').load(['assets/tool-numbers.js', 'assets/lesson-tools.js', 'assets/options-engine.js', 'assets/options-tools.js'], TOOLS).use;
 
 var failures = [], checked = 0, runs = 0, ran = {};
@@ -110,6 +111,55 @@ if (TOOLS.indexOf('greeks') !== -1) {
   var gh = use('greeks', ['49', '50', '5', '20', '5'], ['call']);
   has(gh, 'Delta: N(d₁) = 0.5277'); has(gh, '= 0.0629');
   refuses('greeks', [['0', '100', '3', '20', '4'], ['100', '100', '0', '20', '4'], ['100', '100', '3', '0', '4'], ['100', '100', '3', '20', '21']], ['put']);
+}
+if (TOOLS.indexOf('impliedvol') !== -1) {
+  for (var q7 = 0; q7 < 1200; q7++) {
+    var c7 = [pick(['call', 'put'])], v7 = BS_VALUES();
+    var S7 = Number(v7[0].replace(/,/g, '')), K7 = Number(v7[1].replace(/,/g, ''));
+    // A traded price from the formula at some volatility, so a volatility exists.
+    var sig7 = pick([0.08, 0.2, 0.35, 0.9]), p7 = O7.blackScholes(c7[0], S7, K7, Number(v7[4]) / 100, sig7, Number(v7[2]) / 12).price;
+    var t7 = (Math.round(p7 * 100) / 100).toFixed(2);
+    var val7 = [v7[0], v7[1], v7[2], v7[4], t7];
+    var ok7 = O7.impliedVol(c7[0], S7, K7, Number(v7[4]) / 100, Number(v7[2]) / 12, Number(t7)) !== null && Number(t7) > 0;
+    var r7 = use('impliedvol', val7, c7);
+    if (ok7) record('impliedvol', val7, c7, r7, true); else { runs++; ran.impliedvol = true; }
+  }
+  var iv = use('impliedvol', ['100', '100', '3', '4', '6.50'], ['call']);
+  has(iv, 'Implied volatility: 30.21%'); has(iv, 'Break-evens: £100.00 − £'); 
+  refuses('impliedvol', [['100', '100', '3', '4', '0'], ['100', '100', '3', '4', '0.001'], ['100', '100', '3', '4', '100'], ['100', '100', '3', '4', '0.01']], ['call']);
+}
+if (TOOLS.indexOf('optstrategy') !== -1) {
+  for (var q8 = 0; q8 < 1500; q8++) {
+    var c8 = [pick(['covered', 'bull', 'bear', 'straddle', 'condor'])];
+    var S8 = pick(['100', '42', '250', '1,000', '12.5']), n8 = Number(S8.replace(/,/g, ''));
+    var v8 = [S8, String(Math.round(n8 * pick([0.02, 0.05, 0.1, 0.25]) * 100) / 100), String(Math.round(n8 * pick([0.02, 0.05, 0.1]) * 100) / 100), pick(['1', '3', '12']), pick(['10', '20', '45']), pick(['0', '4', '10'])];
+    record('optstrategy', v8, c8, use('optstrategy', v8, c8), Number(v8[1]) > 0 && Number(v8[2]) > 0);
+  }
+  var sc = use('optstrategy', ['100', '10', '5', '3', '20', '4'], ['condor']);
+  has(sc, '= £1.08'); has(sc, 'Most loss: £3.92'); has(sc, 'Break-even: £88.92'); has(sc, 'Break-even: £111.08'); has(sc, 'Model chance of a profit: 73.10%');
+  var sb = use('optstrategy', ['100', '10', '5', '3', '20', '4'], ['bull']);
+  has(sb, 'Most profit: £6.66'); has(sb, 'Break-even: £103.34');
+  has(use('optstrategy', ['100', '10', '5', '3', '20', '4'], ['straddle']), 'Most profit: no limit');
+  refuses('optstrategy', [['100', '0', '5', '3', '20', '4'], ['100', '95', '5', '3', '20', '4'], ['100', '10', '0', '3', '20', '4'], ['100', '50', '45', '3', '20', '4']], ['condor']);
+}
+if (TOOLS.indexOf('optrisk') !== -1) {
+  for (var q9 = 0; q9 < 1500; q9++) {
+    var v9 = [pick(['10,000', '2,500', '1,000,000', '750.50']), pick(['392.35', '100', '5,000', '1.25']), pick(['107.65', '50', '0.75', '2,000']), pick(['1', '2', '5', '10', '33', '99']), pick(['1', '30', '50', '70', '99'])];
+    record('optrisk', v9, [], use('optrisk', v9, []), true);
+  }
+  var rk = use('optrisk', ['10,000', '392.35', '107.65', '5', '70'], []);
+  has(rk, 'Budget: £10,000.00 × 5% = £500.00'); has(rk, 'Whole contracts: 1'); has(rk, '= 59.87% left');
+  refuses('optrisk', [['0', '1', '1', '5', '70'], ['1', '0', '1', '5', '70'], ['1', '1', '0', '5', '70'], ['1', '1', '1', '0', '70'], ['1', '1', '1', '100', '70'], ['1', '1', '1', '5', '100'], ['1', '1', '1', '5.5', '70']]);
+}
+if (TOOLS.indexOf('optcase') !== -1) {
+  for (var q10 = 0; q10 < 800; q10++) {
+    var v10 = [pick(['150', '42', '1,000', '7.5']), pick(['6.50', '1', '0.35']), pick(['6.00', '1.2', '0.4']), pick(['5, 3, 7, 2, 4, 6, 4, 3', '1.5', '12, 0.5, 30', '−4%, 6%'])];
+    var s10 = Number(v10[0].replace(/,/g, ''));
+    record('optcase', v10, [], use('optcase', v10, []), Number(v10[1]) < s10 && Number(v10[2]) < s10);
+  }
+  var oc = use('optcase', ['150', '6.50', '6.00', '5, 3, 7, 2, 4, 6, 4, 3'], []);
+  has(oc, 'Straddle: £6.50 + £6.00 = £12.50'); has(oc, '= 8.33%'); has(oc, '= 4.25%'); has(oc, '= £156.50'); has(oc, '  and £150.00 + £12.50 = £162.50');
+  refuses('optcase', [['0', '1', '1', '5'], ['150', '150', '1', '5'], ['150', '1', '1', ''], ['150', '1', '1', 'a'], ['150', '1', '1', '100']]);
 }
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-options-tools.js'); });
 if (failures.length) {

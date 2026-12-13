@@ -121,7 +121,7 @@
       slug: 'options', name: "OPTIONS MATHS", accent: '#06b6d4', modules: 10,
       tiers: { basic: 9.99, advanced: 17.99, master: 29.99 },
       unlocks: { basic: 4, advanced: 7, master: 10 },
-      desc: "Black-Scholes, the Greeks, implied volatility, and multi-leg strategies — explained from first principles.",
+      desc: "What calls and puts pay, the binomial model and Black-Scholes, the five Greeks, implied volatility, strategies built from several options, the risk of a position, and three worked cases.",
       tile: "Black-Scholes, the Greeks and implied volatility, from first principles.",
       meta: "10 modules on options maths: payoffs, the binomial model, Black-Scholes, the Greeks, implied volatility and multi-leg strategies. Module 1 free.",
       related: ['trading', 'crypto-trading', 'sports-betting']

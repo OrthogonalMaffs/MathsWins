@@ -201,21 +201,107 @@ var greekCases = 0;
 check(greekCases === 1440, 'the Greeks were checked at every figure');
 check(O.greeks('call', 100, 100, 0.05, 0, 1) === null && O.greeks('call', 100, 100, 0.05, 0.2, 0) === null, 'no Greeks without volatility or time');
 
+// --- Modules 7 to 10 -------------------------------------------------------------------------------
+// The normal curve's far tail, against published values: N(−5) = 2.866515718791939e-7,
+// N(−9) = 1.128588405953e-19 (Abramowitz and Stegun's table, to its digits).
+check(Math.abs(O.normCdf(-5) / 2.866515718791939e-7 - 1) < 1e-9, 'N(−5) matches the table');
+check(Math.abs(O.normCdf(-9) / 1.128588405953e-19 - 1) < 1e-8, 'N(−9) keeps its digits');
+check(Math.abs(O.normCdf(9) - 1) < 1e-15 && O.normCdf(-40) === 0, 'the far tails at the ends');
+check(Math.abs(O.beyond(3) - 0.0026997960632601) < 1e-12, 'beyond three standard deviations');
+// Implied volatility: price at a volatility, then solve back, for calls and puts across strikes and times.
+var ivCases = 0;
+[0.05, 0.12, 0.2, 0.45, 1.2, 3].forEach(function (sig) {
+  [60, 90, 100, 115, 160].forEach(function (K) {
+    [7 / 365, 0.25, 2].forEach(function (T) {
+      ['call', 'put'].forEach(function (type) {
+        var p = O.blackScholes(type, 100, K, 0.04, sig, T).price;
+        // Only where a volatility moves the price enough to be read back from it.
+        if (O.greeks(type, 100, K, 0.04, sig, T).vega < 1e-4) return;
+        ivCases++;
+        var back = O.impliedVol(type, 100, K, 0.04, T, p);
+        check(back !== null && Math.abs(back - sig) < 1e-7, 'implied volatility reads back ' + sig + ' for a ' + type + ' at ' + K + ', ' + T + ' years; got ' + back);
+      });
+    });
+  });
+});
+check(ivCases > 120, 'implied volatility was checked on many prices');
+check(O.impliedVol('call', 100, 100, 0.04, 0.25, 0.01) === null && O.impliedVol('call', 100, 100, 0.04, 0.25, 100) === null, 'no volatility for a price outside the model\'s range');
+// Straddle: call plus put, and close to √(2 ÷ π) σ√T at the money when rT is small.
+var sd0 = O.straddle(100, 100, 0, 0.2, 0.25);
+check(Math.abs(sd0.price - sd0.call - sd0.put) < 1e-12 && Math.abs(sd0.share - sd0.shortcut) < 0.001, 'the straddle and its shortcut');
+check(O.rank(42, 18, 55) === 24 / 37 && O.rank(1, 2, 2) === null, 'IV rank');
+// Strategies: the profit at every penny from 0 to 250 against the legs added up by hand,
+// the limits and break-evens against that grid, and the risk-neutral average of nought.
+function bsP(t, K) { return O.blackScholes(t, 100, K, 0.04, 0.2, 0.25).price; }
+var STRATS = {
+  covered: [{ kind: 'share', side: 1, cost: 100 }, { kind: 'call', side: -1, K: 105, cost: bsP('call', 105) }],
+  bull: [{ kind: 'call', side: 1, K: 100, cost: bsP('call', 100) }, { kind: 'call', side: -1, K: 110, cost: bsP('call', 110) }],
+  bear: [{ kind: 'put', side: 1, K: 100, cost: bsP('put', 100) }, { kind: 'put', side: -1, K: 90, cost: bsP('put', 90) }],
+  straddle: [{ kind: 'call', side: 1, K: 100, cost: bsP('call', 100) }, { kind: 'put', side: 1, K: 100, cost: bsP('put', 100) }],
+  condor: [{ kind: 'put', side: -1, K: 90, cost: bsP('put', 90) }, { kind: 'put', side: 1, K: 85, cost: bsP('put', 85) }, { kind: 'call', side: -1, K: 110, cost: bsP('call', 110) }, { kind: 'call', side: 1, K: 115, cost: bsP('call', 115) }],
+  nakedCall: [{ kind: 'call', side: -1, K: 100, cost: bsP('call', 100) }]
+};
+Object.keys(STRATS).forEach(function (k) {
+  var legs = STRATS[k], shape = O.strategyShape(legs), hi = -Infinity, lo = Infinity, crossings = [];
+  var prev = null;
+  for (var c = 0; c <= 25000; c++) {
+    var ST = c / 100, byHand = legs.reduce(function (a, l) {
+      var v = l.kind === 'share' ? ST : l.kind === 'call' ? Math.max(ST - l.K, 0) : Math.max(l.K - ST, 0);
+      return a + l.side * (v - l.cost);
+    }, 0);
+    check(Math.abs(O.strategyProfit(legs, ST) - byHand) < 1e-9, k + ': profit at ' + ST);
+    hi = Math.max(hi, byHand); lo = Math.min(lo, byHand);
+    if (prev !== null && prev * byHand < 0) crossings.push(ST);
+    prev = byHand;
+  }
+  if (shape.mostProfit !== Infinity) check(Math.abs(shape.mostProfit - hi) < 1e-9, k + ': most profit ' + shape.mostProfit + ' against the grid ' + hi);
+  else check(O.strategyProfit(legs, 1e6) > hi, k + ': no limit to the profit');
+  if (shape.mostLoss !== Infinity) check(Math.abs(shape.mostLoss + lo) < 1e-9, k + ': most loss ' + shape.mostLoss + ' against the grid ' + -lo);
+  else check(O.strategyProfit(legs, 1e6) < lo, k + ': no limit to the loss');
+  check(shape.breakEvens.length === crossings.length && shape.breakEvens.every(function (b, i) { return Math.abs(b - crossings[i]) < 0.01 && Math.abs(O.strategyProfit(legs, b)) < 1e-9; }), k + ': break-evens ' + JSON.stringify(shape.breakEvens) + ' against the grid ' + JSON.stringify(crossings));
+  check(Math.abs(O.riskNeutralAverage(legs, 100, 0.04, 0.2, 0.25)) < 1e-4, k + ': its risk-neutral average profit is nought');
+  // The chance of a profit against a simulation of the risk-neutral share (seeded, 200,000 paths; within 0.4 points).
+  var seed = 7, wins = 0, n = 200000;
+  function u() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  for (var j = 0; j < n; j++) {
+    var z = Math.sqrt(-2 * Math.log(u())) * Math.cos(2 * Math.PI * u());
+    if (O.strategyProfit(legs, 100 * Math.exp((0.04 - 0.02) * 0.25 + 0.2 * 0.5 * z)) > 0) wins++;
+  }
+  check(Math.abs(wins / n - O.chanceProfit(legs, 100, 0.04, 0.2, 0.25)) < 0.004, k + ': chance of a profit ' + O.chanceProfit(legs, 100, 0.04, 0.2, 0.25) + ' against simulation ' + wins / n);
+});
+// Kelly: the share at risk that grows the account fastest, found by a search, and nought with no edge.
+[[0.7, 2, 3], [0.55, 1, 1], [0.4, 3, 1], [0.9, 0.5, 2]].forEach(function (c) {
+  var best = 0, bestG = 0;
+  for (var f = 0.0001; f < 1; f += 0.0001) {
+    var g = c[0] * Math.log(1 + f * c[1] / c[2]) + (1 - c[0]) * Math.log(1 - f);
+    if (g > bestG) { bestG = g; best = f; }
+  }
+  check(Math.abs(O.kellyRisk(c[0], c[1], c[2]) - best) < 0.0002, 'Kelly for ' + JSON.stringify(c) + ': ' + O.kellyRisk(c[0], c[1], c[2]) + ' against the search ' + best);
+});
+check(O.kellyRisk(0.6, 2, 3) === 0 || Math.abs(O.kellyRisk(0.6, 2, 3)) < 1e-12, 'Kelly is nought for a bet with no edge');
+check(Math.abs(O.afterRun(0.02, 10) - 0.8170728068875465) < 1e-15, 'ten losses of 2%');
+
 // The figures the Options lessons work out with the builder's own formulas
 // (phi, exp, ln, sqrt) are checked against the engine.
 var lessonFigures = 0;
 if (fs.existsSync(path.join(__dirname, 'data', 'lessons', 'options', '04.js'))) {
   var B = require('./build-lessons.js');
-  ['04', '05', '06'].forEach(function (nn) {
+  ['04', '05', '06', '07', '08', '09', '10'].forEach(function (nn) {
     var file = path.join(__dirname, 'data', 'lessons', 'options', nn + '.js');
     if (!fs.existsSync(file)) return;
     var lesson = require(file), v = B.compute(lesson).values, checks = lesson.engineChecks || [];
     checks.forEach(function (c) {
       lessonFigures++;
       // The first argument is the option type, never a figure; the rest are named figures or numbers.
-      var a = c.args.map(function (x, i) { return i > 0 && typeof x === 'string' && x in v ? v[x] : x; });
-      var g = O.greeks.apply(null, a), want = c.scale ? g[c.greek] * c.scale : g[c.greek];
-      check(Math.abs(v[c.name] - want) < 1e-9 * Math.max(1, Math.abs(want)), 'Options Module ' + Number(nn) + ': ' + c.name + ' is ' + v[c.name] + '; the engine gives ' + want);
+      // 'call' and 'put' are option types, never figures (Module 4 also has a result named call).
+      var a = c.args.map(function (x) { return typeof x === 'string' && x !== 'call' && x !== 'put' && x in v ? v[x] : x; });
+      // `fn` names another engine function (impliedVol, say), with `key` for a field of its result;
+      // `places` is for a figure typed from the engine to that many decimal places.
+      var got = c.fn ? O[c.fn].apply(null, a) : O.greeks.apply(null, a)[c.greek];
+      if (c.key) got = got[c.key];
+      var want = c.scale ? got * c.scale : got;
+      var close = c.places != null ? Math.abs(v[c.name] - want) <= 0.5 * Math.pow(10, -c.places) + 1e-12 : Math.abs(v[c.name] - want) < 1e-9 * Math.max(1, Math.abs(want));
+      check(typeof want === 'number' && close, 'Options Module ' + Number(nn) + ': ' + c.name + ' is ' + v[c.name] + '; the engine gives ' + want);
     });
     check(checks.length >= 3, 'Options Module ' + Number(nn) + ' checks at least three of its figures against the engine');
   });
@@ -225,4 +311,4 @@ if (failures.length) {
   console.error('Options engine:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));
   process.exit(1);
 }
-console.log('options engine: payoffs against their definitions; the normal curve against published values; Black-Scholes against Hull and its bounds; parity for every model; trees against every path; convergence; simulation; the Greeks against Hull, finite differences and the Black-Scholes equation at ' + greekCases + ' figures; ' + lessonFigures + ' lesson figure(s) against the engine');
+console.log('options engine: payoffs against their definitions; the normal curve against published values; Black-Scholes against Hull and its bounds; parity for every model; trees against every path; convergence; simulation; the Greeks against Hull, finite differences and the Black-Scholes equation at ' + greekCases + ' figures; the far tail against the table; implied volatility read back at ' + ivCases + ' prices; six strategies against a grid of every penny, the risk-neutral average and simulation; Kelly against a search; ' + lessonFigures + ' lesson figure(s) against the engine');
