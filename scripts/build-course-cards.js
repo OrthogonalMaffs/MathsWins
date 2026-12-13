@@ -25,8 +25,8 @@ var END = '<!-- COURSE-CARDS:END -->';
 // to CSS classes; `freeLine` is the only difference between the pages.
 var TILE = { card: 'fs-tile', eyebrow: 'fs-tile-meta', title: 'fs-tile-title', desc: 'fs-tile-desc', price: 'fs-tile-foot', free: 'fs-tile-free' };
 var PAGES = [
-  { file: 'index.html', classes: TILE, stats: false, freeLine: null },
-  { file: 'academy/index.html', classes: TILE, stats: false, freeLine: 'Module 1 free' }
+  { file: 'index.html', classes: TILE, freeLine: null },
+  { file: 'academy/index.html', classes: TILE, freeLine: 'Module 1 free' }
 ];
 
 // Runs pricing.js (a browser script) with a stand-in window and document and
@@ -53,8 +53,7 @@ function titleCase(t) {
 
 // The one function that turns a course into a card, for every page. A card is a
 // Four Signs tile: its colour comes from its place in the grid (/assets/four-signs.css),
-// so the card carries no colour of its own. A page with `stats: true` and stat
-// classes would also show the course's stat block; no page does.
+// so the card carries no colour of its own.
 function renderCard(P, c, page) {
   var k = page.classes;
   var lines = [];
@@ -62,13 +61,6 @@ function renderCard(P, c, page) {
   lines.push('<div class="' + k.eyebrow + '">' + esc(P.eyebrow(c)) + '</div>');
   lines.push('<div class="' + k.title + '">' + esc(titleCase(c.name)) + '</div>');
   lines.push('<div class="' + k.desc + '">' + esc(c.desc) + '</div>');
-  if (page.stats) {
-    lines.push('<div class="' + k.stats + '">');
-    c.stats.forEach(function (x) {
-      lines.push('<div class="' + k.stat + '"><div class="' + k.num + '">' + esc(x.num) + '</div><div class="' + k.label + '">' + esc(x.label) + '</div></div>');
-    });
-    lines.push('</div>');
-  }
   if (page.freeLine) lines.push('<div class="' + k.free + '">' + esc(page.freeLine) + '</div>');
   lines.push('<div class="' + k.price + '" data-price="' + esc(c.slug) + '">' + esc(P.label(c.slug)) + '</div>');
   lines.push('</a>');
