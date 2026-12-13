@@ -83,6 +83,8 @@ Q3 to Q5 are built by CC from the contract, with no PC commit. Each starts from 
 
 ## Q3. "More in the Academy" tiles generated from pricing.js
 
+Branch: `q/related-tiles`.
+
 ```
 TASK: Generate the "More in the Academy" tiles on every course page from assets/pricing.js, so each course is described once and every page that links to it says the same thing.
 
@@ -124,6 +126,8 @@ STOP IF: main's tree isn't 8ab4586279d6afc5ad3b5e1782b99771aca29be5 at the start
 
 ## Q4. Course pages' JSON-LD generated from pricing.js
 
+Branch: `q/course-jsonld`.
+
 ```
 TASK: Generate each course page's Course JSON-LD block from assets/pricing.js, replacing the one hand-kept copy of course data.
 
@@ -150,6 +154,8 @@ STOP IF: Q3 isn't merged; a course page has more than one Course block or none; 
 ---
 
 ## Q5. Remove the unused, unsourced `stats` from pricing.js
+
+Branch: `q/no-stats`.
 
 ```
 TASK: Remove every course's `stats` from assets/pricing.js and the code path that would show them.
