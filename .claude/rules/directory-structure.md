@@ -52,6 +52,7 @@ academy/                            # Courses (see academy-courses.md)
   baccarat/
     module-1/ … module-4/           # Lesson pages, as poker/module-1/; the course page only lists and sells them
   trading/
+    module-1/ … module-3/           # Lesson pages, as poker/module-1/; the later modules still open in the course page (see PROJECT.md §Roadmap)
   options/
   crypto-trading/                   # index.html plus modules/ (each module a .js file the page loads)
 
@@ -141,6 +142,8 @@ assets/
   blackjack-engine.js               # Blackjack: rules, the dealer's results, the value of every play, the strategy table, the house edge, insurance and side bets, a round's results and ruin, dealt rounds, Hi-Lo counting and index numbers, playing styles; tested by scripts/test-blackjack-engine.js
   blackjack-tools.js                # The blackjack lesson tools (bjplay, bjsoft, bjsplit, bjside, bjmyth, bjruin, bjrules, bjcount, bjdrill, bjindex, bjsession), registered with lesson-tools.js
   casino-tools.js                   # The casino lesson tools (wheel, martingale, systems, streak, session, dice, passline, oddsbet, crapsbet, crapshour, coup, shoe, commission, scorecard, slotcost, paytable, nearmiss, volatility, feature, jackpot, slotsession), registered with lesson-tools.js
+  trading-engine.js                 # Trading: pips and spreads, leverage and margin under the FCA's retail CFD rules, expectancy and break-even win rates, losing runs, position sizing, the Kelly fraction and growth, the chance of a fall, worked exactly; tested by scripts/test-trading-engine.js
+  trading-tools.js                  # The trading lesson tools (tradecost, rr, possize), registered with lesson-tools.js
   poker-tools.js                    # The poker lesson tools (combos, shove, deal, bubble, bluff, sizing, reads, bankroll, swings, tilt, bully), registered with lesson-tools.js
   poker-engine.js                   # Poker hands, ranges, equity, short-stack sums, ICM, deals, all-in pressure, bluffs, bet sizes, reads, bankroll, swings and the hand ranking; tested by scripts/test-poker-engine.js
   cards.css                         # How a playing card looks; the four-colour deck
@@ -163,6 +166,7 @@ scripts/
   partials/site-footer.html         # The footer of pages in the Four Signs design (optional gen:site-footer markers)
   partials/analytics.html           # The one analytics snippet; defines mwTrack()
   partials/cookie-banner.html       # The one cookie banner
+  partials/risk-notice.html         # "Capital at risk." on Trading and Options and their lessons
   test-course-cards.js              # A pricing.js change reaches both pages
   test-course-jsonld.js             # Every course page's Course JSON-LD is the generator's output, parses, and carries the lowest tier price
   test-related-tiles.js             # Every course page's tiles are the generator's output; a tile change reaches every page that relates to it
@@ -185,6 +189,8 @@ scripts/
   test-casino-engine.js             # /assets/casino-engine.js against exact fractions, every sequence of results for short sessions, and simulation
   test-blackjack-engine.js          # /assets/blackjack-engine.js against a second count of the dealer, simulation, the published charts and rule effects
   test-blackjack-tools.js           # Runs the blackjack tools on every starting hand; every line of working must give the result shown (working-check.js)
+  test-trading-engine.js            # /assets/trading-engine.js against every sequence of trades, closed forms, a search and simulation
+  test-trading-tools.js             # Runs the trading tools on many inputs; every line of working must give the result shown (working-check.js)
   test-casino-tools.js              # Runs the casino tools on many inputs; every line of working must give the result shown (working-check.js)
   test-betting-engine.js            # /assets/betting-engine.js against exact whole-number and fraction arithmetic and a search of every fraction
   test-tool-numbers.js              # /assets/tool-numbers.js: halves away from zero, huge figures in digits, enough places for the working

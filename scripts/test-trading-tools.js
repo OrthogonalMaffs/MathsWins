@@ -1,0 +1,71 @@
+#!/usr/bin/env node
+/* Runs every trading tool (/assets/trading-tools.js) in Node on many inputs and
+ * checks that each line of working it shows gives the result it shows, with
+ * the same check the lesson pages use (scripts/working-check.js). Valid inputs
+ * must give working, not an error. Known figures are checked line by line.
+ *
+ * The tools run unchanged, with tool-numbers.js, lesson-tools.js and
+ * trading-engine.js, in the shared stand-in for the page
+ * (scripts/tool-harness.js). No network, no browser.
+ *
+ *   node scripts/test-trading-tools.js
+ */
+'use strict';
+var workingProblems = require('./working-check.js').workingProblems;
+var BUILD_TOOLS = require('./build-lessons.js').TOOLS;
+var TOOLS = Object.keys(BUILD_TOOLS).filter(function (name) { return BUILD_TOOLS[name].scripts.indexOf('/assets/trading-tools.js') !== -1; });
+var use = require('./tool-harness.js').load(['assets/tool-numbers.js', 'assets/lesson-tools.js', 'assets/trading-engine.js', 'assets/trading-tools.js'], TOOLS).use;
+
+var failures = [], checked = 0, runs = 0, ran = {};
+function record(tool, values, r, mustWork) {
+  runs++; ran[tool] = true;
+  if (r.error && mustWork) { failures.push(tool + ' ' + JSON.stringify(values) + ': refused valid input: ' + r.error); return; }
+  var w = workingProblems(r.lines);
+  checked += w.checked;
+  w.problems.forEach(function (p) { failures.push(tool + ' ' + JSON.stringify(values) + ': ' + p); });
+}
+var seed = 23;
+function rnd(m) { seed = (seed * 16807) % 2147483647; return Math.floor(seed / 2147483647 * m); }
+function pick(a) { return a[rnd(a.length)]; }
+function has(r, want) { if (r.lines.join('\n').indexOf(want) === -1) failures.push('missing "' + want + '" in ' + JSON.stringify(r.lines)); }
+function refuses(tool, list) { list.forEach(function (v) { runs++; if (!use(tool, v, []).error) failures.push(tool + ' ' + JSON.stringify(v) + ': accepted an input it should refuse'); }); }
+
+if (TOOLS.indexOf('tradecost') !== -1) {
+  for (var i = 0; i < 400; i++) {
+    var v = [pick(['1', '0.1', '0.25', '2', '10', '100', '0.01']), pick(['0.1', '0.6', '1', '1.2', '2.5', '15']), pick(['1.27', '1.25', '1.3456', '0.9', '2']), pick(['1', '20', '100', '333', '10,000']), pick(['1', '500', '10,000', '12,345.67']), pick(['1', '2', '5', '10', '20', '30'])];
+    record('tradecost', v, use('tradecost', v, []), true);
+  }
+  var tc = use('tradecost', ['1', '1.2', '1.27', '100', '10,000', '30'], []);
+  has(tc, 'Pip value: 1 × 100,000 × 0.0001 = $10.00'); has(tc, '1.2 × $10.00 ÷ 1.27 = £9.45'); has(tc, '100 × 1.2 × $10.00 ÷ 1.27 = £944.88');
+  has(tc, 'Margin: £10,000.00 ÷ 30 = £333.33'); has(tc, 'Margin gone after a move of: 1 ÷ 30 = 3.33%'); has(tc, 'FCA close-out after: 50% ÷ 30 = 1.67%');
+  refuses('tradecost', [['0', '1', '1.27', '1', '1', '1'], ['1', '0', '1.27', '1', '1', '1'], ['1', '1.25', '1.27', '1', '1', '1'], ['1', '1', '0', '1', '1', '1'], ['1', '1', '1.27', '1.5', '1', '1'], ['1', '1', '1.27', '1', '0', '1'], ['1', '1', '1.27', '1', '1', '31'], ['1', '1', '1.27', '1', '1', '0.5']]);
+}
+if (TOOLS.indexOf('rr') !== -1) {
+  for (var j = 0; j < 500; j++) {
+    var v2 = [pick(['1', '25', '33', '35', '45', '50', '55', '70', '99']), pick(['0.33', '0.5', '1', '1.5', '2', '3', '10']), pick(['0', '1', '2.5', '10', '0.75']), pick(['1', '50', '100', '250.5']), pick(['1', '20', '100', '500', '10,000']), pick(['1', '3', '5', '10', '20'])];
+    record('rr', v2, use('rr', v2, []), true);
+  }
+  var a = use('rr', ['70', '0.33', '0', '1', '100', '10'], []);
+  var b = use('rr', ['35', '3', '0', '1', '100', '10'], []);
+  has(b, '35% × 3 − 65% − 0% = 0.40'); has(b, '100 × £1.00 × 0.40 = £40.00');
+  has(use('rr', ['55', '2', '0', '100', '500', '10'], []), '(1 + 0%) ÷ (1 + 2) = 33.33%');
+  has(use('rr', ['45', '2', '0', '100', '500', '10'], []), '10 losses in a row in 500 trades: 43.32%');
+  record('rr', ['a'], a, true);
+  refuses('rr', [['0', '2', '0', '1', '1', '1'], ['100', '2', '0', '1', '1', '1'], ['55.5', '2', '0', '1', '1', '1'], ['55', '0', '0', '1', '1', '1'], ['55', '2.123', '0', '1', '1', '1'], ['55', '2', '-1', '1', '1', '1'], ['55', '2', '0', '0', '1', '1'], ['55', '2', '0', '1', '1.5', '1'], ['55', '2', '0', '1', '1', '0']]);
+}
+if (TOOLS.indexOf('possize') !== -1) {
+  for (var q = 0; q < 200; q++) {
+    var v3 = [pick(['1,000', '10,000', '2,500.50']), pick(['30', '45', '50', '55', '60', '70']), pick(['0.5', '1', '2', '3']), pick(['0.1', '1', '2', '10', '25', '32.5', '65']), pick(['1', '50', '300', '1,000']), pick(['1', '5', '10'])];
+    record('possize', v3, use('possize', v3, []), true);
+  }
+  var sz = use('possize', ['10,000', '55', '2', '10', '300', '5'], []);
+  has(sz, 'Kelly: 55% − 45% ÷ 2 = 32.50%'); has(sz, '5 losses at 10% of what is left: £5,904.90'); has(sz, '5 losses at a fixed £1,000.00: £5,000.00'); has(sz, 'Halved at some point in 300 trades: 1.78%');
+  refuses('possize', [['0', '55', '2', '10', '300', '5'], ['10000', '55', '2', '0', '300', '5'], ['10000', '55', '2', '10.25', '300', '5'], ['10000', '55', '2', '10', '1001', '5'], ['10000', '55', '2', '10', '300', '0']]);
+}
+
+TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-trading-tools.js'); });
+if (failures.length) {
+  console.error('Trading tools: working that does not give the result shown, or valid input refused:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));
+  process.exit(1);
+}
+console.log('trading tools: ' + TOOLS.join(', ') + ' run on ' + runs + ' inputs; ' + checked + ' line(s) of working give the result shown');

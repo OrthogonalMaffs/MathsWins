@@ -32,7 +32,7 @@ var ROOT = path.resolve(__dirname, '..');
 
 // Ordinary words of two or three letters that are only ever in capitals when shouted.
 var SHOUTED = ['AND', 'NOT', 'ANY', 'ALL', 'OR', 'IF', 'NO', 'BUT', 'THE', 'CAN', 'ARE', 'IS', 'YOU', 'YES', 'ONE', 'TWO', 'NOW', 'BIG', 'WAS', 'HAS', 'DO', 'TO', 'AT', 'ON', 'IN', 'OF', 'BE', 'WE', 'OUR', 'OUT', 'OFF', 'TOO', 'NEW', 'WIN', 'WON', 'LOW', 'HOW', 'WHY', 'BET', 'PAY', 'GET', 'SO', 'UP', 'MY', 'HE', 'SHE', 'ITS', 'FOR', 'BY', 'AS', 'AN'];
-var ABBREVIATIONS = ['VPIP', 'PFR', 'AF', 'MPAA', 'HODL', 'COVID', 'PECR', 'GDPR', 'MDF', 'ONS', 'BTTS', 'LEAPS', 'HMRC', 'SDLT', 'LBTT', 'IR35', 'LISA', 'SIPP', 'PAYE', 'HICBC', 'VWAP', 'TWAP',
+var ABBREVIATIONS = ['COBS', 'VPIP', 'PFR', 'AF', 'MPAA', 'HODL', 'COVID', 'PECR', 'GDPR', 'MDF', 'ONS', 'BTTS', 'LEAPS', 'HMRC', 'SDLT', 'LBTT', 'IR35', 'LISA', 'SIPP', 'PAYE', 'HICBC', 'VWAP', 'TWAP',
   'MACD', 'EBITDA', 'ISAs', 'NICs', 'NFTs', 'ETFs', 'CFDs', 'RSUs', 'LDWs', 'FAQs', 'GCSE', 'UK', 'US', 'EU', 'VAT', 'ISA', 'APR', 'AER', 'LTV', 'CGT', 'IHT', 'ROI', 'RTP', 'RNG', 'ICM',
   'GTO', 'SPR', 'AMM', 'DeFi', 'ETF', 'BTC', 'ETH', 'USD', 'GBP', 'MEV', 'FAQ', 'NFT', 'DCA', 'ATR', 'RSI', 'VIX', 'OTM', 'ITM',
   'ATM', 'CFD', 'KS3', 'DEX', 'CEX', 'VaR', 'DTE', 'CPI', 'CPIH', 'RPI', 'UFPLS', 'STPCD', 'NHS', 'DWP', 'FCA', 'GDP', 'USDT',
@@ -49,7 +49,7 @@ var NAMES = ['Three Card Brag', 'Ltd', 'Scottish', 'PhD', 'Sept', 'Aug', 'Apr', 
   'Countdown Numbers', 'Sudoku Duel', 'Towers of Hanoi', 'Cryptarithmetic Club', 'Memory Matrix', "Don't Press It",
   'RPS vs Machine', 'Hall of Resistance', 'Poker School', 'Blackjack Academy', 'Sports Betting Maths', 'Trading Maths',
   'Options Maths', 'Crypto Trading Maths', 'Lottery Maths', 'Everyday Maths', 'Roulette Reality Check', 'Craps Decoded',
-  'Baccarat Breakdown', 'Slots Maths', 'Maths Always Wins', 'MathsWins', 'Academy', 'Alice', 'Bob', 'Google', 'Stripe', 'GamCare'];
+  'Baccarat Breakdown', 'Plan A', 'Plan B', 'Slots Maths', 'Maths Always Wins', 'MathsWins', 'Academy', 'Alice', 'Bob', 'Google', 'Stripe', 'GamCare'];
 
 // Text allowed as it is: { page: { text: reason } }. A text matches if it
 // contains the listed text. Use '*' for every page.

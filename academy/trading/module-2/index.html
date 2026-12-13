@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reward and risk: Trading Maths Module 2 | MathsWins</title>
+<meta name="description" content="Why a trading win rate means nothing without the size of wins and losses, the break-even win rate, what costs do, and how long losing runs get.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/trading/module-2/">
+<meta property="og:title" content="Reward and risk: Trading Maths Module 2">
+<meta property="og:description" content="Why a trading win rate means nothing without the size of wins and losses, the break-even win rate, what costs do, and how long losing runs get.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/trading/module-2/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Reward and risk","description":"Why a trading win rate means nothing without the size of wins and losses, the break-even win rate, what costs do, and how long losing runs get.","url":"https://mathswins.co.uk/academy/trading/module-2/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Trading Maths","url":"https://mathswins.co.uk/academy/trading/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/trading/02.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="trading" data-module="2">
+
+<div class="kicker"><a href="/academy/trading/">Trading Maths</a> · Module 2</div>
+<h1>Reward and risk</h1>
+<p class="sub">Why a win rate alone says nothing, how the size of wins and losses sets the win rate needed to break even, what costs do to it, and how long losing runs get.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Suppose two trading plans. Plan A wins 70% of the time, making £1 on a win and losing £3 on a loss. Plan B wins only 35% of the time, making £3 on a win and losing £1 on a loss.</p>
+<p>Which makes money over 100 trades? What win rate does each need to break even? And how likely is Plan B to meet ten losses in a row in 500 trades?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A plan makes money only if its win rate times what it wins beats its loss rate times what it loses; the win rate it needs falls as its wins grow against its losses.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Win rate is not enough</div>
+<div><b>2</b>The break-even win rate</div>
+<div><b>3</b>Costs and losing runs</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out a plan's result over many trades from its win rate and the size of its wins and losses.</li>
+<li>Work out the win rate needed to break even for any reward-to-risk ratio.</li>
+<li>Work out what costs do to the average result and to the break-even win rate.</li>
+<li>Explain how often long runs of losses happen in a plan that makes money.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Trading Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="trading.basic"></span></div><div class="range"><span data-tier-range="trading.basic"></span></div><a class="buy" href="https://buy.stripe.com/14AdR2633g0f5sL8iRcwg0w" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="trading.advanced"></span></div><div class="range"><span data-tier-range="trading.advanced"></span></div><a class="buy" href="https://buy.stripe.com/bJe14g1MN3dt5sL8iRcwg0x" target="_blank" rel="noopener">Get Advanced</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/trading/">See everything in Trading Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>A high win rate feels like success, and a run of losses feels like failure. Neither says whether a plan makes money; this arithmetic does.</div>
+
+<h2><span class="num">1</span>Win rate is not enough</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Win rate</dfn>: the share of trades that make money. <dfn>Reward-to-risk ratio</dfn>: what a winning trade makes for each £1 a losing trade loses; "3 to 1" means wins of £3 for losses of £1.</p></div>
+<div class="box example"><span class="tag">Worked example: 100 trades of each plan</span>
+<div class="mb">A: 70 × £1 − 30 × £3
+= <span class="hl">−£20.00</span>
+B: 35 × £3 − 65 × £1
+= <span class="hl">+£40.00</span>
+A's ratio: £1 ÷ £3 = 0.33
+B's ratio: £3 ÷ £1 = 3</div>
+<p class="pln">Over 100 trades, Plan A wins 70 times and ends −£20.00; Plan B wins only 35 times and ends +£40.00. A's reward-to-risk ratio is 0.33 to 1: its wins are a third the size of its losses. B's is 3 to 1.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Plan A wins 70% of its trades. Must it be making money?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: it ends −£20.00 over 100 trades.</strong> Its 30 losses of £3 outweigh its 70 wins of £1. A plan that takes small wins quickly and lets losses grow can win most of the time and still lose money.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Result = wins × win size − losses × loss size.</li>
+<li>A high win rate can still lose money.</li></ol></div>
+
+<h2><span class="num">2</span>The break-even win rate</h2>
+<p>Risk £1 a trade at a ratio of R to 1. On average a trade makes win rate × R and loses (1 − win rate) × £1. Setting those equal gives the win rate at which the plan neither makes nor loses money: 1 ÷ (1 + R).</p>
+<div class="box example"><span class="tag">Worked example: three ratios</span>
+<div class="mb">At 2 to 1: 1 ÷ (1 + 2) = 33.3%
+B, at 3 to 1:
+  1 ÷ (1 + 3) = <span class="hl">25%</span>
+A, at 0.33 to 1:
+  1 ÷ (1 + 1 ÷ 3) = 75%</div>
+<p class="pln">At 2 to 1 a plan breaks even winning 33.3% of the time. Plan B needs 25% and wins 35%; Plan A needs 75% and wins only 70%.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"How big are the wins against the losses? Three to one: I need to win one in four. One to three: three in four."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Break-even win rate = 1 ÷ (1 + ratio).</li>
+<li>Bigger wins against losses need fewer of them.</li></ol></div>
+
+<h2><span class="num">3</span>Costs and losing runs</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Expectancy</dfn>: a plan's average result per trade, here per £1 risked.</p></div>
+<p>Every trade also pays its costs (Module 1). Suppose costs come to 10% of the amount risked on each trade.</p>
+<div class="box example"><span class="tag">Worked example: Plan B, per £1 risked</span>
+<div class="mb">Before costs:
+  35% × 3 − 65% = 0.40
+After costs: 0.40 − 0.10 = 0.30
+Break-even with costs:
+  (1 + 10%) ÷ (1 + 3) = 27.5%</div>
+<p class="pln">Plan B makes 0.40 per £1 risked before costs and 0.30 after them. Costs raise the win rate it needs from 25% to 27.5%.</p></div>
+<p>A plan that makes money on average still loses most of its trades if its win rate is low, and losses come in runs. For Plan B, ten losses in a row from any given trade has a chance of 65% multiplied by itself ten times: 1.35%. Somewhere in 500 trades, worked out exactly by the course's engine, the chance of at least one such run is 91.3%.</p>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Doesn't a run of ten losses mean the plan has stopped working?</p>
+<p>Not by itself. For Plan B, a run of ten somewhere in 500 trades is expected: 91.3%. A run says only that losses come in runs; whether the plan still makes money is a question about many trades, which Module 4 takes up.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Expectancy = win rate × ratio − loss rate − costs.</li>
+<li>Costs raise the break-even win rate.</li>
+<li>Long losing runs are normal at a low win rate.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">A over 100: −£20.00; needs 75%
+B over 100: +£40.00; needs 25%
+B, ten losses in 500: 91.3%</div>
+<p class="pln">Plan A loses money winning 70% of the time, because it needs 75%. Plan B makes money winning 35%, because it needs 25%, and over 500 trades it will very likely meet a run of ten losses.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What win rate does a plan with a reward-to-risk ratio of 2 to 1 need to break even?</p>
+<p><strong>Q2.</strong> What is Plan B's expectancy per £1 risked, before costs?</p>
+<p><strong>Q3.</strong> Plan B meets ten losses in a row. Is that a surprise over 500 trades?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 33.3%.</strong> 1 ÷ (1 + 2) = 33.3%.<br>
+<em>Think: "One in three."</em></p>
+<p><strong>Q2. 0.40.</strong> 35% × 3 − 65% = 0.40.<br>
+<em>Think: "A hundred and five pence back, sixty-five out."</em></p>
+<p><strong>Q3. No.</strong> At a 35% win rate, at least one such run in 500 trades has a chance of 91.3%.<br>
+<em>Think: "Losses come in runs."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> a high win rate means a plan makes money. <span class="right">Right:</span> Plan A wins 70% and ends −£20.00.</li>
+<li><span class="wrong">Wrong:</span> a low win rate means a plan loses money. <span class="right">Right:</span> Plan B wins 35% and ends +£40.00.</li>
+<li><span class="wrong">Wrong:</span> costs are small enough to ignore. <span class="right">Right:</span> here they take the break-even win rate from 25% to 27.5%.</li>
+<li><span class="wrong">Wrong:</span> ten losses in a row means a plan is broken. <span class="right">Right:</span> at 35%, a run of ten in 500 trades is likely: 91.3%.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Ratio = win size ÷ loss size
+Break-even = 1 ÷ (1 + ratio)
+Expectancy = win × ratio − loss
+  − costs, per pound risked
+With costs: (1 + cost) ÷ (1 + ratio)</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Judge a plan by its expectancy, not its win rate.</li>
+<li>Losing runs come with a low win rate, even in a plan that makes money.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbpSigned" data-answer="-20">
+<p class="pq-q"><strong>1.</strong> What does Plan A end with over 100 trades?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>−£20.00</strong></p>
+<p>70 × £1 − 30 × £3 = −£20.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpSigned" data-answer="40">
+<p class="pq-q"><strong>2.</strong> What does Plan B end with over 100 trades?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>+£40.00</strong></p>
+<p>35 × £3 − 65 × £1 = +£40.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="0.25">
+<p class="pq-q"><strong>3.</strong> What win rate does Plan B need to break even?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>25%</strong></p>
+<p>1 ÷ (1 + 3) = 25%.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec2" data-answer="0.2999999999999998">
+<p class="pq-q"><strong>4.</strong> What is Plan B's expectancy per £1 risked after 10% costs?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.30</strong></p>
+<p>0.40 − 0.10 = 0.30.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.275">
+<p class="pq-q"><strong>5.</strong> What win rate does Plan B need to break even with 10% costs?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>27.5%</strong></p>
+<p>(1 + 10%) ÷ (1 + 3) = 27.5%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;The win rate alone&quot;,&quot;The win rate and the size of wins against losses&quot;,&quot;The longest losing run&quot;]" data-answer="The win rate and the size of wins against losses">
+<p class="pq-q"><strong>6.</strong> Which matters for whether a plan makes money?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The win rate and the size of wins against losses</strong></p>
+<p>Plan A wins 70% and loses money; Plan B wins 35% and makes money.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="rr">
+<h2>Tool: Reward and risk calculator</h2>
+<p>Type a win rate, a reward-to-risk ratio, a cost, the amount risked and a number of trades. It works out the average result, the break-even win rate and the chance of a run of losses.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 3 asks how much of an account to risk on each trade: fixed amounts and fixed shares, the Kelly fraction, and the chance of a deep fall.</p>
+</div>
+</main>
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:risk-notice -->
+<aside class="mw-notice" role="note"><strong>Capital at risk.</strong> The value of an investment can fall as well as rise, and leveraged products can lose more than the money first put in, or lose it quickly.</aside>
+<!-- /gen:risk-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/trading-engine.js"></script>
+<script src="/assets/trading-tools.js"></script>
+</body>
+</html>

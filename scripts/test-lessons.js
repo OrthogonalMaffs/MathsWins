@@ -240,6 +240,7 @@ var SHOW = {
   signed1: function (v) { var n = Math.round(Math.abs(v) * 10) / 10; return (v < 0 && n !== 0 ? '−' : '+') + money(n, 1).slice(1); },
   countRound: function (v) { return money(Math.round(v), 0).slice(1); },
   dec3: function (v) { return (Math.round(v * 1000) / 1000).toFixed(3); },
+  dec4: function (v) { return (Math.round(v * 10000) / 10000).toFixed(4); },
   gbp: function (v) { assert.ok(Number.isInteger(Math.round(v * 1e6) / 1e6), 'gbp from whole pounds'); return (v < 0 ? '−' : '') + money(v, 0); },
   gbpRound: function (v) { return money(v, 0); },
   gbpAbs: function (v) { return money(v, 2); },
@@ -539,6 +540,16 @@ function registryProblems(tools, registered) {
   });
   return out;
 }
+// A name written twice in build-lessons.js's TOOLS list would silently replace
+// the first tool with the second (an object keeps the last key), so the names
+// are read from the source and must all differ.
+function duplicateToolNames(source) {
+  var start = source.indexOf('var TOOLS = {'), end = source.indexOf('\n};', start), seen = {}, dup = [];
+  (source.slice(start, end).match(/^  ([A-Za-z0-9_]+): \{/gm) || []).forEach(function (m) { var n = m.trim().split(':')[0]; if (seen[n]) dup.push(n); seen[n] = true; });
+  return dup;
+}
+assert.deepStrictEqual(duplicateToolNames(fs.readFileSync(path.join(__dirname, 'build-lessons.js'), 'utf8')), [], 'no tool name is listed twice in build-lessons.js');
+assert.deepStrictEqual(duplicateToolNames('var TOOLS = {\n  a: { title: 1 },\n  b: { title: 2 },\n  a: { title: 3 }\n};'), ['a'], 'a tool name listed twice is caught');
 var TOOL_FILES = toolRegistry(builder.TOOLS);
 assert.deepStrictEqual(Object.keys(TOOL_FILES).sort(), Object.keys(builder.TOOLS).sort(), 'the tools registered with /assets/lesson-tools.js are the tools build-lessons.js lists');
 assert.deepStrictEqual(registryProblems(builder.TOOLS, TOOL_FILES), [], 'each tool is registered once, by a file in its own scripts');
@@ -686,6 +697,9 @@ var RELIES_ON = {
   'slots/05': [],
   'slots/06': [],
   'slots/07': [],
+  'trading/01': [],
+  'trading/02': [],
+  'trading/03': [],
   'craps/01': [],
   'craps/02': [],
   'craps/03': [],
@@ -770,7 +784,7 @@ function assumptionProblems(lesson, entry, html, emptyAllowed) {
 // Inputs that are constants of the arithmetic, not figures of an example: one
 // whole, two, a half, nothing, and the orderings of three, five or seven cards.
 var CONSTANTS = ['whole', 'two', 'half', 'halves', 'none', 'even', 'order3', 'order5', 'order7', 'six'];
-var STEP = { int: 1, count: 1, gbp: 1, gbpRound: 1, countRound: 1, chipsSigned: 1, pct0: 0.01, pct1: 0.001, pct2: 0.0001, pp1: 0.001, dec1: 0.1, dec2: 0.01, dec3: 0.001, signed1: 0.1, signed2: 0.01, gbpAbs: 0.01, gbpSigned: 0.01, gbp4: 0.0001 };
+var STEP = { int: 1, count: 1, gbp: 1, gbpRound: 1, countRound: 1, chipsSigned: 1, pct0: 0.01, pct1: 0.001, pct2: 0.0001, pp1: 0.001, dec1: 0.1, dec2: 0.01, dec3: 0.001, dec4: 0.0001, signed1: 0.1, signed2: 0.01, gbpAbs: 0.01, gbpSigned: 0.01, gbp4: 0.0001 };
 function inputSteps(lesson) {
   var shownAs = {};
   JSON.stringify(lesson, function (k, v) {
