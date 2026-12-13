@@ -75,7 +75,23 @@
     return Number(decimals(fraction * 100, places)) > 0 && /^\d/.test(t) ? '+' + t : t;
   }
 
-  var api = { nearest: nearest, decimals: decimals, shownSoThat: shownSoThat, placesForSums: placesForSums, percent: percent, signedPercent: signedPercent };
+  // The chance of something with chance p each time happening at least once in
+  // n independent tries, and of it never happening. Worked in logarithms, never
+  // as 1 − (1 − p)^n: subtracting from 1 wipes out a small answer (1 − (1 − 1e-20)^1,000
+  // comes out as exactly 0), and 1 − p rounds a tiny p away. Every engine works
+  // these two chances here.
+  function atLeastOnce(p, n) {
+    if (p <= 0 || n <= 0) return 0;
+    if (p >= 1) return 1;
+    return -Math.expm1(n * Math.log1p(-p));
+  }
+  function never(p, n) {
+    if (p <= 0 || n <= 0) return 1;
+    if (p >= 1) return 0;
+    return Math.exp(n * Math.log1p(-p));
+  }
+
+  var api = { nearest: nearest, decimals: decimals, shownSoThat: shownSoThat, placesForSums: placesForSums, percent: percent, signedPercent: signedPercent, atLeastOnce: atLeastOnce, never: never };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwNumbers = api;
 })(this);

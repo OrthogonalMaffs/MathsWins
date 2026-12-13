@@ -32,6 +32,8 @@
   function pct(x, dp, options) { return N.percent(x, dp == null ? 2 : dp, options); }
   // A percentage as typed (whole or with up to two places), for working.
   function typedPct(p) { return fixed(p, p === Math.round(p) ? 0 : (Math.round(p * 10) === p * 10 ? 1 : 2)) + '%'; }
+  // A whole number as superscript digits, for a power in working: 5 -> "⁵".
+  function superscript(n) { return String(n).replace(/\d/g, function (d) { return '\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079'.charAt(Number(d)); }); }
   function typedNum(x) { return fixed(x, x === Math.round(x) ? 0 : (Math.round(x * 10) === x * 10 ? 1 : 2)); }
 
   // --- Trading Module 1: what trading costs, and what leverage does -------------------------
@@ -213,11 +215,12 @@
       if (!(p >= 1 && p === Math.round(p))) return show(out, [problem('The chance must be a whole percentage from 1 to 99, such as 50.')]);
       var s = R.survivors(t, y, p / 100);
       var lines = [
-        'One trader, every year: ' + N.percent(s.each, 4),
-        'Expected: ' + grouped(t) + ' × ' + fixed(s.each * 100, 4) + '% = ' + fixed(s.expected, 1),
+        'One trader, every year: ' + N.percent(s.each, 4, { uncertain: true }),
+        // Worked from the typed figures, so no operand is a rounded chance: 1,000 × 50%⁵.
+        'Expected: ' + grouped(t) + ' × ' + typedPct(p) + superscript(y) + ' = ' + fixed(s.expected, 1),
         'At least one: ' + N.percent(s.atLeastOne, 2, { uncertain: true })
       ];
-      var text = 'With no edge, each trader has a profitable year every year for ' + y + ' years with a chance of ' + N.percent(s.each, 2) + ', so about ' + fixed(s.expected, 1) + ' of ' + grouped(t) + ' are expected to, by luck alone, and the chance that at least one does is ' + N.percent(s.atLeastOne, 2, { uncertain: true }) + '. Their records are real; they show only that some of many will look skilled.';
+      var text = 'With no edge, each trader has a profitable year every year for ' + y + ' years with a chance of ' + N.percent(s.each, 2, { uncertain: true }) + ', so about ' + fixed(s.expected, 1) + ' of ' + grouped(t) + ' are expected to, by luck alone, and the chance that at least one does is ' + N.percent(s.atLeastOne, 2, { uncertain: true }) + '. Their records are real; they show only that some of many will look skilled.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });

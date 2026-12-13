@@ -81,35 +81,42 @@
         line.push('');
       }
       // The no-prize chance for one round, shown with enough places that the rounds' product gives the answer shown.
-      // (With one round, its own figure is the answer.)
-      // These figures are operands of the working below, so they are plain numbers, never bounds: a
-      // chance that is neither nought nor certain gets the places it needs not to show as 0% or 100%.
+      // (With one round, its own figure is the answer.) These figures are operands of the working below, so
+      // they are plain numbers, never bounds: a chance that is neither nought nor certain gets the places it
+      // needs, up to 10, not to show as 0% or 100%.
       function roundsToEnd(x, dp) { var v = Number(N.decimals(x * 100, dp)); return x > 0 && x < 1 && (v === 0 || v === 100); }
       var nonePlaces = 1;
-      while (nonePlaces < 30 && roundsToEnd(none, nonePlaces)) nonePlaces++;
+      while (nonePlaces < 10 && roundsToEnd(none, nonePlaces)) nonePlaces++;
+      // Whether the no-prize chance can be shown as a plain figure, and so be worked from.
+      var noneFits = !roundsToEnd(none, nonePlaces);
       var noneShown = fixed(none * 100, nonePlaces);
-      // What is left after a prize, shown as a percentage, the final figure a bound where it must be.
-      var anyText = N.percent(1 - Number(N.decimals(none * 100, nonePlaces)) / 100, 1);
+      var noneText = noneFits ? noneShown + '%' : N.percent(none, 1, { uncertain: true });
+      // In range of the no-prize figure as shown: the same digits, or under the bound.
+      function givesNone(x) { return noneFits ? N.decimals(x * 100, nonePlaces) === noneShown : roundsToEnd(none, nonePlaces) && Number(N.decimals(x * 100, nonePlaces)) === Number(noneShown); }
       // The no-prize figure is worked from the any-prize figure as shown, so the subtraction always gives it.
+      // The any-prize figure is an operand too, so it gets the places it needs not to show as 0% or 100%.
       var places = 1, miss;
       for (;;) {
         miss = 100 - Number(N.decimals(q * 100, places));
-        if (places >= 30 || (!roundsToEnd(q, places) && N.decimals(Math.pow(miss / 100, r) * 100, nonePlaces) === N.decimals(none * 100, nonePlaces))) break;
+        if (places >= 20 || (!roundsToEnd(q, places) && givesNone(Math.pow(miss / 100, r)))) break;
         places++;
       }
+      // Any prize: 100% less the no-prize figure as shown, at its places, while that figure can be shown;
+      // otherwise the chance on its own, never shown as certain.
+      var anyText = noneFits ? fixed(100 - Number(noneShown), nonePlaces) + '%' : N.percent(L.atLeastOnce(q, r), 1, { uncertain: true });
       var qShown = fixed(q * 100, places) + '%', missShown = fixed(miss, places) + '%';
       line.push('Any prize, one round:');
       line.push('  ' + grouped(winning) + ' ÷ ' + grouped(lines) + ' = ' + qShown);
       line.push('Nothing, one round: 100% − ' + qShown + ' = ' + missShown);
       if (r > 1) {
         line.push('Nothing in ' + r + ' rounds:');
-        line.push('  ' + Array(r + 1).join(missShown + ' × ').slice(0, -3) + ' = ' + noneShown + '%');
-        line.push('Any prize per line: 100% − ' + noneShown + '% = ' + anyText);
+        line.push('  ' + Array(r + 1).join(missShown + ' × ').slice(0, -3) + ' = ' + noneText);
+        line.push(noneFits ? 'Any prize per line: 100% − ' + noneShown + '% = ' + anyText : 'Any prize per line: ' + anyText);
       }
       var text = k + ' from ' + n + ' has ' + grouped(lines) + ' different lines, and yours is one of them. ' +
         'In one round the top prize is 1 in ' + oneIn(lines) + (r > 1 ? '; a line that plays ' + r + ' rounds has about ' + TIMES[r] + ' the chance, 1 in ' + oneIn(1 / jackpot) : '') + '. ' +
-        'A line wins something (' + least + ' or more matches) ' + (r > 1 ? 'in at least one round ' : '') + anyText + ' of the time, about 1 line in ' + oneIn(1 / (1 - none)) +
-        ', and wins nothing ' + noneShown + '% of the time.';
+        'A line wins something (' + least + ' or more matches) ' + (r > 1 ? 'in at least one round ' : '') + anyText + ' of the time, about 1 line in ' + oneIn(1 / L.atLeastOnce(q, r)) +
+        ', and wins nothing ' + noneText + ' of the time.';
       show(out, [mathsBox(one), mathsBox(line), plain(text)]);
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); run(); });

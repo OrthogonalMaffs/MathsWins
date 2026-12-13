@@ -15,6 +15,8 @@
  */
 (function (root) {
   'use strict';
+  // "At least once" and "never" are worked by /assets/tool-numbers.js, which loads first.
+  var N = typeof module === 'object' && module.exports ? require('./tool-numbers.js') : root.mwNumbers;
 
   // --- Bets ------------------------------------------------------------------
   // A bet that wins `payout` times the stake (plus the stake back) with chance
@@ -527,7 +529,7 @@
     var seven = t.lines.filter(function (l) { return l.id === 'seven'; })[0];
     var base = t.rtp - seven.share, p = seven.chance;
     return { base: base, chance: p, rtp: base + p * pot, breakEven: (1 - base) / p,
-      atLeastOnce: spins ? 1 - Math.pow(1 - p, spins) : null };
+      atLeastOnce: spins ? N.atLeastOnce(p, spins) : null };
   }
 
   var api = {

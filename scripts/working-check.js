@@ -17,6 +17,8 @@
 // 25.0%") must be true of the numbers shown. Parts with other words in them
 // ("eq × (pot + bet)") are formulas, not working, and are left alone.
 var NUM = /^[£$]?\d[\d,]*(?:\.\d+)?%?/;
+var SUPERSCRIPT = /^[\u2070\u00b9\u00b2\u00b3\u2074-\u2079]+/;
+function superscriptValue(t) { return Number(t.replace(/./g, function (c) { return '\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079'.indexOf(c); })); }
 function readNumber(tok) {
   var pct = /%$/.test(tok), digits = tok.replace(/[£$,%]/g, '');
   var dp = (digits.split('.')[1] || '').length;
@@ -59,7 +61,12 @@ function readPart(part) {
   var s = part.trim(), js = '', nums = [], ops = 0, prev = '';
   while (s) {
     var m;
-    if ((m = NUM.exec(s))) { var n = readNumber(m[0]); nums.push(n); js += '(' + n.value + ')'; prev = 'num'; }
+    if ((m = NUM.exec(s))) {
+      var n = readNumber(m[0]); nums.push(n); js += '(' + n.value + ')'; prev = 'num';
+      // Superscript digits straight after a figure are a power: "50%⁵" is 0.5 to the 5th.
+      var sup = SUPERSCRIPT.exec(s.slice(m[0].length));
+      if (sup) { js += '**' + superscriptValue(sup[0]); ops++; m = [m[0] + sup[0]]; }
+    }
     else if ((m = /^[a-z]+/.exec(s)) && prev === 'num') { prev = 'unit'; }
     else if ((m = /^[+\u2212\-×÷\/]/.exec(s))) {
       js += { '+': '+', '\u2212': '-', '-': '-', '×': '*', '÷': '/', '/': '/' }[m[0]];

@@ -49,5 +49,20 @@ toolFiles.forEach(function (f) {
 });
 check(adHoc('stand-in', "lines.push('x: ' + fixed(p * 100, 2) + '%');").length === 1, 'the check finds a percentage made by hand');
 
+// atLeastOnce() and never(): worked in logarithms, so a tiny chance keeps its digits.
+function near(a, b) { return Math.abs(a - b) <= 1e-9 * Math.abs(b); }
+check(near(N.atLeastOnce(1e-20, 1000), 1e-17), 'atLeastOnce(1e-20, 1000) is 1e-17, not wiped out: ' + N.atLeastOnce(1e-20, 1000));
+check(near(N.never(0.5, 1000), Math.pow(0.5, 1000)), 'never(0.5, 1000) is 0.5^1000: ' + N.never(0.5, 1000));
+check(N.atLeastOnce(0.5, 2) === 0.75 && N.never(0, 5) === 1 && N.atLeastOnce(1, 5) === 1 && N.never(1, 5) === 0 && N.atLeastOnce(0, 5) === 0, 'atLeastOnce and never at the ends: exactly 0.75, 1, 1, 0 and 0');
+// No engine works "at least once" or "never" by subtracting from 1.
+var SUBTRACTED = [/1 - Math\.pow\(1 - /, /1 - atLeastOnce\(/];
+function subtracted(file, text) {
+  return text.split('\n').map(function (l, i) { return SUBTRACTED.some(function (re) { return re.test(l); }) ? file + ':' + (i + 1) + ': ' + l.trim().slice(0, 100) : null; }).filter(Boolean);
+}
+fs.readdirSync(ASSETS).filter(function (f) { return /-engine\.js$/.test(f); }).forEach(function (f) {
+  subtracted(f, fs.readFileSync(path.join(ASSETS, f), 'utf8')).forEach(function (hit) { check(false, 'a chance worked as 1 minus another, not by atLeastOnce() or never(): ' + hit); });
+});
+check(subtracted('stand-in', 'return 1 - Math.pow(1 - p, n);').length === 1 && subtracted('stand-in', 'return 1 - atLeastOnce(p, r);').length === 1, 'the check finds a chance worked as 1 minus another');
+
 if (failures.length) { console.error('Tool numbers:\n  ' + failures.join('\n  ')); process.exit(1); }
 console.log('tool numbers: halves round away from zero, huge figures are written in digits, and figures are shown with enough places for their working, alone or in sums');
