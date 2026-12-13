@@ -423,6 +423,12 @@ for (const [slug, modules] of Object.entries(ALL)) {
     const fromArg = /^\d+$/.test(arg) ? Number(arg) + 1 : Number(arg.replace(/\D/g, ''));
     assert.equal(fromArg, n, `${slug}: card ${n} opens module ${fromArg}`);
   });
+  // Nothing on the page, card or not (a start button, say), opens in the page a
+  // module that has a lesson page: it would call a loader with no content for it.
+  for (const call of html.matchAll(/onclick="loadMod\(([^)]*)\)"/g)) {
+    const m = /^\d+$/.test(call[1]) ? Number(call[1]) + 1 : Number(call[1].replace(/\D/g, ''));
+    assert.ok(!lessonModules.includes(m), `${slug}: something on the page calls loadMod for Module ${m}, which has a lesson page; link to /academy/${slug}/module-${m}/ instead`);
+  }
   // A module that moved to a lesson page leaves no content behind in the course page.
   for (const n of lessonModules) {
     assert.ok(!new RegExp(`\\b(TUTORIALS|SCENARIOS|TOOLS)\\.p${n}\\b`).test(html), `${slug}: Module ${n} has a lesson page but still has content in the course page`);
