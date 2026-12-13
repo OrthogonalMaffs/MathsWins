@@ -12,7 +12,8 @@
  * sent.
  *
  * Tools: chaincost (Crypto Module 1), cryptovol (Module 2), liqprice (Module 3),
- * poolloss (Module 4), fundcost (Module 5), tokensupply (Module 6).
+ * poolloss (Module 4), fundcost (Module 5), tokensupply (Module 6),
+ * forcedsell (Module 7), cryptomix (Module 8), apycalc (Module 9), fattail (Module 10).
  */
 (function () {
   'use strict';
@@ -326,10 +327,304 @@
     run();
   }
 
+  // --- Crypto Module 7: a swap, a trade placed ahead, and a cascade ------------------------
+  // The fewest places, from `least`, at which each line of working, worked out
+  // from its figures as shown, lands within half a unit of its result as shown
+  // (the test working-check.js applies); exact half-pennies are avoided.
+  function placesHolding(least, rows) {
+    for (var p = least; p < 8; p++) {
+      var ok = rows.every(function (r) {
+        var got = r.calc(function (x) { return Number(N.decimals(x, p)); });
+        return Math.abs(got - Number(N.decimals(r.is, p))) < Math.pow(10, -p) / 2 - 1e-9;
+      });
+      if (ok) return p;
+    }
+    return 8;
+  }
+  // The fewest places, from `least`, to show a figure that working multiplies
+  // up, so that the results, shown at `places`, still come out within half a
+  // unit when worked from it.
+  function inputPlaces(least, places, rows) {
+    for (var q = least; q < 12; q++) {
+      var ok = rows.every(function (r) {
+        var got = r.calc(function (x) { return Number(N.decimals(x, q)); });
+        return Math.abs(got - Number(N.decimals(r.is, places))) < Math.pow(10, -places) / 2 - 1e-9;
+      });
+      if (ok) return q;
+    }
+    return 12;
+  }
+  function forcedSellTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Part one: a constant-product pool with no fee, a swap that buys coins from it, a trade that buys first, and the swap\'s price limit, worked from the buyer\'s side. Part two is a model of a liquidation cascade: an opening fall, the extra fall each £1m of forced selling causes (a straight line, which real markets are not), and up to four bands of leveraged longs with the fall that liquidates each and what it sells (0 for a band not used). It shows how forced selling feeds itself, not how far a real fall will go.'));
+    var coinsIn = field(form, 'Pool: coins', '1,000');
+    var cashIn = field(form, 'Pool: pounds (£)', '3,000,000');
+    var buyIn = field(form, 'Coins you buy', '10');
+    var aheadIn = field(form, 'Coins bought just before', '8');
+    var limitIn = field(form, 'Your price limit (%)', '1');
+    var startIn = field(form, 'Opening fall (%)', '2');
+    var impactIn = field(form, 'Extra fall per £1m sold (%)', '0.1');
+    var bandIns = [['2', '20'], ['4', '30'], ['7', '40'], ['12', '50']].map(function (d, k) {
+      return [field(form, 'Band ' + (k + 1) + ': liquidated at a fall of (%)', d[0]), field(form, 'Band ' + (k + 1) + ': sells (£m)', d[1])];
+    });
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var coins = number(coinsIn.value, 1e9), cash = number(cashIn.value, 1e8), buy = number(buyIn.value, 1e9), ahead = number(aheadIn.value, 1e9), limit = number(limitIn.value, 50);
+      var start = number(startIn.value, 50), impact = number(impactIn.value, 10);
+      if (!(coins >= 2 && coins === Math.round(coins))) return show(out, [problem('The pool\'s coins must be a whole number from 2, such as 1,000.')]);
+      if (!(cash > 0) || !placesOk(cashIn.value, 2)) return show(out, [problem('The pool\'s pounds must be above 0 and no more than 100,000,000, with at most two decimal places, such as 3,000,000.')]);
+      if (!(buy >= 1 && buy === Math.round(buy))) return show(out, [problem('The coins you buy must be a whole number from 1, such as 10.')]);
+      if (!(ahead >= 0 && ahead === Math.round(ahead)) || 2 * (ahead + buy) > coins) return show(out, [problem('The coins bought just before must be a whole number from 0, and with yours no more than half the pool\'s coins (' + grouped(Math.floor(coins / 2)) + ' here).')]);
+      if (!(limit > 0) || !placesOk(limitIn.value, 2)) return show(out, [problem('The price limit must be a percentage above 0 and no more than 50, with at most two decimal places, such as 1.')]);
+      if (!(start > 0) || !placesOk(startIn.value, 2)) return show(out, [problem('The opening fall must be a percentage above 0 and no more than 50, with at most two decimal places, such as 2.')]);
+      if (!(impact > 0) || !placesOk(impactIn.value, 2)) return show(out, [problem('The extra fall per £1m must be a percentage above 0 and no more than 10, with at most two decimal places, such as 0.1.')]);
+      var bands = [];
+      for (var k = 0; k < bandIns.length; k++) {
+        var at = number(bandIns[k][0].value, 100), size = number(bandIns[k][1].value, 1e6);
+        if (!(at > 0) || !placesOk(bandIns[k][0].value, 2)) return show(out, [problem('Band ' + (k + 1) + '\'s fall must be a percentage above 0 and no more than 100, with at most two decimal places, such as 4.')]);
+        if (!(size >= 0) || !placesOk(bandIns[k][1].value, 2)) return show(out, [problem('Band ' + (k + 1) + ' must sell £m from 0, with at most two decimal places, such as 30.')]);
+        if (size > 0) bands.push({ at: at / 100, size: size, atText: typed(at), sizeText: typed(size) });
+      }
+      // Part one: the swap.
+      var x = coins, dx = buy, left = x - dx, kk = x * cash, pay = K.poolBuyCost(x, cash, dx), after = cash + pay, avg = pay / dx;
+      var dp = placesHolding(2, [{ calc: function (sh) { return sh(after) - cash; }, is: pay }, { calc: function (sh) { return sh(pay) / dx; }, is: avg }, { calc: function (sh) { return kk / left; }, is: after }]);
+      var KK = fixed(kk, placesOf(String(cashIn.value).replace(/,/g, '')) ? 2 : 0);
+      var lines = [
+        'Coins × pounds: ' + grouped(x) + ' × ' + money(cash),
+        '= ' + KK,
+        'Pounds after: ' + KK + ' ÷ ' + grouped(left),
+        '= ' + money(after, dp),
+        'You pay: ' + money(after, dp) + ' − ' + money(cash),
+        '= ' + money(pay, dp),
+        'Average: ' + money(pay, dp) + ' ÷ ' + grouped(dx) + ' = ' + money(avg, dp),
+        'Above the pool price: ' + grouped(dx) + ' ÷ ' + grouped(left) + ' = ' + pct(dx / left)
+      ];
+      var text1;
+      if (ahead > 0) {
+        var a = K.aheadCost(x, cash, ahead, dx), l2 = x - ahead, l3 = x - ahead - dx, prodA = x * left, den = l2 * l3, gap = prodA - den;
+        var dq = inputPlaces(dp, dp, [{ calc: function (sh) { return sh(pay) * prodA / den; }, is: a.after }, { calc: function (sh) { return sh(pay) * gap / den; }, is: a.extra }]);
+        lines.push('Coins before × after, alone:', '  ' + grouped(x) + ' × ' + grouped(left) + ' = ' + grouped(prodA),
+          'With theirs first:', '  ' + grouped(l2) + ' × ' + grouped(l3) + ' = ' + grouped(den),
+          'You pay with theirs first:', '  ' + money(pay, dq) + ' × ' + grouped(prodA) + ' ÷ ' + grouped(den), '= ' + money(a.after, dp),
+          'Extra: ' + money(pay, dq) + ' × ' + grouped(gap) + ' ÷ ' + grouped(den), '= ' + money(a.extra, dp),
+          'As a share: ' + grouped(gap) + ' ÷ ' + grouped(den) + ' = ' + pct(a.share));
+        var fails = a.share > limit / 100;
+        text1 = 'Alone, the ' + grouped(dx) + ' coins cost ' + money(pay, dp) + ', ' + pct(dx / left) + ' above the pool\'s price. With ' + grouped(ahead) + ' bought just before, they would cost ' + money(a.after, dp) + ', ' + money(a.extra, dp) + ' (' + pct(a.share) + ') more' + (fails ? ': more than your ' + typed(limit) + '% limit, so the swap fails and only the network fee is paid.' : ': within your ' + typed(limit) + '% limit, so the swap fills at the higher price.');
+      } else {
+        text1 = 'Alone, the ' + grouped(dx) + ' coins cost ' + money(pay, dp) + ', ' + pct(dx / left) + ' above the pool\'s price. No trade is placed ahead.';
+      }
+      var cap = pay * limit / 100, dc = inputPlaces(dp, dp, [{ calc: function (sh) { return sh(pay) * limit / 100; }, is: cap }]);
+      lines.push('Most a ' + typed(limit) + '% limit lets a trade ahead add:', '  ' + money(pay, dc) + ' × ' + typed(limit) + '% = ' + money(cap, dp));
+      // Part two: the cascade, round by round.
+      var c = K.cascade(start / 100, impact / 100, bands), S = typed(start), I = typed(impact);
+      function fallText(total) { var places = Math.min(6, placesOf(S) > placesOf(I) + placesOf(String(total)) ? placesOf(S) : placesOf(I) + placesOf(String(total))); return N.decimals(start + impact * total, Math.max(1, places)) + '%'; }
+      var used = [], text2;
+      if (!c.rounds.length) {
+        lines.push('No band reached: the fall stays ' + S + '%');
+        text2 = 'In the model, the opening fall of ' + S + '% reaches no band, so nothing is sold by force and the fall stays ' + S + '%.';
+      } else {
+        c.rounds.forEach(function (r, i) {
+          var total = Math.round(r.total * 100) / 100;
+          lines.push('Round ' + (i + 1) + ': ' + S + '% + ' + I + '% × ' + typed(total), '= ' + fallText(total));
+        });
+        bands.forEach(function (b) { if (b.at > c.fall + 1e-12) used.push(b.atText + '%'); });
+        if (used.length) lines.push('Not reached: bands at ' + used.join(', '));
+        var soldText = typed(Math.round(c.sold * 100) / 100);
+        text2 = 'In the model, the opening fall of ' + S + '% sets off ' + c.rounds.length + (c.rounds.length === 1 ? ' round' : ' rounds') + ' of forced selling, £' + soldText + 'm in all, and ends at ' + fallText(Math.round(c.sold * 100) / 100) + (used.length ? ', short of the band' + (used.length > 1 ? 's' : '') + ' at ' + used.join(', ') + '.' : ', with every band liquidated.');
+      }
+      show(out, [mathsBox(lines), plain(text1 + ' ' + text2)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Crypto Module 8: portfolio spread and correlation -------------------------------------
+  function cryptoMixTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Spreads are standard deviations of return over the same period, and correlations are taken to stay the same; both are suppositions, and figures measured over one period need not hold in the next. This calculator takes correlations from 0 to 1. Part two is many coins in equal shares, each with the same spread and every pair with the same correlation.'));
+    var wIn = field(form, 'Share in the first (%)', '50');
+    var s1In = field(form, 'First spread (%)', '70');
+    var s2In = field(form, 'Second spread (%)', '90');
+    var rIn = field(form, 'Correlation (0 to 1)', '0.8');
+    var nIn = field(form, 'Many coins: how many', '30');
+    var snIn = field(form, 'Many coins: each one\'s spread (%)', '80');
+    var rnIn = field(form, 'Many coins: correlation (0 to 1)', '0.8');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var wp = number(wIn.value, 100), s1p = number(s1In.value, 1000), s2p = number(s2In.value, 1000), rho = number(rIn.value, 1), n = number(nIn.value, 100000), snp = number(snIn.value, 1000), rn = number(rnIn.value, 1);
+      if (!(wp >= 0) || !placesOk(wIn.value, 2)) return show(out, [problem('The share in the first must be a percentage from 0 to 100, with at most two decimal places, such as 50.')]);
+      if (!(s1p > 0) || !placesOk(s1In.value, 2) || !(s2p > 0) || !placesOk(s2In.value, 2)) return show(out, [problem('Each spread must be a percentage above 0 and no more than 1,000, with at most two decimal places, such as 70.')]);
+      if (!(rho >= 0) || !placesOk(rIn.value, 2)) return show(out, [problem('The correlation must be from 0 to 1, with at most two decimal places, such as 0.8.')]);
+      if (!(n >= 2 && n === Math.round(n))) return show(out, [problem('The number of coins must be a whole number from 2 to 100,000, such as 30.')]);
+      if (!(snp > 0) || !placesOk(snIn.value, 2)) return show(out, [problem('The spread of each coin must be a percentage above 0 and no more than 1,000, with at most two decimal places, such as 80.')]);
+      if (!(rn >= 0) || !placesOk(rnIn.value, 2)) return show(out, [problem('The correlation must be from 0 to 1, with at most two decimal places, such as 0.8.')]);
+      var w = wp / 100, wb = Math.round((1 - w) * 10000) / 10000, s1 = s1p / 100, s2 = s2p / 100;
+      var a2 = w * w * s1 * s1, b2 = wb * wb * s2 * s2, ab = 2 * w * wb * rho * s1 * s2, v = a2 + b2 + ab, sd = K.twoSd(w, s1, s2, rho), avg = w * s1 + wb * s2;
+      var dp = N.placesForSums([{ of: [a2, b2, ab], op: '+', is: v }], 4);
+      var W = typed4(w), WB = typed4(wb), S1 = typed4(s1), S2 = typed4(s2), R = typed4(rho);
+      var lines = [
+        'First: ' + W + ' × ' + W + ' × ' + S1 + ' × ' + S1 + ' = ' + N.decimals(a2, dp),
+        'Second: ' + WB + ' × ' + WB + ' × ' + S2 + ' × ' + S2 + ' = ' + N.decimals(b2, dp),
+        'Together: 2 × ' + W + ' × ' + WB + ' × ' + R + ' × ' + S1 + ' × ' + S2 + ' = ' + N.decimals(ab, dp),
+        'Variance: ' + N.decimals(a2, dp) + ' + ' + N.decimals(b2, dp) + ' + ' + N.decimals(ab, dp) + ' = ' + N.decimals(v, dp),
+        'Spread: square root of ' + N.decimals(v, dp),
+        '= ' + pct(sd),
+        'Average of the two spreads: ' + pct(avg)
+      ];
+      var sn = snp / 100, inside = rn + (1 - rn) / n, sdN = K.equalSd(sn, rn, n), floorN = K.equalSd(sn, rn, Infinity), eff = K.effectiveBets(n, rn);
+      var RN = typed4(rn);
+      lines.push('Many coins, inside: ' + RN + ' + (1 − ' + RN + ') ÷ ' + grouped(n), '= ' + N.decimals(inside, 6),
+        'Spread: ' + typed(snp) + '% × square root of ' + N.decimals(inside, 6), '= ' + pct(sdN),
+        'The least, for any number:', '  ' + typed(snp) + '% × square root of ' + RN, '= ' + pct(floorN),
+        'Effective bets:', '  ' + grouped(n) + ' ÷ (1 + ' + grouped(n - 1) + ' × ' + RN + ')', '= ' + fixed(eff, 2));
+      var text = 'With ' + typed(wp) + '% in the first, the pair swings ' + pct(sd) + ', against an average of the two spreads of ' + pct(avg) + '. ' + grouped(n) + ' coins each swinging ' + typed(snp) + '%, every pair correlated ' + RN + ', swing ' + pct(sdN) + ' together, never less than ' + pct(floorN) + ' however many, and are worth ' + fixed(eff, 2) + ' unrelated coins.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+  // A typed decimal as it stands (at most four places), without trailing zeros.
+  function typed4(x) { return String(Math.round(x * 10000) / 10000); }
+
+  // --- Crypto Module 9: APR, APY, token yield and compounding ---------------------------------
+  function apyCalcTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Part one: an APR and how many times a year it is paid and reinvested. Part two: a yield paid in a token, and the fall in the token\'s price over the year (0 for none). Part three: a deposit, a yearly rate and a fixed cost for each compounding, paid separately; it tries every number of compoundings from 1 to 365 a year. Rates are taken to stay the same all year.'));
+    var aprIn = field(form, 'APR (%)', '100');
+    var nIn = field(form, 'Payments a year', '12');
+    var yIn = field(form, 'Yield paid in tokens (%)', '80');
+    var fIn = field(form, 'Fall in the token\'s price (%)', '70');
+    var dIn = field(form, 'Deposit (£)', '10,000');
+    var rIn = field(form, 'Yearly rate (%)', '10');
+    var cIn = field(form, 'Cost of each compounding (£)', '5');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var aprP = number(aprIn.value, 1000), n = number(nIn.value, 365), yP = number(yIn.value, 100000), fP = number(fIn.value, 100), dep = number(dIn.value, 1e9), rP = number(rIn.value, 1000), cost = number(cIn.value, 1e6);
+      if (!(aprP > 0) || !placesOk(aprIn.value, 2)) return show(out, [problem('The APR must be a percentage above 0 and no more than 1,000, with at most two decimal places, such as 100.')]);
+      if (!(n >= 1 && n === Math.round(n))) return show(out, [problem('The payments a year must be a whole number from 1 to 365, such as 12.')]);
+      if (!(yP >= 0) || !placesOk(yIn.value, 2)) return show(out, [problem('The yield in tokens must be a percentage from 0, with at most two decimal places, such as 80.')]);
+      if (!(fP >= 0 && fP < 100) || !placesOk(fIn.value, 2)) return show(out, [problem('The fall in price must be a percentage from 0 and below 100, with at most two decimal places, such as 70.')]);
+      if (!(dep > 0) || !placesOk(dIn.value, 2)) return show(out, [problem('The deposit must be pounds above 0, with at most two decimal places, such as 10,000.')]);
+      if (!(rP > 0) || !placesOk(rIn.value, 2)) return show(out, [problem('The yearly rate must be a percentage above 0 and no more than 1,000, with at most two decimal places, such as 10.')]);
+      if (!(cost >= 0) || !placesOk(cIn.value, 2)) return show(out, [problem('The cost of each compounding must be pounds from 0, with at most two decimal places, such as 5.')]);
+      var apr = aprP / 100, A = typed(aprP), m = 1 + apr / n, g = Math.pow(m, n), y = K.apy(apr, n);
+      var lines = [
+        'Each payment: 1 + ' + A + '% ÷ ' + grouped(n) + ' = ' + N.decimals(m, 6),
+        'A year: ' + N.decimals(m, 6) + ' to the power ' + grouped(n),
+        '= ' + N.decimals(g, 4),
+        'APY: ' + N.decimals(g, 4) + ' − 1 = ' + pct(y),
+        'Limit, however often: e to the power ' + A + '%, less 1',
+        '= ' + pct(K.apyLimit(apr))
+      ];
+      var yy = yP / 100, ff = fP / 100, end = (1 + yy) * (1 - ff), ret = K.tokenReturn(yy, -ff), bef = K.breakEvenFall(yy), Y = typed(yP), F = typed(fP);
+      lines.push('Per £1 in pounds:', '  (1 + ' + Y + '%) × (1 − ' + F + '%) = ' + N.decimals(end, 4),
+        ret < 0 ? 'Loss: 1 − ' + N.decimals(end, 4) + ' = ' + pct(-ret) : 'Gain: ' + N.decimals(end, 4) + ' − 1 = ' + pct(ret),
+        'Fall that wipes out the yield:', '  1 − 1 ÷ (1 + ' + Y + '%) = ' + pct(bef));
+      var rate = rP / 100, R = typed(rP), best = K.bestCompounding(dep, rate, cost, 365);
+      function compound(k) {
+        var mk = 1 + rate / k, gk = Math.pow(mk, k), gain = dep * (gk - 1 - rate), costs = k * cost, net = gain - costs;
+        var gp = placesOf(N.shownSoThat(gk, 6, function (sh) { return N.decimals(dep * (sh - 1 - rate), 2) === N.decimals(gain, 2); }));
+        var G = N.decimals(gk, gp), dpk = N.placesForSums([{ of: [gain, costs], op: '-', is: net }, { of: [costs, gain], op: '-', is: -net }], 2);
+        var out = ['Compounding ' + grouped(k) + (k === 1 ? ' time' : ' times') + ' a year:',
+          '  1 + ' + R + '% ÷ ' + grouped(k) + ' = ' + N.decimals(mk, 6),
+          '  ' + N.decimals(mk, 6) + ' to the power ' + grouped(k),
+          '= ' + G,
+          'Gain over simple interest:', '  ' + money(dep) + ' × (' + G + ' − 1 − ' + R + '%)', '= ' + money(gain, dpk),
+          'Costs: ' + grouped(k) + ' × ' + money(cost) + ' = ' + money(costs)];
+        out.push(net >= 0 ? 'After costs: ' + money(gain, dpk) + ' − ' + money(costs) + ' = ' + money(net, dpk) : 'Behind: ' + money(costs) + ' − ' + money(gain, dpk) + ' = ' + money(-net, dpk));
+        return { lines: out, net: net, dpk: dpk };
+      }
+      var cb = compound(best.n);
+      lines = lines.concat(cb.lines);
+      var cd = best.n === 365 ? null : compound(365);
+      if (cd) lines = lines.concat(cd.lines);
+      var text = A + '% APR paid ' + grouped(n) + (n === 1 ? ' time' : ' times') + ' a year and reinvested is ' + pct(y) + ' APY. A ' + Y + '% yield in a token that falls ' + F + '% ' + (ret < 0 ? 'loses ' + pct(-ret) : 'gains ' + pct(ret)) + ' in pounds; any fall beyond ' + pct(bef) + ' wipes the yield out. On ' + money(dep) + ' at ' + R + '% with ' + money(cost) + ' a compounding, the most after costs comes from compounding ' + grouped(best.n) + (best.n === 1 ? ' time' : ' times') + ' a year: ' + (cb.net >= 0 ? money(cb.net, cb.dpk) + ' over simple interest' : money(-cb.net, cb.dpk) + ' behind simple interest, the least behind') + '.' + (cd ? ' Daily, it is ' + (cd.net >= 0 ? money(cd.net, cd.dpk) + ' ahead.' : money(-cd.net, cd.dpk) + ' behind.') : '');
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Crypto Module 10: value at risk, fat tails and the Kelly fraction ----------------------
+  function fatTailTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'One day\'s return is modelled with no drift and the daily spread you type, first on a normal curve and then as Student\'s t with 3 degrees of freedom scaled to the same spread, a fat-tailed model. Both are models, not the market. Part two is the Kelly fraction for an average yearly return (a supposition: no one knows it), a safe rate and a yearly spread, in a model with no jumps.'));
+    var sIn = field(form, 'Daily spread (%)', '3.5');
+    var pIn = field(form, 'Holding (£)', '100,000');
+    var fIn = field(form, 'A fall in a day of (%)', '15');
+    var muIn = field(form, 'Average yearly return (%)', '50');
+    var rIn = field(form, 'Safe rate (%)', '5');
+    var vIn = field(form, 'Yearly spread (%)', '70');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var sP = number(sIn.value, 50), pos = number(pIn.value, 1e12), fP = number(fIn.value, 100), muP = number(muIn.value, 1000), rP = number(rIn.value, 100), vP = number(vIn.value, 1000);
+      if (!(sP > 0) || !placesOk(sIn.value, 2)) return show(out, [problem('The daily spread must be a percentage above 0 and no more than 50, with at most two decimal places, such as 3.5.')]);
+      if (!(pos > 0) || !placesOk(pIn.value, 2)) return show(out, [problem('The holding must be pounds above 0, with at most two decimal places, such as 100,000.')]);
+      if (!(fP > 0) || !placesOk(fIn.value, 2)) return show(out, [problem('The fall must be a percentage above 0 and no more than 100, with at most two decimal places, such as 15.')]);
+      if (!(muP >= 0) || !placesOk(muIn.value, 2) || !(rP >= 0) || !placesOk(rIn.value, 2)) return show(out, [problem('The average return and the safe rate must be percentages from 0, with at most two decimal places, such as 50 and 5.')]);
+      if (!(vP > 0) || !placesOk(vIn.value, 2)) return show(out, [problem('The yearly spread must be a percentage above 0 and no more than 1,000, with at most two decimal places, such as 70.')]);
+      var sd = sP / 100, S = typed(sP), P = money(pos);
+      var z95 = K.normQuantile(0.95), v95 = K.varNormal(sd, 0.95), e95 = K.esNormal(sd, 0.95);
+      var zp = placesOf(N.shownSoThat(z95, 4, function (z) { return N.decimals(z * sP, 2) === N.decimals(v95 * 100, 2) && N.decimals(pos * z * sd, 2) === N.decimals(pos * v95, 2); }));
+      var Z = N.decimals(z95, zp), h = K.normPdf(z95);
+      var hp = placesOf(N.shownSoThat(h, 6, function (x) { return N.decimals(sP * x / 5 * 100, 2) === N.decimals(e95 * 100, 2); }));
+      var H = N.decimals(h, hp);
+      var q99 = K.t3Quantile(0.99), scale = sd / Math.sqrt(3), t99 = K.varT3(sd, 0.99);
+      var qp = placesOf(N.shownSoThat(q99, 4, function (q) { return N.decimals(q * Number(N.decimals(scale, 6)) * 100, 2) === N.decimals(t99 * 100, 2); }));
+      var scp = placesOf(N.shownSoThat(scale, 6, function (sc) { return N.decimals(Number(N.decimals(q99, qp)) * sc * 100, 2) === N.decimals(t99 * 100, 2); }));
+      var Q = N.decimals(q99, qp), SC = N.decimals(scale, scp);
+      var z99 = K.normQuantile(0.99), v99 = K.varNormal(sd, 0.99);
+      var z99p = placesOf(N.shownSoThat(z99, 4, function (z) { return N.decimals(z * sP, 2) === N.decimals(v99 * 100, 2); }));
+      var lines = [
+        'Normal VaR, 1 day in 20:', '  ' + Z + ' × ' + S + '% = ' + pct(v95),
+        'In pounds: ' + P + ' × ' + Z + ' × ' + S + '%', '= ' + money(pos * v95),
+        'Curve height at ' + Z + ': ' + H,
+        'Shortfall: ' + S + '% × ' + H + ' ÷ 5%', '= ' + pct(e95),
+        'Normal VaR, 1 day in 100:', '  ' + N.decimals(z99, z99p) + ' × ' + S + '% = ' + pct(v99),
+        'Fat-tailed scale: ' + S + '% ÷ square root of 3', '= ' + SC,
+        'Fat-tailed VaR, 1 day in 100:', '  ' + Q + ' × ' + SC + ' = ' + pct(t99),
+        'Worst 1% of days, on average:',
+        '  normal ' + pct(K.esNormal(sd, 0.99)) + ', fat-tailed ' + pct(K.esT3(sd, 0.99)),
+        '1 day in 1,000: normal ' + pct(K.varNormal(sd, 0.999)) + ', fat-tailed ' + pct(K.varT3(sd, 0.999))
+      ];
+      var fall = fP / 100, perN = 365 * K.fallNormal(sd, fall), perT = 365 * K.fallT3(sd, fall);
+      function perYear(x) { return x >= 0.01 ? fixed(x, 2) : x >= 0.0001 ? N.decimals(x, 4) : 'less than 0.0001'; }
+      lines.push('Falls of ' + typed(fP) + '% or more, days a year:', '  normal ' + perYear(perN) + ', fat-tailed ' + perYear(perT));
+      var mu = muP / 100, r = rP / 100, vol = vP / 100, kf = K.kellyFraction(mu, r, vol), V = typed4(vol);
+      var text = 'On a normal curve with a ' + S + '% daily spread, the loss on ' + P + ' is more than ' + money(pos * v95) + ' one day in twenty, and averages ' + pct(e95) + ' on those days. The fat-tailed model with the same spread puts the one-day-in-a-hundred loss at ' + pct(t99) + ' against ' + pct(v99) + '. A fall of ' + typed(fP) + '% or more comes ' + perYear(perN) + ' days a year on the normal curve and ' + perYear(perT) + ' in the fat-tailed model. ';
+      if (mu > r) {
+        var g = K.growthRate(kf, mu, r, vol), gh = K.growthRate(kf / 2, mu, r, vol);
+        lines.push('Kelly: (' + typed(muP) + '% − ' + typed(rP) + '%) ÷ (' + V + ' × ' + V + ')', '= ' + fixed(kf * 100, 1) + '%', 'Growth at Kelly: ' + pct(g) + ' a year', 'At half Kelly: ' + pct(gh) + ' a year');
+        text += 'With an average return of ' + typed(muP) + '% (a guess) the Kelly fraction is ' + fixed(kf * 100, 1) + '% of capital, growing at ' + pct(g) + ' a year in the model; half of it grows at ' + pct(gh) + '.';
+      } else {
+        text += 'With an average return no higher than the safe rate, the Kelly fraction is ' + (kf < 0 ? 'below nothing: the model says hold none.' : 'nothing.');
+      }
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
   T.register('chaincost', chainCostTool);
   T.register('cryptovol', cryptoVolTool);
   T.register('liqprice', liqPriceTool);
   T.register('poolloss', poolLossTool);
   T.register('fundcost', fundCostTool);
   T.register('tokensupply', tokenSupplyTool);
+  T.register('forcedsell', forcedSellTool);
+  T.register('cryptomix', cryptoMixTool);
+  T.register('apycalc', apyCalcTool);
+  T.register('fattail', fatTailTool);
 })();

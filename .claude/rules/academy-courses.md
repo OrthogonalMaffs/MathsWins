@@ -5,7 +5,7 @@ Which courses exist, their module counts, tiers, prices and accent colours: PROJ
 ## Files
 - One page per course at `academy/<slug>/index.html`. The slug is the one in `pricing.js`; `test-access-ladder.mjs` fails if the folders and `pricing.js` disagree.
 - A module that has been rewritten to the lesson standard has its own page, `academy/<slug>/module-<N>/index.html`, built from a content file (`lesson-standard.md`). Its content is not in the course page.
-- Most courses keep the rest of their module content inside the page. Crypto Trading Maths loads each module from a file in `academy/crypto-trading/modules/` (`<script src="modules/...">`). The `modules/` folders under Options and Sports Betting are not loaded by their pages, which carry their content inline; check before relying on them.
+- Courses not yet fully rewritten keep the rest of their module content inside the page. The `modules/` folders under Options and Sports Betting are not loaded by their pages, which carry their content inline; check before relying on them.
 
 ## What every course page must have
 `test-access-ladder.mjs` checks each of these on the real pages.

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correlation: Crypto Trading Maths Module 8 | MathsWins</title>
+<meta name="description" content="The spread of a portfolio of coins, why correlation limits what holding several does, the effective number of bets, and what rebalancing does.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/crypto-trading/module-8/">
+<meta property="og:title" content="Correlation: Crypto Trading Maths Module 8">
+<meta property="og:description" content="The spread of a portfolio of coins, why correlation limits what holding several does, the effective number of bets, and what rebalancing does.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/crypto-trading/module-8/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Correlation","description":"The spread of a portfolio of coins, why correlation limits what holding several does, the effective number of bets, and what rebalancing does.","url":"https://mathswins.co.uk/academy/crypto-trading/module-8/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Crypto Trading Maths","url":"https://mathswins.co.uk/academy/crypto-trading/","offers":{"@type":"Offer","price":"9.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/crypto-trading/08.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="crypto-trading" data-module="8">
+
+<div class="kicker"><a href="/academy/crypto-trading/">Crypto Trading Maths</a> · Module 8</div>
+<h1>Correlation</h1>
+<p class="sub">How much holding two or more coins together spreads the swings, why coins that move together spread them little, what the most it can do is, and what rebalancing does on a path that turns and on one that doesn't.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Suppose a coin swings by 70% a year (one standard deviation, Module 2) and another by 90%, with a correlation of 0.80 between them. Half in each: how much does the pair swing?</p>
+<p>And 30 coins, each swinging 80%, every pair correlated 0.80: how many independent coins are they worth?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Holding several coins spreads the swings only as far as they move separately: when they move together, many coins swing almost as much as one, and rebalancing between them helps on a path that turns and costs on one that runs.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Two assets</div>
+<div><b>2</b>Many coins</div>
+<div><b>3</b>Rebalancing</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the spread of a two-asset portfolio from the spreads and the correlation.</li>
+<li>Work out the spread of many equally correlated coins, and the least it can come to.</li>
+<li>Work out the effective number of independent bets.</li>
+<li>Work out what rebalancing does on a path that turns and on one that runs.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Crypto Trading Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="crypto-trading.basic"></span></div><div class="range"><span data-tier-range="crypto-trading.basic"></span></div><a class="buy" href="https://buy.stripe.com/fZu28kgHHaFV5sLdDbcwg0E" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="crypto-trading.advanced"></span></div><div class="range"><span data-tier-range="crypto-trading.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228kdvvaFVg7pbv3cwg0G" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="crypto-trading.master"></span></div><div class="range"><span data-tier-range="crypto-trading.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQ5kwcrrcO38EXdDbcwg0F" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/crypto-trading/">See everything in Crypto Trading Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Holding many coins looks like spreading the risk. The arithmetic of correlation shows how much it really does, before a fall that takes them all together.</div>
+
+<h2><span class="num">1</span>Two assets</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Correlation</dfn>: a number from −1 to 1 saying how far two returns move together: 1, always in step; 0, unrelated in a straight line; −1, always opposite. <dfn>Spread</dfn> of a portfolio: the standard deviation of its return, as in Module 2.</p></div>
+<p>For weights w and 1 − w, spreads s₁ and s₂ and correlation ρ, the portfolio's variance (its spread squared) is w² s₁² + (1 − w)² s₂² + 2 w (1 − w) ρ s₁ s₂. Suppose half in each, spreads of 70% and 90%, and a correlation of 0.80; every figure here is a supposition, and a correlation measured over one period need not hold in the next.</p>
+<div class="box example"><span class="tag">Worked example: two coins</span>
+<div class="mb">First: 0.50 × 0.50 × 0.70 × 0.70
+= 0.122500
+Second: 0.50 × 0.50 × 0.90 × 0.90
+= 0.202500
+Together: 2 × 0.50 × 0.50 × 0.80
+  × 0.70 × 0.90 = 0.252000
+Variance:
+  0.122500 + 0.202500 + 0.252000
+= 0.577000
+Spread: square root of 0.577000
+= <span class="hl">75.96%</span></div>
+<p class="pln">Half in each swings 75.96%, against an average of the two spreads of 80%: at a correlation of 0.80, holding both takes little off.</p></div>
+<div class="box example"><span class="tag">Worked example: a coin and a share index</span>
+<div class="mb">First: 0.122500
+Second: 0.50 × 0.50 × 0.16 × 0.16
+= 0.006400
+Together: 2 × 0.50 × 0.50 × 0.40
+  × 0.70 × 0.16 = 0.022400
+Variance:
+  0.122500 + 0.006400 + 0.022400
+= 0.151300
+Spread: square root of 0.151300
+= <span class="hl">38.90%</span></div>
+<p class="pln">Suppose instead the other half is in a share index swinging 16%, correlated 0.40 with the coin: the pair swings 38.90%, against an average of 43%.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Each one's share squared, then the cross term with the correlation. The lower the correlation, the smaller the cross term."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Variance = w² s₁² + (1 − w)² s₂² + 2 w (1 − w) ρ s₁ s₂.</li>
+<li>The higher the correlation, the less holding two takes off.</li></ol></div>
+
+<h2><span class="num">2</span>Many coins</h2>
+<p>With n coins in equal shares, each with spread s and every pair correlated ρ, the spread is s × the square root of (ρ + (1 − ρ) ÷ n). As n grows, (1 − ρ) ÷ n shrinks, but ρ stays: however many coins, the spread never goes below s × the square root of ρ.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Effective number of bets</dfn>: how many unrelated coins, each with the same spread, would swing as little as the portfolio does: n ÷ (1 + (n − 1) ρ).</p></div>
+<div class="box example"><span class="tag">Worked example: 30 coins at 0.80</span>
+<div class="mb">Inside: 0.80 + (1 − 0.80) ÷ 30
+= 0.806667
+Spread: 80% × square root of 0.806667
+= 71.85%
+The least, for any number:
+  80% × square root of 0.80
+= 71.55%
+Effective bets:
+  30 ÷ (1 + 29 × 0.80)
+= <span class="hl">1.24</span></div>
+<p class="pln">Thirty coins swinging 80% each, correlated 0.80, swing 71.85% together, and no number of such coins gets below 71.55%. They are worth 1.24 unrelated coins.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Do 30 different coins spread the risk 30 ways?</p>
+<details><summary>Show the answer</summary>
+<p><strong>Not if they move together.</strong> At a correlation of 0.80 they are worth 1.24 unrelated coins, and their spread, 71.85%, is close to one coin's 80%.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Spread of n equal coins = s × √(ρ + (1 − ρ) ÷ n), never below s × √ρ.</li>
+<li>Effective bets = n ÷ (1 + (n − 1) ρ).</li></ol></div>
+
+<h2><span class="num">3</span>Rebalancing</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Rebalancing</dfn>: trading back to fixed shares after prices move, for example half in a coin and half in a stablecoin that stays at £1.</p></div>
+<p>Suppose £10,000, half in a coin and half in a stablecoin. The coin rises 30%, then either falls 30% or rises 30% again. One portfolio is held as bought; the other is put back to half and half after the first move.</p>
+<div class="box example"><span class="tag">Worked example: up, then down</span>
+<div class="mb">Coin after the rise:
+  £5,000.00 × (1 + 30%) = £6,500.00
+Total: £6,500.00 + £5,000.00
+= £11,500.00
+Rebalanced, each half:
+  £11,500.00 × 50% = £5,750.00
+Held, after the fall:
+  £6,500.00 × (1 − 30%) + £5,000.00
+= £9,550.00
+Rebalanced, after the fall:
+  £11,500.00 × (1 − 50% × 30%)
+= <span class="hl">£9,775.00</span></div>
+<p class="pln">After a rise and a fall, the rebalanced portfolio has £9,775.00 and the held one £9,550.00: rebalancing sold some of the coin before it fell, and is £225.00 ahead.</p></div>
+<div class="box example"><span class="tag">Worked example: up, then up</span>
+<div class="mb">Held, after the second rise:
+  £6,500.00 × (1 + 30%) + £5,000.00
+= £13,450.00
+Rebalanced:
+  £11,500.00 × (1 + 50% × 30%)
+= <span class="hl">£13,225.00</span></div>
+<p class="pln">When the coin keeps rising, the rebalanced portfolio has £13,225.00 and the held one £13,450.00: rebalancing sold the coin before it rose again, and is £225.00 behind.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Then does rebalancing buy low and sell high?</p>
+<p>It sells what has risen and buys what has fallen. That gains when prices turn back, as in the first path, and loses when they keep going, as in the second. Which path comes is not known in advance, so it is not a gain that can be counted on.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Rebalancing gains on a path that turns, and loses on one that runs.</li>
+<li>It keeps the shares fixed; it doesn't forecast.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Two coins at 0.80: 75.96%
+30 coins at 0.80: 1.24 bets</div>
+<p class="pln">Half in each of the two coins swings 75.96%, little less than their average of 80%. The 30 coins, correlated 0.80, are worth 1.24 unrelated coins.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> Half in the coin and half in the share index: what is the spread?</p>
+<p><strong>Q2.</strong> What is the least that any number of coins swinging 80%, every pair correlated 0.80, can swing together?</p>
+<p><strong>Q3.</strong> After a rise of 30% and another of 30%, is the rebalanced portfolio ahead or behind the held one?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 38.90%.</strong> Variance 0.122500 + 0.006400 + 0.022400 = 0.151300; its square root is 38.90%.<br>
+<em>Think: "Lower correlation, smaller cross term."</em></p>
+<p><strong>Q2. 71.55%.</strong> 80% × the square root of 0.80 = 71.55%.<br>
+<em>Think: "The correlation part never shrinks."</em></p>
+<p><strong>Q3. Behind, by £225.00.</strong> Held: £13,450.00; rebalanced: £13,225.00.<br>
+<em>Think: "It sold the coin that kept rising."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> averaging the spreads to get the portfolio's. <span class="right">Right:</span> use the formula: 75.96% here, not 80%.</li>
+<li><span class="wrong">Wrong:</span> counting coins as independent bets. <span class="right">Right:</span> 30 at 0.80 are worth 1.24.</li>
+<li><span class="wrong">Wrong:</span> thinking enough coins remove the swings. <span class="right">Right:</span> the spread never goes below 71.55% here.</li>
+<li><span class="wrong">Wrong:</span> thinking rebalancing always wins. <span class="right">Right:</span> it lost £225.00 on the path that kept rising.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Variance = w²s₁² + (1 − w)²s₂²
+  + 2w(1 − w)ρs₁s₂
+n equal coins:
+  s × √(ρ + (1 − ρ) ÷ n)
+The least: s × √ρ
+Effective bets:
+  n ÷ (1 + (n − 1)ρ)</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Correlation decides how much holding several helps.</li>
+<li>Rebalancing pays on turns and costs on runs.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="dec6" data-answer="0.577">
+<p class="pq-q"><strong>1.</strong> What is the variance of half in each of the two coins?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.577000</strong></p>
+<p>0.122500 + 0.202500 + 0.252000 = 0.577000.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.7596051605933177">
+<p class="pq-q"><strong>2.</strong> What is the spread of half in each of the two coins?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>75.96%</strong></p>
+<p>The square root of 0.577000 is 75.96%.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec2" data-answer="1.2396694214876032">
+<p class="pq-q"><strong>3.</strong> How many unrelated coins are 30 coins correlated 0.80 worth?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>1.24</strong></p>
+<p>30 ÷ (1 + 29 × 0.80) = 1.24.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="9775">
+<p class="pq-q"><strong>4.</strong> After a rise of 30% then a fall of 30%, what does the rebalanced portfolio hold?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£9,775.00</strong></p>
+<p>£11,500.00 × (1 − 50% × 30%) = £9,775.00: half falls 30%, half stays.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;less than the average of the two&quot;,&quot;the average of the two&quot;,&quot;more than the average of the two&quot;]" data-answer="the average of the two">
+<p class="pq-q"><strong>5.</strong> Two coins correlated 1, half in each, with spreads 70% and 90%. The pair swings:</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>the average of the two</strong></p>
+<p>With correlation 1 the cross term makes the variance a perfect square: the spread is w s₁ + (1 − w) s₂, 80% here.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;always ends ahead of holding&quot;,&quot;ends ahead when prices turn back and behind when they keep going&quot;,&quot;always ends behind holding&quot;]" data-answer="ends ahead when prices turn back and behind when they keep going">
+<p class="pq-q"><strong>6.</strong> Rebalancing between a coin and a stablecoin:</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>ends ahead when prices turn back and behind when they keep going</strong></p>
+<p>Up then down: £9,775.00 against £9,550.00. Up then up: £13,225.00 against £13,450.00.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="cryptomix">
+<h2>Tool: Portfolio spread calculator</h2>
+<p>Type two spreads, a correlation and the share in the first; then a number of coins with one spread and one correlation. It works out the spreads, the least they can come to and the effective number of bets.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 9 turns to yield: APR and APY, yield paid in a falling token, and compounding against a fixed cost.</p>
+</div>
+</main>
+<!-- gen:crypto-notice -->
+<aside class="mw-notice" role="note"><strong>Cryptoassets are not regulated in the UK. Capital at risk.</strong></aside>
+<!-- /gen:crypto-notice -->
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/crypto-engine.js"></script>
+<script src="/assets/crypto-tools.js"></script>
+</body>
+</html>
