@@ -15,7 +15,8 @@
  * (Roulette Module 3), streak (Roulette Module 4), session (Roulette Module 5),
  * dice, passline, oddsbet, crapsbet, crapshour (Craps Modules 1–5),
  * coup, shoe, commission, scorecard (Baccarat Modules 1–4),
- * slotcost, paytable, nearmiss (Slots Modules 1–3).
+ * slotcost, paytable, nearmiss, volatility, feature, jackpot, slotsession
+ * (Slots Modules 1–7).
  */
 (function () {
   'use strict';
@@ -624,6 +625,162 @@
     run();
   }
 
+  // Shared by the Slots tools: the example reels, and a game's edge as a fraction
+  // of the 32,768 outcomes (what it keeps of every 32,768 staked).
+  var SLOT_COUNTS = C.stripCounts(C.EXAMPLE_STRIP);
+  function slotGameChoices() { return Object.keys(C.SLOT_GAMES).map(function (g) { return [g, C.SLOT_GAMES[g].name]; }); }
+  function keptOf(pays) { var t = C.payTable(SLOT_COUNTS, pays), back = Math.round(t.rtp * t.outcomes); return { kept: t.outcomes - back, outcomes: t.outcomes, table: t }; }
+  function slotStake(text) {
+    var stake = pounds(text, 100000);
+    if (!(stake > 0)) return { error: 'The stake must be an amount of pounds above 0, with at most two decimal places, such as 1.' };
+    if (stake > C.GB_MOST_STAKE) return { error: 'Online slots in Great Britain allow at most £' + C.GB_MOST_STAKE + ' a spin (£' + C.GB_MOST_STAKE_UNDER_25 + ' for 18 to 24-year-olds). Type a stake of £' + C.GB_MOST_STAKE + ' or less.' };
+    return { stake: stake };
+  }
+  function wholeSpins(text) { var n = number(text, C.MOST_SLOT_SPINS); return n >= 1 && n === Math.round(n) ? n : NaN; }
+
+  // --- Slots Module 4: two games, same RTP, different spread -------------------------------
+  function volatilityTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Two games on the course\'s example reels, with the same return to player. Type a stake, the spins and the money brought. For each game it works out exactly the average cost, how far a session\'s result usually spreads, the chance of finishing ahead, and the chance the money lasts all the spins (a spin needs a stake left to play it).'));
+    var stakeIn = field(form, 'Stake each spin (£)', '1');
+    var spinsIn = field(form, 'Spins', '200');
+    var bankIn = field(form, 'Money brought (£)', '50');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var st = slotStake(stakeIn.value); if (st.error) return show(out, [problem(st.error)]);
+      var stake = st.stake, spins = wholeSpins(spinsIn.value), bank = pounds(bankIn.value, 1000000);
+      if (!(spins >= 1)) return show(out, [problem('The spins must be a whole number from 1 to ' + grouped(C.MOST_SLOT_SPINS) + ', such as 200.')]);
+      var units = bank / stake;
+      if (!(bank > 0) || Math.abs(units - Math.round(units)) > 1e-9 || Math.round(units) > C.MOST_SLOT_BANKROLL) return show(out, [problem('The money brought must be a whole number of stakes, from one stake to ' + grouped(C.MOST_SLOT_BANKROLL) + ' stakes, such as 50 at £1 a spin.')]);
+      units = Math.round(units);
+      var staked = stake * spins, lines = ['Staked: ' + money(stake) + ' × ' + grouped(spins) + ' = ' + money(staked)], parts = [];
+      Object.keys(C.SLOT_GAMES).forEach(function (g) {
+        var k = keptOf(C.SLOT_GAMES[g].pays), d = C.returnDistribution(SLOT_COUNTS, C.SLOT_GAMES[g].pays);
+        var s = C.slotSession(d, spins), last = C.slotOutlast(d, units, spins), name = g === 'steady' ? 'Steady' : 'Swingy';
+        lines.push(name + ', average cost:');
+        lines.push('  ' + money(staked) + ' × ' + grouped(k.kept) + ' ÷ ' + grouped(k.outcomes) + ' = ' + money(staked * k.kept / k.outcomes));
+        lines.push(name + ', hit rate: ' + fixed(k.table.hit * 100, 2) + '%');
+        lines.push(name + ', spread: ' + money(stake * s.sd));
+        lines.push(name + ', ends ahead: ' + fixed(s.ahead * 100, 2) + '%');
+        lines.push(name + ', ' + money(bank) + ' lasts: ' + fixed(last * 100, 2) + '%');
+        parts.push([name.toLowerCase(), s, last]);
+      });
+      var text = 'Both games cost ' + money(staked * keptOf(C.EXAMPLE_PAYS).kept / 32768) + ' on average over ' + grouped(spins) + (spins === 1 ? ' spin' : ' spins') + ': the same return to player means the same average. What differs is the spread. The steady game ends ahead ' + fixed(parts[0][1].ahead * 100, 1) + '% of the time and the money lasts ' + fixed(parts[0][2] * 100, 1) + '% of the time; the swingy game ends ahead ' + fixed(parts[1][1].ahead * 100, 1) + '% of the time and the money lasts ' + fixed(parts[1][2] * 100, 1) + '% of the time.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Slots Module 5: a free-spins feature ---------------------------------------------------
+  function featureTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'The course\'s example game, with one line changed: instead of its cash prize it awards free spins, played on the full pay table (free spins don\'t win more free spins). Choose the line and type the free spins. It works out what the free spins are worth, how often the feature comes, and the game\'s return to player with it.'));
+    var lineIn = select(form, 'Line that triggers the feature', C.PAY_LINES.map(function (l) { return [l.id, l.name + ' (cash prize ' + C.EXAMPLE_PAYS[l.id] + ')']; }), 'bell');
+    var spinsIn = field(form, 'Free spins awarded', '10');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var n = number(spinsIn.value, 1000);
+      if (!(n >= 1 && n === Math.round(n))) return show(out, [problem('The free spins must be a whole number from 1 to 1,000, such as 10.')]);
+      var f = C.freeSpinsGame(SLOT_COUNTS, C.EXAMPLE_PAYS, lineIn.value, n), t = C.payTable(SLOT_COUNTS, C.EXAMPLE_PAYS);
+      var O = t.outcomes, back = Math.round(t.rtp * O), w = f.trigger.ways, pay = f.trigger.returns, cashBack = back - w * pay;
+      var cashPct = cashBack / O * 100, featPct = w * n * back / O / O * 100, totalPct = cashPct + featPct;
+      var dp = N.placesForSums([{ of: [cashPct, featPct], op: '+', is: totalPct }], 2);
+      var lines = [
+        'Free spins worth: ' + n + ' × ' + grouped(back) + ' ÷ ' + grouped(O) + ' = ' + fixed(f.value, 2) + ' stakes',
+        'Feature chance: ' + grouped(w) + ' ÷ ' + grouped(O) + ' = ' + fixed(f.trigger.chance * 100, 3) + '%',
+        'Spins between features: ' + grouped(O) + ' ÷ ' + grouped(w) + ' = ' + fixed(f.between, 1),
+        'Cash returned: ' + grouped(back) + ' − ' + grouped(w) + ' × ' + grouped(pay) + ' = ' + grouped(cashBack),
+        'Cash RTP: ' + grouped(cashBack) + ' ÷ ' + grouped(O) + ' = ' + fixed(cashPct, dp) + '%',
+        'Feature RTP:',
+        '  ' + grouped(w) + ' × ' + n + ' × ' + grouped(back) + ' ÷ ' + grouped(O) + ' ÷ ' + grouped(O) + ' = ' + fixed(featPct, dp) + '%',
+        'Total RTP: ' + fixed(cashPct, dp) + '% + ' + fixed(featPct, dp) + '% = ' + fixed(totalPct, dp) + '%',
+        'Before, with the cash prize: ' + grouped(back) + ' ÷ ' + grouped(O) + ' = ' + fixed(t.rtp * 100, 2) + '%',
+        'Free spins to match the cash prize:',
+        '  ' + grouped(pay) + ' × ' + grouped(O) + ' ÷ ' + grouped(back) + ' = ' + fixed(pay * O / back, 1)
+      ];
+      var text = 'Each free spin is worth what a paid spin returns on average, ' + fixed(t.rtp * 100, 2) + '% of a stake, so ' + n + ' free spins are worth ' + fixed(f.value, 2) + ' stakes. The feature comes once in ' + fixed(f.between, 1) + ' spins on average, and adds ' + fixed(featPct, dp) + ' points to the return to player: part of the same ' + fixed(totalPct, dp) + '%, paid for by the spins in between. ' + (f.value < pay ? 'Here the free spins are worth less than the ' + pay + ' stakes of cash they replace.' : f.value > pay ? 'Here the free spins are worth more than the ' + pay + ' stakes of cash they replace.' : '');
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Slots Module 6: a progressive jackpot --------------------------------------------------
+  function jackpotTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'The course\'s example game, with three sevens paying a jackpot pot instead of their fixed prize. Type the pot, in stakes (a pot of £2,000 at £1 a spin is 2,000 stakes), and a number of spins. It works out the return to player at that pot, the pot at which the game would give back all it takes, and the chance of hitting the jackpot at least once.'));
+    var potIn = field(form, 'Pot (stakes)', '1,000');
+    var spinsIn = field(form, 'Spins', '10,000');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var pot = number(potIn.value, 100000000), spins = number(spinsIn.value, 10000000);
+      if (!(pot >= 0 && pot === Math.round(pot))) return show(out, [problem('The pot must be a whole number of stakes from 0 to 100,000,000, such as 1,000.')]);
+      if (!(spins >= 1 && spins === Math.round(spins))) return show(out, [problem('The spins must be a whole number from 1 to 10,000,000, such as 10,000.')]);
+      var pr = C.progressive(SLOT_COUNTS, C.EXAMPLE_PAYS, pot, spins), t = C.payTable(SLOT_COUNTS, C.EXAMPLE_PAYS), O = t.outcomes;
+      var back = Math.round(t.rtp * O), seven = C.EXAMPLE_PAYS.seven, base = back - seven, withPot = base + pot;
+      var lines = [
+        'Returned without sevens: ' + grouped(back) + ' − ' + grouped(seven) + ' = ' + grouped(base),
+        'RTP without the jackpot: ' + grouped(base) + ' ÷ ' + grouped(O) + ' = ' + fixed(pr.base * 100, 2) + '%',
+        'With the pot: ' + grouped(base) + ' + ' + grouped(pot) + ' = ' + grouped(withPot),
+        'RTP at this pot: ' + grouped(withPot) + ' ÷ ' + grouped(O) + ' = ' + fixed(pr.rtp * 100, 2) + '%',
+        'Break-even pot: ' + grouped(O) + ' − ' + grouped(base) + ' = ' + grouped(O - base) + ' stakes',
+        'Chance of a jackpot each spin: 1 in ' + grouped(O),
+        'At least one in ' + grouped(spins) + ' spins: ' + fixed(pr.atLeastOnce * 100, 2) + '%'
+      ];
+      var text = 'Without the jackpot the game returns ' + fixed(pr.base * 100, 2) + '%. A pot of ' + grouped(pot) + ' stakes adds its share for the one outcome in ' + grouped(O) + ' that wins it, making ' + fixed(pr.rtp * 100, 2) + '%. Only above ' + grouped(O - base) + ' stakes would the game return more than it takes, and that return is reached only by the player who hits it: over ' + grouped(spins) + ' spins, ' + fixed(pr.atLeastOnce * 100, 2) + '% of players do.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Slots Module 7: a session ------------------------------------------------------------------
+  function slotSessionTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Choose a game on the course\'s example reels and type a stake and the spins. It works out exactly what the session costs on average, how far results spread, and the chances of finishing ahead, level or behind, then plays one session at random so you can see one result among them.'));
+    var gameIn = select(form, 'Game', slotGameChoices(), 'steady');
+    var stakeIn = field(form, 'Stake each spin (£)', '1');
+    var spinsIn = field(form, 'Spins', '100');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var st = slotStake(stakeIn.value); if (st.error) return show(out, [problem(st.error)]);
+      var stake = st.stake, spins = wholeSpins(spinsIn.value);
+      if (!(spins >= 1)) return show(out, [problem('The spins must be a whole number from 1 to ' + grouped(C.MOST_SLOT_SPINS) + ', such as 100.')]);
+      var pays = C.SLOT_GAMES[gameIn.value].pays, k = keptOf(pays), d = C.returnDistribution(SLOT_COUNTS, pays), s = C.slotSession(d, spins), staked = stake * spins;
+      var lines = [
+        'Staked: ' + money(stake) + ' × ' + grouped(spins) + ' = ' + money(staked),
+        'Average cost:',
+        '  ' + money(staked) + ' × ' + grouped(k.kept) + ' ÷ ' + grouped(k.outcomes) + ' = ' + money(staked * k.kept / k.outcomes),
+        'Spread (one standard deviation): ' + money(stake * s.sd),
+        'Ends ahead: ' + fixed(s.ahead * 100, 2) + '%',
+        'Ends level: ' + fixed(s.level * 100, 2) + '%',
+        'Ends behind: ' + fixed(s.behind * 100, 2) + '%'
+      ];
+      var stakeBack = k.table.lines.filter(function (l) { return l.returns === 1; }).reduce(function (a, l) { return a + l.ways; }, 0);
+      if (stakeBack) lines.push('Spins returning just the stake: ' + grouped(spins) + ' × ' + grouped(stakeBack) + ' ÷ ' + grouped(k.outcomes) + ' = ' + fixed(spins * stakeBack / k.outcomes, 1));
+      var back = 0;
+      for (var i = 0; i < spins; i++) { var u = Math.random(), acc = 0, r = d[d.length - 1].r; for (var j = 0; j < d.length; j++) { acc += d[j].p; if (u < acc) { r = d[j].r; break; } } back += r; }
+      var result = stake * (back - spins);
+      var text = grouped(spins) + (spins === 1 ? ' spin' : ' spins') + ' at ' + money(stake) + ' cost ' + money(staked * k.kept / k.outcomes) + ' on average, but results spread about ' + money(stake * s.sd) + ' either way, so ' + fixed(s.ahead * 100, 1) + '% of sessions end ahead. One session played at random just now ended ' + (result > 0 ? money(result) + ' ahead' : result < 0 ? money(-result) + ' behind' : 'level') + '. Press Work it out again for another: each lands somewhere in that spread.' + (stakeBack ? ' A spin that returns just the stake is no win: it leaves the money where it was.' : '');
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
   T.register('wheel', wheelTool);
   T.register('martingale', martingaleTool);
   T.register('systems', systemsTool);
@@ -641,4 +798,8 @@
   T.register('slotcost', slotCostTool);
   T.register('paytable', payTableTool);
   T.register('nearmiss', nearMissTool);
+  T.register('volatility', volatilityTool);
+  T.register('feature', featureTool);
+  T.register('jackpot', jackpotTool);
+  T.register('slotsession', slotSessionTool);
 })();

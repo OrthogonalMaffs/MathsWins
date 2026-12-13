@@ -192,6 +192,31 @@ if (TOOLS.indexOf('nearmiss') !== -1) {
   [['0', '32'], ['1.5', '32'], ['2', '5'], ['1', '2'], ['21', '200'], ['1', '201']].forEach(function (v) { runs++; if (!use('nearmiss', v, []).error) failures.push('nearmiss ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
 }
 
+if (TOOLS.indexOf('volatility') !== -1) {
+  [['1', '200', '50'], ['0.5', '100', '25'], ['5', '1', '5'], ['2', '2000', '200'], ['0.1', '500', '10'], ['1', '1000', '2000'], ['3', '37', '9']].forEach(function (v) { record('volatility', v, [], use('volatility', v, []), true); });
+  var vt = use('volatility', ['1', '200', '50'], []);
+  has(vt, 'Staked: £1.00 × 200 = £200.00'); has(vt, '£200.00 × 1,363 ÷ 32,768 = £8.32'); has(vt, 'Steady, hit rate: 52.78%'); has(vt, 'Swingy, hit rate: 12.73%');
+  [['5.01', '10', '50'], ['1', '0', '50'], ['1', '2001', '50'], ['1', '10', '0'], ['2', '10', '5'], ['1', '10', '2001']].forEach(function (v) { runs++; if (!use('volatility', v, []).error) failures.push('volatility ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('feature') !== -1) {
+  C.PAY_LINES.forEach(function (l) { [1, 3, 10, 26, 100, 1000].forEach(function (n) { record('feature', [String(n)], [l.id], use('feature', [String(n)], [l.id]), true); }); });
+  var ft = use('feature', ['10'], ['bell']);
+  has(ft, 'Free spins worth: 10 × 31,405 ÷ 32,768 = 9.58 stakes'); has(ft, 'Spins between features: 32,768 ÷ 125 = 262.1'); has(ft, 'Cash RTP: 28,280 ÷ 32,768 = 86.30%'); has(ft, 'Total RTP: 86.30% + 3.66% = 89.96%'); has(ft, '25 × 32,768 ÷ 31,405 = 26.1');
+  [['0'], ['1.5'], ['1001']].forEach(function (v) { runs++; if (!use('feature', v, ['bell']).error) failures.push('feature ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('jackpot') !== -1) {
+  [['0', '1'], ['1,000', '10,000'], ['2,363', '1'], ['5,000', '32,768'], ['100,000,000', '10,000,000'], ['12', '77']].forEach(function (v) { record('jackpot', v, [], use('jackpot', v, []), true); });
+  var jt = use('jackpot', ['1,000', '10,000'], []);
+  has(jt, 'RTP without the jackpot: 30,405 ÷ 32,768 = 92.79%'); has(jt, 'Break-even pot: 32,768 − 30,405 = 2,363 stakes'); has(jt, 'At least one in 10,000 spins: 26.30%'); has(jt, 'RTP at this pot: 31,405 ÷ 32,768 = 95.84%');
+  [['-1', '10'], ['1.5', '10'], ['1000', '0'], ['1000', '10000001']].forEach(function (v) { runs++; if (!use('jackpot', v, []).error) failures.push('jackpot ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+if (TOOLS.indexOf('slotsession') !== -1) {
+  ['steady', 'swingy'].forEach(function (g) { [['1', '100'], ['0.01', '1'], ['5', '2000'], ['2.5', '333'], ['0.2', '7']].forEach(function (v) { record('slotsession', v, [g], use('slotsession', v, [g]), true); }); });
+  var stt = use('slotsession', ['1', '100'], ['steady']);
+  has(stt, '£100.00 × 1,363 ÷ 32,768 = £4.16'); has(stt, 'Ends ahead: 23.40%'); has(stt, 'Spins returning just the stake: 100 × 13,125 ÷ 32,768 = 40.1');
+  [['5.01', '10'], ['0', '10'], ['1', '0'], ['1', '2001'], ['1', '10.5']].forEach(function (v) { runs++; if (!use('slotsession', v, ['steady']).error) failures.push('slotsession ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
+}
+
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-casino-tools.js'); });
 
 if (failures.length) {

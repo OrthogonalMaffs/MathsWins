@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bonus features: Slots Maths Module 5 | MathsWins</title>
+<meta name="description" content="What a slot's free spins are worth, why they are paid for out of the same return to player, and the maths of buying a bonus or gambling a win.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/slots/module-5/">
+<meta property="og:title" content="Bonus features: Slots Maths Module 5">
+<meta property="og:description" content="What a slot's free spins are worth, why they are paid for out of the same return to player, and the maths of buying a bonus or gambling a win.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/slots/module-5/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Bonus features","description":"What a slot's free spins are worth, why they are paid for out of the same return to player, and the maths of buying a bonus or gambling a win.","url":"https://mathswins.co.uk/academy/slots/module-5/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Slots Maths","url":"https://mathswins.co.uk/academy/slots/","offers":{"@type":"Offer","price":"1.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/slots/05.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="slots" data-module="5">
+
+<div class="kicker"><a href="/academy/slots/">Slots Maths</a> · Module 5</div>
+<h1>Bonus features</h1>
+<p class="sub">What free spins are worth, where their value comes from in a game's return to player, and the sums behind buying a feature or gambling a win.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>On the course's example game, three bells pay 25 times the stake. Suppose the game is changed so that three bells award 10 free spins instead.</p>
+<p>What are the free spins worth? What is the game's return to player now? How many free spins would match the cash prize?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A free spin is worth what a paid spin returns on average, and a feature's value is part of the game's return to player, paid for by the spins in between.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>What free spins are worth</div>
+<div><b>2</b>Where the value comes from</div>
+<div><b>3</b>Buying a feature, and gambling a win</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out what a number of free spins is worth, in stakes.</li>
+<li>Split a game's return to player into cash lines and a feature.</li>
+<li>Work out how often a feature comes, on average.</li>
+<li>Explain why buying a feature or gambling a win can't beat the game.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Slots Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="full"><div class="name">Full course</div><div class="price"><span data-price="slots.full"></span></div><div class="range">Every module</div><a class="buy" href="https://buy.stripe.com/8x29AM633aFVaN5cz7cwg0t" target="_blank" rel="noopener">Get the full course</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/slots/">See everything in Slots Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Features are the most advertised part of a slot. Working out their value shows that nothing in them is extra: it is the same return to player, delivered in a different way.</div>
+
+<h2><span class="num">1</span>What free spins are worth</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Feature</dfn>: a part of a game that a line sets off instead of, or as well as, a cash prize. <dfn>Free spins</dfn>: spins played at the stake that set them off, without paying for them.</p></div>
+<p>A free spin is played on the same reels and pay table as a paid one, so it returns what a paid spin returns on average. In this module free spins can't win more free spins, and in a free spin three bells pay their cash prize of 25.</p>
+<div class="box example"><span class="tag">Worked example: ten free spins</span>
+<div class="mb">One free spin:
+  31,405 ÷ 32,768 of a stake
+Ten: 10 × 31,405 ÷ 32,768
+= <span class="hl">9.58</span> stakes
+Feature chance: 125 ÷ 32,768 = 0.38%
+Spins between features:
+  32,768 ÷ 125 = 262.1</div>
+<p class="pln">10 free spins are worth 9.58 stakes on average, less than the 25 stakes of cash they replace. The feature comes on 0.38% of spins: once in 262.1 spins on average.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A free spin is worth the return to player of one paid spin.</li>
+<li>Free spins value = free spins × RTP, in stakes.</li></ol></div>
+
+<h2><span class="num">2</span>Where the value comes from</h2>
+<p>Take away the bells' cash prize, and add back what the feature returns, counting over every 32,768 outcomes as in Module 2:</p>
+<div class="box example"><span class="tag">Worked example: the new return to player</span>
+<div class="mb">Bells' cash: 125 × 25 = 3,125
+Cash lines: 31,405 − 3,125 = 28,280
+Cash RTP: 28,280 ÷ 32,768 = 86.30%
+Feature returns:
+  125 × 10 × 31,405 ÷ 32,768
+= 1198.01
+Feature RTP: 1198.01 ÷ 32,768 = 3.66%
+All: 28,280 + 1198.01 = 29478.01
+RTP: 29478.01 ÷ 32,768 = <span class="hl">89.96%</span></div>
+<p class="pln">With the feature the game returns 89.96%, down from 95.84%: 86.30% from cash lines and 3.66% from free spins. The feature is 4.1% of what the game gives back.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Free spins are worth spins times the return. The feature's share is how often it comes times that. Add it to what the cash lines return."</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Free spins cost nothing. So doesn't the feature add value on top of the game's return to player?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: it is inside the return to player.</strong> The feature returns 3.66% of everything staked; the 89.96% figure already counts it. The spins in between pay for it: they return only 86.30%.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>RTP = cash lines + the feature's share.</li>
+<li>The feature is paid for by the spins between features.</li></ol></div>
+
+<h2><span class="num">3</span>Buying a feature, and gambling a win</h2>
+<p>Some games outside Great Britain let a player pay to start a feature at once. Its price is set above what the feature returns on average, as with every stake. In January 2020 the Gambling Commission told the operators it found offering these "feature buy-ins" to remove them, under its technical standards 3A and 14A (rules shown before play; products must not encourage players to raise their stake or chase losses). They are not offered on GB online slots.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Gamble feature</dfn>: an option, after a win, to risk the win on a guess, such as the colour of a card, to double it or lose it.</p></div>
+<div class="box example"><span class="tag">Worked example: gambling a £2 win</span>
+<div class="mb">A fair guess: 50% × 2 × £2
+= £2.00 on average
+Suppose 45%:
+  45% × 2 × £2 = £1.80
+Lost on average:
+  £2 − £1.80 = <span class="hl">£0.20</span></div>
+<p class="pln">At an even chance, gambling a £2 win keeps its average at £2.00 and only widens the spread. At any lower chance it costs: at 45%, £0.20 of the £2 on average. The game's rules give the chance.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A bought feature is priced like any stake: above its average return.</li>
+<li>Gambling a win never raises its average; below an even chance it lowers it.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Ten free spins: 9.58 stakes
+RTP: 29478.01 ÷ 32,768 = 89.96%
+To match the cash prize:
+  25 × 32,768 ÷ 31,405 = 26.1</div>
+<p class="pln">The 10 free spins are worth 9.58 stakes, so swapping them for the 25-stake prize lowers the return to player to 89.96%. It would take 26.1 free spins to match the cash.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What are 10 free spins worth on the example game?</p>
+<p><strong>Q2.</strong> How often does the feature come, on average?</p>
+<p><strong>Q3.</strong> A player gambles a £2 win at an even chance. What is it worth on average?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 9.58 stakes.</strong> 10 × 31,405 ÷ 32,768 = 9.58.<br>
+<em>Think: "Ten spins at ninety-six per cent."</em></p>
+<p><strong>Q2. Once in 262.1 spins.</strong> 32,768 ÷ 125 = 262.1.<br>
+<em>Think: "A hundred and twenty-five ways in thirty-two thousand."</em></p>
+<p><strong>Q3. £2.00.</strong> 50% × 2 × £2 = £2.00: the average doesn't change.<br>
+<em>Think: "Half of four."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> free spins are extra value on top of the return to player. <span class="right">Right:</span> they are part of it: 3.66% of the 89.96% here.</li>
+<li><span class="wrong">Wrong:</span> a free spin is worth a full stake. <span class="right">Right:</span> it is worth the return to player of a stake: 95.84%.</li>
+<li><span class="wrong">Wrong:</span> buying a feature skips the boring spins for free. <span class="right">Right:</span> it is priced above its average return, and isn't offered on GB online slots.</li>
+<li><span class="wrong">Wrong:</span> gambling a win is a way to beat the game. <span class="right">Right:</span> at best it leaves the average unchanged.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Free spins value = spins × RTP
+Feature RTP = chance × value
+RTP = cash lines + feature
+Gamble: average = chance × 2 × win</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A feature is part of the return to player, not extra.</li>
+<li>Value it as spins × RTP, and see what it replaces.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="dec2" data-answer="9.58404541015625">
+<p class="pq-q"><strong>1.</strong> What are 10 free spins worth on the example game, in stakes?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>9.58</strong></p>
+<p>10 × 31,405 ÷ 32,768 = 9.58.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec1" data-answer="262.144">
+<p class="pq-q"><strong>2.</strong> How many spins come between features, on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>262.1</strong></p>
+<p>32,768 ÷ 125 = 262.1.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.863037109375">
+<p class="pq-q"><strong>3.</strong> What does the game return from its cash lines, once the bells award free spins?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>86.30%</strong></p>
+<p>31,405 − 3,125 = 28,280; 28,280 ÷ 32,768 = 86.30%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.8995973411947489">
+<p class="pq-q"><strong>4.</strong> What is its return to player with the feature?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>89.96%</strong></p>
+<p>28,280 + 1198.01 = 29478.01; 29478.01 ÷ 32,768 = 89.96%.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec1" data-answer="26.085018309186434">
+<p class="pq-q"><strong>5.</strong> How many free spins would match the bells' cash prize?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>26.1</strong></p>
+<p>25 × 32,768 ÷ 31,405 = 26.1.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;raises its average&quot;,&quot;leaves its average unchanged&quot;,&quot;lowers its average&quot;]" data-answer="lowers its average">
+<p class="pq-q"><strong>6.</strong> Gambling a win at less than an even chance:</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>lowers its average</strong></p>
+<p>At 45%, a £2 win is worth £1.80 on average.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="feature">
+<h2>Tool: Free spins calculator</h2>
+<p>Choose a line of the example game and the free spins it awards instead of cash. It works out what the free spins are worth, how often the feature comes and the game's return to player with it.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 6 takes the biggest feature of all: a progressive jackpot, and the size of pot at which a game would give back all it takes.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/casino-engine.js"></script>
+<script src="/assets/casino-tools.js"></script>
+</body>
+</html>
