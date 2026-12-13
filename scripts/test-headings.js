@@ -49,7 +49,7 @@ var NAMES = ['Three Card Brag', 'Ltd', 'Scottish', 'PhD', 'Sept', 'Aug', 'Apr', 
   'Countdown Numbers', 'Sudoku Duel', 'Towers of Hanoi', 'Cryptarithmetic Club', 'Memory Matrix', "Don't Press It",
   'RPS vs Machine', 'Hall of Resistance', 'Poker School', 'Blackjack Academy', 'Sports Betting Maths', 'Trading Maths',
   'Options Maths', 'Crypto Trading Maths', 'Lottery Maths', 'Everyday Maths', 'Roulette Reality Check', 'Craps Decoded',
-  'Baccarat Breakdown', 'Plan A', 'Plan B', 'Slots Maths', 'Maths Always Wins', 'MathsWins', 'Academy', 'Alice', 'Bob', 'Google', 'Stripe', 'GamCare'];
+  'Baccarat Breakdown', 'Plan A', 'Plan B', 'Policy Statement', 'Slots Maths', 'Maths Always Wins', 'MathsWins', 'Academy', 'Alice', 'Bob', 'Google', 'Stripe', 'GamCare'];
 
 // Text allowed as it is: { page: { text: reason } }. A text matches if it
 // contains the listed text. Use '*' for every page.
@@ -130,7 +130,8 @@ function problem(t) {
   var words = t.match(/[A-Za-z][A-Za-z'’-]*/g) || [];
   if (words.length < 2 || words.length > 8) return null;
   var s = t;
-  NAMES.forEach(function (n) { s = s.split(n).join(' · '); });
+  // Longest first, so a name inside another ('Trading Maths' in 'Crypto Trading Maths') can't split it.
+  NAMES.slice().sort(function (a, b) { return b.length - a.length; }).forEach(function (n) { s = s.split(n).join(' · '); });
   var re = /[A-Za-z][A-Za-z'’-]*/g, m, first = true, bad = [];
   while ((m = re.exec(s))) {
     var w = m[0];
