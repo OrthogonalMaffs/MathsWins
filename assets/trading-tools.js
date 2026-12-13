@@ -11,7 +11,8 @@
  * learner types is shown with textContent, never as HTML. Nothing is stored or
  * sent.
  *
- * Tools: tradecost (Trading Module 1), rr (Module 2), possize (Module 3).
+ * Tools: tradecost (Trading Module 1), rr (Module 2), possize (Module 3),
+ * tradeedge (Module 4), survivors (Module 5), drawdown (Module 6).
  */
 (function () {
   'use strict';
@@ -156,7 +157,108 @@
     run();
   }
 
+  // --- Trading Module 4: is an edge real? ---------------------------------------------------
+  function edgeTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'A record of trades: the share that win, the average win and loss in pounds, and the cost of each trade. It works out the average result a trade, how far single results spread around it (the standard deviation), how far the average of the record can be out by chance (the standard error), and how many trades it takes for the average to sit two standard errors from nought.'));
+    var winIn = field(form, 'Win rate (%)', '45');
+    var wIn = field(form, 'Average win (£)', '200');
+    var lIn = field(form, 'Average loss (£)', '100');
+    var cIn = field(form, 'Cost a trade (£)', '10');
+    var nIn = field(form, 'Trades in the record', '100');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var w = number(winIn.value, 99), win = number(wIn.value, 1000000), loss = number(lIn.value, 1000000), cost = number(cIn.value, 1000000), n = number(nIn.value, 1000000);
+      if (!(w >= 1 && w === Math.round(w))) return show(out, [problem('The win rate must be a whole percentage from 1 to 99, such as 45.')]);
+      if (!(win > 0) || !placesOk(wIn.value, 2) || !(loss > 0) || !placesOk(lIn.value, 2)) return show(out, [problem('The average win and loss must be pounds above 0, with at most two decimal places, such as 200.')]);
+      if (!(cost >= 0) || !placesOk(cIn.value, 2)) return show(out, [problem('The cost must be pounds from 0, with at most two decimal places, such as 10.')]);
+      if (!(n >= 1 && n === Math.round(n))) return show(out, [problem('The trades must be a whole number from 1 to 1,000,000, such as 100.')]);
+      var e = R.edgeStats(w / 100, win, loss, cost, n, 2);
+      var lines = [
+        'Average a trade:',
+        '  ' + w + '% × ' + money(win) + ' − ' + (100 - w) + '% × ' + money(loss) + ' − ' + money(cost),
+        '= ' + money(e.mean),
+        'Spread of one trade: ' + money(e.sd),
+        'Standard error after ' + grouped(n) + ': ' + money(e.se),
+        'Standard errors from nought: ' + (e.errors < 0 ? '−' : '') + fixed(Math.abs(e.errors), 2),
+        e.mean > 0 ? 'Trades needed for two: ' + grouped(Math.ceil(e.needed - 1e-9)) : 'No edge to find: the average is not above nought'
+      ];
+      var text = 'Each trade makes ' + money(e.mean) + ' on average, but single trades spread about ' + money(e.sd) + ' around that, so the average of ' + grouped(n) + ' trades can be out by about ' + money(e.se) + ' by chance alone. ' + (e.mean > 0 ? 'The record\'s average is ' + fixed(e.errors, 2) + ' standard errors above nought; it takes about ' + grouped(Math.ceil(e.needed - 1e-9)) + ' trades for an edge this size to sit two standard errors clear.' : 'With an average at or below nought, there is no edge for more trades to show.');
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Trading Module 5: survivorship -----------------------------------------------------------
+  function survivorTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Many traders with no edge, each with the same chance of a profitable year, every year independent. Type how many traders, the years and that chance. It works out how many are expected to have a profitable year every year by luck alone, and the chance that at least one does.'));
+    var tIn = field(form, 'Traders', '1,000');
+    var yIn = field(form, 'Years', '5');
+    var pIn = field(form, 'Chance of a profitable year (%)', '50');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var t = number(tIn.value, 100000000), y = number(yIn.value, 50), p = number(pIn.value, 99);
+      if (!(t >= 1 && t === Math.round(t))) return show(out, [problem('The traders must be a whole number from 1 to 100,000,000, such as 1,000.')]);
+      if (!(y >= 1 && y === Math.round(y))) return show(out, [problem('The years must be a whole number from 1 to 50, such as 5.')]);
+      if (!(p >= 1 && p === Math.round(p))) return show(out, [problem('The chance must be a whole percentage from 1 to 99, such as 50.')]);
+      var s = R.survivors(t, y, p / 100);
+      var lines = [
+        'One trader, every year: ' + fixed(s.each * 100, 4) + '%',
+        'Expected: ' + grouped(t) + ' × ' + fixed(s.each * 100, 4) + '% = ' + fixed(s.expected, 1),
+        'At least one: ' + fixed(s.atLeastOne * 100, 2) + '%'
+      ];
+      var text = 'With no edge, each trader has a profitable year every year for ' + y + ' years with a chance of ' + fixed(s.each * 100, 2) + '%, so about ' + fixed(s.expected, 1) + ' of ' + grouped(t) + ' are expected to, by luck alone, and the chance that at least one does is ' + fixed(s.atLeastOne * 100, 2) + '%. Their records are real; they show only that some of many will look skilled.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Trading Module 6: drawdowns ----------------------------------------------------------------
+  function drawdownTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'A trade that wins the reward-to-risk ratio times what it risks with the win rate and loses what it risks otherwise, risking a fixed share of the account each time, with no costs. Type the win rate, the ratio, the share risked, the trades and a fall. It works out exactly the chance the account falls that far below where it started at some point, and the gain needed to get back.'));
+    var winIn = field(form, 'Win rate (%)', '45');
+    var rIn = field(form, 'Reward to risk (to 1)', '1.5');
+    var fIn = field(form, 'Risked a trade (% of the account)', '2');
+    var nIn = field(form, 'Trades', '1,000');
+    var dIn = field(form, 'Fall (%)', '20');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var w = number(winIn.value, 99), r = number(rIn.value, 100), f = number(fIn.value, 99), n = number(nIn.value, R.MOST_TRADES), d = number(dIn.value, 99);
+      if (!(w >= 1 && w === Math.round(w))) return show(out, [problem('The win rate must be a whole percentage from 1 to 99, such as 45.')]);
+      if (!(r > 0) || !placesOk(rIn.value, 2)) return show(out, [problem('The reward to risk must be above 0 and no more than 100, with at most two decimal places, such as 1.5.')]);
+      if (!(f >= 0.1) || !placesOk(fIn.value, 1)) return show(out, [problem('The share risked must be a percentage from 0.1 to 99, with at most one decimal place, such as 2.')]);
+      if (!(n >= 1 && n === Math.round(n))) return show(out, [problem('The trades must be a whole number from 1 to ' + grouped(R.MOST_TRADES) + ', such as 1,000.')]);
+      if (!(d >= 1 && d === Math.round(d))) return show(out, [problem('The fall must be a whole percentage from 1 to 99, such as 20.')]);
+      var fall = R.fallChance(w / 100, r, f / 100, n, 1 - d / 100), gain = R.recoveryGain(d / 100);
+      var lines = [
+        'Expectancy per £1 risked: ' + w + '% × ' + typedNum(r) + ' − ' + (100 - w) + '% = ' + (R.expectancy(w / 100, r) < 0 ? '−' : '') + fixed(Math.abs(R.expectancy(w / 100, r)), exactPlaces(R.expectancy(w / 100, r))),
+        'Falls ' + d + '% at some point in ' + grouped(n) + ' trades: ' + pct(fall),
+        'Gain to get back: 1 ÷ (1 − ' + d + '%) − 1 = ' + pct(gain)
+      ];
+      var text = 'Risking ' + typedPct(f) + ' of the account on each trade, it falls ' + d + '% below where it started at some point in ' + grouped(n) + ' trades ' + pct(fall) + ' of the time, ' + (R.expectancy(w / 100, r) > 0 ? 'even though each trade makes money on average' : 'and each trade loses money on average') + '. A fall of ' + d + '% needs a gain of ' + pct(gain) + ' to get back.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
   T.register('tradecost', tradeCostTool);
   T.register('rr', rrTool);
   T.register('possize', sizingTool);
+  T.register('tradeedge', edgeTool);
+  T.register('survivors', survivorTool);
+  T.register('drawdown', drawdownTool);
 })();

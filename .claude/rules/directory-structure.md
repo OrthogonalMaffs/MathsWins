@@ -143,7 +143,7 @@ assets/
   blackjack-tools.js                # The blackjack lesson tools (bjplay, bjsoft, bjsplit, bjside, bjmyth, bjruin, bjrules, bjcount, bjdrill, bjindex, bjsession), registered with lesson-tools.js
   casino-tools.js                   # The casino lesson tools (wheel, martingale, systems, streak, session, dice, passline, oddsbet, crapsbet, crapshour, coup, shoe, commission, scorecard, slotcost, paytable, nearmiss, volatility, feature, jackpot, slotsession), registered with lesson-tools.js
   trading-engine.js                 # Trading: pips and spreads, leverage and margin under the FCA's retail CFD rules, expectancy and break-even win rates, losing runs, position sizing, the Kelly fraction and growth, the chance of a fall, worked exactly; tested by scripts/test-trading-engine.js
-  trading-tools.js                  # The trading lesson tools (tradecost, rr, possize), registered with lesson-tools.js
+  trading-tools.js                  # The trading lesson tools (tradecost, rr, possize, tradeedge, survivors, drawdown), registered with lesson-tools.js
   poker-tools.js                    # The poker lesson tools (combos, shove, deal, bubble, bluff, sizing, reads, bankroll, swings, tilt, bully), registered with lesson-tools.js
   poker-engine.js                   # Poker hands, ranges, equity, short-stack sums, ICM, deals, all-in pressure, bluffs, bet sizes, reads, bankroll, swings and the hand ranking; tested by scripts/test-poker-engine.js
   cards.css                         # How a playing card looks; the four-colour deck

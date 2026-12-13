@@ -63,6 +63,25 @@ if (TOOLS.indexOf('possize') !== -1) {
   refuses('possize', [['0', '55', '2', '10', '300', '5'], ['10000', '55', '2', '0', '300', '5'], ['10000', '55', '2', '10.25', '300', '5'], ['10000', '55', '2', '10', '1001', '5'], ['10000', '55', '2', '10', '300', '0']]);
 }
 
+if (TOOLS.indexOf('tradeedge') !== -1) {
+  for (var e1 = 0; e1 < 300; e1++) { var ve = [pick(['10', '30', '45', '50', '55', '70']), pick(['50', '100', '200', '333.33']), pick(['50', '100', '150.5']), pick(['0', '1', '10', '2.5']), pick(['1', '20', '100', '1,000'])]; record('tradeedge', ve, use('tradeedge', ve, []), true); }
+  var te = use('tradeedge', ['45', '200', '100', '10', '100'], []);
+  has(te, '45% × £200.00 − 55% × £100.00 − £10.00'); has(te, '= £25.00'); has(te, 'Spread of one trade: £149.25'); has(te, 'Standard error after 100: £14.92'); has(te, 'Trades needed for two: 143');
+  refuses('tradeedge', [['0', '200', '100', '10', '100'], ['45.5', '200', '100', '10', '100'], ['45', '0', '100', '10', '100'], ['45', '200', '100', '-1', '100'], ['45', '200', '100', '10', '0']]);
+}
+if (TOOLS.indexOf('survivors') !== -1) {
+  for (var s1 = 0; s1 < 100; s1++) { var vs = [pick(['1', '50', '1,000', '100,000']), pick(['1', '3', '5', '10', '20']), pick(['10', '45', '50', '60', '99'])]; record('survivors', vs, use('survivors', vs, []), true); }
+  var sv = use('survivors', ['1,000', '5', '50'], []);
+  has(sv, 'Expected: 1,000 × 3.1250% = 31.3'); has(sv, 'At least one: 100.00%');
+  refuses('survivors', [['0', '5', '50'], ['1000', '0', '50'], ['1000', '5', '0'], ['1000', '5', '50.5']]);
+}
+if (TOOLS.indexOf('drawdown') !== -1) {
+  for (var d1 = 0; d1 < 120; d1++) { var vd = [pick(['30', '45', '50', '55']), pick(['1', '1.5', '2', '3']), pick(['0.5', '1', '2', '5']), pick(['10', '100', '500', '1,000']), pick(['5', '10', '20', '30', '50'])]; record('drawdown', vd, use('drawdown', vd, []), true); }
+  var dd = use('drawdown', ['45', '1.5', '2', '1,000', '20'], []);
+  has(dd, 'Expectancy per £1 risked: 45% × 1.5 − 55% = 0.125'); has(dd, 'Falls 20% at some point in 1,000 trades: 18.50%'); has(dd, 'Gain to get back: 1 ÷ (1 − 20%) − 1 = 25.00%');
+  refuses('drawdown', [['45', '1.5', '2', '1001', '20'], ['45', '1.5', '0', '100', '20'], ['45', '1.5', '2', '100', '0'], ['45', '1.5', '2', '100', '20.5']]);
+}
+
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-trading-tools.js'); });
 if (failures.length) {
   console.error('Trading tools: working that does not give the result shown, or valid input refused:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));
