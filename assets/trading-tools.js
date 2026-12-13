@@ -29,7 +29,7 @@
   // The fewest decimal places, from 2 to 4, that show x exactly (the expectancy
   // from a whole win rate and figures typed to two places, so 4 always does).
   function exactPlaces(x) { for (var d = 2; d < 4; d++) if (Math.abs(Number(N.decimals(x, d)) - x) < 1e-9) return d; return 4; }
-  function pct(x, dp) { return fixed(x * 100, dp == null ? 2 : dp) + '%'; }
+  function pct(x, dp) { return N.percent(x, dp == null ? 2 : dp); }
   // A percentage as typed (whole or with up to two places), for working.
   function typedPct(p) { return fixed(p, p === Math.round(p) ? 0 : (Math.round(p * 10) === p * 10 ? 1 : 2)) + '%'; }
   function typedNum(x) { return fixed(x, x === Math.round(x) ? 0 : (Math.round(x * 10) === x * 10 ? 1 : 2)); }
@@ -211,11 +211,11 @@
       if (!(p >= 1 && p === Math.round(p))) return show(out, [problem('The chance must be a whole percentage from 1 to 99, such as 50.')]);
       var s = R.survivors(t, y, p / 100);
       var lines = [
-        'One trader, every year: ' + fixed(s.each * 100, 4) + '%',
+        'One trader, every year: ' + N.percent(s.each, 4),
         'Expected: ' + grouped(t) + ' × ' + fixed(s.each * 100, 4) + '% = ' + fixed(s.expected, 1),
-        'At least one: ' + fixed(s.atLeastOne * 100, 2) + '%'
+        'At least one: ' + N.percent(s.atLeastOne, 2)
       ];
-      var text = 'With no edge, each trader has a profitable year every year for ' + y + ' years with a chance of ' + fixed(s.each * 100, 2) + '%, so about ' + fixed(s.expected, 1) + ' of ' + grouped(t) + ' are expected to, by luck alone, and the chance that at least one does is ' + fixed(s.atLeastOne * 100, 2) + '%. Their records are real; they show only that some of many will look skilled.';
+      var text = 'With no edge, each trader has a profitable year every year for ' + y + ' years with a chance of ' + N.percent(s.each, 2) + ', so about ' + fixed(s.expected, 1) + ' of ' + grouped(t) + ' are expected to, by luck alone, and the chance that at least one does is ' + N.percent(s.atLeastOne, 2) + '. Their records are real; they show only that some of many will look skilled.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });

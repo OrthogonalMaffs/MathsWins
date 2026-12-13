@@ -109,7 +109,7 @@
         'Years: ' + m + ' ÷ 12 = ' + yearsShown,
         'Square root of the years:',
         '  ' + rootShown,
-        'Spread: ' + typed(vol, volIn.value) + '% × ' + rootShown + ' = ' + fixed(spread * 100, 2) + '%',
+        'Spread: ' + typed(vol, volIn.value) + '% × ' + rootShown + ' = ' + N.percent(spread, 2),
         'Distance on the log scale:',
         '  ' + k + ' × ' + typed(vol, volIn.value) + '% × ' + rootShown,
         '= ' + distShown,
@@ -117,9 +117,9 @@
         '= ' + factorShown,
         'High: ' + money(S) + ' × ' + factorShown + ' = ' + money(r.high),
         'Low: ' + money(S) + ' ÷ ' + factorShown + ' = ' + money(r.low),
-        'Share inside: ' + fixed(inside * 100, 2) + '%'
+        'Share inside: ' + N.percent(inside, 2)
       ];
-      var text = 'Over ' + m + (m === 1 ? ' month' : ' months') + ' a volatility of ' + typed(vol, volIn.value) + '% a year spreads the log of the price by ' + fixed(spread * 100, 2) + '%. ' + k + (k === 1 ? ' standard deviation' : ' standard deviations') + ' either side of ' + money(S) + ' run from ' + money(r.low) + ' to ' + money(r.high) + ': the range is lopsided, because rises and falls compound, and on this supposition ' + fixed(inside * 100, 2) + '% of outcomes land inside it. Real share prices have more large moves than a normal curve allows, so the true share outside can be larger.';
+      var text = 'Over ' + m + (m === 1 ? ' month' : ' months') + ' a volatility of ' + typed(vol, volIn.value) + '% a year spreads the log of the price by ' + N.percent(spread, 2) + '. ' + k + (k === 1 ? ' standard deviation' : ' standard deviations') + ' either side of ' + money(S) + ' run from ' + money(r.low) + ' to ' + money(r.high) + ': the range is lopsided, because rises and falls compound, and on this supposition ' + N.percent(inside, 2) + ' of outcomes land inside it. Real share prices have more large moves than a normal curve allows, so the true share outside can be larger.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -312,7 +312,7 @@
       ]);
       var name = type === 'call' ? 'call' : 'put', otherName = type === 'call' ? 'put' : 'call';
       var text = 'With ' + x.m + (x.m === 1 ? ' month' : ' months') + ' to run, a volatility of ' + x.volText + '% and interest of ' + x.rateText + '%, the ' + name + ' with a strike of ' + money(x.K) + ' on a share at ' + money(x.S) + ' is worth ' + money(g.price) +
-        ', and the ' + otherName + ' with the same strike ' + money(other.price) + '. N(d₂), ' + fixed(g.n2 * 100, 2) + '%, is the chance the call ends in the money in the risk-neutral world the price is worked in, not a forecast. The model\'s assumptions (fixed volatility, smooth prices, no costs) never hold exactly.';
+        ', and the ' + otherName + ' with the same strike ' + money(other.price) + '. N(d₂), ' + N.percent(g.n2, 2) + ', is the chance the call ends in the money in the risk-neutral world the price is worked in, not a forecast. The model\'s assumptions (fixed volatility, smooth prices, no costs) never hold exactly.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     typeIn.addEventListener('change', run);
@@ -442,13 +442,6 @@
     }
     return 8;
   }
-  // A percentage to two places that never shows a chance that isn't certain as 0% or 100%.
-  function chanceText(p) {
-    var t = N.decimals(p * 100, 2);
-    if (p > 0 && Number(t) === 0) return 'less than 0.01%';
-    if (p < 1 && Number(t) === 100) return 'more than 99.99%';
-    return fixed(p * 100, 2) + '%';
-  }
 
   // --- Options Module 7: implied volatility ----------------------------------------------------------
   function impliedTool(ui) {
@@ -476,18 +469,18 @@
       var dp = placesForTotal([{ value: st.call, sign: 1 }, { value: st.put, sign: 1 }], st.price);
       var sp = N.shownSoThat(st.price, 2, function (q) { return roundsTo(q / x.S, st.share, 4) && roundsTo(x.K - q, x.K - st.price, 2) && roundsTo(x.K + q, x.K + st.price, 2); });
       var lines = [
-        'Implied volatility: ' + fixed(iv * 100, 2) + '%',
+        'Implied volatility: ' + N.percent(iv, 2),
         'Check: the formula at it gives ' + money(price),
         'Straddle: ' + money(st.call, dp) + ' + ' + money(st.put, dp),
         '= ' + money(st.price),
         'Implied move: £' + fixed(Number(sp), placesOf(sp)) + ' ÷ ' + money(x.S),
-        '= ' + fixed(st.share * 100, 2) + '%',
+        '= ' + N.percent(st.share, 2),
         'Break-evens: ' + money(x.K) + ' − £' + fixed(Number(sp), placesOf(sp)),
         '= ' + money(x.K - st.price),
         '  and ' + money(x.K) + ' + £' + fixed(Number(sp), placesOf(sp)),
         '= ' + money(x.K + st.price)
       ];
-      var text = 'A ' + type + ' at ' + money(price) + ' implies a volatility of ' + fixed(iv * 100, 2) + '% a year. At that volatility the call and put with this strike cost ' + money(st.price) + ' together, ' + fixed(st.share * 100, 2) + '% of the share price: the move either way the price pays for. Implied volatility reads a price; it is not a forecast.';
+      var text = 'A ' + type + ' at ' + money(price) + ' implies a volatility of ' + N.percent(iv, 2) + ' a year. At that volatility the call and put with this strike cost ' + money(st.price) + ' together, ' + N.percent(st.share, 2) + ' of the share price: the move either way the price pays for. Implied volatility reads a price; it is not a forecast.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     typeIn.addEventListener('change', run);
@@ -540,10 +533,10 @@
       lines.push('Most profit: ' + (shape.mostProfit === Infinity ? 'no limit' : money(shape.mostProfit)));
       lines.push('Most loss: ' + (shape.mostLoss === Infinity ? 'no limit' : money(shape.mostLoss)));
       shape.breakEvens.forEach(function (b) { lines.push('Break-even: ' + money(b)); });
-      lines.push('Model chance of a profit: ' + chanceText(chance));
+      lines.push('Model chance of a profit: ' + N.percent(chance, 2));
       var text = 'The ' + STRATEGIES[kind].name.toLowerCase() + (shape.net > 0 ? ' costs ' + money(shape.net) : ' brings in ' + money(-shape.net)) +
         '. It makes at most ' + (shape.mostProfit === Infinity ? 'any amount' : money(shape.mostProfit)) + ' and loses at most ' + (shape.mostLoss === Infinity ? 'any amount' : money(shape.mostLoss)) +
-        ' a share, and makes a profit ' + chanceText(chance) + ' of the time in the model. In that model, its average profit, with premiums grown at interest, is nought: the chance of a profit says nothing about an edge.';
+        ' a share, and makes a profit ' + N.percent(chance, 2) + ' of the time in the model. In that model, its average profit, with premiums grown at interest, is nought: the chance of a profit says nothing about an edge.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     kindIn.addEventListener('change', run);
@@ -577,12 +570,12 @@
         '= ' + fixed(fits, placesOf(fitsS)),
         'Whole contracts: ' + whole,
         'Ten losses: (1 − ' + f + '%) to the power 10',
-        '= ' + fixed(left * 100, 2) + '% left',
+        '= ' + N.percent(left, 2) + ' left',
         'Kelly: ' + p + '% − ' + (100 - p) + '% × ' + money(L) + ' ÷ ' + money(W),
-        '= ' + (Number(N.decimals(k * 100, 2)) < 0 ? '−' : '') + fixed(Math.abs(k) * 100, 2) + '%'
+        '= ' + N.percent(k, 2)
       ];
-      var text = 'With ' + money(budget) + ' at risk, ' + whole + (whole === 1 ? ' contract fits' : ' contracts fit') + ' at a most loss of ' + money(L) + ' each. Ten losses in a row of ' + f + '% of what is left would leave ' + fixed(left * 100, 2) + '% of the account. ' +
-        (k > 0 ? 'At a win chance of ' + p + '%, Kelly would put ' + fixed(k * 100, 2) + '% of the account at risk.' : 'At a win chance of ' + p + '%, the bet loses on average, and Kelly puts nothing at risk.') + ' A two-outcome bet is a simplification: a real position can end anywhere between its limits.';
+      var text = 'With ' + money(budget) + ' at risk, ' + whole + (whole === 1 ? ' contract fits' : ' contracts fit') + ' at a most loss of ' + money(L) + ' each. Ten losses in a row of ' + f + '% of what is left would leave ' + N.percent(left, 2) + ' of the account. ' +
+        (k > 0 ? 'At a win chance of ' + p + '%, Kelly would put ' + N.percent(k, 2) + ' of the account at risk.' : 'At a win chance of ' + p + '%, the bet loses on average, and Kelly puts nothing at risk.') + ' A two-outcome bet is a simplification: a real position can end anywhere between its limits.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -610,7 +603,7 @@
       var lines = [
         'Straddle: ' + money(cv) + ' + ' + money(pv) + ' = ' + money(st),
         'Implied move: ' + money(st) + ' ÷ ' + money(s),
-        '= ' + fixed(st / s * 100, 2) + '%',
+        '= ' + N.percent(st / s, 2),
         'Past moves added: ' + tidy(total, 1) + '%',
         'Past average: ' + tidy(total, 1) + '% ÷ ' + vals.length,
         '= ' + fixed(avg, 2) + '%',
@@ -620,7 +613,7 @@
         '  ' + money(s) + ' − ' + money(st) + ' = ' + money(s - st),
         '  and ' + money(s) + ' + ' + money(st) + ' = ' + money(s + st)
       ];
-      var text = 'The prices pay for a move of ' + fixed(st / s * 100, 2) + '% either way, against an average of ' + fixed(avg, 2) + '% over ' + vals.length + (vals.length === 1 ? ' past move' : ' past moves') + '. The call alone breaks even at ' + money(s + cv) + '; the straddle below ' + money(s - st) + ' or above ' + money(s + st) + '. A short history is a weak guide to the next move.';
+      var text = 'The prices pay for a move of ' + N.percent(st / s, 2) + ' either way, against an average of ' + fixed(avg, 2) + '% over ' + vals.length + (vals.length === 1 ? ' past move' : ' past moves') + '. The call alone breaks even at ' + money(s + cv) + '; the straddle below ' + money(s - st) + ' or above ' + money(s + st) + '. A short history is a weak guide to the next move.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });

@@ -90,7 +90,7 @@
         if (places >= 10 || N.decimals(Math.pow(miss / 100, r) * 100, 1) === N.decimals(none * 100, 1)) break;
         places++;
       }
-      var qShown = fixed(q * 100, places) + '%', missShown = fixed(miss, places) + '%';
+      var qShown = N.percent(q, places), missShown = fixed(miss, places) + '%';
       line.push('Any prize, one round:');
       line.push('  ' + grouped(winning) + ' ÷ ' + grouped(lines) + ' = ' + qShown);
       line.push('Nothing, one round: 100% − ' + qShown + ' = ' + missShown);
@@ -174,10 +174,10 @@
       lines.push('Value: ' + money(perLine, dp) + ' + ' + money(fund, dp) + ' = ' + money(value, dp));
       if (value <= price) lines.push('Loss: ' + money(price, 2) + ' − ' + money(value, dp) + ' = ' + money(price - value, dp));
       else lines.push('Gain: ' + money(value, dp) + ' − ' + money(price, 2) + ' = ' + money(value - price, dp));
-      lines.push('Paid back: ' + money(value, dp) + ' ÷ ' + money(price, 2) + ' = ' + fixed(Number(N.decimals(value, dp)) / price * 100, 1) + '%');
+      lines.push('Paid back: ' + money(value, dp) + ' ÷ ' + money(price, 2) + ' = ' + N.percent(Number(N.decimals(value, dp)) / price, 1));
       var loses = price - value;
       var text = 'A ' + money(price, 2) + ' line is worth about ' + money(value, 2) + ' in the long run: ' + money(perLine, 2) + ' from the fixed prizes and ' + money(fund, 2) + ' from the jackpot fund. ' +
-        (loses > 0 ? 'On average it loses ' + money(loses, 2) + ', ' + fixed(loses / price * 100, 1) + '% of what it costs.' : 'On these figures it is worth at least its price, which no real lottery\'s is.');
+        (loses > 0 ? 'On average it loses ' + money(loses, 2) + ', ' + N.percent(loses / price, 1) + ' of what it costs.' : 'On these figures it is worth at least its price, which no real lottery\'s is.');
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
@@ -213,7 +213,7 @@
         '= ' + fixed(bc.sd, 1),
         'Usual range: average ± 2 spreads,',
         '  counts from ' + from + ' to ' + to,
-        'Outside it, one ball: ' + fixed(out1 * 100, pdp) + '%',
+        'Outside it, one ball: ' + N.percent(out1, pdp),
         'Balls outside, on average:',
         '  ' + n + ' × ' + fixed(out1 * 100, pdp) + '% = ' + fixed(balls, 1)
       ];
@@ -278,7 +278,7 @@
       ];
       var text = 'With a ' + money(J, 0) + ' jackpot, a line is worth about ' + money(draw, 2) + ' in this draw before any sharing; it would take an advertised jackpot of about £' + fixed(be / 1e6, 1) + ' million to reach ' + money(price, 2) + '. ' +
         'If nobody wins the jackpot and Match 3 rolls down to ' + money(R, 2) + ', a line is worth ' + money(roll, 2) + '; the break-even Match 3 prize is ' + money(rbe, 2) + '. ' +
-        'The syndicate has a 1 in ' + oneIn(1 / sy.jackpot) + ' chance of a jackpot in a draw, and each person pays ' + money(sy.cost, 2) + ' for ' + money(sy.value, 2) + ' of long-run value: the same ' + fixed(value / price * 100, 1) + '% back as playing alone.';
+        'The syndicate has a 1 in ' + oneIn(1 / sy.jackpot) + ' chance of a jackpot in a draw, and each person pays ' + money(sy.cost, 2) + ' for ' + money(sy.value, 2) + ' of long-run value: the same ' + N.percent(value / price, 1) + ' back as playing alone.';
       show(out, [mathsBox(box1), mathsBox(box2), mathsBox(box3), plain(text)]);
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
@@ -357,9 +357,9 @@
         'Worth today: each payment divided',
         '  by ' + String(Number((1 + rate / 100).toFixed(4))) + ' for every year it waits',
         '= ' + money(a.presentValue, 0),
-        'Share of headline: ' + fixed(a.presentValue / J * 100, 1) + '%'
+        'Share of headline: ' + N.percent(a.presentValue / J, 1)
       ];
-      var text = 'A ' + money(J, 0) + ' jackpot paid in ' + n + (n === 1 ? ' payment' : ' payments') + (step > 0 ? ', each ' + fixed(step, 2) + '% bigger than the last,' : ' of equal size') + ' starts at ' + money(a.first, 0) + (n > 1 ? ' and ends at ' + money(a.last, 0) : '') + '. Valued at ' + fixed(rate, 2) + '% a year, the payments are worth about ' + money(a.presentValue, 0) + ' today: ' + fixed(a.presentValue / J * 100, 1) + '% of the headline.';
+      var text = 'A ' + money(J, 0) + ' jackpot paid in ' + n + (n === 1 ? ' payment' : ' payments') + (step > 0 ? ', each ' + fixed(step, 2) + '% bigger than the last,' : ' of equal size') + ' starts at ' + money(a.first, 0) + (n > 1 ? ' and ends at ' + money(a.last, 0) : '') + '. Valued at ' + fixed(rate, 2) + '% a year, the payments are worth about ' + money(a.presentValue, 0) + ' today: ' + N.percent(a.presentValue / J, 1) + ' of the headline.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); run(); });

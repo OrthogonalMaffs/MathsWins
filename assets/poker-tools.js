@@ -28,7 +28,7 @@
     amount = parts.amount, ordinal = parts.ordinal, wholePercent = parts.wholePercent,
     signedAmount = parts.signedAmount, withSign = parts.withSign, tidy = parts.tidy, share = parts.share,
     placesOf = parts.placesOf, groupedText = parts.groupedText, signedText = parts.signedText,
-    chance = parts.chance;
+    percent = parts.percent;
 
   // Chips in the step a sum is shown in, with a sign: +221, \u22120.50.
   function chips(n, unit) { var dp = places(unit); return (Number(N.decimals(n, dp)) < 0 ? '\u2212' : '+') + fixed(n, dp); }
@@ -496,13 +496,13 @@
       if (!(w > 0)) return show(out, [mathsBox(first), plain('With a win rate of nought or less there is no edge to protect: whatever the bankroll, a player who keeps playing loses it in the end. Risk of ruin: 100%.')]);
       var risk = P.fallChance(w, s, roll), power = P.fallPower(w, s, roll);
       // The power, with enough decimal places that e to minus the figure shown gives the risk shown.
-      var powerShown = N.shownSoThat(power, 2, function (x) { return chance(Math.exp(-x)) === chance(risk); });
+      var powerShown = N.shownSoThat(power, 2, function (x) { return percent(Math.exp(-x), Math.exp(-x) >= 0.01 ? 1 : 2) === percent(risk, risk >= 0.01 ? 1 : 2); });
       var kelly = P.kellyBankroll(w, s) / per, half = fixed(kelly * 2, 1);
       var kellyShown = N.shownSoThat(kelly, 1, function (x) { return fixed(x * 2, 1) === half; }), kellyText = groupedText(kellyShown), kellyAsShown = Number(kellyShown);
       show(out, [
-        mathsBox(first.concat(['Power:  2 × win rate × bankroll', '  ÷ swing squared = ' + groupedText(powerShown), 'Risk of ruin:  e to the power ' + (Number(powerShown) === 0 ? '' : '−') + groupedText(powerShown), '  = ' + chance(risk)])),
+        mathsBox(first.concat(['Power:  2 × win rate × bankroll', '  ÷ swing squared = ' + groupedText(powerShown), 'Risk of ruin:  e to the power ' + (Number(powerShown) === 0 ? '' : '−') + groupedText(powerShown), '  = ' + percent(risk, risk >= 0.01 ? 1 : 2)])),
         mathsBox(['Kelly bankroll:  swing squared', '  ÷ win rate, in buy-ins = ' + kellyText, 'Half Kelly:  2 × ' + kellyText + ' = ' + half, 'For a 5% risk:  ' + fixed(P.bankrollFor(w, s, 0.05) / per, 1) + ' buy-ins', 'For a 1% risk:  ' + fixed(P.bankrollFor(w, s, 0.01) / per, 1) + ' buy-ins']),
-        plain('With ' + tidy(n, 2) + ' buy-in' + (n === 1 ? '' : 's') + ', the chance of losing the whole bankroll at some point is ' + chance(risk) + '. ' +
+        plain('With ' + tidy(n, 2) + ' buy-in' + (n === 1 ? '' : 's') + ', the chance of losing the whole bankroll at some point is ' + percent(risk, risk >= 0.01 ? 1 : 2) + '. ' +
           (n < kellyAsShown ? 'That is less than the Kelly bankroll of ' + kellyText + ' buy-ins, so this game is too big for the bankroll.' :
             n === kellyAsShown ? 'That is the Kelly bankroll: the least a player who wants the fastest growth should hold, and less than most careful players do.' :
               n < Number(N.decimals(kelly * 2, 1)) ? 'That is between full Kelly (' + kellyText + ' buy-ins) and half Kelly (' + half + ').' :

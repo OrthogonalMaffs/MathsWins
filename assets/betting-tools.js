@@ -41,7 +41,7 @@
       if (p.error) return show(out, [problem(p.error)]);
       if (!(stake > 0)) return show(out, [problem('The stake must be an amount above £0 and no more than £1,000,000, with at most two decimal places, such as 10 or 2.50.')]);
       var lines, text, s = pounds(stake), d = p.decimal;
-      var dec = fixed(d, 2), imp = fixed(B.implied(d) * 100, 1) + '%';
+      var dec = fixed(d, 2), imp = N.percent(B.implied(d), 1);
       var prof = pounds(B.profit(stake, d)), ret = pounds(B.returns(stake, d));
       if (p.kind === 'fractional') {
         var a = String(p.num), b = String(p.den);
@@ -89,7 +89,7 @@
   function shown(p) { return p.kind === 'fractional' ? p.num + '/' + p.den : fixed(p.decimal, 2); }
   // 1 ÷ a price, as working: the decimal price, or b ÷ (a + b) for a fraction.
   function impliedWorking(p) { return p.kind === 'fractional' ? p.den + ' ÷ (' + p.num + ' + ' + p.den + ')' : '1 ÷ ' + fixed(p.decimal, 2); }
-  function pct2(x) { return fixed(x * 100, 2) + '%'; }
+  function pct2(x) { return N.percent(x, 2); }
   // Working must give the result it shows (scripts/test-betting-tools.js checks
   // every line). A figure that is itself rounded is shown with as many decimal
   // places as it takes (two at least) for the working done from the figures as
@@ -102,7 +102,7 @@
     }
     return 12;
   }
-  function pctAt(x, p) { return fixed(x * 100, p) + '%'; }
+  function pctAt(x, p) { return N.percent(x, p); }
   // A stake that pays `pay` at price p, as working: pay ÷ a decimal price, or
   // pay × b ÷ (a + b) for a fraction, so a rounded decimal is never used as working.
   function stakeWorking(pay, p) { return p.kind === 'fractional' ? pounds(pay) + ' × ' + p.den + ' ÷ (' + p.num + ' + ' + p.den + ')' : pounds(pay) + ' ÷ ' + fixed(p.decimal, 2); }
@@ -374,7 +374,7 @@
       if (!(bank > 0)) return show(out, [problem('The bankroll must be an amount above £0 and no more than £10,000,000, with at most two decimal places.')]);
       if (!(bets >= 1 && bets <= 10000)) return show(out, [problem('The number of bets must be a whole number from 1 to 10,000.')]);
       if (!(len >= 1 && len <= 100)) return show(out, [problem('The losing run must be a whole number of bets from 1 to 100.')]);
-      var cText = fixed(chance * 100, placesOf(ct)) + '%', dText = fixed(d, 2), edge = B.edge(chance, d);
+      var cText = N.percent(chance, placesOf(ct)), dText = fixed(d, 2), edge = B.edge(chance, d);
       var edgeP = enough([edge], function (v) { return Math.abs(v[0] - edge) < 1e-9; });
       var edgeText = (edge < 0 ? '−' : '') + fixed(Math.abs(edge), edgeP);
       var lines = ['Edge: ' + cText + ' × ' + dText + ' − 1 = ' + edgeText];
@@ -487,7 +487,7 @@
       if (!(d > 1 && d <= 1000)) return show(out, [problem('The price must be a decimal price above 1 and at most 1000, with at most two decimal places, such as 3.00.')]);
       if (!(stake > 0)) return show(out, [problem('The stake must be an amount above £0 and no more than £1,000,000, with at most two decimal places, such as 10 or 2.50.')]);
       if (!(c >= 0 && c < 0.5)) return show(out, [problem('The commission must be a percentage from 0 to 49.9, with at most one decimal place, such as 5 or 2.')]);
-      var dt = fixed(d, 2), st = pounds(stake), cText = fixed(c * 100, placesOf(ct)) + '%';
+      var dt = fixed(d, 2), st = pounds(stake), cText = N.percent(c, placesOf(ct));
       var lines = [
         'Back ' + st + ' at ' + dt + ':',
         '  Wins: ' + st + ' × (' + dt + ' − 1) × (1 − ' + cText + ') = ' + pounds(stake * (d - 1) * (1 - c)) + ' profit',
@@ -533,7 +533,7 @@
       if (!(F > 0)) return show(out, [problem('The free bet stake must be an amount above £0 and no more than £100,000, with at most two decimal places.')]);
       if (isNaN(b)) return show(out, [problem(PRICE_PROBLEM)]);
       if (!(book >= 1 && book <= 2)) return show(out, [problem('The book must be a percentage from 100 to 200, with at most one decimal place, such as 105. A bookmaker\'s book is usually above 100%.')]);
-      var Ft = pounds(F), bt = fixed(b, 2), bookT = fixed(book * 100, placesOf(bt0)) + '%';
+      var Ft = pounds(F), bt = fixed(b, 2), bookT = N.percent(book, placesOf(bt0));
       var p = B.fairInProportion(b, book), value = sr ? B.freeBetValueReturned(F, b, p) : B.freeBetValue(F, b, p);
       var lines = [
         'Fair chance: 1 ÷ (' + bt + ' × ' + bookT + ') = ' + pctAt(p, 2),
@@ -546,7 +546,7 @@
         var l = decimalOf(layIn.value), c = commissionOf(commIn.value);
         if (isNaN(l)) return show(out, [problem(PRICE_PROBLEM + ' Or leave the lay price empty.')]);
         if (isNaN(c)) return show(out, [problem(COMMISSION_PROBLEM)]);
-        var lt = fixed(l, 2), ct = fixed(c * 100, placesOf(String(commIn.value).trim())) + '%', top = Ft + ' × ' + (sr ? bt : '(' + bt + ' − 1)');
+        var lt = fixed(l, 2), ct = N.percent(c, placesOf(String(commIn.value).trim())), top = Ft + ' × ' + (sr ? bt : '(' + bt + ' − 1)');
         var lay = sr ? B.equalLay(F, b, l, c) : B.freeLayStake(F, b, l, c);
         kept = lay * (1 - c);
         boxes.push(mathsBox([
@@ -596,7 +596,7 @@
       if (isNaN(c)) return show(out, [problem(COMMISSION_PROBLEM)]);
       var cashText = String(cashIn.value).trim(), cash = cashText ? amount(cashText, 1e9) : null;
       if (cashText && !(cash >= 0)) return show(out, [problem('The cash-out offer must be an amount in pounds, with at most two decimal places, or left empty.')]);
-      var St = pounds(S), bt = fixed(b, 2), lt = fixed(l, 2), ct = fixed(c * 100, placesOf(String(commIn.value).trim())) + '%';
+      var St = pounds(S), bt = fixed(b, 2), lt = fixed(l, 2), ct = N.percent(c, placesOf(String(commIn.value).trim()));
       var h = B.equalLay(S, b, l, c), result = B.equalLayResult(S, b, l, c), fair = S * b / l;
       var lines = [
         'Lay stake: ' + St + ' × ' + bt + ' ÷ (' + lt + ' − ' + ct + ') = ' + pounds(h),

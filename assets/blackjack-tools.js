@@ -64,8 +64,8 @@
       if (h.natural) return show(out, [mathsBox(['Blackjack: an ace and a 10-value card']), plain('That\'s blackjack: no decision to make. It is paid at 3 to 2 unless the dealer also has blackjack, when the stake comes back.')]);
       var order = ranked(h.options), lines = ['Your hand: ' + desc];
       order.forEach(function (k) { lines.push(moneyLine(NAMES[k], stake, h.options[k])); });
-      lines.push('Dealer busts: ' + fixed(h.dealer.bust * 100, 2) + '%');
-      if (!r.holeCard && (u === 0 || u === 9)) lines.push('Dealer blackjack: ' + fixed(h.dealer.blackjack * 100, 2) + '%');
+      lines.push('Dealer busts: ' + N.percent(h.dealer.bust, 2));
+      if (!r.holeCard && (u === 0 || u === 9)) lines.push('Dealer blackjack: ' + N.percent(h.dealer.blackjack, 2));
       var bestName = NAMES[order[0]].toLowerCase(), second = order[1];
       var gap = h.options[order[0]] - h.options[second];
       var text = 'With ' + desc + ', the best play is to ' + bestName + ': on average it ' + (h.options[order[0]] < 0 ? 'loses ' + signedMoney(-stake * h.options[order[0]]).replace('−', '') : 'wins ' + signedMoney(stake * h.options[order[0]])) + ' on a ' + signedMoney(stake) + ' stake. The next best, to ' + NAMES[second].toLowerCase() + ', is ' + signedMoney(stake * gap).replace('−', '') + ' worse on average.' + (r.holeCard && (u === 0 || u === 9) ? ' These values are after the dealer has checked and found no blackjack.' : '');
@@ -137,12 +137,12 @@
         v = (won - lost) / ins.left;
         lines = ['Ten-value cards: ' + grouped(ins.ten) + ' of ' + grouped(ins.left), 'Won: 2 × ' + grouped(ins.ten) + ' = ' + grouped(won), 'Lost: ' + grouped(ins.left) + ' − ' + grouped(ins.ten) + ' = ' + grouped(lost),
           'Value: (' + grouped(won) + ' − ' + grouped(lost) + ') ÷ ' + grouped(ins.left), '  = −' + pctFor(stake, v) + '%', moneyLine('On the stake', stake, v)];
-        text = 'Insurance wins when the dealer\'s other card is one of the ' + grouped(ins.ten) + ' ten-value cards among the ' + grouped(ins.left) + ' left, ' + fixed(ins.chance * 100, 2) + '% of the time. At 2 to 1 it loses ' + fixed(-v * 100, 2) + '% of the insurance stake on average: ' + signedMoney(-stake * v) + ' on ' + signedMoney(stake) + '.';
+        text = 'Insurance wins when the dealer\'s other card is one of the ' + grouped(ins.ten) + ' ten-value cards among the ' + grouped(ins.left) + ' left, ' + N.percent(ins.chance, 2) + ' of the time. At 2 to 1 it loses ' + N.percent(Math.abs(v), 2) + ' of the insurance stake on average: ' + signedMoney(-stake * v) + ' on ' + signedMoney(stake) + '.';
       } else if (bet === 'evenMoney') {
         var em = B.evenMoney(B.rules({ decks: d })), ins2 = B.insurance(B.rules({ decks: d }), [0, 9]), notTen = ins2.left - ins2.ten;
         lines = ['Take even money: ' + signedMoney(stake) + ' for certain', 'Decline: no dealer blackjack', '  ' + grouped(notTen) + ' of ' + grouped(ins2.left) + ' times, paid 3 to 2',
           'Decline, on average: 1.5 × ' + grouped(notTen) + ' ÷ ' + grouped(ins2.left), '  = ' + pctFor(stake, em.decline) + '%', moneyLine('On the stake', stake, em.decline)];
-        text = 'Taking even money pays ' + signedMoney(stake) + ' for certain. Declining pays ' + signedMoney(1.5 * stake) + ' unless the dealer has blackjack (' + fixed(em.ten * 100, 2) + '% of the time), when the stake comes back: ' + signedMoney(stake * em.decline) + ' on average, ' + signedMoney(stake * (em.decline - 1)) + ' more than taking it. Taking even money is the same as insuring a blackjack.';
+        text = 'Taking even money pays ' + signedMoney(stake) + ' for certain. Declining pays ' + signedMoney(1.5 * stake) + ' unless the dealer has blackjack (' + N.percent(em.ten, 2) + ' of the time), when the stake comes back: ' + signedMoney(stake * em.decline) + ' on average, ' + signedMoney(stake * (em.decline - 1)) + ' more than taking it. Taking even money is the same as insuring a blackjack.';
       } else if (bet === 'pp25' || bet === 'pp30') {
         var pay = bet === 'pp25' ? { perfect: 25, coloured: 12, mixed: 6 } : { perfect: 30, coloured: 10, mixed: 5 };
         var n1 = 52 * d - 1, perf = d - 1, col = d, mix = 2 * d, none = n1 - perf - col - mix;
@@ -150,7 +150,7 @@
         v = (wonP - none) / n1;
         lines = ['Second cards: ' + grouped(n1), 'Perfect ' + perf + ', coloured ' + col + ', mixed ' + mix, 'Won: ' + pay.perfect + ' × ' + perf + ' + ' + pay.coloured + ' × ' + col + ' + ' + pay.mixed + ' × ' + mix + ' = ' + grouped(wonP),
           'Lost: ' + grouped(n1) + ' − ' + perf + ' − ' + col + ' − ' + mix + ' = ' + grouped(none), 'Value: (' + grouped(wonP) + ' − ' + grouped(none) + ') ÷ ' + grouped(n1), '  = −' + pctFor(stake, v) + '%', moneyLine('On the stake', stake, v)];
-        text = 'Whatever your first card, ' + perf + ' of the ' + grouped(n1) + ' cards left make a perfect pair, ' + col + ' a coloured pair and ' + mix + ' a mixed pair. At this pay table the bet loses ' + fixed(-v * 100, 2) + '% of the stake on average: ' + signedMoney(-stake * v) + ' on ' + signedMoney(stake) + '.';
+        text = 'Whatever your first card, ' + perf + ' of the ' + grouped(n1) + ' cards left make a perfect pair, ' + col + ' a coloured pair and ' + mix + ' a mixed pair. At this pay table the bet loses ' + N.percent(Math.abs(v), 2) + ' of the stake on average: ' + signedMoney(-stake * v) + ' on ' + signedMoney(stake) + '.';
       } else {
         var pays = bet === 'plus9' ? { straightFlush: 9, trips: 9, straight: 9, flush: 9 } : { suitedTrips: 100, straightFlush: 40, trips: 30, straight: 10, flush: 5 };
         var p3 = B.plus3(d, pays), c = p3.counts, wonT = 0, names = { suitedTrips: 'Suited three of a kind', straightFlush: 'Straight flush', trips: 'Three of a kind', straight: 'Straight', flush: 'Flush' };
@@ -165,7 +165,7 @@
         lines.push('  ÷ ' + grouped(p3.total) + ' = −' + pctFor(stake, p3.value) + '%');
         lines.push(moneyLine('On the stake', stake, p3.value));
         v = p3.value;
-        text = 'Of the ' + grouped(p3.total) + ' ways three cards can come from the shoe, ' + grouped(p3.total - c.none) + ' make a paying hand (' + fixed((1 - p3.none) * 100, 2) + '%). At this pay table the bet loses ' + fixed(-v * 100, 2) + '% of the stake on average: ' + signedMoney(-stake * v) + ' on ' + signedMoney(stake) + '.';
+        text = 'Of the ' + grouped(p3.total) + ' ways three cards can come from the shoe, ' + grouped(p3.total - c.none) + ' make a paying hand (' + N.percent((1 - p3.none), 2) + '). At this pay table the bet loses ' + N.percent(Math.abs(v), 2) + ' of the stake on average: ' + signedMoney(-stake * v) + ' on ' + signedMoney(stake) + '.';
       }
       show(out, [mathsBox(lines), plain(text)]);
     }
@@ -220,9 +220,9 @@
         '  = ' + signedMoney(avg),
         'Spread of one round: ' + fixed(rd.sd, 4) + ' stakes',
         'Spread over ' + grouped(n) + ' rounds: ' + signedMoney(spread),
-        'Chance of losing ' + signedMoney(units * stake) + ': ' + fixed(gone * 100, 2) + '%'
+        'Chance of losing ' + signedMoney(units * stake) + ': ' + N.percent(gone, 2)
       ];
-      var text = 'Over ' + grouped(n) + ' rounds at ' + signedMoney(stake) + ' you lose ' + signedMoney(-avg) + ' on average, but results typically land ' + signedMoney(spread) + ' either side of that, so the average says little about one session. A bankroll of ' + units + ' stakes (' + signedMoney(units * stake) + ') is lost completely before the rounds are up ' + fixed(gone * 100, 1) + '% of the time.';
+      var text = 'Over ' + grouped(n) + ' rounds at ' + signedMoney(stake) + ' you lose ' + signedMoney(-avg) + ' on average, but results typically land ' + signedMoney(spread) + ' either side of that, so the average says little about one session. A bankroll of ' + units + ' stakes (' + signedMoney(units * stake) + ') is lost completely before the rounds are up ' + N.percent(gone, 1) + ' of the time.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -253,7 +253,7 @@
       var ePct = pctFor(stake, e), bPct = fixed(base * 100, 2);
       var lines = ['House edge: ' + ePct + '%', 'Per hand: £' + fixed(stake, 2) + ' × ' + ePct + '% = ' + signedMoney(stake * e), 'Course\'s game: ' + bPct + '%',
         'Difference: ' + ePct + ' − ' + bPct + ' = ' + (Number(ePct) - Number(bPct) < 0 ? '−' : '') + fixed(Math.abs(Number(ePct) - Number(bPct)), 2) + ' points'];
-      var text = 'With these rules the casino keeps ' + fixed(e * 100, 2) + '% of each first stake on average: ' + signedMoney(stake * e) + ' a hand on ' + signedMoney(stake) + '. That is ' + (Math.abs(diff) < 0.00005 ? 'the same as the course\'s game.' : fixed(Math.abs(diff) * 100, 2) + ' points ' + (diff > 0 ? 'more' : 'less') + ' than the course\'s game.');
+      var text = 'With these rules the casino keeps ' + N.percent(Math.abs(e), 2) + ' of each first stake on average: ' + signedMoney(stake * e) + ' a hand on ' + signedMoney(stake) + '. That is ' + (Math.abs(diff) < 0.00005 ? 'the same as the course\'s game.' : fixed(Math.abs(diff) * 100, 2) + ' points ' + (diff > 0 ? 'more' : 'less') + ' than the course\'s game.');
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -283,8 +283,8 @@
       if (!base) return show(out, [problem('A true count of ' + signedNumber(tc, 1) + ' is further from zero than a shoe can reach with every kind of card still in it. Check the running count and the decks left.')]);
       var e = B.houseEdge(B.rules(), base), full = B.houseEdge(B.rules());
       var lines = ['True count: ' + signedNumber(rc, 0) + ' ÷ ' + fixed(d, d === Math.round(d) ? 0 : 1) + ' = ' + signedNumber(tc, 2),
-        'House edge at that count: ' + signedNumber(e * 100, 2) + '%', 'Full shoe, no count: ' + fixed(full * 100, 2) + '%'];
-      var text = 'A running count of ' + signedNumber(rc, 0) + ' with ' + fixed(d, d === Math.round(d) ? 0 : 1) + ' decks left is a true count of ' + signedNumber(tc, 2) + '. ' + (e < 0 ? 'At that count the player has the edge: about ' + fixed(-e * 100, 2) + '% of each first stake on average.' : 'At that count the house still has the edge: about ' + fixed(e * 100, 2) + '% of each first stake on average.') + ' The edge moves about half a point for each true count.';
+        'House edge at that count: ' + N.signedPercent(e, 2), 'Full shoe, no count: ' + N.percent(full, 2)];
+      var text = 'A running count of ' + signedNumber(rc, 0) + ' with ' + fixed(d, d === Math.round(d) ? 0 : 1) + ' decks left is a true count of ' + signedNumber(tc, 2) + '. ' + (e < 0 ? 'At that count the player has the edge: about ' + N.percent(-e, 2) + ' of each first stake on average.' : 'At that count the house still has the edge: about ' + N.percent(e, 2) + ' of each first stake on average.') + ' The edge moves about half a point for each true count.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -368,7 +368,7 @@
       var lines = [NAMES[p[5]] + ' against ' + NAMES[p[6]].toLowerCase() + ', per £1:'], found = null;
       for (var t = -3; t <= 7; t++) {
         var o = B.hand(r, p[2], p[3], p[4], B.atCount(COUNT_DECKS_LEFT, t)).options, a = o[p[5]], b = o[p[6]];
-        lines.push('  ' + (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(t) + ': ' + signedNumber(a * 100, 2) + '% against ' + signedNumber(b * 100, 2) + '%');
+        lines.push('  ' + (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(t) + ': ' + N.signedPercent(a, 2) + ' against ' + N.signedPercent(b, 2));
         if (found === null && a >= b) found = t;
       }
       lines.push('Published index: ' + (p[7] > 0 ? '+' : p[7] < 0 ? '−' : '') + Math.abs(p[7]));
@@ -418,9 +418,9 @@
       if (differ > listed.length) lines.push('…and ' + (differ - listed.length) + ' more');
       var edge = B.styleEdge(r, style), tableEdge = B.houseEdge(r);
       lines.push('Cost of the decisions: ' + signedMoney(stake * total));
-      lines.push('This style\'s house edge: ' + fixed(edge * 100, 2) + '%');
-      lines.push('The strategy table\'s: ' + fixed(tableEdge * 100, 2) + '%');
-      var text = 'In this session ' + differ + ' of ' + n + ' hands were played differently from the strategy table, costing ' + signedMoney(stake * total) + ' on average at ' + signedMoney(stake) + ' a hand. Over every possible hand, this style gives the casino ' + fixed(edge * 100, 2) + '% of each stake, against ' + fixed(tableEdge * 100, 2) + '% for the strategy table: ' + signedMoney(100 * stake * (edge - tableEdge)) + ' more per 100 hands on average.';
+      lines.push('This style\'s house edge: ' + N.percent(edge, 2));
+      lines.push('The strategy table\'s: ' + N.percent(tableEdge, 2));
+      var text = 'In this session ' + differ + ' of ' + n + ' hands were played differently from the strategy table, costing ' + signedMoney(stake * total) + ' on average at ' + signedMoney(stake) + ' a hand. Over every possible hand, this style gives the casino ' + N.percent(Math.abs(edge), 2) + ' of each stake, against ' + N.percent(Math.abs(tableEdge), 2) + ' for the strategy table: ' + signedMoney(100 * stake * (edge - tableEdge)) + ' more per 100 hands on average.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
