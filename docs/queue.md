@@ -346,7 +346,7 @@ Branch: `pc/trading-b` (PC's), one commit on top of `pc/trading-a`. Because Q6 i
 ```
 TASK: Land PC's commit 3edb793 (Trading Maths Modules 4–6 as lesson pages, and the Trading course page rebuilt to list and sell only) on main through a pull request.
 
-ROOT CAUSE: Trading Modules 4–6 still teach from in-page text on the course page, with unworked claims (survivorship and drawdown figures with no working or source, "Most traders who survive are lucky" stated as fact), and the course page still carries the old in-page engine, so it sits outside test-headings.
+ROOT CAUSE: Trading Modules 4–6 still teach from in-page text on the course page, with unworked claims (the survivorship module states of named "gurus" that "They have no edge. They had luck." as fact; the drawdown module gives "max drawdown ~8-12%" to "~25-40%" by win rate with no working or source, and says "At 2% risk per trade, double these numbers", which the exact count contradicts: a 20% fall is about 6.4 times as likely at 2% as at 1%), and the course page still carries the old in-page engine, so it sits outside test-headings.
 
 CLASS CHECK: Yes. The new arithmetic (edgeStats, aheadByLuck, survivors) goes in the shared, tested trading engine, with the tools on the shared runner, and every engine-worked figure typed in a lesson is checked by test-trading-engine.js. One shared-layer gap found on the way is closed in the same commit: build-lessons.js refused an input named after a formula function (exp, sqrt, ln, phi) but not a result, which crashed test-lessons with an unreadable error; results are now refused the same way.
 
