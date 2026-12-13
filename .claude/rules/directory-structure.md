@@ -154,6 +154,7 @@ scripts/
   lessons-index.js                  # Finds the lessons from their content files; the only list of them
   data/lessons/<course>/<NN>.js     # One lesson's content and example inputs. Build-time only
   build-course-cards.js             # Course cards on index.html and academy/index.html, from pricing.js
+  build-course-jsonld.js            # Course JSON-LD in each course page's <head> (name, description, entry price), from pricing.js
   build-related-tiles.js            # "More in the Academy" tiles on every course page, from each course's tile and related in pricing.js
   build-tool-cards.js               # Tools hub cards and every tool count on tools/index.html, from data/tools.js
   data/tools.js                     # The one list of tools: slug, section, card text. Build-time only
@@ -163,6 +164,7 @@ scripts/
   partials/analytics.html           # The one analytics snippet; defines mwTrack()
   partials/cookie-banner.html       # The one cookie banner
   test-course-cards.js              # A pricing.js change reaches both pages
+  test-course-jsonld.js             # Every course page's Course JSON-LD is the generator's output, parses, and carries the lowest tier price
   test-related-tiles.js             # Every course page's tiles are the generator's output; a tile change reaches every page that relates to it
   test-tool-cards.js                # The tools list equals the tools/ folders; the hub's cards and counts match it
   test-partials.js                  # The partials and the lint

@@ -90,7 +90,7 @@ Retired GA4 IDs, never use: G-CLNF7GSB28, G-57E4YC6454, G-WEGLD3L2VQ, G-28ZYY6MX
 
 **Stripe prices and links:** `PRICE_MAP` holds 27 Stripe price IDs: the 23 course-tier prices, Annual and Lifetime (the 25 on sale, matching `pricing.js`), and 2 legacy Premium prices that are no longer on sale but still recognised for past buyers. The site carries 25 Payment Links: one per course tier and one each for Annual and Lifetime. These counts are stated here and nowhere else.
 
-To change a price: **any new Stripe price must be added to `PRICE_MAP` in `worker.js` and the Worker redeployed, or buyers of that price get nothing.** Then update the Payment Link and `pricing.js` together, and the JSON-LD `offers` in that course page's `<head>` by hand (crawlers can't read JS-filled prices). Test and gift links may be new Payment Links, but must use an existing price.
+To change a price: **any new Stripe price must be added to `PRICE_MAP` in `worker.js` and the Worker redeployed, or buyers of that price get nothing.** Then update the Payment Link and `pricing.js` together, and run `node scripts/build.js`: the JSON-LD `offers` in each course page's `<head>` is generated from `pricing.js` (crawlers can't read JS-filled prices). Test and gift links may be new Payment Links, but must use an existing price.
 
 ---
 
@@ -255,7 +255,7 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 
 **Done 7 Dec 2026:** static course cards (PR #2), consent-first analytics + accurate privacy notice (PR #3). Self-hosted fonts and KaTeX (PR #4). PRs #8–#14: facts in PROJECT.md only (#8); SEO audit script (#9); shared .mb rule (#10); generated sitemap (#11); Poker Module 21 (#12); Poker lessons visible again (#13); generated compliance notices (#14).
 
-**Then — SEO and site quality (high priority):** generate everything currently hand-written (JSON-LD offers, sitemap, related-course links, nav, footers, notices) from one source (related-course links: generated from pricing.js, 13 Dec 2026); full SEO audit (crawlable links everywhere, internal linking, meta/canonical, Search Console); design refresh once the structure is right.
+**Then — SEO and site quality (high priority):** generate everything currently hand-written (JSON-LD offers, sitemap, related-course links, nav, footers, notices) from one source (related-course links: generated from pricing.js, 13 Dec 2026; JSON-LD offers: generated from pricing.js, 13 Dec 2026); full SEO audit (crawlable links everywhere, internal linking, meta/canonical, Search Console); design refresh once the structure is right.
 
 ---
 

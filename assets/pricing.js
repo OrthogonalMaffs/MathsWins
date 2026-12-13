@@ -22,8 +22,8 @@
  * saves a copy of a gated buy section.
  *
  * Every price here must match its Stripe payment link (checked 5 Dec 2026).
- * The JSON-LD "offers" blocks in the course pages' <head> still carry the
- * entry price for crawlers and must be kept in step by hand. */
+ * The Course JSON-LD in each course page's <head> (name, description, entry
+ * price for crawlers) is generated from this table by scripts/build-course-jsonld.js. */
 (function () {
   var P = {
     annual: 99.99,

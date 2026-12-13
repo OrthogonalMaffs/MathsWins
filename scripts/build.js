@@ -11,7 +11,7 @@ var path = require('path');
 var args = process.argv.slice(2);
 var failed = false;
 // build-lessons.js runs first: it writes pages that the partials and sitemap generators then read.
-['build-lessons.js', 'build-course-cards.js', 'build-related-tiles.js', 'build-tool-cards.js', 'build-partials.js', 'build-sitemap.js'].forEach(function (script) {
+['build-lessons.js', 'build-course-cards.js', 'build-related-tiles.js', 'build-course-jsonld.js', 'build-tool-cards.js', 'build-partials.js', 'build-sitemap.js'].forEach(function (script) {
   var r = spawnSync(process.execPath, [path.join(__dirname, script)].concat(args), { stdio: 'inherit' });
   if (r.status !== 0) failed = true;
 });
