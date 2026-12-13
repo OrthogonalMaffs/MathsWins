@@ -4,7 +4,9 @@
  * and collateralised loans, returns (simple and log), volatility over time,
  * the chance of a move of k standard deviations under a normal curve,
  * volatility drag, leverage and liquidation prices, the chance a price
- * touches a level within some days in a random-walk model, and funding.
+ * touches a level within some days in a random-walk model, funding, the
+ * constant-product pool and impermanent loss, funding over time and the
+ * cash-and-carry, and token supply, unlocks and false signals.
  *
  * Every function is plain arithmetic with no rounding: figures are rounded for
  * display only, by /assets/tool-numbers.js. scripts/test-crypto-engine.js
@@ -94,11 +96,69 @@
   // `perDay` periods a day (3 for every eight hours), for `days` days.
   function funding(position, rate, perDay, days) { return position * rate * perDay * days; }
 
+  // --- Liquidity pools (Module 4) --------------------------------------------------------
+  // A constant-product pool holds x of a coin and y of a stablecoin, with
+  // x × y = k kept by every swap (fees aside). Buying dx coins leaves x − dx,
+  // so the pool must then hold k ÷ (x − dx) stablecoins: the buyer pays the
+  // difference.
+  function poolBuyCost(x, y, dx) { return dx < x ? x * y / (x - dx) - y : Infinity; }
+  // Half of `deposit` in the coin and half in the stablecoin, then the coin's
+  // price moves by a ratio r. Held, it is worth deposit ÷ 2 × (1 + r). In the
+  // pool, arbitrage keeps the pool's price at the market's, so the deposit
+  // holds x ÷ √r coins and y × √r stablecoins: deposit × √r. Impermanent loss
+  // is the pool against holding: 2√r ÷ (1 + r) − 1.
+  function poolValue(deposit, r) { return { hold: deposit / 2 * (1 + r), pool: deposit * Math.sqrt(r) }; }
+  function impermanentLoss(r) { return 2 * Math.sqrt(r) / (1 + r) - 1; }
+  // Fees earned: volume a day × fee rate × share of the pool × days.
+  function feeIncome(volume, fee, share, days) { return volume * fee * share * days; }
+
+  // --- Funding (Module 5) ---------------------------------------------------------------
+  // Funding as a share of the position over `days` days: rate × payments a day
+  // × days, a simple sum because each payment is on the position, not on the
+  // payments before it. As a share of the margin it is that × leverage.
+  function fundingShare(rate, perDay, days) { return rate * perDay * days; }
+  // A cash-and-carry: `spot` of the coin bought and the same amount sold
+  // short on a perpetual at leverage `lev`, so price moves cancel. The short
+  // receives funding while the rate is positive. Capital is the spot plus the
+  // short's margin.
+  function carry(spot, lev, rate, perDay, days) {
+    var income = spot * rate * perDay * days, capital = spot + spot / lev;
+    return { income: income, capital: capital, yield: income / capital };
+  }
+
+  // --- Token supply (Module 6) -----------------------------------------------------------
+  function marketCap(price, circulating) { return price * circulating; }
+  // If the market value of all the tokens stays the same while the supply
+  // grows from `before` to `after`, each token is worth before ÷ after as much.
+  function priceAtSameValue(price, before, after) { return price * before / after; }
+  // A schedule: `launch` tokens at the start, then `cliff` released at month
+  // `cliffMonth`, then `monthly` each month after it for `months` months.
+  function circulatingAt(launch, cliffMonth, cliff, monthly, months, t) {
+    if (t < cliffMonth) return launch;
+    return launch + cliff + monthly * Math.min(months, t - cliffMonth);
+  }
+  // Bitcoin's issuance: a subsidy of 50 coins a block, halved every 210,000
+  // blocks (the protocol's rule). All the subsidies ever paid, summed era by
+  // era, with the subsidy counted in whole satoshis (a hundred-millionth of a
+  // coin) as the protocol does.
+  function bitcoinTotal() {
+    var sats = 50 * 1e8, total = 0;
+    while (sats >= 1) { total += 210000 * sats; sats = Math.floor(sats / 2); }
+    return total / 1e8;
+  }
+  // `tests` independent tests of signals with no real effect, each passing by
+  // chance with probability `alpha`: how many pass on average, and the chance
+  // that at least one does.
+  function falseSignals(tests, alpha) { return { expected: tests * alpha, atLeastOne: 1 - Math.pow(1 - alpha, tests) }; }
+
   var api = {
     feeShare: feeShare, breakEvenRise: breakEvenRise, pegBand: pegBand, loan: loan,
     simpleReturn: simpleReturn, logReturn: logReturn, scaleVol: scaleVol, sd: sd,
     phi: phi, beyond: beyond, daysBeyond: daysBeyond, pairFactor: pairFactor, pairsFactor: pairsFactor,
-    liquidationPrice: liquidationPrice, touchChance: touchChance, longGap: longGap, shortGap: shortGap, funding: funding
+    liquidationPrice: liquidationPrice, touchChance: touchChance, longGap: longGap, shortGap: shortGap, funding: funding,
+    poolBuyCost: poolBuyCost, poolValue: poolValue, impermanentLoss: impermanentLoss, feeIncome: feeIncome,
+    fundingShare: fundingShare, carry: carry,
+    marketCap: marketCap, priceAtSameValue: priceAtSameValue, circulatingAt: circulatingAt, bitcoinTotal: bitcoinTotal, falseSignals: falseSignals
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwCrypto = api;

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liquidity pools: Crypto Trading Maths Module 4 | MathsWins</title>
+<meta name="description" content="How a constant-product pool sets prices, the cost of a trade in it, impermanent loss from first principles, and the days of fees needed to cover it.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/crypto-trading/module-4/">
+<meta property="og:title" content="Liquidity pools: Crypto Trading Maths Module 4">
+<meta property="og:description" content="How a constant-product pool sets prices, the cost of a trade in it, impermanent loss from first principles, and the days of fees needed to cover it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/crypto-trading/module-4/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Liquidity pools","description":"How a constant-product pool sets prices, the cost of a trade in it, impermanent loss from first principles, and the days of fees needed to cover it.","url":"https://mathswins.co.uk/academy/crypto-trading/module-4/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Crypto Trading Maths","url":"https://mathswins.co.uk/academy/crypto-trading/","offers":{"@type":"Offer","price":"9.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/crypto-trading/04.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="crypto-trading" data-module="4">
+
+<div class="kicker"><a href="/academy/crypto-trading/">Crypto Trading Maths</a> · Module 4</div>
+<h1>Liquidity pools</h1>
+<p class="sub">How an automated market maker sets its price, what a trade costs in a pool, impermanent loss worked from first principles, and how many days of fees make up for it.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Someone deposits £10,000 in a pool, half in a coin and half in a stablecoin worth £1. The coin's price then doubles. The pool charges 0.3% on each trade, £2,000,000 a day trades through it, and the deposit is 1% of the pool.</p>
+<p>How much less is the deposit worth than if it had been held? How many days of fees make up the difference?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A constant-product pool sells the coin as it rises and buys it as it falls, so a deposit in it ends worth less than the same coins held, by an amount that depends only on how far the price has moved.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The constant product</div>
+<div><b>2</b>Impermanent loss</div>
+<div><b>3</b>Fees against the loss</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out what a trade costs in a constant-product pool.</li>
+<li>Work out the value of a deposit in a pool and held, after a price move.</li>
+<li>Work out impermanent loss for any price ratio, and see why a rise and a fall by the same ratio lose the same.</li>
+<li>Work out the days of fees that make up for it, under stated suppositions.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Crypto Trading Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="crypto-trading.basic"></span></div><div class="range"><span data-tier-range="crypto-trading.basic"></span></div><a class="buy" href="https://buy.stripe.com/fZu28kgHHaFV5sLdDbcwg0E" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="crypto-trading.advanced"></span></div><div class="range"><span data-tier-range="crypto-trading.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228kdvvaFVg7pbv3cwg0G" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="crypto-trading.master"></span></div><div class="range"><span data-tier-range="crypto-trading.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQ5kwcrrcO38EXdDbcwg0F" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/crypto-trading/">See everything in Crypto Trading Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>A pool's fee income is easy to see and its loss against holding is not. Working out both is the only way to compare them.</div>
+
+<h2><span class="num">1</span>The constant product</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Liquidity pool</dfn>: a stock of two tokens held by a program on a blockchain, which anyone can trade against. <dfn>Automated market maker</dfn>: the rule that sets the pool's price. <dfn>Constant product</dfn>: the commonest rule: the pool keeps the number of one token times the number of the other the same through every trade, fees aside.</p></div>
+<p>Suppose a pool holds 10 coins and £20,000 in a stablecoin worth £1, so its price is £2,000 a coin. The product of the two is 200,000, and every trade must keep it.</p>
+<div class="box example"><span class="tag">Worked example: buying 1 coin</span>
+<div class="mb">Coins left: 10 − 1 = 9
+Stablecoin needed:
+  200,000 ÷ 9 = £22,222.22
+Paid: £22,222.22 − £20,000 = £2,222.22
+Above the price:
+  £2,222.22 ÷ (1 × £2,000) − 1
+= <span class="hl">11.1%</span></div>
+<p class="pln">Taking 1 of the 10 coins leaves 9, so the pool must hold £22,222.22 of stablecoin to keep the product at 200,000. The buyer pays £2,222.22, 11.1% above the price before the trade.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Does the buyer pay £2,000 for the coin, the pool's price before the trade?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> Each part of the trade moves the price, so the buyer pays £2,222.22, 11.1% more. The bigger the trade against the pool, the bigger the gap.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A constant-product pool keeps one token × the other the same.</li>
+<li>A trade moves the price as it goes, so a large one pays more than the starting price.</li></ol></div>
+
+<h2><span class="num">2</span>Impermanent loss</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Liquidity provider</dfn>: someone who deposits both tokens in a pool, for a share of its fees. <dfn>Arbitrage</dfn>: buying where a price is low and selling where it is high; traders do it until the pool's price matches the market's. <dfn>Impermanent loss</dfn>: how much less a deposit in a pool is worth than the same tokens held, after a price move.</p></div>
+<p>Deposit £10,000, £5,000 in each token, and let the coin's price change by a ratio r: r = 2 means it doubles. Held, the coins are worth r times as much and the stablecoin the same. In the pool, arbitrage keeps the product fixed while the price moves, which works out to the deposit times the square root of r.</p>
+<div class="box example"><span class="tag">Worked example: the price doubles</span>
+<div class="mb">Held:
+  £5,000 × (1 + 2) = £15,000.00
+In the pool:
+  £10,000 × √2 = £14,142.14
+Less than held:
+  £15,000.00 − £14,142.14 = £857.86
+Loss: £857.86 ÷ £15,000.00 = <span class="hl">5.72%</span></div>
+<p class="pln">Held, the deposit would be worth £15,000.00; in the pool it is worth £14,142.14. The pool has sold coins as they rose, so it ends £857.86, or 5.72%, behind holding.</p></div>
+<div class="box example"><span class="tag">Worked example: the price halves</span>
+<div class="mb">Held:
+  £5,000 × (1 + 0.5) = £7,500.00
+In the pool:
+  £10,000 × √0.5 = £7,071.07
+Loss: 1 − £7,071.07 ÷ £7,500.00
+= 5.72%</div>
+<p class="pln">When the price halves the pool has bought coins as they fell, and it ends 5.72% behind holding: the same loss as a doubling.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Pool against held is 2√r ÷ (1 + r). Put 1 ÷ r in place of r and it comes to the same, so halving loses what doubling loses."</p></div>
+<div class="tw"><table><thead><tr><th class="n">Price ratio</th><th class="n">Loss against holding</th></tr></thead>
+<tbody><tr><td class="n">0.5</td><td class="n">5.72%</td></tr><tr><td class="n">1.5</td><td class="n">2.02%</td></tr><tr><td class="n">2.0</td><td class="n">5.72%</td></tr><tr><td class="n">3.0</td><td class="n">13.40%</td></tr><tr><td class="n">5.0</td><td class="n">25.46%</td></tr><tr><td class="n">10.0</td><td class="n">42.50%</td></tr></tbody></table></div>
+<p class="pln">The loss grows with the size of the move: 2.02% at half as much again, 13.40% at three times, 42.50% at ten times. It is called impermanent because it vanishes if the price returns to where it was; if the deposit is taken out first, it is a loss.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Impermanent loss = 1 − 2√r ÷ (1 + r), at a price ratio r.</li>
+<li>It depends only on the ratio, and r and 1 ÷ r give the same loss.</li></ol></div>
+
+<h2><span class="num">3</span>Fees against the loss</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Pool fee</dfn>: a share of each trade the pool keeps for its liquidity providers, split by their shares of the pool.</p></div>
+<p>Suppose a pool fee of 0.3%, £2,000,000 of trades a day, and a deposit that is 1% of the pool, with all three staying the same. Real volume and shares change from day to day.</p>
+<div class="box example"><span class="tag">Worked example: days to cover the loss</span>
+<div class="mb">Fees a day:
+  £2,000,000 × 0.3% × 1%
+= £60.00
+Days: £857.86 ÷ £60.00 = <span class="hl">14.3</span>
+In 30 days: £60.00 × 30
+= £1,800.00</div>
+<p class="pln">The deposit earns £60.00 a day, so 14.3 days of fees cover the £857.86 lost to a doubling. Over 30 days, at these suppositions, the fees come to £1,800.00, and the deposit ends £942.14 ahead of holding.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Then is a pool better than holding?</p>
+<p>It depends on how far the price moves against how much trading comes through, and neither is known in advance. A bigger move needs more fees: at ten times the price, the loss is 42.50% of what holding would be worth. And fees don't cover what the coin itself does: if its price falls, both holding and the pool lose.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Fees = volume × fee × share × days.</li>
+<li>They make up the loss only if enough trading comes through before the price moves far.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Held: £15,000.00
+In the pool: £14,142.14
+Less: £857.86, or 5.72%
+Days of fees: 14.3</div>
+<p class="pln">After a doubling, the deposit is worth £14,142.14 in the pool against £15,000.00 held: £857.86 less. At the supposed fee, volume and share, 14.3 days of fees make that up.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is the loss against holding if the price triples?</p>
+<p><strong>Q2.</strong> The price halves. Is the loss bigger or smaller than for a doubling?</p>
+<p><strong>Q3.</strong> In the pool of 10 coins at £2,000, what does buying 1 coin cost?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 13.40%.</strong> 1 − 2 × √3 ÷ (1 + 3) = 13.40%.<br>
+<em>Think: "Only the ratio matters."</em></p>
+<p><strong>Q2. The same: 5.72%.</strong> A ratio and its reciprocal give the same loss.<br>
+<em>Think: "One half is one over two."</em></p>
+<p><strong>Q3. £2,222.22.</strong> 200,000 ÷ 9 − £20,000 = £2,222.22, 11.1% above the price.<br>
+<em>Think: "Keep the product, find the new stock."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> thinking a trade in a pool fills at the starting price. <span class="right">Right:</span> it moves the price as it goes: 11.1% more here.</li>
+<li><span class="wrong">Wrong:</span> thinking a fall in price causes no impermanent loss. <span class="right">Right:</span> a halving loses 5.72%, as a doubling does.</li>
+<li><span class="wrong">Wrong:</span> counting fees without the loss. <span class="right">Right:</span> set them against it: 14.3 days of fees for a doubling here.</li>
+<li><span class="wrong">Wrong:</span> thinking the loss is never real. <span class="right">Right:</span> it is real unless the price returns before the deposit comes out.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Pool: x × y kept the same
+Held: half × (1 + r)
+Pool: deposit × √r
+Loss: 1 − 2√r ÷ (1 + r)
+Fees: volume × fee × share × days</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A pool sells as the price rises and buys as it falls.</li>
+<li>The loss depends only on the price ratio; fees must make it up.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="2222.2222222222226">
+<p class="pq-q"><strong>1.</strong> In the pool of 10 coins and £20,000, what does buying 1 coin cost?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£2,222.22</strong></p>
+<p>200,000 ÷ 9 − £20,000 = £2,222.22.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="14142.135623730952">
+<p class="pq-q"><strong>2.</strong> After a doubling, what is a £10,000 deposit worth in the pool?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£14,142.14</strong></p>
+<p>£10,000 × √2 = £14,142.14.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.2546440075000701">
+<p class="pq-q"><strong>3.</strong> What is the loss against holding at five times the price?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>25.46%</strong></p>
+<p>1 − 2 × √5 ÷ (1 + 5) = 25.46%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.42504042542393095">
+<p class="pq-q"><strong>4.</strong> What is the loss against holding at ten times the price?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>42.50%</strong></p>
+<p>1 − 2 × √10 ÷ (1 + 10) = 42.50%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="60">
+<p class="pq-q"><strong>5.</strong> At 0.3%, £2,000,000 a day and a 1% share, what are the fees a day?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£60.00</strong></p>
+<p>£2,000,000 × 0.3% × 1% = £60.00.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;smaller&quot;,&quot;the same&quot;,&quot;bigger&quot;]" data-answer="the same">
+<p class="pq-q"><strong>6.</strong> The price falls to half. Compared with a doubling, the loss against holding is:</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>the same</strong></p>
+<p>A ratio and its reciprocal give the same loss: 5.72%.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="poolloss">
+<h2>Tool: Pool against holding calculator</h2>
+<p>Type a deposit, the price ratio, and the pool's fee, daily volume, your share and the days. It works out the deposit held and in the pool, the loss, and the fees against it.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 5 turns to perpetual futures: funding over weeks and a year, what it does to a margin, and the cash-and-carry.</p>
+</div>
+</main>
+<!-- gen:crypto-notice -->
+<aside class="mw-notice" role="note"><strong>Cryptoassets are not regulated in the UK. Capital at risk.</strong></aside>
+<!-- /gen:crypto-notice -->
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/crypto-engine.js"></script>
+<script src="/assets/crypto-tools.js"></script>
+</body>
+</html>

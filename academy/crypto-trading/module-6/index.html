@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Token supply: Crypto Trading Maths Module 6 | MathsWins</title>
+<meta name="description" content="Market value and fully diluted value, what token unlocks do to each token's share, Bitcoin's issuance and limit, and signals found by chance.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/crypto-trading/module-6/">
+<meta property="og:title" content="Token supply: Crypto Trading Maths Module 6">
+<meta property="og:description" content="Market value and fully diluted value, what token unlocks do to each token's share, Bitcoin's issuance and limit, and signals found by chance.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/crypto-trading/module-6/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Token supply","description":"Market value and fully diluted value, what token unlocks do to each token's share, Bitcoin's issuance and limit, and signals found by chance.","url":"https://mathswins.co.uk/academy/crypto-trading/module-6/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Crypto Trading Maths","url":"https://mathswins.co.uk/academy/crypto-trading/","offers":{"@type":"Offer","price":"9.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/crypto-trading/06.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="crypto-trading" data-module="6">
+
+<div class="kicker"><a href="/academy/crypto-trading/">Crypto Trading Maths</a> · Module 6</div>
+<h1>Token supply</h1>
+<p class="sub">Market value against fully diluted value, what an unlock does to the value of each token, Bitcoin's issuance and its limit, and why signals found by testing many ideas are often chance.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A token trades at £5. 100 million of them are in circulation and 500 million will exist. In 6 months 150 million more are released at once.</p>
+<p>What is the market value, and the value of every token that will exist? If the market value of all the tokens stayed the same after the release, what would each be worth? And if someone tests 100 signals that mean nothing, how many look as if they work?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 5.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A token's price means little without its supply: a release of new tokens shares the same market value among more of them, and a schedule written in code can be worked out years ahead, while signals found by trying many ideas are often chance.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Market value and fully diluted value</div>
+<div><b>2</b>Unlocks</div>
+<div><b>3</b>Bitcoin's issuance</div>
+<div><b>4</b>Signals found by chance</div>
+<div><b>5</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out a token's market value and fully diluted value, and their ratio.</li>
+<li>Work out the circulating supply under an unlock schedule, and each token's share of an unchanged market value.</li>
+<li>Work out Bitcoin's issuance from its protocol rules, and why it stops short of 21 million.</li>
+<li>Work out how many signals that mean nothing pass a test by chance.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Crypto Trading Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="crypto-trading.basic"></span></div><div class="range"><span data-tier-range="crypto-trading.basic"></span></div><a class="buy" href="https://buy.stripe.com/fZu28kgHHaFV5sLdDbcwg0E" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="crypto-trading.advanced"></span></div><div class="range"><span data-tier-range="crypto-trading.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228kdvvaFVg7pbv3cwg0G" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="crypto-trading.master"></span></div><div class="range"><span data-tier-range="crypto-trading.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQ5kwcrrcO38EXdDbcwg0F" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/crypto-trading/">See everything in Crypto Trading Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Supply is the part of a token that can be read in advance. Knowing it, and knowing how easily a pattern appears by chance, separates what can be worked out from what is only claimed.</div>
+
+<h2><span class="num">1</span>Market value and fully diluted value</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Circulating supply</dfn>: the tokens that exist and can be traded now. <dfn>Maximum supply</dfn>: all that will ever exist, if the token has a limit. <dfn>Market value</dfn>: price × circulating supply. <dfn>Fully diluted value</dfn>: price × maximum supply.</p></div>
+<p>Suppose a token at £5, 100 million in circulation and 500 million in all.</p>
+<div class="box example"><span class="tag">Worked example: the two values</span>
+<div class="mb">Market value:
+  £5 × 100 million = £500 million
+Fully diluted:
+  £5 × 500 million = £2,500 million
+Ratio: 500 million ÷ 100 million
+= 5.0</div>
+<p class="pln">At £5, the tokens in circulation are worth £500 million, but all the tokens that will exist would be worth £2,500 million: 5.0 times as much. 80% of them are not yet in circulation.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>A token costs a few pence. Is it cheap?</p>
+<details><summary>Show the answer</summary>
+<p><strong>Not on that alone.</strong> A price per token says nothing until it is multiplied by the supply. A low price on a huge supply can be a large value.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Market value = price × circulating supply; fully diluted = price × maximum supply.</li>
+<li>Their ratio shows how much of the supply is still to come.</li></ol></div>
+
+<h2><span class="num">2</span>Unlocks</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Unlock</dfn>: tokens held back, often for a project's team or early investors, becoming free to trade. <dfn>Cliff</dfn>: a date before which none are released, often with a block released on it. <dfn>Vesting</dfn>: release in equal parts, month by month, after it.</p></div>
+<p>Suppose 150 million tokens are released at month 6, then 12.5 million a month for 12 months. The schedule is public, so the supply at any month can be worked out now.</p>
+<div class="box example"><span class="tag">Worked example: the supply at month 12</span>
+<div class="mb">Months since the cliff:
+  12 − 6 = 6
+Vested: 12.5 million × 6
+= 75 million
+In circulation, in millions:
+  100 + 150 + 75
+= 325</div>
+<p class="pln">By month 12, 325 million tokens are in circulation, 65% of all there will be, against 100 million now.</p></div>
+<p>What the release does to the price depends on who buys the new tokens and at what price, which no sum can tell. One case can be worked out: if the market value of all the tokens stays the same, each token is worth the old supply ÷ the new supply as much.</p>
+<div class="box example"><span class="tag">Worked example: the same value, more tokens</span>
+<div class="mb">After the cliff, in millions:
+  100 + 150 = 250
+Each worth:
+  £5 × 100 million ÷ 250 million
+= £2.00
+Less: 1 − 100 million ÷ 250 million
+= 60%</div>
+<p class="pln">If the £500 million market value is shared among 250 million tokens instead of 100 million, each is worth £2.00, 60% less. It is a case, not a forecast: the market value can rise or fall too.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Supply under a schedule = what is out + cliff + monthly × months since.</li>
+<li>At the same market value, each token is worth old supply ÷ new supply as much.</li></ol></div>
+
+<h2><span class="num">3</span>Bitcoin's issuance</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Block subsidy</dfn>: the new coins created with each block of transactions. <dfn>Halving</dfn>: the halving of that subsidy; in Bitcoin's rules it happens every 210,000 blocks.</p></div>
+<p>Bitcoin's rules began the subsidy at 50 coins a block. Each era of 210,000 blocks issues half as many coins as the one before, so the whole issuance is a halving series.</p>
+<div class="box example"><span class="tag">Worked example: the limit</span>
+<div class="mb">First era:
+  210,000 × 50 = 10,500,000
+Every era after: half the one before
+All of them: 10,500,000 × 2
+= 21,000,000</div>
+<p class="pln">The first era issues 10,500,000 coins and each one after it half as many, so together they approach twice the first era, 21,000,000, and never quite reach it: the subsidy is counted in whole hundred-millionths of a coin, so the last halvings round down to nothing.</p></div>
+<p>The rules aim for a block every ten minutes, 144 a day; real blocks come faster or slower. Suppose exactly 144 a day, at the subsidy of 3.125 coins that followed the April 2024 halving, and suppose a supply of 19,900,000 coins.</p>
+<div class="box example"><span class="tag">Worked example: a year's issuance</span>
+<div class="mb">A day: 3.125 × 144 = 450
+A year: 450 × 365 = 164,250
+Of the supply:
+  164,250 ÷ 19,900,000
+= 0.83%</div>
+<p class="pln">At 144 blocks a day, 164,250 new coins a year add 0.83% to a supply of 19,900,000, and the next halving halves that.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Each era issues half the one before, so the total approaches twice the first era.</li>
+<li>Issuance a year = subsidy × blocks a day × days.</li></ol></div>
+
+<h2><span class="num">4</span>Signals found by chance</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Signal</dfn>: a figure said to come before price moves, such as tokens moving to exchanges. <dfn>False positive</dfn>: a test that says a signal works when it doesn't. <dfn>Significance level</dfn>: the chance of a false positive for one test, often 5%.</p></div>
+<p>Suppose someone tests 100 signals that in fact mean nothing, each at a significance level of 5%, the tests independent.</p>
+<div class="box example"><span class="tag">Worked example: 100 tests of nothing</span>
+<div class="mb">Passing on average:
+  100 × 5% = 5
+At least one passes:
+  1 − (1 − 5%) ^ 100
+= <span class="hl">99.4%</span></div>
+<p class="pln">About 5 of the 100 meaningless signals pass by chance, and at least one passes 99.4% of the time. A list of signals that "worked" is what testing many ideas produces, whether or not any of them works.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"How many ideas were tried before this one, and how many times has it been tested? Three market tops is three tests."</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">What about a signal that called the last three tops?</p>
+<p>A signal that is right half the time by chance calls all three with a chance of 50% × 50% × 50% = 12.5%. Among many signals, several will have done it. Three is too few to tell skill from chance.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Tests of nothing pass at the significance level: 100 × 5% = 5 here.</li>
+<li>Ask how many ideas were tried and how many times each was tested.</li></ol></div>
+
+<h2><span class="num">5</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Market value: £500 million
+Fully diluted: £2,500 million
+Each, same value: £2.00
+Meaningless signals passing: 5</div>
+<p class="pln">The tokens in circulation are worth £500 million, all of them £2,500 million. Shared among 250 million tokens, an unchanged market value gives £2.00 each. Of 100 meaningless signals, about 5 pass by chance.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> How many tokens are in circulation at month 12?</p>
+<p><strong>Q2.</strong> How many coins does Bitcoin issue in a year of 144 blocks a day at 3.125 a block?</p>
+<p><strong>Q3.</strong> Of 100 meaningless signals tested at 5%, how likely is at least one to pass?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 325 million.</strong> 100 million + 150 million + 75 million = 325 million.<br>
+<em>Think: "Out now, plus the cliff, plus the months since."</em></p>
+<p><strong>Q2. 164,250.</strong> 3.125 × 144 × 365 = 164,250.<br>
+<em>Think: "Subsidy, blocks a day, days."</em></p>
+<p><strong>Q3. 99.4%.</strong> 1 − (1 − 5%) ^ 100 = 99.4%.<br>
+<em>Think: "One minus the chance that none passes."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> judging a token by its price alone. <span class="right">Right:</span> multiply by the supply: £500 million in circulation here.</li>
+<li><span class="wrong">Wrong:</span> ignoring the tokens still to come. <span class="right">Right:</span> the fully diluted value is 5.0 times the market value here.</li>
+<li><span class="wrong">Wrong:</span> thinking Bitcoin issues exactly 21 million. <span class="right">Right:</span> the halvings approach it and stop just short.</li>
+<li><span class="wrong">Wrong:</span> trusting a signal because it passed a test. <span class="right">Right:</span> of 100 tests of nothing, about 5 pass.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Market value = price × circulating
+Fully diluted = price × maximum
+Same value: × old ÷ new supply
+Halving series: 2 × first era
+At least one: 1 − (1 − α) ^ n</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Supply turns a price into a value, and schedules can be read ahead.</li>
+<li>Testing many ideas finds some by chance.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbp" data-answer="500">
+<p class="pq-q"><strong>1.</strong> What is the market value of 100 million tokens at £5, in millions of pounds?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£500</strong></p>
+<p>£5 × 100 million = £500 million.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec1" data-answer="5">
+<p class="pq-q"><strong>2.</strong> What is the ratio of fully diluted value to market value?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>5.0</strong></p>
+<p>500 million ÷ 100 million = 5.0.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="2">
+<p class="pq-q"><strong>3.</strong> If the market value stays the same after the cliff, what is each token worth?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£2.00</strong></p>
+<p>£5 × 100 million ÷ 250 million = £2.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="count" data-answer="10500000">
+<p class="pq-q"><strong>4.</strong> How many coins did Bitcoin's first era of 210,000 blocks issue?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>10,500,000</strong></p>
+<p>210,000 × 50 = 10,500,000.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.008253768844221106">
+<p class="pq-q"><strong>5.</strong> What share of a supply of 19,900,000 is a year's issuance of 164,250?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.83%</strong></p>
+<p>164,250 ÷ 19,900,000 = 0.83%.</p>
+</details>
+</div>
+<div class="box pq" data-format="countRound" data-answer="5">
+<p class="pq-q"><strong>6.</strong> Of 100 signals that mean nothing, tested at 5%, about how many pass?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>5</strong></p>
+<p>100 × 5% = 5.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="tokensupply">
+<h2>Tool: Token supply calculator</h2>
+<p>Type a price, the circulating and maximum supply and an unlock, then a number of tests and their significance level. It works out the two values, each token's share of an unchanged market value, and the signals passing by chance.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 7 turns to how prices move against leveraged positions: liquidation cascades, worked as arithmetic.</p>
+</div>
+</main>
+<!-- gen:crypto-notice -->
+<aside class="mw-notice" role="note"><strong>Cryptoassets are not regulated in the UK. Capital at risk.</strong></aside>
+<!-- /gen:crypto-notice -->
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/crypto-engine.js"></script>
+<script src="/assets/crypto-tools.js"></script>
+</body>
+</html>
