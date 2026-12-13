@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calls and puts: Options Maths Module 1 | MathsWins</title>
+<meta name="description" content="What calls and puts pay at expiry, profit and break-even for buyer and seller, intrinsic and time value, and how a call and a put are tied together.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/options/module-1/">
+<meta property="og:title" content="Calls and puts: Options Maths Module 1">
+<meta property="og:description" content="What calls and puts pay at expiry, profit and break-even for buyer and seller, intrinsic and time value, and how a call and a put are tied together.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/options/module-1/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Calls and puts","description":"What calls and puts pay at expiry, profit and break-even for buyer and seller, intrinsic and time value, and how a call and a put are tied together.","url":"https://mathswins.co.uk/academy/options/module-1/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Options Maths","url":"https://mathswins.co.uk/academy/options/","offers":{"@type":"Offer","price":"9.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/options/01.js. Do not edit by hand. -->
+<main class="lesson" data-course="options" data-module="1">
+
+<div class="kicker"><a href="/academy/options/">Options Maths</a> · Module 1</div>
+<h1>Calls and puts</h1>
+<p class="sub">What an option is, what calls and puts pay at expiry, the price at which a buyer breaks even, intrinsic and time value, and why a call and a put are tied together.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A share trades at £100. A call on it with a strike of £100, expiring in a month, costs £4. A month later the share is at £115.</p>
+<p>What did the call make, and how does that compare with buying the share? What happens if the share ends at £95 instead? And if a call costs £8 with the share at £105, what must the put with the same strike cost?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A call pays the share price less the strike when that is positive and nothing otherwise, a put the other way round; the premium is the price of that right, and a call and a put with the same strike differ by what the share is worth against the strike.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Rights, not duties</div>
+<div><b>2</b>Payoffs and break-even</div>
+<div><b>3</b>Intrinsic value and time value</div>
+<div><b>4</b>A call and a put together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out what a call or a put pays at expiry, and the buyer's and the seller's profit.</li>
+<li>Work out the share price at which a buyer breaks even.</li>
+<li>Split an option's price into intrinsic value and time value.</li>
+<li>Use the tie between a call and a put to find one price from the other, with interest left out.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Every later idea in this course, from the binomial model to Black-Scholes, is a way of putting a price on these payoffs. Get the payoffs exact first.</div>
+
+<h2><span class="num">1</span>Rights, not duties</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Option</dfn>: a contract giving its buyer the right, but not the duty, to buy or sell something at a fixed price up to a fixed date. A <dfn>call</dfn> is the right to buy; a <dfn>put</dfn>, the right to sell. The <dfn>strike</dfn> is the fixed price, the <dfn>expiry</dfn> the fixed date, the <dfn>premium</dfn> the price paid for the option, and to <dfn>exercise</dfn> is to use the right.</p></div>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>Suppose you pay a seller £5,000 for the right to buy a house at £300,000 within three months, the fee kept either way. If houses like it rise to £350,000, you buy and come out £45,000 ahead after the fee. If they fall, you walk away and lose the fee, however far they fall. Where the comparison stops: a house is a one-off deal between two people; a share option is usually a standard contract, traded on an exchange, that buyer and seller can each sell on before expiry.</p></div>
+<p>Suppose a share trades at £100, and a call on it with a strike of £100, expiring in a month, costs £4. In this module the options are European: they can be exercised only at expiry, and each is for one share.</p>
+<div class="box example"><span class="tag">Worked example: the share ends at £115</span>
+<div class="mb">Call pays: £115 − £100 = £15
+Profit: £15 − £4 = £11
+Return: £11 ÷ £4 = <span class="hl">275%</span>
+The share instead:
+  £15 ÷ £100 = 15%</div>
+<p class="pln">At £115 the call is exercised: it buys at £100 something worth £115, a gain of £15, and £11 after the premium. That is 275% of the £4 paid, against 15% for the share bought outright.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>The call returned 275% and the share 15%. So is the call the better buy?</p>
+<details><summary>Show the answer</summary>
+<p><strong>Not on that evidence.</strong> At £95 the call is not exercised and the whole £4 is lost, a return of minus one hundred per cent, while the share loses £5, 5% of its price. The call makes every percentage bigger, losses as well as gains; which is better depends on the chances of each price, which this module has not yet touched.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A call is the right to buy at the strike; a put, the right to sell.</li>
+<li>The buyer pays the premium and need not exercise.</li>
+<li>An option makes percentage gains and losses bigger than the share's.</li></ol></div>
+
+<h2><span class="num">2</span>Payoffs and break-even</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Payoff</dfn>: what an option is worth at expiry, before taking off the premium. <dfn>Break-even price</dfn>: the share price at expiry at which a buyer's payoff exactly repays the premium.</p></div>
+<p>A call is exercised only when the share is above the strike, and then pays the difference; a put only when the share is below it. In symbols, with S the share price at expiry and K the strike:</p>
+<div class="box example"><span class="tag">Worked example: the call at five prices</span>
+<div class="mb">Call payoff: the larger of
+  S − K and £0
+Put payoff: the larger of
+  K − S and £0
+Call break-even:
+  £100 + £4 = <span class="hl">£104</span></div>
+<p class="pln">The call pays nothing below £100 and a pound more for each pound above it. It repays its £4 premium at £104; above that it is in profit.</p></div>
+<div class="tw"><table><thead><tr><th class="n">Share at expiry</th><th class="n">Call pays</th><th class="n">Buyer's profit</th></tr></thead>
+<tbody><tr><td class="n">£95</td><td class="n">£0</td><td class="n">−£4</td></tr><tr><td class="n">£100</td><td class="n">£0</td><td class="n">−£4</td></tr><tr><td class="n">£104</td><td class="n">£4</td><td class="n">£0</td></tr><tr><td class="n">£115</td><td class="n">£15</td><td class="n">+£11</td></tr><tr><td class="n">£120</td><td class="n">£20</td><td class="n">+£16</td></tr></tbody></table></div>
+<p>A put works the same way downwards. Suppose a put with a strike of £100 and a month to run costs £4, and the share ends at £82.</p>
+<div class="box example"><span class="tag">Worked example: a put</span>
+<div class="mb">Put pays: £100 − £82 = £18
+Profit: £18 − £4 = <span class="hl">£14</span>
+Break-even:
+  £100 − £4 = £96</div>
+<p class="pln">The put sells at £100 a share worth £82, a payoff of £18 and a profit of £14. It breaks even with the share at £96; above £100 it is not exercised and the buyer loses the £4.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Is it a call or a put? A call: is the share above the strike? Then it pays the gap; if not, nothing. Take off what I paid."</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Who sells an option, and what can they lose?</p>
+<p>The seller takes the premium and must pay the payoff. Their profit is the buyer's profit turned round: at £115 the call seller is £11 down, and at £120 £16 down. A call seller's loss has no limit, because a share price has none; a put seller's is at most the strike less the premium, if the share falls to nothing. Whether selling pays on average depends on the chances of each price, which no payoff table shows.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Call payoff: the larger of S − K and nothing; put payoff: the larger of K − S and nothing.</li>
+<li>Break-even: strike + premium for a call, strike − premium for a put.</li>
+<li>The seller's profit is the buyer's, turned round.</li></ol></div>
+
+<h2><span class="num">3</span>Intrinsic value and time value</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Intrinsic value</dfn>: what an option would pay if it were exercised now: the larger of S − K and nothing for a call. <dfn>Time value</dfn>: the rest of its price. An option with intrinsic value is <dfn>in the money</dfn>; one whose strike equals the share price is at the money; one with none, and a strike away from the price, is out of the money.</p></div>
+<div class="box example"><span class="tag">Worked example: a call in the money</span>
+<div class="mb">Share £105, strike £100, call £8
+Intrinsic:
+  £105 − £100 = £5
+Time value:
+  £8 − £5 = <span class="hl">£3</span></div>
+<p class="pln">Of the £8 price, £5 could be had now by exercising; the other £3 is paid for the chance that the share moves further before expiry.</p></div>
+<p>At expiry there is no time left, so the time value is nothing and the price is the payoff. The opening call, at the money with the share at £100, is all time value: £4.</p>
+<div class="box rule"><span class="tag">The rule: five things set an option's price</span>
+<p>The share price against the strike; the time to expiry; how much the share price moves about (its volatility, Module 2); the rate of interest; and any dividends the share pays before expiry. Modules 3 and 4 turn these into a price.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Price = intrinsic value + time value.</li>
+<li>At expiry, time value is nothing.</li>
+<li>An at-the-money option is all time value.</li></ol></div>
+
+<h2><span class="num">4</span>A call and a put together</h2>
+<p>Buy the call with a strike of £100 and sell the put with the same strike and expiry. At expiry exactly one of them pays, whatever the share does.</p>
+<div class="box example"><span class="tag">Worked example: the pair at expiry</span>
+<div class="mb">Share at £120:
+  call pays £20; put pays nothing
+Share at £80:
+  call pays nothing; you pay £20
+Either way: S − K</div>
+<p class="pln">At £120 you collect £20 on the call; at £80 you pay £20 on the put you sold. Every pound the share ends above or below £100 is a pound to you or from you: the pair pays S − K.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>The pair pays S − K at expiry. Is buying a call and selling a put the same as owning the share?</p>
+<details><summary>Show the answer</summary>
+<p><strong>Not quite.</strong> Owning the share pays S at expiry and costs £100 today. The pair pays S − K: it is the share bought with K borrowed and repaid at expiry. It leaves out dividends, too, which the owner of the share gets and the pair does not.</p>
+</details></div>
+<p>Two things that pay the same at expiry must cost the same today, or someone could buy the cheaper, sell the dearer and keep the difference whatever happens. So call − put = today's price of S − K. Leave out interest and dividends, and that is S − K at today's share price. This tie is called put-call parity.</p>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Call £115: £11 profit, 275%
+Share £115: £15, 15%
+Call at £95: loses £4
+Put, no interest:
+  £8 − (£105 − £100)
+= <span class="hl">£3</span></div>
+<p class="pln">The call makes £11, 275% of its price, where the share makes 15%; at £95 the call loses all £4. With the share at £105 and the call at £8, parity with interest left out puts the put at £3: the call is worth £5 more because the share is £5 above the strike.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">What does interest change?</p>
+<p>Borrowing K until expiry costs less than K today, because the loan earns interest; so the pair is worth S less today's value of K, a little more than S − K. For European options on a share with no dividends the exact tie is call − put = S − K × e to the power −rT, with r the yearly rate taken continuously and T the years to expiry (J. C. Hull, Options, Futures, and Other Derivatives, the chapter on properties of stock options). Module 3 shows where today's value of K comes from.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> A call with a strike of £100 cost £4. The share ends at £120. What is the buyer's profit?</p>
+<p><strong>Q2.</strong> At what share price does a put with a strike of £100, bought for £4, break even?</p>
+<p><strong>Q3.</strong> A call with a strike of £100 costs £8 with the share at £105. What is its time value?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £16.</strong> £120 − £100 = £20; £20 − £4 = £16.<br>
+<em>Think: "Twenty above the strike, less the four I paid."</em></p>
+<p><strong>Q2. £96.</strong> £100 − £4 = £96.<br>
+<em>Think: "A put pays below the strike, so its break-even is below it."</em></p>
+<p><strong>Q3. £3.</strong> £105 − £100 = £5; £8 − £5 = £3.<br>
+<em>Think: "Five is there now; the rest is for what might happen."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> a call with a 275% return is the better buy. <span class="right">Right:</span> it also loses all its premium where the share loses 5%.</li>
+<li><span class="wrong">Wrong:</span> a call breaks even at the strike. <span class="right">Right:</span> it must repay its premium too: £104 here.</li>
+<li><span class="wrong">Wrong:</span> an option is worth only what it would pay now. <span class="right">Right:</span> before expiry it has time value as well: £3 in the example.</li>
+<li><span class="wrong">Wrong:</span> a bought call and a sold put are the same as owning the share. <span class="right">Right:</span> they pay S − K: the share bought with K borrowed, without its dividends.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Call payoff: larger of S − K and £0
+Put payoff: larger of K − S and £0
+Buyer's profit = payoff − premium
+Seller's profit = premium − payoff
+Break-even: call K + premium,
+  put K − premium
+Price = intrinsic + time value
+Call − put = S − K, no interest</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A bought call and a sold put pay S − K at expiry.</li>
+<li>So the call and the put differ in price by today's value of S − K.</li>
+<li>With interest, K is replaced by its value today.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbp" data-answer="15">
+<p class="pq-q"><strong>1.</strong> A call with a strike of £100 cost £4. What does it pay with the share at £115 at expiry?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£15</strong></p>
+<p>£115 − £100 = £15.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="11">
+<p class="pq-q"><strong>2.</strong> And what is the buyer's profit?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£11</strong></p>
+<p>£15 − £4 = £11.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="104">
+<p class="pq-q"><strong>3.</strong> At what share price does that call break even?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£104</strong></p>
+<p>£100 + £4 = £104.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="14">
+<p class="pq-q"><strong>4.</strong> A put with a strike of £100 cost £4. What is the buyer's profit with the share at £82 at expiry?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£14</strong></p>
+<p>£100 − £82 = £18; £18 − £4 = £14.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="3">
+<p class="pq-q"><strong>5.</strong> With interest left out, a call costs £8 with the share at £105 and a strike of £100. What does the put with the same strike and expiry cost?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£3</strong></p>
+<p>Call − put = S − K, so the put is £8 − (£105 − £100) = £3.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;The premium&quot;,&quot;The strike&quot;,&quot;There is no limit&quot;]" data-answer="There is no limit">
+<p class="pq-q"><strong>6.</strong> What is the most the seller of a call can lose?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>There is no limit</strong></p>
+<p>The seller pays S − K above the strike, and a share price has no ceiling.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="optpayoff">
+<h2>Tool: Option payoff calculator</h2>
+<p>Choose a call or a put, bought or sold, and type the strike, the premium and a share price at expiry. It works out the payoff, the profit, the break-even price and the most the position can make and lose.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 2 turns to the price before expiry: expected values, how far a share price spreads, what volatility measures, and why an average payoff is not the price.</p>
+</div>
+</main>
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:risk-notice -->
+<aside class="mw-notice" role="note"><strong>Capital at risk.</strong> The value of an investment can fall as well as rise, and leveraged products can lose more than the money first put in, or lose it quickly.</aside>
+<!-- /gen:risk-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/options-engine.js"></script>
+<script src="/assets/options-tools.js"></script>
+</body>
+</html>
