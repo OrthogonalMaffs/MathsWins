@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamma, theta, vega, rho: Options Maths Module 6 | MathsWins</title>
+<meta name="description" content="The other four Greeks: gamma, theta per day, vega and rho per point, worked on one call, and the Black-Scholes equation that links gamma and theta.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/options/module-6/">
+<meta property="og:title" content="Gamma, theta, vega, rho: Options Maths Module 6">
+<meta property="og:description" content="The other four Greeks: gamma, theta per day, vega and rho per point, worked on one call, and the Black-Scholes equation that links gamma and theta.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/options/module-6/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Gamma, theta, vega, rho","description":"The other four Greeks: gamma, theta per day, vega and rho per point, worked on one call, and the Black-Scholes equation that links gamma and theta.","url":"https://mathswins.co.uk/academy/options/module-6/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Options Maths","url":"https://mathswins.co.uk/academy/options/","offers":{"@type":"Offer","price":"9.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/options/06.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="options" data-module="6">
+
+<div class="kicker"><a href="/academy/options/">Options Maths</a> · Module 6</div>
+<h1>Gamma, theta, vega, rho</h1>
+<p class="sub">How fast delta changes, what an option loses as each day passes, how far its price moves with volatility and with interest, and the equation that ties gamma to theta.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Module 4's call: share £100, strike £100, three months, volatility 20%, interest 4%. Its delta is 0.5596.</p>
+<p>What will its delta be if the share rises £1? How much value does it lose in a day if nothing else changes? How much does it gain if the volatility rises 5 points, or the interest rate one point?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Gamma is how fast delta moves with the share, theta what each day costs, vega and rho what a point of volatility or interest is worth; in the model, what a hedged option earns from gamma is what it pays in theta.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Gamma</div>
+<div><b>2</b>Theta</div>
+<div><b>3</b>Vega and rho</div>
+<div><b>4</b>How they fit together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out gamma, and use it to estimate the next delta.</li>
+<li>Work out theta for a day, and say how it changes as expiry nears.</li>
+<li>Use vega and rho to estimate the effect of a change in volatility or interest.</li>
+<li>Check the Black-Scholes equation on an example, and explain the trade-off between gamma and theta.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Options Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="options.basic"></span></div><div class="range"><span data-tier-range="options.basic"></span></div><a class="buy" href="https://buy.stripe.com/6oU14gcrrdS76wPgPncwg0H" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="options.advanced"></span></div><div class="range"><span data-tier-range="options.advanced"></span></div><a class="buy" href="https://buy.stripe.com/5kQ7sEdvvbJZf3l6aJcwg0J" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="options.master"></span></div><div class="range"><span data-tier-range="options.master"></span></div><a class="buy" href="https://buy.stripe.com/14A28k7778xN4oHaqZcwg0I" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/options/">See everything in Options Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Delta tells you about a small move in the share. These four cover everything else that moves an option's price: bigger moves, time, volatility and rates.</div>
+
+<h2><span class="num">1</span>Gamma</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Gamma</dfn>: how much delta changes for each £1 the share moves. In the Black-Scholes model it is the height of the normal curve at d₁ divided by S σ√T, the same for a call and a put.</p></div>
+<div class="box example"><span class="tag">Worked example: gamma</span>
+<div class="mb">Height at d₁: e to the power
+  −(0.1500)² ÷ 2, over √(2π)
+= 0.394479
+σ√T: 0.20 × 0.500000 = 0.100000
+Gamma: 0.394479 ÷ (£100 × 0.100000)
+= <span class="hl">0.0394</span>
+Next delta: 0.559618 + 0.039448
+= 0.5991</div>
+<p class="pln">A £1 rise should lift delta from 0.5596 to about 0.5991. Worked again with the share at £101, delta is 0.5985.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Gamma is the curve in the price: delta is the slope, gamma how quickly the slope turns."</p></div>
+<p>Gamma is largest for an option at the money near expiry, where a small move can decide whether it ends in or out of the money (the table in section 2). That is when a delta hedge, from Module 5, goes out of date fastest.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Gamma = curve height at d₁ ÷ (S σ√T).</li>
+<li>New delta ≈ delta + gamma × move.</li>
+<li>Largest at the money, near expiry.</li></ol></div>
+
+<h2><span class="num">2</span>Theta</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Theta</dfn>: how much the price changes as time passes with nothing else changing, given here as the price lost in one calendar day (a year's theta divided by 365).</p></div>
+<p>For a call, theta has two parts: the fading chance of a move, and the strike's value today creeping up as expiry nears.</p>
+<div class="box example"><span class="tag">Worked example: a day's theta</span>
+<div class="mb">Time part: £100 × 0.394479 × 0.20
+  ÷ (2 × 0.500000)
+= 7.889587
+Interest part: 0.04 × £100
+  × e to the power −rT × N(d₂)
+= 2.059061
+A year: 7.889587 + 2.059061
+= 9.9486
+A day: 9.948648 ÷ 365
+= <span class="hl">£0.0273</span></div>
+<p class="pln">If nothing else changes, the call loses about £0.0273 a day. Worked again with a day less to run, it loses £0.0273.</p></div>
+<p>Theta is not the same every day. The table works the call at the money with different times left.</p>
+<div class="tw"><table><thead><tr><th class="n">Days left</th><th class="n">Price</th><th class="n">Lost a day</th><th class="n">Gamma</th></tr></thead>
+<tbody><tr><td class="n">365</td><td class="n">£9.93</td><td class="n">£0.0161</td><td class="n">0.0191</td></tr><tr><td class="n">180</td><td class="n">£6.57</td><td class="n">£0.0209</td><td class="n">0.0278</td></tr><tr><td class="n">90</td><td class="n">£4.45</td><td class="n">£0.0274</td><td class="n">0.0397</td></tr><tr><td class="n">30</td><td class="n">£2.45</td><td class="n">£0.0436</td><td class="n">0.0693</td></tr><tr><td class="n">7</td><td class="n">£1.14</td><td class="n">£0.0844</td><td class="n">0.1439</td></tr><tr><td class="n">1</td><td class="n">£0.42</td><td class="n">£0.2143</td><td class="n">0.3810</td></tr></tbody></table></div>
+<p class="pln">Each day costs more as expiry nears, and gamma rises with it: an at-the-money option on its last day loses £0.2143 a day against £0.0161 a year out.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Does this call lose more in its last 30 days than in the 150 days before them, from 180 days out to 30?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> From 180 days to 30 it falls from £6.57 to £2.45, £4.12; in the last 30 days it loses £2.45. Each day costs more near the end, but there are far fewer of them.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Theta: the price lost each day, nothing else changing.</li>
+<li>It grows as expiry nears, for an option at the money.</li>
+<li>More per day near the end is not more in total.</li></ol></div>
+
+<h2><span class="num">3</span>Vega and rho</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Vega</dfn>: how much the price changes for one point (a hundredth) of volatility. <dfn>Rho</dfn>: how much it changes for one point of the interest rate.</p></div>
+<div class="box example"><span class="tag">Worked example: vega</span>
+<div class="mb">Vega: £100 × 0.500000 × 0.394479
+  ÷ 100
+= <span class="hl">£0.1972</span>
+Up 5 points: 0.197240 × 5
+= £0.9862
+Formula at 25%: £5.472087 − £4.485236
+= £0.9869</div>
+<p class="pln">Each point of volatility is worth about £0.1972, so 5 points about £0.9862; the formula at 25% gives £0.9869. Vega is the same for a call and a put, and larger the longer the option has to run.</p></div>
+<div class="box example"><span class="tag">Worked example: rho</span>
+<div class="mb">Rho: £100 × 0.25 × e to the
+  power −rT × N(d₂) ÷ 100
+= <span class="hl">£0.1287</span>
+Formula at 5%: £4.614997 − £4.485236
+= £0.1298</div>
+<p class="pln">A point more interest is worth about £0.1287 to the call; the formula at 5% gives £0.1298. A put's rho is negative. For a three-month option rho is small; it grows with the time to expiry.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Vega is £0.1972. Does the call gain £0.1972 for each 1% rise in volatility, from 20% to 20% × 1.01?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: per point.</strong> Vega is per point of volatility, from 20% to 25% being 5 points. A rise of 1% of 20% is a fifth of a point.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Vega: change per point of volatility; the same for calls and puts.</li>
+<li>Rho: change per point of interest; positive for calls, negative for puts.</li>
+<li>Both grow with the time to expiry.</li></ol></div>
+
+<h2><span class="num">4</span>How they fit together</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Black-Scholes equation</dfn>: in the model, any option's price V satisfies theta + ½σ²S² × gamma + r S × delta = r V, with theta per year.</p></div>
+<p>The equation says that an option hedged with delta shares, which grows like money in the bank, gains from the share's moves through gamma exactly what it loses through theta, when the share moves as much as the model's volatility says. Check it on the example, with theta a year as minus the loss.</p>
+<div class="box example"><span class="tag">Worked example: the equation</span>
+<div class="mb">Moves: 0.20² × £100² × 0.039448
+  ÷ 2 = 7.889587
+Drift: 0.04 × £100 × N(0.1500)
+= 2.238471
+Left: 7.889587 + 2.238471
+  − 9.948648 = 0.1794
+Right: 0.04 × 4.485236 = 0.1794</div>
+<p class="pln">Both sides come to 0.1794. Whoever holds the option pays 9.9486 a year in theta and gains 7.889587 a year from moves through gamma, at the model's volatility; whoever sells it has the opposite. Neither side wins on average if the share moves exactly as the volatility in the price says.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">So is buying or selling options better?</p>
+<p>Neither, in the model: the equation balances. A holder does better if the share moves more than the volatility in the price implied, and worse if it moves less; a seller the reverse. Which happens isn't known in advance, and Module 7 shows how to read the volatility a price implies.</p></div>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Next delta: 0.559618 + 0.039448
+= 0.5991
+A day: 9.948648 ÷ 365
+= £0.0273
+Up 5 points: 0.197240 × 5
+= £0.9862
+Up a point of interest: £0.1287</div>
+<p class="pln">After a £1 rise delta is about 0.5991; a day costs about £0.0273; 5 points of volatility add about £0.9862 and a point of interest about £0.1287.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> Delta is 0.5596 and gamma 0.0394. About what is delta after a £1 rise?</p>
+<p><strong>Q2.</strong> Vega is £0.1972. About how much does a rise of 5 points in volatility add?</p>
+<p><strong>Q3.</strong> Does an at-the-money option lose more in its last month than in the five months before?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 0.5991.</strong> 0.559618 + 0.039448 = 0.5991.<br>
+<em>Think: "Gamma is delta's delta."</em></p>
+<p><strong>Q2. £0.9862.</strong> 0.197240 × 5 = £0.9862.<br>
+<em>Think: "Per point, times the points."</em></p>
+<p><strong>Q3. No.</strong> From 180 days to 30 it loses £4.12; in the last 30 days, £2.45.<br>
+<em>Think: "Dearer days, fewer of them."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> theta is the same every day. <span class="right">Right:</span> £0.0161 a day a year out, £0.2143 on the last day.</li>
+<li><span class="wrong">Wrong:</span> vega is per 1% of the volatility. <span class="right">Right:</span> it is per point: £0.1972 per point here.</li>
+<li><span class="wrong">Wrong:</span> the last month costs more than the months before. <span class="right">Right:</span> £4.12 from 180 days to 30, £2.45 after.</li>
+<li><span class="wrong">Wrong:</span> gamma and theta are separate risks. <span class="right">Right:</span> the equation ties them: 0.1794 = 0.1794.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">n(d₁) = e^(−d₁² ÷ 2) ÷ √(2π)
+Gamma = n(d₁) ÷ (S σ√T)
+Call theta a year = −S n(d₁) σ
+  ÷ (2√T) − r K e^(−rT) N(d₂)
+Vega a point = S √T n(d₁) ÷ 100
+Call rho a point
+  = K T e^(−rT) N(d₂) ÷ 100
+θ + ½σ²S²Γ + rSΔ = rV</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Gamma: delta's rate of change.</li>
+<li>Theta, vega, rho: time, volatility, interest.</li>
+<li>Gamma and theta balance in the model.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="dec4" data-answer="0.039447933090788895">
+<p class="pq-q"><strong>1.</strong> What is the call's gamma?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.0394</strong></p>
+<p>0.394479 ÷ (£100 × 0.100000) = 0.0394.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec4" data-answer="0.5990656254610314">
+<p class="pq-q"><strong>2.</strong> About what is delta after a £1 rise?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.5991</strong></p>
+<p>0.559618 + 0.039448 = 0.5991.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp4" data-answer="0.027256569674733878">
+<p class="pq-q"><strong>3.</strong> How much does the call lose in a day, nothing else changing?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£0.0273</strong></p>
+<p>9.948648 ÷ 365 = £0.0273.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp4" data-answer="0.19723966545394447">
+<p class="pq-q"><strong>4.</strong> What is the call's vega, per point?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£0.1972</strong></p>
+<div class="mb">Vega: £100 × 0.500000
+  × 0.394479 ÷ 100
+= £0.1972</div>
+<p class="pln">Per point of volatility.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp4" data-answer="0.9861983272697223">
+<p class="pq-q"><strong>5.</strong> About how much does a 5-point rise in volatility add?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£0.9862</strong></p>
+<p>0.197240 × 5 = £0.9862.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;deep in the money, a year out&quot;,&quot;at the money, near expiry&quot;,&quot;far out of the money, near expiry&quot;]" data-answer="at the money, near expiry">
+<p class="pq-q"><strong>6.</strong> Gamma is largest for an option:</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>at the money, near expiry</strong></p>
+<p>At the money: 0.0191 a year out, 0.3810 with a day left.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;always more than its theta&quot;,&quot;balanced by its theta&quot;,&quot;unrelated to theta&quot;]" data-answer="balanced by its theta">
+<p class="pq-q"><strong>7.</strong> In the model, what a delta-hedged option gains from gamma is:</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>balanced by its theta</strong></p>
+<p>The equation: 7.889587 + 2.238471 − 9.948648 = 0.1794, and 0.04 × 4.485236 = 0.1794.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="greeks">
+<h2>Tool: Greeks calculator</h2>
+<p>Choose a call or a put and type the five inputs. It works out all five Greeks, with theta per day and vega and rho per point, and checks the Black-Scholes equation.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 7 turns to implied volatility: the volatility that makes the formula give a traded price, and what the prices at different strikes say about it.</p>
+</div>
+</main>
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:risk-notice -->
+<aside class="mw-notice" role="note"><strong>Capital at risk.</strong> The value of an investment can fall as well as rise, and leveraged products can lose more than the money first put in, or lose it quickly.</aside>
+<!-- /gen:risk-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/options-engine.js"></script>
+<script src="/assets/options-tools.js"></script>
+</body>
+</html>

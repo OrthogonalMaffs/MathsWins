@@ -54,7 +54,7 @@ academy/                            # Courses (see academy-courses.md)
   trading/
     module-1/ … module-3/           # Lesson pages, as poker/module-1/; the later modules still open in the course page (see PROJECT.md §Roadmap)
   options/
-    module-1/ … module-3/           # Lesson pages, as poker/module-1/; the later modules still open in the course page (see PROJECT.md §Roadmap)
+    module-1/ … module-6/           # Lesson pages, as poker/module-1/; the later modules still open in the course page (see PROJECT.md §Roadmap)
   crypto-trading/                   # index.html plus modules/ (modules 7 onward, each a .js file the page loads)
     module-1/ … module-6/           # Lesson pages, as poker/module-1/
 
@@ -148,8 +148,8 @@ assets/
   trading-tools.js                  # The trading lesson tools (tradecost, rr, possize, tradeedge, survivors, drawdown), registered with lesson-tools.js
   crypto-engine.js                  # Crypto trading: fixed fees and the rise to break even, stablecoin peg bands, loans against crypto and their liquidation, simple and log returns, volatility over time, the normal curve's tails, volatility drag, liquidation prices for long and short positions, the chance of touching them under a random walk, funding, the constant-product pool and impermanent loss, funding over time and the cash-and-carry, token supply and unlocks, Bitcoin's issuance, and signals found by chance; tested by scripts/test-crypto-engine.js
   crypto-tools.js                   # The crypto trading lesson tools (chaincost, cryptovol, liqprice, poolloss, fundcost, tokensupply), registered with lesson-tools.js
-  options-engine.js                 # Options: payoffs and profits, intrinsic and time value, put-call parity, price ranges on the log scale, the normal curve, Black-Scholes, the one-step hedge and risk-neutral chance, binomial trees and the Cox-Ross-Rubinstein tree; tested by scripts/test-options-engine.js
-  options-tools.js                  # The options lesson tools (optpayoff, optrange, optbinom), registered with lesson-tools.js
+  options-engine.js                 # Options: payoffs and profits, intrinsic and time value, put-call parity, price ranges on the log scale, the normal curve, Black-Scholes and its Greeks (delta, gamma, theta, vega, rho), the one-step hedge and risk-neutral chance, binomial trees and the Cox-Ross-Rubinstein tree; tested by scripts/test-options-engine.js
+  options-tools.js                  # The options lesson tools (optpayoff, optrange, optbinom, bsprice, optdelta, greeks), registered with lesson-tools.js
   poker-tools.js                    # The poker lesson tools (combos, shove, deal, bubble, bluff, sizing, reads, bankroll, swings, tilt, bully), registered with lesson-tools.js
   poker-engine.js                   # Poker hands, ranges, equity, short-stack sums, ICM, deals, all-in pressure, bluffs, bet sizes, reads, bankroll, swings and the hand ranking; tested by scripts/test-poker-engine.js
   cards.css                         # How a playing card looks; the four-colour deck
@@ -199,7 +199,7 @@ scripts/
   test-trading-tools.js             # Runs the trading tools on many inputs; every line of working must give the result shown (working-check.js)
   test-crypto-engine.js             # /assets/crypto-engine.js against direct sums, numerical integration, closed forms, a simulation and the lessons' own figures
   test-crypto-tools.js              # Runs the crypto trading tools on many inputs; every line of working must give the result shown (working-check.js)
-  test-options-engine.js            # /assets/options-engine.js against published values (the normal curve, Hull's Black-Scholes example), every path of small trees, parity, convergence and simulation
+  test-options-engine.js            # /assets/options-engine.js against published values (the normal curve, Hull's Black-Scholes example and Greeks), every path of small trees, parity, convergence, simulation, finite differences and the Black-Scholes equation
   test-options-tools.js             # Runs the options tools on many inputs; every line of working must give the result shown (working-check.js)
   test-casino-tools.js              # Runs the casino tools on many inputs; every line of working must give the result shown (working-check.js)
   test-betting-engine.js            # /assets/betting-engine.js against exact whole-number and fraction arithmetic and a search of every fraction
