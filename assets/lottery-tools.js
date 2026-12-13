@@ -20,7 +20,7 @@
   var parts = T.parts;
   var el = parts.el, field = parts.field, button = parts.button, mathsBox = parts.mathsBox,
     plain = parts.plain, problem = parts.problem, show = parts.show, fixed = parts.fixed,
-    grouped = parts.grouped, select = parts.select, number = parts.number, pct = parts.pct;
+    grouped = parts.grouped, select = parts.select, number = parts.number, pct = parts.pct, placesOf = parts.placesOf;
 
   // A whole number typed in a field, or NaN.
   function wholeNumber(text) { var t = String(text).trim(); return /^\d{1,3}$/.test(t) ? Number(t) : NaN; }
@@ -165,27 +165,30 @@
       var r = Number(roundsIn.value), f = L.fixedValue(LT, prizes);
       var fund = share / 100 * price, value = L.lineValue(f.total, r, share / 100, price), perLine = f.total * r;
       var values = f.parts.map(function (p) { return p.value; });
-      var dp = placesFor([
-        { of: values, op: '+', is: f.total },
-        { of: [f.total], op: '*', by: r, is: perLine },
-        { of: [perLine, fund], op: '+', is: value },
-        value <= price ? { of: [price, value], op: '-', is: price - value } : { of: [value, price], op: '-', is: value - price }
-      ], 4);
+      // Each figure is shown with enough places that the line worked from it gives the next result,
+      // working back from the value at four places: a figure used as working may need more places
+      // than the result it gives (shownSoThat), so one count of places for every line can fall short.
+      var dp = 4, shownAt = function (x, places) { return Number(N.decimals(x, places)); };
+      var dpLine = placesOf(N.shownSoThat(perLine, dp, function (x) { return N.decimals(x + shownAt(fund, 12), dp) === N.decimals(value, dp); }));
+      var dpTotal = placesOf(N.shownSoThat(f.total, dpLine, function (x) { return N.decimals(x * r, dpLine) === N.decimals(perLine, dpLine); }));
+      var dpParts = dpTotal;
+      while (dpParts < 12 && N.decimals(values.reduce(function (t, x) { return t + shownAt(x, dpParts); }, 0), dpTotal) !== N.decimals(f.total, dpTotal)) dpParts++;
+      var dpFund = Math.max(dp, dpLine);
       var lines = ['Per round, prize × lines ÷ ' + grouped(LT.lines) + ':'];
       f.parts.forEach(function (p) {
         var name = TIER_NAMES[LT.tiers.indexOf(p.tier)];
         lines.push(name + ':');
-        lines.push('  ' + prizeText(p.prize) + ' × ' + grouped(p.ways) + ' ÷ ' + grouped(LT.lines) + ' = ' + money(p.value, dp));
+        lines.push('  ' + prizeText(p.prize) + ' × ' + grouped(p.ways) + ' ÷ ' + grouped(LT.lines) + ' = ' + money(p.value, dpParts));
       });
       if (f.parts.length > 1) {
         lines.push('Per round:');
-        lines.push('  ' + values.map(function (x) { return money(x, dp); }).join(' + '));
-        lines.push('= ' + money(f.total, dp));
+        lines.push('  ' + values.map(function (x) { return money(x, dpParts); }).join(' + '));
+        lines.push('= ' + money(f.total, dpTotal));
       }
       lines.push('Fixed prizes per line:');
-      lines.push('  ' + money(f.total, dp) + ' × ' + r + ' = ' + money(perLine, dp));
-      lines.push('Jackpot fund: ' + fixed(share, 2) + '% × ' + money(price, 2) + ' = ' + money(fund, dp));
-      lines.push('Value: ' + money(perLine, dp) + ' + ' + money(fund, dp) + ' = ' + money(value, dp));
+      lines.push('  ' + money(f.total, f.parts.length > 1 ? dpTotal : dpParts) + ' × ' + r + ' = ' + money(perLine, dpLine));
+      lines.push('Jackpot fund: ' + fixed(share, 2) + '% × ' + money(price, 2) + ' = ' + money(fund, dpFund));
+      lines.push('Value: ' + money(perLine, dpLine) + ' + ' + money(fund, dpFund) + ' = ' + money(value, dp));
       if (value <= price) lines.push('Loss: ' + money(price, 2) + ' − ' + money(value, dp) + ' = ' + money(price - value, dp));
       else lines.push('Gain: ' + money(value, dp) + ' − ' + money(price, 2) + ' = ' + money(value - price, dp));
       lines.push('Paid back: ' + money(value, dp) + ' ÷ ' + money(price, 2) + ' = ' + N.percent(Number(N.decimals(value, dp)) / price, 1));

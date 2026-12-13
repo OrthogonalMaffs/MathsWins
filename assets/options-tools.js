@@ -164,10 +164,13 @@
       var qShown;
       if (n === 1) {
         var o = O.oneStep(type, S, K, u, d, g);
-        // Money to the places at which the hedge's cost adds up as shown.
-        var dp = N.placesForSums([{ of: [o.delta * S, o.borrow], op: '-', is: o.price }], 2);
+        // The price in pence; the shares' cost and the borrowing, which the price is worked from, with the
+        // places that subtraction needs (shownSoThat's rule for working): at the same places as the price,
+        // 48.333… − 38.666… can come out a unit short at every count of places.
+        var dp = 2, dpO = dp;
+        while (dpO < 10 && N.decimals(Number(N.decimals(o.delta * S, dpO)) - Number(N.decimals(o.borrow, dpO)), dp) !== N.decimals(o.price, dp)) dpO++;
         var deltaShown = N.shownSoThat(o.delta, 4, function (x) {
-          return roundsTo(x * S, o.delta * S, dp) && roundsTo((x * S * d - o.down) / g, o.borrow, dp);
+          return roundsTo(x * S, o.delta * S, dpO) && roundsTo((x * S * d - o.down) / g, o.borrow, dpO);
         });
         qShown = N.shownSoThat(q, 4, function (x) {
           return roundsTo((x * o.up + (1 - x) * o.down) / g, o.price, dp);
@@ -178,18 +181,18 @@
           'Shares to hold:',
           '  (' + money(o.up) + ' − ' + money(o.down) + ') ÷ (' + money(S * u) + ' − ' + money(S * d) + ')',
           '= ' + deltaShown,
-          'Shares cost: ' + deltaShown + ' × ' + money(S, 0) + ' = ' + money(o.delta * S, dp),
+          'Shares cost: ' + deltaShown + ' × ' + money(S, 0) + ' = ' + money(o.delta * S, dpO),
           'Borrow:',
           '  (' + deltaShown + ' × ' + money(S * d) + ' − ' + money(o.down) + ') ÷ ' + gShown,
-          '= ' + money(o.borrow, dp),
-          'Price: ' + money(o.delta * S, dp) + (o.borrow >= 0 ? ' − ' + money(o.borrow, dp) : ' + ' + money(-o.borrow, dp)) + ' = ' + money(o.price, dp),
+          '= ' + money(o.borrow, dpO),
+          'Price: ' + money(o.delta * S, dpO) + (o.borrow >= 0 ? ' − ' + money(o.borrow, dpO) : ' + ' + money(-o.borrow, dpO)) + ' = ' + money(o.price, dp),
           'q: (' + gShown + ' − ' + dShown + ') ÷ (' + uShown + ' − ' + dShown + ')',
           '= ' + qShown,
           'Average, discounted:',
           '  (' + qShown + ' × ' + money(o.up) + ' + ' + rest + ' × ' + money(o.down) + ') ÷ ' + gShown,
           '= ' + money(o.price, dp)
         );
-        var hedge = o.delta >= 0 ? 'holding ' + deltaShown + ' of a share and borrowing ' + money(o.borrow, dp) : 'selling ' + fixed(-o.delta, deltaShown.split('.')[1].length) + ' of a share short and lending ' + money(-o.borrow, dp);
+        var hedge = o.delta >= 0 ? 'holding ' + deltaShown + ' of a share and borrowing ' + money(o.borrow, dpO) : 'selling ' + fixed(-o.delta, deltaShown.split('.')[1].length) + ' of a share short and lending ' + money(-o.borrow, dpO);
         var text = 'The ' + name + ' pays ' + money(o.up) + ' if the share rises to ' + money(S * u) + ' and ' + money(o.down) + ' if it falls to ' + money(S * d) + '. ' +
           'It is copied exactly by ' + hedge + ', which costs ' + money(o.price, dp) + ' today, so that is its price. ' +
           'The same price comes from the risk-neutral chance of a rise, ' + qShown + ', which makes the share grow on average only as fast as money in the bank. The real chance of a rise is not needed.';
