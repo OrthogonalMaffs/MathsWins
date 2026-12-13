@@ -186,7 +186,7 @@ scripts/
   test-course-screens.js            # On every course page the screens are siblings and <div> tags balance
   test-lessons.js                   # Every lesson page matches its content file and the lesson standard
   working-check.js                  # The one check that shown working gives the shown result, and the one reader of shown figures and bounds (readShown); used by test-lessons.js and the tool tests
-  test-working-check.js             # working-check.js: superscript powers, bounds as results, bounds refused as operands
+  test-working-check.js             # working-check.js: a correct rounding passes at any size of figure, superscript powers, bounds as results, bounds refused as operands
   tool-harness.js                   # Runs lesson tools in Node in a stand-in page; used by test-betting-tools.js, test-lottery-tools.js and test-casino-tools.js
   test-headings.js                  # No heading or module tile name is typed in capitals
   test-tax-rates.js                 # Tools read tax figures from tax-rates.js; no page types one or shows an earlier year's

@@ -114,7 +114,10 @@ function workingProblems(lines) {
       if (p.kind !== 'number') return;
       pending.forEach(function (w) {
         checked++;
-        if (Math.abs(w.value - p.value) > p.unit / 2 + 1e-9) out.push('the working shown does not give the result shown: "' + w.text + '" comes to ' + Number(w.value.toPrecision(8)) + ', but the box shows ' + part.trim());
+        // The allowance for binary error grows with the figure (about 1e-16 of it; 1e-13 leaves a
+        // thousandfold margin and stays far below half a unit at any size shown). A tie rounded
+        // either way is a correct rounding, so both pass.
+        if (Math.abs(w.value - p.value) > p.unit / 2 + 1e-13 * Math.max(1, Math.abs(w.value))) out.push('the working shown does not give the result shown: "' + w.text + '" comes to ' + Number(w.value.toPrecision(8)) + ', but the box shows ' + part.trim());
       });
       pending = [];
     });
