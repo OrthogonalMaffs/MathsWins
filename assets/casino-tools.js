@@ -1,5 +1,5 @@
-/* MathsWins casino tools: the calculators at the end of the Roulette, Craps
- * and Baccarat modules.
+/* MathsWins casino tools: the calculators at the end of the Roulette, Craps,
+ * Baccarat and Slots modules.
  *
  * Each tool registers itself with the course-neutral runner,
  * /assets/lesson-tools.js (window.mwLessonTools), which draws it in its
@@ -14,7 +14,8 @@
  * Tools: wheel (Roulette Module 1), martingale (Roulette Module 2), systems
  * (Roulette Module 3), streak (Roulette Module 4), session (Roulette Module 5),
  * dice, passline, oddsbet, crapsbet, crapshour (Craps Modules 1–5),
- * coup, shoe, commission, scorecard (Baccarat Modules 1–4).
+ * coup, shoe, commission, scorecard (Baccarat Modules 1–4),
+ * slotcost, paytable, nearmiss (Slots Modules 1–3).
  */
 (function () {
   'use strict';
@@ -501,6 +502,128 @@
     run();
   }
 
+  // --- Slots Module 1: what a run of spins costs ------------------------------------------
+  function slotCostTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Type a game\'s return to player (RTP: the share of everything staked that it pays back on average), the stake each spin, the spins an hour and the hours played. It works out what is staked and what that costs on average. Online slots in Great Britain allow at most £' + C.GB_MOST_STAKE + ' a spin (£' + C.GB_MOST_STAKE_UNDER_25 + ' for 18 to 24-year-olds) and a spin every ' + C.GB_LEAST_SECONDS + ' seconds at most: ' + grouped(C.MOST_SPINS_AN_HOUR) + ' spins an hour.'));
+    var rtpIn = field(form, 'Return to player (%)', '96');
+    var stakeIn = field(form, 'Stake each spin (£)', '0.50');
+    var rateIn = field(form, 'Spins an hour', '600');
+    var hoursIn = field(form, 'Hours played', '1');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var rtpText = String(rtpIn.value).trim(), rtp = number(rtpText, 100), stake = pounds(stakeIn.value, 100000), rate = number(rateIn.value, 100000), hours = number(hoursIn.value, 24);
+      if (!(rtp > 0 && rtp < 100) || /\.\d{3,}$/.test(rtpText)) return show(out, [problem('The return to player must be a percentage above 0 and below 100, with at most two decimal places, such as 96.')]);
+      if (!(stake > 0)) return show(out, [problem('The stake must be an amount of pounds above 0, with at most two decimal places, such as 0.50.')]);
+      if (stake > C.GB_MOST_STAKE) return show(out, [problem('Online slots in Great Britain allow at most £' + C.GB_MOST_STAKE + ' a spin (£' + C.GB_MOST_STAKE_UNDER_25 + ' for 18 to 24-year-olds). Type a stake of £' + C.GB_MOST_STAKE + ' or less.')]);
+      if (!(rate >= 1 && rate === Math.round(rate))) return show(out, [problem('The spins an hour must be a whole number from 1, such as 600.')]);
+      if (rate > C.MOST_SPINS_AN_HOUR) return show(out, [problem('Online slots in Great Britain must leave at least ' + C.GB_LEAST_SECONDS + ' seconds between spins, so at most ' + grouped(C.MOST_SPINS_AN_HOUR) + ' spins an hour. Type ' + grouped(C.MOST_SPINS_AN_HOUR) + ' or fewer.')]);
+      if (!(hours > 0) || /\.\d{3,}\s*$/.test(String(hoursIn.value))) return show(out, [problem('The hours must be a number above 0 and no more than 24, with at most two decimal places, such as 1 or 2.5.')]);
+      var spins = rate * hours;
+      if (spins !== Math.round(spins)) return show(out, [problem('Those hours don\'t make a whole number of spins at that rate. Try a whole number of hours, such as 1.')]);
+      var r = rtp / 100, c = C.slotCost(r, stake, spins), edge = 100 - rtp;
+      var dp = N.placesForSums([{ of: [c.staked, c.cost], op: '-', is: c.staked - c.cost }], 2);
+      var rtpShown = fixed(rtp, rtp === Math.round(rtp) ? 0 : 2), edgeShown = fixed(edge, edge === Math.round(edge * 1) ? 0 : 2);
+      var lines = [
+        'Spins: ' + grouped(rate) + ' × ' + fixed(hours, hours === Math.round(hours) ? 0 : 2) + ' = ' + grouped(spins),
+        'Staked: ' + money(stake) + ' × ' + grouped(spins) + ' = ' + money(c.staked),
+        'Edge: 100% − ' + rtpShown + '% = ' + edgeShown + '%',
+        'Average cost:',
+        '  ' + money(c.staked) + ' × ' + edgeShown + '% = ' + money(c.cost, dp),
+        'Back on average:',
+        '  ' + money(c.staked) + ' − ' + money(c.cost, dp) + ' = ' + money(c.staked - c.cost, dp)
+      ];
+      var text = grouped(spins) + (spins === 1 ? ' spin' : ' spins') + ' at ' + money(stake) + ' stake ' + money(c.staked) + '. At an RTP of ' + rtpShown + '%, the game keeps ' + edgeShown + '% of that on average: ' + money(c.cost, dp) + '. The cost is set by what is staked, not by what was paid in: money won and staked again is staked again.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Slots Module 2: a pay table, counted ------------------------------------------------
+  function payTableTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Three reels, each with the same stops. Type how many stops of each symbol a reel has, and what each line returns as a multiple of the stake (the stake included: 2 means double the stake back). It counts every combination of stops, every way to win, the return to player and the hit rate (the share of spins on which some line wins). It opens on the course\'s example game.'));
+    var counts = C.stripCounts(C.EXAMPLE_STRIP), countIns = {}, payIns = {};
+    C.SLOT_SYMBOLS.forEach(function (x) { countIns[x.id] = field(form, x.name + ' stops a reel', String(counts[x.id])); });
+    C.PAY_LINES.forEach(function (l) { payIns[l.id] = field(form, l.name + ' returns (× stake)', String(C.EXAMPLE_PAYS[l.id])); });
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+    var SHORT = { seven: 'Seven ×3', bar: 'BAR ×3', bell: 'Bell ×3', cherry: 'Cherry ×3', twoCherries: 'Two cherries', oneCherry: 'One cherry' };
+
+    function run() {
+      var c = {}, p = {}, bad = null;
+      C.SLOT_SYMBOLS.forEach(function (x) { var v = number(countIns[x.id].value, 100); if (!(v >= 0 && v === Math.round(v))) bad = bad || x.name; c[x.id] = v; });
+      if (bad) return show(out, [problem('Each symbol\'s stops must be a whole number from 0 to 100, such as 5. Check ' + bad + '.')]);
+      var stops = 0; C.SLOT_SYMBOLS.forEach(function (x) { stops += c[x.id]; });
+      if (!(stops >= 1 && stops <= 200)) return show(out, [problem('A reel must have from 1 to 200 stops in all.')]);
+      C.PAY_LINES.forEach(function (l) { var v = number(payIns[l.id].value, 100000); if (!(v >= 0 && v === Math.round(v))) bad = bad || l.name; p[l.id] = v; });
+      if (bad) return show(out, [problem('Each line\'s return must be a whole number from 0 to 100,000, such as 25. Check ' + bad + '.')]);
+      var t = C.payTable(c, p), others = stops - c.cherry;
+      var lines = [
+        'Stops a reel: ' + C.SLOT_SYMBOLS.map(function (x) { return c[x.id]; }).join(' + ') + ' = ' + stops,
+        'Outcomes: ' + stops + ' × ' + stops + ' × ' + stops + ' = ' + grouped(t.outcomes)
+      ];
+      var total = 0;
+      t.lines.forEach(function (l) {
+        var how = l.id === 'twoCherries' ? '3 × ' + c.cherry + ' × ' + c.cherry + ' × ' + others
+          : l.id === 'oneCherry' ? '3 × ' + c.cherry + ' × ' + others + ' × ' + others
+          : c[l.id] + ' × ' + c[l.id] + ' × ' + c[l.id];
+        lines.push(SHORT[l.id] + ', ways: ' + how + ' = ' + grouped(l.ways));
+        lines.push('  returned: ' + grouped(l.ways) + ' × ' + grouped(l.returns) + ' = ' + grouped(l.ways * l.returns));
+        total += l.ways * l.returns;
+      });
+      lines.push('Returned, every outcome: ' + grouped(total));
+      lines.push('RTP: ' + grouped(total) + ' ÷ ' + grouped(t.outcomes) + ' = ' + fixed(t.rtp * 100, 2) + '%');
+      var edgeShown = 100 - Number(fixed(t.rtp * 100, 2));
+      lines.push('Edge: 100% − ' + fixed(t.rtp * 100, 2) + '% = ' + (edgeShown < 0 ? '−' : '') + fixed(Math.abs(edgeShown), 2) + '%');
+      lines.push('Ways to win: ' + grouped(t.hitWays));
+      lines.push('Hit rate: ' + grouped(t.hitWays) + ' ÷ ' + grouped(t.outcomes) + ' = ' + fixed(t.hit * 100, 2) + '%');
+      var text = 'Each reel stops at random, so all ' + grouped(t.outcomes) + ' combinations are equally likely. Adding up what every winning combination returns gives ' + grouped(total) + ' stakes back in all, ' + fixed(t.rtp * 100, 2) + '% of the ' + grouped(t.outcomes) + ' staked: that is the return to player. Some line wins on ' + fixed(t.hit * 100, 2) + '% of spins, but a win counts here even when it returns no more than the stake.' + (t.rtp >= 1 ? ' This pay table returns more than it takes: no licensed game is built like that.' : '');
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
+  // --- Slots Module 3: near misses on fair reels ---------------------------------------------
+  function nearMissTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'Three reels, each with the same number of stops and the same number of sevens, the sevens at least three stops apart. Each reel stops at random. A near miss here is two sevens on the line and the third reel\'s seven one stop above or below it. It counts the jackpots and near misses among every combination of stops.'));
+    var sevensIn = field(form, 'Sevens on each reel', '1');
+    var stopsIn = field(form, 'Stops on each reel', '32');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    function run() {
+      var k = number(sevensIn.value, 20), n = number(stopsIn.value, 200);
+      if (!(k >= 1 && k === Math.round(k))) return show(out, [problem('The sevens must be a whole number from 1 to 20, such as 1.')]);
+      if (!(n >= 3 && n === Math.round(n))) return show(out, [problem('The stops must be a whole number from 3 to 200, such as 32.')]);
+      var r = C.nearMiss(k, n);
+      if (!r) return show(out, [problem('With sevens at least three stops apart, ' + k + (k === 1 ? ' seven needs' : ' sevens need') + ' at least ' + 3 * k + ' stops. Type more stops or fewer sevens.')]);
+      var outcomes = n * n * n, jack = k * k * k, beside = 2 * k, near = 3 * k * k * beside;
+      var lines = [
+        'Outcomes: ' + n + ' × ' + n + ' × ' + n + ' = ' + grouped(outcomes),
+        'Jackpots: ' + k + ' × ' + k + ' × ' + k + ' = ' + grouped(jack),
+        'Stops beside a seven: 2 × ' + k + ' = ' + beside,
+        'Near misses:',
+        '  3 × ' + k + ' × ' + k + ' × ' + beside + ' = ' + grouped(near),
+        'Near misses per jackpot: ' + grouped(near) + ' ÷ ' + grouped(jack) + ' = ' + grouped(near / jack),
+        'A jackpot every: ' + grouped(outcomes) + ' ÷ ' + grouped(jack) + ' = ' + fixed(outcomes / jack, outcomes % jack ? 1 : 0) + ' spins',
+        'A near miss every: ' + grouped(outcomes) + ' ÷ ' + grouped(near) + ' = ' + fixed(outcomes / near, outcomes % near ? 1 : 0) + ' spins'
+      ];
+      var text = 'On reels that stop fairly at random, a seven lands one stop above or below the line twice as often as on it, because there are two stops beside every seven. So near misses come ' + grouped(near / jack) + ' times as often as jackpots, by chance alone. A near miss returns what any losing spin returns: nothing.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
   T.register('wheel', wheelTool);
   T.register('martingale', martingaleTool);
   T.register('systems', systemsTool);
@@ -515,4 +638,7 @@
   T.register('shoe', shoeTool);
   T.register('commission', commissionTool);
   T.register('scorecard', scorecardTool);
+  T.register('slotcost', slotCostTool);
+  T.register('paytable', payTableTool);
+  T.register('nearmiss', nearMissTool);
 })();

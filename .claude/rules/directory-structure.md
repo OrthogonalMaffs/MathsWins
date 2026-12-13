@@ -46,6 +46,7 @@ academy/                            # Courses (see academy-courses.md)
   craps/
     module-1/ … module-5/           # Lesson pages, as poker/module-1/; the course page only lists and sells them
   slots/
+    module-1/ … module-3/           # Lesson pages, as poker/module-1/; the later modules still open in the course page (see PROJECT.md §Roadmap)
   lottery/
     module-1/ … module-6/           # Lesson pages, as poker/module-1/; the course page only lists and sells them
   baccarat/
@@ -136,10 +137,10 @@ assets/
   betting-tools.js                  # The Sports Betting lesson tools (odds, book, fair, acca, goals, htft, asian, stake, record, kellymulti, exchange, freebet, hedge, inplay), registered with lesson-tools.js
   lottery-engine.js                 # Lottery games: exact line counts, every prize tier with or without a bonus ball, chances over several rounds, a line's value, ball counts and jackpot shares, rollovers, rolldowns and syndicates, saving, two-drum games and jackpot instalments; tested by scripts/test-lottery-engine.js
   lottery-tools.js                  # The Lottery lesson tools (lines, value, hot, rolldown, cost, annuity), registered with lesson-tools.js
-  casino-engine.js                  # Roulette, craps and baccarat: bets and their edges, the wheels, runs, Martingale sessions, other staking systems, flat sessions, every craps bet, the pass line, odds and rolls per decision, the baccarat drawing rules and every shoe's chances; tested by scripts/test-casino-engine.js
+  casino-engine.js                  # Roulette, craps and baccarat: bets and their edges, the wheels, runs, Martingale sessions, other staking systems, flat sessions, every craps bet, the pass line, odds and rolls per decision, the baccarat drawing rules and every shoe's chances, and slots: the GB stake and speed limits, the example game's reels and pay table counted, near misses; tested by scripts/test-casino-engine.js
   blackjack-engine.js               # Blackjack: rules, the dealer's results, the value of every play, the strategy table, the house edge, insurance and side bets, a round's results and ruin, dealt rounds, Hi-Lo counting and index numbers, playing styles; tested by scripts/test-blackjack-engine.js
   blackjack-tools.js                # The blackjack lesson tools (bjplay, bjsoft, bjsplit, bjside, bjmyth, bjruin, bjrules, bjcount, bjdrill, bjindex, bjsession), registered with lesson-tools.js
-  casino-tools.js                   # The casino lesson tools (wheel, martingale, systems, streak, session, dice, passline, oddsbet, crapsbet, crapshour, coup, shoe, commission, scorecard), registered with lesson-tools.js
+  casino-tools.js                   # The casino lesson tools (wheel, martingale, systems, streak, session, dice, passline, oddsbet, crapsbet, crapshour, coup, shoe, commission, scorecard, slotcost, paytable, nearmiss), registered with lesson-tools.js
   poker-tools.js                    # The poker lesson tools (combos, shove, deal, bubble, bluff, sizing, reads, bankroll, swings, tilt, bully), registered with lesson-tools.js
   poker-engine.js                   # Poker hands, ranges, equity, short-stack sums, ICM, deals, all-in pressure, bluffs, bet sizes, reads, bankroll, swings and the hand ranking; tested by scripts/test-poker-engine.js
   cards.css                         # How a playing card looks; the four-colour deck

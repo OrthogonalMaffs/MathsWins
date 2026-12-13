@@ -26,7 +26,11 @@
  *   8. baccarat: the drawing rules against the printed table, cell by cell;
  *      every shoe's chances against a second count that deals six cards
  *      through playCoup, and against a simulation of shuffled shoes; the
- *      edges against the published figures for 1, 6 and 8 decks.
+ *      edges against the published figures for 1, 6 and 8 decks;
+ *   9. slots: the example game's RTP, hit rate, spread and every line against
+ *      all 32,768 stop combinations; payTable for other reels against a count
+ *      over every stop; near misses against a count of every combination with
+ *      the stops above and below the line; the GB stake and speed limits.
  *
  *   node scripts/test-casino-engine.js
  */
@@ -350,8 +354,71 @@ for (var d = 1; d <= 8; d++) { var sh = C.shoe(d); check(near(sh.banker + sh.pla
 })();
 check(C.shoe(0) === null && C.shoe(9) === null && C.shoe(2.5) === null && C.baccaratBet(8, 'dragon') === null, 'shoes and bets out of range are refused');
 
+// 9. Slots.
+(function () {
+  var strip = C.EXAMPLE_STRIP, n = strip.length, pays = C.EXAMPLE_PAYS;
+  var counts = C.stripCounts(strip);
+  check(n === 32 && counts.seven === 1 && counts.bar === 3 && counts.bell === 5 && counts.cherry === 7 && counts.blank === 16, 'the example strip is 32 stops: 1 seven, 3 BAR, 5 bells, 7 cherries, 16 blanks');
+  check(strip.every(function (x, i) { return !(x === 'seven' && strip[(i + 1) % n] === 'seven'); }), 'no two sevens are next to each other on the example strip');
+  // Every one of the 32 × 32 × 32 stop combinations, with what shows above and below the line.
+  var total = 0, square = 0, hits = 0, ways = {}, nearCount = 0, jackpots = 0;
+  for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) for (var k = 0; k < n; k++) {
+    var line = C.slotLine(strip[i], strip[j], strip[k]), r = line ? pays[line] : 0;
+    total += r; square += r * r; if (line) { hits++; ways[line] = (ways[line] || 0) + 1; }
+    var on = [strip[i], strip[j], strip[k]].filter(function (x) { return x === 'seven'; }).length;
+    if (on === 3) jackpots++;
+    if (on === 2) [[i, strip[i]], [j, strip[j]], [k, strip[k]]].forEach(function (x) {
+      if (x[1] !== 'seven' && (strip[(x[0] + 1) % n] === 'seven' || strip[(x[0] + n - 1) % n] === 'seven')) nearCount++;
+    });
+  }
+  var t = C.payTable(counts, pays), N3 = n * n * n;
+  check(t.outcomes === N3 && nearCount === 6 && jackpots === 1, 'example game: 32,768 outcomes, 1 jackpot, 6 near misses; counted ' + jackpots + ' and ' + nearCount);
+  check(near(t.rtp, total / N3) && total === 31405, 'example RTP against every stop combination: 31,405 ÷ 32,768; the engine gives ' + t.rtp * N3);
+  check(t.hitWays === hits && hits === 17296, 'example hit rate against every stop combination: ' + hits);
+  check(near(t.sd, Math.sqrt(square / N3 - Math.pow(total / N3, 2)), 1e-9), 'example spread against every stop combination');
+  t.lines.forEach(function (l) { check(l.ways === (ways[l.id] || 0), 'example ' + l.id + ' ways: ' + l.ways + ', counted ' + (ways[l.id] || 0)); });
+  // Other reels: build a strip from the counts and count again.
+  var seed = 5;
+  function rnd(m) { seed = (seed * 16807) % 2147483647; return Math.floor(seed / 2147483647 * m); }
+  for (var trial = 0; trial < 30; trial++) {
+    var c = { seven: 1 + rnd(3), bar: rnd(6), bell: rnd(8), cherry: rnd(9), blank: rnd(12) }, st = [];
+    Object.keys(c).forEach(function (id) { for (var q = 0; q < c[id]; q++) st.push(id); });
+    var p = { seven: 1 + rnd(2000), bar: rnd(300), bell: rnd(60), cherry: rnd(20), twoCherries: rnd(5), oneCherry: rnd(3) };
+    var tot = 0, h = 0, m = st.length;
+    for (var a = 0; a < m; a++) for (var b = 0; b < m; b++) for (var d = 0; d < m; d++) { var ln = C.slotLine(st[a], st[b], st[d]); if (ln) { tot += p[ln]; h++; } }
+    var tt = C.payTable(c, p);
+    check(near(tt.rtp, tot / (m * m * m), 1e-12) && tt.hitWays === h, 'payTable against a count over every stop, trial ' + trial);
+  }
+  check(C.payTable({ seven: 0, bar: 0, bell: 0, cherry: 0, blank: 0 }, pays) === null, 'reels with no stops are refused');
+  // Near misses, for other reels: build a strip with the sevens spread out and count.
+  [[1, 32], [2, 20], [3, 9], [1, 3], [4, 40]].forEach(function (x) {
+    var sv = x[0], m = x[1], st = [];
+    for (var q = 0; q < m; q++) st.push(q % Math.floor(m / sv) === 0 && st.filter(function (y) { return y === 'seven'; }).length < sv ? 'seven' : 'blank');
+    var j3 = 0, nm = 0;
+    for (var a = 0; a < m; a++) for (var b = 0; b < m; b++) for (var d = 0; d < m; d++) {
+      var row = [[a, st[a]], [b, st[b]], [d, st[d]]], on = row.filter(function (y) { return y[1] === 'seven'; }).length;
+      if (on === 3) j3++;
+      if (on === 2) row.forEach(function (y) { if (y[1] !== 'seven' && (st[(y[0] + 1) % m] === 'seven' || st[(y[0] + m - 1) % m] === 'seven')) nm++; });
+    }
+    var r = C.nearMiss(sv, m);
+    check(Math.round(r.jackpot * m * m * m) === j3 && Math.round(r.nearMiss * m * m * m) === nm, 'nearMiss(' + sv + ', ' + m + ') against a count: ' + j3 + ' jackpots, ' + nm + ' near misses');
+  });
+  check(C.nearMiss(0, 32) === null && C.nearMiss(11, 32) === null, 'near misses: reels without room for spaced sevens are refused');
+  // The Slots lessons type the example game: their figures must be the engine's.
+  var m2 = require('./data/lessons/slots/02.js').inputs, m3 = require('./data/lessons/slots/03.js').inputs;
+  check(m2.sevens === counts.seven && m2.bars === counts.bar && m2.bells === counts.bell && m2.cherries === counts.cherry && m2.blanks === counts.blank, 'Slots Module 2 types the example strip\'s counts');
+  check(m2.p7 === pays.seven && m2.pBar === pays.bar && m2.pBell === pays.bell && m2.pCherry === pays.cherry && m2.pTwo === pays.twoCherries && m2.pOne === pays.oneCherry, 'Slots Module 2 types the example pay table');
+  check(m3.stops === n && m3.sevens === counts.seven && strip[1] === 'blank' && strip[n - 1] === 'blank', 'Slots Module 3 types the example strip, with a blank either side of the seven');
+  var m1 = require('./data/lessons/slots/01.js').inputs;
+  check(m1.mostStake === C.GB_MOST_STAKE && m1.youngStake === C.GB_MOST_STAKE_UNDER_25 && m1.leastSeconds === C.GB_LEAST_SECONDS, 'Slots Module 1 types the GB limits the engine holds');
+  // The rules and the cost.
+  check(C.MOST_SPINS_AN_HOUR === 1440 && C.GB_MOST_STAKE === 5 && C.GB_MOST_STAKE_UNDER_25 === 2, 'GB limits: 1,440 spins an hour, £5 and £2');
+  var sc = C.slotCost(0.96, 0.5, 600);
+  check(near(sc.staked, 300) && near(sc.cost, 12, 1e-9), 'slotCost(96%, 50p, 600) is £12 on £300');
+})();
+
 if (failures.length) {
   console.error('Casino engine:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));
   process.exit(1);
 }
-console.log('casino engine: every roulette bet against exact fractions; runs against every sequence and a simulation; the Martingale against every sequence, the edge rule and a simulation; the other systems, runs and flat sessions against every sequence; craps against the 36 pairs of dice, exact fractions, simulation and the published edges; baccarat against the printed table, a second count, simulation and the published edges');
+console.log('casino engine: every roulette bet against exact fractions; runs against every sequence and a simulation; the Martingale against every sequence, the edge rule and a simulation; the other systems, runs and flat sessions against every sequence; craps against the 36 pairs of dice, exact fractions, simulation and the published edges; baccarat against the printed table, a second count, simulation and the published edges; slots against every stop combination');
