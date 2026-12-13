@@ -72,7 +72,7 @@ if (TOOLS.indexOf('tradeedge') !== -1) {
 if (TOOLS.indexOf('survivors') !== -1) {
   for (var s1 = 0; s1 < 100; s1++) { var vs = [pick(['1', '50', '1,000', '100,000']), pick(['1', '3', '5', '10', '20']), pick(['10', '45', '50', '60', '99'])]; record('survivors', vs, use('survivors', vs, []), true); }
   var sv = use('survivors', ['1,000', '5', '50'], []);
-  has(sv, 'Expected: 1,000 × 3.1250% = 31.3'); has(sv, 'At least one: 100.00%');
+  has(sv, 'Expected: 1,000 × 3.1250% = 31.3'); has(sv, 'At least one: more than 99.99%');
   refuses('survivors', [['0', '5', '50'], ['1000', '0', '50'], ['1000', '5', '0'], ['1000', '5', '50.5']]);
 }
 if (TOOLS.indexOf('drawdown') !== -1) {

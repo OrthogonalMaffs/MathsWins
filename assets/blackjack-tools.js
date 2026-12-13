@@ -220,9 +220,9 @@
         '  = ' + signedMoney(avg),
         'Spread of one round: ' + fixed(rd.sd, 4) + ' stakes',
         'Spread over ' + grouped(n) + ' rounds: ' + signedMoney(spread),
-        'Chance of losing ' + signedMoney(units * stake) + ': ' + N.percent(gone, 2)
+        'Chance of losing ' + signedMoney(units * stake) + ': ' + N.percent(gone, 2, { uncertain: gone > 0 })
       ];
-      var text = 'Over ' + grouped(n) + ' rounds at ' + signedMoney(stake) + ' you lose ' + signedMoney(-avg) + ' on average, but results typically land ' + signedMoney(spread) + ' either side of that, so the average says little about one session. A bankroll of ' + units + ' stakes (' + signedMoney(units * stake) + ') is lost completely before the rounds are up ' + N.percent(gone, 1) + ' of the time.';
+      var text = 'Over ' + grouped(n) + ' rounds at ' + signedMoney(stake) + ' you lose ' + signedMoney(-avg) + ' on average, but results typically land ' + signedMoney(spread) + ' either side of that, so the average says little about one session. A bankroll of ' + units + ' stakes (' + signedMoney(units * stake) + ') is lost completely before the rounds are up ' + N.percent(gone, 1, { uncertain: gone > 0 }) + ' of the time.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });

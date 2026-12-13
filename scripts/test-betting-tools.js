@@ -14,7 +14,21 @@
 'use strict';
 var fs = require('fs');
 var path = require('path');
-var workingProblems = require('./working-check.js').workingProblems;
+var workingProblems = require('./working-check.js').workingProblems, readShown = require('./working-check.js').readShown;
+// Shown figures are read through working-check.js's one reader, which understands the bounds
+// percent() shows ("less than 0.1%"). The figure after `label` on its line, or null.
+function shownAfter(lines, label) {
+  var line = lines.filter(function (l) { return label.test(l); })[0];
+  return line ? readShown(line.replace(label, '').replace(/(,\s|\s\().*$/, '')) : null;
+}
+// Chances shown for results that cover every case can add up to 100%: the low ends of
+// their ranges add up to no more than 100% and the high ends to no less.
+function addsToWhole(ranges) {
+  if (ranges.some(function (r) { return !r; })) return false;
+  var low = ranges.reduce(function (t, r) { return t + r.low; }, 0), high = ranges.reduce(function (t, r) { return t + r.high; }, 0);
+  return low <= 1 + 1e-9 && high >= 1 - 1e-9;
+}
+function describe(ranges) { return JSON.stringify(ranges.map(function (r) { return r && [Number((r.low * 100).toPrecision(6)), Number((r.high * 100).toPrecision(6))]; })); }
 
 var ROOT = path.join(__dirname, '..');
 var TOOLS = Object.keys(require('./build-lessons.js').TOOLS).filter(function (name) {
@@ -79,8 +93,8 @@ if (TOOLS.indexOf('goals') !== -1) {
     var gv = [(x / 10).toFixed(1), (y / 10).toFixed(1)], gr = use('goals', gv);
     record('goals', gv, gr, true);
     // Home win, draw and away win, as shown, add up to 100% (to within the rounding of three figures).
-    var hda = ['Home win', 'Draw', 'Away win'].map(function (lab) { var mm = new RegExp('^' + lab + ': ([\\d.]+)%', 'm').exec(gr.lines.join('\n')); return mm ? Number(mm[1]) : NaN; });
-    if (!(Math.abs(hda[0] + hda[1] + hda[2] - 100) <= 0.15)) failures.push('goals ' + JSON.stringify(gv) + ': home, draw and away add up to ' + (hda[0] + hda[1] + hda[2]) + '%');
+    var hda = ['Home win', 'Draw', 'Away win'].map(function (lab) { return shownAfter(gr.lines, new RegExp('^' + lab + ': ')); });
+    if (!addsToWhole(hda)) failures.push('goals ' + JSON.stringify(gv) + ': home, draw and away, as shown, cannot add up to 100%: ' + describe(hda));
   }
   // The averages Module 6 and 7 show (to three places) are accepted and shown as typed; a fourth place, nought and above 6 are refused.
   [['1.620', '0.968'], ['1.62', '0.968'], ['6', '0.001']].forEach(function (gv) {
@@ -98,9 +112,8 @@ if (TOOLS.indexOf('htft') !== -1) {
   [['1.62', '0.968', '45'], ['1.5', '1.1', '50'], ['0.3', '2.4', '40'], ['3.1', '0.6', '55.5'], ['6', '6', '99.9'], ['0.001', '0.001', '0.1']].forEach(function (hv) {
     var hr = use('htft', hv);
     record('htft', hv, hr, true);
-    var nine = (hr.lines.join('\n').match(/^ {2}\w+\/\w+: ([\d.]+)%/gm) || []).map(function (l) { return Number(/([\d.]+)%/.exec(l)[1]); });
-    var total = nine.reduce(function (t, x) { return t + x; }, 0);
-    if (nine.length !== 9 || Math.abs(total - 100) > 0.5) failures.push('htft ' + JSON.stringify(hv) + ': ' + nine.length + ' results adding up to ' + total + '%');
+    var nine = hr.lines.filter(function (l) { return /^ {2}\w+\/\w+: /.test(l); }).map(function (l) { return shownAfter([l], /^ {2}\w+\/\w+: /); });
+    if (nine.length !== 9 || !addsToWhole(nine)) failures.push('htft ' + JSON.stringify(hv) + ': ' + nine.length + ' results, as shown, that cannot add up to 100%: ' + describe(nine));
   });
   [['1.62', '0.968', '0'], ['1.62', '0.968', '100'], ['1.62', '0.968', '45.55'], ['7', '1', '45'], ['1.5', '', '45']].forEach(function (hv) {
     if (!use('htft', hv).error) failures.push('htft ' + JSON.stringify(hv) + ': accepted an input it should refuse');
@@ -212,8 +225,8 @@ if (TOOLS.indexOf('inplay') !== -1) {
     var iv = [(0.1 + Math.floor(zRand() * 50) / 10).toFixed(1), (0.1 + Math.floor(zRand() * 50) / 10).toFixed(1), String(Math.floor(zRand() * 91)), String(Math.floor(zRand() * 5)), String(Math.floor(zRand() * 5)), String(20 + Math.floor(zRand() * 60))];
     var ir = use('inplay', iv);
     record('inplay', iv, ir, true);
-    var hda2 = ['Home win', 'Draw', 'Away win'].map(function (lab) { var mm = new RegExp(lab + ': ([\\d.]+)%').exec(ir.lines.join('\n')); return mm ? Number(mm[1]) : NaN; });
-    if (!(Math.abs(hda2[0] + hda2[1] + hda2[2] - 100) <= 0.15)) failures.push('inplay ' + JSON.stringify(iv) + ': results add up to ' + (hda2[0] + hda2[1] + hda2[2]) + '%');
+    var hda2 = ['Home win', 'Draw', 'Away win'].map(function (lab) { return shownAfter(ir.lines, new RegExp(lab + ': ')); });
+    if (!addsToWhole(hda2)) failures.push('inplay ' + JSON.stringify(iv) + ': results, as shown, cannot add up to 100%: ' + describe(hda2));
   }
   [['1.62', '0.968', '91', '0', '0', '45'], ['1.62', '0.968', '35', '21', '0', '45'], ['1.62', '0.968', '35', '1', '0', '100']].forEach(function (v) { if (!use('inplay', v).error) failures.push('inplay ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
 }

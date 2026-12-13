@@ -173,10 +173,10 @@
         k + ' in a row from a given spin:',
         '  ' + N.percent(q, 2) + ', multiplied ' + k + ' times',
         '  = 1 in ' + grouped(Math.round(1 / inRow)),
-        'At least one run in ' + grouped(n) + ' spins: ' + N.percent(chance, 2),
+        'At least one run in ' + grouped(n) + ' spins: ' + N.percent(chance, 2, { uncertain: n >= k }),
         'Runs on average: ' + fixed(runs, 2)
       ];
-      var text = 'Any particular ' + k + ' spins all come up this way about 1 time in ' + grouped(Math.round(1 / inRow)) + '. But ' + grouped(n) + ' spins give many places for a run to start: the chance of at least one run of ' + k + ' or more is ' + N.percent(chance, 1) + '. Whatever has just happened, the next spin is ' + ways + ' in ' + P + ' as always.';
+      var text = 'Any particular ' + k + ' spins all come up this way about 1 time in ' + grouped(Math.round(1 / inRow)) + '. But ' + grouped(n) + ' spins give many places for a run to start: the chance of at least one run of ' + k + ' or more is ' + N.percent(chance, 1, { uncertain: n >= k }) + '. Whatever has just happened, the next spin is ' + ways + ' in ' + P + ' as always.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -493,10 +493,10 @@
         '  = ' + N.percent(q, 2),
         k + ' in a row from a given hand:',
         '  1 in ' + grouped(Math.round(1 / inRow)),
-        'At least one run in ' + grouped(n) + ' hands: ' + N.percent(chance, 2),
+        'At least one run in ' + grouped(n) + ' hands: ' + N.percent(chance, 2, { uncertain: n >= k }),
         'Runs on average: ' + fixed(runs, 2)
       ];
-      var text = 'Any particular ' + k + ' hands all go ' + name + ' about 1 time in ' + grouped(Math.round(1 / inRow)) + ', but over ' + grouped(n) + ' decided hands the chance of at least one ' + name + ' run of ' + k + ' or more is ' + N.percent(chance, 1) + '. A run on the card says nothing about the next hand.';
+      var text = 'Any particular ' + k + ' hands all go ' + name + ' about 1 time in ' + grouped(Math.round(1 / inRow)) + ', but over ' + grouped(n) + ' decided hands the chance of at least one ' + name + ' run of ' + k + ' or more is ' + N.percent(chance, 1, { uncertain: n >= k }) + '. A run on the card says nothing about the next hand.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -735,9 +735,9 @@
         'RTP at this pot: ' + grouped(withPot) + ' ÷ ' + grouped(O) + ' = ' + N.percent(pr.rtp, 2),
         'Break-even pot: ' + grouped(O) + ' − ' + grouped(base) + ' = ' + grouped(O - base) + ' stakes',
         'Chance of a jackpot each spin: 1 in ' + grouped(O),
-        'At least one in ' + grouped(spins) + ' spins: ' + N.percent(pr.atLeastOnce, 2)
+        'At least one in ' + grouped(spins) + ' spins: ' + N.percent(pr.atLeastOnce, 2, { uncertain: true })
       ];
-      var text = 'Without the jackpot the game returns ' + N.percent(pr.base, 2) + '. A pot of ' + grouped(pot) + ' stakes adds its share for the one outcome in ' + grouped(O) + ' that wins it, making ' + N.percent(pr.rtp, 2) + '. Only above ' + grouped(O - base) + ' stakes would the game return more than it takes, and that return is reached only by the player who hits it: over ' + grouped(spins) + ' spins, ' + N.percent(pr.atLeastOnce, 2) + ' of players do.';
+      var text = 'Without the jackpot the game returns ' + N.percent(pr.base, 2) + '. A pot of ' + grouped(pot) + ' stakes adds its share for the one outcome in ' + grouped(O) + ' that wins it, making ' + N.percent(pr.rtp, 2) + '. Only above ' + grouped(O - base) + ' stakes would the game return more than it takes, and that return is reached only by the player who hits it: over ' + grouped(spins) + ' spins, ' + N.percent(pr.atLeastOnce, 2, { uncertain: true }) + ' of players do.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });

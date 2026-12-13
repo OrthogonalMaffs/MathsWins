@@ -82,26 +82,33 @@
       }
       // The no-prize chance for one round, shown with enough places that the rounds' product gives the answer shown.
       // (With one round, its own figure is the answer.)
-      var noneShown = fixed(none * 100, 1), anyShown = 100 - Number(N.decimals(none * 100, 1));
+      // These figures are operands of the working below, so they are plain numbers, never bounds: a
+      // chance that is neither nought nor certain gets the places it needs not to show as 0% or 100%.
+      function roundsToEnd(x, dp) { var v = Number(N.decimals(x * 100, dp)); return x > 0 && x < 1 && (v === 0 || v === 100); }
+      var nonePlaces = 1;
+      while (nonePlaces < 30 && roundsToEnd(none, nonePlaces)) nonePlaces++;
+      var noneShown = fixed(none * 100, nonePlaces);
+      // What is left after a prize, shown as a percentage, the final figure a bound where it must be.
+      var anyText = N.percent(1 - Number(N.decimals(none * 100, nonePlaces)) / 100, 1);
       // The no-prize figure is worked from the any-prize figure as shown, so the subtraction always gives it.
       var places = 1, miss;
       for (;;) {
         miss = 100 - Number(N.decimals(q * 100, places));
-        if (places >= 10 || N.decimals(Math.pow(miss / 100, r) * 100, 1) === N.decimals(none * 100, 1)) break;
+        if (places >= 30 || (!roundsToEnd(q, places) && N.decimals(Math.pow(miss / 100, r) * 100, nonePlaces) === N.decimals(none * 100, nonePlaces))) break;
         places++;
       }
-      var qShown = N.percent(q, places), missShown = fixed(miss, places) + '%';
+      var qShown = fixed(q * 100, places) + '%', missShown = fixed(miss, places) + '%';
       line.push('Any prize, one round:');
       line.push('  ' + grouped(winning) + ' ÷ ' + grouped(lines) + ' = ' + qShown);
       line.push('Nothing, one round: 100% − ' + qShown + ' = ' + missShown);
       if (r > 1) {
         line.push('Nothing in ' + r + ' rounds:');
         line.push('  ' + Array(r + 1).join(missShown + ' × ').slice(0, -3) + ' = ' + noneShown + '%');
-        line.push('Any prize per line: 100% − ' + noneShown + '% = ' + fixed(anyShown, 1) + '%');
+        line.push('Any prize per line: 100% − ' + noneShown + '% = ' + anyText);
       }
       var text = k + ' from ' + n + ' has ' + grouped(lines) + ' different lines, and yours is one of them. ' +
         'In one round the top prize is 1 in ' + oneIn(lines) + (r > 1 ? '; a line that plays ' + r + ' rounds has about ' + TIMES[r] + ' the chance, 1 in ' + oneIn(1 / jackpot) : '') + '. ' +
-        'A line wins something (' + least + ' or more matches) ' + (r > 1 ? 'in at least one round ' : '') + fixed(anyShown, 1) + '% of the time, about 1 line in ' + oneIn(1 / (1 - none)) +
+        'A line wins something (' + least + ' or more matches) ' + (r > 1 ? 'in at least one round ' : '') + anyText + ' of the time, about 1 line in ' + oneIn(1 / (1 - none)) +
         ', and wins nothing ' + noneShown + '% of the time.';
       show(out, [mathsBox(one), mathsBox(line), plain(text)]);
     }

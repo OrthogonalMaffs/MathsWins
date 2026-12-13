@@ -312,7 +312,7 @@
       ]);
       var name = type === 'call' ? 'call' : 'put', otherName = type === 'call' ? 'put' : 'call';
       var text = 'With ' + x.m + (x.m === 1 ? ' month' : ' months') + ' to run, a volatility of ' + x.volText + '% and interest of ' + x.rateText + '%, the ' + name + ' with a strike of ' + money(x.K) + ' on a share at ' + money(x.S) + ' is worth ' + money(g.price) +
-        ', and the ' + otherName + ' with the same strike ' + money(other.price) + '. N(d₂), ' + N.percent(g.n2, 2) + ', is the chance the call ends in the money in the risk-neutral world the price is worked in, not a forecast. The model\'s assumptions (fixed volatility, smooth prices, no costs) never hold exactly.';
+        ', and the ' + otherName + ' with the same strike ' + money(other.price) + '. N(d₂), ' + N.percent(g.n2, 2, { uncertain: true }) + ', is the chance the call ends in the money in the risk-neutral world the price is worked in, not a forecast. The model\'s assumptions (fixed volatility, smooth prices, no costs) never hold exactly.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     typeIn.addEventListener('change', run);

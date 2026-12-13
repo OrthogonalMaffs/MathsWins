@@ -169,7 +169,7 @@
   // A chance read off the normal curve, which is never exactly nought or certain:
   // one place from 1% to 99%, two outside it. 26.6%, 0.04%, "less than 0.01%",
   // 99.96%, "more than 99.99%".
-  function share(x) { return N.percent(x, x >= 0.01 && x <= 0.99 ? 1 : 2, true); }
+  function share(x) { return N.percent(x, x >= 0.01 && x <= 0.99 ? 1 : 2, { uncertain: true }); }
   // A figure already written out as text ("-1234.5"), with its thousands grouped; and with a sign.
   function placesOf(t) { return (String(t).split('.')[1] || '').length; }
   function groupedText(t) { var p = t.replace('-', '').split('.'); return (t.charAt(0) === '-' && Number(t) !== 0 ? '−' : '') + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (p[1] ? '.' + p[1] : ''); }

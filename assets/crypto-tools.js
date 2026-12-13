@@ -27,7 +27,7 @@
   function money(x, dp) { return '£' + fixed(x, dp == null ? 2 : dp); }
   function dollars(x, dp) { return '$' + fixed(x, dp == null ? 2 : dp); }
   function placesOk(text, places) { var m = /\.(\d+)\s*$/.exec(String(text).replace(/,/g, '')); return !m || m[1].length <= places; }
-  function pct(x, dp) { return N.percent(x, dp == null ? 2 : dp); }
+  function pct(x, dp, options) { return N.percent(x, dp == null ? 2 : dp, options); }
   function typed(x) { return fixed(x, x === Math.round(x) ? 0 : (Math.round(x * 10) === x * 10 ? 1 : 2)); }
   // A figure shown with enough places that `check(shown)` holds (tool-numbers.js).
   function enough(value, least, check) { return N.shownSoThat(value, least, check); }
@@ -154,10 +154,10 @@
         '  ' + money(entry) + ' × (1 ' + (side === 'short' ? '+' : '−') + ' 1 ÷ ' + lev + ' ' + (side === 'short' ? '−' : '+') + ' ' + typed(mm) + '%)',
         '= ' + lpText,
         side === 'short' ? 'Rise to it: ' + lpText + ' ÷ ' + money(entry) + ' − 1 = ' + pct(dist) : 'Fall to it: 1 − ' + lpText + ' ÷ ' + money(entry) + ' = ' + pct(dist),
-        'Touched within a day (model): ' + pct(c1),
-        'Touched within ' + grouped(days) + (days === 1 ? ' day' : ' days') + ' (model): ' + pct(cd)
+        'Touched within a day (model): ' + pct(c1, null, { uncertain: true }),
+        'Touched within ' + grouped(days) + (days === 1 ? ' day' : ' days') + ' (model): ' + pct(cd, null, { uncertain: true })
       ];
-      var text = 'At ' + lev + '× the position is liquidated after a ' + (side === 'short' ? 'rise' : 'fall') + ' of ' + pct(dist) + ', at ' + lpText + '. With daily swings of ' + typed(s) + '%, a random walk with no drift touches that price within a day ' + pct(c1) + ' of the time and within ' + grouped(days) + (days === 1 ? ' day ' : ' days ') + pct(cd) + ' of the time. Prices that jump or trend do differently; the model shows how fast the chance builds.';
+      var text = 'At ' + lev + '× the position is liquidated after a ' + (side === 'short' ? 'rise' : 'fall') + ' of ' + pct(dist) + ', at ' + lpText + '. With daily swings of ' + typed(s) + '%, a random walk with no drift touches that price within a day ' + pct(c1, null, { uncertain: true }) + ' of the time and within ' + grouped(days) + (days === 1 ? ' day ' : ' days ') + pct(cd, null, { uncertain: true }) + ' of the time. Prices that jump or trend do differently; the model shows how fast the chance builds.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -309,9 +309,9 @@
         '  ' + P + ' × ' + grouped(circ) + ' ÷ ' + grouped(after) + ' = ' + pAfterText,
         'Less: 1 − ' + grouped(circ) + ' ÷ ' + grouped(after) + ' = ' + pct(fall),
         'Signals passing by chance: ' + grouped(tests) + ' × ' + typed(alpha) + '% = ' + fixed(fsig.expected, 2),
-        'At least one passes: ' + N.percent(fsig.atLeastOne, 2, true)
+        'At least one passes: ' + N.percent(fsig.atLeastOne, 2, { uncertain: true })
       ];
-      var text = 'At ' + P + ', the ' + grouped(circ) + ' tokens in circulation are worth ' + money(cap) + ', and all ' + grouped(max) + ' would be worth ' + money(fdv) + '. If the market value stayed the same after ' + grouped(un) + ' more were released, each would be worth ' + pAfterText + ', ' + pct(fall) + ' less; that is one case, not a forecast. Of ' + grouped(tests) + ' signals that mean nothing, tested at ' + typed(alpha) + '%, about ' + fixed(fsig.expected, 2) + ' pass by chance, and at least one passes ' + N.percent(fsig.atLeastOne, 2, true) + ' of the time.';
+      var text = 'At ' + P + ', the ' + grouped(circ) + ' tokens in circulation are worth ' + money(cap) + ', and all ' + grouped(max) + ' would be worth ' + money(fdv) + '. If the market value stayed the same after ' + grouped(un) + ' more were released, each would be worth ' + pAfterText + ', ' + pct(fall) + ' less; that is one case, not a forecast. Of ' + grouped(tests) + ' signals that mean nothing, tested at ' + typed(alpha) + '%, about ' + fixed(fsig.expected, 2) + ' pass by chance, and at least one passes ' + N.percent(fsig.atLeastOne, 2, { uncertain: true }) + ' of the time.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });

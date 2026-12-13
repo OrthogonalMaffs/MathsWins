@@ -210,6 +210,13 @@ assert.ok(Math.abs(phiByArea(1.959964) - 0.975) < 1e-6 && Math.abs(phiByArea(-1)
 assert.strictEqual(builder.evaluate('sqrt(a * a) + exp(ln(b)) - phi(0)', { a: 3, b: 2 }), 4.5, 'functions in a formula');
 assert.throws(function () { builder.evaluate('sqrt(0 - 1)', {}); }, 'the root of a negative number is refused');
 assert.throws(function () { builder.evaluate('sqrt + 1', {}); }, 'a function needs brackets');
+// A percentage format never shows a chance that is neither nought nor certain as 0% or 100%: the builder stops instead.
+[['pct0', 0.004], ['pct0', 0.996], ['pct1', 0.0004], ['pct1', 0.99996], ['pct2', 0.00004], ['pct2', 0.999996], ['pct2', -0.00004]].forEach(function (c) {
+  assert.throws(function () { builder.FORMATS[c[0]](c[1]); }, /would show as .*; show more places or say it in words/, c[0] + ' refuses ' + c[1]);
+});
+assert.strictEqual(builder.FORMATS.pct2(0), '0.00%'); assert.strictEqual(builder.FORMATS.pct2(1), '100.00%'); assert.strictEqual(builder.FORMATS.pct1(0.5), '50.0%'); assert.strictEqual(builder.FORMATS.pct0(1.25), '125%');
+// A lesson-shaped input: a result that would show as 0.00% stops the build.
+assert.throws(function () { builder.fill('{{tiny}}', builder.compute({ inputs: { a: 1, b: 100000 }, results: { tiny: { is: 'a / b', as: 'pct2' } } })); }, /would show as/, 'a lesson result that would show as 0.00% is refused');
 
 function recompute(lesson) {
   var names = Object.keys(FORMULA_FUNCTIONS), vals = names.map(function (n) { return FORMULA_FUNCTIONS[n]; }), formats = {};
@@ -230,10 +237,16 @@ var money = function (v, dp) {
   while (whole.length > 3) { out = ',' + whole.slice(-3) + out; whole = whole.slice(0, -3); }
   return '£' + whole + out + (parts[1] ? '.' + parts[1] : '');
 };
+// A percentage never shows a value strictly between nought and a whole as 0% or 100% (the builder's rule, worked here its own way).
+function notCertain(v, text) {
+  var n = Math.abs(Number(text.replace('%', '')));
+  assert.ok(!(v !== 0 && Math.abs(v) < 1 && (n === 0 || n === 100)), v + ' shows as ' + text + ', which it is not');
+  return text;
+}
 var SHOW = {
   int: function (v) { assert.ok(Number.isInteger(Math.round(v * 1e6) / 1e6), 'int from a whole number'); return String(Math.round(v)); },
-  pct0: function (v) { return Math.round(v * 100) + '%'; },
-  pct1: function (v) { return (Math.round(v * 1000) / 10).toFixed(1) + '%'; },
+  pct0: function (v) { return notCertain(v, Math.round(v * 100) + '%'); },
+  pct1: function (v) { return notCertain(v, (Math.round(v * 1000) / 10).toFixed(1) + '%'); },
   dec1: function (v) { return (Math.round(v * 10) / 10).toFixed(1); },
   dec2: function (v) { return (Math.round(v * 100) / 100).toFixed(2); },
   signed2: function (v) { var n = Math.round(Math.abs(v) * 100) / 100; return (v < 0 && n !== 0 ? '−' : '+') + money(n, 2).slice(1); },
@@ -251,7 +264,7 @@ var SHOW = {
   callFold: function (v) { return v === true ? 'Call' : 'Fold'; },
   cmp: function (v) { return v === true ? '&gt;' : '&lt;'; },
   count: function (v) { assert.ok(Number.isInteger(Math.round(v * 1e6) / 1e6), 'count from a whole number'); return money(Math.round(v), 0).slice(1); },
-  pct2: function (v) { return (Math.round(v * 10000) / 100).toFixed(2) + '%'; },
+  pct2: function (v) { return notCertain(v, (Math.round(v * 10000) / 100).toFixed(2) + '%'); },
   pp1: function (v) { var p = (Math.round(v * 1000) / 10).toFixed(1); return p + (p === '1.0' ? ' point' : ' points'); },
   oneIn: function (v) { var n = 1 / v; return '1 in ' + (n < 10 ? (Math.round(n * 10) / 10).toFixed(1) : money(Math.round(n), 0).slice(1)); }
 };

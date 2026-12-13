@@ -102,7 +102,7 @@
     }
     return 12;
   }
-  function pctAt(x, p) { return N.percent(x, p); }
+  function pctAt(x, p, options) { return N.percent(x, p, options); }
   // A stake that pays `pay` at price p, as working: pay ÷ a decimal price, or
   // pay × b ÷ (a + b) for a fraction, so a rounded decimal is never used as working.
   function stakeWorking(pay, p) { return p.kind === 'fractional' ? pounds(pay) + ' × ' + p.den + ' ÷ (' + p.num + ' + ' + p.den + ')' : pounds(pay) + ' ÷ ' + fixed(p.decimal, 2); }
@@ -390,11 +390,11 @@
         [['Half Kelly', k / 2], ['Kelly', k], ['Twice Kelly', 2 * k]].forEach(function (s) {
           if (s[1] >= 1) { lines.push('  ' + s[0] + ': stakes the whole bankroll or more'); return; }
           var g = Math.exp(B.growth(s[1], chance, d)) - 1;
-          lines.push('  ' + s[0] + ' (' + pctAt(s[1], 1) + '): ' + (g < 0 ? '−' : '+') + pctAt(Math.abs(g), 3));
+          lines.push('  ' + s[0] + ' (' + pctAt(s[1], 1) + '): ' + N.signedPercent(g, 3));
         });
       }
       var hit = B.losingRun(bets, 1 - chance, len);
-      lines.push('', len + ' or more losses in a row in ' + bets + ' bets: ' + (hit > 0 && hit < 0.0001 ? 'below 0.01%' : pctAt(hit, 2)));
+      lines.push('', len + ' or more losses in a row in ' + bets + ' bets: ' + pctAt(hit, 2, { uncertain: bets >= len }));
       boxes.push(mathsBox(lines));
       boxes.push(plain('Kelly needs your true chance. If the chance you typed is higher than the true one, the stake is too big, and at twice Kelly a typical bankroll barely changes. Losing runs happen to every staking plan; the stake decides how much each one costs.'));
       show(out, boxes);
@@ -424,7 +424,7 @@
       var spread = B.roiSpread(d, bets), lines = ['Luck alone moves profit per £1 by about ±' + pctAt(spread, 2) + ' (one spread).'];
       if (roi > 0) {
         lines.push('Your record: ' + fixed(roi / spread, 2) + ' spreads above nothing.');
-        lines.push('Bets with no edge do this well or better: ' + pctAt(B.luckChance(roi, d, bets), 1) + ' of the time.');
+        lines.push('Bets with no edge do this well or better: ' + pctAt(B.luckChance(roi, d, bets), 1, { uncertain: true }) + ' of the time.');
         lines.push('Bets for an edge of ' + pctAt(roi, 1) + ' to be two spreads clear: about ' + N.nearest(B.betsNeeded(roi, d, 2)).toLocaleString('en-GB') + '.');
       } else {
         lines.push('The record isn\'t above breaking even, so it gives no evidence of an edge.');
@@ -463,7 +463,7 @@
       });
       lines.push('', 'Staked in all: ' + pctAt(total, 1) + ' of the bankroll');
       var g = B.multiGrowth(f.map(function (x) { return x * share; }), bets);
-      lines.push('Typical growth per round, if the chances are right: ' + (g < 0 ? '−' : '+') + pctAt(Math.abs(Math.exp(g) - 1), 3));
+      lines.push('Typical growth per round, if the chances are right: ' + N.signedPercent(Math.exp(g) - 1, 3));
       show(out, [mathsBox(lines), plain('Staked together, each bet gets a little less than its own Kelly stake, because they share one bankroll. A bet with no edge on your chances gets nothing. Bets that depend on each other, such as two bets on the same match, are not independent: treat them as one position, not as separate bets.')]);
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
