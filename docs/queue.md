@@ -594,7 +594,7 @@ SUCCESS CONDITION:
 - On academy/trading/module-5/ the survivors tool on its defaults shows "At least one: more than 99.99%" (through scripts/tool-harness.js if no browser).
 - scripts/test-betting-tools.js passes on all its inputs, including the 25 that failed in the first run, and reads no percentage with a regex of its own.
 - `node scripts/build.js --check` clean; every test passes, with test-lessons still reporting 101 pages.
-- Mutations, each restored: (a) in percent, drop the "more than" branch: test-tool-numbers fails; (b) in percent, ignore `uncertain`: test-tool-numbers fails; (c) in the shared reader, read "less than X%" as the plain figure X: test-betting-tools fails; (d) in pct2, drop the throw: the builder test fails (add one with a lesson-shaped input if none exists).
+- Mutations, each restored: (a) in percent, drop the "more than" branch: test-tool-numbers fails; (b) in percent, ignore `uncertain`: test-tool-numbers fails; (c) in the shared reader, drop the "less than" case so such a figure is not read at all: test-betting-tools fails (on the first run's 25 inputs); (d) in pct2, drop the throw: the builder test fails (add one with a lesson-shaped input if none exists).
 - Report: every site given `uncertain: true`, and every test moved to the shared reader.
 
 STOP IF: an operand can't be shown as a plain number that keeps its working true (report the tool, inputs and line); a site can't be clearly classified as a percentage or not, or as a chance that can and can't happen; any lesson trips the new builder rule; any test fails other than under a mutation.
