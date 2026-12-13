@@ -76,3 +76,100 @@ SUCCESS CONDITION:
 
 STOP IF: main's tree before isn't ca46759a…; the cherry-pick conflicts or gives a different tree; any test fails other than under a mutation; a mutation passes; the build check changes files; the pull request can't be merged cleanly.
 ```
+
+---
+
+Q3 to Q5 are built by CC from the contract, with no PC commit. Each starts from `main` as the contract before it left it. The branch is CC's own: `q/<name>`, from `main`.
+
+## Q3. "More in the Academy" tiles generated from pricing.js
+
+```
+TASK: Generate the "More in the Academy" tiles on every course page from assets/pricing.js, so each course is described once and every page that links to it says the same thing.
+
+ROOT CAUSE: The tiles at the foot of the 11 course pages (academy/<slug>/index.html, inside <div class="fs-tiles">) are written by hand. The same course is described differently on different pages (Blackjack three ways, Roulette three ways), some descriptions are stale or marketing copy ("Card counting and quantitative trading share the same foundation", "Both have terrible expected value"), and renaming Slots on 13 Dec meant editing three pages by hand, two of which still claimed near misses are programmed until PC's Slots batch corrected them. Crypto Trading and Options link to the hub and home page instead of courses.
+
+CLASS CHECK: Yes: the same hand-written block on 11 pages, the shape the course cards had before scripts/build-course-cards.js. The fix is in the shared layer: each course's tile text and its related courses live in assets/pricing.js (the one source for course data), and one generator writes every page's tiles, as build-course-cards.js does for the cards.
+
+EXACT CHANGE:
+1. assets/pricing.js: give every course two fields, `tile` (one line) and `related` (three course slugs, in order). Use exactly these:
+   - poker: tile "Pot odds, equity and ranges: the maths of a card game played against other players."; related blackjack, sports-betting, trading
+   - sports-betting: tile "Implied probability, the bookmaker's margin, expected value and staking, from reading a price to betting in-play."; related poker, lottery, trading
+   - lottery: tile "The chance of every prize, what a ticket returns on average, and where the rest of the money goes."; related slots, sports-betting, roulette
+   - roulette: tile "A wheel where every bet has the same 2.70% edge, and no betting system changes it."; related craps, slots, blackjack
+   - craps: tile "Two dice, and bets with edges from 0% to 16.67% on the same table."; related roulette, baccarat, blackjack
+   - baccarat: tile "Banker, Player and Tie: three bets on the same cards, with edges from about 1% to over 14%."; related blackjack, craps, roulette
+   - blackjack: tile "The value of every play, worked out hand by hand, and what each table rule does to the house edge."; related poker, baccarat, roulette
+   - slots: tile "What return to player means, counted from a game's reels; near misses on fair reels; and what a session costs."; related roulette, lottery, blackjack
+   - trading: tile "Risk and reward, position sizing and the Kelly criterion: the arithmetic of a trade."; related sports-betting, poker, options
+   - crypto-trading: tile "Volatility, leverage, funding rates and impermanent loss, worked out."; related trading, options, sports-betting
+   - options: tile "Black-Scholes, the Greeks and implied volatility, from first principles."; related trading, crypto-trading, sports-betting
+2. New scripts/build-related-tiles.js, modelled on scripts/build-course-cards.js (reuse its loadPrices, esc and titleCase by exporting them; don't copy them). For each course in pricing.js it rewrites academy/<slug>/index.html between `<!-- RELATED-TILES:START generated from assets/pricing.js by scripts/build-related-tiles.js; do not edit by hand -->` and `<!-- RELATED-TILES:END -->`, placed inside the page's <div class="fs-tiles">, with one tile per related course, in order: `<a class="fs-tile" href="/academy/<slug>/"><span class="fs-tile-title"><titleCase(name)></span><span class="fs-tile-desc"><tile></span><span class="fs-tile-foot">Open the course</span></a>`. It throws if a page lacks exactly one marker pair, if a related slug isn't a course, if a course relates to itself or repeats one. Add it to scripts/build.js, including --check.
+3. On each of the 11 course pages, replace the hand-written tiles inside <div class="fs-tiles"> with the marker pair, then run `node scripts/build.js`.
+4. New scripts/test-related-tiles.js: every course has a `tile` (no more than 120 characters, no "!") and exactly three valid, distinct `related` slugs, none itself; every course page has one marker pair whose contents equal the generator's output; no `class="fs-tile"` link sits outside the markers on a course page; changing a course's `tile` in a copy of pricing.js changes the tile on every page that relates to it (as scripts/test-course-cards.js does for cards).
+5. Docs: .claude/rules/academy-courses.md (a line under "What every course page must have": the tiles are generated, never edited by hand); .claude/rules/directory-structure.md (the new script and test); PROJECT.md §Roadmap (related-course links: generated from pricing.js, 13 Dec 2026).
+
+DO NOT TOUCH: the course cards and their generator's output; the tiles' look (four-signs.css); lesson pages; any course page content outside <div class="fs-tiles">; the Learn, Tools and Everyday pages.
+
+SUCCESS CONDITION:
+- `node scripts/build.js --check` is clean and every test passes, including the new one.
+- `grep -c "RELATED-TILES:START" academy/*/index.html` gives 1 for each of the 11 pages.
+- `grep -rl "Academy hub</span>\|Back to MathsWins" academy/*/index.html` prints nothing.
+- Mutation: change one tile's text in assets/pricing.js without rebuilding; scripts/test-related-tiles.js (or the build check) fails. Restore.
+- Mutation: add a hand-written `<a class="fs-tile" href="/academy/poker/">…</a>` after the END marker on one page; scripts/test-related-tiles.js fails. Restore.
+
+STOP IF: main's tree isn't 8ab4586279d6afc5ad3b5e1782b99771aca29be5 at the start (Q2 not merged); a course page has no <div class="fs-tiles"> or more than one; any existing test fails; the change needs to touch anything in DO NOT TOUCH.
+```
+
+---
+
+## Q4. Course pages' JSON-LD generated from pricing.js
+
+```
+TASK: Generate each course page's Course JSON-LD block from assets/pricing.js, replacing the one hand-kept copy of course data.
+
+ROOT CAUSE: The <script type="application/ld+json"> Course block in the <head> of the 11 course pages is written by hand (.claude/rules/academy-courses.md, "The one hand-kept copy"). Its price must be kept in step with pricing.js by hand (test-seo only catches a mismatch afterwards), and its name, description and provider have already drifted: Poker says "21 modules teaching poker mathematics", Lottery "6 modules on lottery mathematics and expected value", Crypto Trading and Options use "EducationalOrganization" where the rest use "Organization".
+
+CLASS CHECK: Yes: the same hand-kept block on 11 pages, holding data whose source is pricing.js. The fix is one generator writing all of them from pricing.js, as the cards and (after Q3) the tiles are.
+
+EXACT CHANGE:
+1. New scripts/build-course-jsonld.js (reusing build-course-cards.js's exported loadPrices, esc and titleCase). For each course it rewrites academy/<slug>/index.html between `<!-- COURSE-JSONLD:START generated from assets/pricing.js by scripts/build-course-jsonld.js; do not edit by hand -->` and `<!-- COURSE-JSONLD:END -->` with one `<script type="application/ld+json">` holding, as one line of JSON written with JSON.stringify (so it always parses): `{"@context":"https://schema.org","@type":"Course","name":<titleCase(name)>,"description":<desc>,"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"offers":{"@type":"Offer","price":<the course's lowest tier price, as a string with two decimals>,"priceCurrency":"GBP"},"educationalLevel":"Adult Education","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"Self-paced"}}`. It throws if a page lacks exactly one marker pair. Add it to scripts/build.js, including --check.
+2. On each course page, replace the existing Course <script type="application/ld+json">…</script> with the marker pair, then run `node scripts/build.js`.
+3. New scripts/test-course-jsonld.js: every course page has one marker pair whose contents equal the generator's output and parse as JSON; no other ld+json block of @type Course is on a course page; the price equals the lowest tier in pricing.js; changing a tier price in a copy of pricing.js changes the generated block.
+4. Docs: .claude/rules/academy-courses.md: replace "The one hand-kept copy" section with a short "Generated blocks" section (cards, tiles, JSON-LD: all from pricing.js); update "Adding or changing a module"/PROJECT.md §Pricing wording that tells anyone to edit the JSON-LD by hand (search for "by hand" and "JSON-LD"); .claude/rules/directory-structure.md; PROJECT.md §Roadmap (JSON-LD offers generated, 13 Dec 2026).
+
+DO NOT TOUCH: lesson pages' JSON-LD (built by build-lessons.js); the meta description and Open Graph tags; any page that isn't academy/<slug>/index.html; test-seo's checks (they stay as a second check).
+
+SUCCESS CONDITION:
+- The build check is clean and every test passes, including the new one; `node scripts/audit-seo.js` still reports 0 Course price mismatches and 0 blocks that do not parse.
+- `grep -c "COURSE-JSONLD:START" academy/*/index.html` gives 1 for each of the 11 pages; `grep -l "EducationalOrganization" academy/*/index.html` prints nothing.
+- Mutation: change a price in assets/pricing.js without rebuilding; the build check or a test fails. Restore.
+
+STOP IF: Q3 isn't merged; a course page has more than one Course block or none; any existing test fails; academy-courses.md or PROJECT.md says something about JSON-LD that this change would make untrue and the fix isn't obvious.
+```
+
+---
+
+## Q5. Remove the unused, unsourced `stats` from pricing.js
+
+```
+TASK: Remove every course's `stats` from assets/pricing.js and the code path that would show them.
+
+ROOT CAUSE: Each course in pricing.js carries a `stats` list ("80% Of traders lose", "0 Systems that work", "−55% Expected return", "$2T+ Market", "129 Scenarios"…). No page shows them (scripts/build-course-cards.js says so: "no page does"), several are unsourced claims or out of date, and the module counts repeat `modules`, which a second copy can contradict.
+
+CLASS CHECK: Yes: dead data in the shared course table, the kind of second copy that drifts. The fix is in the shared layer: delete the field and the unused branch, and make the test refuse it coming back.
+
+EXACT CHANGE:
+1. assets/pricing.js: delete the `stats:` line of every course.
+2. scripts/build-course-cards.js: remove the `if (page.stats) { … }` branch in renderCard and its mention in the comment above, and any `stats` or stat-class settings in PAGES.
+3. scripts/test-course-cards.js: it builds a check from `lottery.stats[0].num` (around line 39); change that check to use another course field (`desc`), keeping what it tests (a pricing.js change reaches both pages). Add a check that no course in pricing.js has a `stats` field.
+4. Run `node scripts/build.js` (the pages should not change).
+
+DO NOT TOUCH: any other pricing.js field; the Everyday pages' .stats-bar (unrelated); the cards' look.
+
+SUCCESS CONDITION:
+- The build check is clean, `node scripts/build.js` changes no page, and every test passes.
+- `grep -c "stats" assets/pricing.js scripts/build-course-cards.js` gives 0 for both.
+- Mutation: add `stats: []` back to one course; scripts/test-course-cards.js fails. Restore.
+
+STOP IF: Q4 isn't merged; any page uses `stats` after all (the build changes a page); any existing test fails.
+```
