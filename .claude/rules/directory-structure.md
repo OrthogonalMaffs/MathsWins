@@ -170,6 +170,7 @@ scripts/
   partials/risk-notice.html         # "Capital at risk." on Trading and Options and their lessons
   test-course-cards.js              # A pricing.js change reaches both pages
   test-course-jsonld.js             # Every course page's Course JSON-LD is the generator's output, parses, and carries the lowest tier price
+  test-course-copy.js               # No marketing phrase in any course's name, desc, tile or meta in pricing.js
   test-course-meta.js               # Every course page's description tags are the course's meta; a meta change reaches the page
   test-related-tiles.js             # Every course page's tiles are the generator's output; a tile change reaches every page that relates to it
   test-tool-cards.js                # The tools list equals the tools/ folders; the hub's cards and counts match it
