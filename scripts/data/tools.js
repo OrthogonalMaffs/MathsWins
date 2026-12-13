@@ -123,7 +123,7 @@ var TOOLS = [
     course: "→ Sports betting" },
   { slug: "accumulator-calculator", section: "betting", icon: "📊", accent: 'var(--purple)', badge: 'Live',
     title: "Accumulator calculator",
-    desc: "Enter your selections and odds. See combined odds, implied probability, and the bookmaker overround costing you edge.",
+    desc: "Enter the price of each leg. See the combined price, what it pays, and how the bookmaker's margin is taken again on every leg.",
     course: "→ Sports betting" },
   { slug: "overround", section: "betting", icon: "⚖️", accent: 'var(--purple)', badge: 'Live',
     title: "Overround calculator",

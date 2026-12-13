@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Accumulator calculator — acca odds and true cost | MathsWins</title>
-<meta name="description" content="Calculate your accumulator odds, true probability, and the mathematical cost of each leg. See why the bookmaker loves your acca. Free calculator from MathsWins.">
+<meta name="description" content="Work out an accumulator's price and pay-out, and how the bookmaker's margin is taken again on every leg. Free calculator from MathsWins.">
 <meta property="og:url" content="https://mathswins.co.uk/tools/accumulator-calculator/">
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
 <link rel="canonical" href="https://mathswins.co.uk/tools/accumulator-calculator/">
@@ -16,6 +16,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/lesson.css">
 <link rel="stylesheet" href="/assets/content.css">
 <style>
 .panel{background:var(--surface);border:1px solid var(--border);padding:1.5rem;margin-bottom:1.25rem}
@@ -117,12 +118,12 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <meta property="og:title" content="Accumulator calculator — acca odds and true cost">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mathswins.co.uk/tools/accumulator-calculator/">
-<meta property="og:description" content="Calculate your accumulator odds, true probability, and the mathematical cost of each leg. See why the bookmaker loves your acca. Free calculator from MathsWins.">
+<meta property="og:description" content="Work out an accumulator's price and pay-out, and how the bookmaker's margin is taken again on every leg. Free calculator from MathsWins.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Accumulator Calculator","url":"https://mathswins.co.uk/tools/accumulator-calculator/","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are accumulator odds calculated?","acceptedAnswer":{"@type":"Answer","text":"Multiply the decimal odds of each selection together. Three selections at 2.0, 1.5, and 3.0 give combined odds of 9.0."}},{"@type":"Question","name":"What's the true probability of my acca winning?","acceptedAnswer":{"@type":"Answer","text":"Convert each selection's implied probability (1/decimal odds) and multiply them together. A 5-fold at evens each: (0.5)^5 = 3.1% chance."}},{"@type":"Question","name":"Why do bookmakers love accumulators?","acceptedAnswer":{"@type":"Answer","text":"The overround (bookmaker margin) compounds with each leg. A 5% edge per leg becomes a 23% edge on a 5-fold. The more legs, the worse value for you."}},{"@type":"Question","name":"Are accumulators good value?","acceptedAnswer":{"@type":"Answer","text":"Almost never. The compounding overround makes them the worst value bet in any bookmaker's shop. Single bets or doubles offer far better expected value."}},{"@type":"Question","name":"What is an each-way accumulator?","acceptedAnswer":{"@type":"Answer","text":"Two accumulators in one: a win acca and a place acca. If one selection wins but doesn't place... actually they all must place. Complex and usually poor value."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are accumulator odds calculated?","acceptedAnswer":{"@type":"Answer","text":"Multiply the decimal odds of each selection together. Three selections at 2.00, 1.50 and 3.00 give combined odds of 9.00."}},{"@type":"Question","name":"What's the true probability of my acca winning?","acceptedAnswer":{"@type":"Answer","text":"Multiply the legs' chances together. If evens were the fair price of each leg, a 5-fold at evens would win 0.5⁵ = 3.13% of the time. With the bookmaker's margin in the prices, each leg's fair chance is lower than its price implies, so the acca's is lower still."}},{"@type":"Question","name":"Why do bookmakers love accumulators?","acceptedAnswer":{"@type":"Answer","text":"The bookmaker's margin is taken again on every leg. A 5% margin per leg (95p back per £1) becomes a 22.62% margin on a 5-fold: 0.95⁵ gives back 77.38p per £1. The more legs, the more it keeps."}},{"@type":"Question","name":"Are accumulators good value?","acceptedAnswer":{"@type":"Answer","text":"Almost never. The compounding overround makes them the worst value bet in any bookmaker's shop. Single bets or doubles offer far better expected value."}},{"@type":"Question","name":"What is an each-way accumulator?","acceptedAnswer":{"@type":"Answer","text":"Two accumulators in one: a win acca and a place acca. If one selection wins but doesn't place... actually they all must place. Complex and usually poor value."}}]}
 </script>
 </head>
 <body class="fs fs-page fs-tool">
@@ -133,23 +134,34 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="fs-head t-ink" data-sign="−">
 <p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Accumulator calculator</span></p>
 <h1>Accumulator calculator</h1>
-<p>Enter your selections. See the combined odds, the true probability, the overround cost, and exactly how much the bookmaker makes from your acca.</p>
+<p>Type the price of each leg, fractional or decimal. See the combined price, what it pays, and what comes back on average once the bookmaker's margin is taken on every leg.</p>
 <p class="fs-start"><a class="fs-btn" href="/academy/sports-betting/">Sports Betting Maths</a></p>
 </div>
 <div class="container">
-<div class="panel">
-  <div class="panel-title">Your selections</div>
-  <div id="legs"></div>
-  <div class="btn-row">
-    <button class="btn-add" onclick="addLeg()">+ Add selection</button>
-    <button class="btn-add" onclick="clearLegs()">Clear all</button>
-  </div>
-  <div class="fg"><label>Stake (£)</label><input type="number" id="stake" value="10" min="0.01" step="0.50"></div>
-  <div class="fg"><label>Estimated overround per leg (%)</label><input type="number" id="overround" value="5" min="0" max="20" step="0.5"><div style="font-family:var(--fs-body);font-size:0.875rem;color:var(--muted)">Typical: 4-6% for match result markets</div></div>
-  <button class="calc-btn" onclick="calculate()">Calculate accumulator</button>
+<div class="lesson">
+<section class="tool" data-tool="acca">
+<h2>Accumulator calculator</h2>
+<div class="tool-ui"></div>
+<noscript><p>This calculator needs JavaScript. The maths it uses is set out below.</p></noscript>
+</section>
 </div>
 
-<div class="results" id="results"></div>
+<div class="how-section">
+<h2>The maths behind accumulators</h2>
+<p>An accumulator's price is its legs' prices multiplied together, and it pays only if every leg wins. The bookmaker's margin is in every leg's price, so it is taken once for every leg, not once for the bet. The examples assume each leg's market has a book of 105%, with the fair chances in proportion to the prices.</p>
+<div class="mb">Price = 2.00 × 2.50 × 1.80
+  = 9.00
+Pays: £10 × 9.00 = £90.00
+Each leg returns, on average,
+  100 ÷ 105% = 95.24p per £1
+All 3 together:
+  1 ÷ 1.05³ = 86.38p per £1
+Lost on £10, on average: £1.36</div>
+<div class="pln">A single bet in one of these markets gives back 95.24p of every £1 on average. Three legs together give back 86.38p, so the bookmaker keeps 13.62p of every £1 instead of 4.76p.</div>
+<div class="mb">5 legs: 1 ÷ 1.05⁵ = 78.35p per £1
+10 legs: 1 ÷ 1.05¹⁰ = 61.39p per £1</div>
+<div class="pln">At the same margin, a 5-fold keeps 21.65p of every £1 staked on it and a 10-fold 38.61p. Module 5 of Sports Betting Maths works through this, and what a price boost has to add to make up for it.</div>
+</div>
 
 <div class="rg">
   <p>This is a mathematical education tool, not betting advice.</p>
@@ -163,108 +175,15 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 </div>
 
-<script>
-let legs=[{name:'',odds:2.00},{name:'',odds:2.50},{name:'',odds:1.80}];
-function render(){
-  const el=document.getElementById('legs');
-  el.innerHTML=legs.map((l,i)=>`<div class="leg-row">
-    <span class="leg-num">${i+1}.</span>
-    <input type="text" placeholder="Selection name" value="${l.name}" onchange="legs[${i}].name=this.value">
-    <input type="number" class="odds" placeholder="Odds" value="${l.odds}" min="1.01" step="0.01" onchange="legs[${i}].odds=parseFloat(this.value)">
-    ${legs.length>1?`<button class="leg-remove" onclick="removeLeg(${i})">✕</button>`:''}
-  </div>`).join('');
-}
-function addLeg(){legs.push({name:'',odds:2.00});render();}
-function removeLeg(i){legs.splice(i,1);render();}
-function clearLegs(){legs=[{name:'',odds:2.00}];render();}
-function fmt(n){return '£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
-
-function calculate(){
-  const stake=parseFloat(document.getElementById('stake').value)||10;
-  const overroundPct=parseFloat(document.getElementById('overround').value)/100;
-  const validLegs=legs.filter(l=>l.odds>=1.01);
-  if(!validLegs.length) return;
-
-  const combinedOdds=validLegs.reduce((a,l)=>a*l.odds,1);
-  const potentialReturn=stake*combinedOdds;
-  const potentialProfit=potentialReturn-stake;
-
-  // Implied probabilities
-  const impliedProbs=validLegs.map(l=>1/l.odds);
-  const combinedImplied=impliedProbs.reduce((a,p)=>a*p,1);
-  const combinedImpliedPct=combinedImplied*100;
-
-  // True probabilities (removing overround per leg)
-  const trueProbs=impliedProbs.map(p=>p/(1+overroundPct));
-  const combinedTrue=trueProbs.reduce((a,p)=>a*p,1);
-  const combinedTruePct=combinedTrue*100;
-
-  // Fair odds (what the acca SHOULD pay if no overround)
-  const fairOdds=1/combinedTrue;
-
-  // Overround on the acca
-  const accaOverround=((combinedOdds/fairOdds)-1)*(-1);
-  const accaOverroundPct=(1-combinedTrue*combinedOdds)*100;
-
-  // Expected value
-  const ev=combinedTrue*potentialReturn-stake;
-  const evPct=(ev/stake)*100;
-
-  // Expected return per £1
-  const expectedReturn=combinedTrue*combinedOdds;
-
-  // Annual cost (52 weeks × stake)
-  const annualCost=52*stake*(1-expectedReturn);
-
-  const n=validLegs.length;
-  const r=document.getElementById('results');
-  r.classList.add('show');
-
-  r.innerHTML=`
-    <div style="font-family:var(--fs-display);font-weight:800;font-size:1.2rem;color:var(--text-bright);margin-bottom:1rem;">${n}-fold accumulator</div>
-    <div class="result-row"><span class="result-label">Combined odds</span><span class="result-value rv-bright">${combinedOdds.toFixed(2)}</span></div>
-    <div class="result-row"><span class="result-label">Stake</span><span class="result-value rv-bright">${fmt(stake)}</span></div>
-    <div class="result-row"><span class="result-label">Potential return</span><span class="result-value rv-green">${fmt(potentialReturn)}</span></div>
-    <div class="result-row"><span class="result-label">Potential profit</span><span class="result-value rv-green">${fmt(potentialProfit)}</span></div>
-    <div style="height:1px;background:var(--border);margin:0.75rem 0;"></div>
-    <div class="result-row"><span class="result-label">Implied probability (with overround)</span><span class="result-value rv-bright">${combinedImpliedPct.toFixed(3)}%</span></div>
-    <div class="result-row"><span class="result-label">True probability (overround removed)</span><span class="result-value rv-bright">${combinedTruePct.toFixed(3)}%</span></div>
-    <div class="result-row"><span class="result-label">Fair odds (no margin)</span><span class="result-value rv-bright">${fairOdds.toFixed(2)}</span></div>
-    <div class="result-row"><span class="result-label">Overround on this acca</span><span class="result-value rv-red">${(accaOverroundPct).toFixed(1)}%</span></div>
-    <div style="height:1px;background:var(--border);margin:0.75rem 0;"></div>
-    <div class="result-row"><span class="result-label">Expected return per £1</span><span class="result-value rv-red">${expectedReturn.toFixed(3)}</span></div>
-    <div class="result-row"><span class="result-label">Expected value (EV)</span><span class="result-value rv-red">${fmt(ev)} (${evPct.toFixed(1)}%)</span></div>
-    <div class="result-row"><span class="result-label">Annual cost (1 acca/week)</span><span class="result-value rv-red">${fmt(annualCost)}</span></div>
-
-    <div class="mb">How the overround compounds:
-
-Single bet at ${overroundPct*100}% overround:
-  Expected return per £1: ${(1/(1+overroundPct)).toFixed(3)}
-  Loss rate: ${(overroundPct/(1+overroundPct)*100).toFixed(1)}%
-
-${n}-fold acca — each leg multiplies the overround:
-  Expected return per £1: ${expectedReturn.toFixed(3)}
-  Loss rate: ${((1-expectedReturn)*100).toFixed(1)}%
-
-A single bet costs you ~${(overroundPct/(1+overroundPct)*100).toFixed(0)}p per £1.
-This ${n}-fold acca costs you ~${((1-expectedReturn)*100).toFixed(0)}p per £1.
-
-The acca multiplies the bookmaker's edge ${n} times.
-This is why bookmakers promote accumulators.</div>
-
-    ${n>=5?`<div class="warn-box">A ${n}-fold accumulator has a ${combinedTruePct.toFixed(2)}% chance of winning. That means it loses ${(100-combinedTruePct).toFixed(2)}% of the time. You're expected to lose ${fmt(Math.abs(ev))} per bet. Over a year of weekly £${stake.toFixed(0)} accas, that's ${fmt(annualCost)} in expected losses — paid directly to the bookmaker through compounded overround.</div>`:''}
-
-    <div class="pln">Every leg you add to an accumulator multiplies the bookmaker's margin. A single bet at ${(overroundPct*100).toFixed(0)}% overround costs ${(overroundPct/(1+overroundPct)*100).toFixed(0)}p per pound. Your ${n}-fold costs ${((1-expectedReturn)*100).toFixed(0)}p per pound. The acca isn't a value bet — it's a lottery ticket with mathematically worse odds than the actual lottery relative to what a fair price would be.</div>
-  `;
-}
-render();
-calculate();
-</script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/betting-tools.js"></script>
 <div class="faq-section">
 <h2 class="faq-title">Frequently asked questions</h2>
-<details class="faq-item"><summary>How are accumulator odds calculated?</summary><p>Multiply the decimal odds of each selection together. Three selections at 2.0, 1.5, and 3.0 give combined odds of 9.0.</p></details>
-<details class="faq-item"><summary>What's the true probability of my acca winning?</summary><p>Convert each selection's implied probability (1/decimal odds) and multiply them together. A 5-fold at evens each: (0.5)^5 = 3.1% chance.</p></details>
-<details class="faq-item"><summary>Why do bookmakers love accumulators?</summary><p>The overround (bookmaker margin) compounds with each leg. A 5% edge per leg becomes a 23% edge on a 5-fold. The more legs, the worse value for you.</p></details>
+<details class="faq-item"><summary>How are accumulator odds calculated?</summary><p>Multiply the decimal odds of each selection together. Three selections at 2.00, 1.50 and 3.00 give combined odds of 9.00.</p></details>
+<details class="faq-item"><summary>What's the true probability of my acca winning?</summary><p>Multiply the legs' chances together. If evens were the fair price of each leg, a 5-fold at evens would win 0.5⁵ = 3.13% of the time. With the bookmaker's margin in the prices, each leg's fair chance is lower than its price implies, so the acca's is lower still.</p></details>
+<details class="faq-item"><summary>Why do bookmakers love accumulators?</summary><p>The bookmaker's margin is taken again on every leg. A 5% margin per leg (95p back per £1) becomes a 22.62% margin on a 5-fold: 0.95⁵ gives back 77.38p per £1. The more legs, the more it keeps.</p></details>
 <details class="faq-item"><summary>Are accumulators good value?</summary><p>Almost never. The compounding overround makes them the worst value bet in any bookmaker's shop. Single bets or doubles offer far better expected value.</p></details>
 <details class="faq-item"><summary>What is an each-way accumulator?</summary><p>Two accumulators in one: a win acca and a place acca. If one selection wins but doesn't place... actually they all must place. Complex and usually poor value.</p></details>
 </div>
