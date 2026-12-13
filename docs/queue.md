@@ -244,7 +244,7 @@ DO NOT TOUCH: page titles; lesson pages (their descriptions come from their cont
 
 SUCCESS CONDITION:
 - The build check is clean and every test passes; `node scripts/audit-seo.js` reports no description over 160 characters.
-- `grep -c "80% of traders lose\|129 scenarios\|rug pull" academy/*/index.html` gives 0 for every page.
+- `grep -h '<meta name="description"\|<meta property="og:description"\|<meta name="twitter:description"' academy/*/index.html | grep -c "80% of traders lose\|129 scenarios\|rug pull"` gives 0. (Amended 13 Dec after the first run: the earlier grep over whole pages also matched Crypto Module 7's card and its in-page tool, legitimate content outside this contract. PC's scoping error.)
 - Mutation: edit one course page's meta description by hand; the build check or the new test fails. Restore.
 
 STOP IF: main doesn't contain Q6's merge; a course page has no og:description or more than one; any existing test fails.
