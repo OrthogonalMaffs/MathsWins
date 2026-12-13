@@ -35,8 +35,7 @@
       unlocks: { basic: 4, advanced: 7, master: 11 },
       desc: "The value of every play, worked out hand by hand; insurance and side bets; what each table rule costs; swings and ruin; and card counting with index plays.",
       tile: "The value of every play, worked out hand by hand, and what each table rule does to the house edge.",
-      related: ['poker', 'baccarat', 'roulette'],
-      stats: [{ num: "11", label: "Modules" }, { num: "Free", label: "Module 1", color: "var(--gold)" }, { num: "3", label: "Tiers" }]
+      related: ['poker', 'baccarat', 'roulette']
     },
     {
       slug: 'poker', name: "POKER SCHOOL", accent: 'var(--green)', modules: 21,
@@ -44,8 +43,7 @@
       unlocks: { basic: 7, advanced: 14, master: 17, pro: 21 },
       desc: "Pot odds, equity vs range, GTO, ICM, Nash push/fold, bankroll and Kelly. 21 modules. The house doesn't play against you: it takes a fee, and your edge comes from your opponents' mistakes.",
       tile: "Pot odds, equity and ranges: the maths of a card game played against other players.",
-      related: ['blackjack', 'sports-betting', 'trading'],
-      stats: [{ num: "21", label: "Modules" }, { num: "Free", label: "Module 1", color: "var(--green)" }, { num: "4", label: "Tiers" }]
+      related: ['blackjack', 'sports-betting', 'trading']
     },
     {
       slug: 'sports-betting', name: "SPORTS BETTING MATHS", accent: 'var(--blue)', modules: 16,
@@ -53,48 +51,42 @@
       unlocks: { basic: 5, advanced: 11, master: 16 },
       desc: "Odds and implied probability, the bookmaker's margin, value, accumulators, Poisson goal models, Asian handicaps, Kelly staking, exchanges, free bets, hedging and in-play prices. 16 modules.",
       tile: "Implied probability, the bookmaker's margin, expected value and staking, from reading a price to betting in-play.",
-      related: ['poker', 'lottery', 'trading'],
-      stats: [{ num: "16", label: "Modules" }, { num: "Free", label: "Module 1", color: "var(--blue)" }, { num: "3", label: "Tiers" }]
+      related: ['poker', 'lottery', 'trading']
     },
     {
       slug: 'roulette', name: "ROULETTE REALITY CHECK", accent: 'var(--red)', modules: 5,
       tiers: { full: 3.99 },
       desc: "Every bet's 2.70% edge, the Martingale and other systems worked out exactly, how often streaks happen, and what a session costs on average.",
       tile: "A wheel where every bet has the same 2.70% edge, and no betting system changes it.",
-      related: ['craps', 'slots', 'blackjack'],
-      stats: [{ num: "2.70%", label: "House edge", color: "var(--red)" }, { num: "0", label: "Systems that work" }, { num: "100k", label: "Simulated spins" }]
+      related: ['craps', 'slots', 'blackjack']
     },
     {
       slug: 'craps', name: "CRAPS DECODED", accent: 'var(--gold)', modules: 5,
       tiers: { full: 3.99 },
       desc: "Two-dice chances, the pass line worked out exactly, why odds bets have no edge, the edge on every bet from 1.36% to 16.67%, and what an hour of play costs.",
       tile: "Two dice, and bets with edges from 0% to 16.67% on the same table.",
-      related: ['roulette', 'baccarat', 'blackjack'],
-      stats: [{ num: "0%", label: "Odds bet edge", color: "var(--green)" }, { num: "16.67%", label: "\"Any 7\" edge", color: "var(--red)" }, { num: "36", label: "Dice outcomes" }]
+      related: ['roulette', 'baccarat', 'blackjack']
     },
     {
       slug: 'slots', name: "SLOTS MATHS", accent: '#e040fb', modules: 7,
       tiers: { full: 1.99 },
       desc: "What a return to player means, counted from the reels and pay table; near misses on fair reels; volatility; free spins and jackpots valued; a whole session worked out exactly.",
       tile: "What return to player means, counted from a game's reels; near misses on fair reels; and what a session costs.",
-      related: ['roulette', 'lottery', 'blackjack'],
-      stats: [{ num: "7", label: "Modules" }, { num: "Free", label: "Module 1", color: "#e040fb" }, { num: "1", label: "Tier" }]
+      related: ['roulette', 'lottery', 'blackjack']
     },
     {
       slug: 'lottery', name: "LOTTERY MATHS", accent: '#facc15', modules: 6,
       tiers: { full: 1.99 },
       desc: "Two rounds, 6 from 59: counting the lines, what a £2 line is worth, lucky and hot numbers, syndicates and Must Be Won rolldowns, the lifetime cost, and Powerball's 30-year jackpot.",
       tile: "The chance of every prize, what a ticket returns on average, and where the rest of the money goes.",
-      related: ['slots', 'sports-betting', 'roulette'],
-      stats: [{ num: "1 in 22.5m", label: "Jackpot odds per line", color: "#facc15" }, { num: "−55%", label: "Expected return", color: "var(--red)" }, { num: "£5,200", label: "50-year cost" }]
+      related: ['slots', 'sports-betting', 'roulette']
     },
     {
       slug: 'baccarat', name: "BACCARAT BREAKDOWN", accent: '#b8860b', modules: 4,
       tiers: { full: 1.99 },
       desc: "How the cards are dealt, the Banker drawing table, Banker, Player and Tie worked out exactly, what commission does, and how often scorecard runs turn up.",
       tile: "Banker, Player and Tie: three bets on the same cards, with edges from about 1% to over 14%.",
-      related: ['blackjack', 'craps', 'roulette'],
-      stats: [{ num: "1.06%", label: "Banker edge", color: "#b8860b" }, { num: "14.36%", label: "Tie edge", color: "var(--red)" }, { num: "0", label: "Decisions" }]
+      related: ['blackjack', 'craps', 'roulette']
     },
     {
       slug: 'trading', name: "TRADING MATHS", accent: '#10b981', modules: 6,
@@ -102,8 +94,7 @@
       unlocks: { basic: 3, advanced: 6 },
       desc: "Why most traders lose, risk/reward ratios, position sizing, Kelly criterion, survivorship bias, and the variance that kills accounts. The maths behind the charts.",
       tile: "Risk and reward, position sizing and the Kelly criterion: the arithmetic of a trade.",
-      related: ['sports-betting', 'poker', 'options'],
-      stats: [{ num: "80%", label: "Of traders lose", color: "var(--red)" }, { num: "1-2%", label: "Risk per trade", color: "#10b981" }, { num: "6", label: "Core concepts" }]
+      related: ['sports-betting', 'poker', 'options']
     },
     {
       slug: 'crypto-trading', name: "CRYPTO TRADING MATHS", accent: '#f97316', modules: 10,
@@ -111,8 +102,7 @@
       unlocks: { basic: 4, advanced: 7, master: 10 },
       desc: "Volatility, leverage, AMMs, impermanent loss, funding rates, MEV, and risk management — the mathematics behind every crypto trade.",
       tile: "Volatility, leverage, funding rates and impermanent loss, worked out.",
-      related: ['trading', 'options', 'sports-betting'],
-      stats: [{ num: "129", label: "Scenarios" }, { num: "10", label: "Interactive tools" }, { num: "$2T+", label: "Market", color: "#f97316" }]
+      related: ['trading', 'options', 'sports-betting']
     },
     {
       slug: 'options', name: "OPTIONS MATHS", accent: '#06b6d4', modules: 10,
@@ -120,8 +110,7 @@
       unlocks: { basic: 4, advanced: 7, master: 10 },
       desc: "Black-Scholes, the Greeks, implied volatility, and multi-leg strategies — explained from first principles.",
       tile: "Black-Scholes, the Greeks and implied volatility, from first principles.",
-      related: ['trading', 'crypto-trading', 'sports-betting'],
-      stats: [{ num: "120", label: "Scenarios" }, { num: "10", label: "Interactive tools" }, { num: "Free", label: "Module 1", color: "#06b6d4" }]
+      related: ['trading', 'crypto-trading', 'sports-betting']
     }
     ]
   };
