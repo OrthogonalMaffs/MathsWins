@@ -4,8 +4,9 @@
  * Costs (pips, spreads, a month of trading), leverage and margin under the
  * FCA's rules for retail CFDs, expectancy and the break-even win rate for any
  * reward-to-risk ratio, losing runs, position sizing (fixed amount and fixed
- * fraction), the Kelly fraction and the growth it maximises, and the chance of
- * an account falling to a level, worked exactly.
+ * fraction), the Kelly fraction and the growth it maximises, the chance of an
+ * account falling to a level, worked exactly, whether a record shows an edge,
+ * and survivorship.
  *
  * Every function is plain arithmetic with no rounding: figures are rounded for
  * display only, by /assets/tool-numbers.js. scripts/test-trading-engine.js
@@ -122,12 +123,41 @@
     return fell;
   }
 
+  // --- Is an edge real? (Trading Module 4) ---------------------------------------------
+  // A record of trades that win `win` pounds with chance `rate`, lose `loss`
+  // pounds otherwise, and cost `cost` pounds each. The average result per
+  // trade, its standard deviation ((win + loss) × √(rate × (1 − rate))), the
+  // standard error of the average after `trades` trades (sd ÷ √trades), how
+  // many standard errors the average is from nought, and the trades needed for
+  // the average to sit `z` standard errors from nought ((z × sd ÷ average)²).
+  function edgeStats(rate, win, loss, cost, trades, z) {
+    var mean = rate * win - (1 - rate) * loss - (cost || 0), sd = (win + loss) * Math.sqrt(rate * (1 - rate));
+    var se = trades ? sd / Math.sqrt(trades) : null;
+    return { mean: mean, sd: sd, se: se, errors: se ? mean / se : null, needed: mean ? Math.pow((z || 2) * sd / mean, 2) : Infinity };
+  }
+  // The chance that a record of `trades` trades, each winning and losing the
+  // same amount with chance one half (no edge, no costs), ends ahead.
+  function aheadByLuck(trades) {
+    var p = 0, c = Math.pow(0.5, trades);
+    for (var k = 0; k <= trades; k++) { if (2 * k > trades) p += c; c = c * (trades - k) / (k + 1); }
+    return p;
+  }
+
+  // --- Survivorship (Trading Module 5) ----------------------------------------------------
+  // `traders` traders, each with chance `yearly` of a profitable year, every
+  // year independent: how many are expected to have `years` profitable years
+  // in a row, and the chance that at least one does.
+  function survivors(traders, years, yearly) {
+    var each = Math.pow(yearly, years);
+    return { each: each, expected: traders * each, atLeastOne: 1 - Math.pow(1 - each, traders) };
+  }
+
   var api = {
     FCA_MOST_LEVERAGE: FCA_MOST_LEVERAGE, FCA_LEAST_LEVERAGE: FCA_LEAST_LEVERAGE, FCA_CLOSE_OUT: FCA_CLOSE_OUT,
     PIP: PIP, STANDARD_LOT: STANDARD_LOT, pipValue: pipValue, spreadCost: spreadCost, leverage: leverage,
     expectancy: expectancy, breakEvenWin: breakEvenWin, lossRun: lossRun,
     afterLosses: afterLosses, recoveryGain: recoveryGain, kelly: kelly, growth: growth,
-    MOST_TRADES: MOST_TRADES, fallChance: fallChance
+    MOST_TRADES: MOST_TRADES, fallChance: fallChance, edgeStats: edgeStats, aheadByLuck: aheadByLuck, survivors: survivors
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwTrading = api;

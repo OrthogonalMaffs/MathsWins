@@ -83,22 +83,6 @@ function mwTrack(eventName,params){
 if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
-<style>
-.tb-b{background:var(--green-dim);color:var(--accent)}
-.tb-a{background:var(--gold-dim);color:var(--gold)}
-.tut{background:var(--surface);border:1px solid var(--border);padding:1.1rem;margin-bottom:.5rem;line-height:1.75;font-size:0.952rem}
-.tut h3{color:var(--accent);font-size:0.986rem;margin-bottom:.3rem}
-.tut p{margin-bottom:.4rem}
-.tut .pt{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--accent);background:var(--accent-dim)}
-.tut .dg{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--red-bright);background:var(--red-dim);color:var(--red-bright)}
-.tut .mb{font-family:var(--fs-mono);background:var(--bg);padding:.5rem;margin:.4rem 0;font-size:0.875rem;line-height:1.8}
-.tut .mb .pos{color:var(--green-bright)}
-.tut .mb .neg{color:var(--red-bright)}
-.tut .pln{font-family:var(--fs-body);font-size:0.986rem;color:var(--cyan);margin:.3rem 0}
-.disc{background:var(--surface);border:1px solid var(--border2);padding:1rem;margin:1rem 0}
-.disc p{font-family:var(--fs-body);font-size:0.952rem;color:var(--muted);line-height:1.6;margin-bottom:.3rem}
-.disc p strong{color:var(--accent);font-style:normal}
-</style>
 </head>
 <body class="fs fs-page fs-course">
 <a class="fs-skip" href="#main">Skip to content</a>
@@ -113,9 +97,6 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <p>Module 1 is free. Each module ends with questions that are marked as you go.</p>
 <p class="fs-start"><a class="fs-btn" href="/academy/trading/module-1/">Start module 1 for free</a></p>
 </div>
-<div class="outer">
-
-<div id="landing" class="screen active">
 <section class="fs-buy" aria-labelledby="buy-h">
 <h2 id="buy-h">Choose your access</h2>
 <div id="mw-buy-section">
@@ -137,25 +118,16 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <h2 class="fs-band">Advanced<span data-price="trading.advanced"></span><span data-tier-range="trading.advanced"></span></h2>
 <div class="fs-lessons t-lime">
-<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Expected value of a trading strategy</span><span class="md">Win rate × average win − loss rate × average loss. The number that matters.</span></div>
-<div class="mc locked" data-module="5" onclick="loadMod(4)"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Survivorship bias</span><span class="md">Why trading "gurus" appear successful. The graveyard of accounts you never see.</span></div>
-<div class="mc locked" data-module="6" onclick="loadMod(5)"><span class="mc-n" aria-hidden="true">6</span><span class="mn">Variance & drawdowns</span><span class="md">Even profitable strategies have losing streaks. Can you survive them?</span></div>
+<a class="mc locked" data-module="4" href="/academy/trading/module-4/"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Is the edge real?</span><span class="md">What a record can show: the average after costs, how far luck moves it, and how many trades it takes to tell an edge from chance.</span><span class="mq">Module 4<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
+<a class="mc locked" data-module="5" href="/academy/trading/module-5/"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Survivorship</span><span class="md">How many traders with no edge end up with long winning records by luck, and what that says about any record you see.</span><span class="mq">Module 5<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
+<a class="mc locked" data-module="6" href="/academy/trading/module-6/"><span class="mc-n" aria-hidden="true">6</span><span class="mn">Drawdowns</span><span class="md">The gain needed to recover from a fall, how often falls of each depth come even with an edge, and what doubling the risk does.</span><span class="mq">Module 6<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
 </div>
 <div class="fs-text">
-
-
-
-
-
-<div class="disc">
-<p>We don't recommend trades, assets, or strategies. We teach the <strong>mathematical principles</strong> that every professional trader uses: expected value, position sizing, risk management, and the statistical reality of why most retail traders lose.</p>
-<p>If you're going to trade, understand the maths first. If the maths puts you off — good. That's the point.</p>
+<h2>What this course is, and isn't</h2>
+<p>This course teaches the arithmetic of trading: what costs and leverage do to an account, what a plan makes on average from its win rate and the size of its wins and losses, how much of an account a trade risks, how many trades it takes to tell an edge from luck, why the records that get seen look better than trading does, and how deep and how often an account falls. It quotes the FCA's rules for retail CFD trading with their sources.</p>
+<p>It does not recommend any trade, market or strategy, and it makes no forecast. Its sums use stated example figures, so every one can be checked.</p>
 </div>
 
-<div style="margin:1rem 0">
-</div>
-
-</div>
 <h2 class="fs-band">More in the Academy</h2>
 <div class="fs-tiles">
 <!-- RELATED-TILES:START generated from assets/pricing.js by scripts/build-related-tiles.js; do not edit by hand -->
@@ -164,129 +136,6 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <a class="fs-tile" href="/academy/options/"><span class="fs-tile-title">Options Maths</span><span class="fs-tile-desc">Black-Scholes, the Greeks and implied volatility, from first principles.</span><span class="fs-tile-foot">Open the course</span></a>
 <!-- RELATED-TILES:END -->
 </div>
-</div>
-
-<div id="lesson" class="screen">
-<div id="content"></div>
-<button class="bb" onclick="show('landing')">← Back</button>
-</div>
-</div>
-
-<script>
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
-function loadMod(i){if(window.mwAuth&&!mwAuth.canOpen('trading',i+1))return;show('lesson');const c=document.getElementById('content');[null,null,null,modEV,modSurv,modVar][i](c)}
-
-function modEV(c){c.innerHTML=`
-<div class="tut">
-<h3>Expected value of a trading strategy</h3>
-<p>Before risking real money, calculate the expected value of your strategy. If EV is negative, no amount of discipline or position sizing will save you.</p>
-
-<div class="mb"><strong>Expectancy formula:</strong>
-
-E = (W × Avg Win) − (L × Avg Loss)
-
-Where W = win rate, L = loss rate = 1 − W
-
-<strong>Example:</strong>
-Win rate: 45%, Average win: £200, Average loss: £100
-E = (0.45 × 200) − (0.55 × 100)
-E = 90 − 55 = <span class="pos">+£35 per trade</span>
-
-Over 100 trades: expected profit = <span class="pos">£3,500</span>
-After spreads (~£10/trade): net = <span class="pos">£2,500</span></div>
-
-<div class="pt">Expectancy must be calculated AFTER costs (spreads, commissions, financing). A strategy with +£35 expectancy before costs and −£10 in costs per trade has true expectancy of +£25. If costs exceed expectancy, the strategy is a loser regardless of win rate.</div>
-
-<div class="mb"><strong>How many trades before you KNOW your strategy works?</strong>
-
-Statistical significance requires a LARGE sample.
-Rule of thumb: minimum <span class="pos">200-500 trades</span> before drawing conclusions.
-
-At 45% win rate, there's a 5% chance of a 10-trade losing streak.
-In 500 trades, you'll almost certainly experience one.
-If your position sizing can't survive it, you'll blow up before proving the strategy works.</div>
-
-<div class="dg">Most retail traders evaluate strategies on 20-50 trades. This is statistically meaningless. A random strategy (coin flip) can easily show a "profit" over 50 trades due to variance. You need hundreds of trades in varying market conditions to distinguish skill from luck.</div>
-</div>`}
-
-function modSurv(c){c.innerHTML=`
-<div class="tut">
-<h3>Survivorship bias: why "gurus" look successful</h3>
-<p>For every trading guru showing their winning track record, there are 100 failed traders who tried the same thing and blew up. You never see the failures.</p>
-
-<div class="pt">Survivorship bias is the logical error of focusing on people who succeeded and ignoring those who failed, then concluding that success is more common or easier than it actually is.</div>
-
-<div class="mb"><strong>The maths of apparent success:</strong>
-
-1,000 people start trading with random strategies (no edge).
-After year 1 (~50% should profit by chance): ~500 remain "profitable."
-After year 2: ~250 remain.
-After year 3: ~125 remain.
-After year 5: ~31 remain.
-
-These 31 people have 5-year track records of profitable trading.
-They write books. They sell courses. They appear on YouTube.
-<span class="neg">They have no edge. They had luck. And 969 people lost money.</span></div>
-
-<div class="pln">In plain English: if enough people flip coins and call it "trading," some will have impressive winning streaks. Those people will genuinely believe they have a skill. They'll teach others their "method." The method is noise. The track record is survivorship bias.</div>
-
-<div class="mb"><strong>How to identify survivorship bias:</strong>
-
-<span class="neg">Red flag:</span> "My method has a 90% success rate" (over how many trades? In what conditions?)
-<span class="neg">Red flag:</span> "I turned £1,000 into £100,000" (with what drawdowns? How many accounts did you blow up first?)
-<span class="neg">Red flag:</span> "Follow my signals for guaranteed returns" (if it worked, why sell it for £99/month?)
-<span class="neg">Red flag:</span> Only shows winning trades (what about the losers?)
-
-<span class="pos">Green flag:</span> Shows complete track record including losses
-<span class="pos">Green flag:</span> Discusses drawdowns and losing periods openly
-<span class="pos">Green flag:</span> Talks about edge in probabilistic terms, not certainties
-<span class="pos">Green flag:</span> Emphasises risk management over entry signals</div>
-
-<div class="dg">The most profitable person in a trading guru's business model is the guru, not the student. Course fees are risk-free income. Trading is not. If someone's "edge" were real and significant, they'd be trading with it, not selling it for £49/month.</div>
-</div>`}
-
-function modVar(c){c.innerHTML=`
-<div class="tut">
-<h3>Variance & drawdowns: the survival game</h3>
-<p>Even a genuinely profitable strategy will have significant losing periods. The question isn't "will I have a drawdown?" — it's "can I survive it?"</p>
-
-<div class="mb"><strong>Maximum expected drawdown by win rate (1:2 R:R, 1% risk per trade):</strong>
-
-60% win rate: max drawdown ~8-12% (over 1000 trades)
-55% win rate: max drawdown ~12-18%
-50% win rate: max drawdown ~20-30%
-45% win rate: max drawdown ~25-40%
-
-At 2% risk per trade, double these numbers.</div>
-
-<div class="pt">A strategy with a 55% win rate and 1:2 R:R is solidly profitable long-term. But it WILL experience a 15-20% drawdown at some point. If you can't psychologically handle watching your account drop 20% — and most people can't — you'll abandon the strategy during the drawdown. This is how profitable strategies produce losses: the trader quits during the inevitable hard patch.</div>
-
-<div class="mb"><strong>The recovery problem:</strong>
-
-10% drawdown: need <span class="pos">11%</span> gain to recover
-20% drawdown: need <span class="pos">25%</span> gain to recover
-30% drawdown: need <span class="neg">43%</span> gain to recover
-50% drawdown: need <span class="neg">100%</span> gain to recover
-70% drawdown: need <span class="neg">233%</span> gain to recover
-
-<strong>Drawdowns are asymmetric.</strong> The deeper you go, the harder it is to climb back. This is why position sizing is more important than entry signals.</div>
-
-<div class="pln">In plain English: if you lose 50% of your account, you need to DOUBLE your remaining money just to get back to where you started. A 50% loss requires a 100% gain to recover. This asymmetry is why professional traders obsess over limiting drawdowns.</div>
-
-<div class="mb"><strong>The emotional cycle of a drawdown:</strong>
-
-Trade 1-10: Strategy working. Confidence high.
-Trade 11-20: Small losing streak. "Normal variance."
-Trade 21-30: Larger drawdown. Doubt creeps in.
-Trade 31-40: Account down 15%. "Is this strategy broken?"
-Trade 41-45: Panic. Abandon strategy. Switch to something else.
-Trade 46-60: Original strategy recovers (without you in it).
-
-<strong>This is the most common path to failure.</strong> The strategy was fine. The trader's risk tolerance wasn't.</div>
-
-<div class="pt">The solution: size your positions so that the maximum expected drawdown is psychologically tolerable BEFORE you start trading. If you can't handle a 20% drawdown, risk 0.5% per trade instead of 2%. The expected return drops but so does the emotional torture. A strategy you can actually follow through drawdowns beats a "better" strategy you'll abandon.</div>
-</div>`}
-</script>
 </main>
 <!-- gen:nfa-notice -->
 <aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
