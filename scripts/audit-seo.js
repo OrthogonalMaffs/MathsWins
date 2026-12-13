@@ -22,8 +22,11 @@ var TITLE_MIN = 30, TITLE_MAX = 60;
 var DESC_MIN = 70, DESC_MAX = 160;
 var OG = ['og:title', 'og:description', 'og:url', 'og:type', 'og:image'];
 
-// Section 12. The pages come from PAGE_PARTIALS; these are the strings each
-// notice must put on them. Strings are matched exactly, including case.
+// Section 12. The notices and their pages come from PAGE_PARTIALS. These are
+// the strings a notice must put on its pages, where it needs more than one or
+// a different one from its partial's <strong> text; a notice with no entry here
+// is checked for that text (noticeStrings). Strings are matched exactly,
+// including case.
 // VARIANTS finds near misses, which are quoted in the report and never counted
 // as a match.
 var ADVICE = 'Not financial advice';
@@ -405,29 +408,60 @@ function imgCheck(pages) {
   return { count: total, summary: total + ' of ' + imgs + ' images', body: table(['Page', 'Count', 'Images'], rows) };
 }
 
-function noticeCheck(pages) {
-  var rows = [], variants = [], gaps = 0;
-  Object.keys(PAGE_PARTIALS).forEach(function (notice) { PAGE_PARTIALS[notice].forEach(function (file) {
-    var p = pages.filter(function (q) { return q.file === file; })[0];
-    if (!p) { gaps++; rows.push([code(urlPath(file)), '', '**page not found**']); return; }
-    NOTICE_STRINGS[notice].forEach(function (s) {
-      var res;
-      if (p.text.indexOf(s) !== -1) res = 'yes';
-      else if (p.js.indexOf(s) !== -1) res = 'only in script text';
-      else if (p.markup.indexOf(s) !== -1) res = 'only in a tag or meta attribute';
-      else { res = '**no**'; gaps++; }
-      rows.push([name(p), code(s), res]);
-      if (res === '**no**') {
-        [['page text', p.text], ['script text', squash(p.js)]].forEach(function (src) {
-          var m = VARIANTS[s].exec(src[1]);
-          if (m) variants.push([name(p), code(s), code(src[1].slice(Math.max(0, m.index - 30), m.index + m[0].length + 30)), src[0]]);
-        });
-      }
+// The partial scripts/partials/<notice>.html, or null if there is none.
+function readPartial(notice) {
+  var file = path.join(__dirname, 'partials', notice + '.html');
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+}
+
+// The strings a notice must put on its pages: its NOTICE_STRINGS entry, or else
+// the text of the first <strong> in its partial. null when there is neither.
+function noticeStrings(notice, strings, read) {
+  if (strings[notice] && strings[notice].length) return strings[notice];
+  var html = read(notice);
+  var m = html && /<strong\b[^>]*>([\s\S]*?)<\/strong>/i.exec(html);
+  var text = m && squash(m[1].replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&'));
+  return text ? [text] : null;
+}
+
+// `opts` (pagePartials, strings, readPartial) lets a test feed stand-ins.
+function noticeCheck(pages, opts) {
+  opts = opts || {};
+  var pagePartials = opts.pagePartials || PAGE_PARTIALS;
+  var strings = opts.strings || NOTICE_STRINGS;
+  var read = opts.readPartial || readPartial;
+  var rows = [], variants = [], gaps = 0, unknown = [];
+  Object.keys(pagePartials).forEach(function (notice) {
+    var wanted = noticeStrings(notice, strings, read);
+    if (!wanted) {
+      gaps++;
+      unknown.push(notice);
+      rows.push([code(notice), '', '**no string to check: add one to NOTICE_STRINGS in scripts/audit-seo.js, or a <strong> to scripts/partials/' + notice + '.html**']);
+      return;
+    }
+    pagePartials[notice].forEach(function (file) {
+      var p = pages.filter(function (q) { return q.file === file; })[0];
+      if (!p) { gaps++; rows.push([code(urlPath(file)), '', '**page not found**']); return; }
+      wanted.forEach(function (s) {
+        var res;
+        if (p.text.indexOf(s) !== -1) res = 'yes';
+        else if (p.js.indexOf(s) !== -1) res = 'only in script text';
+        else if (p.markup.indexOf(s) !== -1) res = 'only in a tag or meta attribute';
+        else { res = '**no**'; gaps++; }
+        rows.push([name(p), code(s), res]);
+        if (res === '**no**') {
+          [['page text', p.text], ['script text', squash(p.js)]].forEach(function (src) {
+            var m = VARIANTS[s] && VARIANTS[s].exec(src[1]);
+            if (m) variants.push([name(p), code(s), code(src[1].slice(Math.max(0, m.index - 30), m.index + m[0].length + 30)), src[0]]);
+          });
+        }
+      });
     });
-  }); });
+  });
   return {
     count: gaps,
-    summary: gaps + ' of ' + rows.length + ' required strings absent; ' + rows.filter(function (r) { return r[2] === 'only in script text'; }).length + ' only in script text',
+    unknown: unknown,
+    summary: (unknown.length ? unknown.length + ' notice(s) with no string to check (' + unknown.join(', ') + '); ' : '') + gaps + ' of ' + rows.length + ' required strings absent; ' + rows.filter(function (r) { return r[2] === 'only in script text'; }).length + ' only in script text',
     body: 'Exact match, including case. "Only in script text" means a visitor sees it only if the script shows it, for example after opening a module.\n\n' + table(['Page', 'String', 'Present'], rows) +
       '\n**Different wording found where the string is absent** (not counted as present)\n\n' + table(['Page', 'Wanted', 'Found', 'Where'], variants)
   };
@@ -469,7 +503,7 @@ function toMarkdown(a) {
   return out;
 }
 
-module.exports = { runAudit: runAudit, toMarkdown: toMarkdown, scan: scan, pageFromHtml: pageFromHtml };
+module.exports = { NOTICE_STRINGS: NOTICE_STRINGS, noticeStrings: noticeStrings, noticeCheck: noticeCheck, runAudit: runAudit, toMarkdown: toMarkdown, scan: scan, pageFromHtml: pageFromHtml };
 
 if (require.main === module) {
   var audit = runAudit(ROOT);
