@@ -234,6 +234,7 @@ check(B.insurance(B.rules(), [T, T]).ten === 94, 'insurance counts the cards see
     ['Module 1 hit11v6', o(r, 4, 5, 5).hit, 0.3402], ['Module 1 double11v6', o(r, 4, 5, 5).double, 0.6803],
     ['Module 1 hit11v10', o(r, 4, 5, T).hit, 0.0330], ['Module 1 double11v10', o(r, 4, 5, T).double, 0.0115],
     ['Module 1 edge', B.houseEdge(r), 0.0057],
+    ['Slots Module 1 bjEdge', B.houseEdge(r), require('./data/lessons/slots/01.js').inputs.bjEdge],
     ['Module 2 stand17v8', -o(r, A, 5, 7).stand, 0.3826], ['Module 2 hit17v8', -o(r, A, 5, 7).hit, 0.0722],
     ['Module 2 double17v5', o(r, A, 5, 4).double, 0.1995], ['Module 2 hit17v5', o(r, A, 5, 4).hit, 0.0998], ['Module 2 stand17v5', -o(r, A, 5, 4).stand, 0.0373],
     ['Module 2 stand18v9', -o(r, A, 6, 8).stand, 0.1826], ['Module 2 hit18v9', -o(r, A, 6, 8).hit, 0.0992],

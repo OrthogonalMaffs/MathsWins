@@ -194,7 +194,7 @@ async function account(storage, responder = DOWN) {
   assert.ok(r.html.includes('<div class="row"><span>Lottery Maths</span><span>Full access</span></div>'));
   assert.ok(r.html.includes(`<span>Modules open</span><b>${MP.course('poker').unlocks.advanced + MP.course('lottery').modules}</b>`), 'modules open, counted from pricing.js');
   assert.ok(!/style=/.test(r.html), 'the account page sets no styles of its own');
-  assert.equal(r.rows.slots.name, 'Slots: The Ugly Truth');
+  assert.equal(r.rows.slots.name, 'Slots Maths');
   assert.equal(Object.values(r.rows).filter((x) => x.owned).length, 2);
   assert.ok(r.html.includes('<h2 class="fs-band">Your courses</h2>'));
   assert.ok(!r.html.includes('ALL ACCESS'));
