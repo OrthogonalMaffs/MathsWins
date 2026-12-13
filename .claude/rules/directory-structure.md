@@ -55,8 +55,8 @@ academy/                            # Courses (see academy-courses.md)
     module-1/ … module-3/           # Lesson pages, as poker/module-1/; the later modules still open in the course page (see PROJECT.md §Roadmap)
   options/
     module-1/ … module-3/           # Lesson pages, as poker/module-1/; the later modules still open in the course page (see PROJECT.md §Roadmap)
-  crypto-trading/                   # index.html plus modules/ (modules 4 onward, each a .js file the page loads)
-    module-1/ … module-3/           # Lesson pages, as poker/module-1/
+  crypto-trading/                   # index.html plus modules/ (modules 7 onward, each a .js file the page loads)
+    module-1/ … module-6/           # Lesson pages, as poker/module-1/
 
 everyday/                           # Everyday Maths courses
   index.html                        # Hub
@@ -146,8 +146,8 @@ assets/
   casino-tools.js                   # The casino lesson tools (wheel, martingale, systems, streak, session, dice, passline, oddsbet, crapsbet, crapshour, coup, shoe, commission, scorecard, slotcost, paytable, nearmiss, volatility, feature, jackpot, slotsession), registered with lesson-tools.js
   trading-engine.js                 # Trading: pips and spreads, leverage and margin under the FCA's retail CFD rules, expectancy and break-even win rates, losing runs, position sizing, the Kelly fraction and growth, the chance of a fall, worked exactly; tested by scripts/test-trading-engine.js
   trading-tools.js                  # The trading lesson tools (tradecost, rr, possize, tradeedge, survivors, drawdown), registered with lesson-tools.js
-  crypto-engine.js                  # Crypto trading: fixed fees and the rise to break even, stablecoin peg bands, loans against crypto and their liquidation, simple and log returns, volatility over time, the normal curve's tails, volatility drag, liquidation prices for long and short positions, the chance of touching them under a random walk, funding; tested by scripts/test-crypto-engine.js
-  crypto-tools.js                   # The crypto trading lesson tools (chaincost, cryptovol, liqprice), registered with lesson-tools.js
+  crypto-engine.js                  # Crypto trading: fixed fees and the rise to break even, stablecoin peg bands, loans against crypto and their liquidation, simple and log returns, volatility over time, the normal curve's tails, volatility drag, liquidation prices for long and short positions, the chance of touching them under a random walk, funding, the constant-product pool and impermanent loss, funding over time and the cash-and-carry, token supply and unlocks, Bitcoin's issuance, and signals found by chance; tested by scripts/test-crypto-engine.js
+  crypto-tools.js                   # The crypto trading lesson tools (chaincost, cryptovol, liqprice, poolloss, fundcost, tokensupply), registered with lesson-tools.js
   options-engine.js                 # Options: payoffs and profits, intrinsic and time value, put-call parity, price ranges on the log scale, the normal curve, Black-Scholes, the one-step hedge and risk-neutral chance, binomial trees and the Cox-Ross-Rubinstein tree; tested by scripts/test-options-engine.js
   options-tools.js                  # The options lesson tools (optpayoff, optrange, optbinom), registered with lesson-tools.js
   poker-tools.js                    # The poker lesson tools (combos, shove, deal, bubble, bluff, sizing, reads, bankroll, swings, tilt, bully), registered with lesson-tools.js

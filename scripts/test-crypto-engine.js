@@ -12,7 +12,12 @@
  *      maintenance margin; the touch chance against a fine-stepped simulation
  *      of the random walk;
  *   6. funding against a sum period by period;
- *   7. the figures the Crypto lessons type.
+ *   7. the figures the Crypto lessons type (below, after 8–10);
+ *   8. liquidity pools: a swap keeps x × y; the pool's value after arbitrage
+ *      stepped swap by swap; a ratio and its reciprocal lose the same;
+ *   9. funding over a year payment by payment, and the carry's legs cancel;
+ *  10. unlocks month by month, Bitcoin's issuance against its series, and
+ *      false signals against a simulation.
  *
  *   node scripts/test-crypto-engine.js
  */
@@ -82,6 +87,59 @@ check(K.liquidationPrice(100, 0.5, 0, 'long') === null, 'leverage below 1 is ref
 // 6. Funding.
 (function () { var s = 0; for (var d = 0; d < 30; d++) for (var p = 0; p < 3; p++) s += 10000 * 0.0001; check(near(K.funding(10000, 0.0001, 3, 30), s, 1e-9), 'funding summed period by period'); })();
 
+// 8. Liquidity pools: k kept by a swap; the pool's value after arbitrage, by
+// stepping the market price and trading the pool to it, swap by swap.
+[[10, 20000, 1], [100, 300000, 7.5], [5, 5, 2.5]].forEach(function (c) {
+  var x = c[0], y = c[1], dx = c[2], pay = K.poolBuyCost(x, y, dx);
+  check(near((x - dx) * (y + pay), x * y, 1e-6 * x * y), 'a swap keeps x × y: ' + c.join(', '));
+});
+check(K.poolBuyCost(10, 100, 10) === Infinity, 'the pool cannot sell all its coins');
+[0.25, 0.5, 0.9, 1, 1.6, 2, 3, 10].forEach(function (r) {
+  var deposit = 10000, p0 = 2000, x = deposit / 2 / p0, y = deposit / 2, steps = 2000;
+  for (var i = 1; i <= steps; i++) {
+    var p = p0 * Math.pow(r, i / steps), k = x * y, nx = Math.sqrt(k / p);   // arbitrage moves the pool to the market price
+    y = k / nx; x = nx;
+  }
+  var v = K.poolValue(deposit, r), stepped = x * p0 * r + y;
+  check(near(stepped, v.pool, 1e-6 * deposit), 'pool value after arbitrage at r = ' + r + ': stepped ' + stepped + ', engine ' + v.pool);
+  check(near(v.pool / v.hold - 1, K.impermanentLoss(r), 1e-12), 'impermanent loss is pool against hold at r = ' + r);
+  check(near(K.impermanentLoss(r), K.impermanentLoss(1 / r), 1e-12), 'a ratio and its reciprocal lose the same: r = ' + r);
+});
+check(near(K.impermanentLoss(2), -0.0572, 5e-5) && near(K.impermanentLoss(3), -0.1340, 5e-5), 'published table: −5.72% at 2, −13.40% at 3');
+(function () { var s = 0; for (var d = 0; d < 30; d++) s += 2e6 * 0.003 * 0.01; check(near(K.feeIncome(2e6, 0.003, 0.01, 30), s, 1e-9), 'fees summed day by day'); })();
+
+// 9. Funding over time and the cash-and-carry: the two legs' gains cancel for
+// any price move; the income summed payment by payment.
+(function () {
+  var s = 0; for (var d = 0; d < 365; d++) for (var p = 0; p < 3; p++) s += 0.0001;
+  check(near(K.fundingShare(0.0001, 3, 365), s, 1e-12), 'a year of funding summed payment by payment');
+  var c = K.carry(50000, 5, 0.0001, 3, 365);
+  check(near(c.capital, 60000) && near(c.income, 5475, 1e-9) && near(c.yield, 5475 / 60000, 1e-12), 'carry: £50,000 at 5 times, 0.01% three times a day');
+  [-0.3, -0.05, 0, 0.1, 0.5].forEach(function (m) { check(near(50000 * m + (-50000 * m), 0, 1e-9), 'the legs cancel at a move of ' + m); });
+})();
+
+// 10. Token supply: unlocks month by month; Bitcoin's issuance against the
+// series and the known total; false signals against a simulation.
+(function () {
+  var c = 100;
+  for (var t = 0; t <= 24; t++) {
+    var direct = 100 + (t >= 6 ? 150 : 0) + (t > 6 ? 12.5 * Math.min(12, t - 6) : 0);
+    check(near(K.circulatingAt(100, 6, 150, 12.5, 12, t), direct, 1e-9), 'circulating at month ' + t);
+  }
+  check(near(K.priceAtSameValue(5, 100, 150), 10 / 3, 1e-12), 'same market value, half as much supply again: two thirds of the price');
+  check(near(K.marketCap(5, 100e6), 500e6), 'market cap');
+  var series = 0; for (var e = 0; e < 33; e++) series += 210000 * 50 / Math.pow(2, e);
+  check(series < 21e6 && near(series, 21e6, 1), 'the halving series approaches 21 million');
+  check(near(K.bitcoinTotal(), 20999999.9769, 1e-6), 'Bitcoin\'s total issuance in whole satoshis: 20,999,999.9769');
+  var fs10 = K.falseSignals(100, 0.05);
+  check(near(fs10.expected, 5) && near(fs10.atLeastOne, 1 - Math.pow(0.95, 100), 1e-12), 'false signals');
+  var seed = 7, hits = 0, runs = 20000;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  for (var r = 0; r < runs; r++) { var any = false; for (var i = 0; i < 10; i++) if (rnd() < 0.05) any = true; if (any) hits++; }
+  var want = K.falseSignals(10, 0.05).atLeastOne, se = Math.sqrt(want * (1 - want) / runs);
+  check(Math.abs(hits / runs - want) < 4 * se, 'false signals against a simulation: ' + hits / runs + ' against ' + want);
+})();
+
 // 7. The lessons' own figures, as the builder works them out, against the engine.
 var path = require('path'), fs = require('fs');
 var B = require('./build-lessons.js');
@@ -127,8 +185,39 @@ if (v3) {
   same(v3.funding, K.funding(v3.pos, v3.rate, v3.perDay, v3.month), 'Module 3 funding');
 }
 
+var v4 = lessonValues('04');
+if (v4) {
+  same(v4.pay, K.poolBuyCost(v4.coins, v4.coins * v4.p0, v4.buy), 'Module 4 cost of buying from the pool');
+  var pv = K.poolValue(v4.deposit, v4.rUp), ph = K.poolValue(v4.deposit, v4.rDown);
+  same(v4.hold2, pv.hold, 'Module 4 held after a doubling'); same(v4.pool2, pv.pool, 'Module 4 in the pool after a doubling');
+  same(v4.holdHalf, ph.hold, 'Module 4 held after a halving'); same(v4.poolHalf, ph.pool, 'Module 4 in the pool after a halving');
+  [['loss2', 'rUp'], ['lossHalf', 'rDown'], ['loss15', 'r15'], ['loss3', 'r3'], ['loss5', 'r5'], ['loss10', 'r10']].forEach(function (x) { same(v4[x[0]], -K.impermanentLoss(v4[x[1]]), 'Module 4 ' + x[0]); });
+  same(v4.daily, K.feeIncome(v4.volume, v4.fee, v4.share, 1), 'Module 4 fees a day');
+  same(v4.monthFees, K.feeIncome(v4.volume, v4.fee, v4.share, v4.month), 'Module 4 fees a month');
+  same(v4.daysCover, (pv.hold - pv.pool) / K.feeIncome(v4.volume, v4.fee, v4.share, 1), 'Module 4 days of fees to cover the loss');
+}
+var v5 = lessonValues('05');
+if (v5) {
+  same(v5.yearShare, K.fundingShare(v5.rate, v5.perDay, v5.year), 'Module 5 a year of funding');
+  same(v5.yearCost, K.funding(v5.pos, v5.rate, v5.perDay, v5.year), 'Module 5 a year of funding in pounds');
+  same(v5.monthCost, K.funding(v5.pos, v5.rate, v5.perDay, v5.month), 'Module 5 a month of funding');
+  same(v5.hiYear, K.fundingShare(v5.hiRate, v5.perDay, v5.year), 'Module 5 a year at the higher rate');
+  var c5 = K.carry(v5.spot, v5.carryLev, v5.rate, v5.perDay, v5.year);
+  same(v5.capital, c5.capital, 'Module 5 carry capital'); same(v5.income, c5.income, 'Module 5 carry income'); same(v5.carryYield, c5.yield, 'Module 5 carry yield');
+  same(1 + v5.shortRise, K.liquidationPrice(1, v5.carryLev, v5.mm, 'short'), 'Module 5 the carry\'s short liquidated after a rise of');
+}
+var v6 = lessonValues('06');
+if (v6) {
+  same(v6.cap, K.marketCap(v6.price, v6.circ), 'Module 6 market value');
+  same(v6.atTwelve, K.circulatingAt(v6.circ, v6.cliffMonth, v6.cliff, v6.monthly, v6.vestMonths, v6.atMonth), 'Module 6 supply at month ' + v6.atMonth);
+  same(v6.priceAfter, K.priceAtSameValue(v6.price, v6.circ, v6.circ + v6.cliff), 'Module 6 each token at the same market value');
+  check(v6.limit === 21e6 && K.bitcoinTotal() < v6.limit && v6.limit - K.bitcoinTotal() < 1, 'Module 6: Bitcoin\'s issuance approaches ' + v6.limit + ' from below');
+  var fs6 = K.falseSignals(v6.tests, v6.alpha);
+  same(v6.expectedFalse, fs6.expected, 'Module 6 false signals on average'); same(v6.anyFalse, fs6.atLeastOne, 'Module 6 at least one false signal');
+}
+
 if (failures.length) {
   console.error('Crypto engine:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));
   process.exit(1);
 }
-console.log('crypto engine: costs, pegs and loans against direct sums; returns and spread; the normal curve against integration and the 68–95–99.7 rule; drag multiplied out; liquidation against the margin and a simulation; funding period by period');
+console.log('crypto engine: costs, pegs and loans against direct sums; returns and spread; the normal curve against integration and the 68–95–99.7 rule; drag multiplied out; liquidation against the margin and a simulation; funding period by period; pools traded swap by swap; the carry\'s legs; unlocks, Bitcoin\'s issuance and false signals; the lessons\' figures');

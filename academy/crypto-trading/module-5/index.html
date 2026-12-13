@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funding rates: Crypto Trading Maths Module 5 | MathsWins</title>
+<meta name="description" content="Funding on a perpetual future over a day, a month and a year, what it does to a margin at leverage, and the arithmetic of the cash-and-carry.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/crypto-trading/module-5/">
+<meta property="og:title" content="Funding rates: Crypto Trading Maths Module 5">
+<meta property="og:description" content="Funding on a perpetual future over a day, a month and a year, what it does to a margin at leverage, and the arithmetic of the cash-and-carry.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/crypto-trading/module-5/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Funding rates","description":"Funding on a perpetual future over a day, a month and a year, what it does to a margin at leverage, and the arithmetic of the cash-and-carry.","url":"https://mathswins.co.uk/academy/crypto-trading/module-5/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Crypto Trading Maths","url":"https://mathswins.co.uk/academy/crypto-trading/","offers":{"@type":"Offer","price":"9.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/crypto-trading/05.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="crypto-trading" data-module="5">
+
+<div class="kicker"><a href="/academy/crypto-trading/">Crypto Trading Maths</a> · Module 5</div>
+<h1>Funding rates</h1>
+<p class="sub">What funding on a perpetual future costs over a day, a month and a year, what that does to the margin at leverage, the rise needed to cover it, and the arithmetic of the cash-and-carry.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A trader on a venue outside the UK, where it may lawfully offer this, holds a £10,000 long position at 10 times leverage on a perpetual future. Suppose the funding rate stays at 0.01%, paid 3 times a day.</p>
+<p>What does a year of funding cost, and what is that against the £1,000 put up? Separately: what does holding the coin and selling the same amount short on the future earn, as a share of the money it ties up?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Funding is a small rate charged often on the whole position, so over months it adds up to a large share of a leveraged trader's margin; the same payments are what a cash-and-carry earns, for as long as the rate stays positive.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Perpetual futures and funding</div>
+<div><b>2</b>A year of funding</div>
+<div><b>3</b>The cash-and-carry</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out funding over a day, a month and a year at a stated rate.</li>
+<li>Work out what it is against the margin at a given leverage, and the rise in price that covers it.</li>
+<li>Work out the income, capital and yield of a cash-and-carry.</li>
+<li>Explain what changes when the rate changes or turns negative.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Crypto Trading Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="crypto-trading.basic"></span></div><div class="range"><span data-tier-range="crypto-trading.basic"></span></div><a class="buy" href="https://buy.stripe.com/fZu28kgHHaFV5sLdDbcwg0E" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="crypto-trading.advanced"></span></div><div class="range"><span data-tier-range="crypto-trading.advanced"></span></div><a class="buy" href="https://buy.stripe.com/8x228kdvvaFVg7pbv3cwg0G" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="crypto-trading.master"></span></div><div class="range"><span data-tier-range="crypto-trading.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQ5kwcrrcO38EXdDbcwg0F" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/crypto-trading/">See everything in Crypto Trading Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>A funding rate is shown as a tiny percentage per payment. Working it out over the time a position is held, against the margin actually put up, shows what it really costs.</div>
+
+<h2><span class="num">1</span>Perpetual futures and funding</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Perpetual future</dfn>: a crypto-derivative that tracks a coin's price and never ends. <dfn>Funding rate</dfn>: a share of the position paid between holders every few hours, often every eight, to keep the future's price near the coin's. When it is positive, longs pay shorts; when negative, shorts pay longs.</p></div>
+<p>A perpetual future is a crypto-derivative, so the FCA's ban on selling, marketing and distributing them to UK retail consumers, in force since 6 January 2021 (Policy Statement PS20/10), applies to it. This module works out the arithmetic where such products are sold.</p>
+<p>Funding is charged on the whole position, not on the margin. Suppose a rate of 0.01%, 3 times a day.</p>
+<div class="box example"><span class="tag">Worked example: a payment and a day</span>
+<div class="mb">Margin: £10,000 ÷ 10 = £1,000
+A payment: £10,000 × 0.01% = £1.00
+A day: £1.00 × 3 = £3.00</div>
+<p class="pln">At 10 times, £1,000 holds the £10,000 position. Each payment is £1.00, and a day of them is £3.00, whatever the price does.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Funding = position × rate, each payment.</li>
+<li>A perpetual future is a crypto-derivative: banned for UK retail consumers since 6 January 2021.</li></ol></div>
+
+<h2><span class="num">2</span>A year of funding</h2>
+<p>Over a year the payments add up. They are a simple sum, not compounded, because each is charged on the position, not on the payments before it. Suppose the rate stays the same all year; real rates change at every payment.</p>
+<div class="box example"><span class="tag">Worked example: 0.01% for a year</span>
+<div class="mb">Of the position:
+  0.01% × 3 × 365 = 10.95%
+In pounds:
+  £10,000 × 10.95% = £1,095.00
+Of the margin:
+  10.95% × 10 = <span class="hl">109.5%</span>
+Days to use the margin:
+  1 ÷ (10 × 0.01% × 3)
+= 333.3</div>
+<p class="pln">A year of funding is 10.95% of the position, £1,095.00: 109.5% of the £1,000 put up. At this rate the funding comes to the whole margin in 333.3 days, even if the price never moves.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Is 0.01% a payment too small to matter?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> It is paid 3 times a day on the whole position, so over a year it is 10.95% of the position and, at 10 times, 109.5% of the margin.</p>
+</details></div>
+<div class="tw"><table><thead><tr><th class="n">Rate a payment</th><th class="n">A year, of the position</th><th class="n">Of the margin at 10 times</th></tr></thead>
+<tbody><tr><td class="n">0.01%</td><td class="n">10.95%</td><td class="n">109.5%</td></tr><tr><td class="n">0.03%</td><td class="n">32.85%</td><td class="n">328.5%</td></tr><tr><td class="n">0.05%</td><td class="n">54.75%</td><td class="n">547.5%</td></tr></tbody></table></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Rate times payments a day times days gives the share of the position. Times the leverage gives the share of my margin."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A year of funding = rate × payments a day × days, of the position.</li>
+<li>Against the margin, multiply by the leverage.</li></ol></div>
+
+<h2><span class="num">3</span>The cash-and-carry</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Cash-and-carry</dfn>: holding a coin and selling the same amount short on a perpetual future, so a move in the price gains on one side what it loses on the other. While funding is positive, the short side receives it.</p></div>
+<p>Suppose £50,000 of the coin is bought and £50,000 sold short on the future at 5 times, with the rate at 0.01% all year.</p>
+<div class="box example"><span class="tag">Worked example: a year of the carry</span>
+<div class="mb">Short margin: £50,000 ÷ 5 = £10,000
+Capital:
+  £50,000 + £10,000 = £60,000
+Funding received:
+  £50,000 × 10.95% = £5,475.00
+Yield: £5,475.00 ÷ £60,000 = <span class="hl">9.1%</span></div>
+<p class="pln">The carry ties up £60,000 and, if the rate stays at 0.01%, receives £5,475.00 in a year: 9.1% of the capital, whichever way the price goes.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Then is the carry free money?</p>
+<p>No. Its income is the funding rate, which changes at every payment: if it turns negative, the short side pays instead. The short is liquidated after a rise of 1 ÷ 5 less the maintenance margin, 19.5% with a maintenance margin of 0.5%, unless more margin is added, and then the two sides no longer cancel. And the coin and the margin are held by venues that can fail.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Carry yield = funding received ÷ (coin held + short margin).</li>
+<li>It lasts only while the rate stays positive and the short is not liquidated.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">A year of funding: £1,095.00
+Of the margin: 109.5%
+Carry yield: 9.1%</div>
+<p class="pln">At 0.01% three times a day, a year of funding on the £10,000 long costs £1,095.00, 109.5% of its £1,000 margin. The same rate pays a £50,000 cash-and-carry £5,475.00, 9.1% of the £60,000 it ties up, while the rate lasts.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What does a month of funding at 0.01% cost on the £10,000 position?</p>
+<p><strong>Q2.</strong> By how much must the price rise in that month to cover the funding?</p>
+<p><strong>Q3.</strong> At 0.05% a payment, what is a year of funding against the margin at 10 times?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £90.00.</strong> £10,000 × 0.01% × 3 × 30 = £90.00.<br>
+<em>Think: "Position, rate, payments, days."</em></p>
+<p><strong>Q2. 0.90%.</strong> 0.01% × 3 × 30 = 0.90% of the position.<br>
+<em>Think: "The share of the position the funding takes."</em></p>
+<p><strong>Q3. 547.5%.</strong> 0.05% × 3 × 365 × 10 = 547.5%.<br>
+<em>Think: "Times the leverage for the margin."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> working out funding on the margin. <span class="right">Right:</span> it is on the whole position: 109.5% of the margin a year here.</li>
+<li><span class="wrong">Wrong:</span> thinking a rate per payment is a rate per year. <span class="right">Right:</span> it is paid 3 times a day: 10.95% a year here.</li>
+<li><span class="wrong">Wrong:</span> treating the carry's yield as fixed. <span class="right">Right:</span> it lasts only while the rate stays positive.</li>
+<li><span class="wrong">Wrong:</span> thinking the carry cannot be liquidated. <span class="right">Right:</span> the short is closed after a rise of 19.5% here, unless margin is added.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Funding = position × rate × times
+Of the margin: × leverage
+Rise to cover = rate × times
+Carry yield = funding ÷ capital
+Capital = coin + coin ÷ leverage</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Funding is small each time and large over a year.</li>
+<li>What a long pays, a carry receives, while the rate stays positive.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="1">
+<p class="pq-q"><strong>1.</strong> What is one funding payment at 0.01% on £10,000?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£1.00</strong></p>
+<p>£10,000 × 0.01% = £1.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.10950000000000001">
+<p class="pq-q"><strong>2.</strong> What share of the position is a year of funding at 0.01%, 3 times a day?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>10.95%</strong></p>
+<p>0.01% × 3 × 365 = 10.95%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="1.095">
+<p class="pq-q"><strong>3.</strong> At 10 times, what is that against the margin?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>109.5%</strong></p>
+<p>10.95% × 10 = 109.5%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.3285">
+<p class="pq-q"><strong>4.</strong> At 0.03% a payment, what share of the position is a year of funding?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>32.85%</strong></p>
+<p>0.03% × 3 × 365 = 32.85%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.09125">
+<p class="pq-q"><strong>5.</strong> What yield does the £50,000 carry at 5 times earn in a year at 0.01%?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>9.1%</strong></p>
+<p>£5,475.00 ÷ (£50,000 + £10,000) = 9.1%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;still receives funding&quot;,&quot;pays funding&quot;,&quot;pays nothing&quot;]" data-answer="pays funding">
+<p class="pq-q"><strong>6.</strong> The funding rate turns negative. A cash-and-carry's short side:</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>pays funding</strong></p>
+<p>When the rate is negative, shorts pay longs.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="fundcost">
+<h2>Tool: Funding calculator</h2>
+<p>Type a position, its leverage, the funding rate, the payments a day and the days held, then a cash-and-carry. It works out the funding against the position and the margin, and the carry's yield.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 6 turns to token supply: market value and fully diluted value, unlocks, Bitcoin's issuance, and signals found by chance.</p>
+</div>
+</main>
+<!-- gen:crypto-notice -->
+<aside class="mw-notice" role="note"><strong>Cryptoassets are not regulated in the UK. Capital at risk.</strong></aside>
+<!-- /gen:crypto-notice -->
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/crypto-engine.js"></script>
+<script src="/assets/crypto-tools.js"></script>
+</body>
+</html>
