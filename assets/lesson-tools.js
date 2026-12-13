@@ -71,7 +71,7 @@
   // A number as the learner typed it: 10,000 or 0.5.
   function asTyped(n) { return fixed(n, n === Math.round(n) ? 0 : Math.min(2, (String(n).split('.')[1] || '').length)); }
   // Every figure a tool shows is rounded by the one rule in /assets/tool-numbers.js (N.decimals).
-  function pct(x) { return fixed(x * 100, 1) + '%'; }
+  function pct(x) { return N.percent(x, 1); }
   function wholePounds(n) { return (Math.round(n) < 0 ? '\u2212' : '') + '\u00a3' + grouped(n); }
   function pounds(n) {
     var p = N.decimals(Math.abs(n), 2).split('.');
@@ -166,22 +166,14 @@
   function withSign(n, dp) { return (Number(N.decimals(n, dp)) < 0 ? '−' : '+') + fixed(n, dp); }
   // Whole if it is, otherwise up to `dp` decimal places.
   function tidy(n, dp) { return Math.abs(n - Math.round(n)) < 1e-9 ? fixed(n, 0) : fixed(n, dp); }
-  // Any share, so that it never shows as nought or as certain when it is neither:
-  // 26.6%, 0.04%, "less than 0.01%", 99.96%, "more than 99.99%".
-  function share(x) {
-    // A chance read off the normal curve is never exactly nought or certain.
-    if (x > 0.99) { var rest = x < 1 ? chance(1 - x) : 'less than 0.01%'; return rest === 'less than 0.01%' ? 'more than 99.99%' : fixed(100 - Number(rest.slice(0, -1)), placesOf(rest.slice(0, -1))) + '%'; }
-    return x > 0 ? chance(x) : 'less than 0.01%';
-  }
+  // A chance read off the normal curve, which is never exactly nought or certain:
+  // one place from 1% to 99%, two outside it. 26.6%, 0.04%, "less than 0.01%",
+  // 99.96%, "more than 99.99%".
+  function share(x) { return N.percent(x, x >= 0.01 && x <= 0.99 ? 1 : 2, { uncertain: true }); }
   // A figure already written out as text ("-1234.5"), with its thousands grouped; and with a sign.
   function placesOf(t) { return (String(t).split('.')[1] || '').length; }
   function groupedText(t) { var p = t.replace('-', '').split('.'); return (t.charAt(0) === '-' && Number(t) !== 0 ? '−' : '') + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (p[1] ? '.' + p[1] : ''); }
   function signedText(t) { var g = groupedText(t); return g.charAt(0) === '−' ? g : '+' + g; }
-  // A small chance, so that it never shows as nought: 21.0%, 0.04%, "less than 0.01%".
-  function chance(x) {
-    if (x >= 0.01) return fixed(x * 100, 1) + '%';
-    return Number(N.decimals(x * 100, 2)) > 0 ? fixed(x * 100, 2) + '%' : 'less than 0.01%';
-  }
 
   // --- Registering and running the tools ----------------------------------------
   var makers = Object.create(null);
@@ -213,6 +205,8 @@
       places: places,
       asTyped: asTyped,
       pct: pct,
+      percent: N.percent,
+      signedPercent: N.signedPercent,
       wholePounds: wholePounds,
       pounds: pounds,
       average: average,
@@ -233,8 +227,7 @@
       share: share,
       placesOf: placesOf,
       groupedText: groupedText,
-      signedText: signedText,
-      chance: chance
+      signedText: signedText
     }
   };
   // The course's tools file loads after this one, so the tools run once the page is parsed.

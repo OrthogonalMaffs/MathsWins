@@ -20,6 +20,8 @@
  */
 (function (root) {
   'use strict';
+  // "At least once" and "never" are worked by /assets/tool-numbers.js, which loads first.
+  var N = typeof module === 'object' && module.exports ? require('./tool-numbers.js') : root.mwNumbers;
 
   // --- On-chain costs (Module 1) ---------------------------------------------------------
   // A trade of `size` that pays a fixed `fee` to open and the same to close.
@@ -153,7 +155,7 @@
   // `tests` independent tests of signals with no real effect, each passing by
   // chance with probability `alpha`: how many pass on average, and the chance
   // that at least one does.
-  function falseSignals(tests, alpha) { return { expected: tests * alpha, atLeastOne: 1 - Math.pow(1 - alpha, tests) }; }
+  function falseSignals(tests, alpha) { return { expected: tests * alpha, atLeastOne: N.atLeastOnce(alpha, tests) }; }
 
   // --- Forced selling and trades placed ahead (Module 7) ---------------------------------
   // The extra a buyer of dx coins pays when someone else buys `ahead` coins

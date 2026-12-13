@@ -22,6 +22,8 @@
  */
 (function (root) {
   'use strict';
+  // "At least once" and "never" are worked by /assets/tool-numbers.js, which loads first.
+  var N = typeof module === 'object' && module.exports ? require('./tool-numbers.js') : root.mwNumbers;
 
   // The largest game read: at most 99 balls and 10 drawn. C(99, 10) is about
   // 1.6 × 10^13, well inside the whole numbers a double holds exactly. A line
@@ -79,17 +81,11 @@
   }
 
   // The chance of something with chance p in each round happening in at least
-  // one of r independent rounds: 1 − (1 − p)^r, worked so that a tiny p keeps
-  // its digits (1 − p would round a one-in-45-million chance).
-  function atLeastOnce(p, r) {
-    if (p <= 0) return 0;
-    if (p >= 1) return 1;
-    return -Math.expm1(r * Math.log1p(-p));
-  }
-
-  // The chance of a line winning nothing in any of r rounds, when each round
-  // pays with chance p.
-  function never(p, r) { return 1 - atLeastOnce(p, r); }
+  // one of r independent rounds, and of a line winning nothing in any of r rounds
+  // when each round pays with chance p: the shared pair in /assets/tool-numbers.js,
+  // which keeps a tiny chance's digits either way.
+  function atLeastOnce(p, r) { return N.atLeastOnce(p, r); }
+  function never(p, r) { return N.never(p, r); }
 
 
   // --- Module 2: what a line is worth ----------------------------------------

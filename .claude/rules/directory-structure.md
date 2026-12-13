@@ -135,7 +135,7 @@ assets/
   lesson.js                         # Shows a lesson or its locked view, by asking mwAuth.canOpen
   practice-check.js                 # Marks a practice answer: the one rule, shared with the tests
   lesson-tools.js                   # Course-neutral runner and building blocks for lesson tools
-  tool-numbers.js                   # The one rounding rule for every figure a tool shows (nearest, decimals, shownSoThat); tested by scripts/test-tool-numbers.js
+  tool-numbers.js                   # The one rounding rule for every figure a tool shows (nearest, decimals, shownSoThat), percent(), which never rounds a chance to a certainty, and atLeastOnce() and never() for the engines; tested by scripts/test-tool-numbers.js
   betting-engine.js                 # Betting prices (reading, converting, implied probability, profit and returns), markets (book, overround, margin, equal-return stakes, fair probabilities), expected value, accumulators, Poisson goals (score grid, match result, under/over, both teams to score), half-time/full-time, Asian handicap settlement and fair prices, staking (Kelly, bankroll growth, losing runs), how far luck moves a record and closing-line value, Kelly for several bets at once, exchange commission and lay liability, free-bet lay-offs, hedging and cash-out, and in-play chances; tested by scripts/test-betting-engine.js
   betting-tools.js                  # The Sports Betting lesson tools (odds, book, fair, acca, goals, htft, asian, stake, record, kellymulti, exchange, freebet, hedge, inplay), registered with lesson-tools.js
   lottery-engine.js                 # Lottery games: exact line counts, every prize tier with or without a bonus ball, chances over several rounds, a line's value, ball counts and jackpot shares, rollovers, rolldowns and syndicates, saving, two-drum games and jackpot instalments; tested by scripts/test-lottery-engine.js
@@ -185,7 +185,8 @@ scripts/
   test-maths-boxes.js               # Maths boxes use the shared rule and the one source convention
   test-course-screens.js            # On every course page the screens are siblings and <div> tags balance
   test-lessons.js                   # Every lesson page matches its content file and the lesson standard
-  working-check.js                  # The one check that shown working gives the shown result; used by test-lessons.js and the tool tests
+  working-check.js                  # The one check that shown working gives the shown result, and the one reader of shown figures and bounds (readShown); used by test-lessons.js and the tool tests
+  test-working-check.js             # working-check.js: superscript powers, bounds as results, bounds refused as operands
   tool-harness.js                   # Runs lesson tools in Node in a stand-in page; used by test-betting-tools.js, test-lottery-tools.js and test-casino-tools.js
   test-headings.js                  # No heading or module tile name is typed in capitals
   test-tax-rates.js                 # Tools read tax figures from tax-rates.js; no page types one or shows an earlier year's

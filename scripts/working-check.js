@@ -17,17 +17,56 @@
 // 25.0%") must be true of the numbers shown. Parts with other words in them
 // ("eq × (pot + bet)") are formulas, not working, and are left alone.
 var NUM = /^[£$]?\d[\d,]*(?:\.\d+)?%?/;
+var SUPERSCRIPT = /^[\u2070\u00b9\u00b2\u00b3\u2074-\u2079]+/;
+function superscriptValue(t) { return Number(t.replace(/./g, function (c) { return '\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079'.indexOf(c); })); }
 function readNumber(tok) {
   var pct = /%$/.test(tok), digits = tok.replace(/[£$,%]/g, '');
   var dp = (digits.split('.')[1] || '').length;
   return { value: Number(digits) / (pct ? 100 : 1), unit: Math.pow(10, -dp) / (pct ? 100 : 1) };
 }
-// -> { kind: 'number' | 'sum' | 'words', value, unit }
+// The one reader of a figure as shown, for every test that reads shown figures.
+// Returns the range the true value lies in, as { low, high, lowOpen, highOpen }
+// (a percentage as a fraction), or null if the text is not one figure. A plain
+// figure gives its value ± half a unit in its last place; the bounds that
+// tool-numbers.js's percent() shows give theirs: "less than X%" is [0, X),
+// "more than X%" is (X, 100%], "between A% and B%" is (A, B).
+var FIG = '[\u2212-]?[£$]?\\d[\\d,]*(?:\\.\\d+)?%?';
+var BOUND = new RegExp('^(?:(less than|more than) (' + FIG + ')|between (' + FIG + ') and (' + FIG + '))$');
+function readSigned(text) {
+  var neg = /^[\u2212-]/.test(text), n = readNumber(text.replace(/^[\u2212-]/, ''));
+  return { value: neg ? -n.value : n.value, unit: n.unit, pct: /%$/.test(text) };
+}
+function readShown(text) {
+  var t = String(text).trim(), m = BOUND.exec(t);
+  if (m && m[1] === 'less than') return { low: 0, high: readSigned(m[2]).value, lowOpen: false, highOpen: true, bound: true };
+  if (m && m[1] === 'more than') { var x = readSigned(m[2]); return { low: x.value, high: x.pct ? 1 : Infinity, lowOpen: true, highOpen: false, bound: true }; }
+  if (m) return { low: readSigned(m[3]).value, high: readSigned(m[4]).value, lowOpen: true, highOpen: true, bound: true };
+  if (!new RegExp('^' + FIG + '$').test(t)) return null;
+  var n = readSigned(t);
+  return { low: n.value - n.unit / 2, high: n.value + n.unit / 2, lowOpen: false, highOpen: false, value: n.value, unit: n.unit, bound: false };
+}
+// Whether a value lies in a range readShown gave (to within binary error).
+function inShown(range, value) {
+  var e = 1e-12 * Math.max(1, Math.abs(value));
+  return (range.lowOpen ? value > range.low - e : value >= range.low - e) && (range.highOpen ? value < range.high + e : value <= range.high + e);
+}
+var BOUND_ANY = new RegExp('(?:less than|more than) ' + FIG + '|between ' + FIG + ' and ' + FIG, 'g');
+
+// -> { kind: 'number' | 'sum' | 'words' | 'bound' | 'bound operand', value, unit, range }
 function readPart(part) {
+  var shown = readShown(part);
+  if (shown && shown.bound) return { kind: 'bound', range: shown };
+  // A bound inside a sum: read with each bound as a plain figure, it would be working.
+  if (part.search(BOUND_ANY) !== -1) return readPart(part.replace(BOUND_ANY, '1')).kind === 'sum' ? { kind: 'bound operand' } : { kind: 'words' };
   var s = part.trim(), js = '', nums = [], ops = 0, prev = '';
   while (s) {
     var m;
-    if ((m = NUM.exec(s))) { var n = readNumber(m[0]); nums.push(n); js += '(' + n.value + ')'; prev = 'num'; }
+    if ((m = NUM.exec(s))) {
+      var n = readNumber(m[0]); nums.push(n); js += '(' + n.value + ')'; prev = 'num';
+      // Superscript digits straight after a figure are a power: "50%⁵" is 0.5 to the 5th.
+      var sup = SUPERSCRIPT.exec(s.slice(m[0].length));
+      if (sup) { js += '**' + superscriptValue(sup[0]); ops++; m = [m[0] + sup[0]]; }
+    }
     else if ((m = /^[a-z]+/.exec(s)) && prev === 'num') { prev = 'unit'; }
     else if ((m = /^[+\u2212\-×÷\/]/.exec(s))) {
       js += { '+': '+', '\u2212': '-', '-': '-', '×': '*', '÷': '/', '/': '/' }[m[0]];
@@ -63,6 +102,15 @@ function workingProblems(lines) {
     line.split('=').forEach(function (part) {
       var p = readPart(part);
       if (p.kind === 'sum') pending.push({ text: part.trim(), value: p.value });
+      if (p.kind === 'bound operand') { out.push('a bound is used as an operand; operands in working must be plain numbers: ' + part.trim()); pending = []; return; }
+      if (p.kind === 'bound') {
+        pending.forEach(function (w) {
+          checked++;
+          if (!inShown(p.range, w.value)) out.push('the working shown does not give the result shown: "' + w.text + '" comes to ' + Number(w.value.toPrecision(8)) + ', but the box shows ' + part.trim());
+        });
+        pending = [];
+        return;
+      }
       if (p.kind !== 'number') return;
       pending.forEach(function (w) {
         checked++;
@@ -74,4 +122,4 @@ function workingProblems(lines) {
   return { problems: out, checked: checked };
 }
 
-module.exports = { workingProblems: workingProblems, readPart: readPart };
+module.exports = { workingProblems: workingProblems, readPart: readPart, readShown: readShown, inShown: inShown };

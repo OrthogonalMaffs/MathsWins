@@ -131,10 +131,18 @@ function whole(v, what) {
 // 1350 -> "1,350": every money format groups thousands.
 function grouped(digits) { return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 function pounds(v, dp) { var p = Math.abs(v).toFixed(dp).split('.'); return '£' + grouped(p[0]) + (p[1] ? '.' + p[1] : ''); }
+// A percentage shown to `dp` places. A value strictly between nought and a whole
+// (or its negative) never shows as 0% or 100%: the build stops instead, as the
+// tools' percent() in /assets/tool-numbers.js never shows it either.
+function percentText(v, dp) {
+  var text = (dp === 0 ? String(Math.round(v * 100)) : (v * 100).toFixed(dp)) + '%', n = Math.abs(Number(text.slice(0, -1)));
+  if (Math.abs(v) > 0 && Math.abs(v) < 1 && (n === 0 || n === 100)) throw new Error(v + ' would show as ' + text + '; show more places or say it in words');
+  return text;
+}
 var FORMATS = {
   int: function (v) { return String(whole(v, 'int')); },
-  pct0: function (v) { return Math.round(v * 100) + '%'; },
-  pct1: function (v) { return (v * 100).toFixed(1) + '%'; },
+  pct0: function (v) { return percentText(v, 0); },
+  pct1: function (v) { return percentText(v, 1); },
   dec1: function (v) { return v.toFixed(1); },
   dec2: function (v) { return v.toFixed(2); },
   signed2: function (v) { var t = Math.abs(v).toFixed(2); return (v < 0 && Number(t) !== 0 ? '−' : '+') + grouped(t.split('.')[0]) + '.' + t.split('.')[1]; },
@@ -153,7 +161,7 @@ var FORMATS = {
   callFold: function (v) { return v ? 'Call' : 'Fold'; },
   cmp: function (v) { return v ? '&gt;' : '&lt;'; },
   count: function (v) { return grouped(String(whole(v, 'count'))); },
-  pct2: function (v) { return (v * 100).toFixed(2) + '%'; },
+  pct2: function (v) { return percentText(v, 2); },
   pp1: function (v) { var p = (v * 100).toFixed(1); return p + (p === '1.0' ? ' point' : ' points'); },
   oneIn: function (v) { var n = 1 / v; return '1 in ' + (n < 10 ? n.toFixed(1) : grouped(String(Math.round(n)))); }
 };

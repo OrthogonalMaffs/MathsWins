@@ -29,9 +29,11 @@
   // The fewest decimal places, from 2 to 4, that show x exactly (the expectancy
   // from a whole win rate and figures typed to two places, so 4 always does).
   function exactPlaces(x) { for (var d = 2; d < 4; d++) if (Math.abs(Number(N.decimals(x, d)) - x) < 1e-9) return d; return 4; }
-  function pct(x, dp) { return fixed(x * 100, dp == null ? 2 : dp) + '%'; }
+  function pct(x, dp, options) { return N.percent(x, dp == null ? 2 : dp, options); }
   // A percentage as typed (whole or with up to two places), for working.
   function typedPct(p) { return fixed(p, p === Math.round(p) ? 0 : (Math.round(p * 10) === p * 10 ? 1 : 2)) + '%'; }
+  // A whole number as superscript digits, for a power in working: 5 -> "⁵".
+  function superscript(n) { return String(n).replace(/\d/g, function (d) { return '\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079'.charAt(Number(d)); }); }
   function typedNum(x) { return fixed(x, x === Math.round(x) ? 0 : (Math.round(x * 10) === x * 10 ? 1 : 2)); }
 
   // --- Trading Module 1: what trading costs, and what leverage does -------------------------
@@ -109,9 +111,9 @@
         '  ' + grouped(n) + ' × ' + money(risk) + ' × ' + eShown + ' = ' + money(n * each, eachDp),
         'Break-even win rate:',
         '  (1 + ' + typedPct(c) + ') ÷ (1 + ' + typedNum(r) + ') = ' + pct(be),
-        k + ' losses in a row in ' + grouped(n) + ' trades: ' + pct(run)
+        k + ' losses in a row in ' + grouped(n) + ' trades: ' + pct(run, null, { uncertain: n >= k })
       ];
-      var text = 'Each trade ' + (e > 0 ? 'makes ' + money(each, eachDp) + ' on average' : e < 0 ? 'loses ' + money(-each, eachDp) + ' on average' : 'breaks even on average') + ': ' + grouped(n) + ' trades ' + (e >= 0 ? 'make ' + money(n * each, eachDp) : 'lose ' + money(-n * each, eachDp)) + '. At a reward of ' + typedNum(r) + ' to 1 and these costs, a win rate of ' + pct(be) + ' breaks even. The chance of at least one run of ' + k + ' losses in ' + grouped(n) + ' trades is ' + pct(run) + ': an average says nothing about the order the results come in.';
+      var text = 'Each trade ' + (e > 0 ? 'makes ' + money(each, eachDp) + ' on average' : e < 0 ? 'loses ' + money(-each, eachDp) + ' on average' : 'breaks even on average') + ': ' + grouped(n) + ' trades ' + (e >= 0 ? 'make ' + money(n * each, eachDp) : 'lose ' + money(-n * each, eachDp)) + '. At a reward of ' + typedNum(r) + ' to 1 and these costs, a win rate of ' + pct(be) + ' breaks even. The chance of at least one run of ' + k + ' losses in ' + grouped(n) + ' trades is ' + pct(run, null, { uncertain: n >= k }) + ': an average says nothing about the order the results come in.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -142,15 +144,17 @@
       if (!(k >= 1 && k === Math.round(k))) return show(out, [problem('The losses in a row must be a whole number from 1 to 100, such as 5.')]);
       var W = w / 100, F = f / 100, kel = R.kelly(W, r), left = R.afterLosses(acc, k, { fraction: F }), fixedLeft = R.afterLosses(acc, k, { amount: acc * F });
       var g = Math.exp(R.growth(W, r, F)), fall = R.fallChance(W, r, F, n, 0.5);
+      // A fall is possible when straight losses reach the level within the trades (the chance with no wins is then 1), and never certain, as every trade can win.
+      var fallCan = { uncertain: R.fallChance(0, r, F, n, 0.5) === 1 };
       var lines = [
         'Kelly: ' + typedPct(w) + ' − ' + typedPct(100 - w) + ' ÷ ' + typedNum(r) + ' = ' + (kel < 0 ? '−' : '') + pct(Math.abs(kel)),
         k + ' losses at ' + typedPct(f) + ' of what is left: ' + money(left),
         k + ' losses at a fixed ' + money(acc * F) + ': ' + money(fixedLeft),
         'Gain needed to get back: ' + (left > 0 ? pct(R.recoveryGain(1 - left / acc)) : 'impossible'),
         'Average growth a trade: × ' + fixed(g, 4),
-        'Halved at some point in ' + grouped(n) + ' trades: ' + pct(fall)
+        'Halved at some point in ' + grouped(n) + ' trades: ' + pct(fall, null, fallCan)
       ];
-      var text = (kel > 0 ? 'The Kelly fraction here is ' + pct(kel) + ': risking more than that grows the account more slowly, and twice it grows it not at all. ' : 'This trade has no edge, so the Kelly fraction is to risk nothing. ') + 'Risking ' + typedPct(f) + ' of what is left, ' + k + ' losses in a row leave ' + money(left) + ', and getting back needs a gain of ' + (left > 0 ? pct(R.recoveryGain(1 - left / acc)) : 'more than any') + '. Over ' + grouped(n) + ' trades the account halves at some point ' + pct(fall) + ' of the time.';
+      var text = (kel > 0 ? 'The Kelly fraction here is ' + pct(kel) + ': risking more than that grows the account more slowly, and twice it grows it not at all. ' : 'This trade has no edge, so the Kelly fraction is to risk nothing. ') + 'Risking ' + typedPct(f) + ' of what is left, ' + k + ' losses in a row leave ' + money(left) + ', and getting back needs a gain of ' + (left > 0 ? pct(R.recoveryGain(1 - left / acc)) : 'more than any') + '. Over ' + grouped(n) + ' trades the account halves at some point ' + pct(fall, null, fallCan) + ' of the time.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -211,11 +215,12 @@
       if (!(p >= 1 && p === Math.round(p))) return show(out, [problem('The chance must be a whole percentage from 1 to 99, such as 50.')]);
       var s = R.survivors(t, y, p / 100);
       var lines = [
-        'One trader, every year: ' + fixed(s.each * 100, 4) + '%',
-        'Expected: ' + grouped(t) + ' × ' + fixed(s.each * 100, 4) + '% = ' + fixed(s.expected, 1),
-        'At least one: ' + fixed(s.atLeastOne * 100, 2) + '%'
+        'One trader, every year: ' + N.percent(s.each, 4, { uncertain: true }),
+        // Worked from the typed figures, so no operand is a rounded chance: 1,000 × 50%⁵.
+        'Expected: ' + grouped(t) + ' × ' + typedPct(p) + superscript(y) + ' = ' + fixed(s.expected, 1),
+        'At least one: ' + N.percent(s.atLeastOne, 2, { uncertain: true })
       ];
-      var text = 'With no edge, each trader has a profitable year every year for ' + y + ' years with a chance of ' + fixed(s.each * 100, 2) + '%, so about ' + fixed(s.expected, 1) + ' of ' + grouped(t) + ' are expected to, by luck alone, and the chance that at least one does is ' + fixed(s.atLeastOne * 100, 2) + '%. Their records are real; they show only that some of many will look skilled.';
+      var text = 'With no edge, each trader has a profitable year every year for ' + y + ' years with a chance of ' + N.percent(s.each, 2, { uncertain: true }) + ', so about ' + fixed(s.expected, 1) + ' of ' + grouped(t) + ' are expected to, by luck alone, and the chance that at least one does is ' + N.percent(s.atLeastOne, 2, { uncertain: true }) + '. Their records are real; they show only that some of many will look skilled.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -243,12 +248,14 @@
       if (!(n >= 1 && n === Math.round(n))) return show(out, [problem('The trades must be a whole number from 1 to ' + grouped(R.MOST_TRADES) + ', such as 1,000.')]);
       if (!(d >= 1 && d === Math.round(d))) return show(out, [problem('The fall must be a whole percentage from 1 to 99, such as 20.')]);
       var fall = R.fallChance(w / 100, r, f / 100, n, 1 - d / 100), gain = R.recoveryGain(d / 100);
+      // As above: possible when straight losses reach the fall within the trades, never certain.
+      var fallCan = { uncertain: R.fallChance(0, r, f / 100, n, 1 - d / 100) === 1 };
       var lines = [
         'Expectancy per £1 risked: ' + w + '% × ' + typedNum(r) + ' − ' + (100 - w) + '% = ' + (R.expectancy(w / 100, r) < 0 ? '−' : '') + fixed(Math.abs(R.expectancy(w / 100, r)), exactPlaces(R.expectancy(w / 100, r))),
-        'Falls ' + d + '% at some point in ' + grouped(n) + ' trades: ' + pct(fall),
+        'Falls ' + d + '% at some point in ' + grouped(n) + ' trades: ' + pct(fall, null, fallCan),
         'Gain to get back: 1 ÷ (1 − ' + d + '%) − 1 = ' + pct(gain)
       ];
-      var text = 'Risking ' + typedPct(f) + ' of the account on each trade, it falls ' + d + '% below where it started at some point in ' + grouped(n) + ' trades ' + pct(fall) + ' of the time, ' + (R.expectancy(w / 100, r) > 0 ? 'even though each trade makes money on average' : 'and each trade loses money on average') + '. A fall of ' + d + '% needs a gain of ' + pct(gain) + ' to get back.';
+      var text = 'Risking ' + typedPct(f) + ' of the account on each trade, it falls ' + d + '% below where it started at some point in ' + grouped(n) + ' trades ' + pct(fall, null, fallCan) + ' of the time, ' + (R.expectancy(w / 100, r) > 0 ? 'even though each trade makes money on average' : 'and each trade loses money on average') + '. A fall of ' + d + '% needs a gain of ' + pct(gain) + ' to get back.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });

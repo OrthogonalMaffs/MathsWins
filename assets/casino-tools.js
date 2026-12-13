@@ -54,15 +54,15 @@
       var dp = N.placesForSums([{ of: [stake, back], op: '-', is: loss }], 2);
       var lines = [
         'Covers ' + bet.covers + ' of ' + bet.pockets + ' pockets',
-        'Chance: ' + bet.covers + ' ÷ ' + bet.pockets + ' = ' + fixed(bet.p * 100, 2) + '%',
+        'Chance: ' + bet.covers + ' ÷ ' + bet.pockets + ' = ' + N.percent(bet.p, 2),
         'A win returns ' + money(stake) + ' × ' + (bet.payout + 1) + ' = ' + money(stake * (bet.payout + 1)),
         'Back on average:',
         '  ' + money(stake) + ' × ' + bet.covers + ' × ' + (bet.payout + 1) + ' ÷ ' + bet.pockets,
         '= ' + money(back, dp),
         'Average loss: ' + money(stake) + ' − ' + money(back, dp) + ' = ' + money(loss, dp),
-        'Edge: ' + e.top + ' ÷ ' + e.bottom + ' = ' + fixed(e.top / e.bottom * 100, 2) + '%'
+        'Edge: ' + e.top + ' ÷ ' + e.bottom + ' = ' + N.percent(e.top / e.bottom, 2)
       ];
-      var text = 'This bet wins ' + bet.covers + ' times in ' + bet.pockets + ', ' + fixed(bet.p * 100, 2) + '% of spins. Each ' + money(stake) + ' stake gives back ' + money(back) + ' on average, a loss of ' + money(loss) + ': an edge of ' + fixed(e.top / e.bottom * 100, 2) + '%. ' +
+      var text = 'This bet wins ' + bet.covers + ' times in ' + bet.pockets + ', ' + N.percent(bet.p, 2) + ' of spins. Each ' + money(stake) + ' stake gives back ' + money(back) + ' on average, a loss of ' + money(loss) + ': an edge of ' + N.percent(e.top / e.bottom, 2) + '. ' +
         (wheelIn.value === 'european' ? 'On the European wheel every bet has this same edge, 1 in 37.' : (betIn.value === 'five' ? 'The five-number bet has the biggest edge on the American wheel.' : 'On the American wheel every bet but the five-number bet has this edge, 2 in 38.'));
       show(out, [mathsBox(lines), plain(text)]);
     }
@@ -95,15 +95,15 @@
       var lines = [
         'Each spin: wins ' + bet.covers + ' times in ' + bet.pockets,
         'Sessions that end:',
-        '  ahead: ' + fixed(r.ahead * 100, 2) + '%',
-        '  level: ' + fixed(r.even * 100, 2) + '%',
-        '  behind: ' + fixed(r.behind * 100, 2) + '%',
-        'Down to less than the base bet: ' + fixed(r.stopped * 100, 2) + '%',
+        '  ahead: ' + N.percent(r.ahead, 2),
+        '  level: ' + N.percent(r.even, 2),
+        '  behind: ' + N.percent(r.behind, 2),
+        'Down to less than the base bet: ' + N.percent(r.stopped, 2),
         'Staked on average: ' + money(r.staked),
         'Average loss:',
         '  ' + money(stakedShown) + ' × ' + e.top + ' ÷ ' + e.bottom + ' = ' + money(stakedShown * e.top / e.bottom)
       ];
-      var text = 'Over ' + spins + ' spins, ' + fixed(r.ahead * 100, 1) + '% of sessions end ahead and ' + fixed(r.stopped * 100, 1) + '% end with less than ' + money(base, 0) + ' left of the ' + money(bank, 0) + '. On average a session stakes ' + money(r.staked) + ' and loses ' + money(-r.average) + ': the edge, ' + e.top + ' in ' + e.bottom + ', of everything staked. Doubling after losses changes how the losses arrive, not their average.';
+      var text = 'Over ' + spins + ' spins, ' + N.percent(r.ahead, 1) + ' of sessions end ahead and ' + N.percent(r.stopped, 1) + ' end with less than ' + money(base, 0) + ' left of the ' + money(bank, 0) + '. On average a session stakes ' + money(r.staked) + ' and loses ' + money(-r.average) + ': the edge, ' + e.top + ' in ' + e.bottom + ', of everything staked. Doubling after losses changes how the losses arrive, not their average.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
@@ -137,13 +137,13 @@
       var stakedShown = Number(N.decimals(r.staked, 2));
       var lines = [
         'Simulated, ' + grouped(SYSTEM_SESSIONS) + ' sessions:',
-        '  ahead: ' + fixed(r.ahead * 100, 1) + '%, give or take ' + fixed(2 * r.aheadError * 100, 1) + '%',
+        '  ahead: ' + N.percent(r.ahead, 1) + ', give or take ' + N.percent(2 * r.aheadError, 1),
         '  staked on average: ' + money(r.staked),
         '  average result: ' + (r.average < 0 ? '−' : '') + money(Math.abs(r.average)) + ', give or take ' + money(2 * r.averageError),
         'The edge on what was staked:',
         '  ' + money(stakedShown) + ' × ' + e.top + ' ÷ ' + e.bottom + ' = ' + money(stakedShown * e.top / e.bottom)
       ];
-      var text = SYSTEM_NAMES[sysIn.value] + ': about ' + fixed(r.ahead * 100, 0) + '% of these sessions ended ahead. On average they staked ' + money(r.staked) + ' and the edge on that is ' + money(stakedShown * e.top / e.bottom) + '; the simulated average loss, ' + money(Math.abs(r.average)) + ', agrees within its margin. Whatever the system, the average loss is the edge times what it stakes.';
+      var text = SYSTEM_NAMES[sysIn.value] + ': about ' + N.percent(r.ahead, 0) + ' of these sessions ended ahead. On average they staked ' + money(r.staked) + ' and the edge on that is ' + money(stakedShown * e.top / e.bottom) + '; the simulated average loss, ' + money(Math.abs(r.average)) + ', agrees within its margin. Whatever the system, the average loss is the edge times what it stakes.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -169,14 +169,14 @@
       var P = C.WHEELS[wheelIn.value].pockets, ways = whatIn.value === 'black' ? 18 : whatIn.value === 'notred' ? P - 18 : 1;
       var q = ways / P, inRow = Math.pow(q, k), chance = C.runChance(n, k, q), runs = C.runsExpected(n, k, q);
       var lines = [
-        'Each spin: ' + ways + ' ÷ ' + P + ' = ' + fixed(q * 100, 2) + '%',
+        'Each spin: ' + ways + ' ÷ ' + P + ' = ' + N.percent(q, 2),
         k + ' in a row from a given spin:',
-        '  ' + fixed(q * 100, 2) + '%, multiplied ' + k + ' times',
+        '  ' + N.percent(q, 2) + ', multiplied ' + k + ' times',
         '  = 1 in ' + grouped(Math.round(1 / inRow)),
-        'At least one run in ' + grouped(n) + ' spins: ' + fixed(chance * 100, 2) + '%',
+        'At least one run in ' + grouped(n) + ' spins: ' + N.percent(chance, 2, { uncertain: n >= k }),
         'Runs on average: ' + fixed(runs, 2)
       ];
-      var text = 'Any particular ' + k + ' spins all come up this way about 1 time in ' + grouped(Math.round(1 / inRow)) + '. But ' + grouped(n) + ' spins give many places for a run to start: the chance of at least one run of ' + k + ' or more is ' + fixed(chance * 100, 1) + '%. Whatever has just happened, the next spin is ' + ways + ' in ' + P + ' as always.';
+      var text = 'Any particular ' + k + ' spins all come up this way about 1 time in ' + grouped(Math.round(1 / inRow)) + '. But ' + grouped(n) + ' spins give many places for a run to start: the chance of at least one run of ' + k + ' or more is ' + N.percent(chance, 1, { uncertain: n >= k }) + '. Whatever has just happened, the next spin is ' + ways + ' in ' + P + ' as always.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -206,11 +206,11 @@
         'Average loss:',
         '  ' + money(staked) + ' × ' + e.top + ' ÷ ' + e.bottom + ' = ' + money(staked * e.top / e.bottom),
         'Spread (one standard deviation): ' + money(f.sd),
-        'Finish ahead: ' + fixed(f.ahead * 100, 2) + '%',
-        'Finish level: ' + fixed(f.level * 100, 2) + '%',
-        'Finish behind: ' + fixed(f.behind * 100, 2) + '%'
+        'Finish ahead: ' + N.percent(f.ahead, 2),
+        'Finish level: ' + N.percent(f.level, 2),
+        'Finish behind: ' + N.percent(f.behind, 2)
       ];
-      var text = grouped(spins) + (spins === 1 ? ' spin' : ' spins') + ' at ' + money(stake) + ' stakes ' + money(staked) + ' and costs ' + money(-f.average) + ' on average, the edge on what is staked. Results usually land within about ' + money(f.sd) + ' of that, either way, so ' + fixed(f.ahead * 100, 1) + '% of sessions finish ahead. The more spins, the more the average cost outweighs the spread.';
+      var text = grouped(spins) + (spins === 1 ? ' spin' : ' spins') + ' at ' + money(stake) + ' stakes ' + money(staked) + ' and costs ' + money(-f.average) + ' on average, the edge on what is staked. Results usually land within about ' + money(f.sd) + ' of that, either way, so ' + N.percent(f.ahead, 1) + ' of sessions finish ahead. The more spins, the more the average cost outweighs the spread.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -227,9 +227,9 @@
     ui.appendChild(form); ui.appendChild(out);
     function run() {
       var t = Number(tIn.value), w = C.diceWays(t);
-      var lines = ['Ways to roll ' + t + ': ' + w + ' of 36', 'Chance: ' + w + ' ÷ 36 = ' + fixed(w / 36 * 100, 2) + '%', 'About 1 roll in ' + fixed(36 / w, 1)];
-      if (t !== 7) lines.push('Before a 7: ' + w + ' ÷ (' + w + ' + 6) = ' + fixed(C.beforeSeven(t) * 100, 2) + '%');
-      var text = t + ' can be rolled ' + w + (w === 1 ? ' way' : ' ways') + ' out of 36: ' + fixed(w / 36 * 100, 2) + '% of rolls. ' + (t === 7 ? '7 is the most likely total, with 6 ways.' : 'Waiting for ' + t + ' or a 7, the ' + t + ' comes first ' + fixed(C.beforeSeven(t) * 100, 1) + '% of the time, because 7 has 6 ways to its ' + w + '.');
+      var lines = ['Ways to roll ' + t + ': ' + w + ' of 36', 'Chance: ' + w + ' ÷ 36 = ' + N.percent(w / 36, 2), 'About 1 roll in ' + fixed(36 / w, 1)];
+      if (t !== 7) lines.push('Before a 7: ' + w + ' ÷ (' + w + ' + 6) = ' + N.percent(C.beforeSeven(t), 2));
+      var text = t + ' can be rolled ' + w + (w === 1 ? ' way' : ' ways') + ' out of 36: ' + N.percent(w / 36, 2) + ' of rolls. ' + (t === 7 ? '7 is the most likely total, with 6 ways.' : 'Waiting for ' + t + ' or a 7, the ' + t + ' comes first ' + N.percent(C.beforeSeven(t), 1) + ' of the time, because 7 has 6 ways to its ' + w + '.');
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -255,12 +255,12 @@
         lines = ['Out of every 1,980 bets:', 'Come-out 7 or 11: 8 ÷ 36 = 440 ÷ 1,980'];
         pl.parts.forEach(function (x, i) { var w = C.diceWays(x.point); lines.push('Point ' + x.point + ': ' + w + ' ÷ 36 × ' + w + ' ÷ ' + (w + 6) + ' = ' + outOf[i + 1] + ' ÷ 1,980'); });
         lines.push('Wins: ' + outOf.join(' + ') + ' = 976');
-        lines.push('Win chance: 976 ÷ 1,980 = ' + fixed(pl.win * 100, 2) + '%');
+        lines.push('Win chance: 976 ÷ 1,980 = ' + N.percent(pl.win, 2));
         lines.push('Average loss: ' + money(stake) + ' × 7 ÷ 495 = ' + money(stake * 7 / 495, 2));
-        text = 'The pass line wins 244 bets in 495, ' + fixed(pl.win * 100, 2) + '%, and loses the rest. A ' + money(stake) + ' bet loses ' + money(stake * 7 / 495) + ' on average: an edge of ' + fixed(700 / 495, 2) + '%.';
+        text = 'The pass line wins 244 bets in 495, ' + N.percent(pl.win, 2) + ', and loses the rest. A ' + money(stake) + ' bet loses ' + money(stake * 7 / 495) + ' on average: an edge of ' + fixed(700 / 495, 2) + '%.';
       } else {
         var d = C.dontPass();
-        lines = ['Win: 949 ÷ 1,980 = ' + fixed(d.win * 100, 2) + '%', 'Lose: 976 ÷ 1,980 = ' + fixed(d.lose * 100, 2) + '%', 'Push (come-out 12): 55 ÷ 1,980 = ' + fixed(d.push * 100, 2) + '%',
+        lines = ['Win: 949 ÷ 1,980 = ' + N.percent(d.win, 2), 'Lose: 976 ÷ 1,980 = ' + N.percent(d.lose, 2), 'Push (come-out 12): 55 ÷ 1,980 = ' + N.percent(d.push, 2),
           'Average loss:', '  ' + money(stake) + ' × (976 − 949) ÷ 1,980 = ' + money(stake * 27 / 1980, 2)];
         text = 'Don\'t pass wins 949 times and loses 976 times in 1,980, with 55 pushes on a come-out 12. A ' + money(stake) + ' bet loses ' + money(stake * 27 / 1980) + ' on average: an edge of ' + fixed(2700 / 1980, 2) + '% per bet made.';
       }
@@ -291,9 +291,9 @@
         '  ' + money(stake) + ' + ' + k + ' × ' + money(stake) + ' × 24 ÷ 36 = ' + money(wagered),
         'Average loss: ' + money(stake) + ' × 7 ÷ 495 = ' + money(stake * 7 / 495),
         'Edge per pound wagered:',
-        '  7 ÷ 495 ÷ (1 + ' + k + ' × 24 ÷ 36) = ' + fixed(r.edge * 100, 3) + '%'
+        '  7 ÷ 495 ÷ (1 + ' + k + ' × 24 ÷ 36) = ' + N.percent(r.edge, 3)
       ];
-      var text = 'With ' + k + '× odds, each decision wagers ' + money(wagered) + ' on average and still loses ' + money(stake * 7 / 495) + ' on average: the odds add money at no edge, so the edge per pound wagered falls to ' + fixed(r.edge * 100, 3) + '%, while the pounds lost stay the same.';
+      var text = 'With ' + k + '× odds, each decision wagers ' + money(wagered) + ' on average and still loses ' + money(stake * 7 / 495) + ' on average: the odds add money at no edge, so the edge per pound wagered falls to ' + N.percent(r.edge, 3) + ', while the pounds lost stay the same.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -312,12 +312,12 @@
     function run() {
       var stake = pounds(stakeIn.value, 100000), b = C.crapsBet(betIn.value);
       if (!(stake > 0)) return show(out, [problem('The stake must be an amount of pounds above 0 and no more than 100,000, with at most two decimal places, such as 12.')]);
-      var lines = ['Wins: ' + fixed(b.win * 100, 2) + '%', 'Loses: ' + fixed(b.lose * 100, 2) + '%'];
-      if (b.push) lines.push('Pushes: ' + fixed(b.push * 100, 2) + '%');
+      var lines = ['Wins: ' + N.percent(b.win, 2), 'Loses: ' + N.percent(b.lose, 2)];
+      if (b.push) lines.push('Pushes: ' + N.percent(b.push, 2));
       if (b.pays) lines.push('Pays: ' + b.pays);
-      lines.push('Edge: ' + fixed(b.edge * 100, 2) + '% of each stake');
+      lines.push('Edge: ' + N.percent(b.edge, 2) + ' of each stake');
       lines.push('On ' + money(stake) + ', average loss: ' + money(stake * b.edge));
-      var text = b.name + ': loses ' + fixed(b.edge * 100, 2) + '% of each stake on average, ' + money(stake * b.edge) + ' on ' + money(stake) + '.';
+      var text = b.name + ': loses ' + N.percent(b.edge, 2) + ' of each stake on average, ' + money(stake * b.edge) + ' on ' + money(stake) + '.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -347,9 +347,9 @@
         'Wagered an hour: ' + money(wagered),
         'Average loss an hour: ' + money(loss),
         '  the same with or without odds',
-        'Edge per pound wagered: ' + fixed(r.edge * 100, 3) + '%'
+        'Edge per pound wagered: ' + N.percent(r.edge, 3)
       ];
-      var text = 'At ' + rolls + ' rolls an hour there are about ' + fixed(decisions, 1) + ' pass decisions. A ' + money(stake) + ' pass bet loses about ' + money(loss) + ' an hour on average. ' + (k > 0 ? 'Adding ' + k + '× odds raises the money wagered to ' + money(wagered) + ' an hour and cuts the edge per pound to ' + fixed(r.edge * 100, 3) + '%, but the pounds lost an hour stay at ' + money(loss) + ', because the odds have no edge.' : 'Odds would add money at no edge: the pounds lost an hour would stay the same.');
+      var text = 'At ' + rolls + ' rolls an hour there are about ' + fixed(decisions, 1) + ' pass decisions. A ' + money(stake) + ' pass bet loses about ' + money(loss) + ' an hour on average. ' + (k > 0 ? 'Adding ' + k + '× odds raises the money wagered to ' + money(wagered) + ' an hour and cuts the edge per pound to ' + N.percent(r.edge, 3) + ', but the pounds lost an hour stay at ' + money(loss) + ', because the odds have no edge.' : 'Odds would add money at no edge: the pounds lost an hour would stay the same.');
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -360,8 +360,8 @@
   var CARDS = [['1', 'Ace (1)'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5'], ['6', '6'], ['7', '7'], ['8', '8'], ['9', '9'], ['0', '10, jack, queen or king (0)']];
   var DECKS = [1, 2, 4, 6, 8].map(function (d) { return [String(d), d === 1 ? '1 deck' : d + ' decks']; });
   function sum(cards) { return cards.join(' + '); }
-  function pc4(x) { return fixed(x * 100, 4) + '%'; }
-  function signedPct(x, dp) { return (x < 0 ? '−' : '') + fixed(x * 100, dp) + '%'; }
+  function pc4(x) { return N.percent(x, 4); }
+  function signedPct(x, dp) { return N.percent(x, dp); }
   function totalLine(who, cards) {
     var raw = cards.reduce(function (a, b) { return a + b; }, 0);
     return who + ': ' + sum(cards) + ' = ' + raw + (raw >= 10 ? ', counts as ' + raw % 10 : '');
@@ -414,9 +414,9 @@
       if (!(stake > 0)) return show(out, [problem('The stake must be an amount of pounds above 0 and no more than 100,000, with at most two decimal places, such as 10.')]);
       var s = C.shoe(d), b = C.baccaratBet(d, 'banker'), p = C.baccaratBet(d, 'player'), t = C.baccaratBet(d, 'tie');
       var lines = [
-        'Banker wins: ' + fixed(s.banker * 100, 4) + '%',
-        'Player wins: ' + fixed(s.player * 100, 4) + '%',
-        'Tie: ' + fixed(s.tie * 100, 4) + '%',
+        'Banker wins: ' + N.percent(s.banker, 4),
+        'Player wins: ' + N.percent(s.player, 4),
+        'Tie: ' + N.percent(s.tie, 4),
         'Banker, per pound:',
         '  ' + pc4(s.banker) + ' × 0.95 − ' + pc4(s.player) + ' = ' + signedPct(b.value, 2),
         'Player, per pound:',
@@ -426,7 +426,7 @@
         'On ' + money(stake) + ': Banker ' + money(stake * b.edge) + ', Player ' + money(stake * p.edge) + ',',
         '  Tie ' + money(stake * t.edge)
       ];
-      var text = 'With ' + (d === 1 ? 'one deck' : d + ' decks') + ', a ' + money(stake) + ' bet loses on average ' + money(stake * b.edge) + ' on Banker, ' + money(stake * p.edge) + ' on Player and ' + money(stake * t.edge) + ' on Tie. Banker has the lowest edge per pound, ' + fixed(b.edge * 100, 2) + '%; Tie the highest, ' + fixed(t.edge * 100, 2) + '%.';
+      var text = 'With ' + (d === 1 ? 'one deck' : d + ' decks') + ', a ' + money(stake) + ' bet loses on average ' + money(stake * b.edge) + ' on Banker, ' + money(stake * p.edge) + ' on Player and ' + money(stake * t.edge) + ' on Tie. Banker has the lowest edge per pound, ' + N.percent(b.edge, 2) + '; Tie the highest, ' + N.percent(t.edge, 2) + '.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -464,7 +464,7 @@
       lines.push('Player, per pound:');
       lines.push('  ' + pc4(s.player) + ' − ' + pc4(s.banker) + ' = ' + signedPct(p.value, 2));
       lines.push('On ' + money(stake) + ': Banker ' + (b.value <= 0 ? 'loses ' + money(-b.value * stake) : 'gains ' + money(b.value * stake)) + ', Player loses ' + money(p.edge * stake));
-      var text = (b.value <= 0 ? 'Paid this way, the Banker bet loses ' + fixed(b.edge * 100, 2) + '% of each stake on average' : 'Paid this way, the Banker bet would gain ' + fixed(b.value * 100, 2) + '% of each stake on average: no casino pays it so') + ', against ' + fixed(p.edge * 100, 2) + '% on Player. ' + (b.edge < p.edge ? 'Banker has the lower edge per pound.' : 'Player has the lower edge per pound.');
+      var text = (b.value <= 0 ? 'Paid this way, the Banker bet loses ' + N.percent(b.edge, 2) + ' of each stake on average' : 'Paid this way, the Banker bet would gain ' + N.percent(b.value, 2) + ' of each stake on average: no casino pays it so') + ', against ' + N.percent(p.edge, 2) + ' on Player. ' + (b.edge < p.edge ? 'Banker has the lower edge per pound.' : 'Player has the lower edge per pound.');
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -490,13 +490,13 @@
       var lines = [
         name + ', of hands decided:',
         '  ' + pc4(side) + ' ÷ (' + pc4(s.banker) + ' + ' + pc4(s.player) + ')',
-        '  = ' + fixed(q * 100, 2) + '%',
+        '  = ' + N.percent(q, 2),
         k + ' in a row from a given hand:',
         '  1 in ' + grouped(Math.round(1 / inRow)),
-        'At least one run in ' + grouped(n) + ' hands: ' + fixed(chance * 100, 2) + '%',
+        'At least one run in ' + grouped(n) + ' hands: ' + N.percent(chance, 2, { uncertain: n >= k }),
         'Runs on average: ' + fixed(runs, 2)
       ];
-      var text = 'Any particular ' + k + ' hands all go ' + name + ' about 1 time in ' + grouped(Math.round(1 / inRow)) + ', but over ' + grouped(n) + ' decided hands the chance of at least one ' + name + ' run of ' + k + ' or more is ' + fixed(chance * 100, 1) + '%. A run on the card says nothing about the next hand.';
+      var text = 'Any particular ' + k + ' hands all go ' + name + ' about 1 time in ' + grouped(Math.round(1 / inRow)) + ', but over ' + grouped(n) + ' decided hands the chance of at least one ' + name + ' run of ' + k + ' or more is ' + N.percent(chance, 1, { uncertain: n >= k }) + '. A run on the card says nothing about the next hand.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -579,12 +579,12 @@
         total += l.ways * l.returns;
       });
       lines.push('Returned, every outcome: ' + grouped(total));
-      lines.push('RTP: ' + grouped(total) + ' ÷ ' + grouped(t.outcomes) + ' = ' + fixed(t.rtp * 100, 2) + '%');
+      lines.push('RTP: ' + grouped(total) + ' ÷ ' + grouped(t.outcomes) + ' = ' + N.percent(t.rtp, 2));
       var edgeShown = 100 - Number(fixed(t.rtp * 100, 2));
       lines.push('Edge: 100% − ' + fixed(t.rtp * 100, 2) + '% = ' + (edgeShown < 0 ? '−' : '') + fixed(Math.abs(edgeShown), 2) + '%');
       lines.push('Ways to win: ' + grouped(t.hitWays));
-      lines.push('Hit rate: ' + grouped(t.hitWays) + ' ÷ ' + grouped(t.outcomes) + ' = ' + fixed(t.hit * 100, 2) + '%');
-      var text = 'Each reel stops at random, so all ' + grouped(t.outcomes) + ' combinations are equally likely. Adding up what every winning combination returns gives ' + grouped(total) + ' stakes back in all, ' + fixed(t.rtp * 100, 2) + '% of the ' + grouped(t.outcomes) + ' staked: that is the return to player. Some line wins on ' + fixed(t.hit * 100, 2) + '% of spins, but a win counts here even when it returns no more than the stake.' + (t.rtp >= 1 ? ' This pay table returns more than it takes: no licensed game is built like that.' : '');
+      lines.push('Hit rate: ' + grouped(t.hitWays) + ' ÷ ' + grouped(t.outcomes) + ' = ' + N.percent(t.hit, 2));
+      var text = 'Each reel stops at random, so all ' + grouped(t.outcomes) + ' combinations are equally likely. Adding up what every winning combination returns gives ' + grouped(total) + ' stakes back in all, ' + N.percent(t.rtp, 2) + ' of the ' + grouped(t.outcomes) + ' staked: that is the return to player. Some line wins on ' + N.percent(t.hit, 2) + ' of spins, but a win counts here even when it returns no more than the stake.' + (t.rtp >= 1 ? ' This pay table returns more than it takes: no licensed game is built like that.' : '');
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -662,13 +662,13 @@
         var s = C.slotSession(d, spins), last = C.slotOutlast(d, units, spins), name = g === 'steady' ? 'Steady' : 'Swingy';
         lines.push(name + ', average cost:');
         lines.push('  ' + money(staked) + ' × ' + grouped(k.kept) + ' ÷ ' + grouped(k.outcomes) + ' = ' + money(staked * k.kept / k.outcomes));
-        lines.push(name + ', hit rate: ' + fixed(k.table.hit * 100, 2) + '%');
+        lines.push(name + ', hit rate: ' + N.percent(k.table.hit, 2));
         lines.push(name + ', spread: ' + money(stake * s.sd));
-        lines.push(name + ', ends ahead: ' + fixed(s.ahead * 100, 2) + '%');
-        lines.push(name + ', ' + money(bank) + ' lasts: ' + fixed(last * 100, 2) + '%');
+        lines.push(name + ', ends ahead: ' + N.percent(s.ahead, 2));
+        lines.push(name + ', ' + money(bank) + ' lasts: ' + N.percent(last, 2));
         parts.push([name.toLowerCase(), s, last]);
       });
-      var text = 'Both games cost ' + money(staked * keptOf(C.EXAMPLE_PAYS).kept / 32768) + ' on average over ' + grouped(spins) + (spins === 1 ? ' spin' : ' spins') + ': the same return to player means the same average. What differs is the spread. The steady game ends ahead ' + fixed(parts[0][1].ahead * 100, 1) + '% of the time and the money lasts ' + fixed(parts[0][2] * 100, 1) + '% of the time; the swingy game ends ahead ' + fixed(parts[1][1].ahead * 100, 1) + '% of the time and the money lasts ' + fixed(parts[1][2] * 100, 1) + '% of the time.';
+      var text = 'Both games cost ' + money(staked * keptOf(C.EXAMPLE_PAYS).kept / 32768) + ' on average over ' + grouped(spins) + (spins === 1 ? ' spin' : ' spins') + ': the same return to player means the same average. What differs is the spread. The steady game ends ahead ' + N.percent(parts[0][1].ahead, 1) + ' of the time and the money lasts ' + N.percent(parts[0][2], 1) + ' of the time; the swingy game ends ahead ' + N.percent(parts[1][1].ahead, 1) + ' of the time and the money lasts ' + N.percent(parts[1][2], 1) + ' of the time.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -694,18 +694,18 @@
       var dp = N.placesForSums([{ of: [cashPct, featPct], op: '+', is: totalPct }], 2);
       var lines = [
         'Free spins worth: ' + n + ' × ' + grouped(back) + ' ÷ ' + grouped(O) + ' = ' + fixed(f.value, 2) + ' stakes',
-        'Feature chance: ' + grouped(w) + ' ÷ ' + grouped(O) + ' = ' + fixed(f.trigger.chance * 100, 3) + '%',
+        'Feature chance: ' + grouped(w) + ' ÷ ' + grouped(O) + ' = ' + N.percent(f.trigger.chance, 3),
         'Spins between features: ' + grouped(O) + ' ÷ ' + grouped(w) + ' = ' + fixed(f.between, 1),
         'Cash returned: ' + grouped(back) + ' − ' + grouped(w) + ' × ' + grouped(pay) + ' = ' + grouped(cashBack),
         'Cash RTP: ' + grouped(cashBack) + ' ÷ ' + grouped(O) + ' = ' + fixed(cashPct, dp) + '%',
         'Feature RTP:',
         '  ' + grouped(w) + ' × ' + n + ' × ' + grouped(back) + ' ÷ ' + grouped(O) + ' ÷ ' + grouped(O) + ' = ' + fixed(featPct, dp) + '%',
         'Total RTP: ' + fixed(cashPct, dp) + '% + ' + fixed(featPct, dp) + '% = ' + fixed(totalPct, dp) + '%',
-        'Before, with the cash prize: ' + grouped(back) + ' ÷ ' + grouped(O) + ' = ' + fixed(t.rtp * 100, 2) + '%',
+        'Before, with the cash prize: ' + grouped(back) + ' ÷ ' + grouped(O) + ' = ' + N.percent(t.rtp, 2),
         'Free spins to match the cash prize:',
         '  ' + grouped(pay) + ' × ' + grouped(O) + ' ÷ ' + grouped(back) + ' = ' + fixed(pay * O / back, 1)
       ];
-      var text = 'Each free spin is worth what a paid spin returns on average, ' + fixed(t.rtp * 100, 2) + '% of a stake, so ' + n + ' free spins are worth ' + fixed(f.value, 2) + ' stakes. The feature comes once in ' + fixed(f.between, 1) + ' spins on average, and adds ' + fixed(featPct, dp) + ' points to the return to player: part of the same ' + fixed(totalPct, dp) + '%, paid for by the spins in between. ' + (f.value < pay ? 'Here the free spins are worth less than the ' + pay + ' stakes of cash they replace.' : f.value > pay ? 'Here the free spins are worth more than the ' + pay + ' stakes of cash they replace.' : '');
+      var text = 'Each free spin is worth what a paid spin returns on average, ' + N.percent(t.rtp, 2) + ' of a stake, so ' + n + ' free spins are worth ' + fixed(f.value, 2) + ' stakes. The feature comes once in ' + fixed(f.between, 1) + ' spins on average, and adds ' + fixed(featPct, dp) + ' points to the return to player: part of the same ' + fixed(totalPct, dp) + '%, paid for by the spins in between. ' + (f.value < pay ? 'Here the free spins are worth less than the ' + pay + ' stakes of cash they replace.' : f.value > pay ? 'Here the free spins are worth more than the ' + pay + ' stakes of cash they replace.' : '');
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -730,14 +730,14 @@
       var back = Math.round(t.rtp * O), seven = C.EXAMPLE_PAYS.seven, base = back - seven, withPot = base + pot;
       var lines = [
         'Returned without sevens: ' + grouped(back) + ' − ' + grouped(seven) + ' = ' + grouped(base),
-        'RTP without the jackpot: ' + grouped(base) + ' ÷ ' + grouped(O) + ' = ' + fixed(pr.base * 100, 2) + '%',
+        'RTP without the jackpot: ' + grouped(base) + ' ÷ ' + grouped(O) + ' = ' + N.percent(pr.base, 2),
         'With the pot: ' + grouped(base) + ' + ' + grouped(pot) + ' = ' + grouped(withPot),
-        'RTP at this pot: ' + grouped(withPot) + ' ÷ ' + grouped(O) + ' = ' + fixed(pr.rtp * 100, 2) + '%',
+        'RTP at this pot: ' + grouped(withPot) + ' ÷ ' + grouped(O) + ' = ' + N.percent(pr.rtp, 2),
         'Break-even pot: ' + grouped(O) + ' − ' + grouped(base) + ' = ' + grouped(O - base) + ' stakes',
         'Chance of a jackpot each spin: 1 in ' + grouped(O),
-        'At least one in ' + grouped(spins) + ' spins: ' + fixed(pr.atLeastOnce * 100, 2) + '%'
+        'At least one in ' + grouped(spins) + ' spins: ' + N.percent(pr.atLeastOnce, 2, { uncertain: true })
       ];
-      var text = 'Without the jackpot the game returns ' + fixed(pr.base * 100, 2) + '%. A pot of ' + grouped(pot) + ' stakes adds its share for the one outcome in ' + grouped(O) + ' that wins it, making ' + fixed(pr.rtp * 100, 2) + '%. Only above ' + grouped(O - base) + ' stakes would the game return more than it takes, and that return is reached only by the player who hits it: over ' + grouped(spins) + ' spins, ' + fixed(pr.atLeastOnce * 100, 2) + '% of players do.';
+      var text = 'Without the jackpot the game returns ' + N.percent(pr.base, 2) + '. A pot of ' + grouped(pot) + ' stakes adds its share for the one outcome in ' + grouped(O) + ' that wins it, making ' + N.percent(pr.rtp, 2) + '. Only above ' + grouped(O - base) + ' stakes would the game return more than it takes, and that return is reached only by the player who hits it: over ' + grouped(spins) + ' spins, ' + N.percent(pr.atLeastOnce, 2, { uncertain: true }) + ' of players do.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -765,16 +765,16 @@
         'Average cost:',
         '  ' + money(staked) + ' × ' + grouped(k.kept) + ' ÷ ' + grouped(k.outcomes) + ' = ' + money(staked * k.kept / k.outcomes),
         'Spread (one standard deviation): ' + money(stake * s.sd),
-        'Ends ahead: ' + fixed(s.ahead * 100, 2) + '%',
-        'Ends level: ' + fixed(s.level * 100, 2) + '%',
-        'Ends behind: ' + fixed(s.behind * 100, 2) + '%'
+        'Ends ahead: ' + N.percent(s.ahead, 2),
+        'Ends level: ' + N.percent(s.level, 2),
+        'Ends behind: ' + N.percent(s.behind, 2)
       ];
       var stakeBack = k.table.lines.filter(function (l) { return l.returns === 1; }).reduce(function (a, l) { return a + l.ways; }, 0);
       if (stakeBack) lines.push('Spins returning just the stake: ' + grouped(spins) + ' × ' + grouped(stakeBack) + ' ÷ ' + grouped(k.outcomes) + ' = ' + fixed(spins * stakeBack / k.outcomes, 1));
       var back = 0;
       for (var i = 0; i < spins; i++) { var u = Math.random(), acc = 0, r = d[d.length - 1].r; for (var j = 0; j < d.length; j++) { acc += d[j].p; if (u < acc) { r = d[j].r; break; } } back += r; }
       var result = stake * (back - spins);
-      var text = grouped(spins) + (spins === 1 ? ' spin' : ' spins') + ' at ' + money(stake) + ' cost ' + money(staked * k.kept / k.outcomes) + ' on average, but results spread about ' + money(stake * s.sd) + ' either way, so ' + fixed(s.ahead * 100, 1) + '% of sessions end ahead. One session played at random just now ended ' + (result > 0 ? money(result) + ' ahead' : result < 0 ? money(-result) + ' behind' : 'level') + '. Press Work it out again for another: each lands somewhere in that spread.' + (stakeBack ? ' A spin that returns just the stake is no win: it leaves the money where it was.' : '');
+      var text = grouped(spins) + (spins === 1 ? ' spin' : ' spins') + ' at ' + money(stake) + ' cost ' + money(staked * k.kept / k.outcomes) + ' on average, but results spread about ' + money(stake * s.sd) + ' either way, so ' + N.percent(s.ahead, 1) + ' of sessions end ahead. One session played at random just now ended ' + (result > 0 ? money(result) + ' ahead' : result < 0 ? money(-result) + ' behind' : 'level') + '. Press Work it out again for another: each lands somewhere in that spread.' + (stakeBack ? ' A spin that returns just the stake is no win: it leaves the money where it was.' : '');
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });

@@ -55,6 +55,17 @@ if (TOOLS.indexOf('lines') !== -1) {
     if (text.indexOf(want) === -1) failures.push('lines (UK Lotto): missing "' + want + '"');
   });
   if (lotto.text.indexOf('about 1 line in 4.9') === -1) failures.push('lines (UK Lotto): the summary should say about 1 line in 4.9');
+  // The input that stopped Q18's second run: a prize all but certain over four rounds. The no-prize chance is too small to
+  // show as a plain figure, so it is a bound, and "Any prize" stands on its own, never as 100%.
+  var sure = use('lines', ['20', '10', '1'], ['no', '4']), sureText = sure.lines.join('\n');
+  record('lines', ['20', '10', '1'], ['no', '4'], sure, true);
+  ['  0.001% × 0.001% × 0.001% × 0.001% = less than 0.1%', 'Any prize per line: more than 99.9%'].forEach(function (want) {
+    if (sureText.indexOf(want) === -1) failures.push('lines (20 balls, 10 drawn, 4 rounds): missing "' + want + '"');
+  });
+  if (/100\.0%|= 0\.0%/.test(sureText)) failures.push('lines (20 balls, 10 drawn, 4 rounds): a chance shown as certain or impossible');
+  // A small no-prize chance that can still be shown: the working stays, with the places it needs.
+  var close = use('lines', ['12', '6', '1'], ['no', '2']).lines.join('\n');
+  if (close.indexOf('Any prize per line: 100% − 0.0001% = 99.9999%') === -1) failures.push('lines (12 balls, 6 drawn, 2 rounds): the any-prize working should keep its places');
   // Refused.
   [[['1', '1', '1'], ['no', '1']], [['100', '6', '2'], ['yes', '2']], [['59', '0', '1'], ['no', '1']], [['59', '11', '2'], ['no', '1']],
     [['6', '6', '2'], ['no', '1']], [['59', '6', '0'], ['yes', '2']], [['59', '6', '7'], ['yes', '2']], [['59.5', '6', '2'], ['yes', '2']],

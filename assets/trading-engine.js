@@ -15,6 +15,8 @@
  */
 (function (root) {
   'use strict';
+  // "At least once" and "never" are worked by /assets/tool-numbers.js, which loads first.
+  var N = typeof module === 'object' && module.exports ? require('./tool-numbers.js') : root.mwNumbers;
 
   // --- The FCA's rules for CFDs sold to retail clients (COBS 22.5, PS19/18,
   // from 1 August 2019) ---------------------------------------------------------------
@@ -149,7 +151,7 @@
   // in a row, and the chance that at least one does.
   function survivors(traders, years, yearly) {
     var each = Math.pow(yearly, years);
-    return { each: each, expected: traders * each, atLeastOne: 1 - Math.pow(1 - each, traders) };
+    return { each: each, expected: traders * each, atLeastOne: N.atLeastOnce(each, traders) };
   }
 
   var api = {

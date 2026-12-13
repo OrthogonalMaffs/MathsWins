@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /* Checks /assets/tool-numbers.js, the one rounding rule for every figure a
- * lesson tool shows (nearest, decimals, shownSoThat, placesForSums): halves go away from zero,
+ * lesson tool shows (nearest, decimals, shownSoThat, placesForSums, percent): halves go away from zero,
  * as a person rounds; huge figures are written out in digits; and a figure is
- * shown with enough decimal places for the working done from it.
+ * shown with enough decimal places for the working done from it. Percentages
+ * never round to a certainty they aren't, and no tool file makes one by hand.
  *
  *   node scripts/test-tool-numbers.js
  */
@@ -24,6 +25,44 @@ check(N.placesForSums([{ of: parts, op: '+', is: parts[0] + parts[1] }], 4) === 
 check(N.placesForSums([{ of: parts, op: '+', is: parts[0] + parts[1] }], 2) === 2, 'placesForSums keeps the fewest places that work');
 check(N.placesForSums([{ of: [0.36449], op: '*', by: 2, is: 0.72898 }, { of: [2, 0.90658], op: '-', is: 1.09342 }], 4) === 4, 'placesForSums checks every sum it is given');
 check(N.placesForSums([{ of: [1], op: '/', by: 3, is: 0.4 }], 1) === 10, 'placesForSums gives up at 10 places when no number of places works');
+
+// percent(): a fraction as a percentage that never rounds a value strictly between nothing and a whole to 0% or 100%.
+[[1 - 1.6e-14, 2, null, 'more than 99.99%'], [0.00004, 2, null, 'less than 0.01%'], [0.004, 0, null, 'less than 1%'],
+  [-0.00004, 2, null, 'between \u22120.01% and 0%'], [0, 2, null, '0.00%'], [1, 2, null, '100.00%'],
+  [1, 2, { uncertain: true }, 'more than 99.99%'], [0, 1, { uncertain: true }, 'less than 0.1%'],
+  [0.5, 2, null, '50.00%'], [1.25, 1, null, '125.0%'], [12.345, 1, null, '1,234.5%'], [-0.25, 1, null, '\u221225.0%']].forEach(function (c) {
+  var got = N.percent(c[0], c[1], c[2]);
+  check(got === c[3], 'percent(' + c[0] + ', ' + c[1] + (c[2] ? ', ' + JSON.stringify(c[2]) : '') + ') is "' + got + '", not "' + c[3] + '"');
+});
+check(N.signedPercent(0.0055, 2) === '+0.55%' && N.signedPercent(-0.012, 2) === '\u22121.20%' && N.signedPercent(0.000001, 2) === 'less than 0.01%', 'signedPercent: a sign before a figure, none before a bound');
+
+// No tool turns a fraction into a percentage its own way: every one goes through percent().
+var fs = require('fs'), path = require('path'), ASSETS = path.join(__dirname, '..', 'assets');
+var AD_HOC = /\* 100, [0-9]\) \+ '%'/;
+function adHoc(file, text) {
+  return text.split('\n').map(function (l, i) { return AD_HOC.test(l) ? file + ':' + (i + 1) + ': ' + l.trim().slice(0, 100) : null; }).filter(Boolean);
+}
+var toolFiles = fs.readdirSync(ASSETS).filter(function (f) { return /-tools\.js$/.test(f); });
+check(toolFiles.indexOf('lesson-tools.js') !== -1 && toolFiles.length > 5, 'the tool files are found');
+toolFiles.forEach(function (f) {
+  adHoc(f, fs.readFileSync(path.join(ASSETS, f), 'utf8')).forEach(function (hit) { check(false, 'a percentage made by hand, not by percent(): ' + hit); });
+});
+check(adHoc('stand-in', "lines.push('x: ' + fixed(p * 100, 2) + '%');").length === 1, 'the check finds a percentage made by hand');
+
+// atLeastOnce() and never(): worked in logarithms, so a tiny chance keeps its digits.
+function near(a, b) { return Math.abs(a - b) <= 1e-9 * Math.abs(b); }
+check(near(N.atLeastOnce(1e-20, 1000), 1e-17), 'atLeastOnce(1e-20, 1000) is 1e-17, not wiped out: ' + N.atLeastOnce(1e-20, 1000));
+check(near(N.never(0.5, 1000), Math.pow(0.5, 1000)), 'never(0.5, 1000) is 0.5^1000: ' + N.never(0.5, 1000));
+check(N.atLeastOnce(0.5, 2) === 0.75 && N.never(0, 5) === 1 && N.atLeastOnce(1, 5) === 1 && N.never(1, 5) === 0 && N.atLeastOnce(0, 5) === 0, 'atLeastOnce and never at the ends: exactly 0.75, 1, 1, 0 and 0');
+// No engine works "at least once" or "never" by subtracting from 1.
+var SUBTRACTED = [/1 - Math\.pow\(1 - /, /1 - atLeastOnce\(/];
+function subtracted(file, text) {
+  return text.split('\n').map(function (l, i) { return SUBTRACTED.some(function (re) { return re.test(l); }) ? file + ':' + (i + 1) + ': ' + l.trim().slice(0, 100) : null; }).filter(Boolean);
+}
+fs.readdirSync(ASSETS).filter(function (f) { return /-engine\.js$/.test(f); }).forEach(function (f) {
+  subtracted(f, fs.readFileSync(path.join(ASSETS, f), 'utf8')).forEach(function (hit) { check(false, 'a chance worked as 1 minus another, not by atLeastOnce() or never(): ' + hit); });
+});
+check(subtracted('stand-in', 'return 1 - Math.pow(1 - p, n);').length === 1 && subtracted('stand-in', 'return 1 - atLeastOnce(p, r);').length === 1, 'the check finds a chance worked as 1 minus another');
 
 if (failures.length) { console.error('Tool numbers:\n  ' + failures.join('\n  ')); process.exit(1); }
 console.log('tool numbers: halves round away from zero, huge figures are written in digits, and figures are shown with enough places for their working, alone or in sums');

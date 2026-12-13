@@ -50,7 +50,48 @@
     return 10;
   }
 
-  var api = { nearest: nearest, decimals: decimals, shownSoThat: shownSoThat, placesForSums: placesForSums };
+  // A fraction as a percentage to `places` decimals, thousands grouped, with "−"
+  // for a negative: percent(0.5, 2) is "50.00%". Every tool shows a percentage
+  // through this, so a value strictly between nothing and a whole never shows as
+  // 0% or 100%: it reads "less than 0.01%", "more than 99.99%" or "between −0.01%
+  // and 0%" (the step is the smallest at `places`). Exactly 0 and exactly 1 show
+  // as 0% and 100%, unless `options.uncertain` says the value is a chance
+  // strictly between nought and one even where the sums give exactly 0 or 1: in
+  // floating point 1 − 0.95^100,000 is exactly 1, though the chance is not.
+  function percent(fraction, places, options) {
+    var uncertain = !!(options && options.uncertain);
+    var step = places ? '0.' + new Array(places).join('0') + '1' : '1';
+    var text = decimals(fraction * 100, places), shown = Number(text);
+    var inside = (fraction > 0 && fraction < 1) || (uncertain && fraction >= 0 && fraction <= 1);
+    if (inside && shown === 0) return 'less than ' + step + '%';
+    if (inside && shown === 100) return 'more than ' + (100 - Number(step)).toFixed(places) + '%';
+    if (fraction < 0 && fraction > -1 && shown === 0) return 'between \u2212' + step + '% and 0%';
+    var p = text.replace('-', '').split('.');
+    return (shown < 0 ? '\u2212' : '') + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (p[1] ? '.' + p[1] : '') + '%';
+  }
+  // The same with "+" before a figure shown above nought: "+0.55%", "−1.20%", "0.00%".
+  function signedPercent(fraction, places, options) {
+    var t = percent(fraction, places, options);
+    return Number(decimals(fraction * 100, places)) > 0 && /^\d/.test(t) ? '+' + t : t;
+  }
+
+  // The chance of something with chance p each time happening at least once in
+  // n independent tries, and of it never happening. Worked in logarithms, never
+  // as 1 − (1 − p)^n: subtracting from 1 wipes out a small answer (1 − (1 − 1e-20)^1,000
+  // comes out as exactly 0), and 1 − p rounds a tiny p away. Every engine works
+  // these two chances here.
+  function atLeastOnce(p, n) {
+    if (p <= 0 || n <= 0) return 0;
+    if (p >= 1) return 1;
+    return -Math.expm1(n * Math.log1p(-p));
+  }
+  function never(p, n) {
+    if (p <= 0 || n <= 0) return 1;
+    if (p >= 1) return 0;
+    return Math.exp(n * Math.log1p(-p));
+  }
+
+  var api = { nearest: nearest, decimals: decimals, shownSoThat: shownSoThat, placesForSums: placesForSums, percent: percent, signedPercent: signedPercent, atLeastOnce: atLeastOnce, never: never };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwNumbers = api;
 })(this);

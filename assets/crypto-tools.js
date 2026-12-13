@@ -27,7 +27,7 @@
   function money(x, dp) { return '£' + fixed(x, dp == null ? 2 : dp); }
   function dollars(x, dp) { return '$' + fixed(x, dp == null ? 2 : dp); }
   function placesOk(text, places) { var m = /\.(\d+)\s*$/.exec(String(text).replace(/,/g, '')); return !m || m[1].length <= places; }
-  function pct(x, dp) { return fixed(x * 100, dp == null ? 2 : dp) + '%'; }
+  function pct(x, dp, options) { return N.percent(x, dp == null ? 2 : dp, options); }
   function typed(x) { return fixed(x, x === Math.round(x) ? 0 : (Math.round(x * 10) === x * 10 ? 1 : 2)); }
   // A figure shown with enough places that `check(shown)` holds (tool-numbers.js).
   function enough(value, least, check) { return N.shownSoThat(value, least, check); }
@@ -154,10 +154,10 @@
         '  ' + money(entry) + ' × (1 ' + (side === 'short' ? '+' : '−') + ' 1 ÷ ' + lev + ' ' + (side === 'short' ? '−' : '+') + ' ' + typed(mm) + '%)',
         '= ' + lpText,
         side === 'short' ? 'Rise to it: ' + lpText + ' ÷ ' + money(entry) + ' − 1 = ' + pct(dist) : 'Fall to it: 1 − ' + lpText + ' ÷ ' + money(entry) + ' = ' + pct(dist),
-        'Touched within a day (model): ' + pct(c1),
-        'Touched within ' + grouped(days) + (days === 1 ? ' day' : ' days') + ' (model): ' + pct(cd)
+        'Touched within a day (model): ' + pct(c1, null, { uncertain: true }),
+        'Touched within ' + grouped(days) + (days === 1 ? ' day' : ' days') + ' (model): ' + pct(cd, null, { uncertain: true })
       ];
-      var text = 'At ' + lev + '× the position is liquidated after a ' + (side === 'short' ? 'rise' : 'fall') + ' of ' + pct(dist) + ', at ' + lpText + '. With daily swings of ' + typed(s) + '%, a random walk with no drift touches that price within a day ' + pct(c1) + ' of the time and within ' + grouped(days) + (days === 1 ? ' day ' : ' days ') + pct(cd) + ' of the time. Prices that jump or trend do differently; the model shows how fast the chance builds.';
+      var text = 'At ' + lev + '× the position is liquidated after a ' + (side === 'short' ? 'rise' : 'fall') + ' of ' + pct(dist) + ', at ' + lpText + '. With daily swings of ' + typed(s) + '%, a random walk with no drift touches that price within a day ' + pct(c1, null, { uncertain: true }) + ' of the time and within ' + grouped(days) + (days === 1 ? ' day ' : ' days ') + pct(cd, null, { uncertain: true }) + ' of the time. Prices that jump or trend do differently; the model shows how fast the chance builds.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -275,15 +275,6 @@
   }
 
   // --- Crypto Module 6: token supply ---------------------------------------------------------------
-  // For a chance that can be neither certain nor impossible: never shown as
-  // 100% or 0% at the places shown. (In floating point 1 − 0.5^100,000 is
-  // exactly 1, though the chance is not, so the test is on the shown figure.)
-  function chance(p, dp) {
-    var t = pct(p, dp);
-    if (Number(N.decimals(p * 100, dp)) >= 100) return 'more than ' + pct(1 - Math.pow(10, -dp - 2), dp);
-    if (p > 0 && Number(N.decimals(p * 100, dp)) === 0) return 'less than ' + pct(Math.pow(10, -dp - 2), dp);
-    return t;
-  }
   function tokenSupplyTool(ui) {
     var form = el('form', 'tool-form');
     form.appendChild(el('p', 'tool-help', 'Part one: a token\'s price, the tokens in circulation now, all that will ever exist, and a release of new tokens. The price after the release is worked out in one case only, if the market value of all the tokens stays the same; real prices can do anything. Part two: tests of signals that mean nothing, each passing by chance at the significance level, the tests independent.'));
@@ -318,9 +309,9 @@
         '  ' + P + ' × ' + grouped(circ) + ' ÷ ' + grouped(after) + ' = ' + pAfterText,
         'Less: 1 − ' + grouped(circ) + ' ÷ ' + grouped(after) + ' = ' + pct(fall),
         'Signals passing by chance: ' + grouped(tests) + ' × ' + typed(alpha) + '% = ' + fixed(fsig.expected, 2),
-        'At least one passes: ' + chance(fsig.atLeastOne, 2)
+        'At least one passes: ' + N.percent(fsig.atLeastOne, 2, { uncertain: true })
       ];
-      var text = 'At ' + P + ', the ' + grouped(circ) + ' tokens in circulation are worth ' + money(cap) + ', and all ' + grouped(max) + ' would be worth ' + money(fdv) + '. If the market value stayed the same after ' + grouped(un) + ' more were released, each would be worth ' + pAfterText + ', ' + pct(fall) + ' less; that is one case, not a forecast. Of ' + grouped(tests) + ' signals that mean nothing, tested at ' + typed(alpha) + '%, about ' + fixed(fsig.expected, 2) + ' pass by chance, and at least one passes ' + chance(fsig.atLeastOne, 2) + ' of the time.';
+      var text = 'At ' + P + ', the ' + grouped(circ) + ' tokens in circulation are worth ' + money(cap) + ', and all ' + grouped(max) + ' would be worth ' + money(fdv) + '. If the market value stayed the same after ' + grouped(un) + ' more were released, each would be worth ' + pAfterText + ', ' + pct(fall) + ' less; that is one case, not a forecast. Of ' + grouped(tests) + ' signals that mean nothing, tested at ' + typed(alpha) + '%, about ' + fixed(fsig.expected, 2) + ' pass by chance, and at least one passes ' + N.percent(fsig.atLeastOne, 2, { uncertain: true }) + ' of the time.';
       show(out, [mathsBox(lines), plain(text)]);
     }
     form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
@@ -606,8 +597,8 @@
       var text = 'On a normal curve with a ' + S + '% daily spread, the loss on ' + P + ' is more than ' + money(pos * v95) + ' one day in twenty, and averages ' + pct(e95) + ' on those days. The fat-tailed model with the same spread puts the one-day-in-a-hundred loss at ' + pct(t99) + ' against ' + pct(v99) + '. A fall of ' + typed(fP) + '% or more comes ' + perYear(perN) + ' days a year on the normal curve and ' + perYear(perT) + ' in the fat-tailed model. ';
       if (mu > r) {
         var g = K.growthRate(kf, mu, r, vol), gh = K.growthRate(kf / 2, mu, r, vol);
-        lines.push('Kelly: (' + typed(muP) + '% − ' + typed(rP) + '%) ÷ (' + V + ' × ' + V + ')', '= ' + fixed(kf * 100, 1) + '%', 'Growth at Kelly: ' + pct(g) + ' a year', 'At half Kelly: ' + pct(gh) + ' a year');
-        text += 'With an average return of ' + typed(muP) + '% (a guess) the Kelly fraction is ' + fixed(kf * 100, 1) + '% of capital, growing at ' + pct(g) + ' a year in the model; half of it grows at ' + pct(gh) + '.';
+        lines.push('Kelly: (' + typed(muP) + '% − ' + typed(rP) + '%) ÷ (' + V + ' × ' + V + ')', '= ' + N.percent(kf, 1), 'Growth at Kelly: ' + pct(g) + ' a year', 'At half Kelly: ' + pct(gh) + ' a year');
+        text += 'With an average return of ' + typed(muP) + '% (a guess) the Kelly fraction is ' + N.percent(kf, 1) + ' of capital, growing at ' + pct(g) + ' a year in the model; half of it grows at ' + pct(gh) + '.';
       } else {
         text += 'With an average return no higher than the safe rate, the Kelly fraction is ' + (kf < 0 ? 'below nothing: the model says hold none.' : 'nothing.');
       }
