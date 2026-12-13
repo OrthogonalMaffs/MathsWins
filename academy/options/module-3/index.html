@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The binomial model: Options Maths Module 3 | MathsWins</title>
+<meta name="description" content="Price an option by copying it with shares and borrowing, find the risk-neutral chance, work back through a tree, and watch it close in on Black-Scholes.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/options/module-3/">
+<meta property="og:title" content="The binomial model: Options Maths Module 3">
+<meta property="og:description" content="Price an option by copying it with shares and borrowing, find the risk-neutral chance, work back through a tree, and watch it close in on Black-Scholes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/options/module-3/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"The binomial model","description":"Price an option by copying it with shares and borrowing, find the risk-neutral chance, work back through a tree, and watch it close in on Black-Scholes.","url":"https://mathswins.co.uk/academy/options/module-3/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Options Maths","url":"https://mathswins.co.uk/academy/options/","offers":{"@type":"Offer","price":"9.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/options/03.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="options" data-module="3">
+
+<div class="kicker"><a href="/academy/options/">Options Maths</a> · Module 3</div>
+<h1>The binomial model</h1>
+<p class="sub">Pricing an option by copying it with shares and borrowing, the risk-neutral chance that gives the same price, trees of several steps, and how they close in on Black-Scholes.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A share at £100 will be at £120 or £80 in a month, and money in the bank grows by a factor of 1.005 over the month. A call on the share has a strike of £100 and expires in a month.</p>
+<p>What is the call worth today? Would it be worth more if the share were very likely to rise? And what is a call with the same strike worth if the share moves the same way for two months?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>An option that can be copied exactly with shares and borrowing must cost what the copy costs, and that price is the average payoff at the chance that makes the share grow only as fast as money in the bank, discounted; the real chances never come in.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Copying the option</div>
+<div><b>2</b>The risk-neutral chance</div>
+<div><b>3</b>Two steps</div>
+<div><b>4</b>Many steps and Black-Scholes</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Copy a one-step option with shares and borrowing, and work out its price.</li>
+<li>Work out the risk-neutral chance, and the same price from it.</li>
+<li>Work back through a tree of two steps.</li>
+<li>Explain why trees of more steps close in on the Black-Scholes price.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Options Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="options.basic"></span></div><div class="range"><span data-tier-range="options.basic"></span></div><a class="buy" href="https://buy.stripe.com/6oU14gcrrdS76wPgPncwg0H" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="options.advanced"></span></div><div class="range"><span data-tier-range="options.advanced"></span></div><a class="buy" href="https://buy.stripe.com/5kQ7sEdvvbJZf3l6aJcwg0J" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="options.master"></span></div><div class="range"><span data-tier-range="options.master"></span></div><a class="buy" href="https://buy.stripe.com/14A28k7778xN4oHaqZcwg0I" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/options/">See everything in Options Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Module 2 showed that an expected payoff can't be a price, because the chances differ from person to person. This module finds the price that doesn't depend on them.</div>
+
+<h2><span class="num">1</span>Copying the option</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Binomial model</dfn>: a model in which, over each step, the share price can move to just two values, one up and one down. <dfn>Hedge</dfn>: a holding of shares and borrowing that pays exactly what the option pays, whichever way the share moves.</p></div>
+<p>Suppose a share at £100 will be at £120 or £80 in a month, and money borrowed or lent grows by a factor of 1.005 over the month. These are suppositions, chosen so that every figure comes out exactly. A call with a strike of £100 pays £20 if the share rises and nothing if it falls.</p>
+<p>Hold a number of shares, and borrow enough to make the holding worth nothing when the share falls. The number of shares is the gap in the option's payoffs over the gap in the share's prices.</p>
+<div class="box example"><span class="tag">Worked example: the hedge</span>
+<div class="mb">Shares to hold:
+  (£20 − £0) ÷ (£120 − £80)
+= 0.5000
+Cost: 0.5000 × £100 = £50.00
+Repay: 0.5000 × £80 = £40.00
+Borrow: £40.00 ÷ 1.005 = £39.80
+Price: £50.00 − £39.80 = <span class="hl">£10.20</span></div>
+<p class="pln">Hold 0.5000 of a share, costing £50.00, and borrow £39.80, which grows to £40.00. If the share falls, the shares are worth £40.00 and repay the loan exactly, like the call, which pays nothing. If it rises, the shares are worth £60.00, which leaves £20.00 after the loan, just what the call pays. So the call costs what the hedge costs: £10.20.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Suppose the share is nine times in ten likely to rise. Is the call then worth more than £10.20?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> The hedge pays what the call pays whichever way the share goes, and costs £10.20. If the call sold for more, anyone could sell the call, buy the hedge and pocket the difference with no risk; if for less, the reverse. The chance of a rise never entered the sum. It is already in the share's price of £100.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Shares to hold = gap in payoffs ÷ gap in share prices.</li>
+<li>Price = cost of the shares − the amount borrowed.</li>
+<li>The real chances of up and down are not needed.</li></ol></div>
+
+<h2><span class="num">2</span>The risk-neutral chance</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Risk-neutral chance</dfn> (q): the chance of a rise that would make the share grow on average only as fast as money in the bank. It is a device for working out prices, not anyone's forecast.</p></div>
+<p>The hedge price can be found another way. Find q from the moves and the growth, average the payoff at that chance, and discount it: divide by the growth, because a pound at the end of the step is worth one pound divided by the growth today.</p>
+<div class="box example"><span class="tag">Worked example: the same price</span>
+<div class="mb">q: (1.005 − 0.8) ÷ (1.2 − 0.8)
+= 0.5125
+Price: 0.5125 × £20 ÷ 1.005
+= <span class="hl">£10.20</span>
+Check, the share:
+  0.5125 × £120 + 0.4875 × £80
+= £100.50
+Today: £100.50 ÷ 1.005 = £100.00</div>
+<p class="pln">At q = 0.5125 the call's average payoff, discounted, is £10.20: the hedge price. At the same chance the share averages £100.50 at the end, which is worth £100.00 today, its own price: that is how q is chosen.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"What chance makes the share no better than the bank? Use that, average the payoff, divide by the growth."</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Is q the real chance that the share rises?</p>
+<p>No. It is the chance at which the share, averaged, earns no more than the bank. Real investors want more than the bank for holding a share that can fall, so the real chance of a rise is usually higher than q. Both ways of pricing give the same answer, and neither uses the real chance.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>q = (growth − down) ÷ (up − down).</li>
+<li>Price = q × up payoff + (1 − q) × down payoff, divided by the growth.</li>
+<li>Today's value of a pound at the end = 1 ÷ growth.</li></ol></div>
+
+<h2><span class="num">3</span>Two steps</h2>
+<p>Let the share move the same way for a second month. After two steps it can be at three prices, and the call, still with a strike of £100, pays only at the top one. Work back one step at a time: each point's value is the risk-neutral average of the two after it, divided by the growth.</p>
+<div class="box example"><span class="tag">Worked example: two months</span>
+<div class="mb">Ends: £144, £96 or £64
+Call pays at the top:
+  £144 − £100 = £44
+After a rise:
+  0.5125 × £44 ÷ 1.005
+= £22.4378
+After a fall: nothing
+Today: 0.5125 × £22.4378 ÷ 1.005
+= <span class="hl">£11.44</span></div>
+<p class="pln">The call pays £44 only if the share rises twice. After one rise it is worth £22.4378, worked to four places so the next step adds up; after a fall it can pay nothing. Today it is worth £11.44, more than the one-month call's £10.20, because the share has longer to move.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>After two steps, the middle price, £96, comes from a rise then a fall or a fall then a rise. Does the call need a value at each of these paths?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> Both paths end at £96, and the call's payoff depends only on where the share ends. A tree of n steps has n + 1 end prices, not two to the power n, which is what makes trees of hundreds of steps quick to work.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Work back from expiry, one step at a time.</li>
+<li>Each value = risk-neutral average of the next two ÷ growth.</li>
+<li>Paths that meet share a point; only the end price matters.</li></ol></div>
+
+<h2><span class="num">4</span>Many steps and Black-Scholes</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Black-Scholes formula</dfn>: a formula for the price of a European option on a share with no dividends, in a model where the log of the price moves smoothly with a fixed volatility.</p></div>
+<p>Cut the time to expiry into more and more steps, with up and down moves set from the volatility (up = e to the power of volatility × the square root of a step's length, down = one divided by up, the Cox, Ross and Rubinstein tree). The tree's price closes in on the Black-Scholes price.</p>
+<p>J. C. Hull's textbook example (Options, Futures, and Other Derivatives, the Black-Scholes-Merton chapter) is a call with a strike of £40 on a share at £42, with half a year to run, a volatility of 20% a year and interest of 10% a year taken continuously. Its Black-Scholes price is £4.76. The tree prices below were worked by the course's engine.</p>
+<div class="tw"><table><thead><tr><th class="n">Steps</th><th class="n">Tree price</th></tr></thead>
+<tbody><tr><td class="n">1</td><td class="n">£5.14</td></tr><tr><td class="n">2</td><td class="n">£4.80</td></tr><tr><td class="n">5</td><td class="n">£4.75</td></tr><tr><td class="n">50</td><td class="n">£4.76</td></tr><tr><td class="n">500</td><td class="n">£4.76</td></tr><tr><td class="n">Black-Scholes</td><td class="n">£4.76</td></tr></tbody></table></div>
+<p>Module 1 promised where today's value of the strike comes from: it is the strike divided by the growth to expiry, the same discounting as here. Over one step that is £100 ÷ 1.005 = £99.50, and put-call parity says call − put = share price − £99.50.</p>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">One month: £50.00 − £39.80
+= £10.20
+Risk-neutral: 0.5125 × £20 ÷ 1.005
+= £10.20
+Two months: 0.5125 × £22.4378 ÷ 1.005
+= £11.44</div>
+<p class="pln">The one-month call is worth £10.20, by the hedge or by the risk-neutral chance; how likely the share is to rise makes no difference. The two-month call is worth £11.44.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> With the share at £100 moving to £120 or £80, how many shares copy the call with a strike of £100?</p>
+<p><strong>Q2.</strong> What is the risk-neutral chance of a rise, with growth of 1.005 over the step?</p>
+<p><strong>Q3.</strong> A trader is sure the share will rise. Should they pay more than £10.20 for the one-month call?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 0.5000.</strong> (£20 − £0) ÷ (£120 − £80) = 0.5000.<br>
+<em>Think: "Gap in payoffs over gap in prices."</em></p>
+<p><strong>Q2. 0.5125.</strong> (1.005 − 0.8) ÷ (1.2 − 0.8) = 0.5125.<br>
+<em>Think: "Where the bank sits between the two moves."</em></p>
+<p><strong>Q3. No.</strong> The hedge copies the call for £10.20 whatever happens; paying more means paying more than the copy costs.<br>
+<em>Think: "The price is the cost of the copy, not my forecast."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> price an option at its average payoff under the real chances. <span class="right">Right:</span> use the risk-neutral chance, 0.5125 here, and discount.</li>
+<li><span class="wrong">Wrong:</span> a likely rise makes a call worth more. <span class="right">Right:</span> the hedge costs £10.20 whatever the chance of a rise.</li>
+<li><span class="wrong">Wrong:</span> forget to discount. <span class="right">Right:</span> divide by the growth: without it the call here would be 0.5125 × £20, too much.</li>
+<li><span class="wrong">Wrong:</span> a tree needs a value for every path. <span class="right">Right:</span> only the end prices matter: n + 1 of them after n steps.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Shares = (payoff up − payoff down)
+  ÷ (price up − price down)
+Borrow = (shares × price down
+  − payoff down) ÷ growth
+Price = shares × price − borrow
+q = (growth − down) ÷ (up − down)
+Price = (q × payoff up
+  + (1 − q) × payoff down) ÷ growth</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Copy the option; its price is the copy's cost.</li>
+<li>The risk-neutral chance gives the same price.</li>
+<li>More steps close in on Black-Scholes.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="dec4" data-answer="0.5">
+<p class="pq-q"><strong>1.</strong> How many shares copy the one-month call?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.5000</strong></p>
+<p>(£20 − £0) ÷ (£120 − £80) = 0.5000.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="39.800995024875625">
+<p class="pq-q"><strong>2.</strong> How much does the hedge borrow today?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£39.80</strong></p>
+<p>0.5000 × £80 = £40.00; £40.00 ÷ 1.005 = £39.80.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="10.199004975124375">
+<p class="pq-q"><strong>3.</strong> What is the one-month call worth?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£10.20</strong></p>
+<p>£50.00 − £39.80 = £10.20.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec4" data-answer="0.5124999999999997">
+<p class="pq-q"><strong>4.</strong> What is the risk-neutral chance of a rise?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.5125</strong></p>
+<p>(1.005 − 0.8) ÷ (1.2 − 0.8) = 0.5125.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="11.442167273087293">
+<p class="pq-q"><strong>5.</strong> What is the two-month call worth?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£11.44</strong></p>
+<div class="mb">After a rise: 0.5125 × £44 ÷ 1.005
+= £22.4378
+Today: 0.5125 × £22.4378 ÷ 1.005
+= £11.44</div>
+<p class="pln">Work back a step at a time: after a fall the call can pay nothing.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;The real chance that the share rises&quot;,&quot;The chance that makes the share grow only as fast as money in the bank&quot;,&quot;The market's forecast&quot;]" data-answer="The chance that makes the share grow only as fast as money in the bank">
+<p class="pq-q"><strong>6.</strong> What does the risk-neutral chance stand for?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The chance that makes the share grow only as fast as money in the bank</strong></p>
+<p>q = (1.005 − 0.8) ÷ (1.2 − 0.8) = 0.5125, from the moves and the growth only.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="optbinom">
+<h2>Tool: Binomial tree calculator</h2>
+<p>Choose a call or a put, and type the share price, the strike, the up and down moves, the interest over a step and the number of steps. It works out the hedge and the risk-neutral price.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 4 takes the tree to its limit: the Black-Scholes formula, what each part of it means, and how to work it out.</p>
+</div>
+</main>
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:risk-notice -->
+<aside class="mw-notice" role="note"><strong>Capital at risk.</strong> The value of an investment can fall as well as rise, and leveraged products can lose more than the money first put in, or lose it quickly.</aside>
+<!-- /gen:risk-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/options-engine.js"></script>
+<script src="/assets/options-tools.js"></script>
+</body>
+</html>
