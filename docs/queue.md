@@ -501,21 +501,85 @@ STOP IF: the branch isn't at c38b8d5; Q14 is not on main; the cherry-pick confli
 
 ---
 
-## Q16. Percentages never round to a certainty they aren't
+## Q16. Options Maths, Modules 7–10 and the course page
 
-CC builds this one. Branch `q/percent` from `main` after Q15, so the Crypto and Options tools are migrated too.
+Branch: `pc/options-c` (PC's), one commit on top of `c38b8d5`. Always cherry-picked: onto `q/options-c` from `main` after Q15.
+
+```
+TASK: Land PC's commit e11e44d (Options Maths, Modules 7–10 and the course page) on main through a pull request.
+
+ROOT CAUSE: Options Modules 7–10 teach from in-page code with wrong figures and advice: a £6.50 call "≈ 28.5%" implied volatility (it is 29.58% at the old 5%); a Kelly fraction of 0.50 ÷ 3 = 16.7% for a bet winning 2 at 70% and losing 3 (it is 0.70 − 0.30 × 3 ÷ 2 = 25% of the account at risk); a call "needs above £162.50 to break even" (the call alone breaks even at £156.50; £162.50 is the straddle's); an early-exercise case at the money, where it does not apply; typed skew and VIX tables, "never risk more than 2–5%", "buying protection when VIX is low has been a smart strategy", and earnings verdicts, none sourced.
+
+CLASS CHECK: Yes. The arithmetic goes in the shared, tested options engine, with every figure the lessons show checked by `engineChecks` in scripts/test-options-engine.js; the tools on the shared runner. One engine fault of a general kind is fixed at its source: normCdf worked the lower tail as 1 − cdf, so N(−9.5) came out as exactly 0; it now works the tail directly, tested against Abramowitz and Stegun. One local guard (options-tools.js `chanceText`) is a stopgap that Q18 replaces with the shared formatter.
+
+EXACT CHANGE:
+1. Confirm origin/pc/options-c is at e11e44d4ddddc6ca637cfa57e23f261508a36fe3, one commit on c38b8d5, with tree cb2467152036f3d74cdb99b68074c21007221346. Confirm main contains Q15 (academy/options/module-6/index.html exists). Then `git checkout -b q/options-c origin/main` and `git cherry-pick e11e44d`.
+2. The commit changes 23 files: new scripts/data/lessons/options/07.js–10.js and academy/options/module-7/ to module-10/; assets/options-engine.js (normCdf works a lower tail directly; impliedVol, strategies, chances, riskNeutralAverage, kellyRisk and others), assets/options-tools.js (impliedvol, optstrategy, optrisk, optcase), scripts/test-options-engine.js (engineChecks may name an engine function), scripts/test-options-tools.js, scripts/build-lessons.js (TOOLS), scripts/test-lessons.js (RELIES_ON), scripts/test-headings.js (SIFMA; the Options exemption removed); academy/options/index.html rebuilt to list and sell only (no loadMod, no in-page style, script or screens; a "What this course is, and isn't" section); assets/pricing.js (the Options description, factual); generated index.html, academy/index.html, sitemap.xml; PROJECT.md, .claude/rules/directory-structure.md, .claude/rules/lesson-standard.md.
+3. Run `node scripts/build.js`; commit anything it regenerates (generated blocks only) in a second commit; then `node scripts/build.js --check`, then the full test loop.
+4. Mutations, one at a time, each restored after: (a) in assets/options-engine.js turn impliedVol's bisection the wrong way: scripts/test-options-engine.js must fail; (b) in scripts/data/lessons/options/07.js change `iv: 0.302052,` to `iv: 0.302053,`: scripts/test-options-engine.js must fail (PC checked that it does); (c) give card 8 of academy/options/index.html an `onclick="loadMod(8)"` in place of its link: scripts/test-access-ladder.mjs must fail.
+5. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: the Trading and Crypto pages; the meta and og descriptions (Q7's generator owns them); other pc/ branches.
+
+SUCCESS CONDITION:
+- The commit and tree hashes match, and the cherry-pick applies without conflict.
+- The build check is clean and every test passes; test-lessons reports 97 pages; test-options-tools lists ten tools ending impliedvol, optstrategy, optrisk, optcase.
+- `grep -c 'class="mc[^"]*" data-module="[0-9]*" href="/academy/options/' academy/options/index.html` = 10, and `grep -c "loadMod" academy/options/index.html` = 0.
+- `grep -c "academy/options/index.html" scripts/test-headings.js` = 0.
+- All three mutations fail and are restored.
+
+STOP IF: the branch isn't at e11e44d; Q15 is not on main; the cherry-pick conflicts; the build regenerates anything other than generated blocks; any test fails other than under a mutation; a mutation passes; scripts/test-course-copy.js (Q9) fails on the new description.
+```
+
+---
+
+## Q17. Crypto Trading Maths, Modules 7–10 and the course page
+
+Branch: `pc/crypto-c2` (PC's), one commit on top of `e11e44d`. Always cherry-picked: onto `q/crypto-c2` from `main` after Q16.
+
+```
+TASK: Land PC's commit 34c610d (Crypto Trading Maths, Modules 7–10 and the course page) on main through a pull request.
+
+ROOT CAUSE: Crypto Modules 7–10 teach from in-page module files with wrong figures, unsourced figures and a how-to: 100% APR compounded quarterly given as 114.4% APY (it is 144.14%), monthly 126.8% (161.30%), 500% daily 14,641% (14,246%); an "optimal frequency = √(2 × gas × APR)" with no consistent units; every correlation, beta and backtest figure without a source; power-law tail figures without a source; "use half or quarter Kelly" as advice; and Module 7 carries an attacker's costed plan, manipulation how-tos and named sites (Jon's decision, 13 Dec: keep the maths of liquidation cascades, drop the rest).
+
+CLASS CHECK: Yes. The arithmetic goes in the shared, tested crypto engine (cascades against the pool sum and a fixed-point search, spreads, APY payment by payment, the normal and t(3) curves against published points, Kelly against a search), with every figure the lessons show checked by scripts/test-crypto-engine.js; the tools on the shared runner. One local pair in crypto-tools.js (`placesHolding`, `inputPlaces`) works round a shared mismatch between tool-numbers.js and working-check.js; Q19 fixes that at the shared layer and removes the pair.
+
+EXACT CHANGE:
+1. Confirm origin/pc/crypto-c2 is at 34c610d791225440e89a76273a21b04417ba83e6, one commit on e11e44d, with tree ade2930458e7f219f6fadb22e9ebdc1380844e81. Confirm main contains Q16 (academy/options/module-10/index.html exists). Then `git checkout -b q/crypto-c2 origin/main` and `git cherry-pick 34c610d`.
+2. The commit changes 29 files: new scripts/data/lessons/crypto-trading/07.js–10.js and academy/crypto-trading/module-7/ to module-10/; deleted academy/crypto-trading/modules/crypto-m7-predatory.js, crypto-m8-correlation.js, crypto-m9-yield.js, crypto-m10-risk.js (the folder is then empty and gone); assets/crypto-engine.js, assets/crypto-tools.js (forcedsell, cryptomix, apycalc, fattail), scripts/test-crypto-engine.js, scripts/test-crypto-tools.js, scripts/build-lessons.js (TOOLS), scripts/test-lessons.js (RELIES_ON), scripts/test-headings.js (VaR; the Crypto exemption removed), scripts/test-partials.js (the loadedScripts fixture uses ../../assets/crypto-engine.js); academy/crypto-trading/index.html rebuilt to list and sell only; assets/pricing.js (the Crypto description, factual); generated index.html, academy/index.html, sitemap.xml; PROJECT.md (roadmap: the teaching rewrite is complete; §Decisions item 6), .claude/rules/directory-structure.md, .claude/rules/lesson-standard.md, .claude/rules/academy-courses.md.
+3. Run `node scripts/build.js`; commit anything it regenerates (generated blocks only) in a second commit; then `node scripts/build.js --check`, then the full test loop.
+4. Mutations, one at a time, each restored after: (a) in assets/crypto-engine.js make the cascade use the latest round's selling instead of the total sold: scripts/test-crypto-engine.js must fail; (b) make APY use the power n − 1: scripts/test-crypto-engine.js must fail; (c) give card 8 of academy/crypto-trading/index.html an `onclick="loadMod(8)"` in place of its link: scripts/test-access-ladder.mjs must fail.
+5. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: the Trading and Options pages; the meta and og descriptions (Q7's generator owns them); other pc/ branches.
+
+SUCCESS CONDITION:
+- The commit and tree hashes match, and the cherry-pick applies without conflict.
+- The build check is clean and every test passes; test-lessons reports 101 pages; test-crypto-tools lists ten tools ending forcedsell, cryptomix, apycalc, fattail.
+- `grep -c 'class="mc[^"]*" data-module="[0-9]*" href="/academy/crypto-trading/' academy/crypto-trading/index.html` = 10; `grep -l "loadMod" academy/*/index.html` lists nothing; `ls academy/crypto-trading/modules` fails (no such folder).
+- `grep -ci "flash loan\|sandwich\|stop hunt" academy/crypto-trading/module-7/index.html` = 0.
+- All three mutations fail and are restored.
+
+STOP IF: the branch isn't at 34c610d; Q16 is not on main; the cherry-pick conflicts; the build regenerates anything other than generated blocks; any test fails other than under a mutation; a mutation passes; scripts/test-course-copy.js (Q9) fails on the new description.
+```
+
+---
+
+## Q18. Percentages never round to a certainty they aren't
+
+CC builds this one. Branch `q/percent` from `main` after Q17, so the Crypto and Options tools are migrated too.
 
 ```
 TASK: Make every percentage a lesson or tool shows refuse to round a value strictly between nothing and a whole to "0%" or "100%", through one shared formatter.
 
-ROOT CAUSE: Tools turn fractions into percentages ad hoc, as `fixed(x * 100, n) + '%'` (64 sites across assets/*-tools.js and lesson-tools.js, plus lesson-tools' own `pct`), and the lesson builder's pct0, pct1 and pct2 formats do the same with toFixed. Nothing stops a chance that isn't certain printing as certain: Trading Module 5's survivors tool on its defaults shows "At least one: 100.00%" for 1 − (1 − 0.03125)^1000, which is 1 − 1.6 × 10⁻¹⁴. A tiny chance or edge prints "0.00%" the same way.
+ROOT CAUSE: Tools turn fractions into percentages ad hoc, as `fixed(x * 100, n) + '%'` (70 sites across assets/*-tools.js and lesson-tools.js, plus lesson-tools' own `pct`), and the lesson builder's pct0, pct1 and pct2 formats do the same with toFixed. Nothing stops a chance that isn't certain printing as certain: Trading Module 5's survivors tool on its defaults shows "At least one: 100.00%" for 1 − (1 − 0.03125)^1000, which is 1 − 1.6 × 10⁻¹⁴. A tiny chance or edge prints "0.00%" the same way.
 
 CLASS CHECK: Yes, all three criteria: the same shape in every course's tools, in the shared lesson builder's formats, and in the shared runner's pct helper. The fix is one formatter in the shared rounding module and one rule in the builder, with a test that bans the ad hoc pattern; no tool gets its own guard.
 
 EXACT CHANGE:
 1. assets/tool-numbers.js: add `percent(fraction, places)`, exported. It returns the text of fraction × 100 to `places` decimals with "%", by `decimals`, except: when 0 < fraction < 1 and the text would be all zeros, it returns "less than 0.01%" (the smallest step at `places`: "less than 1%" at 0 places, "less than 0.1%" at 1); when 0 < fraction < 1 and the text would be 100, "more than 99.99%" (likewise by places); for a negative fraction greater than −1 whose text would be all zeros, "between −0.01% and 0%" (by places). Exactly 0 and exactly 1 show as "0%"/"100%" to their places. Add its cases to scripts/test-tool-numbers.js: 1 − 1.6e-14 at 2 places → "more than 99.99%"; 0.00004 at 2 → "less than 0.01%"; 0.004 at 0 → "less than 1%"; −0.00004 at 2 → "between −0.01% and 0%"; 0 at 2 → "0.00%"; 1 at 2 → "100.00%"; 0.5 at 2 → "50.00%"; 1.25 at 1 → "125.0%".
-2. assets/lesson-tools.js: `pct(x)` calls `N.percent(x, 1)`; expose `percent` to the course tools the way `fixed` is exposed. Two partial guards already exist and must go, their callers moving to `percent`: lesson-tools.js's own `chance(x)` (guards only the low end: "less than 0.01%") and crypto-tools.js's local `chance(p, dp)` (added in Q14 for one line). After this, `grep -n "function chance" assets/*.js` finds nothing; where a caller relied on `chance`'s choice of one or two places, keep that choice in the call.
-3. Every `fixed(<fraction> * 100, n) + '%'` in assets/*-tools.js and assets/lesson-tools.js becomes `percent(<fraction>, n)`. Classify each of the 64 sites by reading it: only sites that turn a fraction into a percentage change. Sites that multiply by 100 for pence, stakes per 100 rounds, or points stay as they are.
+2. assets/lesson-tools.js: `pct(x)` calls `N.percent(x, 1)`; expose `percent` to the course tools the way `fixed` is exposed. Two partial guards already exist and must go, their callers moving to `percent`. Three, in fact: lesson-tools.js's own `chance(x)` (guards only the low end: "less than 0.01%") and crypto-tools.js's local `chance(p, dp)` (added in Q14 for one line), and options-tools.js's local `chanceText(p)` (added in Q16). After this, `grep -nE "function (chance|chanceText)\(" assets/*-tools.js assets/lesson-tools.js` finds nothing; where a caller relied on `chance`'s choice of one or two places, keep that choice in the call.
+3. Every `fixed(<fraction> * 100, n) + '%'` in assets/*-tools.js and assets/lesson-tools.js becomes `percent(<fraction>, n)`. Classify each of the 70 sites by reading it: only sites that turn a fraction into a percentage change. Sites that multiply by 100 for pence, stakes per 100 rounds, or points stay as they are.
 4. scripts/build-lessons.js FORMATS pct0, pct1, pct2: throw "<value> would show as <text>; show more places or say it in words" when 0 < |value| < 1 and the text would be 0 or ±100 to those places. (PC checked every current lesson: none trips this.) Mirror the rule in test-lessons.js's SHOW for pct and in assets/practice-check.js if it formats percentages the same way.
 5. A test in scripts/test-tool-numbers.js (or test-lessons.js, wherever it reads TOOLS sources already) that reads assets/*-tools.js and assets/lesson-tools.js and fails on the pattern /\* 100, [0-9]\) \+ '%'/.
 6. .claude/rules/lesson-standard.md: one line under the tool rules: percentages go through `percent`, which never rounds an uncertain chance to certain.
@@ -525,8 +589,37 @@ DO NOT TOUCH: any engine's arithmetic; any lesson's content or typed figures; th
 SUCCESS CONDITION:
 - `grep -cE "\* 100, [0-9]\) \+ '%'" assets/*-tools.js assets/lesson-tools.js` gives 0 for every file, and the new test fails if one such line is put back.
 - On academy/trading/module-5/ the survivors tool on its defaults shows "At least one: more than 99.99%" (in Node, through scripts/tool-harness.js, if no browser).
-- `node scripts/build.js --check` clean; every test passes, with test-lessons still reporting 93 pages.
+- `node scripts/build.js --check` clean; every test passes, with test-lessons still reporting 101 pages.
 - Mutations, each restored: (a) in percent, drop the "more than" branch: test-tool-numbers fails; (b) in pct2, drop the throw: the new builder test fails (add one with a lesson-shaped input if none exists).
 
 STOP IF: working-check.js or any tool test rejects a working line because a figure now reads "more than …" or "less than …" (report which tools and lines; PC will decide whether those lines show more places instead); a site can't be clearly classified as a percentage or not; any lesson trips the new builder rule; any test fails other than under a mutation.
+```
+
+---
+
+## Q19. One rounding rule for working and its check, and the builder's far tails
+
+CC builds this one. Branch `q/numerics` from `main` after Q18.
+
+```
+TASK: Make scripts/working-check.js accept a result by the same rounding rule tool-numbers.js shows it with, so no tool needs its own place-choosing workaround, and make the lesson builder's phi work far tails instead of returning 0 below −8.
+
+ROOT CAUSE: (1) working-check.js line 69 refuses working when |working − shown| > unit ÷ 2 + 1e-9. The allowance is a fixed 1e-9, so on large figures ordinary floating-point error breaks an exact half: £960,770,611.31 × 50% is 480,385,305.655, shown by tool-numbers.js as …305.66 (halves away from zero), but the computed value carries error above 1e-9 and the check refuses it. placesForSums then picks places the check refuses, and crypto-tools.js added a local `placesHolding`/`inputPlaces` pair to work round it (Q17). (2) scripts/build-lessons.js `phi` returns 0 for x < −8 and 1 above 8, so a lesson cannot compute a far tail; Options Module 9 types its one (1.65512e-21) from the engine instead.
+
+CLASS CHECK: Yes, both: working-check.js is shared by every lesson page and every course's tool tests, and phi is the builder's shared function for every lesson. The fixes are at those two places; the crypto workaround is removed, not kept.
+
+EXACT CHANGE:
+1. scripts/working-check.js: decide whether working gives the shown result by rounding the working's value with tool-numbers.js's `decimals` to the shown figure's places and comparing with the shown digits, with the same relative float allowance `nearest` uses (scale the 1e-6 to the figure: an allowance of 1e-9 × max(1, |value|) on top of the half-unit, so a true half at any size passes and a real error of a unit in the last place still fails). Keep the error message. Add cases to whichever test covers working-check (or a new scripts/test-working-check.js): 960770611.31 × 0.5 shown as 480,385,305.66 passes; shown as 480,385,305.65 fails; 2.005 × 1 shown as 2.01 passes; 2.004 shown as 2.01 fails.
+2. assets/crypto-tools.js: remove `placesHolding` and `inputPlaces`; their callers use `placesForSums` (or `shownSoThat`) from tool-numbers.js like every other tool. scripts/test-crypto-tools.js must still pass on all its inputs.
+3. scripts/build-lessons.js `phi`: for x below −5 (and above 5 by symmetry, as 1 − tail) work the tail directly with a continued fraction or asymptotic series, as assets/options-engine.js's normCdf now does for its lower tail, returning a positive number down to where doubles underflow. Test it in scripts/test-lessons.js (or wherever phi is tested) against Abramowitz and Stegun: Φ(−9) ≈ 1.1286e-19, Φ(−10) ≈ 7.6199e-24, relative error under 1e-6, and the existing points unchanged.
+
+DO NOT TOUCH: any lesson's content or typed figures (Options Module 9's typed tail stays; it can become a formula in a later content change); any engine; tool-numbers.js's rounding rule itself; the percent formatter from Q18.
+
+SUCCESS CONDITION:
+- `grep -n "placesHolding\|inputPlaces" assets/*.js` finds nothing.
+- The four working-check cases pass as stated, and the two phi points are within 1e-6 relative.
+- `node scripts/build.js --check` clean; every test passes; test-lessons still reports 101 pages; the tools' working counts in each tools test are no lower than before.
+- Mutations, each restored: (a) put the fixed `+ 1e-9` back in working-check.js: the 960770611.31 case fails; (b) make phi return 0 below −8 again: the Φ(−9) test fails.
+
+STOP IF: removing the crypto pair makes any crypto tool's working fail the check (report the tool, inputs and line); any lesson's built page changes; any test fails other than under a mutation.
 ```
