@@ -73,6 +73,12 @@ var PAGE_PARTIALS = {
     'academy/trading/index.html',
     'academy/options/index.html',
     'academy/crypto-trading/index.html'
+  ],
+  // Trading and Options teach leveraged products (Jon, 13 Dec 2026); Crypto
+  // Trading's own notice already says "Capital at risk."
+  'risk-notice': [
+    'academy/trading/index.html',
+    'academy/options/index.html'
   ]
 };
 

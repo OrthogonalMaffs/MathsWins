@@ -92,7 +92,7 @@
       slug: 'trading', name: "TRADING MATHS", accent: '#10b981', modules: 6,
       tiers: { basic: 6.99, advanced: 12.99 },
       unlocks: { basic: 3, advanced: 6 },
-      desc: "Why most traders lose, risk/reward ratios, position sizing, Kelly criterion, survivorship bias, and the variance that kills accounts. The maths behind the charts.",
+      desc: "The costs of a trade and what leverage does, reward and risk, position sizing and the Kelly fraction, how many trades it takes to know an edge, survivorship, and drawdowns.",
       tile: "Risk and reward, position sizing and the Kelly criterion: the arithmetic of a trade.",
       related: ['sports-betting', 'poker', 'options']
     },

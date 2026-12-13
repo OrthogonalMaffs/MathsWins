@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Position sizing: Trading Maths Module 3 | MathsWins</title>
+<meta name="description" content="Position sizing for traders: fixed amounts and fixed shares, the gain needed to recover from a fall, the Kelly fraction, and the chance of halving.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/trading/module-3/">
+<meta property="og:title" content="Position sizing: Trading Maths Module 3">
+<meta property="og:description" content="Position sizing for traders: fixed amounts and fixed shares, the gain needed to recover from a fall, the Kelly fraction, and the chance of halving.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/trading/module-3/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Position sizing","description":"Position sizing for traders: fixed amounts and fixed shares, the gain needed to recover from a fall, the Kelly fraction, and the chance of halving.","url":"https://mathswins.co.uk/academy/trading/module-3/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Trading Maths","url":"https://mathswins.co.uk/academy/trading/","offers":{"@type":"Offer","price":"6.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/trading/03.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="trading" data-module="3">
+
+<div class="kicker"><a href="/academy/trading/">Trading Maths</a> · Module 3</div>
+<h1>Position sizing</h1>
+<p class="sub">How much of an account to risk on each trade, worked out: fixed amounts and fixed shares, the gain needed to recover, the Kelly fraction, and the chance of a deep fall.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Suppose a trade that wins 55% of the time and makes 2 for every 1 it risks, with no costs: a plan that makes money on average. A trader with £10,000 can risk a little or a lot on each trade.</p>
+<p>What do 5 losses in a row leave at different sizes? What share of the account makes it grow fastest? And how likely is the account to halve at some point in 300 trades?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Even with an edge, how much is risked on each trade decides how deep the falls go and how fast the account grows, and risking more than the Kelly fraction gives slower growth and deeper falls.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Losses, and getting back</div>
+<div><b>2</b>The Kelly fraction</div>
+<div><b>3</b>Deep falls</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out what a run of losses leaves, risking a fixed amount or a fixed share.</li>
+<li>Work out the gain needed to recover from a fall.</li>
+<li>Work out the Kelly fraction for a trade, and the typical growth at different sizes.</li>
+<li>Compare the chance of a deep fall at different sizes.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Trading Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="trading.basic"></span></div><div class="range"><span data-tier-range="trading.basic"></span></div><a class="buy" href="https://buy.stripe.com/14AdR2633g0f5sL8iRcwg0w" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="trading.advanced"></span></div><div class="range"><span data-tier-range="trading.advanced"></span></div><a class="buy" href="https://buy.stripe.com/bJe14g1MN3dt5sL8iRcwg0x" target="_blank" rel="noopener">Get Advanced</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/trading/">See everything in Trading Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Two traders with the same plan can end in very different places. The only difference is how much each risks per trade, and that is a choice made before the first trade.</div>
+
+<h2><span class="num">1</span>Losses, and getting back</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Fixed amount</dfn>: risking the same number of pounds on every trade. <dfn>Fixed fraction</dfn>: risking the same share of whatever the account holds at the time.</p></div>
+<div class="box example"><span class="tag">Worked example: five losses from £10,000</span>
+<div class="mb">At £1,000 a trade:
+  £10,000 − 5 × £1,000 = £5,000.00
+Gain to get back:
+  £10,000 ÷ £5,000.00 − 1 = 100%
+At £200 a trade:
+  £10,000 − 5 × £200 = £9,000.00
+Gain to get back:
+  £10,000 ÷ £9,000.00 − 1 = <span class="hl">11.1%</span></div>
+<p class="pln">The same five losses leave £5,000.00 at £1,000 a trade, needing a gain of 100% to get back, and £9,000.00 at £200 a trade, needing 11.1%.</p></div>
+<p>Risking a fixed fraction, each loss takes a share of what is left, so the account shrinks more slowly as it falls: 5 losses at 10% of what is left leave £5,904.90.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>An account falls by half. Does a gain of half get it back?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: it needs a gain of 100%.</strong> Half of £10,000 is £5,000.00, and getting from £5,000.00 back to £10,000 means doubling it. Falls and the gains that undo them are not the same size.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Losses at a fixed amount: account − losses × amount.</li>
+<li>Gain to get back = start ÷ what is left − 1: bigger than the fall.</li></ol></div>
+
+<h2><span class="num">2</span>The Kelly fraction</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Typical growth</dfn>: what the account is multiplied by per trade over many trades, the average taken by multiplying (a geometric average). <dfn>Kelly fraction</dfn>: the share of the account risked on each trade that makes the typical growth as big as it can be.</p></div>
+<p>For a trade that wins a ratio R for each 1 risked, with win rate W, the Kelly fraction is W − (1 − W) ÷ R. It is worked out once, here, from figures taken as known.</p>
+<div class="box example"><span class="tag">Worked example: 55% at 2 to 1</span>
+<div class="mb">Kelly: 55% − 45% ÷ 2 = <span class="hl">32.5%</span>
+Typical growth a trade:
+  at 10%: × 1.0543
+  at 32.5% (Kelly): × 1.1036
+  at 65%: × 0.9858</div>
+<p class="pln">Risking 32.5% of the account on each trade makes it grow fastest: × 1.1036 a trade, typically. At 10% it grows more slowly, × 1.0543; at twice Kelly, 65%, it shrinks, × 0.9858, though every trade still makes money on average.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">How can a trade that makes money on average shrink the account?</p>
+<p>Gains and losses multiply. Risking 65%, a win multiplies the account by more than two, but a loss leaves about a third of it, and the losses do more damage than the wins repair. The average of one trade is positive; the account that lives through many of them shrinks.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Kelly = W − (1 − W) ÷ R.</li>
+<li>Risking more than Kelly grows the account more slowly; twice Kelly can shrink it.</li></ol></div>
+
+<h2><span class="num">3</span>Deep falls</h2>
+<p>Growth is the long run. Along the way the account rises and falls, and the bigger the share risked, the deeper the falls. Worked out exactly over every sequence of wins and losses by the course's engine, for the same trade over 300 trades:</p>
+<div class="tw"><table><thead><tr><th>Risked on each trade</th><th class="n">Halves at some point in 300 trades</th></tr></thead>
+<tbody><tr><td>32.5% (Kelly)</td><td class="n">42.4%</td></tr><tr><td>10%</td><td class="n">1.8%</td></tr></tbody></table></div>
+<p class="pln">Risking the Kelly fraction, 32.5%, the account halves at some point in 300 trades 42.4% of the time; risking 10%, 1.8%. At 2% a trade, the engine puts it below one in a billion.</p>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Kelly gives the fastest growth if the figures are right, and a deep fall nearly half the time. A smaller share grows more slowly and falls less."</p></div>
+<p>The Kelly fraction depends on the win rate and the ratio being known. In practice both are estimates from past trades, and Module 4 shows how uncertain such estimates are; a fraction worked out from figures that are too hopeful is too big.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Bigger shares risked mean deeper falls along the way.</li>
+<li>The Kelly fraction is only as good as the figures it comes from.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Five losses: £5,000.00 or £9,000.00
+Kelly: 55% − 45% ÷ 2 = 32.5%
+Halves, at Kelly: 42.4%
+Halves, at 10%: 1.8%</div>
+<p class="pln">Five losses leave £5,000.00 at £1,000 a trade and £9,000.00 at £200. The account grows fastest risking 32.5%, but then halves at some point in 300 trades 42.4% of the time, against 1.8% at 10%.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What gain does an account need after falling to £9,000.00 from £10,000?</p>
+<p><strong>Q2.</strong> What is the Kelly fraction for a trade that wins 55% at 2 to 1?</p>
+<p><strong>Q3.</strong> Risking twice the Kelly fraction, does the account grow?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 11.1%.</strong> £10,000 ÷ £9,000.00 − 1 = 11.1%.<br>
+<em>Think: "Ten thousand over nine thousand."</em></p>
+<p><strong>Q2. 32.5%.</strong> 55% − 45% ÷ 2 = 32.5%.<br>
+<em>Think: "Fifty-five less forty-five over two."</em></p>
+<p><strong>Q3. No: it shrinks, typically.</strong> At 65%, × 0.9858 a trade, typically.<br>
+<em>Think: "The losses do more damage than the wins repair."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> a 50% fall needs a 50% gain to recover. <span class="right">Right:</span> it needs 100%.</li>
+<li><span class="wrong">Wrong:</span> with an edge, the more risked, the faster the account grows. <span class="right">Right:</span> past the Kelly fraction growth slows; at twice it the account shrinks.</li>
+<li><span class="wrong">Wrong:</span> the Kelly fraction is safe. <span class="right">Right:</span> here it halves the account at some point 42.4% of the time in 300 trades.</li>
+<li><span class="wrong">Wrong:</span> the win rate in the Kelly sum is a known fact. <span class="right">Right:</span> it is an estimate; too hopeful, and the fraction is too big.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Gain to get back = start ÷ left − 1
+Kelly = W − (1 − W) ÷ R
+Typical growth = (1 + R f)^W
+  × (1 − f)^(1 − W)</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Sizing decides how deep the falls go.</li>
+<li>Kelly maximises growth, if the figures are right, at the price of deep falls.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="5000">
+<p class="pq-q"><strong>1.</strong> What do 5 losses at £1,000 leave of £10,000?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£5,000.00</strong></p>
+<p>£10,000 − 5 × £1,000 = £5,000.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="1">
+<p class="pq-q"><strong>2.</strong> What gain does that account need to get back to £10,000?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>100%</strong></p>
+<p>£10,000 ÷ £5,000.00 − 1 = 100%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.32500000000000007">
+<p class="pq-q"><strong>3.</strong> What is the Kelly fraction for a trade that wins 55% at 2 to 1?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>32.5%</strong></p>
+<p>55% − 45% ÷ 2 = 32.5%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.16250000000000003">
+<p class="pq-q"><strong>4.</strong> What is half the Kelly fraction?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>16.25%</strong></p>
+<p>32.5% ÷ 2 = 16.25%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="5904.900000000001">
+<p class="pq-q"><strong>5.</strong> Risking a fixed 10% of what is left, what do 5 losses leave of £10,000?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£5,904.90</strong></p>
+<p>Each loss leaves 10% less of what was there; five times over, £5,904.90.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;grows fastest&quot;,&quot;grows more slowly than at Kelly but still grows&quot;,&quot;shrinks&quot;]" data-answer="shrinks">
+<p class="pq-q"><strong>6.</strong> At twice the Kelly fraction, the account typically:</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>shrinks</strong></p>
+<p>At 65%, × 0.9858 a trade, typically: below 1.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="possize">
+<h2>Tool: Position sizing calculator</h2>
+<p>Type an account, a win rate, a reward-to-risk ratio, the share risked on each trade, the trades and a number of losses. It works out the Kelly fraction, what the losses leave, the typical growth and the chance of halving.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 4 asks how many trades it takes to know whether a plan has an edge at all.</p>
+</div>
+</main>
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:risk-notice -->
+<aside class="mw-notice" role="note"><strong>Capital at risk.</strong> The value of an investment can fall as well as rise, and leveraged products can lose more than the money first put in, or lose it quickly.</aside>
+<!-- /gen:risk-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/trading-engine.js"></script>
+<script src="/assets/trading-tools.js"></script>
+</body>
+</html>

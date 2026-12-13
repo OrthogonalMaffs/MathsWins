@@ -31,7 +31,8 @@ var CRYPTO = 'Cryptoassets are not regulated in the UK';
 var NOTICE_STRINGS = {
   'gambling-notice': ['0808 8020 133', 'GamCare'],
   'crypto-notice': [CRYPTO],
-  'nfa-notice': [ADVICE]
+  'nfa-notice': [ADVICE],
+  'risk-notice': ['Capital at risk.']
 };
 var VARIANTS = {
   '0808 8020 133': /0808[\s-]*80[\s-]*20[\s-]*133|gambling helpline/i,

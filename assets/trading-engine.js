@@ -1,0 +1,134 @@
+/* MathsWins trading engine: the arithmetic of the Trading Maths course (and,
+ * later, the parts of Options and Crypto Trading that share it).
+ *
+ * Costs (pips, spreads, a month of trading), leverage and margin under the
+ * FCA's rules for retail CFDs, expectancy and the break-even win rate for any
+ * reward-to-risk ratio, losing runs, position sizing (fixed amount and fixed
+ * fraction), the Kelly fraction and the growth it maximises, and the chance of
+ * an account falling to a level, worked exactly.
+ *
+ * Every function is plain arithmetic with no rounding: figures are rounded for
+ * display only, by /assets/tool-numbers.js. scripts/test-trading-engine.js
+ * checks each against an independent count, a closed form or a simulation.
+ * Loaded in the browser as window.mwTrading, and in Node with require().
+ */
+(function (root) {
+  'use strict';
+
+  // --- The FCA's rules for CFDs sold to retail clients (COBS 22.5, PS19/18,
+  // from 1 August 2019) ---------------------------------------------------------------
+  // Leverage between 30:1 and 2:1 by the underlying; 30:1 on major currency
+  // pairs. A position is closed out when the account's funds fall to half the
+  // margin needed to keep the positions open.
+  var FCA_MOST_LEVERAGE = 30, FCA_LEAST_LEVERAGE = 2, FCA_CLOSE_OUT = 0.5;
+
+  // --- Costs ---------------------------------------------------------------------------------
+  // A pip is the fourth decimal place of a currency price (0.0001). Its value is
+  // in the second (quote) currency of the pair: units × 0.0001. `quotePerPound`
+  // turns it into pounds (for EUR/USD, the dollars a pound buys).
+  var PIP = 0.0001, STANDARD_LOT = 100000;
+  function pipValue(units, quotePerPound) {
+    var quote = units * PIP;
+    return { quote: quote, pounds: quotePerPound ? quote / quotePerPound : null };
+  }
+  // What a spread of `pips` costs on each trade, and over `trades` trades.
+  function spreadCost(pips, units, quotePerPound, trades) {
+    var each = pips * pipValue(units, quotePerPound).pounds;
+    return { each: each, total: each * (trades || 1) };
+  }
+
+  // --- Leverage ------------------------------------------------------------------------------
+  // A position worth `exposure` at `leverage` to 1 needs exposure ÷ leverage as
+  // margin. A move of m (as a share of the price) changes the account by
+  // m × exposure: m × leverage of the margin. The margin is gone after a move of
+  // 1 ÷ leverage against the position, and the FCA close-out comes at half that.
+  function leverage(exposure, lev) {
+    if (!(lev >= 1)) return null;
+    var margin = exposure / lev;
+    return { margin: margin, perMove: lev, wipeOut: 1 / lev, closeOut: FCA_CLOSE_OUT / lev };
+  }
+
+  // --- Expectancy ----------------------------------------------------------------------------
+  // A trade that wins `reward` for each 1 it risks, with chance `win`, and loses
+  // the 1 otherwise; `cost` is what each trade costs, as a share of the amount
+  // risked. The average result per 1 risked, and the win rate at which it is 0.
+  function expectancy(win, reward, cost) {
+    cost = cost || 0;
+    return win * reward - (1 - win) - cost;
+  }
+  function breakEvenWin(reward, cost) { return (1 + (cost || 0)) / (1 + reward); }
+
+  // The chance of at least one run of `k` or more losses in a row in `n` trades
+  // that each lose with chance q (as the casino engine's runChance).
+  function lossRun(n, k, q) {
+    if (!(k >= 1 && n >= 0)) return null;
+    var p = new Float64Array(k); p[0] = 1; var hit = 0;
+    for (var i = 0; i < n; i++) {
+      var next = new Float64Array(k);
+      for (var r = 0; r < k; r++) {
+        if (!p[r]) continue;
+        next[0] += p[r] * (1 - q);
+        if (r + 1 >= k) hit += p[r] * q; else next[r + 1] += p[r] * q;
+      }
+      p = next;
+    }
+    return hit;
+  }
+
+  // --- Position sizing -------------------------------------------------------------------------
+  // After `losses` losing trades in a row: risking a fixed `amount` each time,
+  // or a fixed `fraction` of what is left each time. And the gain needed to get
+  // back to where it started from a fall of `drop` (a share of the account).
+  function afterLosses(balance, losses, o) {
+    if (o.amount != null) return Math.max(0, balance - losses * o.amount);
+    return balance * Math.pow(1 - o.fraction, losses);
+  }
+  function recoveryGain(drop) { return drop < 1 ? 1 / (1 - drop) - 1 : Infinity; }
+
+  // The Kelly fraction: the share of the account to risk on each trade that
+  // makes it grow fastest over many trades, win − (1 − win) ÷ reward. Below 0,
+  // the trade has no edge and the answer is to risk nothing.
+  function kelly(win, reward) { return win - (1 - win) / reward; }
+  // The average growth of the account per trade, in logarithms, risking
+  // `fraction` each time: win × ln(1 + reward × fraction) + (1 − win) × ln(1 − fraction).
+  // As a growth factor per trade: exp of that.
+  function growth(win, reward, fraction) {
+    if (!(fraction >= 0 && fraction < 1)) return -Infinity;
+    return win * Math.log(1 + reward * fraction) + (1 - win) * Math.log(1 - fraction);
+  }
+
+  // The chance that an account risking `fraction` of itself on each of `trades`
+  // trades falls to `level` (a share of where it started, such as 0.5) or below
+  // at some point. With a fixed fraction the account after w wins and l losses
+  // is (1 + reward × fraction)^w × (1 − fraction)^l whatever the order, so the
+  // chance is worked exactly over (wins, losses), stopping each path when it
+  // first reaches the level.
+  var MOST_TRADES = 1000;
+  function fallChance(win, reward, fraction, trades, level) {
+    if (!(trades >= 1 && trades <= MOST_TRADES && trades === Math.round(trades))) return null;
+    if (!(fraction > 0 && fraction < 1 && level > 0 && level < 1)) return null;
+    var up = Math.log(1 + reward * fraction), down = Math.log(1 - fraction), floor = Math.log(level) + 1e-12;
+    var cur = new Float64Array(trades + 2), fell = 0; cur[0] = 1; // cur[w] after i trades, l = i − w
+    for (var i = 0; i < trades; i++) {
+      var next = new Float64Array(trades + 2);
+      for (var w = 0; w <= i; w++) {
+        var q = cur[w]; if (!q) continue;
+        next[w + 1] += q * win;
+        var l = i - w + 1;
+        if (w * up + l * down <= floor) fell += q * (1 - win); else next[w] += q * (1 - win);
+      }
+      cur = next;
+    }
+    return fell;
+  }
+
+  var api = {
+    FCA_MOST_LEVERAGE: FCA_MOST_LEVERAGE, FCA_LEAST_LEVERAGE: FCA_LEAST_LEVERAGE, FCA_CLOSE_OUT: FCA_CLOSE_OUT,
+    PIP: PIP, STANDARD_LOT: STANDARD_LOT, pipValue: pipValue, spreadCost: spreadCost, leverage: leverage,
+    expectancy: expectancy, breakEvenWin: breakEvenWin, lossRun: lossRun,
+    afterLosses: afterLosses, recoveryGain: recoveryGain, kelly: kelly, growth: growth,
+    MOST_TRADES: MOST_TRADES, fallChance: fallChance
+  };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.mwTrading = api;
+})(this);

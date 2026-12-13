@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+/* Checks /assets/trading-engine.js against facts it did not produce:
+ *
+ *   1. pips and spreads: a pip on a standard lot is 10 units of the quote
+ *      currency, and the spread cost is pips × pip value × trades;
+ *   2. leverage: the margin, and that a move of 1 ÷ leverage takes the whole
+ *      margin, and the FCA close-out at half of it;
+ *   3. expectancy: against every sequence of wins and losses for short runs;
+ *      the break-even win rate gives an expectancy of nought;
+ *   4. losing runs: against a count of every sequence for n up to 16;
+ *   5. sizing: losses at a fixed amount and a fixed fraction, multiplied out;
+ *      the recovery gain against a direct calculation;
+ *   6. Kelly: the growth rate is highest at the Kelly fraction, by a search;
+ *   7. falling to a level: against every sequence of wins and losses for short
+ *      runs, followed trade by trade, and against a simulation of longer ones;
+ *   8. the figures the Trading lessons type.
+ *
+ *   node scripts/test-trading-engine.js
+ */
+'use strict';
+var T = require('../assets/trading-engine.js');
+var failures = [];
+function check(ok, msg) { if (!ok) failures.push(msg); }
+function near(a, b, tol) { return Math.abs(a - b) <= (tol || 1e-12); }
+
+// 1. Pips and spreads.
+check(near(T.pipValue(T.STANDARD_LOT).quote, 10, 1e-9), 'a pip on a standard lot is 10 units of the quote currency');
+check(near(T.pipValue(T.STANDARD_LOT, 1.25).pounds, 8, 1e-9), 'at 1.25 dollars a pound, $10 is £8');
+var sc = T.spreadCost(1.2, 100000, 1.25, 100);
+check(near(sc.each, 9.6, 1e-9) && near(sc.total, 960, 1e-9), 'a 1.2-pip spread on a lot at 1.25: £9.60 a trade, £960 over 100');
+
+// 2. Leverage.
+[1, 2, 5, 10, 20, 30].forEach(function (lev) {
+  var l = T.leverage(10000, lev), move = l.wipeOut;
+  check(near(l.margin, 10000 / lev, 1e-9) && near(move * 10000, l.margin, 1e-9), lev + ':1: a move of 1 ÷ leverage takes the margin');
+  check(near(l.closeOut * 10000, l.margin * T.FCA_CLOSE_OUT, 1e-9), lev + ':1: the close-out comes when half the margin is gone');
+});
+check(T.leverage(1000, 0.5) === null && T.FCA_MOST_LEVERAGE === 30 && T.FCA_CLOSE_OUT === 0.5, 'leverage below 1 is refused; FCA 30:1 and 50% close-out');
+
+// 3. Expectancy, against every sequence.
+[[0.55, 1, 0], [0.7, 1 / 3, 0], [0.35, 3, 0], [0.45, 2, 0.1], [0.5, 1.5, 0.05]].forEach(function (x) {
+  var w = x[0], r = x[1], c = x[2], n = 8, total = 0;
+  for (var mask = 0; mask < (1 << n); mask++) {
+    var p = 1, res = 0;
+    for (var i = 0; i < n; i++) { if (mask & (1 << i)) { p *= w; res += r - c; } else { p *= 1 - w; res += -1 - c; } }
+    total += p * res;
+  }
+  check(near(total / n, T.expectancy(w, r, c), 1e-12), 'expectancy(' + x + ') against every sequence of 8 trades');
+  check(near(T.expectancy(T.breakEvenWin(r, c), r, c), 0, 1e-12), 'breakEvenWin(' + r + ', ' + c + ') gives nought');
+});
+check(near(T.breakEvenWin(1), 0.5, 1e-12) && near(T.breakEvenWin(2), 1 / 3, 1e-12) && near(T.breakEvenWin(3), 0.25, 1e-12), 'break-even at 1, 2 and 3 to 1: 50%, 33.3%, 25%');
+
+// 4. Losing runs, against every sequence.
+for (var n = 1; n <= 16; n++) [1, 2, 3, 5].forEach(function (k) {
+  [0.45, 0.55].forEach(function (q) {
+    var hit = 0;
+    for (var mask = 0; mask < (1 << n); mask++) {
+      var p = 1, run = 0, best = 0;
+      for (var i = 0; i < n; i++) { if (mask & (1 << i)) { p *= q; run++; if (run > best) best = run; } else { p *= 1 - q; run = 0; } }
+      if (best >= k) hit += p;
+    }
+    check(near(T.lossRun(n, k, q), hit, 1e-12), 'lossRun(' + n + ', ' + k + ', ' + q + ') against every sequence');
+  });
+});
+
+// 5. Sizing.
+check(T.afterLosses(10000, 5, { amount: 1000 }) === 5000 && T.afterLosses(10000, 5, { amount: 200 }) === 9000, 'fixed amounts: £5,000 and £9,000 after five losses');
+check(near(T.afterLosses(10000, 5, { fraction: 0.1 }), 10000 * 0.9 * 0.9 * 0.9 * 0.9 * 0.9, 1e-9), 'a fixed 10% multiplied out over five losses');
+[0.1, 0.2, 0.3, 0.5, 0.7].forEach(function (d) { check(near((1 + T.recoveryGain(d)) * (1 - d), 1, 1e-12), 'recovering from a ' + d + ' fall gets back to the start'); });
+
+// 6. Kelly maximises growth.
+[[0.55, 2], [0.6, 1], [0.45, 2], [0.4, 3]].forEach(function (x) {
+  var k = T.kelly(x[0], x[1]), best = 0, bestF = 0;
+  for (var f = 0; f < 0.999; f += 0.0005) { var g = T.growth(x[0], x[1], f); if (g > best) { best = g; bestF = f; } }
+  check(Math.abs(bestF - Math.max(0, k)) <= 0.0006, 'kelly(' + x + ') = ' + k + ' and a search finds the best fraction at ' + bestF);
+});
+check(near(T.kelly(0.55, 2), 0.325, 1e-12), 'Kelly at 55% and 2 to 1 is 32.5%');
+check(T.growth(0.55, 2, 2 * T.kelly(0.55, 2)) < 0.001 && T.growth(0.55, 2, 0.02) > 0, 'twice Kelly barely grows; 2% grows');
+
+// 7. Falling to a level.
+[[0.55, 2, 0.1, 12, 0.5], [0.55, 2, 0.25, 10, 0.5], [0.5, 1, 0.2, 14, 0.6], [0.4, 3, 0.15, 12, 0.7]].forEach(function (x) {
+  var w = x[0], r = x[1], f = x[2], n = x[3], level = x[4], fell = 0;
+  for (var mask = 0; mask < (1 << n); mask++) {
+    var p = 1, bal = 1, down = false;
+    for (var i = 0; i < n; i++) {
+      if (mask & (1 << i)) { p *= w; bal *= 1 + r * f; } else { p *= 1 - w; bal *= 1 - f; }
+      if (bal <= level + 1e-12) down = true;
+    }
+    if (down) fell += p;
+  }
+  check(near(T.fallChance(w, r, f, n, level), fell, 1e-12), 'fallChance(' + x + ') against every sequence: ' + T.fallChance(w, r, f, n, level) + ', counted ' + fell);
+});
+(function () {
+  var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var sims = 20000, fell = 0;
+  for (var s = 0; s < sims; s++) { var bal = 1; for (var i = 0; i < 300; i++) { bal *= rnd() < 0.55 ? 1.2 : 0.9; if (bal <= 0.5) { fell++; break; } } }
+  var exact = T.fallChance(0.55, 2, 0.1, 300, 0.5), se = Math.sqrt(exact * (1 - exact) / sims);
+  check(Math.abs(fell / sims - exact) < 4 * se, 'fallChance(55%, 2 to 1, 10%, 300, half) ' + exact + ' against a simulation ' + fell / sims);
+})();
+check(T.fallChance(0.55, 2, 0, 10, 0.5) === null && T.fallChance(0.55, 2, 0.1, T.MOST_TRADES + 1, 0.5) === null, 'out-of-range sizing is refused');
+
+// 8. The figures the Trading lessons type are checked here as lessons arrive.
+var lessonsDir = require('path').join(__dirname, 'data', 'lessons', 'trading');
+if (require('fs').existsSync(lessonsDir)) {
+  var m3 = require('./data/lessons/trading/03.js').inputs;
+  [[T.fallChance(m3.win, m3.reward, m3.bigRisk, m3.trades, m3.half), m3.fallBig, 4, 'fallBig'],
+   [T.fallChance(m3.win, m3.reward, m3.smallRisk, m3.trades, m3.half), m3.fallSmall, 4, 'fallSmall']].forEach(function (x) {
+    check(Number(x[0].toFixed(x[2])) === x[1], 'Trading Module 3 types ' + x[3] + ' as ' + x[1] + '; the engine gives ' + x[0]);
+  });
+  check(T.fallChance(m3.win, m3.reward, 0.02, m3.trades, m3.half) < 1e-9, 'Trading Module 3 says risking 2% a trade, halving in ' + m3.trades + ' trades is below one in a billion; the engine gives ' + T.fallChance(m3.win, m3.reward, 0.02, m3.trades, m3.half));
+  var m2 = require('./data/lessons/trading/02.js').inputs;
+  check(Number(T.lossRun(m2.longTrades, m2.runLength, 1 - m2.winB).toFixed(4)) === m2.runChance, 'Trading Module 2 types lossRun as ' + m2.runChance + '; the engine gives ' + T.lossRun(m2.longTrades, m2.runLength, 1 - m2.winB));
+}
+
+if (failures.length) {
+  console.error('Trading engine:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));
+  process.exit(1);
+}
+console.log('trading engine: pips, spreads and leverage against direct sums and the FCA rules; expectancy, losing runs and falls against every sequence; Kelly against a search; falls against a simulation');
