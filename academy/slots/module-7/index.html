@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A session: Slots Maths Module 7 | MathsWins</title>
+<meta name="description" content="A slot session worked out exactly: its average cost, the spread of results, how often it ends ahead, and the GB rules on how results are shown.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/slots/module-7/">
+<meta property="og:title" content="A session: Slots Maths Module 7">
+<meta property="og:description" content="A slot session worked out exactly: its average cost, the spread of results, how often it ends ahead, and the GB rules on how results are shown.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/slots/module-7/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"A session","description":"A slot session worked out exactly: its average cost, the spread of results, how often it ends ahead, and the GB rules on how results are shown.","url":"https://mathswins.co.uk/academy/slots/module-7/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Slots Maths","url":"https://mathswins.co.uk/academy/slots/","offers":{"@type":"Offer","price":"1.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/slots/07.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="slots" data-module="7">
+
+<div class="kicker"><a href="/academy/slots/">Slots Maths</a> · Module 7</div>
+<h1>A session</h1>
+<p class="sub">A whole session on the example game: what it costs, how far results spread, how often it ends ahead, and the spins that look like wins but aren't.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A player plays 100 spins at £1 on the course's example game.</p>
+<p>What does the session cost on average? How often does it end ahead? On how many spins does the game pay something that is really no win at all?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A session costs the edge on everything staked on average; any one session lands somewhere in a wide spread around that, and many spins that pay something only hand the stake back.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The average and the spread</div>
+<div><b>2</b>Longer sessions</div>
+<div><b>3</b>Wins that aren't wins</div>
+<div><b>4</b>Putting it together</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the average cost of a session.</li>
+<li>Read the spread and the chances of ending ahead, level or behind.</li>
+<li>Explain why the chance of ending ahead depends on the big prizes.</li>
+<li>Count the spins that only return the stake, and state the GB rules on how results are shown.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Slots Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="full"><div class="name">Full course</div><div class="price"><span data-price="slots.full"></span></div><div class="range">Every module</div><a class="buy" href="https://buy.stripe.com/8x29AM633aFVaN5cz7cwg0t" target="_blank" rel="noopener">Get the full course</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/slots/">See everything in Slots Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>A session is what a player actually experiences. Putting the course's sums together shows why sessions feel so varied while the average never changes.</div>
+
+<h2><span class="num">1</span>The average and the spread</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Session</dfn>: one sitting of play, here a fixed number of spins at the same stake.</p></div>
+<p>The example game keeps 1,363 of every 32,768 staked on average (Module 2). Worked out exactly over every possible session by the course's engine:</p>
+<div class="box example"><span class="tag">Worked example: 100 spins at £1</span>
+<div class="mb">Staked: £1 × 100 = £100.00
+Average cost:
+  £100.00 × 1,363 ÷ 32,768 = <span class="hl">£4.16</span>
+Spread: £68.38
+Ends ahead: 23.4%
+Ends level: 1.0%
+Ends behind: 75.6%</div>
+<p class="pln">100 spins at £1 cost £4.16 on average, but results usually land within about £68.38 of that, either way. 23.4% of sessions end ahead and 75.6% behind.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>A player ends a 100-spin session £30 up. Did the session cost nothing?</p>
+<details><summary>Show the answer</summary>
+<p><strong>It cost £4.16 on average; this one landed above it.</strong> The average is what sessions like it cost over many of them. Any one session lands somewhere in the spread, and 23.4% of them land ahead.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Average cost = staked × edge.</li>
+<li>A session lands somewhere in a wide spread around it.</li></ol></div>
+
+<h2><span class="num">2</span>Longer sessions</h2>
+<div class="tw"><table><thead><tr><th>£1 a spin, example game</th><th class="n">Average cost</th><th class="n">Ends ahead</th></tr></thead>
+<tbody><tr><td>100 spins</td><td class="n">£4.16</td><td class="n">23.4%</td></tr><tr><td>500 spins</td><td class="n">£20.80</td><td class="n">31.3%</td></tr><tr><td>2,000 spins</td><td class="n">£83.19</td><td class="n">25.0%</td></tr></tbody></table></div>
+<p class="pln">The average cost grows in step with the spins: £83.19 over 2,000. The chance of ending ahead rises from 23.4% at 100 spins to 31.3% at 500, then falls to 25.0% at 2,000.</p>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Why does the chance of ending ahead rise before it falls?</p>
+<p>Most of a session's chance of ending ahead comes from meeting a big prize: the 32,768-outcome jackpot, or a few BARs. A longer session gets more chances at them, so at first the chance of ending ahead rises. But every extra spin also adds its average cost, and as the spins add up the cost outgrows what the big prizes can make up, so the chance falls again, and keeps falling the longer play goes on.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Cost grows with the spins; the chance of ending ahead does not grow with it.</li>
+<li>Big, rare prizes decide most sessions that end ahead.</li></ol></div>
+
+<h2><span class="num">3</span>Wins that aren't wins</h2>
+<p>On the example game a single cherry returns exactly the stake. The game shows a winning line, but the money is where it was before the spin.</p>
+<div class="box example"><span class="tag">Worked example: stake back, 100 spins</span>
+<div class="mb">Just the stake back:
+  13,125 ÷ 32,768 = 40.05%
+In 100 spins:
+  100 × 13,125 ÷ 32,768 = <span class="hl">40.1</span></div>
+<p class="pln">About 40.1 of 100 spins pay a single cherry: 40.05% of spins. Each one leaves the money exactly where it was.</p></div>
+<p>Since 31 October 2021, online slots in Great Britain must not use sounds or images that present a return equal to or below the stake as a win. They must show the player's net position and the time spent during a session, and every spin must be started by the player: no autoplay. (Gambling Commission, Remote gambling and software technical standards, requirements 14, 13C and 2E.)</p>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Did that spin give me back more than I put in? A single cherry: no. Then it wasn't a win."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A spin that returns the stake, or less, is not a win.</li>
+<li>GB rules: no celebrating it, net position and time on screen, no autoplay.</li></ol></div>
+
+<h2><span class="num">4</span>Putting it together</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Average cost:
+  £100.00 × 1,363 ÷ 32,768 = £4.16
+Ends ahead: 23.4%
+Stake-back spins:
+  100 × 13,125 ÷ 32,768 = 40.1</div>
+<p class="pln">The session costs £4.16 on average and ends ahead 23.4% of the time. About 40.1 of its spins show a winning line that only returns the stake.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What do 500 spins at £1 cost on average on the example game?</p>
+<p><strong>Q2.</strong> Over 100 spins, which is more likely: ending ahead or ending behind?</p>
+<p><strong>Q3.</strong> Is a single cherry a win?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £20.80.</strong> £500.00 × 1,363 ÷ 32,768 = £20.80.<br>
+<em>Think: "Five hundred staked; keep one thousand three hundred and sixty-three in thirty-two thousand."</em></p>
+<p><strong>Q2. Ending behind.</strong> Behind 75.6%, ahead 23.4%.<br>
+<em>Think: "Three in four end behind."</em></p>
+<p><strong>Q3. No.</strong> It returns exactly the stake: the money is where it was.<br>
+<em>Think: "Nothing gained."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> a session that ended ahead cost nothing. <span class="right">Right:</span> it cost £4.16 on average; this one landed above.</li>
+<li><span class="wrong">Wrong:</span> playing longer gives the luck time to turn. <span class="right">Right:</span> the cost grows with every spin; over 2,000 spins it is £83.19.</li>
+<li><span class="wrong">Wrong:</span> any winning line is a win. <span class="right">Right:</span> a single cherry only returns the stake: 40.05% of spins.</li>
+<li><span class="wrong">Wrong:</span> the screen's lights and sounds say how the session is going. <span class="right">Right:</span> GB games must show the net position: that is the figure to read.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Average cost = staked × edge
+Spread grows with √spins
+Stake back ≠ a win
+Read the net position</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A session's average cost is fixed by what it stakes.</li>
+<li>Its result is spread widely, and the big prizes decide most that end ahead.</li>
+<li>A spin is a win only if it returns more than the stake.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="100">
+<p class="pq-q"><strong>1.</strong> How much do 100 spins at £1 stake?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£100.00</strong></p>
+<p>£1 × 100 = £100.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="4.1595458984375">
+<p class="pq-q"><strong>2.</strong> What do they cost on average on the example game?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£4.16</strong></p>
+<p>£100.00 × 1,363 ÷ 32,768 = £4.16.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="83.19091796875">
+<p class="pq-q"><strong>3.</strong> What do 2,000 spins at £1 cost on average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£83.19</strong></p>
+<p>£2,000.00 × 1,363 ÷ 32,768 = £83.19.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.400543212890625">
+<p class="pq-q"><strong>4.</strong> On what share of spins does the example game return just the stake?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>40.05%</strong></p>
+<p>13,125 ÷ 32,768 = 40.05%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;About one in four&quot;,&quot;About half the time&quot;,&quot;About three in four&quot;]" data-answer="About one in four">
+<p class="pq-q"><strong>5.</strong> Over 100 spins, how often does a session end ahead?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>About one in four</strong></p>
+<p>23.4%, worked out exactly by the course's engine.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;The jackpot size&quot;,&quot;The net position and the time spent&quot;,&quot;The hit rate&quot;]" data-answer="The net position and the time spent">
+<p class="pq-q"><strong>6.</strong> Under the GB rules, what must an online slot show during a session?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The net position and the time spent</strong></p>
+<p>Requirement 13C and the October 2021 changes: net position and time spent are shown throughout.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="slotsession">
+<h2>Tool: Slots session calculator</h2>
+<p>Choose a game and type a stake and the spins. It works out exactly the average cost, the spread and the chances of ending ahead, level or behind, and plays one session at random.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">That is the end of the course. Its formula cards together are a summary of everything it has covered.</p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/casino-engine.js"></script>
+<script src="/assets/casino-tools.js"></script>
+</body>
+</html>

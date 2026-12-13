@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Slots Maths — how slot machines work | MathsWins</title>
-<meta name="description" content="7 modules on slot machine maths: what RTP really means, why near misses are programmed, and the house edge in action over 1,000 live spins.">
+<meta name="description" content="7 modules on the maths of slot machines: what RTP means, reels and pay tables, near misses, volatility, features, jackpots and a whole session.">
 <meta property="og:title" content="Slots Maths — how slot machines work">
-<meta property="og:description" content="Near misses are designed. Bonus rounds are priced in. RTP is a long-run average you'll never reach. The real mathematics of slot machines, explained honestly.">
+<meta property="og:description" content="7 modules on the maths of slot machines: what RTP means, reels and pay tables, near misses, volatility, features, jackpots and a whole session.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mathswins.co.uk/academy/slots/">
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mathswins.co.uk/academy/slots/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Course","name":"Slots Maths","description":"7 modules exposing slot machine mathematics with live 1,000-spin simulation","provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"offers":{"@type":"Offer","price":"1.99","priceCurrency":"GBP"},"educationalLevel":"Adult Education","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"Self-paced"}}
+{"@context":"https://schema.org","@type":"Course","name":"Slots Maths","description":"7 modules on the maths of slot machines: what RTP means, reels and pay tables, near misses, volatility, features, jackpots and a whole session","provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"offers":{"@type":"Offer","price":"1.99","priceCurrency":"GBP"},"educationalLevel":"Adult Education","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"Self-paced"}}
 </script>
 <!-- gen:fonts -->
 <link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -81,27 +81,6 @@ function mwTrack(eventName,params){
 if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
-<style>
-.nb{display:inline-block;margin-top:.3rem;padding:.3rem .9rem;border:none;background:var(--accent);color:#fff;font-family:var(--fs-body);font-size:0.875rem;font-weight:600;cursor:pointer}
-.tut{background:var(--surface);border:1px solid var(--border);padding:1.1rem;margin-bottom:.5rem;line-height:1.75;font-size:0.952rem}
-.tut h3{color:var(--accent);font-size:0.986rem;margin-bottom:.3rem}
-.tut p{margin-bottom:.4rem}
-.tut .pt{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--accent);background:var(--accent-dim)}
-.tut .dg{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--red-bright);background:var(--red-dim);color:var(--red-bright)}
-.tut .gd{padding:.4rem .7rem;margin:.4rem 0;border-left:3px solid var(--green-bright);background:var(--green-dim);color:var(--green-bright)}
-.tut .mb{font-family:var(--fs-mono);background:var(--bg);padding:.5rem;margin:.4rem 0;font-size:0.875rem;line-height:1.8}
-.tut .mb .pos{color:var(--green-bright)}
-.tut .mb .neg{color:var(--red-bright)}
-.tut .mb .hl{color:var(--accent)}
-.tut .pln{font-family:var(--fs-body);font-size:0.986rem;color:var(--cyan);margin:.3rem 0}
-.sim{background:var(--surface);border:1px solid var(--border);padding:.9rem;margin-bottom:.5rem;text-align:center}
-.sim h3{color:var(--accent);font-size:0.918rem;margin-bottom:.3rem}
-.sim canvas{display:block;width:100%;height:auto;margin:.3rem auto}
-.sim-status{font-family:var(--fs-mono);font-size:0.875rem;color:var(--muted);margin:.3rem 0}
-.disc{background:var(--surface);border:1px solid var(--border2);padding:1rem;margin:1rem 0}
-.disc p{font-family:var(--fs-body);font-size:0.952rem;color:var(--muted);line-height:1.6;margin-bottom:.3rem}
-.disc p strong{color:var(--accent);font-style:normal}
-</style>
 </head>
 <body class="fs fs-page fs-course">
 <a class="fs-skip" href="#main">Skip to content</a>
@@ -112,12 +91,10 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="fs-head t-orange" data-sign="×">
 <p class="fs-crumbs"><a href="/academy/">Academy</a><span aria-hidden="true">/</span><span>Slots Maths</span></p>
 <h1>Slots Maths</h1>
-<p>The most played, least understood, and most profitable game in every casino. Here's what they don't want you to know.</p>
+<p>7 modules on the maths of slot machines: what a return to player means, how one is counted from the reels, near misses, volatility, bonus features, progressive jackpots, and a whole session.</p>
+<p>Module 1 is free. Each module ends with questions that are marked as you go.</p>
 <p class="fs-start"><a class="fs-btn" href="/academy/slots/module-1/">Start module 1 for free</a></p>
 </div>
-<div class="outer">
-
-<div id="landing" class="screen active">
 <section class="fs-buy" aria-labelledby="buy-h">
 <h2 id="buy-h">Choose your access</h2>
 <div id="mw-buy-section">
@@ -132,153 +109,23 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <a class="mc" data-module="1" href="/academy/slots/module-1/"><span class="mc-n" aria-hidden="true">1</span><span class="mc-free">Free: start here</span><span class="mn">What RTP means</span><span class="md">What a return to player says, why the cost is a share of everything staked, and what an hour costs at the GB limits.</span><span class="mq">Module 1</span></a>
 <a class="mc locked" data-module="2" href="/academy/slots/module-2/"><span class="mc-n" aria-hidden="true">2</span><span class="mn">Reels and pay tables</span><span class="md">A slot's return to player counted from its reels and pay table, and how often a spin wins more than its stake.</span><span class="mq">Module 2<span class="mq-open">: open</span><span class="mq-locked">: needs the full course</span></span></a>
 <a class="mc locked" data-module="3" href="/academy/slots/module-3/"><span class="mc-n" aria-hidden="true">3</span><span class="mn">Near misses</span><span class="md">How often fair reels show a near miss, counted, what one is worth, and the GB rules on random results.</span><span class="mq">Module 3<span class="mq-open">: open</span><span class="mq-locked">: needs the full course</span></span></a>
-<div class="mc locked" data-module="4" onclick="loadMod(3)"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Volatility: the invisible lever</span><span class="md">Why some machines drain you slowly and others bankrupt you fast — by design.</span></div>
-<div class="mc locked" data-module="5" onclick="loadMod(4)"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Bonus features don't help</span><span class="md">Free spins, multipliers, pick-a-box. They're all factored into the RTP. You gain nothing.</span></div>
-<div class="mc locked" data-module="6" onclick="loadMod(5)"><span class="mc-n" aria-hidden="true">6</span><span class="mn">Progressive jackpots — the lottery tax</span><span class="md">The jackpot grows because YOU fund it. The maths of when (if ever) they become +EV.</span></div>
-<div class="mc locked" data-module="7" onclick="loadMod(6)"><span class="mc-n" aria-hidden="true">7</span><span class="mn">A session</span><span class="md">Being rewritten.</span></div>
+<a class="mc locked" data-module="4" href="/academy/slots/module-4/"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Volatility</span><span class="md">Two games with the same return to player: how far results spread, how often a session ends ahead, and how long the money lasts.</span><span class="mq">Module 4<span class="mq-open">: open</span><span class="mq-locked">: needs the full course</span></span></a>
+<a class="mc locked" data-module="5" href="/academy/slots/module-5/"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Bonus features</span><span class="md">What free spins are worth, where their value comes from in the return to player, and the sums behind buying a feature or gambling a win.</span><span class="mq">Module 5<span class="mq-open">: open</span><span class="mq-locked">: needs the full course</span></span></a>
+<a class="mc locked" data-module="6" href="/academy/slots/module-6/"><span class="mc-n" aria-hidden="true">6</span><span class="mn">Progressive jackpots</span><span class="md">How a growing pot is funded, the return to player at a given pot, the break-even pot, and how few players ever win it.</span><span class="mq">Module 6<span class="mq-open">: open</span><span class="mq-locked">: needs the full course</span></span></a>
+<a class="mc locked" data-module="7" href="/academy/slots/module-7/"><span class="mc-n" aria-hidden="true">7</span><span class="mn">A session</span><span class="md">A whole session worked out exactly: the average cost, the spread, how often it ends ahead, and spins that only return the stake.</span><span class="mq">Module 7<span class="mq-open">: open</span><span class="mq-locked">: needs the full course</span></span></a>
 </div>
 <div class="fs-text">
-
-
-
-
-
-<div class="disc">
-<p>This is the most important product in our academy. Every other course teaches you to play a game with more skill. This one teaches you why <strong>no amount of skill matters</strong>.</p>
-<p>Slots are pure mathematics — and the mathematics is entirely, immovably against you. <strong><span data-price="slots"></span> · Lifetime access.</strong></p>
+<h2>What this course is, and isn't</h2>
+<p>This course teaches the arithmetic of slot machines. It counts a game's return to player from its reels and pay table, shows how near misses arise on fair reels, compares games with the same return but different volatility, values free spins and progressive jackpots, and works out a whole session exactly. It uses example games of its own, so every figure can be counted and checked, and it quotes the Gambling Commission's rules for online slots in Great Britain with their sources.</p>
+<p>Every slot keeps a share of what is staked on average, so on average every session loses money. The modules show how much, and why.</p>
 </div>
 
-<div style="margin:1rem 0">
-
-
-
-
-</div>
-
-</div>
 <h2 class="fs-band">More in the Academy</h2>
 <div class="fs-tiles">
-<a class="fs-tile" href="/academy/lottery/"><span class="fs-tile-title">Lottery Maths</span><span class="fs-tile-desc">Both have terrible expected value. The maths explains exactly how terrible.</span><span class="fs-tile-foot">Open the course</span></a>
-<a class="fs-tile" href="/academy/roulette/"><span class="fs-tile-title">Roulette Reality Check</span><span class="fs-tile-desc">Roulette's house edge is 2.70%. Slots can hit 15%. Same principle, different scale.</span><span class="fs-tile-foot">Open the course</span></a>
-<a class="fs-tile" href="/academy/blackjack/"><span class="fs-tile-title">Blackjack Academy</span><span class="fs-tile-desc">Want to see what a 0.5% house edge looks like? It's a different world.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/academy/roulette/"><span class="fs-tile-title">Roulette Reality Check</span><span class="fs-tile-desc">A wheel where every bet has the same 2.70% edge, and no betting system changes it.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/academy/lottery/"><span class="fs-tile-title">Lottery Maths</span><span class="fs-tile-desc">The chance of every prize, what a ticket returns on average, and where the rest of the money goes.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/academy/blackjack/"><span class="fs-tile-title">Blackjack Academy</span><span class="fs-tile-desc">The value of every play, worked out hand by hand, and what each table rule does to the house edge.</span><span class="fs-tile-foot">Open the course</span></a>
 </div>
-</div>
-
-<div id="lesson" class="screen">
-<div id="content"></div>
-<button class="bb" onclick="show('landing')">← Back</button>
-</div>
-</div>
-
-<script>
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
-function loadMod(i){if(window.mwAuth&&!mwAuth.canOpen('slots',i+1))return;show('lesson');const c=document.getElementById('content');[null,null,null,modVol,modBonus,modProg,modSession][i](c)}
-
-function modVol(c){c.innerHTML=`
-<div class="tut">
-<h3>Volatility: the invisible lever</h3>
-<p>Two slots can have identical RTP (96%) but play completely differently. The difference is volatility — and it's designed to exploit you.</p>
-
-<div class="mb"><strong>Low volatility (e.g. Starburst):</strong>
-Frequent small wins. You feel like you're "winning" constantly.
-Your balance drains slowly — death by a thousand cuts.
-Designed to keep you playing longer (more spins = more churn = more profit for the casino).
-
-<strong>High volatility (e.g. Dead or Alive, Bonanza):</strong>
-Long dry spells with nothing. Then a massive win.
-You can lose 200 spins in a row, then win 500× your bet.
-Designed to create the dopamine hit of a "big win" — which keeps you chasing the next one.
-
-<strong>Both have the same RTP. Both extract the same percentage long-term.</strong></div>
-
-<div class="pln">In plain English: low volatility bleeds you dry slowly. High volatility bankrupts you quickly but gives you occasional thrills. Neither is "better" — they're different psychological traps targeting different personality types.</div>
-
-<div class="pt">Casinos offer high-volatility slots because the big wins create stories. "I won £5,000 on Bonanza!" Nobody tells the story of the £8,000 they lost getting there. The memorable wins mask the unmemorable, steady losses. This is selection bias weaponised.</div>
-
-<div class="mb"><strong>The maths of high volatility:</strong>
-
-1000 spins at £1, 96% RTP, high volatility:
-You might win £0 on 940 spins
-Win small (1-5×) on 50 spins: ~£100
-Win medium (10-50×) on 9 spins: ~£200
-Win big (100×+) on 1 spin: ~£660
-
-Total returned: ~£960 (96% of £1000 wagered)
-But your EXPERIENCE was: "I lost for ages, then won £660!"
-The £660 win felt like a gift. It was your own money being returned, minus 4%.</div>
-</div>`}
-
-function modBonus(c){c.innerHTML=`
-<div class="tut">
-<h3>Bonus features don't help you</h3>
-<p>"Free spins!" "Pick a treasure chest!" "Wheel of fortune!" These features feel like gifts. They're not — they're part of the machine's RTP calculation.</p>
-
-<div class="pt">Every bonus feature, free spin round, multiplier, and gamble option is mathematically factored into the overall RTP. They don't give you extra value — they redistribute where the returns come from.</div>
-
-<div class="mb"><strong>How bonuses are costed:</strong>
-
-A slot with 96% RTP might break down as:
-Base game returns: <span class="neg">60% of total RTP</span> (small frequent wins)
-Free spin bonus returns: <span class="neg">30% of total RTP</span> (medium wins, less frequent)
-Jackpot/feature returns: <span class="neg">6% of total RTP</span> (rare big wins)
-Total: 96%
-
-The bonus round feels generous because it pays out more per spin.
-But you "earn" the bonus by losing during 50-200 base game spins.
-<strong>The total return including both base game and bonuses is still 96%.</strong></div>
-
-<div class="pln">In plain English: the bonus round isn't free. You paid for it with 200 losing spins. The "free" spins are pre-funded by your losses. The machine isn't giving you a gift — it's returning a fraction of what it already took.</div>
-
-<div class="mb"><strong>"Buy bonus" features (paying to trigger a bonus instantly):</strong>
-
-Some modern slots let you buy the bonus round for 80-100× your bet.
-Example: £1 spin, buy bonus for £80.
-
-The expected value of the bonus round is LESS than £80.
-Otherwise the casino wouldn't offer it.
-You're paying a premium for the dopamine hit of instant access.
-<span class="neg">Buy bonus features have WORSE RTP than just playing normally.</span></div>
-
-<div class="dg">The "gamble" feature (double or nothing on a win) has 50/50 odds — it's the only fair part of a slot machine. But it doesn't change your long-term RTP. It just increases volatility — bigger wins and bigger losses, same average return.</div>
-</div>`}
-
-function modProg(c){c.innerHTML=`
-<div class="tut">
-<h3>Progressive jackpots: you fund them</h3>
-<p>The jackpot counter ticking up feels like free money accumulating. It isn't. Every penny of that jackpot came from players' bets — including yours.</p>
-
-<div class="mb"><strong>How progressive jackpots work:</strong>
-
-A standard slot might have 96% RTP.
-A progressive version might have 88% RTP in the base game + 8% contributed to the jackpot pool.
-Total RTP: still 96% — IF you include the jackpot.
-
-But you almost certainly won't win the jackpot.
-P(hitting a typical progressive) ≈ <span class="neg">1 in 10,000,000 to 1 in 50,000,000</span>
-
-So YOUR personal RTP is closer to <span class="neg">88%</span> — because the 8% jackpot contribution is going to someone else (probably).</div>
-
-<div class="pln">In plain English: progressive jackpots reduce YOUR returns to fund a prize that will almost certainly go to someone else. You're voluntarily accepting a worse game for a lottery ticket you'll never win. The maths is identical to buying a lottery ticket — except at least lottery tickets don't pretend to be a game.</div>
-
-<div class="mb"><strong>Can progressive jackpots ever be +EV?</strong>
-
-Theoretically, yes — when the jackpot grows large enough.
-If base RTP is 88% and the jackpot contribution is 8%,
-the jackpot adds EV when it exceeds its "must hit by" amount
-divided by the probability of hitting it.
-
-In practice: the jackpot would need to be <span class="pos">10-50× its seed value</span> before the game becomes +EV, AND you'd need an infinite bankroll to survive long enough to hit it. This is theoretical, not practical.</div>
-
-<div class="pt">The Mega Moolah jackpot (famous for multi-million payouts) has a base RTP of approximately 88.12%. Without hitting the jackpot — which happens roughly once every 3-4 months across millions of players worldwide — you're playing an 88% RTP game. That's 12% house edge. Worse than American roulette.</div>
-</div>`}
-
-function modSession(c){c.innerHTML=`
-<div class="tut">
-<h3>A session</h3>
-<p>This module is being rewritten. Modules 1 to 3 are open as new pages: <a href="/academy/slots/module-1/">What RTP means</a>, <a href="/academy/slots/module-2/">Reels and pay tables</a> and <a href="/academy/slots/module-3/">Near misses</a>.</p>
-</div>`}
-
-</script>
 </main>
 <!-- gen:gambling-notice -->
 <aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>

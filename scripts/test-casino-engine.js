@@ -30,7 +30,10 @@
  *   9. slots: the example game's RTP, hit rate, spread and every line against
  *      all 32,768 stop combinations; payTable for other reels against a count
  *      over every stop; near misses against a count of every combination with
- *      the stops above and below the line; the GB stake and speed limits.
+ *      the stops above and below the line; the GB stake and speed limits;
+ *  10. slot sessions and bankrolls against every sequence of returns for short
+ *      sessions and a simulation of longer ones; free spins against a count of
+ *      cash lines and free-spin rounds; progressive jackpots against the count.
  *
  *   node scripts/test-casino-engine.js
  */
@@ -385,7 +388,7 @@ check(C.shoe(0) === null && C.shoe(9) === null && C.shoe(2.5) === null && C.bacc
     Object.keys(c).forEach(function (id) { for (var q = 0; q < c[id]; q++) st.push(id); });
     var p = { seven: 1 + rnd(2000), bar: rnd(300), bell: rnd(60), cherry: rnd(20), twoCherries: rnd(5), oneCherry: rnd(3) };
     var tot = 0, h = 0, m = st.length;
-    for (var a = 0; a < m; a++) for (var b = 0; b < m; b++) for (var d = 0; d < m; d++) { var ln = C.slotLine(st[a], st[b], st[d]); if (ln) { tot += p[ln]; h++; } }
+    for (var a = 0; a < m; a++) for (var b = 0; b < m; b++) for (var d = 0; d < m; d++) { var ln = C.slotLine(st[a], st[b], st[d]); if (ln) { tot += p[ln]; if (p[ln] > 0) h++; } }
     var tt = C.payTable(c, p);
     check(near(tt.rtp, tot / (m * m * m), 1e-12) && tt.hitWays === h, 'payTable against a count over every stop, trial ' + trial);
   }
@@ -415,6 +418,91 @@ check(C.shoe(0) === null && C.shoe(9) === null && C.shoe(2.5) === null && C.bacc
   check(C.MOST_SPINS_AN_HOUR === 1440 && C.GB_MOST_STAKE === 5 && C.GB_MOST_STAKE_UNDER_25 === 2, 'GB limits: 1,440 spins an hour, £5 and £2');
   var sc = C.slotCost(0.96, 0.5, 600);
   check(near(sc.staked, 300) && near(sc.cost, 12, 1e-9), 'slotCost(96%, 50p, 600) is £12 on £300');
+})();
+
+// 10. Slots sessions, features and jackpots.
+(function () {
+  var counts = C.stripCounts(C.EXAMPLE_STRIP), seed = 11;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  var steady = C.returnDistribution(counts, C.EXAMPLE_PAYS), swingy = C.returnDistribution(counts, C.SWINGY_PAYS);
+  check(near(C.payTable(counts, C.SWINGY_PAYS).rtp * 32768, 31405, 1e-9), 'the swingy game returns the same 31,405 ÷ 32,768');
+  [steady, swingy].forEach(function (d, gi) {
+    var tot = 0; d.forEach(function (x) { tot += x.p; });
+    check(near(tot, 1, 1e-12), 'game ' + gi + ': return chances add up to 1');
+    // Every sequence of returns for short sessions.
+    for (var n = 1; n <= 4; n++) {
+      var ah = 0, lv = 0, bh = 0, last = { 1: 0, 2: 0, 3: 0 };
+      (function go(k, sum, q) {
+        if (k === n) { if (sum > n) ah += q; else if (sum === n) lv += q; else bh += q; return; }
+        d.forEach(function (x) { go(k + 1, sum + x.r, q * x.p); });
+      })(0, 0, 1);
+      var r = C.slotSession(d, n);
+      check(near(r.ahead, ah, 1e-12) && near(r.level, lv, 1e-12) && near(r.behind, bh, 1e-12), 'slotSession(' + gi + ', ' + n + ') against every sequence');
+      [1, 2, 3].forEach(function (bank) {
+        var ok = 0;
+        (function go(k, b, q) {
+          if (k === n) { ok += q; return; }
+          if (b < 1) return;
+          d.forEach(function (x) { go(k + 1, b - 1 + x.r, q * x.p); });
+        })(0, bank, 1);
+        check(near(C.slotOutlast(d, bank, n), ok, 1e-12), 'slotOutlast(' + gi + ', ' + bank + ', ' + n + ') against every sequence: ' + C.slotOutlast(d, bank, n) + ', counted ' + ok);
+      });
+    }
+    // Simulation of longer sessions.
+    function spin() { var u = rnd(), acc = 0; for (var i = 0; i < d.length; i++) { acc += d[i].p; if (u < acc) return d[i].r; } return d[d.length - 1].r; }
+    var sims = 20000, ah2 = 0, lasted = 0;
+    for (var sIdx = 0; sIdx < sims; sIdx++) {
+      var tot2 = 0, b = 50, done = true;
+      for (var k = 0; k < 200; k++) { if (b < 1) done = false; var rr = spin(); tot2 += rr; if (b >= 1) b += rr - 1; }
+      if (tot2 > 200) ah2++; if (done && b >= 0) lasted++;
+    }
+    var se = function (pp) { return Math.sqrt(pp * (1 - pp) / sims); };
+    var ex = C.slotSession(d, 200).ahead, eo = C.slotOutlast(d, 50, 200);
+    check(Math.abs(ah2 / sims - ex) < 4 * se(ex) + 1e-9, 'slotSession(' + gi + ', 200) ahead ' + ex + ' against a simulation ' + ah2 / sims);
+    check(Math.abs(lasted / sims - eo) < 4 * se(eo) + 1e-9, 'slotOutlast(' + gi + ', 50, 200) ' + eo + ' against a simulation ' + lasted / sims);
+    var ss = C.slotSession(d, 100), t = C.payTable(counts, gi ? C.SWINGY_PAYS : C.EXAMPLE_PAYS);
+    check(near(ss.average, 100 * (t.rtp - 1), 1e-9) && near(ss.sd, 10 * t.sd, 1e-9), 'slotSession average and spread follow the pay table');
+  });
+  // The figures Slots Module 4 types, against the engine.
+  var m4 = require('./data/lessons/slots/04.js').inputs, tS = C.payTable(counts, C.EXAMPLE_PAYS), tW = C.payTable(counts, C.SWINGY_PAYS);
+  [[tS.sd, m4.sdSteady, 2, 'sdSteady'], [tW.sd, m4.sdSwingy, 2, 'sdSwingy'],
+   [C.slotSession(steady, m4.spins).ahead, m4.aheadSteady, 4, 'aheadSteady'], [C.slotSession(swingy, m4.spins).ahead, m4.aheadSwingy, 4, 'aheadSwingy'],
+   [C.slotOutlast(steady, m4.bank, m4.spins), m4.lastSteady, 4, 'lastSteady'], [C.slotOutlast(swingy, m4.bank, m4.spins), m4.lastSwingy, 4, 'lastSwingy']].forEach(function (x) {
+    check(Number(x[0].toFixed(x[2])) === x[1], 'Slots Module 4 types ' + x[3] + ' as ' + x[1] + '; the engine gives ' + x[0]);
+  });
+  check(m4.s7 === C.SWINGY_PAYS.seven && m4.sBar === C.SWINGY_PAYS.bar && m4.sBell === C.SWINGY_PAYS.bell && m4.sCherry === C.SWINGY_PAYS.cherry && m4.sTwo === C.SWINGY_PAYS.twoCherries && C.SWINGY_PAYS.oneCherry === 0, 'Slots Module 4 types the swingy pay table');
+  // The figures Slots Modules 5 to 7 type, against the engine.
+  var t0 = C.payTable(counts, C.EXAMPLE_PAYS), back0 = Math.round(t0.rtp * t0.outcomes), bell = t0.lines.filter(function (l) { return l.id === 'bell'; })[0];
+  var m5 = require('./data/lessons/slots/05.js').inputs, m6 = require('./data/lessons/slots/06.js').inputs, m7 = require('./data/lessons/slots/07.js').inputs;
+  check(m5.outcomes === t0.outcomes && m5.back === back0 && m5.wBell === bell.ways && m5.pBell === C.EXAMPLE_PAYS.bell, 'Slots Module 5 types the example game');
+  var f5 = C.freeSpinsGame(counts, C.EXAMPLE_PAYS, 'bell', m5.free);
+  check(near(f5.rtp, (m5.back - m5.wBell * m5.pBell + m5.wBell * m5.free * m5.back / m5.outcomes) / m5.outcomes, 1e-12), 'Slots Module 5 works the feature out as freeSpinsGame does');
+  check(m6.outcomes === t0.outcomes && m6.back === back0 && m6.seven === C.EXAMPLE_PAYS.seven, 'Slots Module 6 types the example game');
+  var p6 = C.progressive(counts, C.EXAMPLE_PAYS, m6.potHigh, m6.spins);
+  check(near(p6.rtp, (m6.back - m6.seven + m6.potHigh) / m6.outcomes, 1e-12) && near(p6.atLeastOnce, 1 - Math.exp(m6.spins * Math.log((m6.outcomes - 1) / m6.outcomes)), 1e-12), 'Slots Module 6 works the jackpot out as progressive does');
+  check(m7.outcomes === t0.outcomes && m7.kept === t0.outcomes - back0 && m7.wOne === t0.lines.filter(function (l) { return l.id === 'oneCherry'; })[0].ways, 'Slots Module 7 types the example game');
+  var s100 = C.slotSession(steady, m7.spins);
+  [[s100.sd, m7.sd100, 2, 'sd100'], [s100.ahead, m7.ahead100, 4, 'ahead100'], [s100.level, m7.level100, 4, 'level100'], [s100.behind, m7.behind100, 4, 'behind100'],
+   [C.slotSession(steady, m7.midSpins).ahead, m7.ahead500, 4, 'ahead500'], [C.slotSession(steady, m7.longSpins).ahead, m7.ahead2000, 5, 'ahead2000']].forEach(function (x) {
+    check(Number(x[0].toFixed(x[2])) === x[1], 'Slots Module 7 types ' + x[3] + ' as ' + x[1] + '; the engine gives ' + x[0]);
+  });
+  check(C.slotSession(steady, 0) === null && C.slotSession(steady, C.MOST_SLOT_SPINS + 1) === null && C.slotOutlast(steady, 0, 10) === null, 'sessions out of range are refused');
+  // Free spins: against a count over a free-spin round, spin by spin.
+  var fs = C.freeSpinsGame(counts, C.EXAMPLE_PAYS, 'bell', 10), strip = C.EXAMPLE_STRIP, n = strip.length, cash = 0, hits = 0, freeOne = 0;
+  for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) for (var k = 0; k < n; k++) {
+    var ln = C.slotLine(strip[i], strip[j], strip[k]);
+    freeOne += ln ? C.EXAMPLE_PAYS[ln] : 0;
+    if (ln === 'bell') hits++; else if (ln) cash += C.EXAMPLE_PAYS[ln];
+  }
+  var outcomes = n * n * n, expectRtp = cash / outcomes + hits / outcomes * 10 * freeOne / outcomes;
+  check(near(fs.rtp, expectRtp, 1e-12) && hits === 125 && near(fs.between, outcomes / 125, 1e-9), 'freeSpinsGame against a count of cash lines and free-spin rounds');
+  check(C.freeSpinsGame(counts, C.EXAMPLE_PAYS, 'dragon', 10) === null, 'an unknown trigger line is refused');
+  // Progressive: three sevens pay the pot.
+  var pr = C.progressive(counts, C.EXAMPLE_PAYS, 1000, 10000);
+  check(near(pr.rtp, C.payTable(counts, C.EXAMPLE_PAYS).rtp, 1e-12), 'a pot of 1,000 gives back the example game\'s return to player');
+  check(near(pr.breakEven, 2363, 1e-9) && near(C.progressive(counts, C.EXAMPLE_PAYS, 2363, 0).rtp, 1, 1e-12), 'the break-even pot is 32,768 − 30,405 = 2,363 stakes');
+  var miss = 1; for (var q2 = 0; q2 < 10000; q2++) miss *= 1 - 1 / 32768;
+  check(near(pr.atLeastOnce, 1 - miss, 1e-12), 'the chance of a jackpot in 10,000 spins, multiplied out spin by spin');
 })();
 
 if (failures.length) {

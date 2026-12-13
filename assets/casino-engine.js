@@ -408,7 +408,7 @@
   // Every line's ways, chance and share of the return, counted over every
   // combination of stops: `counts` is each reel's count of each symbol (the
   // same on all three reels), `pays` what each line returns. Also the RTP, the
-  // chance of any line (hit rate), and the standard deviation of one spin's
+  // chance that a line pays something (hit rate), and the standard deviation of one spin's
   // return per £1 staked.
   function payTable(counts, pays) {
     var ids = SLOT_SYMBOLS.map(function (x) { return x.id; }), stops = 0;
@@ -421,7 +421,7 @@
     var outcomes = stops * stops * stops, rtp = 0, square = 0, hit = 0;
     var lines = PAY_LINES.map(function (l) {
       var p = ways[l.id] / outcomes, r = pays[l.id] || 0;
-      rtp += p * r; square += p * r * r; hit += p;
+      rtp += p * r; square += p * r * r; if (r > 0) hit += p;
       return { id: l.id, name: l.name, ways: ways[l.id], chance: p, returns: r, share: p * r };
     });
     return { stops: stops, outcomes: outcomes, lines: lines, rtp: rtp, edge: 1 - rtp, hit: hit,
@@ -441,6 +441,95 @@
     return { on: on, beside: beside, jackpot: jackpot, nearMiss: miss, ratio: miss / jackpot };
   }
 
+  // A second game on the same reels, with the same return to player
+  // (31,405 ÷ 32,768) and a far wider spread (Slots Module 4): bigger top
+  // prizes, a single cherry pays nothing.
+  var SWINGY_PAYS = { seven: 16400, bar: 200, bell: 20, cherry: 10, twoCherries: 1, oneCherry: 0 };
+  var SLOT_GAMES = { steady: { name: 'Steady (the example game)', pays: EXAMPLE_PAYS }, swingy: { name: 'Swingy', pays: SWINGY_PAYS } };
+
+  // One spin's return, as a list of { r, p }: each multiple of the stake a spin
+  // can return (0 included) and its chance, from a pay table.
+  function returnDistribution(counts, pays) {
+    var t = payTable(counts, pays); if (!t) return null;
+    var by = {}; by[0] = 1;
+    t.lines.forEach(function (l) { by[0] -= l.chance; by[l.returns] = (by[l.returns] || 0) + l.chance; });
+    return Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).map(function (r) { return { r: r, p: by[r] }; })
+      .filter(function (x) { return x.p > 1e-15; });
+  }
+
+  // `spins` spins of one unit each (Slots Modules 4 and 7). The chances that
+  // what comes back in all is more than, equal to or less than what was
+  // staked, worked exactly by following the total returned, which only matters
+  // up to one more than the stakes. Returns must be whole multiples of the
+  // stake. Also the average result and its standard deviation, per unit.
+  var MOST_SLOT_SPINS = 2000;
+  function slotSession(dist, spins) {
+    if (!(spins >= 1 && spins <= MOST_SLOT_SPINS && spins === Math.round(spins))) return null;
+    var top = spins + 1, cur = new Float64Array(top + 1); cur[0] = 1;
+    var mean = 0, square = 0;
+    dist.forEach(function (x) { mean += x.p * x.r; square += x.p * x.r * x.r; });
+    for (var i = 0; i < spins; i++) {
+      var next = new Float64Array(top + 1);
+      for (var t = 0; t <= top; t++) {
+        var q = cur[t]; if (!q) continue;
+        for (var k = 0; k < dist.length; k++) { var u = Math.min(top, t + dist[k].r); next[u] += q * dist[k].p; }
+      }
+      cur = next;
+    }
+    var behind = 0; for (var b = 0; b < spins; b++) behind += cur[b];
+    return { ahead: cur[top], level: cur[spins], behind: behind, average: spins * (mean - 1), sd: Math.sqrt(spins * (square - mean * mean)) };
+  }
+
+  // The chance that `bankroll` units are enough to play `spins` spins of one
+  // unit (Slots Module 4): a spin needs a unit left to stake. Worked exactly,
+  // following the money left; with at least as many units as spins left, the
+  // session can't stop early, so those are counted as finished.
+  var MOST_SLOT_BANKROLL = 2000;
+  function slotOutlast(dist, bankroll, spins) {
+    if (!(spins >= 1 && spins <= MOST_SLOT_SPINS && spins === Math.round(spins))) return null;
+    if (!(bankroll >= 1 && bankroll <= MOST_SLOT_BANKROLL && bankroll === Math.round(bankroll))) return null;
+    var cur = {}, safe = 0; cur[bankroll] = 1;
+    for (var i = 0; i < spins; i++) {
+      var left = spins - i, next = {};
+      Object.keys(cur).forEach(function (key) {
+        var b = Number(key), q = cur[key];
+        if (b >= left) { safe += q; return; }
+        if (b < 1) return;
+        dist.forEach(function (x) { var nb = b - 1 + x.r; next[nb] = (next[nb] || 0) + q * x.p; });
+      });
+      cur = next;
+    }
+    Object.keys(cur).forEach(function (key) { if (Number(key) >= 0) safe += cur[key]; });
+    return safe;
+  }
+
+  // A free-spins feature (Slots Module 5): the line `trigger` pays nothing in
+  // cash and awards `freeSpins` free spins instead, each played on the full pay
+  // table (in a free spin the trigger line pays its cash prize, and free spins
+  // don't win more free spins). Returns the free spins' value in stakes, the
+  // return to player from cash lines and from the feature, the total, and the
+  // average spins between features.
+  function freeSpinsGame(counts, pays, trigger, freeSpins) {
+    var t = payTable(counts, pays); if (!t) return null;
+    var line = t.lines.filter(function (l) { return l.id === trigger; })[0];
+    if (!line || !(line.ways > 0)) return null;
+    var value = freeSpins * t.rtp, cash = t.rtp - line.share, feature = line.chance * value;
+    return { trigger: line, freeSpins: freeSpins, spinValue: t.rtp, value: value, cash: cash, feature: feature,
+      rtp: cash + feature, between: 1 / line.chance, featureShare: feature / (cash + feature) };
+  }
+
+  // A progressive jackpot (Slots Module 6): three sevens pay the pot, `pot`
+  // stakes, instead of their fixed prize. The return to player without the
+  // jackpot, with a pot of that size, and the pot at which the game returns
+  // all it takes; the chance of hitting it at least once in `spins` spins.
+  function progressive(counts, pays, pot, spins) {
+    var t = payTable(counts, pays); if (!t) return null;
+    var seven = t.lines.filter(function (l) { return l.id === 'seven'; })[0];
+    var base = t.rtp - seven.share, p = seven.chance;
+    return { base: base, chance: p, rtp: base + p * pot, breakEven: (1 - base) / p,
+      atLeastOnce: spins ? 1 - Math.pow(1 - p, spins) : null };
+  }
+
   var api = {
     betValue: betValue, WHEELS: WHEELS, BETS: BETS, rouletteBet: rouletteBet,
     runChance: runChance,
@@ -453,7 +542,9 @@
     handTotal: handTotal, playerDraws: playerDraws, bankerDraws: bankerDraws, playCoup: playCoup, shoe: shoe, baccaratBet: baccaratBet,
     GB_MOST_STAKE: GB_MOST_STAKE, GB_MOST_STAKE_UNDER_25: GB_MOST_STAKE_UNDER_25, GB_LEAST_SECONDS: GB_LEAST_SECONDS,
     MOST_SPINS_AN_HOUR: MOST_SPINS_AN_HOUR, slotCost: slotCost, SLOT_SYMBOLS: SLOT_SYMBOLS, EXAMPLE_STRIP: EXAMPLE_STRIP,
-    EXAMPLE_PAYS: EXAMPLE_PAYS, PAY_LINES: PAY_LINES, stripCounts: stripCounts, slotLine: slotLine, payTable: payTable, nearMiss: nearMiss
+    EXAMPLE_PAYS: EXAMPLE_PAYS, PAY_LINES: PAY_LINES, stripCounts: stripCounts, slotLine: slotLine, payTable: payTable, nearMiss: nearMiss,
+    SWINGY_PAYS: SWINGY_PAYS, SLOT_GAMES: SLOT_GAMES, returnDistribution: returnDistribution, MOST_SLOT_SPINS: MOST_SLOT_SPINS,
+    slotSession: slotSession, MOST_SLOT_BANKROLL: MOST_SLOT_BANKROLL, slotOutlast: slotOutlast, freeSpinsGame: freeSpinsGame, progressive: progressive
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwCasino = api;
