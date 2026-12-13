@@ -4,18 +4,18 @@ Written and kept by Project Claude (PC). Jon starts a run; Code Claude (CC) work
 
 ## How CC runs the queue
 
+PC's work sits as a line of commits on the branch `pc/work`, one commit (or more) per contract, each built on the tree the previous contract leaves on `main`. CC lands them one at a time.
+
 1. `git fetch origin`, then read this file as it is on `origin/pc/queue` (PC adds contracts to it; always read the latest).
-2. Take the contracts in order, top to bottom.
-3. Skip a contract whose head branch already has a merged pull request: `gh api "repos/OrthogonalMaffs/MathsWins/pulls?state=all&head=OrthogonalMaffs:<branch>"` returns one with `merged_at` set. If it has an open one, carry on from where that one stopped.
-4. Carry out each remaining contract in full, under CLAUDE.md: state the root cause first, run every test, run its mutations, then open its pull request from PC's branch into `main`. CC pushes nothing: the branch is PC's, already on GitHub.
-5. **Merge as you go.** Jon has authorised this for the queue (his run message, which CC quotes in its report, stands for the "merge #N" message CLAUDE.md asks for). Once every success condition holds and the pull request's checks have passed, squash-merge it, then start the next contract. GitHub deletes the branch. If GitHub says the pull request can't be merged cleanly, that is a STOP IF.
-6. Later branches may be built on earlier ones, before those were squash-merged. Their trees are what count: a contract says the tree its branch must have, and the merged result must match the tree the contract gives for `main` after the merge.
-7. At the first STOP IF, stop the whole run and report. Don't go on to later contracts: they may be built on this one.
-8. When none is left, report every pull request opened and merged in this run, one line each, plus anything Jon must do.
+2. Take the contracts in order, top to bottom. Skip one marked **Done**, and one whose branch (named in its contract) already has a merged pull request: `gh api "repos/OrthogonalMaffs/MathsWins/pulls?state=all&head=OrthogonalMaffs:<branch>"` returns one with `merged_at` set.
+3. For each remaining contract: state the root cause first (CLAUDE.md). Check `main`'s tree is the one the contract starts from. Make the contract's branch from `main`, cherry-pick the commits it names, in order, and check the tree it gives. Run the build check, every test and the contract's mutations. Push that branch (it is CC's, so a normal push) and open its pull request into `main`.
+4. **Merge as you go.** Jon has authorised this for the queue (his run message, which CC quotes in its report, stands for the "merge #N" message CLAUDE.md asks for). Once every success condition holds and the pull request's checks have passed, squash-merge it, check `main`'s tree is the one the contract ends with, then start the next contract. GitHub deletes the branch.
+5. At the first STOP IF, stop the whole run and report. Don't go on to later contracts: each starts from the tree the one before leaves.
+6. When none is left, report every pull request opened and merged in this run, one line each, plus anything Jon must do.
 
 ---
 
-## Q1. Slots Maths, Modules 1–3
+## Q1. Slots Maths, Modules 1–3 (Done: #65)
 
 ```
 TASK: Check PC's branch pc/slots-1 (this replaces the earlier contract that cherry-picked b26c617 onto pc/slots-a; abandon that one) (Slots Maths Modules 1–3 as lesson pages on the casino engine, the course renamed) and open its pull request into main.
@@ -43,4 +43,36 @@ SUCCESS CONDITION:
 - The pull request's head is pc/slots-1 and its base is main; after the squash-merge, main's tree is ca46759a….
 
 STOP IF: origin/pc/slots-1 isn't at 9e37ea5 or its tree isn't ca46759a…; any test fails other than under a mutation; a mutation passes; the build check changes files.
+```
+
+---
+
+## Q2. Slots Maths, Modules 4–7 and the course page
+
+```
+TASK: Land PC's commit a4ed7e4 (Slots Maths Modules 4–7 as lesson pages; the course page only lists and sells them) on main through a pull request from the branch q/slots-2.
+
+ROOT CAUSE: Slots Modules 4–6 still open in the course page as old in-page text (volatility "designed to exploit you", buy-a-bonus described as available, a progressive jackpot described as an 88% game "worse than American roulette"), Module 7 is a placeholder, and the course page still carries the old in-page engine, its style block, marketing copy, and a price-list description and stats that advertise the removed 1,000-spin simulation. The Lottery and Roulette pages' Slots tiles say near misses are programmed, which the new Module 3 shows is false for GB games.
+
+CLASS CHECK: Yes. The new arithmetic is added to the shared, tested casino engine (a second game with the same return to player, one spin's return distribution, exact sessions and bankrolls, free spins, progressive jackpots) with its test, and the tools to assets/casino-tools.js on the shared runner. The course page follows the rebuilt-course pattern and comes under test-headings. The description and stats go in assets/pricing.js, from which the course cards are generated. The two hand-written Slots tiles are a known instance of the hand-written-tile class; they are corrected here, and the class itself is a later queue contract.
+
+EXACT CHANGE:
+1. Confirm `git rev-parse origin/main^{tree}` = ca46759a0eebf1e4872606334dd97873d4654014 (after #65) and that origin/pc/work contains a4ed7e46b317597642e7830c65e49592a89e60de.
+2. `git checkout -b q/slots-2 origin/main`, then `git cherry-pick a4ed7e4`. Confirm `git rev-parse HEAD^{tree}` = 8ab4586279d6afc5ad3b5e1782b99771aca29be5. The commit changes 25 files: assets/casino-engine.js (SWINGY_PAYS, SLOT_GAMES, returnDistribution, slotSession, slotOutlast, freeSpinsGame, progressive; payTable's hit rate now counts only lines that pay something) and assets/casino-tools.js (volatility, feature, jackpot, slotsession); scripts/build-lessons.js, test-casino-engine.js (section 10 and the Slots lessons' typed figures), test-casino-tools.js, test-lessons.js, test-headings.js (Slots exemption removed); new scripts/data/lessons/slots/04.js–07.js and academy/slots/module-4/ to module-7/; academy/slots/index.html (all seven cards are links; style block, wrappers, lesson screen and script removed; new header lines, "What this course is, and isn't" text and tiles; new meta, og and JSON-LD descriptions); assets/pricing.js (Slots description and stats); the Slots tiles on academy/lottery/ and academy/roulette/; generated index.html, academy/index.html, sitemap.xml; PROJECT.md (roadmap), .claude/rules/directory-structure.md, .claude/rules/lesson-standard.md.
+3. Run `node scripts/build.js --check`, then `for f in cloudflare-worker/test-*.mjs scripts/test-*.js; do node "$f" || echo FAILED; done`.
+4. Mutations, one at a time, each restored after: (a) assets/casino-engine.js `var top = spins + 1, cur` → `var top = spins, cur` must fail scripts/test-casino-engine.js; (b) assets/casino-tools.js `if (stake > C.GB_MOST_STAKE) return { error` → `if (stake > 100000) return { error` must fail scripts/test-casino-tools.js.
+5. `git push -u origin q/slots-2`, open the pull request into main, and when its checks pass, squash-merge it. Confirm main's tree is then 8ab4586279d6afc5ad3b5e1782b99771aca29be5.
+
+DO NOT TOUCH: anything beyond the cherry-pick (the commit is complete); the Stripe and Premium links; other pc/ branches.
+
+SUCCESS CONDITION:
+- The tree before, after the cherry-pick and after the merge match ca46759a…, 8ab45862… and 8ab45862….
+- The build check is clean and every test passes; test-lessons reports 75 pages; test-casino-tools lists volatility, feature, jackpot and slotsession.
+- `grep -c 'class="mc[^"]*" data-module="[0-9]" href="/academy/slots/' academy/slots/index.html` = 7.
+- `grep -c 'loadMod\|<style>' academy/slots/index.html` = 0.
+- `grep -c "academy/slots/index.html" scripts/test-headings.js` = 0.
+- `grep -rli "near misses are programmed" --include=*.html --include=*.js .` prints nothing.
+- Both mutations fail and are restored.
+
+STOP IF: main's tree before isn't ca46759a…; the cherry-pick conflicts or gives a different tree; any test fails other than under a mutation; a mutation passes; the build check changes files; the pull request can't be merged cleanly.
 ```
