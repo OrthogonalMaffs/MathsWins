@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Option strategies: Options Maths Module 8 | MathsWins</title>
+<meta name="description" content="Option strategies worked from one set of prices: the covered call, the bull call spread and the iron condor, with break-evens, limits and chances.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/options/module-8/">
+<meta property="og:title" content="Option strategies: Options Maths Module 8">
+<meta property="og:description" content="Option strategies worked from one set of prices: the covered call, the bull call spread and the iron condor, with break-evens, limits and chances.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/options/module-8/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Option strategies","description":"Option strategies worked from one set of prices: the covered call, the bull call spread and the iron condor, with break-evens, limits and chances.","url":"https://mathswins.co.uk/academy/options/module-8/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Options Maths","url":"https://mathswins.co.uk/academy/options/","offers":{"@type":"Offer","price":"9.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/options/08.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="options" data-module="8">
+
+<div class="kicker"><a href="/academy/options/">Options Maths</a> · Module 8</div>
+<h1>Option strategies</h1>
+<p class="sub">Covered calls, spreads and iron condors built from calls, puts and shares: their payoffs, break-evens, the most they make and lose, and what their chances are worth.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A share is at £100. With three months to run, volatility 20% and interest 4%, the £90 put costs £0.5815, the £85 put £0.1576, the £110 call £1.1404 and the £115 call £0.4878.</p>
+<p>Sell the £90 put and the £110 call, buy the £85 put and the £115 call. What do you collect, what is the most you can lose, and how often, in the model that priced them, do you make a profit?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 3.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A strategy is a sum of calls, puts and shares; its payoff is the sum of theirs, and in the model that prices them its average profit is nought, however its chances are shaped.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Adding up the legs</div>
+<div><b>2</b>Spreads: a limited bet</div>
+<div><b>3</b>The iron condor, and what chances are worth</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out a strategy's payoff at expiry by adding up its legs.</li>
+<li>Find its break-evens and the most it can make and lose.</li>
+<li>Work out the model's chance that it makes a profit.</li>
+<li>Explain why a high chance of a small profit is not an edge.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Options Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="options.basic"></span></div><div class="range"><span data-tier-range="options.basic"></span></div><a class="buy" href="https://buy.stripe.com/6oU14gcrrdS76wPgPncwg0H" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="options.advanced"></span></div><div class="range"><span data-tier-range="options.advanced"></span></div><a class="buy" href="https://buy.stripe.com/5kQ7sEdvvbJZf3l6aJcwg0J" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="options.master"></span></div><div class="range"><span data-tier-range="options.master"></span></div><a class="buy" href="https://buy.stripe.com/14A28k7778xN4oHaqZcwg0I" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/options/">See everything in Options Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Every strategy has a name and a story told about it. Adding the legs up shows what it actually pays, at every share price, before any money is at risk.</div>
+
+<h2><span class="num">1</span>Adding up the legs</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Leg</dfn>: one part of a strategy, a call, a put or the share, bought or sold. A strategy's profit at expiry is the sum of its legs' profits.</p></div>
+<p>Every premium in this module is the Black-Scholes price on Module 4's example: three months, volatility 20%, interest 4%, share £100. Profits are at expiry, per share, with costs and the interest on premiums left out.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Covered call</dfn>: owning the share and selling a call on it. The call's premium is kept; above the strike, the share is sold at the strike.</p></div>
+<div class="box example"><span class="tag">Worked example: a covered call</span>
+<div class="mb">Own the share at £100
+Sell the £105 call for £2.3909
+Most: £105 − £100 + £2.3909
+= <span class="hl">£7.39</span>
+Break-even: £100 − £2.3909
+= £97.61
+Most it can lose: £100 − £2.3909
+= £97.61</div>
+<p class="pln">The most it makes is £7.39, at any share price from £105 up. It breaks even at £97.61, and loses £97.61 if the share falls to nothing: the premium cushions a fall by £2.3909, no more.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>The share ends at £120. Did the covered call lose money?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: it made £7.39, but gave up £15.00.</strong> The share alone would have made £20.00. The call's buyer takes everything above £105, which is what the premium paid for.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A strategy's profit is the sum of its legs.</li>
+<li>A covered call trades the rise above the strike for the premium.</li>
+<li>Its most loss is the share price less the premium.</li></ol></div>
+
+<h2><span class="num">2</span>Spreads: a limited bet</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Bull call spread</dfn>: buying a call and selling one with a higher strike and the same expiry. It gains if the share rises, up to the gap between the strikes.</p></div>
+<div class="box example"><span class="tag">Worked example: a bull call spread</span>
+<div class="mb">Cost: £4.4852 − £1.1404
+= <span class="hl">£3.34</span>
+Most: £10.00 − £3.3448
+= £6.66
+Break-even: £100 + £3.3448
+= £103.34
+At £108: £108 − £100 − £3.3448
+= £4.66</div>
+<p class="pln">The spread costs £3.34, the most it can lose. It makes at most £6.66, from £110 up, and breaks even at £103.34. In the model, the share ends above the break-even 39.0% of the time.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Selling the higher call pays for part of the lower one. In return, everything above the higher strike belongs to someone else."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Bull call spread: buy the lower call, sell the higher.</li>
+<li>Most loss = cost; most profit = width − cost.</li>
+<li>Break-even = lower strike + cost.</li></ol></div>
+
+<h2><span class="num">3</span>The iron condor, and what chances are worth</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Iron condor</dfn>: selling a put and a call either side of the share price, and buying a put and a call further out to cap the loss. It keeps its premium if the share ends between the sold strikes.</p></div>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Put side: £0.581500 − £0.157587
+= £0.4239
+Call side: £1.140397 − £0.487840
+= £0.6526
+Credit: £0.4239 + £0.6526
+= <span class="hl">£1.08</span>
+Most loss: £5.00 − £1.0765
+= £3.92
+Lower: £90 − £1.0765
+= £88.92
+Upper: £110 + £1.0765
+= £111.08
+Model chance of a profit: 73.1%</div>
+<p class="pln">The condor collects £1.08 and keeps all of it if the share ends between £90 and £110 (68.2% of the time in the model). It makes some profit between £88.92 and £111.08, 73.1% of the time, and loses up to £3.92 beyond them.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Risk-neutral chance</dfn>: a chance worked in the model that prices the options (Module 3), where the share grows on average at the interest rate. It is the chance the prices imply, not a forecast.</p></div>
+<p>A profit 73.1% of the time sounds like an edge. It isn't. In the model that priced these options, every option's premium is its average payoff at expiry brought back to today, so every strategy built from them has an average profit of nought, after the premiums grow at interest. A frequent small win of up to £1.08 is paid for by a rarer loss of up to £3.92.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>The condor makes a profit 73.1% of the time. Is it a good bet?</p>
+<details><summary>Show the answer</summary>
+<p><strong>The chance alone doesn't say.</strong> At these prices its average profit in the model is nought: it wins up to £1.08 often and loses up to £3.92 the rest of the time (26.9%). Whether real prices give an edge depends on whether real moves differ from the volatility the prices imply, which no chance worked from those prices can show.</p>
+</details></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> A bull call spread buys the £100 call at £4.4852 and sells the £110 call at £1.1404. What is the most it can make?</p>
+<p><strong>Q2.</strong> You own the share at £100 and sell the £105 call for £2.3909. Where do you break even?</p>
+<p><strong>Q3.</strong> The iron condor collects £1.08 with wings £5.00 wide. What is the most it can lose?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £6.66.</strong> Cost £4.4852 − £1.1404 = £3.34; £10.00 − £3.3448 = £6.66.<br>
+<em>Think: "Width less cost."</em></p>
+<p><strong>Q2. £97.61.</strong> £100 − £2.3909 = £97.61.<br>
+<em>Think: "The premium lowers what the share cost."</em></p>
+<p><strong>Q3. £3.92.</strong> £5.00 − £1.0765 = £3.92.<br>
+<em>Think: "The wing less what came in."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> a covered call is low risk. <span class="right">Right:</span> it can lose £97.61, nearly all the share.</li>
+<li><span class="wrong">Wrong:</span> a high chance of profit is an edge. <span class="right">Right:</span> in the model the average is nought.</li>
+<li><span class="wrong">Wrong:</span> a spread's most profit is the gap between the strikes. <span class="right">Right:</span> the gap less the cost: £6.66.</li>
+<li><span class="wrong">Wrong:</span> the condor's risk is its credit. <span class="right">Right:</span> its risk is the wing less the credit: £3.92.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Profit = sum of the legs' profits
+Covered call: most = K − S + C
+  break-even = S − C
+Bull spread: most = width − cost
+  break-even = lower K + cost
+Condor: most loss = wing − credit
+  break-evens = sold K ∓ credit
+Model average profit: nought</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Strategies are sums of legs.</li>
+<li>Find the limits and break-evens first.</li>
+<li>In the model, the shape of the chances is not an edge.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="7.3908769595711235">
+<p class="pq-q"><strong>1.</strong> What is the covered call's most profit?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£7.39</strong></p>
+<p>£105 − £100 + £2.3909 = £7.39.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="3.3448392398774374">
+<p class="pq-q"><strong>2.</strong> What does the bull call spread cost?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£3.34</strong></p>
+<p>£4.4852 − £1.1404 = £3.34.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="103.34483923987744">
+<p class="pq-q"><strong>3.</strong> Where does the bull call spread break even?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£103.34</strong></p>
+<p>£100 + £3.3448 = £103.34.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="1.0764693521941524">
+<p class="pq-q"><strong>4.</strong> What does the iron condor collect?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£1.08</strong></p>
+<p>£0.4239 + £0.6526 = £1.08.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="111.07646935219415">
+<p class="pq-q"><strong>5.</strong> Where is the condor's upper break-even?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£111.08</strong></p>
+<p>£110 + £1.0765 = £111.08.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;about its credit&quot;,&quot;nought&quot;,&quot;about its most loss&quot;]" data-answer="nought">
+<p class="pq-q"><strong>6.</strong> In the model that priced the options, the condor's average profit is:</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>nought</strong></p>
+<p>Premiums are average payoffs in the model, so it wins up to £1.08 73.1% of the time and loses up to £3.92 otherwise, averaging nought.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="optstrategy">
+<h2>Tool: Option strategy calculator</h2>
+<p>Choose a strategy and type the share price, strikes, months, volatility and interest. It prices each leg, then works out the net premium, break-evens, the most it makes and loses, and the model's chance of a profit.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 9 adds up the risk of positions: the most each can lose, what it controls, the Greeks of several together, sizing, and the moves the normal curve says are rare.</p>
+</div>
+</main>
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:risk-notice -->
+<aside class="mw-notice" role="note"><strong>Capital at risk.</strong> The value of an investment can fall as well as rise, and leveraged products can lose more than the money first put in, or lose it quickly.</aside>
+<!-- /gen:risk-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/options-engine.js"></script>
+<script src="/assets/options-tools.js"></script>
+</body>
+</html>

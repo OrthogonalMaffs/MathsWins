@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The risk of positions: Options Maths Module 9 | MathsWins</title>
+<meta name="description" content="Option position risk: the most loss and what a position controls, sizing by the most loss, Kelly, adding up delta, and the normal curve's tails.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/options/module-9/">
+<meta property="og:title" content="The risk of positions: Options Maths Module 9">
+<meta property="og:description" content="Option position risk: the most loss and what a position controls, sizing by the most loss, Kelly, adding up delta, and the normal curve's tails.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/options/module-9/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"The risk of positions","description":"Option position risk: the most loss and what a position controls, sizing by the most loss, Kelly, adding up delta, and the normal curve's tails.","url":"https://mathswins.co.uk/academy/options/module-9/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Options Maths","url":"https://mathswins.co.uk/academy/options/","offers":{"@type":"Offer","price":"9.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/options/09.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="options" data-module="9">
+
+<div class="kicker"><a href="/academy/options/">Options Maths</a> · Module 9</div>
+<h1>The risk of positions</h1>
+<p class="sub">The most a position can lose, how many shares it controls, sizing by the most loss, losing runs, the Kelly fraction, adding up delta, and the moves the normal curve calls rare.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You have £10,000. You sell 10 contracts of the £90 put, each on 100 shares, at £0.5815 a share, three months out, on a share at £100.</p>
+<p>How many shares do the puts control, what do you collect, and what is the most you can lose? And how much of the account would the Kelly fraction put at risk on a bet that wins 2 with chance 70% and loses 3 otherwise?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 3.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Know a position's most loss and what it controls before anything else; size by the most loss; and treat the normal curve's "rare" moves as the model's numbers, not the market's.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>What a position controls</div>
+<div><b>2</b>Sizing, runs and Kelly</div>
+<div><b>3</b>Several positions, and rare moves</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the shares a position controls and the most it can lose.</li>
+<li>Size a position by its most loss, and work out what losing runs leave.</li>
+<li>Work out the Kelly fraction for a bet with two outcomes.</li>
+<li>Add up the delta of several positions, and compare a real fall with the normal curve.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Options Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="options.basic"></span></div><div class="range"><span data-tier-range="options.basic"></span></div><a class="buy" href="https://buy.stripe.com/6oU14gcrrdS76wPgPncwg0H" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="options.advanced"></span></div><div class="range"><span data-tier-range="options.advanced"></span></div><a class="buy" href="https://buy.stripe.com/5kQ7sEdvvbJZf3l6aJcwg0J" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="options.master"></span></div><div class="range"><span data-tier-range="options.master"></span></div><a class="buy" href="https://buy.stripe.com/14A28k7778xN4oHaqZcwg0I" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/options/">See everything in Options Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>A premium is small; what it is paid for can be large. The figures in this module are the ones that decide whether one bad month is survivable.</div>
+
+<h2><span class="num">1</span>What a position controls</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Contract</dfn>: the unit options are traded in, each on a fixed number of shares; here, supposed 100. <dfn>Notional</dfn>: the value of the shares a position controls, at the strike or the share price.</p></div>
+<div class="box example"><span class="tag">Worked example: selling puts</span>
+<div class="mb">Shares: 10 × 100 = 1,000
+Notional: 1,000 × £90
+= £90,000.00
+Collected: 1,000 × £0.581500
+= £581.50
+Most a share: £90 − £0.5815
+= £89.4185
+Most loss: 1,000 × £89.418500
+= <span class="hl">£89,418.50</span></div>
+<p class="pln">The puts bring in £581.50 and control 1,000 shares, £90,000.00 at the strike. If the share fell to nothing, you would buy them all at £90: a loss of £89,418.50, many times the £10,000 account.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>The premium is £581.50. Is that the size of the bet?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> The premium is what comes in; the bet is on 1,000 shares, £90,000.00 at the strike, with a most loss of £89,418.50.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Shares controlled = contracts × shares a contract.</li>
+<li>A sold put's most loss: (strike − premium) a share.</li>
+<li>Size the bet by what it controls, not what it collects.</li></ol></div>
+
+<h2><span class="num">2</span>Sizing, runs and Kelly</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Sizing by the most loss</dfn>: choosing how many contracts so that the most the position can lose is a set share of the account.</p></div>
+<div class="box example"><span class="tag">Worked example: Module 8's iron condor</span>
+<div class="mb">Most loss a share: £3.9235
+A contract: £3.923531 × 100
+= £392.35
+Budget: £10,000 × 5%
+= £500.00
+Fits: £500.00 ÷ £392.35
+= 1.27</div>
+<p class="pln">At a most loss of £392.35 a contract, a budget of £500.00 (5% of the account, a supposition) covers 1.27 contracts: one whole contract.</p></div>
+<p>Losses in a row shrink the account each time. If each loses a fixed share of what is left:</p>
+<div class="box example"><span class="tag">Worked example: ten losses in a row</span>
+<div class="mb">Left at 2%: (1 − 2%) to the power 10
+= 81.7%, down 18.3%
+Left at 10%: (1 − 10%) to the power 10
+= 34.9%, down 65.1%</div>
+<p class="pln">Ten losses of 2% each leave 81.7% of the account; ten of 10% leave 34.9%. Five times the size risked is far more than five times the damage.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Kelly fraction</dfn>: for a bet that wins W with chance p and loses L otherwise, the share of the account to put at risk that grows it fastest on average: p − (1 − p) × L ÷ W.</p></div>
+<div class="box example"><span class="tag">Worked example: Kelly (a supposed bet)</span>
+<div class="mb">Kelly: 70% − 30% × 3 ÷ 2
+= <span class="hl">25.0%</span></div>
+<p class="pln">Suppose a bet wins 2 with chance 70% and loses 3 otherwise. Kelly puts 25.0% of the account at risk. The old module's 16.7% divided the average profit by the loss and stopped; the formula divides by the win as well.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Where does the win chance come from?</p>
+<p>Here it is supposed. Kelly is only as good as p, and an overstated p overstates the fraction. Module 8 showed that, at the prices the model gives, a condor's average profit is nought: for a bet with no edge, Kelly puts nothing at risk.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Size by the most loss, not the premium.</li>
+<li>Runs of losses compound: size decides the damage.</li>
+<li>Kelly = p − (1 − p) × L ÷ W, and it needs a true p.</li></ol></div>
+
+<h2><span class="num">3</span>Several positions, and rare moves</h2>
+<p>Deltas add: a position's delta is the number of shares it moves like. A sold put has the opposite delta to a bought one.</p>
+<div class="box example"><span class="tag">Worked example: adding up delta</span>
+<div class="mb">Calls: 5 × 100
+  × 0.559618
+= 279.81
+Sold puts: 3 × 100
+  × 0.114371
+= 34.31
+Total: 279.8088 + 34.3113
+  − 200
+= <span class="hl">114.12</span></div>
+<p class="pln">Buy 5 contracts of the £100 call (delta 0.5596), sell 3 of the £90 put (delta −0.11, so selling it adds), and sell 200 shares: the whole moves like 114.12 shares, for small moves.</p></div>
+<div class="box example"><span class="tag">Worked example: the normal curve's rare moves</span>
+<div class="mb">A day's spread: 20% ÷ √252 = 1.26%
+Beyond 3 each way: 0.27%
+  once in 1.5 years of 252 days
+Beyond 5: 1 in 1,744,278
+  once in 6,922 years
+A fall of 12%: 0.12 ÷ 0.012599
+= 9.52 spreads</div>
+<p class="pln">At 20% a year, with 252 trading days, a day's moves spread about 1.26%. The normal curve puts a move of 5 spreads or more at once in 6,922 years. On 16 March 2020 the S&P 500 fell about 12% in a day (Bloomberg): 9.52 spreads at this volatility, a move the curve puts at once in about 2.4 million million million years.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"The curve's numbers are the model's. Real markets have moved further, more often, so a position that is safe except in a once-in-thousands-of-years move is safe only as far as the model is."</p></div>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Shares: 10 × 100 = 1,000
+Collected: 1,000 × £0.581500
+= £581.50
+Most loss: 1,000 × £89.418500
+= £89,418.50
+Kelly: 70% − 30% × 3 ÷ 2
+= 25.0%</div>
+<p class="pln">The puts control 1,000 shares, collect £581.50 and can lose £89,418.50. On the supposed bet, Kelly puts 25.0% of the account at risk.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> You sell 10 contracts of a put on 100 shares each. How many shares do they control?</p>
+<p><strong>Q2.</strong> Ten losses in a row of 10% of what is left each: how much is left?</p>
+<p><strong>Q3.</strong> A bet wins 2 with chance 70% and loses 3 otherwise. What is the Kelly fraction?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 1,000.</strong> 10 × 100 = 1,000.<br>
+<em>Think: "Contracts times shares a contract."</em></p>
+<p><strong>Q2. 34.9%.</strong> (1 − 10%) to the power 10 = 34.9%.<br>
+<em>Think: "Each loss is a share of a smaller account."</em></p>
+<p><strong>Q3. 25.0%.</strong> 70% − 30% × 3 ÷ 2 = 25.0%.<br>
+<em>Think: "Chance of winning, less the losing chance scaled by loss over win."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: four to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> the premium is the risk. <span class="right">Right:</span> £581.50 in, up to £89,418.50 out.</li>
+<li><span class="wrong">Wrong:</span> ten losses at 10% cost 10% × 10. <span class="right">Right:</span> they leave 34.9%.</li>
+<li><span class="wrong">Wrong:</span> Kelly is the average profit ÷ the loss. <span class="right">Right:</span> p − (1 − p) × L ÷ W: 25.0%, not 16.7%.</li>
+<li><span class="wrong">Wrong:</span> a five-spread move happens once in thousands of years. <span class="right">Right:</span> in the model; markets have moved 9.52 spreads in a day.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Shares = contracts × shares a contract
+Sold put most loss = (K − P) a share
+Left after n losses = (1 − f)ⁿ
+Kelly = p − (1 − p) × L ÷ W
+Total delta = sum of
+  contracts × shares × delta
+A day's spread = σ ÷ √252</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Most loss and notional first.</li>
+<li>Size, runs and Kelly are arithmetic.</li>
+<li>The tails are the model's, not the market's.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="count" data-answer="1000">
+<p class="pq-q"><strong>1.</strong> How many shares do 10 contracts of 100 control?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>1,000</strong></p>
+<p>10 × 100 = 1,000.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="89418.49992486375">
+<p class="pq-q"><strong>2.</strong> What is the most the sold puts can lose?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£89,418.50</strong></p>
+<p>1,000 × (£90 − £0.581500) = £89,418.50.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.8170728068875468">
+<p class="pq-q"><strong>3.</strong> After ten losses of 2% of what is left, how much of the account is left?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>81.7%</strong></p>
+<p>(1 − 2%) to the power 10 = 81.7%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.2499999999999999">
+<p class="pq-q"><strong>4.</strong> What is the Kelly fraction for the supposed bet?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>25.0%</strong></p>
+<p>70% − 30% × 3 ÷ 2 = 25.0%.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec2" data-answer="114.1201800065212">
+<p class="pq-q"><strong>5.</strong> What is the total delta of the three positions?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>114.12</strong></p>
+<p>279.8088 + 34.3113 − 200 = 114.12.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;never move that far&quot;,&quot;have moved further, more often&quot;,&quot;move that far once a century, exactly&quot;]" data-answer="have moved further, more often">
+<p class="pq-q"><strong>6.</strong> The normal curve says a five-spread day comes once in thousands of years. Real markets:</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>have moved further, more often</strong></p>
+<p>On 16 March 2020 the S&P 500 fell about 12%, 9.52 spreads at 20% a year.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="optrisk">
+<h2>Tool: Position risk calculator</h2>
+<p>Type an account, a most loss and a premium per contract, a share of the account to risk, and a win chance. It works out the contracts that fit, what ten losses in a row leave, and the Kelly fraction.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 10 works through three cases with everything so far: an earnings announcement, an early exercise before a dividend, and the options market in March 2020.</p>
+</div>
+</main>
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:risk-notice -->
+<aside class="mw-notice" role="note"><strong>Capital at risk.</strong> The value of an investment can fall as well as rise, and leveraged products can lose more than the money first put in, or lose it quickly.</aside>
+<!-- /gen:risk-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/options-engine.js"></script>
+<script src="/assets/options-tools.js"></script>
+</body>
+</html>
