@@ -336,3 +336,36 @@ SUCCESS CONDITION:
 
 STOP IF: main doesn't contain Q9's merge; either page needs a calculation the `book` or `acca` tools don't offer; the gambling notice or any compliance text would be lost; any existing test fails.
 ```
+
+---
+
+## Q11. Trading Maths, Modules 4–6 and the course page
+
+Branch: `pc/trading-b` (PC's), one commit on top of `pc/trading-a`. Because Q6 is squash-merged, this commit is always cherry-picked: onto `q/trading-b` from `main` after Q10.
+
+```
+TASK: Land PC's commit 3edb793 (Trading Maths Modules 4–6 as lesson pages, and the Trading course page rebuilt to list and sell only) on main through a pull request.
+
+ROOT CAUSE: Trading Modules 4–6 still teach from in-page text on the course page, with unworked claims (survivorship and drawdown figures with no working or source, "Most traders who survive are lucky" stated as fact), and the course page still carries the old in-page engine, so it sits outside test-headings.
+
+CLASS CHECK: Yes. The new arithmetic (edgeStats, aheadByLuck, survivors) goes in the shared, tested trading engine, with the tools on the shared runner, and every engine-worked figure typed in a lesson is checked by test-trading-engine.js. One shared-layer gap found on the way is closed in the same commit: build-lessons.js refused an input named after a formula function (exp, sqrt, ln, phi) but not a result, which crashed test-lessons with an unreadable error; results are now refused the same way.
+
+EXACT CHANGE:
+1. Confirm origin/pc/trading-b is at 3edb793, one commit on 0ea926f (pc/trading-a), with tree 0a53e17070b2f7f426f3beba57a7fd75f6553767. Confirm main contains Q6 (academy/trading/module-3/index.html exists). Then `git checkout -b q/trading-b origin/main` and `git cherry-pick 3edb793`.
+2. The commit changes 18 files: new scripts/data/lessons/trading/04.js–06.js and academy/trading/module-4/ to module-6/; assets/trading-engine.js (edgeStats, aheadByLuck, survivors), assets/trading-tools.js (tradeedge, survivors, drawdown), scripts/test-trading-engine.js, scripts/test-trading-tools.js; scripts/build-lessons.js (TOOLS, and the refusal of a result named after a function), scripts/test-lessons.js (RELIES_ON), scripts/test-headings.js (Trading's exemption removed); academy/trading/index.html (cards 4–6 are links; the in-page modules, style block, script, loadMod and the old screens removed; a "What this course is, and isn't" section); sitemap.xml; PROJECT.md (roadmap), .claude/rules/directory-structure.md, .claude/rules/lesson-standard.md.
+3. Run `node scripts/build.js`, and commit anything it regenerates (generated blocks that Q7–Q10 changed on main) in a second commit on q/trading-b; then `node scripts/build.js --check`, then `for f in cloudflare-worker/test-*.mjs scripts/test-*.js; do node "$f" || echo FAILED; done`.
+4. Mutations, one at a time, each restored after: (a) assets/trading-engine.js `expected: traders * each` → `expected: each` must fail scripts/test-trading-engine.js; (b) scripts/data/lessons/trading/06.js `s20: 0.0291` → `s20: 0.0292` must fail scripts/test-trading-engine.js; (c) assets/trading-engine.js `if (2 * k > trades)` → `if (2 * k >= trades)` must fail scripts/test-trading-engine.js.
+5. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: the Options and Crypto Trading pages and lessons; Trading Modules 1–3 beyond what the commit changes; other pc/ branches.
+
+SUCCESS CONDITION:
+- The commit and tree hashes match, and the cherry-pick applies without conflict.
+- The build check is clean and every test passes; test-lessons reports 81 pages; test-trading-tools lists tradecost, rr, possize, tradeedge, survivors and drawdown; test-headings no longer exempts academy/trading/index.html.
+- `grep -c 'class="mc[^"]*" data-module="[0-9]" href="/academy/trading/' academy/trading/index.html` = 6.
+- `grep -c "loadMod" academy/trading/index.html` = 0.
+- `grep -c "Capital at risk." academy/trading/module-6/index.html` = 1.
+- All three mutations fail and are restored.
+
+STOP IF: the branch isn't at 3edb793; Q6 is not on main; the cherry-pick conflicts; the build regenerates anything other than generated blocks; any test fails other than under a mutation; a mutation passes.
+```
