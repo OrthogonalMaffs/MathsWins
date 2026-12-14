@@ -24,6 +24,8 @@ module.exports = {
   title: 'Is card counting illegal in the UK?',
   description: 'What the Gambling Act 2005 says about cheating, what the Ivey case decided, and what card counting is worth in numbers, with the sources.',
   checked: '14 December 2026',
+  // The Learn index: which group the card sits in, its label, and its place in the group.
+  hub: { topic: 'betting', eyebrow: 'Blackjack', order: 4 },
   sub: 'What the law in Great Britain says about cheating, what counting cards in your head involves, and how much it is worth in a game, worked through.',
   one: 'No law in Great Britain names card counting as an offence; the edge it gives is small, depends on the game and the bets, and comes with large swings.',
 

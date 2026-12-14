@@ -68,6 +68,10 @@ function taxValue(T, p) {
 // The inputs an article's sums use: its own, plus each tax figure it names.
 // A name may not be both typed and taken from the tax table.
 function withTax(article, T) {
+  // An article whose other figures belong to one tax year (pay scales, prices)
+  // says so; when the tax table moves to a new year the build stops, so the
+  // article is brought up to date instead of mixing two years.
+  if (article.taxYear && article.taxYear !== T.year) throw new Error('the tax table is for ' + T.year + ' but this article\'s other figures are for ' + article.taxYear + ': update its figures and taxYear');
   var inputs = Object.assign({}, article.inputs || {});
   Object.keys(article.tax || {}).forEach(function (name) {
     if (Object.prototype.hasOwnProperty.call(inputs, name)) throw new Error('"' + name + '" is both typed in inputs and named under tax: take it from the tax table only');
@@ -227,6 +231,45 @@ function render(raw, entry, ctx) {
   return partialsGen.applyToHtml(head + body, ctx.partials, entry.page);
 }
 
+// ---------------------------------------------------------------------------
+// The Learn index: one card per article, between each group's LEARN-CARDS
+// markers in learn/index.html, from the article's title, description and hub
+// field ({ topic, eyebrow, order }). Never edit a card by hand.
+// ---------------------------------------------------------------------------
+
+var HUB = 'learn/index.html';
+var TOPICS = ['betting', 'finance', 'crypto'];
+function hubStart(t) { return '<!-- LEARN-CARDS:START ' + t + ' generated from scripts/data/articles/ by scripts/build-articles.js; do not edit by hand -->'; }
+function hubEnd(t) { return '<!-- LEARN-CARDS:END ' + t + ' -->'; }
+
+function hubCards(articles) {
+  var byTopic = {};
+  TOPICS.forEach(function (t) { byTopic[t] = []; });
+  articles.forEach(function (a) {
+    if (!a.hub || TOPICS.indexOf(a.hub.topic) === -1 || !a.hub.eyebrow || typeof a.hub.order !== 'number') throw new Error(a.slug + ': hub needs a topic (' + TOPICS.join(', ') + '), an eyebrow and an order');
+    byTopic[a.hub.topic].push(a);
+  });
+  var out = {};
+  TOPICS.forEach(function (t) {
+    var list = byTopic[t].sort(function (x, y) { return x.hub.order - y.hub.order; });
+    list.forEach(function (a, i) { if (i && list[i - 1].hub.order === a.hub.order) throw new Error(a.slug + ': two articles share hub order ' + a.hub.order + ' in ' + t); });
+    out[t] = list.map(function (a) {
+      return '<a href="/learn/' + a.slug + '/" class="article-card">\n  <div class="card-eyebrow">' + esc(a.hub.eyebrow) + '</div>\n  <h3>' + esc(a.title) + '</h3>\n  <p>' + esc(a.description) + '</p>\n  <span class="read-more">Read article &rarr;</span>\n</a>';
+    }).join('\n\n');
+  });
+  return out;
+}
+
+function hubHtml(html, articles) {
+  var cards = hubCards(articles);
+  TOPICS.forEach(function (t) {
+    var a = html.indexOf(hubStart(t)), b = html.indexOf(hubEnd(t));
+    if (a === -1 || b < a || html.indexOf(hubStart(t), a + 1) !== -1) throw new Error(HUB + ': expected exactly one LEARN-CARDS pair for ' + t);
+    html = html.slice(0, a) + hubStart(t) + '\n' + cards[t] + '\n' + html.slice(b);
+  });
+  return html;
+}
+
 function context() {
   return { pricing: lessons.context().pricing, partials: partialsGen.loadPartials(), tax: loadTax() };
 }
@@ -246,6 +289,10 @@ function main(argv) {
     if (!check) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, html); }
   });
   if (failed) return 1;
+  var hubFile = path.join(ROOT, HUB), hubBefore = fs.readFileSync(hubFile, 'utf8'), hubAfter;
+  try { hubAfter = hubHtml(hubBefore, articles.map(load)); }
+  catch (e) { console.error(e.message); return 1; }
+  if (hubAfter !== hubBefore) { stale.push(HUB); if (!check) fs.writeFileSync(hubFile, hubAfter); }
   if (check && stale.length) {
     console.error('Article pages are out of date: ' + stale.join(', '));
     console.error('Run: node scripts/build.js   and commit the result.');
@@ -255,6 +302,6 @@ function main(argv) {
   return 0;
 }
 
-module.exports = { prepare: function (order, T) { var c = citer(order); return function (t) { return c(t).split('{tax year}').join(T.year); }; }, list: list, load: load, render: render, context: context, withTax: withTax, citationOrder: citationOrder, citer: citer, loadTax: loadTax, CITE: CITE };
+module.exports = { hubHtml: hubHtml, hubCards: hubCards, HUB: HUB, TOPICS: TOPICS, prepare: function (order, T) { var c = citer(order); return function (t) { return c(t).split('{tax year}').join(T.year); }; }, list: list, load: load, render: render, context: context, withTax: withTax, citationOrder: citationOrder, citer: citer, loadTax: loadTax, CITE: CITE };
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));

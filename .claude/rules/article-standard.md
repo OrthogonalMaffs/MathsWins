@@ -11,10 +11,11 @@ How every Learn article is written and built. The decision and the rollout: PROJ
 
 ## The content file
 - `slug` (the file name), `title` (with " | MathsWins", under 60 characters), `description` (under 155), `checked` (the date the article's facts were last checked, "14 December 2026"), `sub`, optional `one` (the one-sentence version).
-- `inputs` and `results`, as in a lesson. **Tax figures are never typed:** `tax: { name: 'path' }` names each one as a path into `/assets/tax-rates.js` (`'incomeTax.personalAllowance'`), and it arrives as an input; a name both typed and under `tax` is a build error. `{tax year}` in any text is the table's year. So an article follows the tax year when the table does.
+- `inputs` and `results`, as in a lesson. **Tax figures are never typed:** `tax: { name: 'path' }` names each one as a path into `/assets/tax-rates.js` (`'incomeTax.personalAllowance'`), and it arrives as an input; a name both typed and under `tax` is a build error. `{tax year}` in any text is the table's year. So an article follows the tax year when the table does. An article whose other figures belong to one tax year (pay scales, prices) also gives `taxYear`; when the table moves to another year the build stops until the article is updated.
 - `sections`: `{ title, body }`, with the lesson's blocks (paragraphs, `term`, `box` example and trap, `mb` and `pln`, `wonder`, tables, lists). Every sum is in a maths box followed by its plain-English line.
 - `faq`: `[{ q, a }]`, shown as "Questions people ask" and written into FAQPage JSON-LD.
 - `sources`: `{ key: { publisher, title, url, checked } }`. A factual claim that isn't arithmetic is cited in the text as `^[key]`, which becomes a numbered link to the sources list. Every source must be cited and every citation must have a source; the builder refuses either.
+- `hub`: `{ topic, eyebrow, order }`: the Learn index group (`betting`, `finance` or `crypto`), the card's label and its place in the group. The builder writes the index cards in `learn/index.html` between each group's `LEARN-CARDS` markers from each article's title and description; never edit a card by hand.
 - `related`: up to three of `courses` (lines from `pricing.js`) and `tools` (lines from `scripts/data/tools.js`).
 - `closing`: the closing line (what the article is not: advice).
 
