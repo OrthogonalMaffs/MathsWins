@@ -7,9 +7,8 @@
  *   was checked against and the date it was checked. When a new tax year starts,
  *   change the figures here, move the old values into RETIRED in
  *   scripts/test-tax-rates.js, and correct any page text the test then flags.
- * - Figures not yet moved here (income tax bands, employee NI, corporation tax,
- *   stamp duty, Scottish and Welsh rates) still live in each tool; they move in
- *   a later change.
+ * - Learn articles take their tax figures from here too, at build time
+ *   (scripts/build-articles.js: an article names each figure by its path).
  * - Any element with data-tax="<path>" gets its text filled from this table,
  *   formatted as money or a percentage (e.g. data-tax="studentLoan.plan2.threshold").
  *   The page's own text inside the element must already be the right figure, so

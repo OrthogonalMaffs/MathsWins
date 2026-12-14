@@ -8,6 +8,8 @@ How to work in this repo. **Facts and decisions live in `PROJECT.md`** (brand, c
 - `.claude/rules/tools-list.md` — how a tool page is built
 - `.claude/rules/auth-flow.md` — sign-in, sessions and magic-link restore
 - `.claude/rules/payment-config.md` — Stripe and Worker purchase mechanics, access functions, upgrade credit
+- `.claude/rules/lesson-standard.md` — how a lesson is written and built
+- `.claude/rules/article-standard.md` — how a Learn article is written and built
 - `.claude/rules/directory-structure.md` — the directory tree
 
 One topic, one file. Before adding a section anywhere, check it isn't already owned by another file.
@@ -48,7 +50,7 @@ If it is a class, the fix goes in the shared layer. A flag or patch in one calle
 - **Safety:** no wallet connection code without explicit approval. No crossover with MaffsGames in content, branding or contact details (see PROJECT.md §Separation From MaffsGames).
 
 ## Build and test
-- `node scripts/build.js` — runs every generator. Run it after editing `assets/pricing.js`, `scripts/data/tools.js`, a lesson content file in `scripts/data/lessons/` or anything in `scripts/partials/`, and commit the result. For lesson work, read `.claude/rules/lesson-standard.md` first.
+- `node scripts/build.js` — runs every generator. Run it after editing `assets/pricing.js`, `scripts/data/tools.js`, a lesson content file in `scripts/data/lessons/`, an article content file in `scripts/data/articles/` or anything in `scripts/partials/`, and commit the result. For lesson work, read `.claude/rules/lesson-standard.md` first; for articles, `.claude/rules/article-standard.md`.
 - `node scripts/build.js --check` — what CI runs: fails if a page differs from the generators' output.
 - Tests: every `test-*` file in `cloudflare-worker/` and `scripts/`. Run them all from the repo root:
   ```bash

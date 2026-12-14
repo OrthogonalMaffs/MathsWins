@@ -39,6 +39,16 @@ var index = require('./lessons-index.js');
 var builder = require('./build-lessons.js');
 var partialsGen = require('./build-partials.js');
 var check = require('../assets/practice-check.js');
+var contentChecks = require('./content-checks.js');
+var walk = contentChecks.walk, kindOf = contentChecks.kindOf, FORMULA_FUNCTIONS = contentChecks.FORMULA_FUNCTIONS, phiByArea = contentChecks.phiByArea;
+var workingProblems = contentChecks.workingProblems;
+// The shared checks, told where a lesson keeps its blocks and its prose working.
+var lessonChecks = contentChecks.make({ blocks: allBlocks, prose: proseTexts, card: builder.card });
+var recompute = lessonChecks.recompute, show = lessonChecks.show, SHOW = lessonChecks.SHOW, typedNumber = lessonChecks.typedNumber;
+var mathsProblems = lessonChecks.mathsProblems, lineLengthProblems = lessonChecks.lineLengthProblems, MB_MAX = lessonChecks.MB_MAX, MB_MAX_IN_ANSWER = lessonChecks.MB_MAX_IN_ANSWER;
+var workingParts = lessonChecks.workingParts, CONSTANTS = lessonChecks.CONSTANTS, STEP = lessonChecks.STEP, inputSteps = lessonChecks.inputSteps;
+var namedWorking = lessonChecks.namedWorking, workingId = lessonChecks.workingId, nudgedWorkingProblems = lessonChecks.nudgedWorkingProblems;
+var DIRECTION_WORDS = lessonChecks.DIRECTION_WORDS, signProblems = lessonChecks.signProblems;
 
 var ROOT = index.ROOT;
 var read = function (rel) { return fs.readFileSync(path.join(ROOT, rel), 'utf8'); };
@@ -53,24 +63,10 @@ var SUIT_CANON = { '--suit-s': '#1d2330', '--suit-h': '#c42b2b', '--suit-d': '#1
 // ---------------------------------------------------------------------------
 
 // Every block in the lesson, depth first: fn(block, parentBoxKind, siblings, i).
-function walk(list, fn, parent) {
-  (list || []).forEach(function (b, i) {
-    fn(b, parent || null, list, i);
-    if (typeof b !== 'object') return;
-    if (b.box) walk(b.body, fn, b.box);
-    if (b.term) walk(b.more, fn, 'term');
-    if (b.wonder) walk(b.wonder.body, fn, 'wonder');
-    if (b.details) walk(b.details.body, fn, parent);
-  });
-}
 function allBlocks(lesson, fn) {
   walk(lesson.problem, fn, 'problem');
   lesson.sections.forEach(function (s) { walk(s.body, fn, null); });
   (lesson.practice || []).forEach(function (p) { walk([].concat(p.explain || []), fn, null); });
-}
-function kindOf(b) {
-  if (typeof b === 'string') return 'p';
-  return b.box || Object.keys(b)[0];
 }
 
 // ---------------------------------------------------------------------------
@@ -190,18 +186,6 @@ function termProblems(html, waivers) {
 // 4. Maths: nothing typed, everything worked out again
 // ---------------------------------------------------------------------------
 
-// A second, separate way to work the numbers out, so a fault in the builder's
-// own arithmetic or formatting cannot agree with itself.
-// The formula functions, worked out here without the builder's code. phi, the
-// share of a normal curve below x, is added up as an area (Simpson's rule).
-function phiByArea(x) {
-  if (x < -8) return 0;
-  if (x > 8) return 1;
-  var n = 4000, h = x / n, area = 0, f = function (t) { return Math.exp(-t * t / 2); };
-  for (var i = 0; i <= n; i++) area += f(i * h) * (i === 0 || i === n ? 1 : i % 2 ? 4 : 2);
-  return 0.5 + area * h / 3 / Math.sqrt(2 * Math.PI);
-}
-var FORMULA_FUNCTIONS = { sqrt: function (x) { return Math.pow(x, 0.5); }, exp: function (x) { return Math.pow(Math.E, x); }, ln: function (x) { return Math.log2(x) * Math.LN2; }, phi: phiByArea };
 assert.deepStrictEqual(Object.keys(FORMULA_FUNCTIONS).sort(), Object.keys(builder.FUNCTIONS).sort(), 'the test knows every function a formula may call');
 [-3, -1.96, -0.625, 0, 0.5, 1, 1.976, 2.5, 4].forEach(function (x) {
   assert.ok(Math.abs(phiByArea(x) - builder.FUNCTIONS.phi(x)) < 1e-12, 'phi(' + x + ') agrees between the builder and the test');
@@ -238,116 +222,13 @@ assert.strictEqual(builder.FORMATS.pct2(0), '0.00%'); assert.strictEqual(builder
 // A lesson-shaped input: a result that would show as 0.00% stops the build.
 assert.throws(function () { builder.fill('{{tiny}}', builder.compute({ inputs: { a: 1, b: 100000 }, results: { tiny: { is: 'a / b', as: 'pct2' } } })); }, /would show as/, 'a lesson result that would show as 0.00% is refused');
 
-function recompute(lesson) {
-  var names = Object.keys(FORMULA_FUNCTIONS), vals = names.map(function (n) { return FORMULA_FUNCTIONS[n]; }), formats = {};
-  Object.keys(lesson.inputs).forEach(function (k) { names.push(k); vals.push(lesson.inputs[k]); formats[k] = 'int'; });
-  Object.keys(lesson.results).forEach(function (k) {
-    var r = lesson.results[k];
-    assert.ok(/^[\w\s+\-*\/()<>.]+$/.test(r.is), 'formula for ' + k + ' uses only names, numbers and + - * / ( ) < >');
-    vals.push(Function.apply(null, names.concat('"use strict"; return (' + r.is + ');')).apply(null, vals));
-    names.push(k); formats[k] = r.as;
-  });
-  var values = {};
-  names.forEach(function (n, i) { values[n] = vals[i]; });
-  return { values: values, formats: formats };
-}
-var money = function (v, dp) {
-  var parts = (Math.round(Math.abs(v) * Math.pow(10, dp)) / Math.pow(10, dp)).toFixed(dp).split('.');
-  var whole = parts[0], out = '';
-  while (whole.length > 3) { out = ',' + whole.slice(-3) + out; whole = whole.slice(0, -3); }
-  return '£' + whole + out + (parts[1] ? '.' + parts[1] : '');
-};
-// A percentage never shows a value strictly between nought and a whole as 0% or 100% (the builder's rule, worked here its own way).
-function notCertain(v, text) {
-  var n = Math.abs(Number(text.replace('%', '')));
-  assert.ok(!(v !== 0 && Math.abs(v) < 1 && (n === 0 || n === 100)), v + ' shows as ' + text + ', which it is not');
-  return text;
-}
-var SHOW = {
-  int: function (v) { assert.ok(Number.isInteger(Math.round(v * 1e6) / 1e6), 'int from a whole number'); return String(Math.round(v)); },
-  pct0: function (v) { return notCertain(v, Math.round(v * 100) + '%'); },
-  pct1: function (v) { return notCertain(v, (Math.round(v * 1000) / 10).toFixed(1) + '%'); },
-  dec1: function (v) { return (Math.round(v * 10) / 10).toFixed(1); },
-  dec2: function (v) { return (Math.round(v * 100) / 100).toFixed(2); },
-  signed2: function (v) { var n = Math.round(Math.abs(v) * 100) / 100; return (v < 0 && n !== 0 ? '−' : '+') + money(n, 2).slice(1); },
-  signed1: function (v) { var n = Math.round(Math.abs(v) * 10) / 10; return (v < 0 && n !== 0 ? '−' : '+') + money(n, 1).slice(1); },
-  countRound: function (v) { return money(Math.round(v), 0).slice(1); },
-  dec3: function (v) { return (Math.round(v * 1000) / 1000).toFixed(3); },
-  dec4: function (v) { return (Math.round(v * 10000) / 10000).toFixed(4); },
-  dec6: function (v) { return (Math.round(v * 1000000) / 1000000).toFixed(6); },
-  gbp: function (v) { assert.ok(Number.isInteger(Math.round(v * 1e6) / 1e6), 'gbp from whole pounds'); return (v < 0 ? '−' : '') + money(v, 0); },
-  gbpRound: function (v) { return money(v, 0); },
-  gbpAbs: function (v) { return money(v, 2); },
-  gbp4: function (v) { assert.ok(v >= 0, 'gbp4 is never negative'); return money(v, 4); },
-  gbpSigned: function (v) { return (v < 0 ? '−' : '+') + money(v, 2); },
-  chipsSigned: function (v) { var n = Math.round(v); return (n < 0 ? '−' : '+') + money(Math.abs(n), 0).slice(1); },
-  callFold: function (v) { return v === true ? 'Call' : 'Fold'; },
-  cmp: function (v) { return v === true ? '&gt;' : '&lt;'; },
-  count: function (v) { assert.ok(Number.isInteger(Math.round(v * 1e6) / 1e6), 'count from a whole number'); return money(Math.round(v), 0).slice(1); },
-  pct2: function (v) { return notCertain(v, (Math.round(v * 10000) / 100).toFixed(2) + '%'); },
-  pp1: function (v) { var p = (Math.round(v * 1000) / 10).toFixed(1); return p + (p === '1.0' ? ' point' : ' points'); },
-  oneIn: function (v) { var n = 1 / v; return '1 in ' + (n < 10 ? (Math.round(n * 10) / 10).toFixed(1) : money(Math.round(n), 0).slice(1)); }
-};
-function show(text, nums) {
-  return text.replace(/\{\{\s*(\w+)\s*(?:\|\s*(\w+)\s*)?\}\}/g, function (m, name, fmt) {
-    assert.ok(name in nums.values, 'value ' + name + ' exists');
-    return SHOW[fmt || nums.formats[name]](nums.values[name]);
-  });
-}
 
-// A typed number in a maths box: any digit outside {{ }}, other than in the
-// line's label (the words before its first colon, e.g. "5s and 10s, not spades:").
-function typedNumber(line) {
-  var bare = line.replace(/\{\{[^}]*\}\}/g, '').replace(/<[^>]+>/g, '').replace(/&\w+;/g, '');
-  var colon = bare.indexOf(':');
-  return /\d/.test(colon === -1 ? bare : bare.slice(colon + 1));
-}
-
-// Displayed working must reproduce the displayed answer: scripts/working-check.js.
-var workingProblems = require('./working-check.js').workingProblems;
-
-function mathsProblems(lesson, html) {
-  var out = [], nums = recompute(lesson), boxes = 0;
-  allBlocks(lesson, function (b) {
-    if (kindOf(b) !== 'mb') return;
-    boxes++;
-    b.mb.forEach(function (line) { if (typedNumber(line)) out.push('a number is typed in a maths box (use {{name}}): ' + line.trim()); });
-    var expect = '<div class="mb">' + b.mb.map(function (l) { return show(l, nums).replace(/\[\[\w+\]\]/g, ''); }).join('\n') + '</div>';
-    if (html.indexOf(expect) === -1) out.push('a maths box on the page differs from the sum worked out again: ' + b.mb[0].trim());
-    var working = workingProblems(b.mb.map(function (l) { return show(l, nums); }));
-    working.problems.forEach(function (p) { out.push(p); });
-    workingChecked += working.checked;
-  });
-  var onPage = (html.match(/<div class="mb">/g) || []).length;
-  if (onPage !== boxes) out.push('the page has ' + onPage + ' maths boxes; the content file has ' + boxes);
-  // Results quoted outside the boxes (tables, prose) are worked out again too.
-  var plain = function (s) { return s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); };
-  var pageText = plain(html);
-  JSON.stringify(lesson, function (k, v) {
-    if (typeof v === 'string' && /\{\{/.test(v)) {
-      var want = plain(show(v, nums).replace(/\[\[(\w+)\]\]/g, function (m, code) { return builder.card(code, false); }));
-      if (pageText.indexOf(want) === -1) out.push('text on the page differs from the sum worked out again: ' + v.slice(0, 70));
-    }
-    return v;
-  });
-  return out;
-}
 
 // ---------------------------------------------------------------------------
 // 5. Shared styles only
 // ---------------------------------------------------------------------------
 
-function styleProblems(html, partials) {
-  var out = [];
-  var own = partialsGen.outsideBlocks(html, partials);
-  if (/<style\b/i.test(own)) out.push('the page has a <style> block of its own');
-  if (/\sstyle\s*=/i.test(own.replace(/<script[\s\S]*?<\/script>/g, ''))) out.push('the page has a style attribute of its own');
-  if (/--[\w-]+\s*:/.test(own)) out.push('the page defines a CSS variable of its own');
-  if (/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i.test(own.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '').replace(/&#\d+;/g, ''))) out.push('the page sets a colour of its own');
-  var sheets = (html.match(/<link rel="stylesheet" href="[^"]*">/g) || []).map(function (l) { return /href="([^"]*)"/.exec(l)[1]; });
-  if (JSON.stringify(sheets) !== JSON.stringify(SHARED_SHEETS)) out.push('the page must link exactly the shared stylesheets ' + SHARED_SHEETS.join(', ') + '; it links ' + sheets.join(', '));
-  return out;
-}
+function styleProblems(html, partials) { return contentChecks.styleProblems(html, partials, SHARED_SHEETS); }
 
 // A numbered part of a course is a module, never a lesson (decided 9 Dec 2026).
 // Checked in what a visitor reads: the page text, without scripts, styles,
@@ -510,24 +391,6 @@ assert.deepStrictEqual(W(['  =  eq × (pot + bet) − (1 − eq) × call', 'Two 
 // 4b. Maths-box lines fit a 320px phone
 // ---------------------------------------------------------------------------
 
-// A maths box keeps its lines (white-space: pre-wrap), so a line too long for
-// the screen breaks mid-sum. Measured on the built pages with DM Mono at 320px
-// (lesson.css, max-width:400px): a box holds 38 characters, and 35 inside a
-// "Show the answer" block. Carry a longer sum on to a line starting with "=".
-var MB_MAX = 38, MB_MAX_IN_ANSWER = 35;
-function lineLengthProblems(html) {
-  var out = [], re = /<div class="mb">([\s\S]*?)<\/div>/g, m;
-  while ((m = re.exec(html))) {
-    var before = html.slice(0, m.index);
-    var inAnswer = (before.match(/<details\b[^>]*>/g) || []).length > (before.match(/<\/details>/g) || []).length;
-    var max = inAnswer ? MB_MAX_IN_ANSWER : MB_MAX;
-    m[1].replace(/<[^>]+>/g, '').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&').split('\n').forEach(function (line) {
-      var n = Array.from(line.replace(/\s+$/, '')).length;
-      if (n > max) out.push('a maths-box line is ' + n + ' characters' + (inAnswer ? ' inside an answer' : '') + ' (most ' + max + '), so it breaks on a 320px phone: "' + line.trim() + '"');
-    });
-  }
-  return out;
-}
 assert.strictEqual(lineLengthProblems('<div class="mb">' + 'x'.repeat(MB_MAX) + '</div>').length, 0, 'a line at the limit passes');
 assert.strictEqual(lineLengthProblems('<div class="mb">' + 'x'.repeat(MB_MAX + 1) + '</div>').length, 1, 'a long line is caught');
 assert.strictEqual(lineLengthProblems('<details><div class="mb">' + 'x'.repeat(MB_MAX_IN_ANSWER + 1) + '</div></details>').length, 1, 'a long line in an answer is caught');
@@ -632,11 +495,6 @@ function proseTexts(lesson) {
   (lesson.practice || []).forEach(function (p, i) { if (typeof p.explain === 'string') texts.push(['practice question ' + (i + 1), p.explain]); });
   turnQuestions(lesson).forEach(function (q, i) { texts.push(['Your turn Q' + (i + 1), q.a]); });
   return texts;
-}
-// The parts of a piece of prose that are working: each sentence or clause
-// holding an "=".
-function workingParts(text) {
-  return text.split(/(?<=[.;:])\s+|,\s+(?=[a-z])/).filter(function (part) { return part.indexOf('=') !== -1; }).map(function (part) { return part.replace(/[.;:]$/, ''); });
 }
 function turnQuestions(lesson) {
   var qs = [];
@@ -828,83 +686,6 @@ function assumptionProblems(lesson, entry, html, emptyAllowed) {
 // 4d. Working that is right only by coincidence
 // ---------------------------------------------------------------------------
 
-// Working written with named figures is worked out again with each input
-// moved a little, one at a time. Working that names the wrong figure can still
-// add up when two figures happen to be equal (a fold rate of 50% is also the
-// call rate); once an input moves, it no longer does. Each input moves by one
-// step of the coarsest precision it is shown at, so every number on the page
-// stays exact: 1 for an input shown whole, 0.01 for one shown as a whole
-// percentage. An input that is never shown moves by 7%. A nudge that leaves a
-// value its format cannot show (a count that is no longer whole) is skipped
-// for that piece of working. Prose working that has a number typed by hand
-// cannot follow a nudge, so it is left to the typed-figure list below.
-// Inputs that are constants of the arithmetic, not figures of an example: one
-// whole, two, a half, nothing, and the orderings of three, five or seven cards.
-var CONSTANTS = ['whole', 'two', 'half', 'halves', 'none', 'even', 'order3', 'order5', 'order7', 'six'];
-var STEP = { int: 1, count: 1, gbp: 1, gbpRound: 1, countRound: 1, chipsSigned: 1, pct0: 0.01, pct1: 0.001, pct2: 0.0001, pp1: 0.001, dec1: 0.1, dec2: 0.01, dec3: 0.001, dec4: 0.0001, dec6: 0.000001, signed1: 0.1, signed2: 0.01, gbpAbs: 0.01, gbpSigned: 0.01, gbp4: 0.0001 };
-function inputSteps(lesson) {
-  var shownAs = {};
-  JSON.stringify(lesson, function (k, v) {
-    if (typeof v === 'string') v.replace(/\{\{\s*(\w+)\s*(?:\|\s*(\w+)\s*)?\}\}/g, function (m, name, fmt) {
-      if (Object.prototype.hasOwnProperty.call(lesson.inputs, name)) (shownAs[name] = shownAs[name] || []).push(fmt || 'int');
-      return m;
-    });
-    return v;
-  });
-  var steps = {};
-  Object.keys(lesson.inputs).forEach(function (name) {
-    var units = (shownAs[name] || []).map(function (f) { return STEP[f]; }).filter(function (u) { return u !== undefined; });
-    steps[name] = units.length ? { by: Math.max.apply(null, units) } : { times: 1.07 };
-  });
-  return steps;
-}
-// Every piece of working written with named figures only: maths-box lines (a
-// box at a time) and prose parts with no number typed in them.
-function namedWorking(lesson) {
-  var pieces = [];
-  allBlocks(lesson, function (b) { if (kindOf(b) === 'mb') pieces.push({ box: b.mb[0].trim(), lines: b.mb }); });
-  proseTexts(lesson).forEach(function (t) {
-    workingParts(t[1].replace(/<[^>]+>/g, '')).forEach(function (part) {
-      if (!/\d/.test(part.replace(/\{\{[^}]*\}\}/g, ''))) pieces.push({ where: t[0], lines: [part] });
-    });
-  });
-  return pieces;
-}
-// The line a failure is in, as listed in NUDGE_ONLY: 'maths box "<its first
-// line>", line N: <line>' or '<question>: <part>'.
-function workingId(piece, shown) {
-  if (piece.where) return piece.where + ': ' + piece.lines[0];
-  for (var i = 0; i < shown.length; i++) if (workingProblems(shown.slice(0, i + 1)).problems.length) break;
-  return 'maths box "' + piece.box + '", line ' + (i + 1) + ': ' + piece.lines[Math.min(i, shown.length - 1)].trim();
-}
-// -> { problems, checked }. allowed: the NUDGE_ONLY entries of this lesson.
-function nudgedWorkingProblems(lesson, allowed) {
-  var out = [], pieces = namedWorking(lesson), steps = inputSteps(lesson), checked = 0, failed = {};
-  var showAll = function (piece, nums) { try { return piece.lines.map(function (l) { return show(l, nums); }); } catch (e) { return null; } };
-  var base = recompute(lesson);
-  var good = pieces.filter(function (piece) { var shown = showAll(piece, base); return shown && workingProblems(shown).problems.length === 0; });
-  Object.keys(steps).forEach(function (name) {
-    if (CONSTANTS.indexOf(name) !== -1) return;
-    var inputs = Object.assign({}, lesson.inputs);
-    inputs[name] = steps[name].by ? inputs[name] + steps[name].by : inputs[name] * steps[name].times;
-    var nums;
-    try { nums = recompute({ inputs: inputs, results: lesson.results }); } catch (e) { return; }
-    good.forEach(function (piece) {
-      var shown = showAll(piece, nums);
-      if (!shown || shown.some(function (l) { return /NaN|Infinity/.test(l); })) return;
-      var r = workingProblems(shown);
-      checked += r.checked;
-      if (!r.problems.length) return;
-      var id = workingId(piece, shown);
-      if (!failed[id]) failed[id] = 'when ' + name + ' moves from ' + lesson.inputs[name] + ' to ' + Number(inputs[name].toPrecision(10)) + ' (' + r.problems[0] + ')';
-    });
-  });
-  Object.keys(failed).forEach(function (id) {
-    if ((allowed || []).indexOf(id) === -1) out.push(id + ': the working adds up only at these figures; it stops giving the result ' + failed[id]);
-  });
-  (allowed || []).forEach(function (id) { if (!failed[id]) out.push('NUDGE_ONLY lists ' + id + ', which no longer fails: remove it from the list'); });
-  return { problems: out, checked: checked, failed: Object.keys(failed) };
-}
 
 // ---------------------------------------------------------------------------
 // 4e. Numbers typed by hand in working
@@ -940,29 +721,6 @@ function typedFigureProblems(lesson, entry, list) {
   return out;
 }
 
-// A figure whose direction is said in words must declare its sign, and the declaration must hold:
-// a result shown without its sign (gbpAbs, named where it is used or as the result's own format), or followed straight away by a word that says which way
-// it goes ("{{gap}} more"), would read wrongly if new figures turned it round.
-var DIRECTION_WORDS = 'more|less|fewer|higher|lower|above|below|better|worse|short|ahead|behind|up|down';
-function signProblems(lesson) {
-  var out = [], nums = recompute(lesson), text = JSON.stringify(lesson), needs = {}, m;
-  var unsigned = /\{\{\s*(\w+)\s*\|\s*gbpAbs\s*\}\}/g;
-  var worded = new RegExp('\\{\\{\\s*(\\w+)\\s*(?:\\|\\s*\\w+\\s*)?\\}\\}\\s+(?:' + DIRECTION_WORDS + ')\\b', 'g');
-  while ((m = unsigned.exec(text))) needs[m[1]] = 'is shown without its sign (gbpAbs)';
-  Object.keys(lesson.results || {}).forEach(function (k) { if (lesson.results[k].as === 'gbpAbs') needs[k] = 'is shown without its sign (as: \'gbpAbs\')'; });
-  while ((m = worded.exec(text))) if (!needs[m[1]]) needs[m[1]] = 'is followed by a word that says which way it goes';
-  Object.keys(needs).forEach(function (k) {
-    if (Object.prototype.hasOwnProperty.call(lesson.inputs || {}, k)) return;   // typed in the content file, where its sign is plain
-    var r = (lesson.results || {})[k];
-    if (r && r.sign === undefined) out.push('result "' + k + '" ' + needs[k] + ': declare sign: \'positive\' or \'negative\'');
-  });
-  Object.keys(lesson.results || {}).forEach(function (k) {
-    var r = lesson.results[k];
-    if (r.sign === undefined) return;
-    if (!(r.sign === 'positive' ? nums.values[k] > 0 : r.sign === 'negative' ? nums.values[k] < 0 : false)) out.push('result "' + k + '" is declared ' + r.sign + ' but comes to ' + nums.values[k]);
-  });
-  return out;
-}
 var signedCount = 0;
 
 var TYPED_FIGURES = {
@@ -1288,6 +1046,11 @@ lessons.forEach(function (entry) {
   assert.ok(pageProblems(broken(partialsGen.open('cookie-banner'), '<!-- gone -->'), entry, partials, sitemap).length >= 1, 'a missing partial is caught');
   var firstMb = /<div class="mb">[\s\S]*?<\/div>/.exec(html);
   if (firstMb) assert.ok(mathsProblems(lesson, html.replace(firstMb[0], firstMb[0].replace(/\d(?=\D*<\/div>$)/, function (d) { return String((Number(d) + 1) % 10); }))).length >= 1, 'a changed digit in a maths box is caught');
+  var mbTyped = JSON.parse(JSON.stringify(lesson)), seenMb = false;
+  allBlocks(mbTyped, function (b) { if (!seenMb && b && b.mb) { b.mb[b.mb.length - 1] += ' + 2'; seenMb = true; } });
+  var keptCount = lessonChecks.stats.workingChecked;
+  if (seenMb) assert.ok(mathsProblems(mbTyped, html).some(function (p) { return /a number is typed in a maths box/.test(p); }), 'a number typed in a maths box is caught');
+  lessonChecks.stats.workingChecked = keptCount;
   var shuffled = JSON.parse(JSON.stringify(lesson));
   shuffled.sections[0].body.pop();
   assert.ok(structureProblems(shuffled, html).length >= 1, 'a section without its recap is caught');
@@ -1380,4 +1143,5 @@ if (failures.length) {
   console.error('Lessons: built from content files to the lesson standard (.claude/rules/lesson-standard.md).\n  ' + failures.join('\n  '));
   process.exit(1);
 }
+workingChecked += lessonChecks.stats.workingChecked;
 console.log('lessons: ' + lessons.length + ' lesson page(s) match their content, the standard\'s order, Term-before-use, recomputed maths, shared styles and partials; ' + workingChecked + ' line(s) of working reproduce the result shown; ' + practiceQuestions + ' practice question(s) show and mark the answer worked out again; ' + nudgedChecked + ' check(s) of working with an input moved (' + NUDGE_ONLY_COUNT + ' listed as adding up only at the lesson\'s figures); ' + typedCount + ' typed figure(s) listed; ' + signedCount + ' figure(s) whose direction is in words declare their sign; ' + EMPTY_COUNT + ' question(s) excused from naming an assumption; ' + toolsBuilt.length + ' tool(s) in place with their scripts');

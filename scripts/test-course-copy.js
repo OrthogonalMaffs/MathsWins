@@ -8,8 +8,8 @@
 var assert = require('assert');
 var cards = require('./build-course-cards.js');
 
-// The standing rules forbid marketing language; each of these has had to be removed by hand before.
-var BANNED = ['!', 'secret', 'guarantee', "they don't want", 'truth', 'kills', 'exposing', 'evaporate', 'demolish', 'brutal', 'taught by', 'scenarios', 'of traders lose', "Here's what"];
+// The one list of marketing phrases: scripts/marketing-phrases.js.
+var BANNED = require('./marketing-phrases.js').BANNED;
 var FIELDS = ['name', 'desc', 'tile', 'meta'];
 
 // One line per banned phrase found: course, field and phrase. Case-insensitive.

@@ -52,7 +52,7 @@ academy/                            # Courses (see academy-courses.md)
   baccarat/
     module-1/ … module-4/           # Lesson pages, as poker/module-1/; the course page only lists and sells them
   trading/
-    module-1/ … module-3/           # Lesson pages, as poker/module-1/; the later modules still open in the course page (see PROJECT.md §Roadmap)
+    module-1/ … module-6/           # Lesson pages, as poker/module-1/; the course page only lists and sells them
   options/
     module-1/ … module-10/          # Lesson pages, as poker/module-1/; the course page only lists and sells them
   crypto-trading/
@@ -112,8 +112,8 @@ learn/                              # Articles
   how-to-calculate-poker-odds/
   how-to-calculate-pot-odds/
   is-card-counting-illegal-uk/
-  overround-explained/
-  salary-sacrifice-explained/
+  overround-explained/              # Built, as salary-sacrifice-explained/
+  salary-sacrifice-explained/       # Built by scripts/build-articles.js from scripts/data/articles/ (article-standard.md); never edited by hand
   what-is-impermanent-loss/
   why-your-pay-rise-is-making-you-poorer/
 
@@ -162,6 +162,10 @@ scripts/
   build-lessons.js                  # Lesson pages (academy/<course>/module-N/) from data/lessons/
   lessons-index.js                  # Finds the lessons from their content files; the only list of them
   data/lessons/<course>/<NN>.js     # One lesson's content and example inputs. Build-time only
+  build-articles.js                 # Learn articles (learn/<slug>/) from data/articles/ (article-standard.md)
+  data/articles/<slug>.js           # One article's content, inputs, tax figures by path, and sources. Build-time only
+  content-checks.js                 # The checks lessons and articles share: figures worked again, working, nudges, typed numbers, line lengths, signs, styles
+  marketing-phrases.js              # The one list of marketing and advice wording the site's copy may not use
   build-course-cards.js             # Course cards on index.html and academy/index.html, from pricing.js
   build-course-jsonld.js            # Course JSON-LD in each course page's <head> (name, description, entry price), from pricing.js
   build-related-tiles.js            # "More in the Academy" tiles on every course page, from each course's tile and related in pricing.js
@@ -185,6 +189,7 @@ scripts/
   test-maths-boxes.js               # Maths boxes use the shared rule and the one source convention
   test-course-screens.js            # On every course page the screens are siblings and <div> tags balance
   test-lessons.js                   # Every lesson page matches its content file and the lesson standard
+  test-articles.js                  # Every article page matches its content file and the article standard
   working-check.js                  # The one check that shown working gives the shown result, and the one reader of shown figures and bounds (readShown); used by test-lessons.js and the tool tests
   test-working-check.js             # working-check.js: a correct rounding passes at any size of figure, superscript powers, bounds as results, bounds refused as operands
   tool-harness.js                   # Runs lesson tools in Node in a stand-in page; used by test-betting-tools.js, test-lottery-tools.js and test-casino-tools.js
