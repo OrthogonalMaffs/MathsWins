@@ -112,6 +112,20 @@ check(count(grown, (N + 1) + ' free ') === 3 && grown.indexOf('"numberOfItems":'
   'adding a tool to the list should change every count');
 check(gen.applyToHtml(grown, data) === html, 'regenerating from the real list should restore the page exactly');
 
+// The card copy uses no marketing or advice wording (scripts/marketing-phrases.js, the list the course copy and articles use).
+var phrases = require('./marketing-phrases.js');
+function copyProblems(tools) {
+  var out = [];
+  tools.forEach(function (t) {
+    ['title', 'desc', 'course'].forEach(function (f) {
+      var v = String(t[f] == null ? '' : t[f]).toLowerCase();
+      phrases.BANNED.concat(phrases.ADVICE).forEach(function (p) { if (v.indexOf(p.toLowerCase()) !== -1) out.push(t.slug + ' ' + f + ' says "' + p + '": no marketing or advice wording in tool copy'); });
+    });
+  });
+  return out;
+}
+copyProblems(require('./data/tools.js').TOOLS).forEach(function (p) { failures.push(p); });
+check(copyProblems([{ slug: 'x', desc: 'A lay-off for guaranteed profit.' }]).length === 1, 'the tool copy check catches a banned phrase');
 failures.forEach(function (f) { console.error('FAIL ' + f); });
 if (failures.length) process.exit(1);
 console.log('tools hub: ' + N + ' tools in the list, ' + folders.length + ' tool folders, ' + hrefs.length + ' cards, ' + seen + ' counts on the page all say ' + N + '.');

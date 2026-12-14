@@ -104,6 +104,7 @@ function make(opts) {
     cmp: function (v) { return v === true ? '&gt;' : '&lt;'; },
     count: function (v) { assert.ok(Number.isInteger(Math.round(v * 1e6) / 1e6), 'count from a whole number'); return money(Math.round(v), 0).slice(1); },
     pct2: function (v) { return notCertain(v, (Math.round(v * 10000) / 100).toFixed(2) + '%'); },
+    pct3: function (v) { return notCertain(v, (Math.round(v * 100000) / 1000).toFixed(3) + '%'); },
     pp1: function (v) { var p = (Math.round(v * 1000) / 10).toFixed(1); return p + (p === '1.0' ? ' point' : ' points'); },
     oneIn: function (v) { var n = 1 / v; return '1 in ' + (n < 10 ? (Math.round(n * 10) / 10).toFixed(1) : money(Math.round(n), 0).slice(1)); }
   };
@@ -190,7 +191,7 @@ function make(opts) {
   // Inputs that are constants of the arithmetic, not figures of an example: one
   // whole, two, a half, nothing, and the orderings of three, five or seven cards.
   var CONSTANTS = ['whole', 'two', 'half', 'halves', 'none', 'even', 'order3', 'order5', 'order7', 'six'];
-  var STEP = { int: 1, count: 1, gbp: 1, gbpRound: 1, countRound: 1, chipsSigned: 1, pct0: 0.01, pct1: 0.001, pct2: 0.0001, pp1: 0.001, dec1: 0.1, dec2: 0.01, dec3: 0.001, dec4: 0.0001, dec6: 0.000001, signed1: 0.1, signed2: 0.01, gbpAbs: 0.01, gbpSigned: 0.01, gbp4: 0.0001 };
+  var STEP = { int: 1, count: 1, gbp: 1, gbpRound: 1, countRound: 1, chipsSigned: 1, pct0: 0.01, pct1: 0.001, pct2: 0.0001, pct3: 0.00001, pp1: 0.001, dec1: 0.1, dec2: 0.01, dec3: 0.001, dec4: 0.0001, dec6: 0.000001, signed1: 0.1, signed2: 0.01, gbpAbs: 0.01, gbpSigned: 0.01, gbp4: 0.0001 };
   function inputSteps(lesson) {
     var shownAs = {};
     JSON.stringify(lesson, function (k, v) {
