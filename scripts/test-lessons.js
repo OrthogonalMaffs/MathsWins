@@ -207,6 +207,15 @@ function phiAsymptotic(x) {
   var got = builder.FUNCTIONS.phi(x), want = phiAsymptotic(x);
   assert.ok(Math.abs(got - want) / want < 1e-6, 'phi(' + x + ') is ' + want + ' within 1e-6 relative, not ' + got);
 });
+// The test's own phi works the far tails too, so a lesson figure built on one is worked out again, not taken as 0.
+[[-9, 1.1285884e-19], [-10, 7.6198530e-24]].forEach(function (c) {
+  var got = phiByArea(c[0]);
+  assert.ok(got > 0 && Math.abs(got - c[1]) / c[1] < 1e-6, "the test's phi(" + c[0] + ') is ' + c[1] + ' within 1e-6 relative, not ' + got);
+});
+[-9, -9.5247, -12, -20, -37].forEach(function (x) {
+  var got = phiByArea(x), want = phiAsymptotic(x);
+  assert.ok(Math.abs(got - want) / want < 1e-6, "the test's phi(" + x + ') is ' + want + ' within 1e-6 relative, not ' + got);
+});
 assert.ok(Math.abs(builder.FUNCTIONS.phi(9) - (1 - 1.1286e-19)) < 1e-15 && builder.FUNCTIONS.phi(6) < 1 && builder.FUNCTIONS.phi(-6) > 0, 'phi above 5 is one less the tail');
 [-5.5, -5, -4.99, 5, 5.5].forEach(function (x) {
   assert.ok(Math.abs(builder.FUNCTIONS.phi(x) - (x < 0 ? phiAsymptotic(x) : 1 - phiAsymptotic(-x))) < 1e-9, 'phi is continuous where the tail takes over, at ' + x);

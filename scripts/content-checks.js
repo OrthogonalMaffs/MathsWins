@@ -37,13 +37,17 @@ function kindOf(b) {
 // A second, separate way to work the numbers out, so a fault in the builder's
 // own arithmetic or formatting cannot agree with itself.
 // The formula functions, worked out here without the builder's code. phi, the
-// share of a normal curve below x, is added up as an area (Simpson's rule).
+// share of a normal curve below x, is added up as an area (Simpson's rule): the
+// tail below -|x| directly, over the twelve standard deviations beyond it (the
+// rest is below 1e-30 of it), so a far tail keeps its relative precision
+// instead of being lost against one half; above nought, one less that tail.
+function normalTail(y) {
+  var a = y - 12, n = 4000, h = (y - a) / n, area = 0, f = function (t) { return Math.exp(-t * t / 2); };
+  for (var i = 0; i <= n; i++) area += f(a + i * h) * (i === 0 || i === n ? 1 : i % 2 ? 4 : 2);
+  return area * h / 3 / Math.sqrt(2 * Math.PI);
+}
 function phiByArea(x) {
-  if (x < -8) return 0;
-  if (x > 8) return 1;
-  var n = 4000, h = x / n, area = 0, f = function (t) { return Math.exp(-t * t / 2); };
-  for (var i = 0; i <= n; i++) area += f(i * h) * (i === 0 || i === n ? 1 : i % 2 ? 4 : 2);
-  return 0.5 + area * h / 3 / Math.sqrt(2 * Math.PI);
+  return x <= 0 ? normalTail(x) : 1 - normalTail(-x);
 }
 var FORMULA_FUNCTIONS = { sqrt: function (x) { return Math.pow(x, 0.5); }, exp: function (x) { return Math.pow(Math.E, x); }, ln: function (x) { return Math.log2(x) * Math.LN2; }, phi: phiByArea };
 
