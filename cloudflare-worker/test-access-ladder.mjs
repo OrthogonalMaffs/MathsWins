@@ -12,8 +12,9 @@
 //  - flags are replaced from every fresh Worker response, left alone on a
 //    stale one, and cleared on sign-out;
 //  - the buy section: hidden with full access, "Owned" on a lower tier;
-//  - the course pages themselves: one guard in loadMod, data-module on every
-//    card, no inline access check, no hand-written tier ranges;
+//  - the course pages themselves: every card, with data-module, a link to its
+//    lesson page; nothing opens a module in the page (no loadMod); no inline
+//    access check, no hand-written tier ranges;
 //  - the lesson pages (academy/<slug>/module-N/): the real assets/lesson.js
 //    shows the lesson exactly when canOpen allows the module.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -393,9 +394,11 @@ const session = (products, extra = {}) => () => ({
 }
 
 // --- 5. The course pages ---------------------------------------------------------
+// Every module of every course is a lesson page, so a course page only lists and
+// sells them: every card is a link to its lesson page, and nothing opens a module
+// in the page (no loader, no module data, no in-page answer checker).
 const ALL = { ...Object.fromEntries(Object.entries(LADDER).map(([s, c]) => [s, c.modules])), ...SINGLE };
-for (const [slug, modules] of Object.entries(ALL)) {
-  const html = readFileSync(join(root, 'academy', slug, 'index.html'), 'utf8');
+function checkCoursePage(slug, modules, html) {
   assert.ok(!/Access check/i.test(html), `${slug}: inline access check`);
   assert.ok(!/ACCESS CONTROL/.test(html), `${slug}: inline access control`);
   assert.ok(!/getItem\(\s*['"]mw_(access|premium)/.test(html), `${slug}: reads a purchase flag itself`);
@@ -403,80 +406,33 @@ for (const [slug, modules] of Object.entries(ALL)) {
   assert.equal((html.match(/id="mw-buy-section"/g) || []).length, 1, `${slug}: one buy section`);
   assert.ok(html.indexOf('/assets/pricing.js') < html.indexOf('/auth/mw-auth.js') && html.includes('/assets/pricing.js'), `${slug}: pricing.js before mw-auth.js`);
 
-  // Every card: data-module 1..N in order. A card is either a <div> that opens
-  // the module in the page (the id loadMod is given must match), or, for a
-  // module with its own lesson page, a link to exactly that page.
-  const cards = [...html.matchAll(/<(div|a) class="mc( locked)?"([^>]*)>/g)].map((c) => ({ tag: c[1], locked: !!c[2], 2: c[3] }));
+  // Every card: data-module 1..N in order, each a link to exactly that module's
+  // lesson page (free for Module 1, locked for the rest). A <div> card is matched
+  // too, so that one opening a module in the page is caught.
+  const cards = [...html.matchAll(/<(div|a) class="mc( locked)?"([^>]*)>/g)].map((c) => ({ tag: c[1], locked: !!c[2], attrs: c[3] }));
   assert.equal(cards.length, modules, `${slug}: card count`);
   const lessonModules = LESSONS.filter((l) => l.course === slug).map((l) => l.module);
   cards.forEach((c, i) => {
-    const n = Number((c[2].match(/data-module="(\d+)"/) || [])[1]);
+    const n = Number((c.attrs.match(/data-module="(\d+)"/) || [])[1]);
     assert.equal(n, i + 1, `${slug}: card ${i + 1} data-module`);
     assert.equal(c.locked, n !== 1, `${slug}: card ${n} default lock`);
-    assert.equal(c.tag === 'a', lessonModules.includes(n), `${slug}: card ${n} is a link exactly when the module has a lesson page`);
-    if (c.tag === 'a') {
-      assert.equal((c[2].match(/href="([^"]*)"/) || [])[1], `/academy/${slug}/module-${n}/`, `${slug}: card ${n} links to its lesson page`);
-      assert.ok(!/onclick=/.test(c[2]), `${slug}: card ${n} is a plain link`);
-      return;
-    }
-    const arg = (c[2].match(/onclick="loadMod\(([^)]*)\)"/) || [])[1];
-    const fromArg = /^\d+$/.test(arg) ? Number(arg) + 1 : Number(arg.replace(/\D/g, ''));
-    assert.equal(fromArg, n, `${slug}: card ${n} opens module ${fromArg}`);
+    assert.ok(lessonModules.includes(n), `${slug}: Module ${n} has no lesson page; every module is a lesson page`);
+    assert.equal(c.tag, 'a', `${slug}: card ${n} opens in the page; every card is a link to its lesson page`);
+    assert.equal((c.attrs.match(/href="([^"]*)"/) || [])[1], `/academy/${slug}/module-${n}/`, `${slug}: card ${n} links to its lesson page`);
+    assert.ok(!/onclick=/.test(c.attrs), `${slug}: card ${n} is a plain link`);
   });
-  // Nothing on the page, card or not (a start button, say), opens in the page a
-  // module that has a lesson page: it would call a loader with no content for it.
-  for (const call of html.matchAll(/onclick="loadMod\(([^)]*)\)"/g)) {
-    const m = /^\d+$/.test(call[1]) ? Number(call[1]) + 1 : Number(call[1].replace(/\D/g, ''));
-    assert.ok(!lessonModules.includes(m), `${slug}: something on the page calls loadMod for Module ${m}, which has a lesson page; link to /academy/${slug}/module-${m}/ instead`);
-  }
-  // A module that moved to a lesson page leaves no content behind in the course page.
-  for (const n of lessonModules) {
-    assert.ok(!new RegExp(`\\b(TUTORIALS|SCENARIOS|TOOLS)\\.p${n}\\b`).test(html), `${slug}: Module ${n} has a lesson page but still has content in the course page`);
-  }
 
-  // A course whose modules all have lesson pages has nothing that opens in the
-  // page: no loader, no module data and no in-page answer checker may remain.
-  const opensInPage = cards.some((c) => c.tag === 'div');
-  if (!opensInPage) {
-    assert.ok(!/function loadMod\(/.test(html), `${slug}: every module has a lesson page, but loadMod is still in the course page`);
-    assert.ok(!/\b(TUTORIALS|SCENARIOS|TOOLS)\s*=/.test(html), `${slug}: every module has a lesson page, but module data is still in the course page`);
-    assert.ok(!/function checkQAnswer\(/.test(html), `${slug}: every module has a lesson page, but the old answer checker is still in the course page`);
-    assert.ok(!/onclick="(loadMod|startScenarios|advSc|back)\(/.test(html), `${slug}: a button still calls the removed in-page engine`);
-    // Any other piece of the old engine, by name, however it is defined or assigned.
-    const old = html.match(/\b(loadMod|startScenarios|loadSc|showRes|advSc|checkQAnswer|modSummary|MOD_NAMES)\b/);
-    assert.ok(!old, `${slug}: every module has a lesson page, but "${old && old[0]}" from the old in-page engine is still in the course page`);
-    assert.ok(!/id="(lesson|results)"/.test(html), `${slug}: every module has a lesson page, but an in-page lesson or results screen is still in the course page`);
-  }
-  if (opensInPage) {
-  // loadMod starts with the guard, for this slug.
-  const lm = html.match(/function loadMod\((\w+)\) ?\{\s*([^\n]*)/);
-  assert.ok(lm, `${slug}: loadMod`);
-  const n = lm[1] === 'i' || lm[1] === 'idx' ? `${lm[1]}+1` : `parseInt(String(${lm[1]}).replace(/\\D/g,''),10)`;
-  assert.ok(lm[2].startsWith(`if(window.mwAuth&&!mwAuth.canOpen('${slug}',${n}))return;`), `${slug}: loadMod guard is the first statement`);
-  assert.equal((html.match(/function loadMod\(/g) || []).length, 1);
-
-  // Run the page's real guard expression against mwAuth for a locked and an open module.
-  const guard = new Function('window', 'mwAuth', lm[1], `${lm[2].match(/^if\([^;]*\)return;/)[0].replace('return;', 'return "blocked";')} return "opened";`);
-  const page = await load(slug, {});
-  const idFor = (k) => { const a = cards[k - 1][2].match(/loadMod\(([^)]*)\)/)[1]; return /^\d+$/.test(a) ? Number(a) : a.replace(/'/g, ''); };
-  // These checks run loadMod's guard, so they use only cards that open in the
-  // page (<div> cards). A module whose card is a link has no loadMod: who sees
-  // its lesson page is checked in the lesson-page section below. A course with
-  // no <div> card left has no in-page guard to check here.
-  const firstLocked = cards.findIndex((c, i) => i > 0 && c.tag === 'div') + 1;
-  const lastInPage = cards.map((c) => c.tag).lastIndexOf('div') + 1;
-  if (lastInPage > 0) {
-    if (cards[0].tag === 'div') assert.equal(guard(page.sandbox, page.mwAuth, idFor(1)), 'opened', `${slug}: Module 1 opens`);
-    if (firstLocked > 1) {
-      assert.equal(guard(page.sandbox, page.mwAuth, idFor(firstLocked)), 'blocked', `${slug}: loadMod(locked) does nothing`);
-      assert.equal(guard(page.sandbox, page.mwAuth, idFor(lastInPage)), 'blocked');
-      // An owner of the whole course gets through the same guard to the last module that opens in the page.
-      const owner = await load(slug, { [`mw_access_${slug}`]: LADDER[slug] ? top(slug) : 'true' });
-      assert.equal(guard(owner.sandbox, owner.mwAuth, idFor(lastInPage)), 'opened', `${slug}: owner opens the last module`);
-    }
-    assert.equal(guard(page.sandbox, page.mwAuth, 'nonsense'), 'blocked');
-  }
-  }
+  // Nothing on the page opens a module in the page: no loader, no module data,
+  // no in-page answer checker, and no button that calls them.
+  assert.ok(!/function loadMod\(/.test(html), `${slug}: loadMod is in the course page; every module is a lesson page`);
+  assert.ok(!/\b(TUTORIALS|SCENARIOS|TOOLS)\s*=/.test(html), `${slug}: module data is in the course page`);
+  assert.ok(!/\b(TUTORIALS|SCENARIOS|TOOLS)\.p\d+\b/.test(html), `${slug}: module content is in the course page`);
+  assert.ok(!/function checkQAnswer\(/.test(html), `${slug}: the old answer checker is in the course page`);
+  assert.ok(!/onclick="(loadMod|startScenarios|advSc|back)\(/.test(html), `${slug}: a button calls the removed in-page engine`);
+  // Any other piece of the old engine, by name, however it is defined or assigned.
+  const old = html.match(/\b(loadMod|startScenarios|loadSc|showRes|advSc|checkQAnswer|modSummary|MOD_NAMES)\b/);
+  assert.ok(!old, `${slug}: "${old && old[0]}" from the old in-page engine is in the course page`);
+  assert.ok(!/id="(lesson|results)"/.test(html), `${slug}: an in-page lesson or results screen is in the course page`);
 
   // No hand-written tier ranges outside module content: none in the landing
   // markup (everything before the first <script> that follows the cards).
@@ -491,6 +447,18 @@ for (const [slug, modules] of Object.entries(ALL)) {
       assert.equal((landing.match(new RegExp(`data-tier="${tier}"`, 'g')) || []).length, 1, `${slug}: one ${tier} buy box`);
     }
   }
+}
+const coursePages = Object.entries(ALL).map(([slug, modules]) => [slug, modules, readFileSync(join(root, 'academy', slug, 'index.html'), 'utf8')]);
+for (const [slug, modules, html] of coursePages) checkCoursePage(slug, modules, html);
+
+// Self-test: a real course page with Module 2's card turned back into one that
+// opens in the page fails.
+{
+  const [slug, modules, html] = coursePages[0];
+  const card = new RegExp(`<a class="mc locked" data-module="2" href="/academy/${slug}/module-2/">`);
+  assert.ok(card.test(html), `self-test: ${slug} has Module 2's lesson link card`);
+  const inPage = html.replace(card, '<div class="mc locked" data-module="2" onclick="loadMod(2)">');
+  assert.throws(() => checkCoursePage(slug, modules, inPage), /opens in the page/, 'self-test: an in-page card on a course page fails');
 }
 
 // --- 6. The lesson pages -----------------------------------------------------------
