@@ -661,6 +661,6 @@ function main(argv) {
   return 0;
 }
 
-module.exports = { render: render, compute: compute, evaluate: evaluate, fill: fill, card: card, context: context, load: load, tierLinks: tierLinks, titleCase: titleCase, FORMATS: FORMATS, FUNCTIONS: FUNCTIONS, ASSUMPTIONS: ASSUMPTIONS, withAssumptions: withAssumptions, TOKEN: TOKEN, TAGS: TAGS, TOOLS: TOOLS };
+module.exports = { renderer: renderer, esc: esc, render: render, compute: compute, evaluate: evaluate, fill: fill, card: card, context: context, load: load, tierLinks: tierLinks, titleCase: titleCase, FORMATS: FORMATS, FUNCTIONS: FUNCTIONS, ASSUMPTIONS: ASSUMPTIONS, withAssumptions: withAssumptions, TOKEN: TOKEN, TAGS: TAGS, TOOLS: TOOLS };
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));

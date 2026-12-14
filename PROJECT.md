@@ -104,7 +104,7 @@ To change a price: **any new Stripe price must be added to `PRICE_MAP` in `worke
 
 **Games (7, free):** Countdown Numbers, Cryptarithmetic Club, Don't Press It, Memory Matrix, RPS vs Machine, Sudoku Duel, Towers of Hanoi.
 
-**Learn articles (7):** How to Calculate Poker Odds, How to Calculate Pot Odds, Is Card Counting Illegal in the UK?, Overround Explained, Salary Sacrifice Explained, What Is Impermanent Loss?, Why Your Pay Rise Is Making You Poorer.
+**Learn articles (7; built from content files to the article standard as they are rebuilt, from 14 Dec 2026):** How to Calculate Poker Odds, How to Calculate Pot Odds, Is Card Counting Illegal in the UK?, Overround Explained, Salary Sacrifice Explained, What Is Impermanent Loss?, Why Your Pay Rise Is Making You Poorer.
 
 **Sitemap:** 68 URLs.
 
@@ -235,6 +235,13 @@ Roles, workflow, engineering ethos, the seven-field task contract and CC rules l
 5. Advice becomes facts: no "never risk more than 1–2%"; the figures for each size instead.
 6. Errors corrected so far: a EUR/USD pip is $10 a lot, not £10; UK retail leverage is at most 30:1, not 50:1; a run of ten losses in 500 trades at 45% wins is 43.3%, not "almost certain"; option prices come from risk-neutral, not real-world, probabilities; at 10× leverage with a 3.5% daily move (driftless random walk), liquidation comes within a day 0.43%, a week 28.1% and 30 days 60.3% of the time, not the old 0.35%, 5.2% and 15.8%; at 2% risked a 20% fall is about 6.4 times as likely as at 1%, not "double"; the Black-Scholes call at S £100, K £100, three months, 5%, 20% is £4.61 (4.61499…), not £4.62, and at 40% volatility £8.55, not £8.77; delta is not the chance of ending in the money (that is N(d₂), risk-neutral); an at-the-money straddle's delta is 2N(d₁) − 1, not nought; an at-the-money call loses more between 180 and 30 days out than in its last 30 days; impermanent loss at ten times the price is −42.50%, not −42.54%; a £6.50 call implies a volatility of 29.58% at 5%, not "≈ 28.5%"; the Kelly fraction for a bet that wins 2 with chance 70% and loses 3 is 25% of the account at risk, not 16.7%; in the earnings case the call alone breaks even at £156.50, not £162.50 (the straddle's break-even); 100% APR compounded quarterly is 144.14% APY, not 114.4%, monthly 161.30%, not 126.8%, and 500% APR daily 14,246%, not 14,641%; the old "optimal compounding frequency = √(2 × gas × APR)" had no consistent units and is replaced by working out every number of compoundings.
 
+
+**14 Dec 2026, Learn articles rebuild** (plan and audit: the project doc `claude/learn-articles-plan.md`; Jon chose the recommended option on all four decisions):
+1. Articles are built from content files (`scripts/data/articles/`, `scripts/build-articles.js`) to the article standard (`.claude/rules/article-standard.md`), with the lesson builder's code and checks shared through `scripts/content-checks.js`. Tax figures come from `assets/tax-rates.js`; every money figure and percentage is worked, never typed; facts carry a source and a checked date.
+2. Both poker articles stay, with split scope (poker odds: outs, equity, the Rule of 2 and 4; pot odds: the price, ratios and implied odds), each linking to the other.
+3. Card counting's edge is the Blackjack course engine's figure for its game at a stated spread and penetration, with a published figure where a reliable source is found.
+4. The pay-rise article is rebased on the latest published pay and CPI figures, with the threshold freeze to April 2031, and without political verdicts.
+5. Errors corrected so far: salary sacrifice saves the National Insurance on the amount reaching the pension (£240 a year on £3,000 at the basic rate), not the £672 or £1,032 the old page gave by comparing unequal pension amounts; a higher-rate taxpayer claims the extra relief through Self Assessment, so it is not a sacrifice saving; from 6 April 2029 only the first £2,000 sacrificed a year is free of National Insurance; a ten-leg accumulator at a 105% book a leg returns 61.4p in the pound, a loss of 38.6p, not 63p.
 ---
 
 ## Open Items
