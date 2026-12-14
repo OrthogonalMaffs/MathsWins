@@ -21,6 +21,8 @@ module.exports = {
   title: 'How to calculate poker odds, step by step',
   description: 'Counting unseen cards and outs, the exact chance of hitting a draw by the river, and how close the Rule of 2 and 4 comes, worked through.',
   checked: '14 December 2026',
+  // The Learn index: which group the card sits in, its label, and its place in the group.
+  hub: { topic: 'betting', eyebrow: 'Poker', order: 1 },
   sub: 'Counting the cards you can\'t see, counting the ones that help, and turning that into a chance: exactly, and by the quick rule players use at the table.',
   one: 'The chance of hitting a draw is the cards that help divided by the cards you can\'t see; the Rule of 2 and 4 is a quick estimate of it that runs high for big draws.',
 

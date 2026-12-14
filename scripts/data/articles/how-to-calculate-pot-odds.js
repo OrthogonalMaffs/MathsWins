@@ -20,6 +20,8 @@ module.exports = {
   title: 'How to calculate pot odds in poker',
   description: 'The price of a call as a share of the pot, as a ratio, against your chance of winning, and with implied odds: worked through with the arithmetic.',
   checked: '14 December 2026',
+  // The Learn index: which group the card sits in, its label, and its place in the group.
+  hub: { topic: 'betting', eyebrow: 'Poker', order: 3 },
   sub: 'What share of the final pot a call puts in, how that compares with the chance of winning it, what the call is worth on average, and what implied odds add.',
   one: 'A call pays its way on average when your chance of winning is more than the share of the final pot your call makes up.',
 

@@ -17,6 +17,8 @@ module.exports = {
   title: 'How salary sacrifice works, with the maths',
   description: 'Salary sacrifice against a personal pension contribution, like for like: the saving is National Insurance, worked through at basic and higher rate.',
   checked: '14 December 2026',
+  // The Learn index: which group the card sits in, its label, and its place in the group.
+  hub: { topic: 'finance', eyebrow: 'Pensions and tax', order: 1 },
   sub: 'What salary sacrifice saves, compared fairly with paying into a pension yourself, and what else a lower salary changes. Figures for {tax year}, England, Wales and Northern Ireland.',
   one: 'For the same amount reaching your pension, salary sacrifice saves the National Insurance on it, and nothing more in tax; what else it changes comes with a lower salary.',
 

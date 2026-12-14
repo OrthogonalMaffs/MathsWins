@@ -18,6 +18,8 @@ module.exports = {
   title: 'How bookmaker odds work: overround explained',
   description: 'What a bookmaker\'s prices add up to, what that margin costs per pound staked, and how it multiplies through an accumulator, worked through.',
   checked: '14 December 2026',
+  // The Learn index: which group the card sits in, its label, and its place in the group.
+  hub: { topic: 'betting', eyebrow: 'Sports betting', order: 2 },
   sub: 'Turning prices into chances, adding them up, and what the excess over a whole costs: on a single bet, a match, a race and an accumulator.',
   one: 'A bookmaker\'s prices, turned into chances, add up to more than a whole; the excess is the margin, and on an accumulator it is taken again on every leg.',
 
