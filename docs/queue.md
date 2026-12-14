@@ -708,7 +708,7 @@ TASK: Replace Options Module 9's typed far-tail chance with a formula over its o
 
 ROOT CAUSE: scripts/data/lessons/options/09.js types `tailFar: 1.65512e-21` (the chance of a move beyond 9.5247 standard deviations either way) as an input, because the builder's phi returned 0 below −8. Since Q19 (#83) phi works far tails to 1e-6 relative, so the figure can follow the lesson's inputs instead of being typed.
 
-CLASS CHECK: No: this is one lesson's content, the last figure typed for that reason (`grep -rn "e-2[0-9]" scripts/data/lessons/` finds only this one). The shared fix (phi) is already in.
+CLASS CHECK: No: this is one lesson's content, the last figure typed for that reason (`grep -rnE "[0-9]e-[0-9]{2}" scripts/data/lessons/` finds only this one). The shared fix (phi) is already in.
 
 EXACT CHANGE:
 1. scripts/data/lessons/options/09.js: remove `tailFar` from `inputs` and add to `results`: `tailFar: { is: 'two * phi(none - fall / (vol / sqrt(days)))', as: 'dec6' }` (the result's format is never shown; the figure is used only by yearsFar), placed before `yearsFar`. Remove the input's comment, and change the file's header note: the chance is now worked by the builder's phi and checked against the options engine (engineChecks, `beyond`).
