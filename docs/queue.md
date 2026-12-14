@@ -699,7 +699,7 @@ STOP IF: any course page fails the stricter check (report it; do not edit the pa
 
 ---
 
-## Q22. Options Module 9: work its far tail as a formula, now that phi can
+## Q22. Options Module 9: work its far tail as a formula, now that phi can (amended 14 Dec, 17:50)
 
 CC builds this one. Branch `q/options-tail` from `main` after Q21.
 
@@ -708,20 +708,23 @@ TASK: Replace Options Module 9's typed far-tail chance with a formula over its o
 
 ROOT CAUSE: scripts/data/lessons/options/09.js types `tailFar: 1.65512e-21` (the chance of a move beyond 9.5247 standard deviations either way) as an input, because the builder's phi returned 0 below −8. Since Q19 (#83) phi works far tails to 1e-6 relative, so the figure can follow the lesson's inputs instead of being typed.
 
-CLASS CHECK: No: this is one lesson's content, the last figure typed for that reason (`grep -rnE "[0-9]e-[0-9]{2}" scripts/data/lessons/` finds only this one). The shared fix (phi) is already in.
+CLASS CHECK: Amended after the run stopped: the test's own, independent phi (phiByArea in scripts/content-checks.js) has the same fault Q19 fixed in the builder's: it returns 0 below −8, so the test cannot work this figure out again. PC's scoping error: Q19 fixed one of the two implementations. That is a shared-layer fix and is now step 4. The content change itself is local: the last figure typed for that reason (`grep -rnE "[0-9]e-[0-9]{2}" scripts/data/lessons/` finds only this one). The shared fix (phi) is already in.
 
 EXACT CHANGE:
 1. scripts/data/lessons/options/09.js: remove `tailFar` from `inputs` and add to `results`: `tailFar: { is: 'two * phi(none - fall / (vol / sqrt(days)))', as: 'dec6' }` (the result's format is never shown; the figure is used only by yearsFar), placed before `yearsFar`. Remove the input's comment, and change the file's header note: the chance is now worked by the builder's phi and checked against the options engine (engineChecks, `beyond`).
 2. Keep the `engineChecks` entry for tailFar as it is.
 3. Run `node scripts/build.js`.
+4. scripts/content-checks.js phiByArea: below 0, work the tail as a direct integral of the normal density from far below x up to x (Simpson's rule over [x − 12, x], or wider), so a far tail is a true small number and not 0; keep the result for x ≥ 0 as one less the tail of −x. It must stay a different method from the builder's phi (which uses a series), so the two still check each other. Add to scripts/test-lessons.js: phiByArea(−9) and phiByArea(−10) agree with Abramowitz and Stegun (1.1285884e-19, 7.6198530e-24) to 1e-6 relative, and with the builder's phi at −9, −10, −12 and −20 to 1e-6 relative.
 
-DO NOT TOUCH: any other lesson; the builder; the options engine and its test.
+DO NOT TOUCH: any other lesson; the builder; the options engine and its test; any part of content-checks.js other than phiByArea.
 
 SUCCESS CONDITION:
 - `grep -c "1.65512e-21" scripts/data/lessons/options/09.js` = 0.
 - academy/options/module-9/index.html is byte-identical before and after (git diff shows no change to it). If it changes, STOP.
 - Every test passes, and test-options-engine still checks tailFar against `beyond`.
 - Mutation, restored after: change `fall / (vol / sqrt(days))` to `fall / vol`: scripts/test-options-engine.js must fail.
+- Mutation, restored after: make phiByArea return 0 below −8 again: scripts/test-lessons.js must fail.
+- test-lessons' existing phi checks at −3 to 4 still agree with the builder to 1e-12.
 
 STOP IF: the built page changes; the engine check fails; anything else in the lesson uses tailFar in a way the formula would change.
 ```
