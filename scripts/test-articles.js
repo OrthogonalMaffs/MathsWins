@@ -167,11 +167,30 @@ articles.forEach(function (entry) {
   assert.throws(function () { builder.render(uncited, entry, ctx); }, /cites a source that is not in sources/, entry.slug + ': a citation without a source is refused');
   assert.ok(phraseProblems(html.replace('</main>', '<p>This is a no-brainer.</p></main>')).length >= 1, entry.slug + ': advice wording is caught');
   assert.ok(pageProblems(raw, html.replace(partialsGen.open('cookie-banner'), '<!-- gone -->'), entry, partials, sitemap).length >= 1, entry.slug + ': a missing partial is caught');
+  if (raw.taxYear) {
+    var stale = JSON.parse(JSON.stringify(raw)); stale.taxYear = '2019/20';
+    assert.throws(function () { builder.render(stale, entry, ctx); }, /tax table is for/, entry.slug + ': a taxYear the table has moved past is refused');
+  }
   if (raw.tax && Object.keys(raw.tax).length) {
     var both = JSON.parse(JSON.stringify(raw)); var name = Object.keys(raw.tax)[0]; both.inputs[name] = 1;
     assert.throws(function () { builder.render(both, entry, ctx); }, /both typed in inputs and named under tax/, entry.slug + ': a tax figure typed as an input is refused');
   }
 });
+
+// The Learn index: its cards are the generator's, and every article has exactly one.
+(function () {
+  var hub = read(builder.HUB), loaded = articles.map(builder.load);
+  if (builder.hubHtml(hub, loaded) !== hub) failures.push(builder.HUB + ': the cards differ from what scripts/build-articles.js makes: run node scripts/build.js');
+  articles.forEach(function (e) {
+    var n = hub.split('<a href="/learn/' + e.slug + '/" class="article-card">').length - 1;
+    if (n !== 1) failures.push(builder.HUB + ': ' + n + ' cards for ' + e.slug + '; there must be one');
+  });
+  var cardLinks = (hub.match(/<a href="\/learn\/([a-z0-9-]+)\/" class="article-card">/g) || []).length;
+  phraseProblems(hub).forEach(function (p) { failures.push(builder.HUB + ': ' + p); });
+  if (cardLinks !== articles.length) failures.push(builder.HUB + ': ' + cardLinks + ' cards for ' + articles.length + ' articles');
+  var noTopic = JSON.parse(JSON.stringify(loaded)); delete noTopic[0].hub;
+  assert.throws(function () { builder.hubHtml(hub, noTopic); }, /hub needs a topic/, 'an article without a hub entry is refused');
+})();
 
 if (failures.length) {
   console.error('Articles: built from content files to the article standard (.claude/rules/article-standard.md).\n  ' + failures.join('\n  '));
