@@ -728,3 +728,36 @@ SUCCESS CONDITION:
 
 STOP IF: the built page changes; the engine check fails; anything else in the lesson uses tailFar in a way the formula would change.
 ```
+
+---
+
+## Q23. Learn articles, batch B: card counting and the two poker articles
+
+Branch: `pc/articles-b` (PC's), one commit on `main` at 5841e2d (#86). If `main` is still there, open the PR straight from `pc/articles-b`; otherwise cherry-pick onto `q/articles-b` from `main`.
+
+```
+TASK: Land PC's commit 0f9c1f6 (card counting, poker odds and pot odds rebuilt as built articles; a pct3 format; tool card copy checked against the marketing list) on main through a pull request.
+
+ROOT CAUSE: The three articles are hand-written with wrong and unsourced figures (plan: claude/learn-articles-plan.md). Card counting gives "0.5–1.5%" and "0.5–1.0%" with no source, answers "the UK" from a section that extends only to England, Wales and Scotland, says split aces make "two blackjacks", and says casinos "cannot call the police" with no source. Pot odds works an implied-odds example as £15 ÷ £105 from a pot it has just put at £90 (it is £15 ÷ £90 = 16.7%) and gives 19.1% for a flush draw after the turn (9 ÷ 46 = 19.6%). The two poker articles repeat about half of each other. Separately, the tools hub's card copy is not checked against the marketing list, and two cards break it: free bet ("exchange lay-off for guaranteed profit") and Child Benefit ("why you should always claim").
+
+CLASS CHECK: Yes. The articles move onto the shared article builder (Q20). Card counting reads the edge at each true count from Blackjack Module 8's content file, so the engine-checked figures have one copy. The published figure needs three decimals (0.587%), so a pct3 format is added once to the shared formats (build-lessons.js FORMATS, content-checks.js SHOW and STEP, practice-check.js, lesson-standard.md), not rounded per page. Tool card copy is checked in scripts/test-tool-cards.js with the one list in scripts/marketing-phrases.js, as course copy and articles are.
+
+EXACT CHANGE:
+1. Confirm origin/pc/articles-b is at 0f9c1f62c746471601642030ab4a9b133bb613d0, one commit on 5841e2d, with tree c534db8ea81d109de61f85e371526579d298fe9d.
+2. The commit changes 17 files: new scripts/data/articles/is-card-counting-illegal-uk.js, how-to-calculate-poker-odds.js and how-to-calculate-pot-odds.js and the three rebuilt learn/ pages; scripts/build-lessons.js, scripts/content-checks.js, assets/practice-check.js and .claude/rules/lesson-standard.md (pct3); scripts/test-lessons.js (a pct3 marking case); scripts/test-headings.js ('UKSC' added to ABBREVIATIONS, for the case citation); scripts/test-tool-cards.js (the copy check and its self-test); scripts/data/tools.js and the regenerated tools/index.html (the two card lines); PROJECT.md (the 14 Dec decision block's corrections) and .claude/rules/directory-structure.md.
+3. Run `node scripts/build.js --check`, then the full test loop.
+4. Mutations, one at a time, each restored after (run `node scripts/build.js` after each change and after restoring): (a) in scripts/data/articles/how-to-calculate-pot-odds.js change `impliedPrice: { is: 'bet2 / implied'` to `impliedPrice: { is: 'bet2 / (implied + bet2)'`: scripts/test-articles.js must fail; (b) in scripts/data/articles/is-card-counting-illegal-uk.js change `perB: { is: 'wagered * advB'` to `perB: { is: 'wagered * advA'`: scripts/test-articles.js must fail; (c) in scripts/data/tools.js change `lay-off on an exchange that fixes the result` to `lay-off on an exchange for guaranteed profit`: scripts/test-tool-cards.js must fail.
+5. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: the impermanent loss and pay-rise articles and learn/index.html (batch C); any lesson content; any tool page other than the regenerated hub.
+
+SUCCESS CONDITION:
+- The commit and tree hashes match.
+- The build check is clean and every test passes; test-articles reports 5 article pages; test-lessons still reports 101 lesson pages.
+- `grep -c "0.587%" learn/is-card-counting-illegal-uk/index.html` ≥ 1, and `grep -c "two blackjacks" learn/is-card-counting-illegal-uk/index.html` = 0.
+- `grep -c "14.3%" learn/how-to-calculate-pot-odds/index.html` = 0.
+- `grep -ci "guaranteed profit" tools/index.html` = 0.
+- All three mutations fail and are restored.
+
+STOP IF: the branch isn't at 0f9c1f6; the build check or any test fails other than under a mutation; a mutation passes.
+```
