@@ -177,6 +177,7 @@ var FORMATS = {
   cmp: function (v) { return v ? '&gt;' : '&lt;'; },
   count: function (v) { return grouped(String(whole(v, 'count'))); },
   pct2: function (v) { return percentText(v, 2); },
+  pct3: function (v) { return percentText(v, 3); },
   pp1: function (v) { var p = (v * 100).toFixed(1); return p + (p === '1.0' ? ' point' : ' points'); },
   oneIn: function (v) { var n = 1 / v; return '1 in ' + (n < 10 ? n.toFixed(1) : grouped(String(Math.round(n)))); }
 };

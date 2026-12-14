@@ -109,9 +109,9 @@ games/                              # Games, one single-file page each
 
 learn/                              # Articles
   index.html                        # Hub
-  how-to-calculate-poker-odds/
-  how-to-calculate-pot-odds/
-  is-card-counting-illegal-uk/
+  how-to-calculate-poker-odds/      # Built, as salary-sacrifice-explained/
+  how-to-calculate-pot-odds/        # Built, as salary-sacrifice-explained/
+  is-card-counting-illegal-uk/      # Built, as salary-sacrifice-explained/
   overround-explained/              # Built, as salary-sacrifice-explained/
   salary-sacrifice-explained/       # Built by scripts/build-articles.js from scripts/data/articles/ (article-standard.md); never edited by hand
   what-is-impermanent-loss/

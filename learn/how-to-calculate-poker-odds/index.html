@@ -4,21 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>How to calculate poker odds, step by step | MathsWins</title>
-<meta name="description" content="Learn to calculate poker odds, outs, pot odds, and expected value. Step-by-step worked examples with the maths explained in plain English.">
+<meta name="description" content="Counting unseen cards and outs, the exact chance of hitting a draw by the river, and how close the Rule of 2 and 4 comes, worked through.">
+<link rel="canonical" href="https://mathswins.co.uk/learn/how-to-calculate-poker-odds/">
 <meta property="og:title" content="How to calculate poker odds, step by step">
-<meta property="og:description" content="Learn to calculate poker odds, outs, pot odds, and expected value. Step-by-step worked examples with the maths explained in plain English.">
+<meta property="og:description" content="Counting unseen cards and outs, the exact chance of hitting a draw by the river, and how close the Rule of 2 and 4 comes, worked through.">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://mathswins.co.uk/learn/how-to-calculate-poker-odds/">
 <meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
-<meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How to calculate poker odds, step by step">
-<meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
-<link rel="canonical" href="https://mathswins.co.uk/learn/how-to-calculate-poker-odds/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"How to Calculate Poker Odds — A Step-by-Step Guide","description":"Learn to calculate poker odds, outs, pot odds, and expected value. Step-by-step worked examples with the maths explained in plain English.","url":"https://mathswins.co.uk/learn/how-to-calculate-poker-odds/","datePublished":"2026-03-26","dateModified":"2026-03-26","author":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"publisher":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk","logo":{"@type":"ImageObject","url":"https://mathswins.co.uk/assets/og-image.png"}},"image":"https://mathswins.co.uk/assets/og-image.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://mathswins.co.uk/learn/how-to-calculate-poker-odds/"}}
+{"@context":"https://schema.org","@type":"Article","headline":"How to calculate poker odds, step by step","description":"Counting unseen cards and outs, the exact chance of hitting a draw by the river, and how close the Rule of 2 and 4 comes, worked through.","url":"https://mathswins.co.uk/learn/how-to-calculate-poker-odds/","inLanguage":"en-GB","dateModified":"2026-12-14","isAccessibleForFree":true,"author":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"publisher":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the Rule of 2 and 4 in poker?","acceptedAnswer":{"@type":"Answer","text":"After the flop, multiply your outs by 4 to estimate your percentage chance of hitting by the river. After the turn, multiply by 2. For example, a flush draw has 9 outs: 9 × 4 = 36% after the flop, 9 × 2 = 18% after the turn. These are approximations — the exact figures are 35.0% and 19.6%."}},{"@type":"Question","name":"How do you calculate pot odds in poker?","acceptedAnswer":{"@type":"Answer","text":"Pot odds = cost to call ÷ (current pot + opponent's bet + your call). If the pot is £30, your opponent bets £10, and you must call £10, your pot odds are £10 ÷ £50 = 20%. If your equity exceeds 20%, calling is mathematically correct."}},{"@type":"Question","name":"How many outs does a flush draw have?","acceptedAnswer":{"@type":"Answer","text":"A flush draw has 9 outs. You hold 2 cards of one suit and the board shows 2 more, so 4 of the 13 cards in that suit are accounted for. That leaves 13 − 4 = 9 unseen cards that complete your flush."}},{"@type":"Question","name":"What is expected value (EV) in poker?","acceptedAnswer":{"@type":"Answer","text":"Expected value is the average amount you win or lose on a decision over the long run. EV = (probability of winning × amount won) − (probability of losing × amount lost). A positive EV decision is profitable over time, even if you lose on any individual hand."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many outs does a flush draw have?","acceptedAnswer":{"@type":"Answer","text":"9: of the 13 cards in the suit, 4 are in your hand and on the board."}},{"@type":"Question","name":"What is the Rule of 2 and 4?","acceptedAnswer":{"@type":"Answer","text":"An estimate of the chance of hitting: outs × 4% with two cards to come, outs × 2% with one. For a flush draw it gives 36% and 18%, against the exact 35.0% and 19.6%."}},{"@type":"Question","name":"What is the exact chance of hitting a flush by the river?","acceptedAnswer":{"@type":"Answer","text":"35.0% from the flop: of the 2,162 ways the turn and river can come, 1,406 miss both times."}}]}
 </script>
 <!-- gen:fonts -->
 <link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,106 +26,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
 <!-- /gen:fonts -->
 <link rel="stylesheet" href="/assets/maths-box.css">
-<link rel="stylesheet" href="/assets/content.css">
-<style>
-.article-body h2{
-  font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;
-  font-size:1.15rem;
-  color: var(--text-bright);
-  margin: 2.5rem 0 1rem}
-.article-body h3{
-  font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;
-  font-size:0.864rem;
-  color: var(--green);
-  margin: 1.5rem 0 0.75rem}
-.article-body p{
-  font-family:var(--fs-body);
-  font-size: 1.05rem;
-  color: var(--text);
-  line-height: 1.75;
-  margin-bottom: 1rem;
-  max-width: 720px}
-.article-body strong{
-  color: var(--text-bright)}
-.mb{
-  background: var(--surface2);
-  border: 1px solid var(--border2);
-  padding: 1rem 1.25rem;
-  font-family:var(--fs-mono);
-  font-size:0.952rem;
-  color: var(--text-bright);
-  line-height: 1.7;
-  margin: 1rem 0;
-  overflow-x: auto}
-.pln{
-  font-family:var(--fs-body);
-  color: var(--cyan);
-  background: var(--cyan-dim);
-  border-left: 3px solid var(--cyan);
-  padding: 0.85rem 1.15rem;
-  margin: 1rem 0;
-  line-height: 1.6;
-  font-size:1rem}
-.danger-box{
-  font-family:var(--fs-body);
-  color: var(--red);
-  background: var(--red-dim);
-  border-left: 3px solid var(--red);
-  padding: 0.85rem 1.15rem;
-  margin: 1rem 0;
-  line-height: 1.6;
-  font-size:1rem}
-.article-body table{
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1rem 0;
-  font-size:1rem}
-.article-body th{
-  font-family:var(--fs-body);
-  font-weight: 600;
-  font-size:0.875rem;
-  color: var(--muted);
-  text-align: left;
-  padding: 0.6rem 0.75rem;
-  border-bottom: 2px solid var(--border2)}
-.article-body td{
-  font-family:var(--fs-mono);
-  font-size:0.986rem;
-  color: var(--text-bright);
-  padding: 0.55rem 0.75rem;
-  border-bottom: 1px solid var(--border)}
-.article-body td:first-child{
-  font-family:var(--fs-body);
-  color: var(--text)}
-.cta-card{
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--green);
-  padding: 1.5rem 1.75rem;
-  margin-top: 2.5rem}
-.cta-card h3{
-  font-family:var(--fs-display);font-weight:800;letter-spacing:-.02em;
-  font-size:0.864rem;
-  color: var(--green);
-  margin-bottom: 0.5rem}
-.cta-card p{
-  font-family:var(--fs-body);
-  font-size:1rem;
-  color: var(--text);
-  line-height: 1.5;
-  margin-bottom: 1rem}
-.cta-link{
-  font-family:var(--fs-body);
-  font-weight: 600;
-  font-size:1rem;
-  color: var(--green);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s}
-.cta-link:hover{ border-bottom-color: var(--green)}
-@media (max-width: 600px){.article-body table{ font-size:0.896rem}
-.article-body td,.article-body th{ padding: 0.45rem 0.5rem}}
-</style>
+<link rel="stylesheet" href="/assets/lesson.css">
 <!-- gen:analytics -->
 <script>
 /* Analytics: nothing is requested from Google until the visitor accepts.
@@ -186,244 +85,88 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </script>
 <!-- /gen:analytics -->
 </head>
-<body class="fs fs-page fs-article">
-<a class="fs-skip" href="#main">Skip to content</a>
-<script src="/auth/mw-auth.js"></script>
-<div class="fs-site">
-<main id="main">
-<div class="fs-head t-violet" data-sign="=">
-<p class="fs-crumbs"><a href="/learn/">Learn</a><span aria-hidden="true">/</span><span>How to calculate poker odds</span></p>
-<h1>How to calculate poker odds</h1>
-<p>Every poker decision reduces to a single question: is the price right? This guide teaches you the mathematics to answer it.</p>
-<p class="fs-start"><a class="fs-btn" href="/tools/poker-odds/">Poker odds calculator</a></p>
-</div>
-<div class="container">
+<body class="lesson-page fs">
+<!-- Built by scripts/build-articles.js from scripts/data/articles/how-to-calculate-poker-odds.js. Do not edit by hand. -->
+<main class="lesson article">
 
-<div class="article-body">
+<div class="kicker"><a href="/learn/">Learn</a> · Checked 14 December 2026</div>
+<h1>How to calculate poker odds, step by step</h1>
+<p class="sub">Counting the cards you can't see, counting the ones that help, and turning that into a chance: exactly, and by the quick rule players use at the table.</p>
 
-<!-- 1. INTRO -->
-<p>Poker is not a game of luck. Over any meaningful sample, the player who makes mathematically correct decisions wins. The player who relies on gut feeling donates money to those who don't.</p>
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>The chance of hitting a draw is the cards that help divided by the cards you can't see; the Rule of 2 and 4 is a quick estimate of it that runs high for big draws.</p></div>
 
-<p>This guide covers the core mathematics you need: probability, outs, the Rule of 2 and 4, pot odds, and expected value. No prior maths knowledge required. Every concept is built from first principles with worked examples.</p>
+<h2>The cards you can't see</h2>
+<p>In Texas Hold'em you hold two cards, and five shared cards come in three steps: three on the flop, one on the turn and one on the river. Every chance in poker starts from the cards you haven't seen. Your opponents' cards count as unseen, because you don't know what they are.</p>
+<div class="box example"><span class="tag">Worked example: unseen cards after the flop</span>
+<div class="mb">Unseen after the flop:
+  52 − 2 − 3 = 47
+After the turn:
+  47 − 1 = 46</div>
+<p class="pln">After the flop you have seen 2 plus 3 cards, so 47 are unseen; after the turn, 46.</p></div>
 
-<div class="pln">If you can multiply, divide, and compare two numbers, you can calculate poker odds. That's it. Everything else is vocabulary.</div>
-
-
-<!-- 2. PROBABILITY BASICS -->
-<h2>Probability basics — cards and combinations</h2>
-
-<p>A standard deck has 52 cards: 13 ranks (2 through Ace) in each of 4 suits (spades, hearts, diamonds, clubs). Before any cards are dealt, every card is equally likely. The probability of any specific card being dealt is:</p>
-
-<div class="mb">P(specific card) = 1/52 = 0.0192 = 1.92%</div>
-
-<p>In Texas Hold'em, you see your 2 hole cards, then the board is dealt: 3 cards on the flop, 1 on the turn, 1 on the river. After you see your hole cards, there are <strong>50 unknown cards</strong> remaining. After the flop, there are <strong>47 unknown cards</strong>. After the turn, <strong>46</strong>.</p>
-
-<p>Probability in poker is always about counting: how many of the unseen cards help you, divided by how many unseen cards remain.</p>
-
-<div class="mb">P(hitting your card) = cards that help you / unseen cards remaining</div>
-
-<div class="pln">This is the foundation of every poker calculation. All the techniques below are shortcuts for this single fraction.</div>
-
-
-<!-- 3. COUNTING OUTS -->
 <h2>Counting outs</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>An <dfn>out</dfn> is an unseen card that would make your hand into one you expect to win with.</p></div>
+<div class="box example"><span class="tag">Worked example: a flush draw</span>
+<div class="mb">Hearts left:
+  13 − 4 = 9</div>
+<p class="pln">With two hearts in your hand and two on the board, 4 of the 13 hearts are seen, so 9 are outs.</p></div>
+<p>The usual draws and their outs:</p>
+<div class="tw"><table><thead><tr><th>Draw</th><th class="n">Outs</th></tr></thead>
+<tbody><tr><td>A pocket pair hoping for three of a kind</td><td class="n">2</td></tr><tr><td>Gutshot straight (one card fills the middle)</td><td class="n">4</td></tr><tr><td>Two cards higher than the board, hoping to pair either</td><td class="n">6</td></tr><tr><td>Open-ended straight (either end fills it)</td><td class="n">8</td></tr><tr><td>Flush</td><td class="n">9</td></tr><tr><td>Flush and gutshot</td><td class="n">12</td></tr><tr><td>Flush and open-ended straight</td><td class="n">15</td></tr></tbody></table></div>
+<p>Combined draws have fewer outs than their parts added together, because a card that completes both is one card, counted once. And a card that completes your hand but gives an opponent a better one is not an out.</p>
 
-<p>An <strong>out</strong> is any unseen card that completes your draw and (presumably) gives you the winning hand. Counting outs is the first step in every poker odds calculation.</p>
+<h2>The exact chance by the river</h2>
+<p>With two cards to come, the draw misses only if both miss. Counting every pair of turn and river cards gives the exact chance.</p>
+<div class="box example"><span class="tag">Worked example: a flush draw on the flop</span>
+<div class="mb">Turn and river pairs:
+  47 × 46 = 2,162
+Both miss:
+  38 × 37 = 1,406
+Hit by the river:
+  (2,162 − 1,406) ÷ 2,162
+  = <span class="hl">35.0%</span></div>
+<p class="pln">Of the 2,162 ways the turn and river can come, 1,406 miss both times, so a flush draw on the flop hits by the river 35.0% of the time. On the turn alone it is 9 in 47: 19.1%.</p></div>
 
-<p>Here are the common draws and their out counts:</p>
-
-<table>
-  <thead>
-    <tr><th>Draw</th><th>Outs</th><th>Example</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Flush draw</td><td>9</td><td>4 suited cards, 13 - 4 = 9 remaining</td></tr>
-    <tr><td>Open-ended straight draw</td><td>8</td><td>5-6-7-8 on board, need a 4 or 9</td></tr>
-    <tr><td>Gutshot straight draw</td><td>4</td><td>5-6-_-8 on board, need only a 7</td></tr>
-    <tr><td>Two overcards</td><td>6</td><td>A-K vs lower pair, 3 aces + 3 kings</td></tr>
-    <tr><td>Set from pocket pair</td><td>2</td><td>Pocket 9s, 2 remaining nines in deck</td></tr>
-    <tr><td>Flush draw + gutshot</td><td>12</td><td>9 flush outs + 3 non-flush straight outs</td></tr>
-    <tr><td>Flush draw + open-ended straight</td><td>15</td><td>9 flush outs + 6 non-flush straight outs</td></tr>
-  </tbody>
-</table>
-
-<div class="pln">Be careful not to double-count. If a card completes both your flush and your straight, it's still only one out. That's why the combo draws above have fewer outs than flush + straight added together.</div>
-
-<p>Also beware of <strong>tainted outs</strong>. If one of your "outs" also completes a better hand for your opponent (e.g. it puts a fourth flush card on the board when your opponent may already have the flush), discount it. Experienced players routinely shave 1-2 outs from their count to account for this.</p>
-
-
-<!-- 4. THE RULE OF 2 AND 4 -->
 <h2>The Rule of 2 and 4</h2>
+<p>At the table, players estimate the same chances quickly: with two cards to come, outs × 4%; with one card to come, outs × 2%.</p>
+<div class="box example"><span class="tag">Worked example: the rule for a flush draw</span>
+<div class="mb">Two to come:
+  9 × 4% = 36%
+One to come:
+  9 × 2% = 18%</div>
+<p class="pln">The rule gives 36% against the exact 35.0% with two cards to come, and 18% against 19.6% with one.</p></div>
+<div class="tw"><table><thead><tr><th class="n">Outs</th><th class="n">Rule, two to come</th><th class="n">Exact</th><th class="n">Rule, one to come</th><th class="n">Exact</th></tr></thead>
+<tbody><tr><td class="n">4</td><td class="n">16%</td><td class="n">16.5%</td><td class="n">8%</td><td class="n">8.7%</td></tr><tr><td class="n">6</td><td class="n">24%</td><td class="n">24.1%</td><td class="n">12%</td><td class="n">13.0%</td></tr><tr><td class="n">8</td><td class="n">32%</td><td class="n">31.5%</td><td class="n">16%</td><td class="n">17.4%</td></tr><tr><td class="n">9</td><td class="n">36%</td><td class="n">35.0%</td><td class="n">18%</td><td class="n">19.6%</td></tr><tr><td class="n">12</td><td class="n">48%</td><td class="n">45.0%</td><td class="n">24%</td><td class="n">26.1%</td></tr><tr><td class="n">15</td><td class="n">60%</td><td class="n">54.1%</td><td class="n">30%</td><td class="n">32.6%</td></tr></tbody></table></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Does the Rule of 4 work as well for 15 outs as for 9?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> It runs high as the outs grow, because it counts a hit on the turn and a hit on the river as if both could happen. With 15 outs it gives 60% against the exact 54.1%: 5.9% too high.</p>
+</details></div>
+<p>Whether a chance is good enough to call a bet depends on the price the pot offers: that is <a href="/learn/how-to-calculate-pot-odds/">how to calculate pot odds</a>.</p>
 
-<p>The Rule of 2 and 4 is a mental shortcut that converts outs into an approximate percentage chance of hitting.</p>
+<h2>Questions people ask</h2>
+<h3>How many outs does a flush draw have?</h3>
+<p>9: of the 13 cards in the suit, 4 are in your hand and on the board.</p>
+<h3>What is the Rule of 2 and 4?</h3>
+<p>An estimate of the chance of hitting: outs × 4% with two cards to come, outs × 2% with one. For a flush draw it gives 36% and 18%, against the exact 35.0% and 19.6%.</p>
+<h3>What is the exact chance of hitting a flush by the river?</h3>
+<p>35.0% from the flop: of the 2,162 ways the turn and river can come, 1,406 miss both times.</p>
 
-<div class="mb">After the flop (2 cards to come):  Outs x 4 = approximate % equity
-After the turn (1 card to come):   Outs x 2 = approximate % equity</div>
-
-<p>Why does this work? After the flop, you have two chances to hit your out (turn and river). With 47 unseen cards, each out gives you roughly 1/47 per card = about 2.1% per card, times 2 remaining cards = about 4.2%. The "times 4" approximation is close enough for table decisions.</p>
-
-<p>Here's how the estimate compares to the exact probability for common draws:</p>
-
-<table>
-  <thead>
-    <tr><th>Draw</th><th>Outs</th><th>Rule of 4 (flop)</th><th>Exact (flop)</th><th>Rule of 2 (turn)</th><th>Exact (turn)</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Gutshot</td><td>4</td><td>16%</td><td>16.5%</td><td>8%</td><td>8.7%</td></tr>
-    <tr><td>Two overcards</td><td>6</td><td>24%</td><td>24.1%</td><td>12%</td><td>13.0%</td></tr>
-    <tr><td>Open-ended straight</td><td>8</td><td>32%</td><td>31.5%</td><td>16%</td><td>17.4%</td></tr>
-    <tr><td>Flush draw</td><td>9</td><td>36%</td><td>35.0%</td><td>18%</td><td>19.6%</td></tr>
-    <tr><td>Flush + gutshot</td><td>12</td><td>48%</td><td>45.0%</td><td>24%</td><td>26.1%</td></tr>
-    <tr><td>Flush + open-ended</td><td>15</td><td>60%</td><td>54.1%</td><td>30%</td><td>32.6%</td></tr>
-  </tbody>
-</table>
-
-<div class="pln">The Rule of 4 slightly overestimates with large out counts (12+). With 15 outs, it says 60% when the real figure is 54%. For everyday table decisions with 4-9 outs, the approximation is excellent. If you want a tighter estimate for big draws, use outs x 4 minus (outs - 8) when outs exceed 8.</div>
-
-
-<!-- 5. POT ODDS -->
-<h2>Pot odds</h2>
-
-<p>Pot odds tell you how much equity you need to justify calling a bet. The formula is:</p>
-
-<div class="mb">Pot odds = Cost to call / (Pot + Opponent's bet + Your call)
-
-Or equivalently:
-Pot odds = Cost to call / Total pot after your call</div>
-
-<h3>Worked example</h3>
-
-<p>The pot is <strong>£30</strong>. Your opponent bets <strong>£10</strong>. You must call <strong>£10</strong>.</p>
-
-<div class="mb">Total pot after your call = £30 + £10 + £10 = £50
-
-Pot odds = £10 / £50 = 0.20 = 20%</div>
-
-<p>You need <strong>more than 20% equity</strong> to call profitably.</p>
-
-<p>Suppose you have a flush draw (9 outs). After the flop, the Rule of 4 gives you approximately 36% equity. Since 36% > 20%, calling is mathematically correct. You'll lose more often than you win, but when you hit the flush, the pot more than compensates.</p>
-
-<div class="pln">The decision rule is simple: if your equity is greater than your pot odds, call. If it's less, fold. If it's roughly equal, it's a marginal spot where other factors (position, opponent tendencies, implied odds) tip the balance.</div>
-
-<h3>Common pot odds by bet size</h3>
-
-<table>
-  <thead>
-    <tr><th>Bet as % of pot</th><th>Pot odds you need</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>25% pot (quarter)</td><td>16.7%</td></tr>
-    <tr><td>33% pot (third)</td><td>20.0%</td></tr>
-    <tr><td>50% pot (half)</td><td>25.0%</td></tr>
-    <tr><td>67% pot (two-thirds)</td><td>28.6%</td></tr>
-    <tr><td>75% pot (three-quarter)</td><td>30.0%</td></tr>
-    <tr><td>100% pot (full)</td><td>33.3%</td></tr>
-    <tr><td>150% pot (overbet)</td><td>37.5%</td></tr>
-  </tbody>
-</table>
-
-<div class="pln">Memorise these. When someone bets half the pot, you need 25% equity. A flush draw after the flop gives you 35%. You don't need a calculator for this at the table once you know the numbers.</div>
-
-
-<!-- 6. EXPECTED VALUE -->
-<h2>Expected value</h2>
-
-<p>Expected value (EV) puts a monetary figure on a decision. It answers the question: if I made this exact play a thousand times, how much would I gain or lose on average per hand?</p>
-
-<div class="mb">EV = (P(win) x Amount won) - (P(lose) x Amount lost)</div>
-
-<h3>Worked example — flush draw facing a bet</h3>
-
-<p>You have a flush draw on the flop. The pot is <strong>£60</strong>. Your opponent bets <strong>£20</strong>. You must call £20 to continue.</p>
-
-<div class="mb">Equity (flush draw, 2 cards to come) = 35%
-
-If you call and hit (35% of the time):
-  You win the pot = £60 + £20 (their bet) + £20 (your call) = £100 total
-  Your profit = £100 - £20 (your investment) = £80
-
-If you call and miss (65% of the time):
-  You lose your £20 call
-
-EV(call) = (0.35 x £80) - (0.65 x £20)
-         = £28.00 - £13.00
-         = +£15.00</div>
-
-<p>The expected value of calling is <strong>+£15.00</strong>. This means that every time you face this exact situation and call, you profit £15 on average. You'll miss the flush more often than you hit it, but the pot is offering you a price that more than compensates for the risk.</p>
-
-<div class="pln">A positive EV decision is correct even when it loses. You'll miss the flush 65% of the time. But making +EV calls consistently, over hundreds of hands, is where your profit accumulates. That's the maths always winning.</div>
-
-<p>For comparison, let's check the EV of folding:</p>
-
-<div class="mb">EV(fold) = £0
-
-Folding is never wrong in the sense that you don't lose anything — but you forfeit
-+£15.00 of expected value every time you fold here. Over 100 identical spots,
-that's £1,500 left on the table.</div>
-
-
-<!-- 7. IMPLIED ODDS -->
-<h2>Implied odds</h2>
-
-<p>Strict pot odds assume no further betting. But poker has multiple streets. If you hit your draw, you'll often win additional bets from your opponent on later streets. This extra money is called <strong>implied odds</strong>.</p>
-
-<p>Implied odds can justify a call even when pot odds alone say fold. If the pot is offering you 22% but you need 25%, the missing 3% might be covered by the additional bets you'll extract when you hit.</p>
-
-<p>Factors that increase implied odds:</p>
-
-<p><strong>Your opponent has a strong but second-best hand</strong> (e.g. top pair when you're drawing to a flush) and will pay you off. <strong>You are in position</strong>, giving you control of the final betting round. <strong>Your draw is hidden</strong> — a backdoor flush or runner-runner straight that your opponent won't see coming.</p>
-
-<p>Factors that decrease implied odds:</p>
-
-<p><strong>The board is obviously dangerous</strong> (three to a flush, four to a straight) and your opponent will shut down if you hit. <strong>Your opponent is short-stacked</strong> and doesn't have enough money behind to pay you. <strong>You are out of position</strong> and may not get the chance to extract value.</p>
-
-<div class="danger-box">Implied odds are real, but they are the most commonly overestimated factor in amateur poker. Beginners routinely justify loose calls with "implied odds" when their opponent has no intention of putting another penny in. If you can't articulate specifically why your opponent will pay you off, you don't have implied odds — you have wishful thinking.</div>
-
-
-<!-- CROSS-LINKS -->
-<h2>Put it into practice</h2>
-
-<p>The mathematics on this page covers the fundamentals. To calculate odds for specific hands in real time, use the <a href="/tools/poker-odds/" style="color:var(--green);font-weight:600;text-decoration:none;border-bottom:1px solid var(--green)">Poker odds calculator</a> — select your hole cards and the board, and get exact equity from 10,000 Monte Carlo simulations.</p>
-
-<p>To go deeper into every concept covered here — combinatorics, GTO, bet sizing, ICM, bluffing frequency and the Kelly criterion — see the <a href="/academy/poker/" style="color:var(--green);font-weight:600;text-decoration:none;border-bottom:1px solid var(--green)">Poker School</a> (21 modules, Module 1 free).</p>
-
-</div><!-- end article-body -->
-
-
-<!-- CTA -->
-<div class="cta-card">
-  <h3>Poker School — 21 modules</h3>
-  <p>This article gives you the foundations. The Poker School builds on every concept here with interactive tools, live scenarios, and the advanced mathematics that separates break-even players from long-term winners. Module 1 is free.</p>
-  <a href="/academy/poker/" class="cta-link">Explore the full course →</a>
-</div>
-
-<div class="cta-card" style="border-left-color: var(--cyan); margin-top: 1.25rem">
-  <h3 style="color: var(--cyan)">Poker odds calculator</h3>
-  <p>Select your cards, see your exact equity. Free, instant, no sign-up required.</p>
-  <a href="/tools/poker-odds/" class="cta-link" style="color: var(--cyan)">Open the calculator →</a>
-</div>
-
-
-<!-- FAQ -->
-<div class="faq-section">
-<h2 class="faq-title">Frequently asked questions</h2>
-<details class="faq-item"><summary>What is the Rule of 2 and 4 in poker?</summary><p>After the flop, multiply your outs by 4 to estimate your percentage chance of hitting by the river. After the turn, multiply by 2. For example, a flush draw has 9 outs: 9 x 4 = 36% after the flop, 9 x 2 = 18% after the turn. These are approximations — the exact figures are 35.0% and 19.6%.</p></details>
-<details class="faq-item"><summary>How do you calculate pot odds in poker?</summary><p>Pot odds = cost to call divided by (current pot + opponent's bet + your call). If the pot is £30, your opponent bets £10, and you must call £10, your pot odds are £10 / £50 = 20%. If your equity exceeds 20%, calling is mathematically correct.</p></details>
-<details class="faq-item"><summary>How many outs does a flush draw have?</summary><p>A flush draw has 9 outs. You hold 2 cards of one suit and the board shows 2 more, so 4 of the 13 cards in that suit are accounted for. That leaves 13 minus 4 = 9 unseen cards that complete your flush.</p></details>
-<details class="faq-item"><summary>What is expected value (EV) in poker?</summary><p>Expected value is the average amount you win or lose on a decision over the long run. EV = (probability of winning x amount won) minus (probability of losing x amount lost). A positive EV decision is profitable over time, even if you lose on any individual hand.</p></details>
-</div>
-
-
-</div>
-
+<p class="next">This is a mathematical education article. Every chance here is counted from the unseen cards, with nothing assumed about the cards your opponents hold.</p>
 </main>
+<h2 class="fs-band">More on MathsWins</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/poker/"><span class="fs-tile-title">Poker School</span><span class="fs-tile-desc">Pot odds, equity and ranges: the maths of a card game played against other players.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/tools/poker-odds/"><span class="fs-tile-title">Poker odds calculator</span><span class="fs-tile-desc">Enter your hand and the board. See your equity, outs, and the pot odds you need to make a mathematically correct call.</span><span class="fs-tile-foot">Open the tool</span></a>
+</div>
 <!-- gen:gambling-notice -->
 <aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
 <!-- /gen:gambling-notice -->
 <!-- gen:site-footer -->
 <footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
 <!-- /gen:site-footer -->
-</div>
 <!-- gen:cookie-banner -->
 <div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
 <span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
@@ -438,5 +181,7 @@ function mwCookieSettings(){document.getElementById('cookieConsent').style.displ
 (function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
 </script>
 <!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
 </body>
 </html>

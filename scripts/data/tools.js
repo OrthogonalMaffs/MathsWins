@@ -85,7 +85,7 @@ var TOOLS = [
     course: "→ Tax maths" },
   { slug: "child-benefit", section: "home-family", icon: "👨‍👩‍👧", accent: 'var(--sky)', badge: 'New',
     title: "Child Benefit calculator",
-    desc: "Should you claim Child Benefit? See the High Income charge, how much you keep, and why you should always claim for NI credits.",
+    desc: "Child Benefit and the High Income Child Benefit Charge at your income: what a claim pays, what the charge takes back, and the National Insurance credits a claim gives.",
     course: "→ Tax maths" },
   { slug: "salary-sacrifice", section: "home-family", icon: "💷", accent: 'var(--sky)', badge: 'Live',
     title: "Salary sacrifice calculator",
@@ -119,7 +119,7 @@ var TOOLS = [
   // betting
   { slug: "free-bet-calculator", section: "betting", icon: "🎰", accent: 'var(--purple)', badge: 'Live',
     title: "Free bet calculator",
-    desc: "Calculate the true value of any free bet. SNR and SR valuations, qualifying bet costs, exchange lay-off for guaranteed profit.",
+    desc: "What a free bet is worth, with the stake returned or not: the qualifying bet's cost, and the lay-off on an exchange that fixes the result.",
     course: "→ Sports betting" },
   { slug: "accumulator-calculator", section: "betting", icon: "📊", accent: 'var(--purple)', badge: 'Live',
     title: "Accumulator calculator",
