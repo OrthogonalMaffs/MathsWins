@@ -24,9 +24,9 @@
  * The one fact quoted: the S&P 500 fell about 12% on 16 March 2020 (Bloomberg,
  * as reported by InvestmentNews, "Stock market volatility tops level seen in
  * financial crisis", 16 March 2020).
- * The chance of a move of 9.5 standard deviations is below what the builder's
- * phi works out (it stops at 8), so it is typed from the options engine with
- * this note; scripts/test-options-engine.js works it out again (beyond).
+ * The chance of a move of 9.5 standard deviations (tailFar) is worked by the
+ * builder's phi and checked against the options engine
+ * (scripts/test-options-engine.js, engineChecks, beyond).
  */
 'use strict';
 
@@ -44,9 +44,7 @@ var inputs = {
   smallRisk: 0.02, bigRisk: 0.10,
   winChance: 0.70, winAmt: 2, lossAmt: 3,
   longCalls: 5, shortPuts: 3, shortShares: 200,
-  days: 252, k3: 3, k5: 5, fall: 0.12,
-  // The chance of a move beyond 9.5247 standard deviations either way, from the options engine (see the note above).
-  tailFar: 1.65512e-21
+  days: 252, k3: 3, k5: 5, fall: 0.12
 };
 
 var results = {
@@ -90,6 +88,7 @@ var results = {
   beyond5: { is: 'two * phi(none - k5)', as: 'oneIn' },
   years5: { is: 'whole / (beyond5 * days)', as: 'countRound' },
   fallSds: { is: 'fall / dailySd', as: 'dec2' },
+  tailFar: { is: 'two * phi(none - fall / (vol / sqrt(days)))', as: 'dec6' },
   // In millions of millions of millions of years: the digits past those can't be worked exactly.
   yearsFar: { is: 'whole / (tailFar * days) / 1000000000000000000', as: 'dec1' }
 };
