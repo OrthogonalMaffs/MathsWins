@@ -635,3 +635,93 @@ SUCCESS CONDITION:
 
 STOP IF: removing the crypto pair makes any crypto tool's working fail the check (report the tool, inputs and line); any lesson's built page changes; any test fails other than under a mutation.
 ```
+
+---
+
+## Q20. Learn articles, batch A: the article builder and standard, salary sacrifice and overround
+
+Branch: `pc/articles-a` (PC's), one commit on `main` at e8c2afe (#83). If `main` is still there, open the PR straight from `pc/articles-a`; otherwise cherry-pick onto `q/articles-a` from `main`.
+
+```
+TASK: Land PC's commit 9ddc0ac (the article builder, the article standard and the shared content checks, with the salary sacrifice and overround articles rebuilt on them) on main through a pull request.
+
+ROOT CAUSE: The seven Learn articles are hand-written HTML with no checks, and every one has a wrong figure (plan: project doc claude/learn-articles-plan.md, approved 14 Dec 2026). The two in this batch: salary sacrifice compares £2,400 sacrificed with £2,400 paid personally (which reaches the pension as £3,000) and calls the take-home difference a saving (£672, or £1,032 with employer NI), when like for like the saving is the NI on the amount, £240 a year on £3,000 at the basic rate; it says higher-rate relief is 20% personally against 40% by sacrifice, when the extra 20% is claimed through Self Assessment; it omits the £2,000 NI cap from 6 April 2029. Overround says a 10-leg accumulator at a 105% book a leg loses 63p in every £1, when it returns 61.4p (a 38.6p loss), and treats the book's excess as the bettor's cost throughout.
+
+CLASS CHECK: Yes. Every article drifted the same way (hand-typed figures, no working checked, tax figures typed per page), so the fix is the shared layer: articles are built from content files by scripts/build-articles.js with the lesson builder's own code (build-lessons.js now exports its renderer and esc), tax figures come from assets/tax-rates.js by path, and the checks lessons already had move unchanged into scripts/content-checks.js so lessons and articles run the same code (test-lessons.js prints exactly the same line as before). The marketing-phrase list moves into scripts/marketing-phrases.js for test-course-copy.js and test-articles.js. Both shared checks gained a self-test that a number typed into a maths box is caught (no test exercised it before).
+
+EXACT CHANGE:
+1. Confirm origin/pc/articles-a is at 9ddc0ace720663c30f7541dc03dc02d2c08dc6de, one commit on e8c2afe, with tree 9e8a4dffce60b0d3c531d9e64f27b0478d877d1f.
+2. The commit changes 17 files: new scripts/build-articles.js, scripts/content-checks.js, scripts/marketing-phrases.js, scripts/test-articles.js, scripts/data/articles/salary-sacrifice-explained.js, scripts/data/articles/overround-explained.js, .claude/rules/article-standard.md; changed scripts/build.js (runs build-articles.js after build-lessons.js), scripts/build-lessons.js (exports renderer and esc), scripts/test-lessons.js (uses content-checks.js; a typed-number self-test), scripts/test-course-copy.js (reads the shared list), assets/tax-rates.js (header comment only), learn/salary-sacrifice-explained/index.html and learn/overround-explained/index.html (rebuilt), PROJECT.md (a 14 Dec decision block; the Learn catalogue line), CLAUDE.md, .claude/rules/directory-structure.md.
+3. Run `node scripts/build.js --check`, then the full test loop.
+4. Mutations, one at a time, each restored after (run `node scripts/build-articles.js` after each content change, and again after restoring): (a) in scripts/data/articles/salary-sacrifice-explained.js change `niSaved: { is: 'pension * niMain'` to `niSaved: { is: 'pension * niUpper'`: scripts/test-articles.js must fail; (b) in scripts/data/articles/overround-explained.js change `'  {{whole|int}} ÷ {{legBook|pct0}}³ = {{r3}}',` to `'  {{whole|int}} ÷ {{legBook|pct0}}² = {{r3}}',`: scripts/test-articles.js must fail; (c) in scripts/content-checks.js change `if (typedNumber(line))` to `if (false)`: scripts/test-lessons.js and scripts/test-articles.js must both fail.
+5. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: the five other learn/ articles (later batches); learn/index.html; any lesson content; any engine or tool.
+
+SUCCESS CONDITION:
+- The commit and tree hashes match.
+- The build check is clean and every test passes; test-articles reports 2 article pages; test-lessons prints "101 lesson page(s)" and "2664 line(s) of working", as before.
+- `grep -c "0808 8020 133" learn/overround-explained/index.html` = 1.
+- `grep -c "April 2029" learn/salary-sacrifice-explained/index.html` ≥ 1, and `grep -c "£1,032" learn/salary-sacrifice-explained/index.html` = 0.
+- All three mutations fail as stated and are restored.
+
+STOP IF: the branch isn't at 9ddc0ac; the build check or any test fails other than under a mutation; a mutation passes; test-lessons' line differs from the one above.
+```
+
+---
+
+## Q21. Every course module is a lesson page: refuse in-page modules everywhere
+
+CC builds this one. Branch `q/no-in-page` from `main` after Q20.
+
+```
+TASK: Make the course-page test refuse an in-page module on every course page, now that every module is a lesson page, and bring the docs that still describe in-page modules up to date.
+
+ROOT CAUSE: Since #81 no course page has an in-page module (`grep -l "loadMod" academy/*/index.html` finds nothing), but cloudflare-worker/test-access-ladder.mjs still accepts the "in-page card" kind and a `loadMod` function on any course but Poker, so a course page could slip back to in-page content and still pass. .claude/rules/academy-courses.md still describes in-page cards, the loadMod guard, typed counts on in-page cards and `modules/` folders under Options and Sports Betting (which no longer exist), and PROJECT.md §Design System says the ten course pages' "modules still open inside the page".
+
+CLASS CHECK: Yes: the rule Poker has (no loadMod, TUTORIALS, SCENARIOS or TOOLS; every card a link) is the rule for every course now, so it moves from a Poker special case to the shared check in test-access-ladder.mjs, applied to every course page in pricing.js.
+
+EXACT CHANGE:
+1. cloudflare-worker/test-access-ladder.mjs: for every course page, every module card must be a lesson link card (free for module 1, locked for the rest), and the page must have no `loadMod`, no `TUTORIALS`, `SCENARIOS` or `TOOLS`, no in-page answer checker and no button that calls them: the check that today applies to Poker only applies to every course. Remove the in-page-card branch and the loadMod-guard check that only in-page cards needed. Add a self-test: a course page with one card turned back into `<div class="mc locked" data-module="2" onclick="loadMod(2)">` fails.
+2. .claude/rules/academy-courses.md: describe the two card kinds that remain (free and locked lesson link cards), state that no course page holds module content or `loadMod`, and remove the lines on in-page cards, the loadMod guard, typed counts on in-page cards and the `modules/` folders.
+3. PROJECT.md §Design System: the line that says the ten course pages' modules still open inside the page says instead that every course page lists and sells its module pages (as of 13 Dec 2026).
+
+DO NOT TOUCH: auth/mw-auth.js (applyModuleLocks stays as it is; report if it has code only in-page cards used, but do not change it); any course page's HTML; the lesson builder; scripts/test-course-screens.js (report whether it still checks anything, but do not change it).
+
+SUCCESS CONDITION:
+- Every test passes, and the new self-test fails if the in-page check is removed.
+- `grep -n "in-page card\|In-page card\|loadMod" .claude/rules/academy-courses.md` finds only the sentence saying no course page has `loadMod`.
+- `grep -c "still open inside the page" PROJECT.md` = 0.
+- Report: what mw-auth.js still does for in-page cards, and what test-course-screens.js still checks.
+
+STOP IF: any course page fails the stricter check (report it; do not edit the page); removing the in-page branch would also remove a check that lesson link cards rely on.
+```
+
+---
+
+## Q22. Options Module 9: work its far tail as a formula, now that phi can
+
+CC builds this one. Branch `q/options-tail` from `main` after Q21.
+
+```
+TASK: Replace Options Module 9's typed far-tail chance with a formula over its own inputs.
+
+ROOT CAUSE: scripts/data/lessons/options/09.js types `tailFar: 1.65512e-21` (the chance of a move beyond 9.5247 standard deviations either way) as an input, because the builder's phi returned 0 below −8. Since Q19 (#83) phi works far tails to 1e-6 relative, so the figure can follow the lesson's inputs instead of being typed.
+
+CLASS CHECK: No: this is one lesson's content, the last figure typed for that reason (`grep -rn "e-2[0-9]" scripts/data/lessons/` finds only this one). The shared fix (phi) is already in.
+
+EXACT CHANGE:
+1. scripts/data/lessons/options/09.js: remove `tailFar` from `inputs` and add to `results`: `tailFar: { is: 'two * phi(none - fall / (vol / sqrt(days)))', as: 'dec6' }` (the result's format is never shown; the figure is used only by yearsFar), placed before `yearsFar`. Remove the input's comment, and change the file's header note: the chance is now worked by the builder's phi and checked against the options engine (engineChecks, `beyond`).
+2. Keep the `engineChecks` entry for tailFar as it is.
+3. Run `node scripts/build.js`.
+
+DO NOT TOUCH: any other lesson; the builder; the options engine and its test.
+
+SUCCESS CONDITION:
+- `grep -c "1.65512e-21" scripts/data/lessons/options/09.js` = 0.
+- academy/options/module-9/index.html is byte-identical before and after (git diff shows no change to it). If it changes, STOP.
+- Every test passes, and test-options-engine still checks tailFar against `beyond`.
+- Mutation, restored after: change `fall / (vol / sqrt(days))` to `fall / vol`: scripts/test-options-engine.js must fail.
+
+STOP IF: the built page changes; the engine check fails; anything else in the lesson uses tailFar in a way the formula would change.
+```
