@@ -8,7 +8,7 @@ PC's work sits as a line of commits on the branch `pc/work`, one commit (or more
 
 1. `git fetch origin`, then read this file as it is on `origin/pc/queue` (PC adds contracts to it; always read the latest).
 2. Take the contracts in order, top to bottom. Skip one marked **Done**, and one whose branch (named in its contract) already has a merged pull request: `gh api "repos/OrthogonalMaffs/MathsWins/pulls?state=all&head=OrthogonalMaffs:<branch>"` returns one with `merged_at` set.
-3. For each remaining contract: state the root cause first (CLAUDE.md). Check `main`'s tree is the one the contract starts from. Make the contract's branch from `main`, cherry-pick the commits it names, in order, and check the tree it gives. Run the build check, every test and the contract's mutations. Push that branch (it is CC's, so a normal push) and open its pull request into `main`.
+3. For each remaining contract: state the root cause first (CLAUDE.md). A contract headed **CC implements** has no PC commits: CC makes its EXACT CHANGE itself on the branch it names, from `main`, then carries on from "Run the build check" below. For the others: Check `main`'s tree is the one the contract starts from. Make the contract's branch from `main`, cherry-pick the commits it names, in order, and check the tree it gives. Run the build check, every test and the contract's mutations. Push that branch (it is CC's, so a normal push) and open its pull request into `main`.
 4. **Merge as you go.** Jon has authorised this for the queue (his run message, which CC quotes in its report, stands for the "merge #N" message CLAUDE.md asks for). Once every success condition holds and the pull request's checks have passed, squash-merge it, check `main`'s tree is the one the contract ends with, then start the next contract. GitHub deletes the branch.
 5. At the first STOP IF, stop the whole run and report. Don't go on to later contracts: each starts from the tree the one before leaves.
 6. When none is left, report every pull request opened and merged in this run, one line each, plus anything Jon must do.
@@ -793,4 +793,68 @@ SUCCESS CONDITION:
 - All three mutations fail as stated and are restored.
 
 STOP IF: the branch isn't at 4d6c78c; Q23 is not on main; the cherry-pick conflicts; the build regenerates anything other than generated blocks; any test fails other than under a mutation; a mutation passes.
+```
+
+## Q25. Payment links in pricing.js, filled into every page by one generator (CC implements)
+
+Branch: `q/pay-links`, from `main` at f83860e (#88), tree 68e312f264da4d20c77ca9aa83c7ed853153989c.
+
+```
+TASK: Move every Stripe Payment Link into assets/pricing.js and have one generator write them into the pages, so a link is written in exactly one place (PROJECT.md Open Items 14).
+
+ROOT CAUSE: Payment Links are typed by hand in 15 files: each of the 11 course pages (one per tier plus the Premium line), academy/index.html, account/index.html (LIFETIME_LINK, ANNUAL_LINK), auth/mw-auth.js (PREMIUM_LINK_LIFETIME, PREMIUM_LINK_ANNUAL, which it matches against hrefs to apply upgrade credit) and cloudflare-worker/worker.js. scripts/build-lessons.js (tierLinks) scrapes the course pages' buy boxes to put links on the 90 paid lesson pages. The two Premium links appear in four places; nothing checks they agree, and a Payment Link changed on one page leaves the others selling through the old one. This is the same drift that pricing.js was made to end for prices.
+
+CLASS CHECK: Yes: the same constant typed in several components, with no single source (the "prices hardcoded per page" lesson in PROJECT.md §Lessons Learned). The fix is the shared layer: pricing.js holds the links beside the prices; a generator writes every href from it; code identifies a link by a data attribute, never by matching a URL; a test refuses a payment link anywhere else. The Worker is deployed by Jon pasting it, so it keeps its copy and a test checks that copy against pricing.js.
+
+EXACT CHANGE:
+1. assets/pricing.js: add `links: { annual: '<url>', lifetime: '<url>' }` to P, and to every course `links: { <tier>: '<url>' }` with exactly the keys of its `tiers` (`full` for the single-tier courses). Copy each URL from the page that holds it today (tier links from each course page's buy box `data-tier="<tier>"`; Premium from academy/index.html). Add a line to the header comment describing `links`, `data-link` and the generator.
+2. New scripts/build-pay-links.js: for every published .html file (same file walk as build-partials.js), sets the href of every `<a … data-link="<key>" …>` from pricing.js, where key is `annual`, `lifetime` or `<slug>.<tier>`. With `--check`, it changes nothing and fails if any href differs. It fails (both modes) on an unknown key, and on any `href` containing `buy.stripe.com` on an `<a>` without `data-link`. Add it to the list in scripts/build.js directly after build-articles.js.
+3. Course pages (all 11) and academy/index.html: add `data-link="<slug>.<tier>"` to each tier's link, `data-link="lifetime"` to each "MathsWins Premium" link and `data-link="annual"`/`"lifetime"` to academy/index.html's two buttons. Change nothing else on those pages; the generator then writes the same hrefs they hold now.
+4. scripts/build-lessons.js: replace tierLinks()'s scraping with reading `course.links`, throwing if a tier has no link; the buy panel's anchors carry `data-link="<slug>.<tier>"`. Update the comment above it, and the matching sentence in .claude/rules/lesson-standard.md (the buy panel's links now come from pricing.js).
+5. auth/mw-auth.js: delete PREMIUM_LINK_LIFETIME and PREMIUM_LINK_ANNUAL. injectUpgradeCredit finds Premium links by `a[data-link="lifetime"], a[data-link="annual"]` and tells them apart by that attribute; the tier-box code finds a box's link by `a[data-link]`. Behaviour is otherwise unchanged (same promo code handling and price text).
+6. account/index.html: LIFETIME_LINK and ANNUAL_LINK come from `MP.links.lifetime` / `MP.links.annual` (the page already loads pricing.js before its script).
+7. Tests: (a) new scripts/test-pay-links.js: every course in pricing.js has a link for each tier and no other; every link matches `^https://buy\.stripe\.com/[A-Za-z0-9]+$`; no two keys share a URL; outside assets/pricing.js and cloudflare-worker/worker.js, no file in the repo except under docs/ contains `buy.stripe.com` other than as an href the generator wrote (i.e. on an `<a>` with data-link); a self-test plants an untagged link in a copy of a page and confirms the check catches it. (b) In cloudflare-worker/test-price-map.mjs, assert worker.js's LIFETIME_LINK and ANNUAL_LINK equal pricing.js `links.lifetime` / `links.annual`.
+8. Run `node scripts/build.js`, commit everything it writes. PROJECT.md: Open Items 14 marked closed with today's date and one line on the change; add `links` to the pricing.js description wherever PROJECT.md describes that file's contents. CLAUDE.md "Prices and course data" bullet: add Payment Links and `data-link` (no URLs, no counts: test-ground-truth.js forbids them).
+9. Mutations, one at a time, each restored after: (a) change one character of `links.lifetime` in pricing.js and do not rebuild: `node scripts/build.js --check` must fail; (b) remove `data-link` from academy/craps/index.html's tier link: the build must fail; (c) change worker.js's ANNUAL_LINK by one character: cloudflare-worker/test-price-map.mjs must fail; (d) delete `pro` from poker's `links`: `node scripts/build.js` must fail.
+10. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: cloudflare-worker/worker.js (Jon pastes the Worker; it keeps its copy); any price, tier, unlock or Stripe price ID; any URL's value (every href after the change must equal the href before it); the API address in mw-auth.js, account and restore (that is Q26); lesson content files; the buy sections' layout, text or classes beyond adding data-link.
+
+SUCCESS CONDITION:
+- Build check clean; every test passes, including the new one.
+- Every page's set of payment-link hrefs is identical before and after: `grep -rhoE 'https://buy\.stripe\.com/[A-Za-z0-9]+' --include=index.html . | sort | uniq -c` gives the same output on main and on the branch (report both).
+- `grep -rlE 'buy\.stripe\.com' --include=*.html --include=*.js --include=*.mjs . | grep -vE '^\./(assets/pricing\.js|cloudflare-worker/worker\.js|docs/)'` lists only .html pages, and in each of them `grep -c 'buy\.stripe\.com' <page>` equals `grep -c 'data-link="' <page>`.
+- `grep -c "PREMIUM_LINK_" auth/mw-auth.js` = 0; `grep -c "buy.stripe.com" account/index.html auth/mw-auth.js scripts/build-lessons.js` = 0 for each.
+- All four mutations fail as stated and are restored.
+
+STOP IF: any page's hrefs change value; a course page's buy box holds a link that doesn't match a tier in pricing.js, or a tier has no link on its page; any page that carries a Premium link does not load pricing.js; worker.js's links differ from academy/index.html's today; the build regenerates anything other than hrefs and generated blocks; any test fails other than under a mutation; a mutation passes.
+```
+
+## Q26. The Worker's address written once, in mw-auth.js (CC implements)
+
+Branch: `q/api-base`, from `main` after Q25.
+
+```
+TASK: Make auth/mw-auth.js the only page-side file that holds the Worker's address, with account/index.html and restore/index.html reading it from mwAuth.
+
+ROOT CAUSE: The Worker address `https://mathswins-restore.jonfox78.workers.dev` is typed in four places in three files: auth/mw-auth.js (API_BASE, which a `data-api` attribute on its script tag can override), account/index.html (WORKER) and twice in restore/index.html (the /request and /verify fetches). Moving the Worker, or switching pages to api.mathswins.co.uk, means finding all four; missing one breaks sign-in restore or the account page while everything else works, and the data-api override does not reach the two pages' own fetches.
+
+CLASS CHECK: Yes: the same constant in three components. The fix is the shared layer that already owns it: mw-auth.js exposes its API base, and the two pages read that. Both pages already load mw-auth.js before their own scripts (account line 86, restore line 85).
+
+EXACT CHANGE:
+1. auth/mw-auth.js: add `apiBase` to the `window.mwAuth` object, returning the API_BASE in use (after any data-api override). No other change.
+2. account/index.html: `var WORKER = window.mwAuth.apiBase;` in place of the typed address (keep the variable, so the rest of the script is unchanged; if `apiBase` is a function in step 1, call it).
+3. restore/index.html: both fetches build their URL from `window.mwAuth.apiBase` in place of the typed address.
+4. A test (add to an existing scripts/ test that already walks the published files if one fits; otherwise new scripts/test-api-base.js): outside auth/mw-auth.js, cloudflare-worker/ and docs/, no file contains `workers.dev` or `api.mathswins.co.uk`, with a self-test that plants one.
+5. PROJECT.md: where it says which address mw-auth uses, add that pages read it from mwAuth.apiBase. Run the build and full tests.
+6. Mutation: put `fetch('https://mathswins-restore.jonfox78.workers.dev/request'` back into restore/index.html: the test must fail; restore it.
+7. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: the address's value (pages keep calling the workers.dev address; whether to move them to api.mathswins.co.uk is Jon's decision); cloudflare-worker/; any request body, header or response handling in either page; anything Q25 changed.
+
+SUCCESS CONDITION:
+- `grep -rn "workers.dev" --include=*.html --include=*.js . | grep -v "^./cloudflare-worker/\|^./docs/"` prints exactly one line, in auth/mw-auth.js.
+- Build check clean; every test passes; the mutation fails and is restored.
+
+STOP IF: account or restore uses mwAuth's address before mw-auth.js has loaded on any code path; mw-auth.js's API_BASE is used by anything outside the files named; any test fails other than under the mutation.
 ```
