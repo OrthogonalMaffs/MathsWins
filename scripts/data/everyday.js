@@ -46,7 +46,7 @@ module.exports = [
   },
   {
     slug: 'inflation', title: 'Inflation & real returns', modules: 3,
-    description: 'Your 4% savings account at 3% inflation grows 1% in real terms. Nominal vs real returns, shrinkflation maths and why cash loses value. Free.',
+    description: 'What inflation does to what money buys, real returns on savings, and smaller packs at the same price, worked from the ONS price index and stated rates.',
     notices: [], related: { tools: ['savings-goal'] }
   },
   {

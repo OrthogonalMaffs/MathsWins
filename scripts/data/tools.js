@@ -51,7 +51,7 @@ var TOOLS = [
     title: "Savings goal calculator",
     desc: "Set a target amount and date. See exactly how much to save each month — or enter what you can afford and see when you'll get there.",
     course: "→ Compound interest",
-    lessons: ['compound-interest/1'] },
+    lessons: ['compound-interest/1', 'inflation/2'] },
 
   // self-employment
   { slug: "self-employment-tax", section: "self-employment", icon: "📋", accent: 'var(--cyan)', badge: 'New',

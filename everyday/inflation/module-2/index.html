@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real returns: Inflation &amp; real returns Module 2 | MathsWins</title>
+<meta name="description" content="Real returns worked: 4% savings against a supposed 3% inflation, a return below inflation over a year, and £10,000 over 20 years in today's prices.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/inflation/module-2/">
+<meta property="og:title" content="Real returns: Inflation &amp; real returns Module 2">
+<meta property="og:description" content="Real returns worked: 4% savings against a supposed 3% inflation, a return below inflation over a year, and £10,000 over 20 years in today's prices.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/inflation/module-2/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Real returns","description":"Real returns worked: 4% savings against a supposed 3% inflation, a return below inflation over a year, and £10,000 over 20 years in today's prices.","url":"https://mathswins.co.uk/everyday/inflation/module-2/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Inflation & real returns","url":"https://mathswins.co.uk/everyday/inflation/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/inflation/02.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="inflation" data-module="2">
+
+<div class="kicker"><a href="/everyday/inflation/">Inflation &amp; real returns</a> · Module 2</div>
+<h1>Real returns</h1>
+<p class="sub">What savings really gain once prices are counted: the exact real return, the shortcut people use, and what a return below inflation does over a year and over twenty.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Savings pay 4% a year, and suppose prices rise 3% a year.</p>
+<p>By how much does what your savings can buy really grow each year?</p>
+<p>By the end of this module you'll be able to work it out. (The answer is in section 1.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>The real return is how much more your money buys: one plus the return, divided by one plus inflation, less one.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Nominal and real</div>
+<div><b>2</b>When inflation is higher</div>
+<div><b>3</b>Over twenty years</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out a real return exactly, and by the shortcut.</li>
+<li>Work out what savings buy after a year when inflation beats the return.</li>
+<li>Work out what a sum is worth in today's prices after many years.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>A rate that looks like a gain can be a loss in what the money buys; the real return is the figure that says which.</div>
+
+<h2><span class="num">1</span>Nominal and real</h2>
+<p>In this module every rate is a supposition, steady each year, and the return is left in.</p>
+<div class="box term"><span class="tag">Term</span>
+<p>A <dfn>nominal return</dfn> is the rate paid in pounds. A <dfn>real return</dfn> is how much more those pounds will buy once prices have risen.</p></div>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Ratio: (1 + 4%) ÷ (1 + 3%)
+  = 1.009709
+Real: 1.009709 − 1 = <span class="hl">0.97%</span>
+Shortcut: 4% − 3% = 1.00%</div>
+<p class="pln">What the savings buy grows by 0.97% a year. Subtracting the rates gives 1.00%, close when both are small.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Real = (one + return) ÷ (one + inflation) − one.</li>
+<li>The shortcut, return − inflation, is close only for small rates.</li></ol></div>
+
+<h2><span class="num">2</span>When inflation is higher</h2>
+<div class="box example"><span class="tag">Worked example: savings below inflation</span>
+<div class="mb">Real: (1 + 1.5%) ÷ (1 + 9%) − 1
+  = -6.9%
+After a year: £10,000 × (1 + 1.5%)
+  = £10,150.00
+Buys: £10,150.00 ÷ (1 + 9%)
+  = £9,311.93
+Lost: £10,000 − £9,311.93 = <span class="hl">£688.07</span></div>
+<p class="pln">Suppose savings pay 1.5% while prices rise 9%. £10,000 becomes £10,150.00, but that buys only what £9,311.93 bought a year before: £688.07 less, a real return of -6.9%.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Savings pay 1.5% and prices rise 9%. Is the real return -7.5%?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: -6.9%.</strong> Subtracting is only an approximation; with rates this far apart the exact figure, 0.931193 − 1, differs noticeably.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A return below inflation is a real loss.</li>
+<li>Here £10,000 loses £688.07 of buying power in a year.</li></ol></div>
+
+<h2><span class="num">3</span>Over twenty years</h2>
+<div class="box example"><span class="tag">Worked example: £10,000 for 20 years</span>
+<div class="mb">Real factor:
+  1.009709, to the power 20
+Real factor: 1.213172
+In today's prices: £10,000 × 1.213172
+  = <span class="hl">£12,131.72</span></div>
+<p class="pln">At 4% for 20 years, £10,000 grows to about £21,911 in pounds, but with prices rising 3% a year it buys what £12,131.72 buys today.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Two growth rates at once: my money's and prices'. Dividing one by the other each year gives the growth that matters, and that compounds too."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is the real return on 4% with 3% inflation?</p>
+<p><strong>Q2.</strong> At 1.5% with 9% inflation, what does £10,000 buy after a year?</p>
+<p><strong>Q3.</strong> What is £10,000 after 20 years worth in today's prices?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 0.97%.</strong> 1.009709 − 1 = 0.97%.<br>
+<em>Think: "Divide, don't subtract."</em></p>
+<p><strong>Q2. £9,311.93.</strong> £10,150.00 ÷ (1 + 9%) = £9,311.93.<br>
+<em>Think: "Grow it, then deflate it."</em></p>
+<p><strong>Q3. £12,131.72.</strong> £10,000 × 1.213172 = £12,131.72.<br>
+<em>Think: "Compound the real rate."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> subtracting inflation from the return. <span class="right">Right:</span> divide: -6.9%, not -7.5%, at 1.5% and 9%.</li>
+<li><span class="wrong">Wrong:</span> counting a nominal gain as a gain. <span class="right">Right:</span> £10,150.00 buys £688.07 less than £10,000 did.</li>
+<li><span class="wrong">Wrong:</span> quoting long-run growth in pounds of the future. <span class="right">Right:</span> in today's prices £10,000 becomes £12,131.72, not £21,911.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Real = (one + return)
+  ÷ (one + inflation) − one
+Today's prices = sum × real factor
+Shortcut: return − inflation</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Real growth compounds like any other.</li>
+<li>Quote long-run sums in today's prices.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 5 correct</p>
+<div class="box pq" data-format="pct2" data-answer="0.009708737864077666">
+<p class="pq-q"><strong>1.</strong> What is the real return on 4% with 3% inflation?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.97%</strong></p>
+<p>1.009709 − 1 = 0.97%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="-0.06880733944954143">
+<p class="pq-q"><strong>2.</strong> At 1.5% and 9% inflation, what is the real return?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>-6.9%</strong></p>
+<p>0.931193 − 1 = -6.9%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="688.0733944954154">
+<p class="pq-q"><strong>3.</strong> How much buying power does £10,000 lose in that year?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£688.07</strong></p>
+<p>£10,000 − £9,311.93 = £688.07.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="12131.717587341609">
+<p class="pq-q"><strong>4.</strong> What is £10,000 after 20 years at 4% worth in today's prices?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£12,131.72</strong></p>
+<p>£10,000 × 1.213172 = £12,131.72.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;When both rates are small&quot;,&quot;When inflation is high&quot;,&quot;Always exactly&quot;]" data-answer="When both rates are small">
+<p class="pq-q"><strong>5.</strong> When is the shortcut "return minus inflation" closest?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>When both rates are small</strong></p>
+<p>Dividing and subtracting give nearly the same answer only when the rates are small.</p>
+</details>
+</div>
+</div>
+
+<p class="next">Module 3 finds the price rises that don't show on the shelf: smaller packs at the same price.</p>
+<p class="next-link"><a class="fs-btn" href="/everyday/inflation/module-3/">Module 3: Unit prices</a></p>
+</div>
+</main>
+<h2 class="fs-band">Free tools and articles for this module</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/tools/savings-goal/"><span class="fs-tile-title">Savings goal calculator</span><span class="fs-tile-desc">Set a target amount and date. See exactly how much to save each month — or enter what you can afford and see when you'll get there.</span><span class="fs-tile-foot">Open the tool</span></a>
+</div>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>
