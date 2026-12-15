@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frozen thresholds: UK tax maths Module 5 | MathsWins</title>
+<meta name="description" content="Fiscal drag worked from the ONS prices index: what frozen income tax thresholds cost a salary that only kept up with prices since 2021.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/tax/module-5/">
+<meta property="og:title" content="Frozen thresholds: UK tax maths Module 5">
+<meta property="og:description" content="Fiscal drag worked from the ONS prices index: what frozen income tax thresholds cost a salary that only kept up with prices since 2021.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/tax/module-5/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Frozen thresholds","description":"Fiscal drag worked from the ONS prices index: what frozen income tax thresholds cost a salary that only kept up with prices since 2021.","url":"https://mathswins.co.uk/everyday/tax/module-5/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"UK tax maths","url":"https://mathswins.co.uk/everyday/tax/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/tax/05.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="tax" data-module="5">
+
+<div class="kicker"><a href="/everyday/tax/">UK tax maths</a> · Module 5</div>
+<h1>Frozen thresholds</h1>
+<p class="sub">What happens to a tax bill when pay rises with prices but the thresholds stay where they are, worked from the official prices index.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Sam earned £45,000 in the 2021/22 tax year. Suppose Sam's pay has since risen exactly in line with prices, by 23.9%, to £55,769.57. In what it buys, Sam's pay is unchanged.</p>
+<p>Is Sam's income tax unchanged in the same sense? If not, how much more does Sam pay than if the tax thresholds had risen with prices too?</p>
+<p>By the end of this module you'll be able to work it out. (The answer is in section 2.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>When thresholds stay still while pay rises with prices, more of the same real pay is taxed, and more of it at the higher rate, so the share taken in tax rises.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>A freeze and a prices index</div>
+<div><b>2</b>What the freeze costs</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out what a threshold would be had it risen with prices.</li>
+<li>Work out the extra tax a frozen allowance costs.</li>
+<li>Work out the extra tax from pay crossing a frozen higher-rate threshold.</li>
+<li>Explain why the effective rate rises though no rate has changed.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>The thresholds are set to stay frozen for ten tax years. The freeze reaches everyone who pays income tax, and it never appears as a change in any rate.</div>
+
+<h2><span class="num">1</span>A freeze and a prices index</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Fiscal drag</dfn> is the rise in the share of income taken in tax when tax thresholds stay fixed while incomes rise. A threshold is <dfn>frozen</dfn> when it is kept at the same cash amount from one year to the next.</p></div>
+<p>The personal allowance has been £12,570, and the higher rate has started at £50,270, since April 2021. The government has set both to stay there until 5 April 2031.</p>
+<div class="box term"><span class="tag">Term</span>
+<p>The <dfn>consumer prices index</dfn> (CPI) is the Office for National Statistics' measure of prices: an index that rises as a typical basket of goods and services costs more. September's figure is the one usually used to raise benefits and allowances each year.</p></div>
+<div class="box example"><span class="tag">Worked example: what prices have done</span>
+<div class="mb">Prices: 139.3 ÷ 112.4 − 1
+  = 23.9%
+Sam's pay: £45,000 × 139.3
+  ÷ 112.4 = £55,769.57
+Allowance:
+  £12,570 × 139.3 ÷ 112.4
+  = £15,578.30
+Higher rate from:
+  £50,270 × 139.3 ÷ 112.4
+  = £62,300.81</div>
+<p class="pln">From September 2021 to September 2025 the index rose 23.9%. Sam's pay, risen the same, is £55,769.57. Had the allowance and the higher-rate threshold risen the same, they would be £15,578.30 and £62,300.81.</p></div>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>Think of a height limit on a ride that stays the same while children grow. Nobody changed the limit, but each year more children are over it.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Frozen thresholds stay the same in cash while prices rise.</li>
+<li>A threshold risen with prices is threshold × new index ÷ old index.</li></ol></div>
+
+<h2><span class="num">2</span>What the freeze costs</h2>
+<p>Had both thresholds risen with prices, Sam's tax would have risen with prices too, and taken the same share of pay. With them frozen, two things cost Sam more: the allowance covers less of the pay, and part of the pay is now above the higher-rate threshold.</p>
+<div class="box example"><span class="tag">Worked example: Sam's extra tax</span>
+<div class="mb">Allowance short:
+  £15,578.30 − £12,570 = £3,008.30
+Cost: £3,008.30 × 20% = £601.66
+Above higher rate:
+  £55,769.57 − £50,270
+  = £5,499.57
+Cost: £5,499.57 × 20% = £1,099.91
+Extra: £601.66 + £1,099.91
+  = <span class="hl">£1,701.57</span></div>
+<p class="pln">The allowance is £3,008.30 short of where prices would have taken it, which costs £601.66 at the basic rate. And £5,499.57 of Sam's pay is taxed at 40% instead of 20%, which costs £1,099.91. Together Sam pays £1,701.57 a year more than with thresholds risen in line with prices.</p></div>
+<div class="box example"><span class="tag">Worked example: the share of pay</span>
+<div class="mb">Then: (£45,000 − £12,570) × 20%
+  = £6,486
+Share: £6,486 ÷ £45,000 = 14.4%
+Now: £7,540 + £5,499.57 × 40%
+  = £9,739.83
+Share: £9,739.83 ÷ £55,769.57
+  = <span class="hl">17.5%</span></div>
+<p class="pln">Sam's effective rate has risen from 14.4% to 17.5%, though Sam's pay buys the same and no rate of tax has changed.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"What would each threshold be if it had kept up with prices? Every pound of pay between the frozen figure and that one is taxed at a rate it otherwise wouldn't be."</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Sam's pay has only kept up with prices. Has Sam's tax only kept up with prices too?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: it has risen faster.</strong> Sam's share of pay taken in income tax has gone from 14.4% to 17.5%, because the thresholds stood still.</p>
+</details></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Does the same happen to National Insurance?</p>
+<p>Its upper threshold is frozen with the higher-rate threshold, but its main rate has fallen from 12% in 2021/22 to 8%, and the point where it starts was raised to match the personal allowance in 2022. Taken together, for many employees NI has fallen. <a href="/learn/pay-rises-prices-and-frozen-tax-thresholds/">Pay rises, prices and frozen tax thresholds</a> works both through for a teacher and a nurse.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What would the personal allowance be had it risen with prices?</p>
+<p><strong>Q2.</strong> What does the frozen allowance cost a basic-rate taxpayer a year?</p>
+<p><strong>Q3.</strong> How much more income tax does Sam pay than with thresholds risen in line with prices?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £15,578.30.</strong> £12,570 × 139.3 ÷ 112.4 = £15,578.30.<br>
+<em>Think: "Scale it by the index."</em></p>
+<p><strong>Q2. £601.66.</strong> £3,008.30 × 20% = £601.66.<br>
+<em>Think: "The missing allowance, taxed at twenty per cent."</em></p>
+<p><strong>Q3. £1,701.57 a year.</strong> £601.66 + £1,099.91 = £1,701.57.<br>
+<em>Think: "Two effects: the allowance, and the higher rate."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> no rate has changed, so tax hasn't risen. <span class="right">Right:</span> Sam's effective rate went from 14.4% to 17.5%.</li>
+<li><span class="wrong">Wrong:</span> only higher-rate taxpayers are affected. <span class="right">Right:</span> the frozen allowance costs every basic-rate taxpayer £601.66 a year.</li>
+<li><span class="wrong">Wrong:</span> counting the pay rise as a real rise. <span class="right">Right:</span> Sam's pay rose only with prices; in what it buys it hasn't risen.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Risen with prices:
+  old × new index ÷ old index
+Allowance cost = gap × basic rate
+Higher-rate cost:
+  pay above frozen line × rate gap</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Frozen thresholds raise the share of pay taken in tax.</li>
+<li>In the example, the freeze costs £1,701.57 a year.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="pct1" data-answer="0.23932384341637025">
+<p class="pq-q"><strong>1.</strong> By how much did the CPI index rise from September 2021 to September 2025?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>23.9%</strong></p>
+<p>139.3 ÷ 112.4 − 1 = 23.9%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="62300.80960854093">
+<p class="pq-q"><strong>2.</strong> What would the higher-rate threshold be had it risen with prices?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£62,300.81</strong></p>
+<p>£50,270 × 139.3 ÷ 112.4 = £62,300.81.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="601.6601423487548">
+<p class="pq-q"><strong>3.</strong> What does the frozen allowance cost a basic-rate taxpayer a year?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£601.66</strong></p>
+<p>£3,008.30 × 20% = £601.66.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="9739.829181494662">
+<p class="pq-q"><strong>4.</strong> What is the income tax on £55,769.57?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£9,739.83</strong></p>
+<p>£7,540 + £2,199.83 = £9,739.83.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.17464414134162878">
+<p class="pq-q"><strong>5.</strong> What is the effective rate on £55,769.57?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>17.5%</strong></p>
+<p>£9,739.83 ÷ £55,769.57 = 17.5%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;It rose&quot;,&quot;It stayed the same&quot;,&quot;It fell&quot;]" data-answer="It rose">
+<p class="pq-q"><strong>6.</strong> Sam's pay rose exactly with prices. What happened to the share of it taken in income tax?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>It rose</strong></p>
+<p>With the thresholds frozen, it went from 14.4% to 17.5%.</p>
+</details>
+</div>
+</div>
+
+<p class="next">That is the end of UK tax maths. Pension maths takes up how pension contributions get tax relief, and what that relief is worth at each rate.</p>
+</div>
+</main>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>

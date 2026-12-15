@@ -26,7 +26,7 @@
 module.exports = [
   {
     slug: 'tax', title: 'UK tax maths', modules: 5,
-    description: 'How UK income tax maths works: marginal rates, why £50,271 doesn\'t mean 40% on everything, and the 60% trap between £100k and £125k. Free, with calculators.',
+    description: 'How UK income tax works: bands, marginal and effective rates, the 60% band above £100,000, Scotland, student loans and frozen thresholds.',
     notices: [], related: { tools: ['take-home-pay', 'salary-sacrifice', 'student-loan'] }
   },
   {

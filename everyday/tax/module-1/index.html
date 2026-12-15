@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marginal and effective: UK tax maths Module 1 | MathsWins</title>
+<meta name="description" content="How UK income tax bands work: marginal against effective rates, a £55,000 salary worked through, National Insurance, and a pay rise across £50,270.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/tax/module-1/">
+<meta property="og:title" content="Marginal and effective: UK tax maths Module 1">
+<meta property="og:description" content="How UK income tax bands work: marginal against effective rates, a £55,000 salary worked through, National Insurance, and a pay rise across £50,270.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/tax/module-1/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Marginal and effective","description":"How UK income tax bands work: marginal against effective rates, a £55,000 salary worked through, National Insurance, and a pay rise across £50,270.","url":"https://mathswins.co.uk/everyday/tax/module-1/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"UK tax maths","url":"https://mathswins.co.uk/everyday/tax/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/tax/01.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="tax" data-module="1">
+
+<div class="kicker"><a href="/everyday/tax/">UK tax maths</a> · Module 1</div>
+<h1>Marginal and effective</h1>
+<p class="sub">How income tax and National Insurance slice your pay into bands, the difference between the rate on your next pound and the share of your whole pay, and what a pay rise across a threshold really leaves you.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You earn £50,000 a year and are offered £55,000. A colleague warns you that the rise takes you over the higher-rate threshold, "so it all gets taxed at 40% and it's hardly worth it".</p>
+<p>How much of the £5,000 rise would you actually keep, after income tax and National Insurance?</p>
+<p>By the end of this module you'll be able to work it out. (The answer is in section 4.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Each band's rate applies only to the slice of pay inside that band, so crossing a threshold changes the rate on the next pound, never the rate on the pounds before it.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Bands, not a single rate</div>
+<div><b>2</b>Marginal and effective</div>
+<div><b>3</b>National Insurance on top</div>
+<div><b>4</b>A pay rise across a threshold</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the income tax on a salary, band by band.</li>
+<li>Tell a marginal rate from an effective rate, and work out each.</li>
+<li>Add employee National Insurance to find the rate on each extra pound.</li>
+<li>Work out how much of a pay rise you keep when it crosses a threshold.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Getting this wrong costs money: someone who thinks crossing a threshold taxes all their pay at the higher rate may turn down a rise or extra hours that would have left them better off.</div>
+
+<h2><span class="num">1</span>Bands, not a single rate</h2>
+<p>In this module we take an employee in England, Wales or Northern Ireland in the {tax year} tax year, with no pension contributions or other deductions. Scotland has its own income tax bands (Module 3).</p>
+<div class="box term"><span class="tag">Term</span>
+<p>Your <dfn>personal allowance</dfn> is the part of your income that is not taxed at all: £12,570. A <dfn>tax band</dfn> is a slice of income taxed at one rate.</p></div>
+<div class="tw"><table><thead><tr><th>Band</th><th>Income</th><th class="n">Rate</th></tr></thead>
+<tbody><tr><td>Personal allowance</td><td>up to £12,570</td><td class="n">0%</td></tr><tr><td>Basic rate</td><td>the next £37,700</td><td class="n">20%</td></tr><tr><td>Higher rate</td><td>from £50,270 to £125,140</td><td class="n">40%</td></tr><tr><td>Additional rate</td><td>above £125,140</td><td class="n">45%</td></tr></tbody></table></div>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>Think of filling a stack of buckets with water. The bottom bucket fills first, then the next, and so on. Each bucket has its own rate, and water in a lower bucket never moves up when a higher one starts to fill. Your pay fills the bands the same way.</p></div>
+<div class="box example"><span class="tag">Worked example: income tax on £55,000</span>
+<div class="mb">Higher rate from:
+  £12,570 + £37,700 = £50,270
+Basic: £37,700 × 20% = £7,540
+Above it: £55,000 − £50,270
+  = £4,730
+Higher: £4,730 × 40% = £1,892
+Tax: £7,540 + £1,892 = <span class="hl">£9,432</span></div>
+<p class="pln">The first £12,570 is not taxed. The next £37,700 is taxed at 20%: £7,540. Only the £4,730 above £50,270 is taxed at 40%: £1,892. The income tax on £55,000 is £9,432.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Someone on £55,000 is a higher-rate taxpayer. Do they pay 40% of their pay in income tax?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: they pay £9,432, which is 17.1% of their pay.</strong> The 40% rate applies only to the £4,730 above £50,270.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Each band's rate applies only to the pay inside that band.</li>
+<li>The personal allowance is taxed at nothing; the bands start above it.</li></ol></div>
+
+<h2><span class="num">2</span>Marginal and effective</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>Your <dfn>marginal rate</dfn> is the rate on your next pound of pay. Your <dfn>effective rate</dfn> is your whole tax bill as a share of your whole pay.</p></div>
+<div class="box example"><span class="tag">Worked example: the two rates on £55,000</span>
+<div class="mb">Marginal: 40%
+Effective: £9,432 ÷ £55,000
+  = <span class="hl">17.1%</span></div>
+<p class="pln">At £55,000 the next pound is taxed at 40%, but the whole bill is only 17.1% of the whole pay, because most of the pay sits in the lower bands.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Which question am I answering? What happens to my next pound: that's the marginal rate. What share of all my pay goes in tax: that's the effective rate. They are different numbers."</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Can the effective rate ever be higher than the marginal rate?</p>
+<p>Not with these bands, because the rates only rise as pay rises: every pound below the next one was taxed at the marginal rate or less. Module 2 shows two places where the marginal rate jumps for a while, and the effective rate still trails behind it.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Marginal rate: the rate on the next pound.</li>
+<li>Effective rate: total tax ÷ total pay.</li></ol></div>
+
+<h2><span class="num">3</span>National Insurance on top</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>National Insurance</dfn> (NI) is a second charge on earnings, worked out separately from income tax, with bands of its own. An employee pays 8% on earnings between £12,570 and £50,270, and 2% above that.</p></div>
+<div class="box example"><span class="tag">Worked example: NI and take-home pay on £55,000</span>
+<div class="mb">Main: (£50,270 − £12,570) × 8%
+  = £3,016
+Above: (£55,000 − £50,270) × 2%
+  = £94.60
+NI: £3,016 + £94.60 = £3,110.60
+Take-home:
+  £55,000 − £9,432 − £3,110.60
+  = <span class="hl">£42,457.40</span></div>
+<p class="pln">NI on £55,000 is £3,110.60. With £9,432 of income tax, £42,457.40 is left.</p></div>
+<p>The two charges' bands line up, so the rate on each extra pound is the two rates added together:</p>
+<div class="tw"><table><thead><tr><th>Pay</th><th class="n">Income tax</th><th class="n">NI</th><th class="n">Together</th></tr></thead>
+<tbody><tr><td>up to £12,570</td><td class="n">0%</td><td class="n">0%</td><td class="n">0%</td></tr><tr><td>£12,570 to £50,270</td><td class="n">20%</td><td class="n">8%</td><td class="n">28%</td></tr><tr><td>£50,270 to £125,140</td><td class="n">40%</td><td class="n">2%</td><td class="n">42%</td></tr><tr><td>above £125,140</td><td class="n">45%</td><td class="n">2%</td><td class="n">47%</td></tr></tbody></table></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Crossing £50,270 takes income tax from 20% to 40%. Does the rate on the next pound double?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: it goes from 28% to 42%.</strong> NI falls from 8% to 2% at the same point, so the combined rate rises by much less than income tax alone.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>NI has bands of its own, which line up with income tax's.</li>
+<li>The rate on the next pound is income tax plus NI.</li></ol></div>
+
+<h2><span class="num">4</span>A pay rise across a threshold</h2>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Below: £50,270 − £50,000 = £270
+Above: £55,000 − £50,270 = £4,730
+Cost below: £270 × 28%
+  = £75.60
+Cost above: £4,730 × 42%
+  = £1,986.60
+Kept:
+  £5,000 − £75.60 − £1,986.60
+  = <span class="hl">£2,937.80</span></div>
+<p class="pln">Of the £5,000 rise, £270 falls below the threshold and loses 28%; the other £4,730 loses 42%. You keep £2,937.80, which is 58.8% of the rise. The pay you had before the rise is taxed exactly as it was.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is the effective income tax rate on £55,000?</p>
+<p><strong>Q2.</strong> What is the combined rate on a pound earned just above £50,270?</p>
+<p><strong>Q3.</strong> Does a rise across £50,270 ever leave you worse off?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 17.1%.</strong> £9,432 ÷ £55,000 = 17.1%.<br>
+<em>Think: "Whole bill over whole pay."</em></p>
+<p><strong>Q2. 42%.</strong> 40% + 2% = 42%.<br>
+<em>Think: "Income tax goes up, NI comes down."</em></p>
+<p><strong>Q3. No, not from income tax and NI alone.</strong> Each extra pound loses at most 42% here, so at least £2,937.80 of a £5,000 rise is kept.<br>
+<em>Think: "The higher rate only touches the new pounds."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> crossing a threshold taxes all your pay at the higher rate. <span class="right">Right:</span> only the pay above the threshold: £4,730 of £55,000.</li>
+<li><span class="wrong">Wrong:</span> quoting the marginal rate as what you pay. <span class="right">Right:</span> on £55,000 the effective rate is 17.1%.</li>
+<li><span class="wrong">Wrong:</span> forgetting National Insurance. <span class="right">Right:</span> it adds £3,110.60 on £55,000, and changes the rate on the next pound.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Tax = each band's pay × its rate
+Effective rate = tax ÷ pay
+Marginal rate = rate on next pound
+Next pound loses: tax rate + NI rate
+Kept = rise − slices × their rates</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A rise across a threshold is taxed slice by slice.</li>
+<li>The pay you already had is taxed as before.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbp" data-answer="9432">
+<p class="pq-q"><strong>1.</strong> What is the income tax on £55,000?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£9,432</strong></p>
+<p>£7,540 + £1,892 = £9,432.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.17149090909090908">
+<p class="pq-q"><strong>2.</strong> What is the effective income tax rate on £55,000?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>17.1%</strong></p>
+<p>£9,432 ÷ £55,000 = 17.1%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="3110.6">
+<p class="pq-q"><strong>3.</strong> What is the employee NI on £55,000?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£3,110.60</strong></p>
+<p>£3,016 + £94.60 = £3,110.60.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="0.28">
+<p class="pq-q"><strong>4.</strong> What is the combined rate on a pound earned between £12,570 and £50,270?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>28%</strong></p>
+<p>20% + 8% = 28%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="2937.7999999999993">
+<p class="pq-q"><strong>5.</strong> How much of the £5,000 rise from £50,000 to £55,000 is kept?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£2,937.80</strong></p>
+<p>£5,000 − £75.60 − £1,986.60 = £2,937.80.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;The marginal rate&quot;,&quot;The effective rate&quot;,&quot;The basic rate&quot;]" data-answer="The marginal rate">
+<p class="pq-q"><strong>6.</strong> Which rate tells you what happens to your next pound of pay?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The marginal rate</strong></p>
+<p>The marginal rate is the rate on the next pound; the effective rate is the whole bill over the whole pay.</p>
+</details>
+</div>
+</div>
+
+<p class="next">Module 2 finds the two places where the rate on the next pound jumps far above 40%: the Child Benefit charge and the personal allowance taper.</p>
+</div>
+</main>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>
