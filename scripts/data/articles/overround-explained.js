@@ -15,7 +15,7 @@
 
 module.exports = {
   slug: 'overround-explained',
-  title: 'How bookmaker odds work: overround explained',
+  title: 'Overround explained: what it means in betting',
   description: 'What a bookmaker\'s prices add up to, what that margin costs per pound staked, and how it multiplies through an accumulator, worked through.',
   checked: '14 December 2026',
   // The Learn index: which group the card sits in, its label, and its place in the group.
