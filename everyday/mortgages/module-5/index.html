@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rates that change: Mortgage maths Module 5 | MathsWins</title>
+<meta name="description" content="Tracker mortgages and reversion rates worked: what a 1-point rise does to a £200,000 payment, and what a supposed 7% rate costs against 5%.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/mortgages/module-5/">
+<meta property="og:title" content="Rates that change: Mortgage maths Module 5">
+<meta property="og:description" content="Tracker mortgages and reversion rates worked: what a 1-point rise does to a £200,000 payment, and what a supposed 7% rate costs against 5%.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/mortgages/module-5/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Rates that change","description":"Tracker mortgages and reversion rates worked: what a 1-point rise does to a £200,000 payment, and what a supposed 7% rate costs against 5%.","url":"https://mathswins.co.uk/everyday/mortgages/module-5/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Mortgage maths","url":"https://mathswins.co.uk/everyday/mortgages/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/mortgages/05.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="mortgages" data-module="5">
+
+<div class="kicker"><a href="/everyday/mortgages/">Mortgage maths</a> · Module 5</div>
+<h1>Rates that change</h1>
+<p class="sub">How a tracker rate follows another rate, what a change in it does to the payment, and what moving to a higher rate when a deal ends costs each month.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You owe £200,000 with 20 years to go. Your deal at 5% is ending, and suppose the rate it moves to is 7%.</p>
+<p>How much more would you pay each month, and each year, at 7%?</p>
+<p>By the end of this module you'll be able to work it out. (The answer is in section 2.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A new rate gives a new payment, worked out by the same formula on what is still owed and the months left; a rise of a point or two can add a tenth or more to the payment.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Trackers</div>
+<div><b>2</b>When a deal ends</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out a tracker rate from the rate it follows and its margin.</li>
+<li>Work out a new payment when the rate changes.</li>
+<li>Compare the monthly and yearly cost of two rates on the same balance.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Most mortgage rates last only a few years, so the rate, and with it the payment, changes several times over a mortgage. Knowing what a change does to the payment lets you check a lender's figures.</div>
+
+<h2><span class="num">1</span>Trackers</h2>
+<p>In this module every rate is a supposition, chosen to make the arithmetic plain. Real rates, margins and the rates deals end on vary by lender and over time.</p>
+<div class="box term"><span class="tag">Term</span>
+<p>A <dfn>fixed rate</dfn> stays the same for a set number of years. A <dfn>tracker rate</dfn> follows another rate, usually the Bank of England's Bank Rate, plus a fixed <dfn>margin</dfn>, so the payment changes when that rate does.</p></div>
+<div class="box example"><span class="tag">Worked example: a tracker</span>
+<div class="mb">Tracker: 4.0% + 1.0% = <span class="hl">5.0%</span></div>
+<p class="pln">Suppose the rate it follows is 4.0% and the margin 1.0%: the tracker rate is 5.0%. On the £200,000, 25-year loan from Module 1, that is a payment of £1,169.18.</p></div>
+<div class="tw"><table><thead><tr><th>The followed rate</th><th class="n">Tracker rate</th><th class="n">Payment</th></tr></thead>
+<tbody><tr><td>down 0.5%</td><td class="n">4.5%</td><td class="n">£1,111.66</td></tr><tr><td>as it is</td><td class="n">5.0%</td><td class="n">£1,169.18</td></tr><tr><td>up 1.0%</td><td class="n">6.0%</td><td class="n">£1,288.60</td></tr></tbody></table></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>The followed rate rises by 1.0%. Does the payment rise by 1.0%?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: by 10.2%.</strong> £1,288.60 − £1,169.18 = £119.42, and £119.42 ÷ £1,169.18 = 10.2%. A rise of 1.0% on a 5.0% rate raises the interest part by far more than 1.0%, and early on most of the payment is interest.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Tracker rate = the followed rate + the margin.</li>
+<li>A point on the rate here adds £119.42 a month.</li></ol></div>
+
+<h2><span class="num">2</span>When a deal ends</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>When a fixed or tracker deal ends, the loan usually moves to the lender's <dfn>standard variable rate</dfn>, which the lender sets and can change, unless a new deal is taken.</p></div>
+<p>A rate change gives a new payment, worked by Module 1's formula on what is still owed and the months left.</p>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Months left: 20 × 12 = 240
+At 5%, factor:
+  1 + 5% ÷ 12, to the power 240
+Factor: 2.712640
+Payment:
+  £833.3333 × 2.712640 ÷ 1.712640
+  = £1,319.91
+At 7%, factor:
+  1 + 7% ÷ 12, to the power 240
+Factor: 4.038739
+Payment:
+  £1,166.6667 × 4.038739 ÷ 3.038739
+  = £1,550.60
+More a month: £1,550.60 − £1,319.91
+  = <span class="hl">£230.69</span>
+A year: £230.69 × 12 = £2,768.28</div>
+<p class="pln">With £200,000 owed over 240 months, the payment is £1,319.91 at 5% and £1,550.60 at 7%: £230.69 more a month, £2,768.28 more a year.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Same balance, same months left, two rates. Work each payment with the formula, then take one from the other."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is the tracker rate if the followed rate is 4.0% and the margin 1.0%?</p>
+<p><strong>Q2.</strong> How much more is the 7% payment each month?</p>
+<p><strong>Q3.</strong> And each year?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 5.0%.</strong> 4.0% + 1.0% = 5.0%.<br>
+<em>Think: "The margin is added on top."</em></p>
+<p><strong>Q2. £230.69.</strong> £1,550.60 − £1,319.91 = £230.69.<br>
+<em>Think: "Two payments, same balance."</em></p>
+<p><strong>Q3. £2,768.28.</strong> £230.69 × 12 = £2,768.28.<br>
+<em>Think: "Twelve months of it."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> thinking a point on the rate adds a point to the payment. <span class="right">Right:</span> here it adds 10.2%: £119.42 a month.</li>
+<li><span class="wrong">Wrong:</span> working a new payment on the original loan and term. <span class="right">Right:</span> use what is still owed and the months left.</li>
+<li><span class="wrong">Wrong:</span> treating a deal's rate as the rate for the whole term. <span class="right">Right:</span> when the deal ends the rate, and the payment, change.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Tracker = followed rate + margin
+New payment: the payment formula
+  on what is owed, months left
+Cost of a rate = its payment
+  − the other payment</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A new rate means a new payment on what is still owed.</li>
+<li>Here 7% against 5% costs £2,768.28 a year.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 5 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="1319.91">
+<p class="pq-q"><strong>1.</strong> What is the payment on £200,000 over 20 years at 5%?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£1,319.91</strong></p>
+<p>£833.3333 × 2.712640 ÷ 1.712640 = £1,319.91.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="1550.6">
+<p class="pq-q"><strong>2.</strong> And at 7%?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£1,550.60</strong></p>
+<p>£1,166.6667 × 4.038739 ÷ 3.038739 = £1,550.60.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="2768.279999999998">
+<p class="pq-q"><strong>3.</strong> How much more is that each year?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£2,768.28</strong></p>
+<p>(£1,550.60 − £1,319.91) × 12 = £2,768.28.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="1288.6">
+<p class="pq-q"><strong>4.</strong> With the followed rate up 1.0%, what is the tracker payment on the £200,000, 25-year loan?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£1,288.60</strong></p>
+<p>At 6.0% the formula gives £1,288.60.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;A tracker rate&quot;,&quot;A fixed rate&quot;,&quot;Neither&quot;]" data-answer="A tracker rate">
+<p class="pq-q"><strong>5.</strong> Which rate changes when the rate it follows changes?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>A tracker rate</strong></p>
+<p>A tracker is the followed rate plus a fixed margin; a fixed rate stays the same for its set years.</p>
+</details>
+</div>
+</div>
+
+<p class="next">That is the end of Mortgage maths. Compound interest and debt works out how interest grows on other borrowing.</p>
+<p class="next-link"><a class="fs-btn" href="/everyday/mortgages/">Back to Mortgage maths</a></p>
+</div>
+</main>
+<!-- gen:mortgage-notice -->
+<aside class="mw-notice" role="note"><strong>YOUR HOME MAY BE REPOSSESSED IF YOU DO NOT KEEP UP REPAYMENTS ON YOUR MORTGAGE.</strong> This page teaches the mathematics; it does not recommend any mortgage.</aside>
+<!-- /gen:mortgage-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>
