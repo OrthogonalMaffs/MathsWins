@@ -26,16 +26,17 @@ The purchase endpoints (`/auth/refresh-purchases`, `/auth/upgrade-credit`, `/str
 
 ## Browser side — `auth/mw-auth.js`
 - Loaded on every page except the QF closure notice. It adds the site's top bar (`<header id="mw-auth-bar">`: the wordmark, the main navigation, and either "Sign in" or the signed-in email, "My account" and "Sign out"). The bar is in the page flow, not fixed. Its styles are in `/assets/four-signs.css`; the script injects none.
-- "Sign in" opens a pop-up (`<dialog id="mw-signin">`) with two ways in: Google's own button, drawn by Google Identity Services inside the pop-up and nowhere else, and "Email me a link", which posts the address to `/request` exactly as the restore page does. The emailed link only reaches an address that has purchases, so a new visitor signs in with Google. `mwAuth.openSignIn()` opens the pop-up from a page.
+- "Sign in" opens a pop-up (`<dialog id="mw-signin">`) with two ways in: Google's own button, drawn by Google Identity Services inside the pop-up and nowhere else, and "Email me a link", which posts the address to `/request` exactly as the restore page does. The emailed link only reaches an address that has purchases, so a new visitor signs in with Google. `mwAuth.openSignIn()` opens the pop-up; a page reaches it only through a `data-mw-signin` control (below).
 - The signed-out bar and the buy-button gate are drawn at page load, without waiting for Google's script. A gated buy section shows "Sign in to buy", which opens the pop-up.
 - It calls the Worker at the address in `API_BASE` (which address, and why: PROJECT.md §Technical Stack).
 - On sign-in it calls `/auth/google`, stores the session token in localStorage as `mw_session` and the user as `mw_user`, applies the Worker's purchase list (see `payment-config.md`), and reloads the page.
 - On each page load it restores the user from `mw_user`, then checks the session with `/auth/session`.
 - **Only an HTTP 401 signs the user out.** Any other failure (5xx, network) keeps the session and what was last known. A 401 sign-out notifies auth listeners.
-- Public API for sign-in state: `mwAuth.getUser()`, `mwAuth.isSignedIn()`, `mwAuth.signOut()`, `mwAuth.openSignIn()`, `mwAuth.setSessionFromResponse(data)`, `mwAuth.onAuthChange(fn)` (calls `fn(user)` at once and on every change).
+- **Page sign-in controls** belong to `mw-auth.js`. A page marks a control that opens the pop-up with `data-mw-signin`, and blocks shown only in one state with `data-mw-when="signed-out"` or `data-mw-when="signed-in"` (an element inside a signed-in block with `data-mw-user` gets the email, as text). `updateUI()` wires, shows and hides them on every sign-in change; a page that draws a control after load passes it to `mwAuth.wireSignIn(root)`. No page calls `mwAuth.openSignIn` or hides its own sign-in control; `scripts/test-signin-controls.js` checks this.
+- Public API for sign-in state: `mwAuth.getUser()`, `mwAuth.isSignedIn()`, `mwAuth.signOut()`, `mwAuth.openSignIn()`, `mwAuth.wireSignIn(root)`, `mwAuth.setSessionFromResponse(data)`, `mwAuth.onAuthChange(fn)` (calls `fn(user)` at once and on every change).
 
 ## Restore page — `/restore/`
-- Offers a "Sign in" button, which opens the shared pop-up, and a magic link by email.
+- Offers a "Sign in" button, which opens the shared pop-up, and a magic link by email. Signed in, the Sign in panel is replaced by "You're signed in" with the address and a My account link.
 - The email form posts to `/request`. The emailed link opens `/restore/?token=…`; the page sends the token to `/verify` and hands the response to `mwAuth.setSessionFromResponse()`, so the user ends up signed in exactly as with Google.
 
 ## Account page — `/account/`

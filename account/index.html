@@ -159,11 +159,10 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
         '<div class="fs-text">' +
           '<h2>Sign in to see your account</h2>' +
           '<p>Your purchases are kept against your email address, so signing in opens them on this device.</p>' +
-          '<p><button type="button" class="fs-btn" id="account-signin">Sign in</button></p>' +
+          '<p><button type="button" class="fs-btn" id="account-signin" data-mw-signin>Sign in</button></p>' +
           '<p>Bought with a different email address? <a href="/restore/">Restore access</a> finds your purchases.</p>' +
         '</div>';
-      var b = document.getElementById('account-signin');
-      if (b && window.mwAuth && mwAuth.openSignIn) b.addEventListener('click', mwAuth.openSignIn);
+      if (window.mwAuth && mwAuth.wireSignIn) mwAuth.wireSignIn(el);
       return;
     }
 

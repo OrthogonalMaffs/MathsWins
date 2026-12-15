@@ -493,8 +493,46 @@
     if (dialog && dialog.open) dialog.close();
   }
 
+  // ---------------------------------------------------------------------------
+  // Page sign-in controls. A page never wires or hides its own sign-in button:
+  // it marks it, and this module owns it on every sign-in change.
+  //   data-mw-signin                 a control that opens the sign-in pop-up
+  //   data-mw-when="signed-out"      shown only when signed out
+  //   data-mw-when="signed-in"       shown only when signed in
+  //   data-mw-user (in a signed-in block)  filled with the signed-in email, as text
+  // A page that draws a control after load passes it to mwAuth.wireSignIn().
+  // ---------------------------------------------------------------------------
+
+  function eachMatch(root, selector, fn) {
+    if (!root) return;
+    if (root.matches && root.matches(selector)) fn(root);
+    if (root.querySelectorAll) Array.prototype.forEach.call(root.querySelectorAll(selector), fn);
+  }
+
+  function wireSignIn(root) {
+    eachMatch(root || document, '[data-mw-signin]', function (el) {
+      if (el.hasAttribute('data-mw-bound')) return;
+      el.setAttribute('data-mw-bound', '');
+      el.addEventListener('click', function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        openSignIn();
+      });
+    });
+  }
+
+  function updatePageControls() {
+    var signedIn = !!currentUser;
+    wireSignIn(document);
+    eachMatch(document, '[data-mw-when="signed-out"]', function (el) { el.hidden = signedIn; });
+    eachMatch(document, '[data-mw-when="signed-in"]', function (el) {
+      el.hidden = !signedIn;
+      eachMatch(el, '[data-mw-user]', function (u) { u.textContent = signedIn ? currentUser.email : ''; });
+    });
+  }
+
   function updateUI() {
     applyModuleLocks();
+    updatePageControls();
 
     var bar = document.getElementById('mw-auth-bar');
     if (!bar) return;
@@ -799,6 +837,7 @@
     hasAccess: hasAccess,
     signOut: signOut,
     openSignIn: openSignIn,
+    wireSignIn: wireSignIn,
     noteModule: noteModule,
     lastModule: lastModule,
     setSessionFromResponse: setSessionFromResponse,
