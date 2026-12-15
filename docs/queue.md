@@ -1373,3 +1373,40 @@ SUCCESS CONDITION:
 
 STOP IF: the cherry-pick conflicts in anything but PROJECT.md or a generated page (PROJECT.md: keep both sides' text and say so; a generated page: take either side and rebuild); Q42 is not on main; any test fails other than under the mutations; a figure in SUCCESS CONDITION differs on the built page.
 ```
+
+## Q44. The Everyday Maths hub's cards and copy, generated from everyday.js (CC implements)
+
+Branch: `q/everyday-hub`, from `main` after Q43.
+
+```
+TASK: Make everyday/index.html's topic cards, counts and tax-year line come from scripts/data/everyday.js and assets/tax-rates.js through a generator, and replace its hand-written marketing copy with plain copy, so the hub matches the rebuilt topics and cannot drift from them.
+
+ROOT CAUSE: everyday/index.html is hand-written. After Q31–Q43 rebuilt all six topics, it contradicts them: its cards quote figures the rebuild found wrong ("£7,800+ Cost of £3k on minimums", "£133k Interest on £200k/25yr"); every card promises "Interactive calculators" the new modules don't have; it types tax figures (£12,570) that tax-rates.js owns; its disclaimer says "the 2025/26 tax year" on a 2026/27 site; and its copy is marketing ("The numbers they should have taught you in school", "£0 Always free", "0 Sign-ups needed", "100% Maths", "why Einstein may or may not have called compound interest the eighth wonder of the world"). Each topic's title, description and module count already live in scripts/data/everyday.js, which the topic pages are built from.
+
+CLASS CHECK: Yes. The same data is typed twice (in everyday.js and on the hub), which is the drift the course cards (build-course-cards.js, from pricing.js) and tool cards (build-tool-cards.js, from tools.js) were built to end. The fix is a generator that writes the hub's cards from everyday.js, as those two do, and a test, not hand edits to the six cards.
+
+EXACT CHANGE:
+1. New scripts/build-everyday-hub.js (with --check), registered in scripts/build.js straight after build-everyday.js. Between new markers <!-- EVERYDAY-CARDS:START generated from scripts/data/everyday.js by scripts/build-everyday-hub.js; do not edit by hand --> and <!-- EVERYDAY-CARDS:END --> inside <div class="courses-grid">, it writes one card per topic in everyday.js order, using the existing card markup's classes: <a href="/everyday/<slug>/" class="course-card"> with card-eyebrow "<modules> modules · free", card-title the topic's title, card-description its description, escaped. No card-stats and no card-tags blocks.
+   Between <!-- EVERYDAY-TAXYEAR:START … --> and <!-- EVERYDAY-TAXYEAR:END --> markers in the disclaimer, it writes the tax year from assets/tax-rates.js (the same year {tax year} gives in lessons; read it through scripts/tax-figures.js).
+2. everyday/index.html, by hand once (copy below is PC's, for Jon's review in jon-checks Q44):
+   - <h1>: "Everyday Maths". The paragraph under it: "Free lessons on the maths of everyday money and chance: income tax, pensions, mortgages, debt, inflation and probability, every figure worked."
+   - Remove the whole <div class="stats-bar"> block and its CSS rules if nothing else uses them.
+   - Replace the six hand-written cards with the EVERYDAY-CARDS marker pair (the generator fills it).
+   - Disclaimer: "These lessons teach mathematics; they are not financial advice. Tax figures are for the <EVERYDAY-TAXYEAR markers> tax year, from GOV.UK." followed by the existing MoneyHelper line. Keep the gov.uk link on "GOV.UK".
+   - <title>: "Everyday Maths: free lessons | MathsWins". Meta and og:description: "Free lessons on UK income tax, pensions, mortgages, debt, inflation and probability: the maths behind everyday money decisions, every figure worked." JSON-LD description: the same sentence.
+   - The Academy cross-link block stays as it is.
+3. New scripts/test-everyday-hub.js: the hub's cards are the generator's output, one per topic in everyday.js, each linking to its topic page and showing its module count; no card carries "Interactive" or a card-stats block; the tax-year span equals tax-rates.js's year; and a change to a topic's description in everyday.js, without rebuilding, fails `node scripts/build.js --check`.
+4. .claude/rules/directory-structure.md: the two new scripts. PROJECT.md: the build-step row, and the Everyday Maths catalogue line saying the hub is generated.
+5. Run node scripts/build.js, the build check and every test. Check /everyday/ at 390px: no horizontal scroll.
+6. Mutations, each restored: (a) hand-edit one generated card's description: --check must fail; (b) add a seventh topic to everyday.js with no content files: the hub test must still pass with seven cards (the hub lists declared topics) or, if build-everyday.js refuses a topic without content, the build must fail first; report which; (c) change tax-rates.js's year label without rebuilding: --check must fail.
+
+DO NOT TOUCH: scripts/data/everyday.js's content (titles, descriptions, counts); the topic pages and lessons; build-everyday.js; the Academy cross-link; the site footer, partials and analytics; the hub's CSS beyond removing rules that only the stats bar used.
+
+SUCCESS CONDITION:
+- `grep -c "course-card" everyday/index.html` equals the number of topics in everyday.js (6).
+- `grep -c "Interactive\|7,800\|133k\|12,570\|2025/26\|should have taught\|Einstein\|Sign-ups" everyday/index.html` gives 0.
+- The disclaimer shows "2026/27" (tax-rates.js's year).
+- test-everyday-hub.js passes; build check clean; every test passes; each mutation behaves as stated; no horizontal scroll at 390px.
+
+STOP IF: the hub's card markup is shared with another page that a change would affect; everyday.js holds a topic whose description is over 300 characters or contains HTML (report; don't trim); any test other than the new one fails; the tax year can't be read through tax-figures.js without changing it.
+```
