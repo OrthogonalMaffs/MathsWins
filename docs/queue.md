@@ -1023,3 +1023,70 @@ SUCCESS CONDITION:
 
 STOP IF: the cherry-pick conflicts in anything but PROJECT.md (a PROJECT.md conflict: keep both sides' text and say so); any test fails other than under the mutations; the build writes a topic page for any topic other than tax; a figure in SUCCESS CONDITION differs on the built page.
 ```
+
+## Q32. Links between tools, articles and lessons, generated from one declaration (CC implements)
+
+Branch: `q/lesson-links`, from `main` after Q31.
+
+```
+TASK: Generate links from tool pages and Learn articles to the lesson modules that teach their maths, and from each of those modules back, all from one declaration per tool or article.
+
+ROOT CAUSE: PC's Search Console review (claude/seo-review-2026-12.md, 15 Dec) found that the pages Google ranks and shows most are tools and articles: the accumulator calculator (4,247 impressions in 28 days), poker odds (1,877; a third of all clicks), the overround article (1,669). Yet no tool or article page links to any lesson page (`grep -rl 'href="/academy/[a-z-]*/module-' tools learn` finds nothing). The 100-plus lesson pages are linked only from their own course page. Of 167 sitemap URLs, 52 are indexed and 29 are "Discovered – currently not indexed". Links from pages that already rank are how Google finds new pages and judges which matter. Jon asked for this on 15 Dec.
+
+CLASS CHECK: Yes. Links typed by hand into 28 tool pages, 7 articles and 100-plus lessons would be the same drift as hand-typed prices: a renamed module or a new lesson leaves links broken or missing. The fix is one declaration per page in the files that already own those pages (scripts/data/tools.js for tools; each article's `related` for articles), and generators that write both directions from it, with a test.
+
+EXACT CHANGE:
+1. Declarations. A lesson is named as '<course-or-topic>/<module number>' (as 'sports-betting/5' or 'tax/1'), resolved through scripts/lessons-index.js; an unknown name is a build error. At most three per page.
+   - scripts/data/tools.js: an optional `lessons` list on a tool entry (document it in the file's header comment).
+   - Each article's `related` gains an optional `lessons` list (document it in .claude/rules/article-standard.md).
+   - Enter exactly this map:
+     tools: poker-odds → poker/2, poker/5, poker/1; accumulator-calculator → sports-betting/5, sports-betting/2; overround → sports-betting/2, sports-betting/3; free-bet-calculator → sports-betting/14, sports-betting/13; impermanent-loss → crypto-trading/4; crypto-liquidation → crypto-trading/3; take-home-pay → tax/1, tax/2; salary-sacrifice → tax/2, tax/1; student-loan → tax/4; child-benefit → tax/2; side-hustle-tax → tax/1; self-employment-tax → tax/1.
+     articles: overround-explained → sports-betting/2, sports-betting/5; how-to-calculate-poker-odds → poker/1, poker/2, poker/11; how-to-calculate-pot-odds → poker/2, poker/6; is-card-counting-illegal-uk → blackjack/8, blackjack/1; salary-sacrifice-explained → tax/2, tax/1; pay-rises-prices-and-frozen-tax-thresholds → tax/5, tax/1; what-is-impermanent-loss → crypto-trading/4.
+2. The block, one shared renderer (a module both generators require, for example scripts/lesson-links.js): an `<h2 class="fs-band">` headed "Modules that teach this", then `<div class="fs-tiles">` with one `<a class="fs-tile">` per lesson, the same tile markup build-articles.js uses for related tiles. Title: the module's title; description: the lesson's `description`; foot: "Free module" for an everyday lesson or module 1 of a course, otherwise "<Course or topic name>, module N" (names from pricing.js or everyday.js). The links are plain crawlable <a href> to the lesson's URL.
+3. Tool pages: every tools/<slug>/index.html gets an empty `<!-- LESSON-LINKS -->` and `<!-- /LESSON-LINKS -->` marker pair at the end of its <main>, before the footer. A new generator, scripts/build-lesson-links.js (with --check, in build.js before build-partials.js and build-sitemap.js), writes the block between them for a tool with `lessons` and leaves the pair empty for one without.
+4. Articles: scripts/build-articles.js renders `related.lessons` as the block, after its existing "More on MathsWins" tiles. The three-link limit on courses and tools is unchanged; lessons are counted separately (at most three).
+5. Lesson pages, the other direction: scripts/build-lessons.js gives each lesson that any tool or article names a block headed "Free tools and articles for this module", one tile per naming page (title and description from tools.js or the article; foot "Open the tool" or "Read the article"), placed after `.paid` closes and before the notices, so a locked visitor sees it too. A lesson named by nothing gets no block.
+6. Test: new scripts/test-lesson-links.js. Every declared lesson resolves to a built page. Every tool page carries the marker pair, and its block is exactly the generator's output. Each declared page links to each of its lessons, and each of those lessons links back. No page declares more than three. Self-tests: an unknown lesson name, a fourth lesson, and a lesson page missing its back-link must all fail.
+7. .claude/rules/tools-list.md and lesson-standard.md: one line each on where the links come from. directory-structure.md: the new scripts. PROJECT.md, the build-step row: the lesson links.
+8. Run `node scripts/build.js`, the build check and every test.
+9. Mutations, each restored: (a) in tools.js, change accumulator-calculator's 'sports-betting/5' to 'sports-betting/99': the build must fail; (b) delete the block between the markers in tools/poker-odds/index.html: `node scripts/build.js --check` must fail; (c) in build-lessons.js, skip the back-link block: test-lesson-links.js must fail.
+10. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: the tool calculators, their scripts, FAQs and JSON-LD; any lesson's or article's own content (only `related.lessons` is added to articles); titles and descriptions (Q33 changes four titles); course pages; assets/pricing.js; the sitemap generator.
+
+SUCCESS CONDITION:
+- `grep -c 'href="/academy/sports-betting/module-5/"' tools/accumulator-calculator/index.html` ≥ 1; `grep -c 'href="/academy/poker/module-2/"' tools/poker-odds/index.html learn/how-to-calculate-pot-odds/index.html` ≥ 1 for each; `grep -c 'href="/everyday/tax/module-2/"' tools/child-benefit/index.html` ≥ 1.
+- `grep -c 'href="/tools/accumulator-calculator/"' academy/sports-betting/module-5/index.html` ≥ 1, and `grep -c 'href="/learn/overround-explained/"' academy/sports-betting/module-2/index.html` ≥ 1.
+- `grep -c "LESSON-LINKS" tools/*/index.html` gives 2 for every tool page.
+- Build check clean; every test passes; each mutation fails and is restored; tool and lesson pages show no horizontal scroll at 390px.
+
+STOP IF: Q31 is not merged (the tax lessons must exist); a tool page has no single <main> to put the markers in; the tile markup needs CSS that /assets/lesson.css or four-signs.css doesn't already give lesson and tool pages; a lesson page's notices (gambling, crypto) would end up on a page that doesn't already carry them; any test fails other than under the mutations.
+```
+
+## Q33. Four titles matched to what people search for (CC implements)
+
+Branch: `q/search-titles`, from `main` after Q32.
+
+```
+TASK: Change the title (and its og:title and twitter:title where present) of four pages to the wording people search with, per Search Console.
+
+ROOT CAUSE: Search Console, 90 days to 13 Dec 2026: the overround article ranks about 9 for "the overround" (671 impressions) and "overround" (331), but gets 0.1% CTR, and its title opens with "How bookmaker odds work". The Lottery course page ranks 9.4 for "lottery mathematics" (386 impressions, no clicks) under the title "Lottery Maths — …". The accumulator calculator's searches are "acca odds", "acca calculator", "accumulator calculator" and "accumulator odds calculator", and its title ends "true cost", which nobody searches. Jon asked for this on 15 Dec, and the new wording is his to approve: it is approved by his starting this run.
+
+CLASS CHECK: No. Each page's title is that page's own copy: three are typed in their page or content file, and no generator owns titles for this mix of pages. That makes each change local. The SEO test (test-seo.js) already checks length and presence for every page, so no new shared layer is needed.
+
+EXACT CHANGE:
+1. scripts/data/articles/overround-explained.js: title becomes 'Overround explained: what it means in betting'. Rebuild; the article build writes the title, og:title and JSON-LD headline.
+2. academy/lottery/index.html: `<title>Lottery mathematics: the odds of every line | MathsWins</title>`, and og:title (and twitter:title if present) "Lottery mathematics: the odds of every line". If pricing.js, the course-meta generator or the JSON-LD generator writes any of these, change the source, not the page, and say so.
+3. tools/accumulator-calculator/index.html: `<title>Accumulator calculator: acca odds and returns | MathsWins</title>`, with og:title and twitter:title "Accumulator calculator: acca odds and returns".
+4. Run `node scripts/build.js`, the build check and every test.
+
+DO NOT TOUCH: descriptions; headings (h1) and body text; any other page's title; the addresses (no page moves).
+
+SUCCESS CONDITION:
+- `grep -c "<title>Overround explained: what it means in betting | MathsWins</title>" learn/overround-explained/index.html` = 1.
+- `grep -c "<title>Lottery mathematics: the odds of every line | MathsWins</title>" academy/lottery/index.html` = 1.
+- `grep -c "<title>Accumulator calculator: acca odds and returns | MathsWins</title>" tools/accumulator-calculator/index.html` = 1.
+- Each page's og:title equals its title without " | MathsWins". Build check clean; every test passes (test-seo's 60-character limit included).
+
+STOP IF: a title is generated from somewhere other than the file named and changing it would change other pages; test-seo.js fails on length or uniqueness; any other test fails.
+```
