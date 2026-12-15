@@ -41,7 +41,8 @@ function withTax(content, T) {
     if (Object.prototype.hasOwnProperty.call(inputs, name)) throw new Error('"' + name + '" is both typed in inputs and named under tax: take it from the tax table only');
     inputs[name] = taxValue(T, content.tax[name]);
   });
-  return Object.assign({}, content, { inputs: inputs, results: content.results || {} });
+  // taxYearLabel: the table's year, which fill() in build-lessons.js writes for {tax year}.
+  return Object.assign({}, content, { inputs: inputs, results: content.results || {}, taxYearLabel: T.year });
 }
 
 module.exports = { loadTax: loadTax, taxValue: taxValue, withTax: withTax };

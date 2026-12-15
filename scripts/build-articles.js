@@ -123,7 +123,7 @@ function render(raw, entry, ctx) {
   var article = withTax(raw, ctx.tax);
   var nums = lessons.compute(article);
   var order = citationOrder(raw);
-  var cite = function (t) { return citer(order)(t).split('{tax year}').join(ctx.tax.year); };
+  var cite = citer(order);
   var r = lessons.renderer(article, nums);
   var f = function (t) { return cite(r.fill(t)); };
   var blocks = function (b) { return cite(r.blocks(b)); };
@@ -285,6 +285,6 @@ function main(argv) {
   return 0;
 }
 
-module.exports = { relatedTiles: relatedTiles, hubHtml: hubHtml, hubCards: hubCards, HUB: HUB, TOPICS: TOPICS, prepare: function (order, T) { var c = citer(order); return function (t) { return c(t).split('{tax year}').join(T.year); }; }, list: list, load: load, render: render, context: context, withTax: withTax, citationOrder: citationOrder, citer: citer, loadTax: loadTax, CITE: CITE };
+module.exports = { relatedTiles: relatedTiles, hubHtml: hubHtml, hubCards: hubCards, HUB: HUB, TOPICS: TOPICS, prepare: function (order, T) { var c = citer(order); return function (t) { return lessons.withTaxYear(c(t), T.year); }; }, list: list, load: load, render: render, context: context, withTax: withTax, citationOrder: citationOrder, citer: citer, loadTax: loadTax, CITE: CITE };
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));

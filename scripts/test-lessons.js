@@ -235,6 +235,16 @@ assert.throws(function () { builder.evaluate('sqrt + 1', {}); }, 'a function nee
 assert.strictEqual(builder.FORMATS.pct2(0), '0.00%'); assert.strictEqual(builder.FORMATS.pct2(1), '100.00%'); assert.strictEqual(builder.FORMATS.pct1(0.5), '50.0%'); assert.strictEqual(builder.FORMATS.pct0(1.25), '125%');
 // A lesson-shaped input: a result that would show as 0.00% stops the build.
 assert.throws(function () { builder.fill('{{tiny}}', builder.compute({ inputs: { a: 1, b: 100000 }, results: { tiny: { is: 'a / b', as: 'pct2' } } })); }, /would show as/, 'a lesson result that would show as 0.00% is refused');
+// {tax year}: fill() writes the tax table's year, which compute() carries from withTax();
+// it refuses the token when the content has no tax table, and any single-brace {word} it does not know.
+(function () {
+  var T = taxFigures.loadTax();
+  var withYear = builder.compute(taxFigures.withTax({ inputs: { a: 1 } }, T));
+  assert.strictEqual(withYear.taxYear, T.year, 'compute() carries the tax table\'s year from withTax()');
+  assert.strictEqual(builder.fill('in the {tax year} tax year', withYear), 'in the ' + T.year + ' tax year', 'fill() writes {tax year} as the tax table\'s year');
+  assert.throws(function () { builder.fill('in the {tax year} tax year', builder.compute({ inputs: { a: 1 } })); }, /\{tax year\} used, but this file has no tax table/, 'fill() refuses {tax year} in content with no tax table');
+  assert.throws(function () { builder.fill('in the {tax yr} tax year', withYear); }, /unknown \{word\} token/, 'fill() refuses an unknown single-brace token');
+})();
 
 
 
