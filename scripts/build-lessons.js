@@ -575,7 +575,22 @@ function seriesOf(entry, ctx) {
   };
 }
 
-function render(raw, entry, ctx) {
+// The link at the end of a lesson: to the next module of the same course or
+// topic, or, from the last module, back to the course or topic page. The next
+// entry comes from the lesson list (scripts/lessons-index.js) and its title
+// from its content file; a missing one is a build error.
+function nextLink(entry, series, lessons) {
+  if (entry.module === series.modules) {
+    return '<p class="next-link"><a class="fs-btn" href="' + series.home + '">Back to ' + esc(series.name) + '</a></p>\n';
+  }
+  var next = lessons.filter(function (e) { return e.series === entry.series && e.course === entry.course && e.module === entry.module + 1; })[0];
+  if (!next || !fs.existsSync(next.source)) throw new Error('module ' + (entry.module + 1) + ' of ' + entry.course + ' has no content file, so this module cannot link to it');
+  return '<p class="next-link"><a class="fs-btn" href="' + next.url + '">Module ' + next.module + ': ' + esc(load(next).title) + '</a></p>\n';
+}
+
+// `lessons` is the list the next module is found in: index.list() unless the
+// caller builds from another folder (scripts/test-everyday.js, through run()).
+function render(raw, entry, ctx, lessons) {
   var series = seriesOf(entry, ctx);
   var course = series.course;
   var lesson = taxFigures.withTax(raw, ctx.tax);
@@ -651,6 +666,7 @@ function render(raw, entry, ctx) {
     (lesson.practice ? practice(lesson.practice, nums, r) + '\n\n' : '') +
     (lesson.tool ? tool(lesson.tool, r) + '\n\n' : '') +
     '<p class="next">' + r.fill(lesson.next) + '</p>\n' +
+    nextLink(entry, series, lessons || index.list()) +
     '</div>\n</main>\n' +
     // Back to each tool and article that names this module (scripts/lesson-links.js),
     // outside .paid, so a locked visitor sees it too.
@@ -697,7 +713,7 @@ function run(opts) {
   var lessons = opts.entries || index.list();
   lessons.forEach(function (entry) {
     var html;
-    try { html = render(load(entry), entry, ctx); }
+    try { html = render(load(entry), entry, ctx, lessons); }
     catch (e) { console.error(entry.page + ': ' + e.message); failed = true; return; }
     var file = path.join(root, entry.page);
     var before = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
@@ -719,6 +735,6 @@ function main(argv) {
   return run({ check: argv.indexOf('--check') !== -1 });
 }
 
-module.exports = { run: run, seriesOf: seriesOf, renderer: renderer, esc: esc, render: render, compute: compute, evaluate: evaluate, fill: fill, withTaxYear: withTaxYear, card: card, context: context, load: load, tierLinks: tierLinks, titleCase: titleCase, FORMATS: FORMATS, FUNCTIONS: FUNCTIONS, ASSUMPTIONS: ASSUMPTIONS, withAssumptions: withAssumptions, TOKEN: TOKEN, TAGS: TAGS, TOOLS: TOOLS };
+module.exports = { run: run, seriesOf: seriesOf, nextLink: nextLink, renderer: renderer, esc: esc, render: render, compute: compute, evaluate: evaluate, fill: fill, withTaxYear: withTaxYear, card: card, context: context, load: load, tierLinks: tierLinks, titleCase: titleCase, FORMATS: FORMATS, FUNCTIONS: FUNCTIONS, ASSUMPTIONS: ASSUMPTIONS, withAssumptions: withAssumptions, TOKEN: TOKEN, TAGS: TAGS, TOOLS: TOOLS };
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
