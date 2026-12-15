@@ -51,7 +51,7 @@ module.exports = [
   },
   {
     slug: 'probability', title: 'Everyday probability', modules: 4,
-    description: 'A 99% accurate test doesn\'t mean a 99% chance you\'re ill. Conditional probability, Bayes\' theorem, Monty Hall and base rate neglect. Free course.',
+    description: 'Base rates and false positives, Bayes\' theorem, the Monty Hall problem and shared birthdays, worked by counting every case.',
     notices: [], related: { tools: [] }
   }
 ];

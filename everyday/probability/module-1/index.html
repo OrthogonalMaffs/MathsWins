@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base rates: Everyday probability Module 1 | MathsWins</title>
+<meta name="description" content="Base rate neglect worked: a test 99% right on a condition 1 in 1,000 have, and why only about 9% of positive results are true, counted in people.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/probability/module-1/">
+<meta property="og:title" content="Base rates: Everyday probability Module 1">
+<meta property="og:description" content="Base rate neglect worked: a test 99% right on a condition 1 in 1,000 have, and why only about 9% of positive results are true, counted in people.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/probability/module-1/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Base rates","description":"Base rate neglect worked: a test 99% right on a condition 1 in 1,000 have, and why only about 9% of positive results are true, counted in people.","url":"https://mathswins.co.uk/everyday/probability/module-1/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Everyday probability","url":"https://mathswins.co.uk/everyday/probability/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/probability/01.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="probability" data-module="1">
+
+<div class="kicker"><a href="/everyday/probability/">Everyday probability</a> · Module 1</div>
+<h1>Base rates</h1>
+<p class="sub">Why a positive result from an accurate test can still mean you probably don't have the condition, worked by counting people.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Suppose a condition affects 0.1% of people, one in a thousand. A test for it gives the right answer for 99% of people who have it and 99% of people who don't. You test positive.</p>
+<p>What is the chance you have the condition?</p>
+<p>By the end of this module you'll be able to work it out. (The answer is in section 1.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>When a condition is rare, the few true positives are outnumbered by false positives from the many people without it, so a positive result is usually wrong.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Count the people</div>
+<div><b>2</b>When it is common</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Count true and false positives in a population.</li>
+<li>Work out the chance that a positive result is right.</li>
+<li>Explain why the answer depends on how common the condition is.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Screening, security checks and fraud alerts all test many people for something few have. Reading a positive result as near-certain leads to needless alarm and wrong decisions.</div>
+
+<h2><span class="num">1</span>Count the people</h2>
+<p>In this module the condition, how common it is and how accurate the test is are suppositions; nothing here is about a real test.</p>
+<div class="box term"><span class="tag">Term</span>
+<p>The <dfn>base rate</dfn> is how common something is before any test: here, 0.1% of people. A <dfn>false positive</dfn> is a positive result for someone who doesn't have the condition.</p></div>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Have it: 100,000 × 0.1% = 100
+Don't: 100,000 − 100 = 99,900
+True positives: 100 × 99% = 99
+False positives:
+  99,900 × (1 − 99%) = 999
+All positives: 99 + 999 = 1,098
+Right: 99 ÷ 1,098
+  = <span class="hl">9.0%</span></div>
+<p class="pln">Of 100,000 people, 100 have the condition and 99 of them test positive. But 999 of the 99,900 without it test positive too. Of 1,098 positive results, only 99 are right: 9.0%.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>The test is right 99% of the time. Is a positive result right 99% of the time?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: 9.0% here.</strong> The 99% is the chance of a positive result if you have the condition, not the chance of having the condition if you test positive.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Count true and false positives in a large group.</li>
+<li>The chance a positive is right = true ÷ all positives.</li></ol></div>
+
+<h2><span class="num">2</span>When it is common</h2>
+<div class="box example"><span class="tag">Worked example: the same test, a common condition</span>
+<div class="mb">Have it: 100,000 × 20% = 20,000
+True: 20,000 × 99% = 19,800
+False: (100,000 − 20,000) × (1 − 99%)
+  = 800
+Right: 19,800 ÷ (19,800 + 800)
+  = <span class="hl">96.1%</span></div>
+<p class="pln">If 20% had the condition, the same test's positive results would be right 96.1% of the time. Same test; a different base rate.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Before the test, how likely was it? A rare thing stays fairly unlikely even after a good test says yes; a common thing becomes nearly certain."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> Of 100,000 people, how many false positives does the test give?</p>
+<p><strong>Q2.</strong> What share of positive results are right?</p>
+<p><strong>Q3.</strong> And if 20% had the condition?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 999.</strong> 99,900 × (1 − 99%) = 999.<br>
+<em>Think: "One per cent of the many who don't have it."</em></p>
+<p><strong>Q2. 9.0%.</strong> 99 ÷ 1,098 = 9.0%.<br>
+<em>Think: "True positives over all positives."</em></p>
+<p><strong>Q3. 96.1%.</strong> 19,800 ÷ (19,800 + 800) = 96.1%.<br>
+<em>Think: "The base rate changes everything."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> reading a test's accuracy as the chance a positive is right. <span class="right">Right:</span> here a positive is right 9.0% of the time.</li>
+<li><span class="wrong">Wrong:</span> ignoring how common the condition is. <span class="right">Right:</span> at 20% the same test's positives are right 96.1% of the time.</li>
+<li><span class="wrong">Wrong:</span> counting only the people who have it. <span class="right">Right:</span> the false positives come from the many who don't: 999 here.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">True positives = have it × hit rate
+False positives = don't × miss rate
+Right = true ÷ (true + false)</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A positive result means more when the condition is common.</li>
+<li>For rare conditions, most positives are false.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 4 correct</p>
+<div class="box pq" data-format="countRound" data-answer="100">
+<p class="pq-q"><strong>1.</strong> Of 100,000 people, how many have the condition?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>100</strong></p>
+<p>100,000 × 0.1% = 100.</p>
+</details>
+</div>
+<div class="box pq" data-format="countRound" data-answer="1098.000000000001">
+<p class="pq-q"><strong>2.</strong> How many test positive in all?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>1,098</strong></p>
+<p>99 + 999 = 1,098.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.09016393442622943">
+<p class="pq-q"><strong>3.</strong> What is the chance a positive result is right?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>9.0%</strong></p>
+<p>99 ÷ 1,098 = 9.0%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;More often&quot;,&quot;Less often&quot;,&quot;Equally often&quot;]" data-answer="More often">
+<p class="pq-q"><strong>4.</strong> The same test, a much more common condition: positives are right…</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>More often</strong></p>
+<p>More true positives, fewer people to give false ones.</p>
+</details>
+</div>
+</div>
+
+<p class="next">Module 2 turns the counting into a formula, Bayes' theorem, and uses it to see what a second positive test does.</p>
+<p class="next-link"><a class="fs-btn" href="/everyday/probability/module-2/">Module 2: Bayes' theorem</a></p>
+</div>
+</main>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>
