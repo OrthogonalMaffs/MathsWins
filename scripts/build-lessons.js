@@ -97,7 +97,8 @@ function phi(x) {
   for (var k = 1; k < 400 && Math.abs(term) > 1e-17 * Math.abs(total); k++) { term = term * x * x / (2 * k + 1); total += term; }
   return 0.5 + total * Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI);
 }
-var FUNCTIONS = { sqrt: Math.sqrt, exp: Math.exp, ln: Math.log, phi: phi };
+// pence(x): x rounded to the nearest penny, halves up, as a lender rounds a monthly payment.
+var FUNCTIONS = { sqrt: Math.sqrt, exp: Math.exp, ln: Math.log, phi: phi, pence: function (x) { return Math.round(x * 100) / 100; } };
 
 // A formula is + - * / ( ) > < over numbers, names already worked out, and
 // the functions above.

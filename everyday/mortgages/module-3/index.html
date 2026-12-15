@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Longer terms: Mortgage maths Module 3 | MathsWins</title>
+<meta name="description" content="£200,000 at a supposed 5% over 25, 30, 35 and 40 years: what a longer term takes off the monthly payment and adds to the total interest.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/mortgages/module-3/">
+<meta property="og:title" content="Longer terms: Mortgage maths Module 3">
+<meta property="og:description" content="£200,000 at a supposed 5% over 25, 30, 35 and 40 years: what a longer term takes off the monthly payment and adds to the total interest.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/mortgages/module-3/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Longer terms","description":"£200,000 at a supposed 5% over 25, 30, 35 and 40 years: what a longer term takes off the monthly payment and adds to the total interest.","url":"https://mathswins.co.uk/everyday/mortgages/module-3/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Mortgage maths","url":"https://mathswins.co.uk/everyday/mortgages/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/mortgages/03.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="mortgages" data-module="3">
+
+<div class="kicker"><a href="/everyday/mortgages/">Mortgage maths</a> · Module 3</div>
+<h1>Longer terms</h1>
+<p class="sub">What stretching a mortgage over 30, 35 or 40 years does to the monthly payment, and to the interest paid in all.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>The £200,000 mortgage from Module 1 costs £1,169.18 a month over 25 years. A lender offers 30 years instead.</p>
+<p>How much lower is the payment, and how much more interest is paid in all?</p>
+<p>By the end of this module you'll be able to work it out. (The answer is in section 1.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A longer term lowers the payment a little and raises the total interest a lot, because the loan is paid off more slowly and so interest is charged on more of it for longer.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Thirty years instead of twenty-five</div>
+<div><b>2</b>Thirty-five and forty years</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the payment and the total interest for any term.</li>
+<li>Compare what a longer term saves each month with what it adds in all.</li>
+<li>Explain why each extra five years adds more interest than the last.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>The term is often the easiest thing to change to make a payment affordable, and its cost is not shown on the monthly figure.</div>
+
+<h2><span class="num">1</span>Thirty years instead of twenty-five</h2>
+<p>In this module the loan is £200,000 at a supposed 5% a year, fixed, as in Modules 1 and 2; only the term changes.</p>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Factor:
+  1 + 5% ÷ 12, to the power 360
+Factor: 4.467744
+Payment:
+  £833.3333 × 4.467744 ÷ 3.467744
+  = <span class="hl">£1,073.64</span>
+Lower by: £1,169.18 − £1,073.64
+  = £95.54
+Paid: 360 × £1,073.64 = £386,510.40
+Interest: £386,510.40 − £200,000
+  = £186,510.40
+More by: £186,510.40 − £150,754.00
+  = <span class="hl">£35,756.40</span></div>
+<p class="pln">Over 30 years the payment is £1,073.64, £95.54 lower each month. The interest comes to £186,510.40, £35,756.40 more than over 25 years.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"A lower payment means less of the loan is paid off each month. What I still owe stays higher for longer, and I pay interest on it all that time."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The longer the term, the lower the payment.</li>
+<li>And the more interest in all: £35,756.40 more for five more years here.</li></ol></div>
+
+<h2><span class="num">2</span>Thirty-five and forty years</h2>
+<div class="tw"><table><thead><tr><th>Term</th><th class="n">Payment</th><th class="n">Interest in all</th></tr></thead>
+<tbody><tr><td>25 years</td><td class="n">£1,169.18</td><td class="n">£150,754.00</td></tr><tr><td>30 years</td><td class="n">£1,073.64</td><td class="n">£186,510.40</td></tr><tr><td>35 years</td><td class="n">£1,009.38</td><td class="n">£223,939.60</td></tr><tr><td>40 years</td><td class="n">£964.39</td><td class="n">£262,907.20</td></tr></tbody></table></div>
+<p>Over 40 years the payment is £204.79 lower than over 25, and the interest £112,153.20 higher: more than the amount borrowed.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Going from 35 to 40 years cuts the payment by less than going from 25 to 30. Does it also add less interest?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: it adds more.</strong> £262,907.20 − £223,939.60 = £38,967.60, against £35,756.40 for the first five extra years. Each five years is added to a loan that is being paid off more slowly still.</p>
+</details></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> How much lower is the 30-year payment than the 25-year one?</p>
+<p><strong>Q2.</strong> How much more interest does 30 years cost than 25?</p>
+<p><strong>Q3.</strong> How much more interest does going from 30 to 35 years add?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £95.54.</strong> £1,169.18 − £1,073.64 = £95.54.<br>
+<em>Think: "Same loan, same rate, more months."</em></p>
+<p><strong>Q2. £35,756.40.</strong> £186,510.40 − £150,754.00 = £35,756.40.<br>
+<em>Think: "Total interest against total interest."</em></p>
+<p><strong>Q3. £37,429.20.</strong> £223,939.60 − £186,510.40 = £37,429.20.<br>
+<em>Think: "More than the step before."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> judging a term by its monthly payment alone. <span class="right">Right:</span> £95.54 a month lower costs £35,756.40 more in all here.</li>
+<li><span class="wrong">Wrong:</span> thinking each extra year costs the same. <span class="right">Right:</span> each five years adds more: £35,756.40, then £37,429.20, then £38,967.60.</li>
+<li><span class="wrong">Wrong:</span> thinking interest can't exceed the loan. <span class="right">Right:</span> over 40 years it is £262,907.20 on £200,000.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Payment = interest × factor
+  ÷ (factor − one)
+Total interest = months × payment
+  − loan
+Cost of a longer term =
+  its interest − the shorter's</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Longer terms trade a lower payment for more interest.</li>
+<li>The trade gets worse with each extra five years.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 5 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="1073.64">
+<p class="pq-q"><strong>1.</strong> What is the monthly payment over 30 years?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£1,073.64</strong></p>
+<p>£833.3333 × 4.467744 ÷ 3.467744 = £1,073.64.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="186510.40000000002">
+<p class="pq-q"><strong>2.</strong> What is the total interest over 30 years?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£186,510.40</strong></p>
+<p>£386,510.40 − £200,000 = £186,510.40.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="204.79000000000008">
+<p class="pq-q"><strong>3.</strong> How much lower is the 40-year payment than the 25-year one?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£204.79</strong></p>
+<p>£1,169.18 − £964.39 = £204.79.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="112153.20000000001">
+<p class="pq-q"><strong>4.</strong> How much more interest does 40 years cost than 25?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£112,153.20</strong></p>
+<p>£262,907.20 − £150,754.00 = £112,153.20.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;It grows&quot;,&quot;It shrinks&quot;,&quot;It stays the same&quot;]" data-answer="It grows">
+<p class="pq-q"><strong>5.</strong> What happens to the extra interest for each further five years?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>It grows</strong></p>
+<p>£35,756.40, then £37,429.20, then £38,967.60: each five years is added to a loan being paid off more slowly.</p>
+</details>
+</div>
+</div>
+
+<p class="next">Module 4 goes the other way: paying more than the payment each month, and what that saves.</p>
+<p class="next-link"><a class="fs-btn" href="/everyday/mortgages/module-4/">Module 4: Overpaying</a></p>
+</div>
+</main>
+<h2 class="fs-band">Free tools and articles for this module</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/tools/rent-vs-buy/"><span class="fs-tile-title">Rent vs buy calculator</span><span class="fs-tile-desc">Should you rent or buy? True cost comparison over 5-25 years including mortgage interest, maintenance, and investment returns on your deposit.</span><span class="fs-tile-foot">Open the tool</span></a>
+</div>
+<!-- gen:mortgage-notice -->
+<aside class="mw-notice" role="note"><strong>YOUR HOME MAY BE REPOSSESSED IF YOU DO NOT KEEP UP REPAYMENTS ON YOUR MORTGAGE.</strong> This page teaches the mathematics; it does not recommend any mortgage.</aside>
+<!-- /gen:mortgage-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>

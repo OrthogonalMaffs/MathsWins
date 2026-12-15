@@ -146,7 +146,7 @@ assert.ok(faces.length > 0 && faces.every(function (x) { return /font-display:\s
 
 // 6. Compliance notices: PAGE_PARTIALS decides which page carries which.
 var notices = Object.keys(gen.PAGE_PARTIALS);
-assert.deepStrictEqual(notices.slice().sort(), ['crypto-notice', 'gambling-notice', 'nfa-notice', 'risk-notice'], 'the four notices');
+assert.deepStrictEqual(notices.slice().sort(), ['crypto-notice', 'gambling-notice', 'mortgage-notice', 'nfa-notice', 'risk-notice'], 'the five notices');
 var g = partials['gambling-notice'];
 assert.ok(g.indexOf('<a href="tel:08088020133">0808 8020 133</a>') !== -1, 'the helpline number is a phone link');
 assert.ok(notices.every(function (n) { return partials[n].indexOf('style=') === -1; }), 'a notice carries no styles of its own: /assets/four-signs.css draws it');
@@ -154,6 +154,8 @@ assert.ok(g.indexOf('GamCare') !== -1 && !/gamble\s?aware/i.test(g), 'the gambli
 assert.ok(partials['crypto-notice'].indexOf('Cryptoassets are not regulated in the UK. Capital at risk.') !== -1, 'crypto wording');
 assert.ok(partials['nfa-notice'].indexOf('Not financial advice.') !== -1, 'not-financial-advice wording');
 assert.ok(partials['risk-notice'].indexOf('Capital at risk.') !== -1, 'capital-at-risk wording');
+assert.ok(partials['mortgage-notice'].indexOf('YOUR HOME MAY BE REPOSSESSED IF YOU DO NOT KEEP UP REPAYMENTS ON YOUR MORTGAGE.') !== -1, 'the statutory mortgage warning, word for word');
+assert.ok(gen.PAGE_PARTIALS['mortgage-notice'].indexOf('everyday/mortgages/module-1/index.html') !== -1, 'the mortgage lessons carry the mortgage warning');
 function block(name) { return gen.open(name) + '\n' + partials[name] + '\n' + gen.close(name) + '\n'; }
 notices.forEach(function (name) {
   gen.PAGE_PARTIALS[name].forEach(function (file) {
