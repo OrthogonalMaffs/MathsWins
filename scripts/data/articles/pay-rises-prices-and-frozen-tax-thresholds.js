@@ -223,6 +223,6 @@ module.exports = {
     'govuk-freeze': { publisher: 'HMRC (GOV.UK)', title: 'Maintaining the Personal Allowance and the basic rate limit until 5 April 2031', url: 'https://www.gov.uk/government/publications/maintaining-income-tax-and-equivalent-national-insurance-contributions-thresholds-until-5-april-2031/income-tax-maintaining-the-personal-allowance-and-the-basic-rate-limit-for-income-tax-and-equivalent-national-insurance-contributions-thresholds-unt', checked: '14 December 2026' }
   },
 
-  related: { tools: ['take-home-pay', 'salary-sacrifice'] },
+  related: { tools: ['take-home-pay', 'salary-sacrifice'], lessons: ['tax/5', 'tax/1'] },
   closing: 'This is a mathematical education article, not financial advice. Figures are full-time basic pay before pension contributions, for England, Wales and Northern Ireland tax; Scotland has its own income tax bands.'
 };

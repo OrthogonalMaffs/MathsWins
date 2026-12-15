@@ -28,6 +28,7 @@ var lessons = require('./build-lessons.js');
 var partialsGen = require('./build-partials.js');
 var toolsData = require('./data/tools.js');
 var taxFigures = require('./tax-figures.js');
+var lessonLinks = require('./lesson-links.js');
 
 var ROOT = path.join(__dirname, '..');
 var SITE = 'https://mathswins.co.uk';
@@ -110,6 +111,11 @@ function relatedTiles(article, pricing) {
   if (!tiles.length) return '';
   if (tiles.length > 3) throw new Error('at most three related links');
   return '<h2 class="fs-band">More on MathsWins</h2>\n<div class="fs-tiles">\n' + tiles.join('\n') + '\n</div>\n';
+}
+
+// This article's declaration in scripts/lesson-links.js: its related.lessons, resolved.
+function articleLinks(raw) {
+  return lessonLinks.declarations({ tools: [], articles: [lessonLinks.articleDecl(raw)] })[0];
 }
 
 function render(raw, entry, ctx) {
@@ -195,6 +201,8 @@ function render(raw, entry, ctx) {
     (article.closing ? '<p class="next">' + f(article.closing) + '</p>\n' : '') +
     '</main>\n' +
     relatedTiles(article, ctx.pricing) +
+    // The modules that teach the article's maths, from related.lessons (scripts/lesson-links.js).
+    lessonLinks.forwardBlock(articleLinks(raw)) +
     notices.map(marker).join('') +
     marker('site-footer') +
     marker('cookie-banner') +

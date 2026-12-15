@@ -120,6 +120,6 @@ module.exports = {
     wizard: { publisher: 'Wizard of Odds', title: 'The High-Low card counting strategy: High-Low statistics', url: 'https://wizardofodds.com/games/blackjack/card-counting/high-low/', checked: '14 December 2026' }
   },
 
-  related: { courses: ['blackjack'] },
+  related: { courses: ['blackjack'], lessons: ['blackjack/8', 'blackjack/1'] },
   closing: 'This is a mathematical education article. It is not legal advice and not betting advice.'
 };

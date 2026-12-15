@@ -128,6 +128,6 @@ module.exports = {
   ],
 
   sources: {},
-  related: { courses: ['crypto-trading'], tools: ['impermanent-loss'] },
+  related: { courses: ['crypto-trading'], tools: ['impermanent-loss'], lessons: ['crypto-trading/4'] },
   closing: 'This is a mathematical education article, not financial advice. Every price on this page is an example.'
 };

@@ -149,6 +149,6 @@ module.exports = {
   ],
 
   sources: {},
-  related: { courses: ['poker'], tools: ['poker-odds'] },
+  related: { courses: ['poker'], tools: ['poker-odds'], lessons: ['poker/1', 'poker/2', 'poker/11'] },
   closing: 'This is a mathematical education article. Every chance here is counted from the unseen cards, with nothing assumed about the cards your opponents hold.'
 };

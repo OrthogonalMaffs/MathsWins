@@ -180,6 +180,8 @@ scripts/
   build-related-tiles.js            # "More in the Academy" tiles on every course page, from each course's tile and related in pricing.js
   build-course-meta.js              # Each course page's description and og:description, from the course's meta in pricing.js
   build-pay-links.js                # Writes the href of every <a data-link> from the links in assets/pricing.js
+  lesson-links.js                   # Links between tools, articles and the lesson modules that teach their maths, from each tool's `lessons` and each article's `related.lessons`; the one tile renderer for both directions
+  build-lesson-links.js             # Writes each tool page's lesson links between its LESSON-LINKS markers
   build-tool-cards.js               # Tools hub cards and every tool count on tools/index.html, from data/tools.js
   data/tools.js                     # The one list of tools: slug, section, card text. Build-time only
   build-partials.js                 # Writes scripts/partials/ into every page between gen: markers; lints for stray analytics or banner code
@@ -193,6 +195,7 @@ scripts/
   test-course-copy.js               # No marketing phrase in any course's name, desc, tile or meta in pricing.js
   test-course-meta.js               # Every course page's description tags are the course's meta; a meta change reaches the page
   test-related-tiles.js             # Every course page's tiles are the generator's output; a tile change reaches every page that relates to it
+  test-lesson-links.js              # Every declared lesson is built; tool blocks are the generator's; each page links to its lessons and each lesson links back; at most three
   test-tool-cards.js                # The tools list equals the tools/ folders; the hub's cards and counts match it
   test-partials.js                  # The partials and the lint
   test-ground-truth.js              # CLAUDE.md and the rules hold no module counts, prices or Payment Link counts

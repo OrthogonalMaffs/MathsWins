@@ -10,6 +10,10 @@
  *   icon, accent, badge ('New' or 'Live'), title, desc
  *   course   the related-course line on the card (text only; the whole card
  *            is one link to the tool)
+ *   lessons  the lesson modules that teach the tool's maths (optional, at most
+ *            three), each '<course-or-topic>/<module number>' ('sports-betting/5',
+ *            'tax/1'). scripts/build-lesson-links.js links the tool page to them
+ *            and scripts/build-lessons.js links each back (scripts/lesson-links.js).
  *
  * After editing, run: node scripts/build.js
  */
@@ -22,11 +26,13 @@ var TOOLS = [
   { slug: "take-home-pay", section: "popular", alsoIn: ['home-family'], icon: "💰", accent: 'var(--gold)', badge: 'New',
     title: "UK take home pay calculator",
     desc: "Enter your salary. See exactly what you take home after tax, NI, pension and student loan — plus how pension contributions could reduce your tax.",
-    course: "→ Tax maths" },
+    course: "→ Tax maths",
+    lessons: ['tax/1', 'tax/2'] },
   { slug: "student-loan", section: "popular", alsoIn: ['debt-savings'], icon: "🎓", accent: 'var(--gold)', badge: 'Live',
     title: "UK student loan calculator",
     desc: "All 5 plan types. Year-by-year repayment breakdown, write-off analysis, marginal rates, and total cost comparison.",
-    course: "→ Tax maths" },
+    course: "→ Tax maths",
+    lessons: ['tax/4'] },
   { slug: "stamp-duty", section: "popular", alsoIn: ['home-family'], icon: "🏡", accent: 'var(--gold)', badge: 'New',
     title: "Stamp duty calculator",
     desc: "Enter property price. First-time buyer relief, additional property surcharge, Scotland LBTT, Wales LTT. Instant and accurate.",
@@ -48,11 +54,13 @@ var TOOLS = [
   { slug: "self-employment-tax", section: "self-employment", icon: "📋", accent: 'var(--cyan)', badge: 'New',
     title: "Self-employment tax calculator",
     desc: "Full sole trader tax breakdown. Income tax, Class 4 NI, payment on account schedule, and monthly set-aside amount.",
-    course: "→ Tax maths" },
+    course: "→ Tax maths",
+    lessons: ['tax/1'] },
   { slug: "side-hustle-tax", section: "self-employment", icon: "🧾", accent: 'var(--cyan)', badge: 'New',
     title: "Side hustle tax calculator",
     desc: "Got a side income? Enter your salary and side earnings — see exactly how much tax, NI and student loan you'll owe on it.",
-    course: "→ Tax maths" },
+    course: "→ Tax maths",
+    lessons: ['tax/1'] },
   { slug: "invoice-tax-reserve", section: "self-employment", icon: "🧮", accent: 'var(--cyan)', badge: 'New',
     title: "Invoice tax reserve",
     desc: "Just got paid? Enter the invoice amount — see exactly how much to put aside for tax. Use it every time you invoice.",
@@ -86,11 +94,13 @@ var TOOLS = [
   { slug: "child-benefit", section: "home-family", icon: "👨‍👩‍👧", accent: 'var(--sky)', badge: 'New',
     title: "Child Benefit calculator",
     desc: "Child Benefit and the High Income Child Benefit Charge at your income: what a claim pays, what the charge takes back, and the National Insurance credits a claim gives.",
-    course: "→ Tax maths" },
+    course: "→ Tax maths",
+    lessons: ['tax/2'] },
   { slug: "salary-sacrifice", section: "home-family", icon: "💷", accent: 'var(--sky)', badge: 'Live',
     title: "Salary sacrifice calculator",
     desc: "Enter salary and sacrifice amount. See your tax saving, NI saving, net cost, and whether you cross a threshold trap.",
-    course: "→ Tax maths" },
+    course: "→ Tax maths",
+    lessons: ['tax/2', 'tax/1'] },
   { slug: "life-insurance", section: "home-family", icon: "🛡️", accent: 'var(--sky)', badge: 'New',
     title: "Life insurance calculator",
     desc: "How much cover do you actually need? Factor in mortgage, income, children, debts and existing cover — get your number in 60 seconds.",
@@ -120,29 +130,35 @@ var TOOLS = [
   { slug: "free-bet-calculator", section: "betting", icon: "🎰", accent: 'var(--purple)', badge: 'Live',
     title: "Free bet calculator",
     desc: "What a free bet is worth, with the stake returned or not: the qualifying bet's cost, and the lay-off on an exchange that fixes the result.",
-    course: "→ Sports betting" },
+    course: "→ Sports betting",
+    lessons: ['sports-betting/14', 'sports-betting/13'] },
   { slug: "accumulator-calculator", section: "betting", icon: "📊", accent: 'var(--purple)', badge: 'Live',
     title: "Accumulator calculator",
     desc: "Enter the price of each leg. See the combined price, what it pays, and how the bookmaker's margin is taken again on every leg.",
-    course: "→ Sports betting" },
+    course: "→ Sports betting",
+    lessons: ['sports-betting/5', 'sports-betting/2'] },
   { slug: "overround", section: "betting", icon: "⚖️", accent: 'var(--purple)', badge: 'Live',
     title: "Overround calculator",
     desc: "Enter the odds for every outcome in a market and see the bookmaker's built-in margin: what it costs you on every pound you stake.",
-    course: "→ Sports betting" },
+    course: "→ Sports betting",
+    lessons: ['sports-betting/2', 'sports-betting/3'] },
   { slug: "poker-odds", section: "betting", icon: "🃏", accent: 'var(--purple)', badge: 'Live',
     title: "Poker odds calculator",
     desc: "Enter your hand and the board. See your equity, outs, and the pot odds you need to make a mathematically correct call.",
-    course: "→ Poker School" },
+    course: "→ Poker School",
+    lessons: ['poker/2', 'poker/5', 'poker/1'] },
 
   // crypto
   { slug: "impermanent-loss", section: "crypto", icon: "🔄", accent: 'var(--orange)', badge: 'Live',
     title: "Impermanent loss calculator",
     desc: "Enter token prices before and after. See your impermanent loss, fee income needed to break even, and hold-vs-LP comparison.",
-    course: "→ Crypto trading" },
+    course: "→ Crypto trading",
+    lessons: ['crypto-trading/4'] },
   { slug: "crypto-liquidation", section: "crypto", icon: "⚡", accent: 'var(--orange)', badge: 'Live',
     title: "Crypto liquidation calculator",
     desc: "Enter leverage and entry price. See your liquidation price, margin of safety, and the probability of liquidation at that volatility.",
-    course: "→ Crypto trading" }
+    course: "→ Crypto trading",
+    lessons: ['crypto-trading/3'] }
 ];
 
 module.exports = { SECTIONS: SECTIONS, TOOLS: TOOLS };
