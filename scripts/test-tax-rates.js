@@ -68,10 +68,11 @@ var RETIRED = [
   '45p/mile', 'miles &times; 45p', 'u00D7 45p', 'First 10,000 at 45p'
 ];
 
-// Pages that use tax figures, and so must load the table.
+// Pages that use tax figures in the browser, and so must load the table. (The
+// Everyday Maths tax lessons take theirs at build time: scripts/tax-figures.js.)
 var MUST_LOAD = ['tools/child-benefit', 'tools/dividend-vs-salary', 'tools/invoice-tax-reserve', 'tools/ir35-calculator',
   'tools/mileage-expenses', 'tools/rent-vs-buy', 'tools/salary-sacrifice', 'tools/self-employment-tax', 'tools/side-hustle-tax',
-  'tools/stamp-duty', 'tools/student-loan', 'tools/take-home-pay', 'tools/vat-threshold', 'everyday/tax'].map(function (d) { return d + '/index.html'; });
+  'tools/stamp-duty', 'tools/student-loan', 'tools/take-home-pay', 'tools/vat-threshold'].map(function (d) { return d + '/index.html'; });
 
 // Current figures that a script must read from MW_TAX, never type.
 function literals(t) {

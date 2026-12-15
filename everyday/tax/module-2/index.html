@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where the rate jumps: UK tax maths Module 2 | MathsWins</title>
+<meta name="description" content="The two jumps in the UK marginal tax rate: the High Income Child Benefit Charge from £60,000 and the personal allowance taper from £100,000, worked.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/tax/module-2/">
+<meta property="og:title" content="Where the rate jumps: UK tax maths Module 2">
+<meta property="og:description" content="The two jumps in the UK marginal tax rate: the High Income Child Benefit Charge from £60,000 and the personal allowance taper from £100,000, worked.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/tax/module-2/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Where the rate jumps","description":"The two jumps in the UK marginal tax rate: the High Income Child Benefit Charge from £60,000 and the personal allowance taper from £100,000, worked.","url":"https://mathswins.co.uk/everyday/tax/module-2/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"UK tax maths","url":"https://mathswins.co.uk/everyday/tax/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/tax/02.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="tax" data-module="2">
+
+<div class="kicker"><a href="/everyday/tax/">UK tax maths</a> · Module 2</div>
+<h1>Where the rate jumps</h1>
+<p class="sub">The two places where the rate on the next pound jumps far above the usual higher rate: the High Income Child Benefit Charge, and the taper of the personal allowance.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Two higher-rate taxpayers each get a £10,000 pay rise. Alex goes from £60,000 to £70,000, and the family claims Child Benefit for two children. Sam goes from £100,000 to £110,000.</p>
+<p>Module 1 says a higher-rate taxpayer keeps £5,800 of a £10,000 rise. How much does each of them actually keep?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 3.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Between £60,000 and £80,000 the Child Benefit charge, and between £100,000 and £125,140 the loss of the personal allowance, add to the tax on each extra pound, so the marginal rate there is far above the 42% of the higher rate.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The Child Benefit charge</div>
+<div><b>2</b>The personal allowance taper</div>
+<div><b>3</b>The rate on the next pound</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the High Income Child Benefit Charge at any income.</li>
+<li>Work out how much personal allowance is left above £100,000.</li>
+<li>Work out the marginal rate inside each of the two bands.</li>
+<li>Explain what lowers adjusted net income, and why that matters in these bands.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>These two bands are where a pay rise, a bonus or a pension contribution changes your take-home pay most for each pound, and where people are most often surprised by a tax bill.</div>
+
+<h2><span class="num">1</span>The Child Benefit charge</h2>
+<p>In this module we take an employee in England, Wales or Northern Ireland in the {tax year} tax year, as in Module 1.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Adjusted net income</dfn> is your taxable income less certain deductions, such as pension contributions that get tax relief and Gift Aid donations. Both bands in this module are measured on it.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p>The <dfn>High Income Child Benefit Charge</dfn> is an extra income tax charge on a Child Benefit claim when the higher earner in the household has adjusted net income above £60,000. It takes back 1% of the year's Child Benefit for each full £200 above £60,000, so all of it by £80,000.</p></div>
+<p>Child Benefit is paid weekly: £27.05 for the eldest child and £17.90 for each other child. Here we take a year as 52 weeks.</p>
+<div class="box example"><span class="tag">Worked example: Alex at £70,000</span>
+<div class="mb">Benefit a year:
+  (£27.05 + £17.90) × 52
+  = £2,337.40
+Over: £70,000 − £60,000 = £10,000
+Charge:
+  £2,337.40 × £10,000 ÷ £20,000
+  = <span class="hl">£1,168.70</span></div>
+<p class="pln">Two children bring £2,337.40 a year. Alex is £10,000 into the £20,000 band, so the charge takes back that share of the benefit: £1,168.70.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Does the charge depend on what the household earns together?</p>
+<p>No. It depends on the adjusted net income of whichever partner's is higher. Two partners on £60,000 each pay no charge; one on £70,000 with a partner earning nothing pays £1,168.70.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The charge takes back the benefit in step with income from £60,000 to £80,000.</li>
+<li>It is measured on the higher earner's adjusted net income.</li></ol></div>
+
+<h2><span class="num">2</span>The personal allowance taper</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>Above £100,000 of adjusted net income, the personal allowance is reduced by £1 for every £2 of income over £100,000. This is the <dfn>taper</dfn>. It is all gone at £125,140.</p></div>
+<div class="box example"><span class="tag">Worked example: Sam at £110,000</span>
+<div class="mb">Over: £110,000 − £100,000 = £10,000
+Allowance lost: £10,000 ÷ 2 = £5,000
+Left: £12,570 − £5,000 = £7,570
+All gone at:
+  £100,000 + £12,570 × 2 = £125,140</div>
+<p class="pln">At £110,000, Sam has lost £5,000 of the allowance and has £7,570 left. The allowance runs out at £125,140, which is where the additional rate begins.</p></div>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>It is like a discount that shrinks as you spend: above a certain bill, each extra £2 you spend takes £1 off the discount. Every extra pound costs its own price and also loses you some discount.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Is 45%, the additional rate above £125,140, the highest rate of income tax on the next pound?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: in the taper, it is 60%.</strong> Each extra pound is taxed at 40%, and it also makes 50p of allowance taxable at 40%.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Above £100,000, every £2 of income removes £1 of allowance.</li>
+<li>The allowance is gone at £125,140.</li></ol></div>
+
+<h2><span class="num">3</span>The rate on the next pound</h2>
+<div class="box example"><span class="tag">Worked example: Alex's rise</span>
+<div class="mb">Tax: £10,000 × 40% = £4,000
+NI: £10,000 × 2% = £200
+Lost: £4,000 + £200 + £1,168.70
+  = £5,368.70
+Rate: £5,368.70 ÷ £10,000 = <span class="hl">53.7%</span></div>
+<p class="pln">Of Alex's £10,000 rise, income tax, NI and the charge take £5,368.70: a marginal rate of 53.7%. Alex keeps £4,631.30. With more children, the benefit is larger and so is the rate.</p></div>
+<div class="box example"><span class="tag">Worked example: Sam's rise</span>
+<div class="mb">Tax on the rise:
+  £10,000 × 40% = £4,000
+Tax on lost allowance:
+  £5,000 × 40% = £2,000
+NI: £10,000 × 2% = £200
+Lost: £4,000 + £2,000 + £200
+  = £6,200
+Rate: £6,200 ÷ £10,000 = <span class="hl">62%</span></div>
+<p class="pln">Sam loses £6,200 of the £10,000 rise: 60% in income tax and 62% with NI. Sam keeps £3,800.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Is my adjusted net income inside one of the two bands? If so, the next pound costs more than the usual 42%: work out what it adds to the tax and to the charge, or what allowance it takes away."</p></div>
+<p>Anything that lowers adjusted net income, such as a pension contribution with tax relief or a Gift Aid donation, lowers the charge or restores allowance by the same rules, so in these bands it saves at the same high rate. How pension tax relief is given is in <a href="/everyday/pensions/">Pension maths</a>; how salary sacrifice works, in <a href="/learn/salary-sacrifice-explained/">Salary sacrifice explained</a>.</p>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> How much personal allowance is left at £110,000?</p>
+<p><strong>Q2.</strong> What is the marginal rate, income tax and NI together, in the taper?</p>
+<p><strong>Q3.</strong> Alex has two children. What does the charge take at £70,000?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £7,570.</strong> £12,570 − £10,000 ÷ 2 = £7,570.<br>
+<em>Think: "Half the excess comes off."</em></p>
+<p><strong>Q2. 62%.</strong> £6,200 ÷ £10,000 = 62%.<br>
+<em>Think: "Forty, plus forty on the half, plus two."</em></p>
+<p><strong>Q3. £1,168.70.</strong> £2,337.40 × £10,000 ÷ £20,000 = £1,168.70.<br>
+<em>Think: "Halfway through the band, half the benefit."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> the additional rate is the highest marginal rate. <span class="right">Right:</span> the taper gives 60% in income tax alone.</li>
+<li><span class="wrong">Wrong:</span> the Child Benefit charge depends on household income. <span class="right">Right:</span> it depends on the higher earner's adjusted net income.</li>
+<li><span class="wrong">Wrong:</span> quoting 60% and 62% as if they were the same. <span class="right">Right:</span> 60% is income tax alone; 62% includes NI.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Charge = benefit × over ÷ £20,000
+Allowance = £12,570 − over ÷ 2
+Allowance gone at £125,140
+Next-pound rate = all it costs ÷ rise</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>In these two bands, count everything a rise changes.</li>
+<li>Lowering adjusted net income works at the same high rate.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 7 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="2337.4">
+<p class="pq-q"><strong>1.</strong> What is a year's Child Benefit for two children?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£2,337.40</strong></p>
+<p>(£27.05 + £17.90) × 52 = £2,337.40.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="1168.7">
+<p class="pq-q"><strong>2.</strong> What is the Child Benefit charge on two children at £70,000?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£1,168.70</strong></p>
+<p>£2,337.40 × £10,000 ÷ £20,000 = £1,168.70.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct1" data-answer="0.53687">
+<p class="pq-q"><strong>3.</strong> With two children, what is the marginal rate between £60,000 and £70,000?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>53.7%</strong></p>
+<p>£5,368.70 ÷ £10,000 = 53.7%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="7570">
+<p class="pq-q"><strong>4.</strong> How much personal allowance is left at £110,000?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£7,570</strong></p>
+<p>£12,570 − £5,000 = £7,570.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="125140">
+<p class="pq-q"><strong>5.</strong> At what income is the personal allowance all gone?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£125,140</strong></p>
+<p>£100,000 + £12,570 × 2 = £125,140.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct0" data-answer="0.6">
+<p class="pq-q"><strong>6.</strong> What is the income tax marginal rate in the taper, without NI?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>60%</strong></p>
+<p>(£4,000 + £2,000) ÷ £10,000 = 60%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;The higher earner's adjusted net income&quot;,&quot;The household's combined income&quot;,&quot;The income of whoever claims the benefit&quot;]" data-answer="The higher earner's adjusted net income">
+<p class="pq-q"><strong>7.</strong> Whose income decides the Child Benefit charge?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The higher earner's adjusted net income</strong></p>
+<p>The charge is measured on the adjusted net income of the partner whose income is higher.</p>
+</details>
+</div>
+</div>
+
+<p class="next">Module 3 works through Scotland's six income tax bands, and finds the salary at which a Scottish taxpayer starts paying more than one elsewhere in the UK.</p>
+</div>
+</main>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>
