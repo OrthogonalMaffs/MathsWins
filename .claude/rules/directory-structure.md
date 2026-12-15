@@ -201,6 +201,7 @@ scripts/
   test-lessons.js                   # Every lesson page, in both series, matches its content file and the lesson standard
   test-everyday.js                  # The free series on a fixture topic: open pages, tax figures by path, the all-modules rule
   test-pay-links.js                 # Every payment link comes from pricing.js; none is typed anywhere else
+  test-signin-controls.js           # mw-auth.js owns page sign-in controls (data-mw-signin, data-mw-when) through sign-in changes; no page wires its own
   test-api-base.js                  # The Worker's address is written once, in mw-auth.js
   test-redirects.js                 # The forwarding pages, the sitemap, and no published page linking to an old address
   test-articles.js                  # Every article page matches its content file and the article standard

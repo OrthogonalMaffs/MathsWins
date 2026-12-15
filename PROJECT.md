@@ -63,6 +63,7 @@ Retired GA4 IDs, never use: G-CLNF7GSB28, G-57E4YC6454, G-WEGLD3L2VQ, G-28ZYY6MX
 4. **One meaning of signed in:** Google sign-in and the `/restore/` magic link both end with a Worker-issued session token. Tokens carry a type (`session` or `magic`) and each endpoint accepts only its own (Contract B, Dec 2026).
 5. **Failure handling:** only an HTTP 401 signs a user out. If Stripe is unavailable, `/auth/session` returns the purchases in the session token (`stale: true`) and the user stays signed in.
 6. On a new device: sign in with Google → purchases restored from Stripe.
+6a. **Page sign-in controls** are marked `data-mw-signin` (opens the pop-up) and `data-mw-when="signed-in"`/`"signed-out"` (shown only in that state), and `auth/mw-auth.js` shows, hides and wires them on every sign-in change; no page wires or hides its own (Q30, 15 Dec 2026, after /restore/'s Sign in button did nothing for a signed-in visitor).
 7. **Upgrade credit:** spend on individual courses (net of refunds) is credited against Premium via single-use Stripe promo codes. The Worker floors the effective price at £0 and caps the coupon at the Lifetime price (total spend ≥ £99.99 → Annual free; ≥ £149.99 → Lifetime free).
 
 **Premium unlocks every course, including Options Maths and Crypto Trading Maths** (the `mw_premium` flag unlocks all slugs).

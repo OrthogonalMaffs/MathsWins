@@ -94,9 +94,16 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div id="request-view">
 <div class="fs-split">
 <div class="t-paper">
+<div data-mw-when="signed-out">
 <h2>Sign in</h2>
 <p>If you bought with the email address of your Google account, signing in restores everything linked to it.</p>
-<button type="button" class="fs-btn" id="restore-signin">Sign in</button>
+<button type="button" class="fs-btn" id="restore-signin" data-mw-signin>Sign in</button>
+</div>
+<div data-mw-when="signed-in" hidden>
+<h2>You're signed in</h2>
+<p>Purchases made with <span data-mw-user></span> are open on this device. Bought with a different address? Ask for a link by email.</p>
+<a class="fs-btn" href="/account/">My account</a>
+</div>
 </div>
 <div class="t-paper">
 <h2>Or get a link by email</h2>
@@ -123,10 +130,6 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 (function(){
   const params = new URLSearchParams(window.location.search);
   const token = params.get('token');
-
-  // "Sign in" opens the shared sign-in pop-up (/auth/mw-auth.js).
-  const signIn = document.getElementById('restore-signin');
-  if (signIn && window.mwAuth && mwAuth.openSignIn) signIn.addEventListener('click', mwAuth.openSignIn);
 
   if (token) {
     startVerify(token);
