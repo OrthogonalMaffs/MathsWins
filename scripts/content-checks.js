@@ -49,6 +49,9 @@ function normalTail(y) {
 function phiByArea(x) {
   return x <= 0 ? normalTail(x) : 1 - normalTail(-x);
 }
+// The width of a maths-box line, in characters: see lineLengthProblems() in make().
+// Exported so the tool harness holds lesson tools to the same width.
+var MB_MAX = 38, MB_MAX_IN_ANSWER = 35;
 var FORMULA_FUNCTIONS = { sqrt: function (x) { return Math.pow(x, 0.5); }, exp: function (x) { return Math.pow(Math.E, x); }, ln: function (x) { return Math.log2(x) * Math.LN2; }, phi: phiByArea };
 
 function make(opts) {
@@ -157,7 +160,6 @@ function make(opts) {
   // the screen breaks mid-sum. Measured on the built pages with DM Mono at 320px
   // (lesson.css, max-width:400px): a box holds 38 characters, and 35 inside a
   // "Show the answer" block. Carry a longer sum on to a line starting with "=".
-  var MB_MAX = 38, MB_MAX_IN_ANSWER = 35;
   function lineLengthProblems(html) {
     var out = [], re = /<div class="mb">([\s\S]*?)<\/div>/g, m;
     while ((m = re.exec(html))) {
@@ -302,4 +304,4 @@ function styleProblems(html, partials, sheetsWanted) {
   return out;
 }
 
-module.exports = { styleProblems: styleProblems, make: make, walk: walk, kindOf: kindOf, FORMULA_FUNCTIONS: FORMULA_FUNCTIONS, phiByArea: phiByArea, workingProblems: workingProblems };
+module.exports = { MB_MAX: MB_MAX, styleProblems: styleProblems, make: make, walk: walk, kindOf: kindOf, FORMULA_FUNCTIONS: FORMULA_FUNCTIONS, phiByArea: phiByArea, workingProblems: workingProblems };

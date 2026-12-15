@@ -50,7 +50,27 @@
     form.appendChild(b);
     return b;
   }
-  function mathsBox(lines) { return el('div', 'mb', lines.join('\n')); }
+  // A maths-box line holds MB_MAX characters on a 320px phone; the same width as
+  // a lesson page's (scripts/content-checks.js, checked equal by
+  // scripts/test-tool-lines.js). Every line a tool shows passes through
+  // fitLine(): a longer one is carried on at its last " = " ("  = result"),
+  // then a label ("Label:") goes on a line of its own. A part still too wide is
+  // left as it is, and scripts/tool-harness.js reports it.
+  var MB_MAX = 38;
+  function width(s) { return Array.from(s.replace(/\s+$/, '')).length; }
+  function fitLine(line) {
+    if (width(line) <= MB_MAX) return [line];
+    var parts = [line], eq = line.lastIndexOf(' = ');
+    if (eq !== -1) parts = [line.slice(0, eq), '  = ' + line.slice(eq + 3)];
+    var first = parts[0], colon = first.indexOf(': ');
+    if (width(first) > MB_MAX && colon !== -1) parts.splice(0, 1, first.slice(0, colon + 1), '  ' + first.slice(colon + 2));
+    return parts;
+  }
+  function mathsBox(lines) {
+    var fitted = [];
+    lines.join('\n').split('\n').forEach(function (l) { fitted = fitted.concat(fitLine(l)); });
+    return el('div', 'mb', fitted.join('\n'));
+  }
   function plain(text) { return el('p', 'pln', text); }
   function problem(text) { return el('p', 'tool-error', text); }
   function show(out, nodes) {
@@ -195,6 +215,8 @@
       field: field,
       button: button,
       mathsBox: mathsBox,
+      fitLine: fitLine,
+      MB_MAX: MB_MAX,
       plain: plain,
       problem: problem,
       show: show,
