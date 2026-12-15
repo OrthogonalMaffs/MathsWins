@@ -31,6 +31,7 @@ var index = require('./lessons-index.js');
 var partialsGen = require('./build-partials.js');
 var taxFigures = require('./tax-figures.js');
 var everydayTopics = require('./data/everyday.js');
+var lessonLinks = require('./lesson-links.js');
 var practiceCheck = require('../assets/practice-check.js');
 
 var ROOT = index.ROOT;
@@ -639,6 +640,9 @@ function render(raw, entry, ctx) {
     (lesson.tool ? tool(lesson.tool, r) + '\n\n' : '') +
     '<p class="next">' + r.fill(lesson.next) + '</p>\n' +
     '</div>\n</main>\n' +
+    // Back to each tool and article that names this module (scripts/lesson-links.js),
+    // outside .paid, so a locked visitor sees it too.
+    lessonLinks.backBlock(entry, ctx.lessonLinks) +
     notices.map(marker).join('') +
     marker('cookie-banner') +
     (series.free ? '' : '<script src="/assets/pricing.js"></script>\n') +
@@ -661,7 +665,9 @@ function context() {
     everyday: everyday,
     tax: taxFigures.loadTax(),
     partials: partialsGen.loadPartials(),
-    links: function (slug) { return tierLinks(pricing.course(slug)); }
+    links: function (slug) { return tierLinks(pricing.course(slug)); },
+    // Which tools and articles name which lessons (scripts/lesson-links.js).
+    lessonLinks: lessonLinks.declarations()
   };
 }
 

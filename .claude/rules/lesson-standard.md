@@ -7,6 +7,7 @@ The standard is the Poker pot-odds pilot Jon approved, as it stood, plus the two
 ## Files
 - `scripts/data/lessons/<course>/<NN>.js` — one lesson's words and the inputs of its examples. The only file an author edits.
 - `scripts/build-lessons.js` — builds `academy/<course>/module-<N>/index.html` from it (a free topic's lessons: see Free series). Supplies the head, the shared stylesheets, the partials, the course's notices, the buy panel and every worked-out number. Never edit a built page by hand.
+- Links back to tools and articles: a lesson that a tool (`lessons` in `scripts/data/tools.js`) or an article (`related.lessons`) names gets a "Free tools and articles for this module" block after `</main>`, outside `.paid`, built from those declarations (`scripts/lesson-links.js`); nothing in the lesson's content file declares it.
 - `scripts/lessons-index.js` — finds the lessons from their content files. Nothing else lists them: no partials list, notice list or sitemap entry is edited when a lesson is added.
 - `/assets/lesson.css` — every box, colour and layout rule of a lesson. `/assets/cards.css` — how a playing card looks. `/assets/lesson.js` — shows the lesson or its locked view, and runs its practice set. `/assets/practice-check.js` — the one place a practice answer is marked.
 - `scripts/test-lessons.js` — the standard, as a test. Access is tested in `cloudflare-worker/test-access-ladder.mjs`.

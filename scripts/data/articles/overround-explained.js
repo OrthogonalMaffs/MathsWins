@@ -185,6 +185,6 @@ module.exports = {
   ],
 
   sources: {},
-  related: { courses: ['sports-betting'], tools: ['overround', 'accumulator-calculator'] },
+  related: { courses: ['sports-betting'], tools: ['overround', 'accumulator-calculator'], lessons: ['sports-betting/2', 'sports-betting/5'] },
   closing: 'This is a mathematical education article, not betting advice. Every price on this page is an example.'
 };

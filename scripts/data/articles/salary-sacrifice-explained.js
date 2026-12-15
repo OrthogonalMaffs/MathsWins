@@ -224,6 +224,6 @@ module.exports = {
     'govuk-2029': { publisher: 'HM Treasury and HMRC (GOV.UK)', title: 'Changes to salary sacrifice for pensions from April 2029', url: 'https://www.gov.uk/government/publications/changes-to-salary-sacrifice-for-pensions-from-april-2029/changes-to-salary-sacrifice-for-pensions-from-april-2029', checked: '14 December 2026' }
   },
 
-  related: { tools: ['salary-sacrifice', 'take-home-pay', 'student-loan'] },
+  related: { tools: ['salary-sacrifice', 'take-home-pay', 'student-loan'], lessons: ['tax/2', 'tax/1'] },
   closing: 'This is a mathematical education article, not financial advice. Tax figures are for {tax year} in England, Wales and Northern Ireland; Scotland has its own income tax bands.'
 };

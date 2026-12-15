@@ -16,7 +16,7 @@ How every Learn article is written and built. The decision and the rollout: PROJ
 - `faq`: `[{ q, a }]`, shown as "Questions people ask" and written into FAQPage JSON-LD.
 - `sources`: `{ key: { publisher, title, url, checked } }`. A factual claim that isn't arithmetic is cited in the text as `^[key]`, which becomes a numbered link to the sources list. Every source must be cited and every citation must have a source; the builder refuses either.
 - `hub`: `{ topic, eyebrow, order }`: the Learn index group (`betting`, `finance` or `crypto`), the card's label and its place in the group. The builder writes the index cards in `learn/index.html` between each group's `LEARN-CARDS` markers from each article's title and description; never edit a card by hand.
-- `related`: up to three of `courses` (lines from `pricing.js`) and `tools` (lines from `scripts/data/tools.js`).
+- `related`: up to three of `courses` (lines from `pricing.js`) and `tools` (lines from `scripts/data/tools.js`), and, counted separately, up to three `lessons`, each `'<course-or-topic>/<module number>'` (`'sports-betting/5'`, `'tax/1'`): the modules that teach the article's maths. They are shown as "Modules that teach this", and each module links back to the article (`scripts/lesson-links.js`).
 - `closing`: the closing line (what the article is not: advice).
 
 ## Rules

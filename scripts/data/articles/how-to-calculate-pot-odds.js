@@ -132,6 +132,6 @@ module.exports = {
   ],
 
   sources: {},
-  related: { courses: ['poker'], tools: ['poker-odds'] },
+  related: { courses: ['poker'], tools: ['poker-odds'], lessons: ['poker/2', 'poker/6'] },
   closing: 'This is a mathematical education article. Each example states what it assumes; real hands rarely hold them all.'
 };
