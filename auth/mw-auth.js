@@ -807,6 +807,9 @@
       listeners.push(fn);
       fn(currentUser);
     },
+    // The Worker's address in use (after any data-api override): the one
+    // place a page finds it. account/ and restore/ read it from here.
+    apiBase: API_BASE,
   };
 
   init();
