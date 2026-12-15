@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compounding: Compound interest &amp; debt Module 1 | MathsWins</title>
+<meta name="description" content="Simple against compound interest on £1,000 at a supposed 5% a year, and what 10 to 50 years of compounding do, worked from one formula.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/compound-interest/module-1/">
+<meta property="og:title" content="Compounding: Compound interest &amp; debt Module 1">
+<meta property="og:description" content="Simple against compound interest on £1,000 at a supposed 5% a year, and what 10 to 50 years of compounding do, worked from one formula.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/compound-interest/module-1/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Compounding","description":"Simple against compound interest on £1,000 at a supposed 5% a year, and what 10 to 50 years of compounding do, worked from one formula.","url":"https://mathswins.co.uk/everyday/compound-interest/module-1/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Compound interest & debt","url":"https://mathswins.co.uk/everyday/compound-interest/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/compound-interest/01.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="compound-interest" data-module="1">
+
+<div class="kicker"><a href="/everyday/compound-interest/">Compound interest &amp; debt</a> · Module 1</div>
+<h1>Compounding</h1>
+<p class="sub">Simple and compound interest side by side, and why the same rate adds more each year the longer money is left.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You leave £1,000 in an account paying 5% a year for 10 years, and never take the interest out. A friend says you'll have £1,500.00: £1,000 plus ten lots of £50.00.</p>
+<p>How much will you really have?</p>
+<p>By the end of this module you'll be able to work it out. (The answer is in section 1.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Compound interest is paid on the interest already added as well as on the original amount, so each year's interest is bigger than the last.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Simple and compound</div>
+<div><b>2</b>Time does most of the work</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out simple interest and compound interest on the same amount.</li>
+<li>Work out what an amount grows to with a growth factor.</li>
+<li>Explain why compound growth speeds up over time.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Savings, pensions, loans and card balances all compound. Thinking of them as growing in a straight line underestimates both what savings become and what debts cost.</div>
+
+<h2><span class="num">1</span>Simple and compound</h2>
+<p>In this module the rate is a supposition, steady every year, and the interest is added once a year and left in.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Simple interest</dfn> is paid on the original amount only. <dfn>Compound interest</dfn> is paid on the original amount and on the interest already added to it.</p></div>
+<div class="box example"><span class="tag">Worked example: the first two years</span>
+<div class="mb">Year 1: £1,000 × 5% = £50.00
+Year 2: (£1,000 + £50.00) × 5%
+  = £52.50</div>
+<p class="pln">In the first year the interest is £50.00. In the second it is paid on £1,000 plus that £50.00, so it is £52.50.</p></div>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Simple: £1,000 × 5% × 10 = £500.00
+With it: £1,000 + £500.00 = £1,500.00
+Factor:
+  1 + 5%, to the power 10
+Factor: 1.628895
+Compound: £1,000 × 1.628895
+  = <span class="hl">£1,628.89</span>
+More: £1,628.89 − £1,500.00 = £128.89</div>
+<p class="pln">Simple interest would give £1,500.00. Compounded, £1,000 becomes £1,628.89: £128.89 more, which is interest earned on interest.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Compound = amount × (one + rate) to the power of the years.</li>
+<li>The difference from simple interest is interest on interest.</li></ol></div>
+
+<h2><span class="num">2</span>Time does most of the work</h2>
+<div class="tw"><table><thead><tr><th>After</th><th class="n">Worth</th></tr></thead>
+<tbody><tr><td>10 years</td><td class="n">£1,629</td></tr><tr><td>20 years</td><td class="n">£2,653</td></tr><tr><td>30 years</td><td class="n">£4,322</td></tr><tr><td>40 years</td><td class="n">£7,040</td></tr><tr><td>50 years</td><td class="n">£11,467</td></tr></tbody></table></div>
+<p>The growth in each ten years is bigger than in the ten before, because each year's interest is paid on a bigger amount.</p>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"The rate never changes, but what it is a percentage of keeps growing. So the pounds of interest grow too, and faster the longer I leave it."</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Over 50 years, do the first 30 years add more than the last ten?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: the last ten add more.</strong> The first 30 years add £3,322; the last ten, from £7,040 to £11,467, add £4,427.</p>
+</details></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is the simple interest on £1,000 at 5% over 10 years?</p>
+<p><strong>Q2.</strong> What does £1,000 grow to at 5% compounded over 10 years?</p>
+<p><strong>Q3.</strong> How much more is that than simple interest gives?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £500.00.</strong> £1,000 × 5% × 10 = £500.00.<br>
+<em>Think: "The same interest every year."</em></p>
+<p><strong>Q2. £1,628.89.</strong> £1,000 × 1.628895 = £1,628.89.<br>
+<em>Think: "Factor first."</em></p>
+<p><strong>Q3. £128.89.</strong> £1,628.89 − £1,500.00 = £128.89.<br>
+<em>Think: "The interest on the interest."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> multiplying a year's interest by the number of years. <span class="right">Right:</span> that is simple interest; compounded, £1,000 makes £1,628.89, not £1,500.00.</li>
+<li><span class="wrong">Wrong:</span> expecting the same growth every decade. <span class="right">Right:</span> here the fifth decade adds £4,427.</li>
+<li><span class="wrong">Wrong:</span> thinking compounding only helps savers. <span class="right">Right:</span> a debt left alone compounds the same way (Module 2).</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Simple = amount × rate × years
+Factor = (one + rate) to the years
+Compound = amount × factor</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Compound growth speeds up the longer it runs.</li>
+<li>The same rate adds more pounds every year.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 5 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="50">
+<p class="pq-q"><strong>1.</strong> What is the first year's interest on £1,000 at 5%?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£50.00</strong></p>
+<p>£1,000 × 5% = £50.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="52.5">
+<p class="pq-q"><strong>2.</strong> And the second year's, compounded?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£52.50</strong></p>
+<p>(£1,000 + £50.00) × 5% = £52.50.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="1628.8946267774422">
+<p class="pq-q"><strong>3.</strong> What does £1,000 grow to over 10 years at 5%, compounded?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£1,628.89</strong></p>
+<p>£1,000 × 1.628895 = £1,628.89.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="128.89462677744223">
+<p class="pq-q"><strong>4.</strong> How much more than simple interest is that?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£128.89</strong></p>
+<p>£1,628.89 − £1,500.00 = £128.89.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;The last ten&quot;,&quot;The first ten&quot;,&quot;They all add the same&quot;]" data-answer="The last ten">
+<p class="pq-q"><strong>5.</strong> Over fifty years at a steady rate, which ten years add most?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The last ten</strong></p>
+<p>Each year's interest is a share of a bigger amount than the year before.</p>
+</details>
+</div>
+</div>
+
+<p class="next">Module 2 turns compounding round: interest charged on a credit card balance, and what paying only the minimum does.</p>
+<p class="next-link"><a class="fs-btn" href="/everyday/compound-interest/module-2/">Module 2: The minimum</a></p>
+</div>
+</main>
+<h2 class="fs-band">Free tools and articles for this module</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/tools/savings-goal/"><span class="fs-tile-title">Savings goal calculator</span><span class="fs-tile-desc">Set a target amount and date. See exactly how much to save each month — or enter what you can afford and see when you'll get there.</span><span class="fs-tile-foot">Open the tool</span></a>
+<a class="fs-tile" href="/tools/compound-interest/"><span class="fs-tile-title">Compound interest calculator</span><span class="fs-tile-desc">See how compound interest grows savings or destroys debt. Monthly contributions, inflation adjustment, and the Rule of 72.</span><span class="fs-tile-foot">Open the tool</span></a>
+</div>
+<!-- gen:debt-notice -->
+<aside class="mw-notice" role="note"><strong>Struggling with debt?</strong> Free, confidential help: <a href="https://www.stepchange.org/">StepChange</a> and <a href="https://www.moneyhelper.org.uk/en/money-troubles">MoneyHelper</a>. This page teaches the mathematics; it does not recommend any product.</aside>
+<!-- /gen:debt-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>
