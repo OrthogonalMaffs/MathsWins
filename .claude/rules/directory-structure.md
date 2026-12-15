@@ -114,8 +114,9 @@ learn/                              # Articles
   is-card-counting-illegal-uk/      # Built, as salary-sacrifice-explained/
   overround-explained/              # Built, as salary-sacrifice-explained/
   salary-sacrifice-explained/       # Built by scripts/build-articles.js from scripts/data/articles/ (article-standard.md); never edited by hand
+  pay-rises-prices-and-frozen-tax-thresholds/  # Built, as salary-sacrifice-explained/ (moved 15 Dec 2026)
   what-is-impermanent-loss/         # Built, as salary-sacrifice-explained/
-  why-your-pay-rise-is-making-you-poorer/  # Built, as salary-sacrifice-explained/
+  why-your-pay-rise-is-making-you-poorer/  # Forwarding page to pay-rises-prices-and-frozen-tax-thresholds/, written by scripts/build-redirects.js from scripts/data/redirects.js (noindex)
 
 about/index.html                    # About
 terms/index.html                    # Terms of Use (noindex)
@@ -164,6 +165,7 @@ scripts/
   data/lessons/<course>/<NN>.js     # One lesson's content and example inputs. Build-time only
   build-articles.js                 # Learn articles (learn/<slug>/) from data/articles/ (article-standard.md)
   data/articles/<slug>.js           # One article's content, inputs, tax figures by path, and sources. Build-time only
+  data/redirects.js                 # The one table of moved addresses; scripts/build-redirects.js writes a forwarding page at each old address, checked by scripts/test-redirects.js
   content-checks.js                 # The checks lessons and articles share: figures worked again, working, nudges, typed numbers, line lengths, signs, styles
   marketing-phrases.js              # The one list of marketing and advice wording the site's copy may not use
   build-course-cards.js             # Course cards on index.html and academy/index.html, from pricing.js

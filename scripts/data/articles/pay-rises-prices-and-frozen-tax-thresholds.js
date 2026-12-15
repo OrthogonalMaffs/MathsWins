@@ -1,8 +1,9 @@
 /* Article: pay rises against prices and frozen tax thresholds.
  *
  * Content only. scripts/build-articles.js turns this into
- * learn/why-your-pay-rise-is-making-you-poorer/index.html (the address is
- * kept); the standard is .claude/rules/article-standard.md.
+ * learn/pay-rises-prices-and-frozen-tax-thresholds/index.html (moved there on
+ * 15 Dec 2026; its old address forwards to it through
+ * scripts/data/redirects.js); the standard is .claude/rules/article-standard.md.
  *
  * Rebased 14 Dec 2026 (Jon's decision: the latest published pay and CPI
  * figures, the freeze to April 2031, no political verdicts). The page this
@@ -23,7 +24,7 @@
 'use strict';
 
 module.exports = {
-  slug: 'why-your-pay-rise-is-making-you-poorer',
+  slug: 'pay-rises-prices-and-frozen-tax-thresholds',
   title: 'Pay rises, prices and frozen tax thresholds',
   description: 'A teacher\'s and a nurse\'s pay from 2019/20 to 2026/27 against prices, before and after tax, and what the frozen thresholds cost, from official figures.',
   checked: '14 December 2026',
