@@ -107,7 +107,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   // Course catalogue and every price: /assets/pricing.js. What the visitor owns:
   // mwAuth (this page reads no purchase flags itself).
   var MP = window.MW_PRICES;
-  var WORKER = 'https://mathswins-restore.jonfox78.workers.dev';
+  var WORKER = window.mwAuth.apiBase;
   var LIFETIME_LINK = MP.links.lifetime;
   var ANNUAL_LINK = MP.links.annual;
   var tierLabels = { premium:'Premium', full:'Full access', basic:'Basic', advanced:'Advanced', master:'Master', pro:'Pro' };

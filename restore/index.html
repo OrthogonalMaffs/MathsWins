@@ -150,7 +150,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     submitBtn.textContent = 'Sending';
 
     try {
-      const res = await fetch('https://mathswins-restore.jonfox78.workers.dev/request', {
+      const res = await fetch(window.mwAuth.apiBase + '/request', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email })
@@ -179,7 +179,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     // Show loading
     verifyView.innerHTML = '<p role="status">Checking your access link.</p>';
 
-    fetch('https://mathswins-restore.jonfox78.workers.dev/verify?token=' + encodeURIComponent(tk))
+    fetch(window.mwAuth.apiBase + '/verify?token=' + encodeURIComponent(tk))
       .then(function(res) {
         if (res.status === 503) throw new Error('unavailable');
         if (!res.ok) throw new Error('invalid');
