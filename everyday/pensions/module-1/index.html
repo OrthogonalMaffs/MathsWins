@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tax relief: Pension maths Module 1 | MathsWins</title>
+<meta name="description" content="Pension tax relief worked: relief at source, net pay, salary sacrifice, what £100 in the pot costs at each tax rate, and 60% relief above £100,000.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/pensions/module-1/">
+<meta property="og:title" content="Tax relief: Pension maths Module 1">
+<meta property="og:description" content="Pension tax relief worked: relief at source, net pay, salary sacrifice, what £100 in the pot costs at each tax rate, and 60% relief above £100,000.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/pensions/module-1/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Tax relief","description":"Pension tax relief worked: relief at source, net pay, salary sacrifice, what £100 in the pot costs at each tax rate, and 60% relief above £100,000.","url":"https://mathswins.co.uk/everyday/pensions/module-1/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Pension maths","url":"https://mathswins.co.uk/everyday/pensions/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/pensions/01.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="pensions" data-module="1">
+
+<div class="kicker"><a href="/everyday/pensions/">Pension maths</a> · Module 1</div>
+<h1>Tax relief</h1>
+<p class="sub">How the government adds to what you pay into a pension, what £100 in your pot costs you at each rate of tax, how salary sacrifice differs, and why relief is worth 60% just above £100,000.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You earn £110,000 and pay into a personal pension. You put £10,000 into it this year, counting the tax relief your provider adds.</p>
+<p>How much of that £10,000 does it really cost you, once all the relief you can claim is in?</p>
+<p>By the end of this module you'll be able to work it out. (The answer is in section 3.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Money paid into a pension comes out of your pay before income tax, one way or another, so each pound in the pot costs you a pound less the tax rate that pound would have paid.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Relief at source</div>
+<div><b>2</b>Through your pay</div>
+<div><b>3</b>Above £100,000</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out what a pension contribution costs you at each rate of income tax.</li>
+<li>Tell relief at source, net pay and salary sacrifice apart.</li>
+<li>Work out the National Insurance a salary sacrifice saves.</li>
+<li>Work out the relief on a contribution that brings income back under £100,000.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Relief is part of what you are paid. Someone who pays into a relief-at-source pension at the higher rate and never claims the rest of the relief pays more for the same pension than they need to.</div>
+
+<h2><span class="num">1</span>Relief at source</h2>
+<p>In this module we take someone in England, Wales or Northern Ireland in the 2026/27 tax year, paying in less than their earnings for the year and less than the annual allowance (Module 3). Scotland's rates differ, so the figures do too.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Tax relief</dfn> on a pension contribution gives back the income tax on the pay that went into the pension. With <dfn>relief at source</dfn>, you pay in from your pay after tax, and your pension provider claims basic-rate tax from HMRC and adds it to your pot.</p></div>
+<div class="box example"><span class="tag">Worked example: £100 in the pot at the basic rate</span>
+<div class="mb">Added by HMRC:
+  £100 × 20% = £20
+You pay: £100 − £20
+  = <span class="hl">£80</span></div>
+<p class="pln">For £100 to reach your pot, you pay £80 and the provider claims the other £20 from HMRC. That £20 is the basic-rate tax on £100 of pay.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>The provider adds basic-rate relief of 20%. Is that 20% of what you pay?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: it is 25% of what you pay.</strong> The 20% is of the £100 that reaches the pot. You pay £80, and £20 ÷ £80 = 25%.</p>
+</details></div>
+<p>At the higher and additional rates, the provider still adds only basic-rate relief. You claim the rest yourself, through your Self Assessment tax return or by asking HMRC, and it comes back as a smaller tax bill, not as money in the pot.</p>
+<div class="box example"><span class="tag">Worked example: £100 in the pot at higher rates</span>
+<div class="mb">Higher rate claim:
+  £100 × (40% − 20%) = £20
+Cost: £80 − £20 = £60
+Additional rate claim:
+  £100 × (45% − 20%)
+  = £25
+Cost: £80 − £25 = £55</div>
+<p class="pln">A higher-rate taxpayer claims back another £20, so £100 in the pot costs £60. At the additional rate the claim is £25 and the cost £55. The extra relief is only on pay that was taxed at that rate.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Relief at source: you pay £80, the provider adds £20.</li>
+<li>Relief above the basic rate is claimed by you, not added to the pot.</li></ol></div>
+
+<h2><span class="num">2</span>Through your pay</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>In a <dfn>net pay arrangement</dfn>, your employer takes the contribution from your pay before income tax is worked out. With <dfn>salary sacrifice</dfn>, you agree to a lower salary and your employer pays the difference into your pension, so neither income tax nor National Insurance is charged on it.</p></div>
+<p>A net pay arrangement gives a taxpayer the same cost as relief at source, with nothing to claim: the tax is never taken. Salary sacrifice also saves the National Insurance.</p>
+<div class="box example"><span class="tag">Worked example: £100 by salary sacrifice</span>
+<div class="mb">Basic rate saves:
+  £100 × (20% + 8%) = £28
+Cost: £100 − £28
+  = <span class="hl">£72</span>
+Higher rate saves:
+  £100 × (40% + 2%)
+  = £42
+Cost: £100 − £42
+  = <span class="hl">£58</span></div>
+<p class="pln">A basic-rate taxpayer gives up £100 of salary and takes home £28 less, so the £100 in the pot costs £72. A higher-rate taxpayer pays £58.</p></div>
+<div class="tw"><table><thead><tr><th>£100 in the pot costs</th><th class="n">Relief at source</th><th class="n">Salary sacrifice</th></tr></thead>
+<tbody><tr><td>Basic rate</td><td class="n">£80</td><td class="n">£72</td></tr><tr><td>Higher rate</td><td class="n">£60</td><td class="n">£58</td></tr></tbody></table></div>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>Think of a shop that takes off the VAT before you pay, against one that charges it and sends you a refund later. You end up paying the same; only the timing and the paperwork differ. Net pay and relief at source are like that. Salary sacrifice is like a shop that also takes off a second charge.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Will salary sacrifice always save National Insurance?</p>
+<p>Not in full. From 6 April 2029 only the first £2,000 sacrificed into a pension each year will be free of National Insurance. The income tax saving is not capped this way. Salary sacrifice can also lower other things worked out from your salary; <a href="/learn/salary-sacrifice-explained/">Salary sacrifice explained</a> works through them.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Net pay: tax never taken. Salary sacrifice: tax and NI never taken.</li>
+<li>At the basic rate, salary sacrifice saves £8 more on each £100.</li></ol></div>
+
+<h2><span class="num">3</span>Above £100,000</h2>
+<p>Above £100,000 the personal allowance shrinks by £1 for every £2 of adjusted net income (<a href="/everyday/tax/module-2/">UK tax maths, Module 2</a>). A pension contribution with tax relief lowers adjusted net income, so it can give the allowance back.</p>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Adjusted: £110,000 − £10,000
+  = £100,000
+Allowance back:
+  (£110,000 − £100,000) × 50%
+  = £5,000
+At source: £10,000 × 20% = £2,000
+Band: £10,000 × (40% − 20%)
+  = £2,000
+Allowance: £5,000 × 40% = £2,000
+Relief:
+  £2,000 + £2,000 + £2,000
+  = <span class="hl">£6,000</span>
+Cost: £10,000 − £6,000 = £4,000</div>
+<p class="pln">The contribution brings adjusted net income down to £100,000, so the £5,000 of allowance that had been lost comes back, and that pay is no longer taxed at 40%. With the provider's £2,000 and the higher-rate claim of £2,000, the relief is £6,000: 60% of the £10,000. It costs you £4,000.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Where does each pound of relief come from? The provider adds the basic rate. My claim covers the rest of the higher rate on the pounds I paid in. And because my income has come down, some allowance comes back, which is pay that stops being taxed at all."</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> With relief at source, what do you pay for £100 to reach the pot?</p>
+<p><strong>Q2.</strong> What does £100 in the pot cost a higher-rate taxpayer by salary sacrifice?</p>
+<p><strong>Q3.</strong> On £110,000, what share of a £10,000 contribution comes back as relief?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £80.</strong> £100 − £20 = £80.<br>
+<em>Think: "The provider adds the basic rate of the whole amount."</em></p>
+<p><strong>Q2. £58.</strong> £100 − £42 = £58.<br>
+<em>Think: "Income tax and NI both come off."</em></p>
+<p><strong>Q3. 60%.</strong> £6,000 ÷ £10,000 = 60%.<br>
+<em>Think: "Count the allowance that comes back, not just the rates."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> thinking a higher-rate taxpayer's pot gets 40% added. <span class="right">Right:</span> the pot gets 20%; the rest is claimed and comes off your tax bill.</li>
+<li><span class="wrong">Wrong:</span> counting NI in the relief on a relief-at-source pension. <span class="right">Right:</span> only salary sacrifice saves NI: £60 against £58 at the higher rate.</li>
+<li><span class="wrong">Wrong:</span> taking relief above £100,000 as 40%. <span class="right">Right:</span> when allowance comes back it is 60% here: £6,000 on £10,000.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Relief at source: basic rate × pot
+Your claim: (your rate − basic) × pot
+Cost: pot − all the relief
+Sacrifice saves: (tax + NI rate) × pot
+Allowance back: half of pay over limit</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Above £100,000, relief can include allowance that comes back.</li>
+<li>Here £10,000 in the pot costs £4,000.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbp" data-answer="20">
+<p class="pq-q"><strong>1.</strong> With relief at source, how much does the provider add to a £100 contribution?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£20</strong></p>
+<p>£100 × 20% = £20.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="55">
+<p class="pq-q"><strong>2.</strong> What does £100 in the pot cost an additional-rate taxpayer who claims all their relief?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£55</strong></p>
+<p>£80 − £25 = £55.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="72">
+<p class="pq-q"><strong>3.</strong> What does £100 in the pot cost a basic-rate taxpayer by salary sacrifice?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£72</strong></p>
+<p>£100 − £28 = £72.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="5000">
+<p class="pq-q"><strong>4.</strong> On £110,000, how much personal allowance comes back when £10,000 goes into the pension?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£5,000</strong></p>
+<p>(£110,000 − £100,000) × 50% = £5,000.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="4000">
+<p class="pq-q"><strong>5.</strong> On £110,000, what does the £10,000 contribution cost after all its relief?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£4,000</strong></p>
+<p>£10,000 − £6,000 = £4,000.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Salary sacrifice&quot;,&quot;Relief at source&quot;,&quot;A net pay arrangement&quot;]" data-answer="Salary sacrifice">
+<p class="pq-q"><strong>6.</strong> Which way of paying in saves National Insurance as well as income tax?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Salary sacrifice</strong></p>
+<p>With salary sacrifice the money never becomes salary, so neither income tax nor NI is charged on it.</p>
+</details>
+</div>
+</div>
+
+<p class="next">Module 2 adds your employer's contributions and the years of growth, and works out what ten years earlier does to the pot.</p>
+<p class="next-link"><a class="fs-btn" href="/everyday/pensions/module-2/">Module 2: Starting early</a></p>
+</div>
+</main>
+<h2 class="fs-band">Free tools and articles for this module</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/tools/salary-sacrifice/"><span class="fs-tile-title">Salary sacrifice calculator</span><span class="fs-tile-desc">Enter salary and sacrifice amount. See your tax saving, NI saving, net cost, and whether you cross a threshold trap.</span><span class="fs-tile-foot">Open the tool</span></a>
+<a class="fs-tile" href="/learn/salary-sacrifice-explained/"><span class="fs-tile-title">How salary sacrifice works, with the maths</span><span class="fs-tile-desc">Salary sacrifice against a personal pension contribution, like for like: the saving is National Insurance, worked through at basic and higher rate.</span><span class="fs-tile-foot">Read the article</span></a>
+</div>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>
