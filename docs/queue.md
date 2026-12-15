@@ -1335,7 +1335,8 @@ DO NOT TOUCH: the probability topic (it keeps its hand-written page); the saving
 
 SUCCESS CONDITION:
 - `ls everyday/inflation` lists index.html and module-1 to module-3; `grep -c 'data-series="free"' everyday/inflation/module-*/index.html` gives 1 for each.
-- `grep -c "7.5%\|January 2026" everyday/inflation/index.html everyday/inflation/module-*/index.html` gives 0 for every file.
+- `grep -c "January 2026" everyday/inflation/index.html everyday/inflation/module-*/index.html` gives 0 for every file. ("7.5%" is not checked: Module 2's trap question shows −7.5% on purpose, as the shortcut's wrong answer, beside the exact 6.9%. Amended by PC, 15 Dec, after CC's run paused here.)
+- Module 2 shows "6.9%" (the exact real return at 1.5% and 9%).
 - Module 1 shows "£134.39", "£74.41" and "23.9%"; Module 2 shows "0.97%", "£9,311.93" and "£688.07"; Module 3 shows "15.4%" and "11.1%".
 - Build check clean; every test passes; each mutation fails and is restored; no horizontal scroll at 390px.
 
