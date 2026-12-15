@@ -1163,7 +1163,9 @@ SUCCESS CONDITION:
 STOP IF: academy/poker/index.html has a <style> block or any of .les-top, .hud, .pbar, .an, .res is still defined in a stylesheet it loads (then Open Item 11 is not stale: report, don't edit it).
 ```
 
-## Q38. Tool working lines that fit a phone, by one shared rule (CC implements)
+## Q38. Tool working lines that fit a phone, by one shared rule (CC implements) (Deferred: skip)
+
+**CC: skip this contract and go on to Q39.** It stopped on its own STOP IF on 15 Dec (33 tools still over 38 characters after fitLine(); most long lines have no " = " or label to split on; the probability checks, bjplay and the lottery places check read whole lines). Its work stays on `q/tool-line-lengths` (14329a4), unmerged; leave that branch alone. PC will reissue it as a new contract after a design decision. The two counts differ because PC's probe counted distinct line shapes (digits normalised), 3,485, and CC counted distinct lines, 46,386; both are right for what they counted.
 
 Branch: `q/tool-line-lengths`, from `main` after Q37.
 
@@ -1202,7 +1204,7 @@ STOP IF: working-check.js reports a line of working that no longer gives its res
 
 ## Q39. JSON-LD on every indexable page, generated from the page's own head (CC implements)
 
-Branch: `q/page-jsonld`, from `main` after Q38.
+Branch: `q/page-jsonld`, from `main` after Q37 (Q38 is deferred).
 
 ```
 TASK: Give the seven game pages and the privacy notice a JSON-LD block written by a generator from each page's own title, description and canonical, and make test-seo.js fail any indexable page without JSON-LD.
