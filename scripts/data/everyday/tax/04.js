@@ -127,7 +127,7 @@ module.exports = {
         { box: 'think', body: [
           '"Is one of us at or below the allowance and the other a basic-rate taxpayer? Then a tenth of the allowance moves across, and it saves that tenth at the basic rate."'
         ] },
-        'Pension contributions also change the tax on a pound, through tax relief. How relief is given, and what it is worth at each rate, is in <a href="/everyday/pensions/">Pension maths</a>.',
+        'Pension contributions also change the tax on a pound, through tax relief. How relief is given, and what it is worth at each rate, is in <a href="/everyday/pensions/module-1/">Pension maths, Module 1</a>.',
         { turn: {
           summary: 'Show the answers, and how to think them through',
           questions: [

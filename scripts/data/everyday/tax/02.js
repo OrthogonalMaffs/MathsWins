@@ -169,7 +169,7 @@ module.exports = {
         { box: 'think', body: [
           '"Is my adjusted net income inside one of the two bands? If so, the next pound costs more than the usual {{usual}}: work out what it adds to the tax and to the charge, or what allowance it takes away."'
         ] },
-        'Anything that lowers adjusted net income, such as a pension contribution with tax relief or a Gift Aid donation, lowers the charge or restores allowance by the same rules, so in these bands it saves at the same high rate. How pension tax relief is given is in <a href="/everyday/pensions/">Pension maths</a>; how salary sacrifice works, in <a href="/learn/salary-sacrifice-explained/">Salary sacrifice explained</a>.',
+        'Anything that lowers adjusted net income, such as a pension contribution with tax relief or a Gift Aid donation, lowers the charge or restores allowance by the same rules, so in these bands it saves at the same high rate. How pension tax relief is given is in <a href="/everyday/pensions/module-1/">Pension maths, Module 1</a>; how salary sacrifice works, in <a href="/learn/salary-sacrifice-explained/">Salary sacrifice explained</a>.',
         { turn: {
           summary: 'Show the answers, and how to think them through',
           questions: [

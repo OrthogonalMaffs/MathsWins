@@ -31,7 +31,7 @@ module.exports = [
   },
   {
     slug: 'pensions', title: 'Pension maths', modules: 4,
-    description: 'How pension tax relief works, why starting at 25 rather than 35 nearly doubles your pot, the 25% tax-free lump sum, and shopping around at retirement. Free.',
+    description: 'How pension tax relief works, the workplace minimum, starting ten years earlier, the tax-free quarter and its limits, and annuity against drawdown.',
     notices: [], related: { tools: ['pension-gap', 'salary-sacrifice'] }
   },
   {
