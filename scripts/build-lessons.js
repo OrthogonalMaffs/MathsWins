@@ -27,7 +27,7 @@ var ROOT = index.ROOT;
 var SITE = 'https://mathswins.co.uk';
 
 // ---------------------------------------------------------------------------
-// Course data: assets/pricing.js, and the course page for its payment links
+// Course data: assets/pricing.js, payment links included
 // ---------------------------------------------------------------------------
 
 function loadPricing() {
@@ -44,17 +44,15 @@ function titleCase(s) {
   return s.toLowerCase().replace(/(^|[\s:(-])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });
 }
 
-// tier -> its Stripe payment link, read from the course page's buy section,
-// which stays the one place a payment link is written.
-function tierLinks(courseHtml, course) {
+// tier -> its Stripe payment link, from the course's `links` in pricing.js,
+// the one place a payment link is written. The buy panel's anchors also carry
+// data-link="<slug>.<tier>", so scripts/build-pay-links.js checks them.
+function tierLinks(course) {
   var out = {};
   Object.keys(course.tiers).forEach(function (tier) {
-    var at = courseHtml.indexOf('data-tier="' + tier + '"');
-    if (at === -1) throw new Error(course.slug + ': the course page has no buy box for tier "' + tier + '"');
-    var next = courseHtml.indexOf('data-tier="', at + 1);
-    var m = /href="(https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+)"/.exec(courseHtml.slice(at, next === -1 ? undefined : next));
-    if (!m) throw new Error(course.slug + ': no payment link in the course page\'s "' + tier + '" buy box');
-    out[tier] = m[1];
+    var url = course.links && Object.prototype.hasOwnProperty.call(course.links, tier) && course.links[tier];
+    if (!url) throw new Error(course.slug + ': assets/pricing.js has no payment link for tier "' + tier + '"');
+    out[tier] = url;
   });
   return out;
 }
@@ -526,7 +524,7 @@ function buyPanel(course, courseName, links) {
     out += '<div class="tier" data-tier="' + tier + '"><div class="name">' + name + '</div>' +
       '<div class="price"><span data-price="' + key + '"></span></div>' +
       '<div class="range">' + (course.unlocks ? '<span data-tier-range="' + key + '"></span>' : 'Every module') + '</div>' +
-      '<a class="buy" href="' + links[tier] + '" target="_blank" rel="noopener">' + (tiers.length > 1 ? 'Get ' + name : 'Get the full course') + '</a></div>\n';
+      '<a class="buy" href="' + links[tier] + '" data-link="' + key + '" target="_blank" rel="noopener">' + (tiers.length > 1 ? 'Get ' + name : 'Get the full course') + '</a></div>\n';
   });
   return out + '</div>\n</div>\n' +
     '<p class="more"><a href="/academy/' + course.slug + '/">See everything in ' + esc(courseName) + '</a></p>\n' +
@@ -622,14 +620,11 @@ function render(lesson, entry, ctx) {
 }
 
 function context() {
-  var pricing = loadPricing(), cache = {};
+  var pricing = loadPricing();
   return {
     pricing: pricing,
     partials: partialsGen.loadPartials(),
-    links: function (slug) {
-      if (!cache[slug]) cache[slug] = tierLinks(fs.readFileSync(path.join(ROOT, 'academy', slug, 'index.html'), 'utf8'), pricing.course(slug));
-      return cache[slug];
-    }
+    links: function (slug) { return tierLinks(pricing.course(slug)); }
   };
 }
 

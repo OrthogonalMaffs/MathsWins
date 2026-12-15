@@ -108,8 +108,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   // mwAuth (this page reads no purchase flags itself).
   var MP = window.MW_PRICES;
   var WORKER = 'https://mathswins-restore.jonfox78.workers.dev';
-  var LIFETIME_LINK = 'https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m';
-  var ANNUAL_LINK = 'https://buy.stripe.com/4gMcMY4YZdS7bR9gPncwg0n';
+  var LIFETIME_LINK = MP.links.lifetime;
+  var ANNUAL_LINK = MP.links.annual;
   var tierLabels = { premium:'Premium', full:'Full access', basic:'Basic', advanced:'Advanced', master:'Master', pro:'Pro' };
 
   function titleCase(t) {
