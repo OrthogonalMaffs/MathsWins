@@ -1311,3 +1311,33 @@ SUCCESS CONDITION:
 
 STOP IF: the cherry-pick conflicts in anything but PROJECT.md or a generated page (PROJECT.md: keep both sides' text and say so; a generated page: take either side and rebuild); Q40 is not on main; the entity-decoding change makes any other lesson page fail or pass differently from before (report which); any test fails other than under the mutations; a figure in SUCCESS CONDITION differs on the built page.
 ```
+
+## Q42. Everyday Maths: Inflation & real returns as three free lessons (PC-built)
+
+Branch: `q/everyday-inflation`, from `main` after Q41. PC's commit: 6cd2559 on `pc/everyday-inflation`, built on Q41's commit 49b53b3 (tree 9e7f57d9c349442080fa6af8ceb752daed928ab1).
+
+```
+TASK: Land PC's Inflation & real returns rebuild (three free lesson pages and the generated topic page) by cherry-picking 6cd2559 onto main after Q41.
+
+ROOT CAUSE: everyday/inflation/index.html is hand-written maths with no checked working. PC's audit (15 Dec) found its "−7.5%" real return (savings 1.5%, inflation 9%) is the subtraction shortcut, not the exact −6.9%; its long-run example works at 1% just after deriving 0.97%; its January 2021–2026 price path has no source and doesn't reproduce; it shows "CPI January 2026: 3.0%", a figure that goes stale; and it gives advice ("What to do", "treading water and building wealth") and claims about manufacturers' intent ("the psychological trick").
+
+CLASS CHECK: Local to this topic's content. It sits on the free-series layer and the shared lesson tests; no shared code changes. The CPI index values are the ONS figures the pay-rise article already uses (September 2021 112.4, September 2025 139.3), and the 11.1% peak is from the ONS October 2022 bulletin; each is named in the content file's header.
+
+EXACT CHANGE:
+1. Confirm origin/pc/everyday-inflation is at 6cd2559, whose parent is 49b53b3 (Q41's commit), with tree 9e7f57d9c349442080fa6af8ceb752daed928ab1.
+2. From main (after Q41's merge), make q/everyday-inflation and cherry-pick 6cd2559. It changes: new scripts/data/everyday/inflation/01.js–03.js and built everyday/inflation/module-1/ to module-3/; scripts/data/everyday.js (the inflation topic's description); scripts/data/tools.js (savings-goal's lessons become ['compound-interest/1', 'inflation/2']); scripts/test-lessons.js (RELIES_ON 'inflation/01'–'03'); rebuilt everyday/inflation/index.html (now generated), tools/savings-goal/, sitemap.xml; PROJECT.md §Catalogue.
+3. Run `node scripts/build.js` (commit any regenerated page and say so), then `node scripts/build.js --check` and every test.
+4. Mutations, each restored: (a) in scripts/data/everyday/inflation/02.js change real's formula from 'ratio - whole' to 'nom - inf': test-lessons.js must fail; (b) in 01.js change the input cpi25 from 139.3 to 139.4 without rebuilding: `node scripts/build.js --check` must fail; (c) in 03.js remove `sign: 'positive'` from cRise: test-lessons.js must fail.
+5. Check everyday/inflation/ and module-1 to module-3 at 390px: no horizontal scroll.
+6. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: the probability topic (it keeps its hand-written page); the savings goal tool's calculator and text (only its generated LESSON-LINKS block changes); the pay-rise article; the wording of the content files (if a test fails on wording, STOP and report).
+
+SUCCESS CONDITION:
+- `ls everyday/inflation` lists index.html and module-1 to module-3; `grep -c 'data-series="free"' everyday/inflation/module-*/index.html` gives 1 for each.
+- `grep -c "7.5%\|January 2026" everyday/inflation/index.html everyday/inflation/module-*/index.html` gives 0 for every file.
+- Module 1 shows "£134.39", "£74.41" and "23.9%"; Module 2 shows "0.97%", "£9,311.93" and "£688.07"; Module 3 shows "15.4%" and "11.1%".
+- Build check clean; every test passes; each mutation fails and is restored; no horizontal scroll at 390px.
+
+STOP IF: the cherry-pick conflicts in anything but PROJECT.md or a generated page (PROJECT.md: keep both sides' text and say so; a generated page: take either side and rebuild); Q41 is not on main; any test fails other than under the mutations; a figure in SUCCESS CONDITION differs on the built page.
+```
