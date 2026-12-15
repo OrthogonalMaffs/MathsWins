@@ -1272,3 +1272,40 @@ SUCCESS CONDITION:
 
 STOP IF: the cherry-pick conflicts in anything but PROJECT.md or a generated page (a PROJECT.md conflict: keep both sides' text and say so; a generated page: take either side and rebuild); Q36 is not on main; any test fails other than under the mutations; a figure in SUCCESS CONDITION differs on the built page; the build writes a topic page for any topic other than tax, pensions and mortgages.
 ```
+
+## Q41. Everyday Maths: Compound interest & debt as four free lessons (PC-built)
+
+Branch: `q/everyday-compound`, from `main` after Q40. PC's commit: 49b53b3 on `pc/everyday-compound`, built on Q40's commit 8b513ac (tree 29799bff8680096780bbd2897aeeabb3f0426d1f).
+
+```
+TASK: Land PC's Compound interest & debt rebuild (four free lesson pages, the generated topic page and a debt-help notice partial) by cherry-picking 49b53b3 onto main after Q40.
+
+ROOT CAUSE: everyday/compound-interest/index.html is hand-written maths with no checked working. PC's audit (15 Dec) found its credit card figures ("28 years", "£4,800 interest", "£7,800 total") rest on an unsourced "most UK cards… 2–3%" minimum, where the FCA's rule is the interest, fees and charges plus 1% of the balance (or £5, whichever is larger); that it divides a 21.9% APR by 12 and says the APR "understates the true cost" at 24.2%, which assumes the APR leaves compounding out; that its "£3,000 four ways" table uses an invented balance-transfer fee and loan rate without saying so; and that it carries advice and marketing ("never pay the minimum", "the design is deliberate", "free money"). Its StepChange line is typed into the page, so a generated topic page would drop it.
+
+CLASS CHECK: Two shared-layer changes. (1) Where to get debt help becomes a notice partial (scripts/partials/debt-notice.html, PAGE_PARTIALS['debt-notice']), named in the topic's notices, as Q40 did for the mortgage warning; test-partials.js gains it. (2) test-lessons.js measured a lesson's <title> with its HTML entities still encoded, so "Compound interest & debt" counted "&amp;" as five characters and the builder (which measures the decoded text, as readers and search engines see it) and the test disagreed. The test now decodes entities before measuring; it affects every lesson page, not just these. The content sits on the free-series layer, checked by the shared lesson tests.
+
+EXACT CHANGE:
+1. Confirm origin/pc/everyday-compound is at 49b53b3, whose parent is 8b513ac (Q40's commit), with tree 29799bff8680096780bbd2897aeeabb3f0426d1f.
+2. From main (after Q40's merge), make q/everyday-compound and cherry-pick 49b53b3. It changes 20 files:
+   - New: scripts/data/everyday/compound-interest/01.js–04.js; scripts/partials/debt-notice.html; built everyday/compound-interest/module-1/ to module-4/.
+   - scripts/build-partials.js: PAGE_PARTIALS gains 'debt-notice' (empty; the topic's notices fill it).
+   - scripts/data/everyday.js: the compound-interest topic's description and notices.
+   - scripts/data/tools.js: compound-interest gains lessons ['compound-interest/1', 'compound-interest/4']; debt-snowball ['compound-interest/2']; savings-goal ['compound-interest/1'].
+   - scripts/test-lessons.js (RELIES_ON 'compound-interest/01'–'04'; the title measured with entities decoded); scripts/test-partials.js (six notices; the debt notice's link; module 2 carries it).
+   - Rebuilt: everyday/compound-interest/index.html (now generated), tools/compound-interest/, tools/debt-snowball/, tools/savings-goal/, sitemap.xml. PROJECT.md: §Compliance (the debt notice) and §Catalogue (the line for this topic).
+3. Run `node scripts/build.js` (commit any regenerated page in the same branch and say so), then `node scripts/build.js --check` and every test.
+4. Mutations, each restored: (a) in scripts/test-lessons.js remove the entity decoding from the title check: test-lessons.js must fail on everyday/compound-interest/module-*; (b) in scripts/data/everyday.js set the compound-interest topic's notices to []: test-partials.js must fail; (c) in scripts/data/everyday/compound-interest/02.js change intToFloor's formula from 'repaidToFloor * r / one' to 'repaidToFloor * r': test-lessons.js must fail.
+5. Check everyday/compound-interest/ and module-1 to module-4 at 390px: no horizontal scroll.
+6. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: the inflation and probability topics (they keep their hand-written pages); the compound interest, debt snowball and savings goal tools' calculators and text (only their generated LESSON-LINKS blocks change); the topic's name ("Compound interest & debt": the short module titles follow from it; renaming it is Jon's call); the wording of the content files or the notices (if a test fails on wording, STOP and report).
+
+SUCCESS CONDITION:
+- `ls everyday/compound-interest` lists index.html and module-1 to module-4; `grep -c 'data-series="free"' everyday/compound-interest/module-*/index.html` gives 1 for each.
+- `grep -c "stepchange.org" everyday/compound-interest/index.html everyday/compound-interest/module-*/index.html` gives 1 for each of the five files.
+- `grep -c "24.2%\|7,800" everyday/compound-interest/index.html everyday/compound-interest/module-*/index.html` gives 0 for every file.
+- Module 1 shows "£1,628.89" and "£128.89"; Module 2 shows "£78.00", "178.3" and "£4,000.00"; Module 3 shows "19.6%" and "1.664%"; Module 4 shows "11.90".
+- Build check clean; every test passes; each mutation fails and is restored; no horizontal scroll at 390px.
+
+STOP IF: the cherry-pick conflicts in anything but PROJECT.md or a generated page (PROJECT.md: keep both sides' text and say so; a generated page: take either side and rebuild); Q40 is not on main; the entity-decoding change makes any other lesson page fail or pass differently from before (report which); any test fails other than under the mutations; a figure in SUCCESS CONDITION differs on the built page.
+```
