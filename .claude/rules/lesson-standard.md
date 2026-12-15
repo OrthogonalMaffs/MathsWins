@@ -127,7 +127,7 @@ A second kind of series, for free topics: Everyday Maths. Everything above appli
 - `scripts/test-everyday.js` checks this on a fixture topic built in a temporary folder.
 
 ## Tax figures
-A lesson in either series takes tax figures as an article does (`article-standard.md`): it names each under `tax` as a path into `/assets/tax-rates.js` (`{ allowance: 'incomeTax.personalAllowance' }`), and the figure arrives as an input. A name both typed and under `tax` is a build error. A lesson whose other figures belong to one tax year declares `taxYear`, and the build stops when the table moves on. The loading and lookup are `scripts/tax-figures.js`, shared with the article build.
+A lesson in either series takes tax figures as an article does (`article-standard.md`): it names each under `tax` as a path into `/assets/tax-rates.js` (`{ allowance: 'incomeTax.personalAllowance' }`), and the figure arrives as an input. A name both typed and under `tax` is a build error. A lesson whose other figures belong to one tax year declares `taxYear`, and the build stops when the table moves on. The loading and lookup are `scripts/tax-figures.js`, shared with the article build. `{tax year}` in any text is the table's year, written by the shared `fill()` for lessons and articles alike; a lesson with no tax table that uses it fails the build, and `fill()` refuses any other single-brace `{word}` token.
 
 ## Adding a lesson
 1. Write `scripts/data/lessons/<course>/<NN>.js`. Start from an existing lesson.
