@@ -1410,3 +1410,83 @@ SUCCESS CONDITION:
 
 STOP IF: the hub's card markup is shared with another page that a change would affect; everyday.js holds a topic whose description is over 300 characters or contains HTML (report; don't trim); any test other than the new one fails; the tax year can't be read through tax-figures.js without changing it.
 ```
+
+## Q45. Income tax, NI and student loan sums in the tax tools come from tax-rates.js's shared functions (CC implements)
+
+Branch: `q/tax-tools-shared`, from `main` after Q44.
+
+```
+TASK: Make the seven personal-tax tools (take-home-pay, salary-sacrifice, student-loan, child-benefit, side-hustle-tax, self-employment-tax, invoice-tax-reserve) work out income tax, National Insurance, the personal allowance taper, student loan repayments and the Child Benefit charge only through shared, tested functions in assets/tax-rates.js, with no tax arithmetic of their own.
+
+ROOT CAUSE: assets/tax-rates.js already has shared, tested functions (T.personalAllowance, T.incomeTaxOn with a Scottish flag, T.employeeNIOn, T.class4NI), but each tool also carries its own: take-home-pay has calculateTax, calculateNI, calculateStudentLoan and getMarginalRate; salary-sacrifice calcTax, calcNI, calcLoan; side-hustle-tax calculateIncomeTax and calculateSideHustleTax; self-employment-tax calcIncomeTaxRUK and calcIncomeTaxScotland; invoice-tax-reserve getMarginalRates and getBandIndex; child-benefit calcClawbackPct and getTaxRate; student-loan its repayment sum inside calculate. Seven copies of the same rules can disagree with each other and with the lessons, and none is tested: the tool tests cover only the three betting tools.
+
+CLASS CHECK: Yes. The same arithmetic is in seven components, and the shared layer exists but isn't used for all of it. The fix is in tax-rates.js: add the shared functions that are missing (T.studentLoanRepayment(income, planKey), T.childBenefitCharge(adjustedNetIncome, benefit), T.marginalRate(income, opts) if a tool needs one), test them in scripts/test-tax-rates.js against independent figures, and make every tool call them. Tool-by-tool patches are the wrong answer.
+
+EXACT CHANGE:
+1. Before changing anything, write scripts/tax-tools-baseline.js (kept in the repo, not published): load each of the seven tool pages' scripts in Node with a stand-in page (as scripts/tool-harness.js does for lesson tools), and record each tool's outputs over a fixed grid: incomes £0, £10,000, £12,570, £25,000, £30,000, £50,270, £55,000, £60,000, £80,000, £100,000, £110,000, £125,140, £150,000, England and Scotland where the tool offers both, each student loan plan where it applies. Save the table as docs/audits/tax-tools-baseline.json.
+2. assets/tax-rates.js: add T.studentLoanRepayment and T.childBenefitCharge (and T.marginalRate only if a tool needs one), each a few lines over the figures already in the table. scripts/test-tax-rates.js: test them and the existing functions against figures worked independently: £55,000 in England gives income tax £9,432.00 and employee NI £3,110.60 (UK tax maths, Module 1); Plan 2 at £35,000 repays (35,000 − 29,385) × 9% = £505.35; adjusted net income £70,000 with £2,337.40 of Child Benefit takes back half of it, £1,168.70 (Module 2's figures; check against that content file); the £100,000–£125,140 taper gives 60% on income tax alone.
+3. Change each of the seven tools to call the shared functions and delete its own copies. A tool keeps only reading inputs, choosing which shared function to call, and showing results.
+4. Re-run the baseline grid and compare. Write docs/audits/tax-tools-after.md: every grid point where a tool's figure changed by more than £0.01, with both figures and which matches the independent figures in step 2.
+5. New scripts/test-tax-tools.js: no tool page under tools/ defines a function named like an income tax, NI, student loan or Child Benefit sum (calculateTax, calcTax, calculateNI, calcNI, calculateIncomeTax, calcIncomeTax*, calculateStudentLoan, calcLoan, calcStudentLoan, getMarginalRate*, calcClawbackPct, getTaxRate, englandTax, scotlandTax); and each of the seven gives the step 2 figures at £55,000 and £110,000 through the stand-in page.
+6. Run node scripts/build.js, the build check and every test. Check take-home-pay and self-employment-tax at 390px.
+7. Mutations, each restored: (a) change T.employeeNIOn's main rate use to the upper rate: test-tax-rates.js and test-tax-tools.js must fail; (b) put a function calcTax back into salary-sacrifice: test-tax-tools.js must fail; (c) change T.studentLoanRepayment to use the threshold of the wrong plan: test-tax-rates.js must fail.
+
+DO NOT TOUCH: dividend-vs-salary, ir35-calculator, stamp-duty, rent-vs-buy, vat-threshold, mileage-expenses (later contracts); the tools' text, layout and explanations (only their scripts' arithmetic changes); the figures in tax-rates.js (functions are added; no figure changes); the lesson and article content.
+
+SUCCESS CONDITION:
+- test-tax-tools.js and test-tax-rates.js pass, with the step 2 figures; build check clean; every test passes; each mutation fails and is restored.
+- docs/audits/tax-tools-after.md lists every changed grid point (or says none changed), and the report gives the count per tool.
+- No horizontal scroll at 390px on the two pages checked.
+
+STOP IF: any tool's figure changes by more than £1 at any grid point and the shared function's figure does not match the independent figures in step 2 (the shared function would be wrong: report it, change nothing in tax-rates.js's sums); a tool's page script can't run in the stand-in page without changing its markup (report which); a tool works something out that no shared function covers and step 2 doesn't name (report it rather than invent a function).
+```
+
+## Q46. Company and property tax tools on the shared functions (CC implements)
+
+Branch: `q/tax-tools-shared-2`, from `main` after Q45.
+
+```
+TASK: Make dividend-vs-salary, ir35-calculator, stamp-duty and rent-vs-buy work out income tax, NI, dividend tax, corporation tax and stamp duty only through assets/tax-rates.js's shared functions, as Q45 did for the personal-tax tools.
+
+ROOT CAUSE: dividend-vs-salary carries getPersonalAllowance, calculateIncomeTax, calculateIncomeTaxOnAmount, calculateEmployeeNI, calculateEmployerNI, calculateCorpTax, calculateDividendTax and calculateStudentLoan; ir35-calculator englandTax, scotlandTax, getPersonalAllowance, calcStudentLoan, calcEmployeeNI, calcEmployerNI, calcCorpTax, calcCorpTaxPrecise and calcDividendTax; stamp-duty calcBands and totalTax; rent-vs-buy calcStampDuty. tax-rates.js already has T.personalAllowance, T.incomeTaxOn, T.employeeNIOn, T.employerNICost, T.corporationTaxOn, T.dividendTax and T.propertyTaxOn, and Q45 adds T.studentLoanRepayment.
+
+CLASS CHECK: Yes: the same sums in four components, with the shared layer in place. Same fix as Q45: the tools call tax-rates.js; any missing shared function is added there and tested.
+
+EXACT CHANGE:
+1. Baseline first, as Q45 step 1, into docs/audits/tax-tools-2-baseline.json: dividend-vs-salary and ir35-calculator at company profits £30,000, £50,000, £100,000, £150,000, £250,000 and day rates £300, £500, £750 on 220 days; stamp-duty and rent-vs-buy at prices £125,000, £250,000, £300,000, £500,000, £925,000, £1,500,000, for each buyer type and nation the tool offers.
+2. Change the four tools to call the shared functions and delete their own copies. Extend scripts/test-tax-tools.js's list of banned function names with the ones in ROOT CAUSE, and its figure checks with: corporation tax on £50,000 profit against T.corporationTaxOn worked by hand from the table's rates and marginal relief; stamp duty for a £300,000 home mover in England worked by hand from the table's bands.
+3. Write docs/audits/tax-tools-2-after.md as Q45 step 4.
+4. Run node scripts/build.js, the build check and every test; check dividend-vs-salary and stamp-duty at 390px.
+5. Mutations, each restored: (a) put calcCorpTax back into ir35-calculator: test-tax-tools.js must fail; (b) change T.propertyTaxOn's first band rate: test-tax-rates.js or test-tax-tools.js must fail.
+
+DO NOT TOUCH: the Q45 tools; vat-threshold and mileage-expenses; the tools' text and layout; the figures in tax-rates.js.
+
+SUCCESS CONDITION: test-tax-tools.js covers all eleven tax tools and passes; the audit file lists every changed grid point or says none; build check clean; every test passes; each mutation fails and is restored; no horizontal scroll at 390px on the two pages.
+
+STOP IF: as Q45's STOP IF; also if a tool's IR35 or dividend logic depends on a rule (such as the dividend allowance's interaction with the personal allowance) that T.dividendTax handles differently: report both figures at the grid point and stop.
+```
+
+## Q47. The poker odds and crypto tools on their course engines (CC implements)
+
+Branch: `q/tools-on-engines`, from `main` after Q46.
+
+```
+TASK: Make the poker-odds tool use /assets/poker-engine.js for hand ranking and equity, and the crypto-liquidation and impermanent-loss tools use /assets/crypto-engine.js's liquidationPrice and impermanentLoss, deleting each tool's own copies.
+
+ROOT CAUSE: poker-odds carries its own handRank, bestHand, combinations and compareRanks, beside the poker engine that test-poker-engine.js checks against independent counts; crypto-liquidation carries its own pLiq and impermanent-loss its own ilCalc, beside crypto-engine.js's tested liquidationPrice and impermanentLoss. Two copies of the same arithmetic, one tested and one not.
+
+CLASS CHECK: Yes: the course engines are shared, tested layers, and the free tools duplicate them. The fix is the tools calling the engines, as the free-bet, overround and accumulator tools already do. If an engine lacks something a tool shows, the engine gains it, with a test.
+
+EXACT CHANGE:
+1. Baseline each tool's outputs before the change (poker-odds: 20 fixed hands and boards, including a royal flush, a wheel straight, a split pot and two-pair kicker cases; crypto-liquidation: long and short at 2×, 5×, 10×, 25× and 100×; impermanent-loss: price ratios 0.25, 0.5, 0.8, 1, 1.25, 2, 4, 10), into docs/audits/engine-tools-baseline.json.
+2. Load the engine scripts on each tool page (tool-numbers.js first where the engine needs it), replace the tool's own functions with engine calls, and delete them.
+3. A new scripts/test-engine-tools.js: the three pages define none of the deleted functions' names; and through a stand-in page each gives the engine's figures at the baseline points. Where a baseline figure differed from the engine's, list it in docs/audits/engine-tools-after.md with which is right by the engine test's independent checks.
+4. Run node scripts/build.js, the build check and every test; check the three pages at 390px.
+5. Mutations, each restored: (a) put handRank back into poker-odds: the new test must fail; (b) make crypto-liquidation compute its own price again: the new test must fail.
+
+DO NOT TOUCH: the engines' existing functions and tests (add only); the tools' text and layout; the lesson tools.
+
+SUCCESS CONDITION: the new test passes; the audit lists differences or says none; build check clean; every test passes; each mutation fails and is restored; no horizontal scroll at 390px.
+
+STOP IF: a tool shows a figure the engine can't give without a new function that would need more than a few lines (report it); the poker engine's equity for a baseline hand differs from the tool's and from an independent count (report all three); a tool's page needs a markup change to load the engines.
+```
