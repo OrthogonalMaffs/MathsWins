@@ -858,3 +858,68 @@ SUCCESS CONDITION:
 
 STOP IF: account or restore uses mwAuth's address before mw-auth.js has loaded on any code path; mw-auth.js's API_BASE is used by anything outside the files named; any test fails other than under the mutation.
 ```
+
+## Q27. Pages call the Worker at api.mathswins.co.uk (CC implements)
+
+Branch: `q/api-domain`, from `main` after Q26.
+
+```
+TASK: Change the Worker address that the pages call from https://mathswins-restore.jonfox78.workers.dev to https://api.mathswins.co.uk, in the one place Q26 left it.
+
+ROOT CAUSE: The pages call the Worker on its workers.dev address, a Cloudflare account subdomain that names the account holder and ties the site to that account's subdomain. The Worker is already routed at api.mathswins.co.uk (Stripe's webhook uses it, and PROJECT.md records the route). PC checked on 15 Dec 2026 from a page on https://mathswins.co.uk: GET /auth/session with a dummy Bearer token returns the same 401 JSON from both addresses, and the cross-origin request with an Authorization header succeeds from both, so the Worker's CORS answers for the site's origin on both. Jon decided on 15 Dec 2026 that pages use the domain.
+
+CLASS CHECK: Q26 made this a shared-layer value: API_BASE in auth/mw-auth.js, read by account and restore through mwAuth.apiBase, with a test that refuses the address anywhere else. So this is a one-value change in the shared layer, not a class fix of its own.
+
+EXACT CHANGE:
+1. auth/mw-auth.js: API_BASE's value becomes 'https://api.mathswins.co.uk' (no trailing slash, as now). Nothing else in the file changes.
+2. The Q26 test: if it names workers.dev as the expected value or allowed spelling, change it to the domain; if it only refuses both spellings outside mw-auth.js, leave it.
+3. PROJECT.md, Backend row: "`mw-auth.js` calls the workers.dev URL" becomes "`mw-auth.js` calls api.mathswins.co.uk (pages read it from mwAuth.apiBase); the workers.dev address still answers". Update CLAUDE.md or .claude/rules/ only where they state which address the pages call.
+4. Run the build check and every test.
+5. Mutation: set API_BASE back to the workers.dev address; a check you add to the Q26 test that mw-auth.js's API_BASE is exactly 'https://api.mathswins.co.uk' must fail; restore it.
+6. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: cloudflare-worker/ (worker.js, its ALLOWED_ORIGINS and its tests: the origin the Worker checks is the site's, which does not change); the data-api override mechanism in mw-auth.js; account/ and restore/ (they read mwAuth.apiBase already); the Stripe webhook destination; anything Q25 or Q26 changed beyond the lines named.
+
+SUCCESS CONDITION:
+- `grep -rn "jonfox78" --include=*.html --include=*.js . | grep -v "^./cloudflare-worker/\|^./docs/"` prints nothing.
+- `grep -c "var API_BASE = 'https://api.mathswins.co.uk';" auth/mw-auth.js` = 1 (or the same assignment in whatever form Q26 left the declaration, with that value).
+- Build check clean; every test passes; the mutation fails and is restored.
+- Jon (live, after merge): on mathswins.co.uk, sign in with Google, open /account/ and see purchases; request a restore email and follow its link. Each request in the browser's network panel goes to api.mathswins.co.uk.
+
+STOP IF: Q26 is not merged on main; any page or script sets a data-api attribute; any published file other than mw-auth.js would still hold the Worker address after the change; any test fails other than under the mutation.
+```
+
+## Q28. Moved addresses from one table, and the pay-rise article moved (CC implements)
+
+Branch: `q/moved-pages`, from `main` after Q27.
+
+```
+TASK: Add one table of moved addresses that generates a forwarding page at every old address, and use it to move the pay-rise article from /learn/why-your-pay-rise-is-making-you-poorer/ to /learn/pay-rises-prices-and-frozen-tax-thresholds/.
+
+ROOT CAUSE: The article was rebuilt on 14 Dec 2026 (#88) and its title is now "Pay rises, prices and frozen tax thresholds", but its address still claims "why your pay rise is making you poorer", which the page no longer says. Jon decided on 15 Dec 2026 to move it to an accurate address and forward the old one. GitHub Pages cannot send a 301. The site is served through Cloudflare (PC saw `server: cloudflare` on https://mathswins.co.uk/ on 15 Dec 2026), so a Cloudflare redirect rule can send a real 301; Jon sets that in the dashboard. A page in the repo at the old address is the fallback for when the rule is absent or removed, so the old address never becomes a 404 and loses its search history.
+
+CLASS CHECK: Yes. Moving an address is a recurring change, not a one-off: this article now, and the Everyday Maths rebuild next (six hand-written pages becoming 25 lesson pages). Hand-writing a forwarding page each time is the same drift as hand-typed prices: a target can be renamed and the forwarder left pointing at a 404, or a forwarder can land in the sitemap. The fix is one table, a generator for the forwarding pages, and a test, in the build that already generates the site's pages.
+
+EXACT CHANGE:
+1. New scripts/data/redirects.js: exports a list of { from, to, date, reason }, where from and to are site paths beginning and ending with "/". First entry: from '/learn/why-your-pay-rise-is-making-you-poorer/', to '/learn/pay-rises-prices-and-frozen-tax-thresholds/', date '2026-12-15', reason 'Address no longer matched the rebuilt article'.
+2. New scripts/build-redirects.js (with --check, in the house style of the other generators): for each entry writes <from>index.html: <meta name="robots" content="noindex">, <link rel="canonical"> to the absolute new URL, <meta http-equiv="refresh" content="0; url=<to>">, a short dark-theme page in the shape of qf-dapp/index.html saying the page has moved, with a crawlable <a> to the new address. It must fail the build if a `to` has no index.html, if a `from` has an index.html not written by this script (so it never overwrites a real page), if a `to` is itself a `from` (chains), or if two entries share a `from`. Each generated page carries a "Built by scripts/build-redirects.js" comment, as the article pages do.
+3. scripts/build.js: run build-redirects.js after build-lessons.js and build-articles.js (it reads the pages they write) and before build-partials.js and build-sitemap.js (so the forwarders get the partials, and noindex keeps them out of the sitemap).
+4. Rename scripts/data/articles/why-your-pay-rise-is-making-you-poorer.js to pay-rises-prices-and-frozen-tax-thresholds.js (git mv); set its slug to match; in its header comment, replace "(the address is kept)" with the move and its date. Delete learn/why-your-pay-rise-is-making-you-poorer/index.html (git rm) and run `node scripts/build.js`: it writes the article at the new address, the forwarder at the old one, the Learn index card and the sitemap.
+5. New scripts/test-redirects.js: every entry's forwarder exists, is noindex, and refreshes and points canonical to its `to`; every `to` exists and is in sitemap.xml; no `from` is in sitemap.xml; no published page outside the forwarders links to a `from` (the old address appears only in the forwarders, the table, PROJECT.md and docs/). Self-tests that plant a broken `to`, a chain and a link to a `from`.
+6. .claude/rules/directory-structure.md: the learn/ entry gets the new folder name; add scripts/data/redirects.js and the forwarder folder. .claude/rules/article-standard.md: one line, that an article's address changes only through scripts/data/redirects.js. PROJECT.md: a short "Moved addresses" note under the build step: the table, the generator, the test, and that every entry needs a matching Cloudflare redirect rule (301, from the old path to the new) set by Jon; and the pay-rise move in the Learn list. Add to claude/jon-checks.md on pc/queue nothing (PC does that); report the rule for Jon instead.
+7. Run the build check and every test.
+8. Mutations, each restored after: (a) change the entry's `to` to '/learn/no-such-article/': the build must fail; (b) add a link to /learn/why-your-pay-rise-is-making-you-poorer/ in learn/index.html's hub generator output by hand: test-redirects.js must fail; (c) remove noindex from the generated forwarder: build --check or test-redirects.js must fail.
+9. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: the article's content, title, description, figures, sources, faq, related or hub fields (only slug and the header comment change); any other article or address; cloudflare-worker/; the Cloudflare dashboard (Jon sets the redirect rule); 404.html; qf-dapp/ (it is a closure notice, not a move).
+
+SUCCESS CONDITION:
+- `test -f learn/pay-rises-prices-and-frozen-tax-thresholds/index.html` and `grep -c 'http-equiv="refresh" content="0; url=/learn/pay-rises-prices-and-frozen-tax-thresholds/"' learn/why-your-pay-rise-is-making-you-poorer/index.html` = 1.
+- `grep -c "why-your-pay-rise" sitemap.xml` = 0 and `grep -c "learn/pay-rises-prices-and-frozen-tax-thresholds/" sitemap.xml` = 1.
+- `grep -rln "why-your-pay-rise-is-making-you-poorer" --include=*.html . | grep -v "^./docs/"` prints exactly one file: learn/why-your-pay-rise-is-making-you-poorer/index.html.
+- The article page's canonical and og:url name the new address; its body is unchanged apart from addresses (diff the two pages' <main> after replacing the old slug with the new: no difference).
+- Build check clean; every test passes; each mutation fails and is restored.
+- The report gives the Cloudflare rule for Jon: from https://mathswins.co.uk/learn/why-your-pay-rise-is-making-you-poorer/ to https://mathswins.co.uk/learn/pay-rises-prices-and-frozen-tax-thresholds/, 301, to be added after the merge is live (not before, or the new address 404s).
+
+STOP IF: Q27 is not merged on main; the article build writes anything other than the new folder for this article; a test other than test-redirects.js treats the forwarder as an article or a lesson and fails on it; build-partials.js refuses the forwarder page; any published file outside the forwarder still links to the old address after the build; any test fails other than under the mutations.
+```
