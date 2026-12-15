@@ -363,21 +363,10 @@ function calcBenefit(children) {
   return FIRST_CHILD_ANNUAL + Math.max(0, children - 1) * ADDITIONAL_CHILD_ANNUAL;
 }
 
-function calcClawbackPct(income) {
-  if (income <= HICBC_THRESHOLD) return 0;
-  if (income >= HICBC_CEILING) return 100;
-  const excess = income - HICBC_THRESHOLD;
-  return Math.min(100, Math.floor(excess / 200));
-}
-
-function getTaxRate(income) {
-  // Simplified UK marginal rate for pension sacrifice tax saving estimate
-  const it = MW_TAX.incomeTax;
-  if (income > it.additionalFrom) return it.additional;
-  if (income > it.taperFrom) return it.higher * 1.5; // effective rate in PA taper zone
-  if (income > it.personalAllowance + it.basicBand) return it.higher;
-  if (income > it.personalAllowance) return it.basic;
-  return 0;
+// The charge and the tax rate come from the shared sums in /assets/tax-rates.js.
+// The charge on a benefit of 100 is the percentage taken back.
+function chargePct(income) {
+  return MW_TAX.childBenefitCharge(income, 100);
 }
 
 function calculate() {
@@ -399,8 +388,8 @@ function calculate() {
   const additionalAnnual = Math.max(0, children - 1) * ADDITIONAL_CHILD_ANNUAL;
 
   // HICBC on raw income
-  const clawbackPct = calcClawbackPct(income);
-  const clawbackAmount = totalBenefit * (clawbackPct / 100);
+  const clawbackPct = chargePct(income);
+  const clawbackAmount = MW_TAX.childBenefitCharge(income, totalBenefit);
   const keepAmount = totalBenefit - clawbackAmount;
   const excess = Math.max(0, income - HICBC_THRESHOLD);
 
@@ -447,11 +436,11 @@ function calculate() {
   // Pension sacrifice section
   if (hasPension && pensionAnnual > 0) {
     const adjustedIncome = income - pensionAnnual;
-    const newClawbackPct = calcClawbackPct(adjustedIncome);
-    const newClawback = totalBenefit * (newClawbackPct / 100);
+    const newClawbackPct = chargePct(adjustedIncome);
+    const newClawback = MW_TAX.childBenefitCharge(adjustedIncome, totalBenefit);
     const newKeep = totalBenefit - newClawback;
     const benefitGain = newKeep - keepAmount;
-    const marginalRate = getTaxRate(income);
+    const marginalRate = MW_TAX.marginalRate(income).tax;
     const taxSaving = pensionAnnual * marginalRate;
     const totalGain = benefitGain + taxSaving;
 
@@ -484,7 +473,7 @@ function calculate() {
     // Suggest pension sacrifice
     const needed = income - HICBC_THRESHOLD;
     const neededMonthly = Math.ceil(needed / 12);
-    const marginalRate = getTaxRate(income);
+    const marginalRate = MW_TAX.marginalRate(income).tax;
     const taxSaving = needed * marginalRate;
 
     html += '<div class="pension-box">';

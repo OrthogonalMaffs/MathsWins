@@ -394,18 +394,8 @@ const PA_TAPER_START = MW_TAX.incomeTax.taperFrom;
 const BASIC_RATE_LIMIT = MW_TAX.incomeTax.personalAllowance + MW_TAX.incomeTax.basicBand; // with the standard allowance
 const HIGHER_RATE_LIMIT = MW_TAX.incomeTax.additionalFrom;
 
-// Student loan thresholds and rates: /assets/tax-rates.js
-const STUDENT_LOANS = {
-  none:     { rate: 0, threshold: Infinity },
-  plan1:    { threshold: MW_TAX.studentLoan.plan1.threshold, rate: MW_TAX.studentLoan.plan1.rate },
-  plan2:    { threshold: MW_TAX.studentLoan.plan2.threshold, rate: MW_TAX.studentLoan.plan2.rate },
-  plan4:    { threshold: MW_TAX.studentLoan.plan4.threshold, rate: MW_TAX.studentLoan.plan4.rate },
-  plan5:    { threshold: MW_TAX.studentLoan.plan5.threshold, rate: MW_TAX.studentLoan.plan5.rate },
-  postgrad: { threshold: MW_TAX.studentLoan.postgrad.threshold, rate: MW_TAX.studentLoan.postgrad.rate }
-};
-
-/* ===== Income Tax: the shared sums ===== */
-function calculateIncomeTax(totalIncome) {
+/* ===== Income tax, NI and student loan: the shared sums in /assets/tax-rates.js ===== */
+function incomeTaxOnTotal(totalIncome) {
   return MW_TAX.incomeTaxOn(totalIncome - MW_TAX.personalAllowance(totalIncome), false);
 }
 
@@ -416,11 +406,11 @@ function calculateSideHustleTax(employmentIncome, sideIncome, expenses, useTradi
   const taxableProfit = Math.max(0, sideIncome - deduction);
 
   // Tax WITHOUT side income
-  const taxWithout = calculateIncomeTax(employmentIncome);
+  const taxWithout = incomeTaxOnTotal(employmentIncome);
 
   // Tax WITH side income
   const totalIncome = employmentIncome + taxableProfit;
-  const taxWith = calculateIncomeTax(totalIncome);
+  const taxWith = incomeTaxOnTotal(totalIncome);
 
   // Difference = income tax on side income
   const incomeTax = taxWith - taxWithout;
@@ -433,22 +423,15 @@ function calculateSideHustleTax(employmentIncome, sideIncome, expenses, useTradi
   const class4 = MW_TAX.class4NI(taxableProfit);
 
   // Student loan: calculated on total income, subtract what employment already covers
-  let studentLoanOnSide = 0;
-  const sl = STUDENT_LOANS[studentLoanPlan];
-  if (sl && sl.rate > 0) {
-    const slOnTotal = Math.max(0, totalIncome - sl.threshold) * sl.rate;
-    const slOnEmployment = Math.max(0, employmentIncome - sl.threshold) * sl.rate;
-    studentLoanOnSide = Math.max(0, slOnTotal - slOnEmployment);
-  }
+  const studentLoanOnSide = Math.max(0, MW_TAX.studentLoanRepayment(totalIncome, studentLoanPlan) -
+    MW_TAX.studentLoanRepayment(employmentIncome, studentLoanPlan));
 
   const totalTax = incomeTax + class2 + class4 + studentLoanOnSide;
   const takeHome = sideIncome - totalTax;
   const effectiveRate = sideIncome > 0 ? (totalTax / sideIncome) * 100 : 0;
 
   // Determine marginal income tax rate
-  let marginalRate = 20;
-  if (totalIncome > HIGHER_RATE_LIMIT) marginalRate = 45;
-  else if (totalIncome > BASIC_RATE_LIMIT) marginalRate = 40;
+  const marginalRate = Math.round(MW_TAX.marginalRate(totalIncome).tax * 100);
 
   // Check for PA taper zone
   const inPATaper = totalIncome > PA_TAPER_START && totalIncome <= HIGHER_RATE_LIMIT;
@@ -589,7 +572,7 @@ function calculate() {
     const planLabel = studentLoanPlan === 'postgrad' ? 'Postgraduate (6%)' : studentLoanPlan.replace('plan', 'Plan ') + ' (9%)';
     html += '<div class="bk-row"><span class="bk-label">Student loan &mdash; ' + planLabel + '</span><span class="bk-val red">' + fmt(result.studentLoan) + '</span></div>';
   } else if (studentLoanPlan !== 'none') {
-    const sl = STUDENT_LOANS[studentLoanPlan];
+    const sl = MW_TAX.studentLoan[studentLoanPlan];
     html += '<div class="bk-row"><span class="bk-label">Student loan (combined income &lt; &pound;' + sl.threshold.toLocaleString() + ')</span><span class="bk-val muted">&pound;0.00</span></div>';
   }
 

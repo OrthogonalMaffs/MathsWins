@@ -433,15 +433,6 @@ const PA_TAPER_START = MW_TAX.incomeTax.taperFrom;
 const BASIC_RATE_LIMIT = MW_TAX.incomeTax.personalAllowance + MW_TAX.incomeTax.basicBand; // with the standard allowance
 const HIGHER_RATE_LIMIT = MW_TAX.incomeTax.additionalFrom;
 
-/* Student loan thresholds */
-const SL_PLANS = {
-  plan1:   { threshold: MW_TAX.studentLoan.plan1.threshold, rate: MW_TAX.studentLoan.plan1.rate },
-  plan2:   { threshold: MW_TAX.studentLoan.plan2.threshold, rate: MW_TAX.studentLoan.plan2.rate },
-  plan4:   { threshold: MW_TAX.studentLoan.plan4.threshold, rate: MW_TAX.studentLoan.plan4.rate },
-  plan5:   { threshold: MW_TAX.studentLoan.plan5.threshold, rate: MW_TAX.studentLoan.plan5.rate },
-  postgrad:{ threshold: MW_TAX.studentLoan.postgrad.threshold, rate: MW_TAX.studentLoan.postgrad.rate }
-};
-
 let currentPeriod = 'monthly';
 let lastResult = null;
 
@@ -476,32 +467,6 @@ function parseAllowanceFromCode(code) {
   return { allowance: PERSONAL_ALLOWANCE, type: 'L' };
 }
 
-/* ========== Income Tax ========== */
-// The allowance from the tax code tapers above the taper threshold; the tax on what is
-// left is the shared sum, with the band widths fixed whatever the allowance.
-function calculateTax(taxableIncome, personalAllowance, isScotland) {
-  const pa = personalAllowance > 0 ? MW_TAX.personalAllowance(taxableIncome, personalAllowance) : personalAllowance;
-  return { tax: MW_TAX.incomeTaxOn(taxableIncome - pa, isScotland), effectivePA: pa };
-}
-
-/* ========== National Insurance ========== */
-function calculateNI(niableIncome) {
-  return MW_TAX.employeeNIOn(niableIncome);
-}
-
-/* ========== Student Loan ========== */
-function calculateStudentLoan(gross, planKey) {
-  if (planKey === 'none') return 0;
-  if (planKey === 'plan2pg') {
-    const p2 = SL_PLANS.plan2;
-    const pg = SL_PLANS.postgrad;
-    return Math.max(0, (gross - p2.threshold) * p2.rate) + Math.max(0, (gross - pg.threshold) * pg.rate);
-  }
-  const plan = SL_PLANS[planKey];
-  if (!plan) return 0;
-  return Math.max(0, (gross - plan.threshold) * plan.rate);
-}
-
 /* ========== Main Calculation ========== */
 function computeTakeHome(gross, pensionPct, pensionType, studentLoanPlan, isScotland, taxCodeAllowance) {
   const pensionAmount = gross * pensionPct / 100;
@@ -519,9 +484,10 @@ function computeTakeHome(gross, pensionPct, pensionType, studentLoanPlan, isScot
     // NI is NOT reduced for relief at source
   }
 
-  const { tax, effectivePA } = calculateTax(taxableIncome, taxCodeAllowance, isScotland);
-  const ni = calculateNI(niableIncome);
-  const sl = calculateStudentLoan(gross, studentLoanPlan);
+  const effectivePA = MW_TAX.personalAllowance(taxableIncome, taxCodeAllowance);
+  const tax = MW_TAX.incomeTaxOn(taxableIncome - effectivePA, isScotland);
+  const ni = MW_TAX.employeeNIOn(niableIncome);
+  const sl = loanPlans(studentLoanPlan).reduce((a, k) => a + MW_TAX.studentLoanRepayment(gross, k), 0);
 
   // Take home: gross minus all deductions
   // For salary sacrifice: pension is already removed from taxableIncome/niableIncome
@@ -549,19 +515,10 @@ function computeTakeHome(gross, pensionPct, pensionType, studentLoanPlan, isScot
   };
 }
 
-/* ========== Marginal Rate ========== */
-function getMarginalRate(gross, pensionPct, pensionType, studentLoanPlan, isScotland, taxCodeAllowance) {
-  const base = computeTakeHome(gross, pensionPct, pensionType, studentLoanPlan, isScotland, taxCodeAllowance);
-  const bump = computeTakeHome(gross + 1, pensionPct, pensionType, studentLoanPlan, isScotland, taxCodeAllowance);
-  const taxRate = bump.incomeTax - base.incomeTax;
-  const niRate = bump.nationalInsurance - base.nationalInsurance;
-  const slRate = bump.studentLoan - base.studentLoan;
-  return {
-    total: (taxRate + niRate + slRate),
-    tax: taxRate,
-    ni: niRate,
-    sl: slRate
-  };
+/* ========== Student loan plans chosen ========== */
+// 'plan2pg' is Plan 2 and a Postgraduate Loan together.
+function loanPlans(planKey) {
+  return planKey === 'plan2pg' ? ['plan2', 'postgrad'] : [planKey];
 }
 
 /* ========== Period Divisors ========== */
@@ -621,7 +578,10 @@ function calculate() {
   result.pensionPct = pensionPct;
   result.isScotland = isScotland;
   result.taxCodeAllowance = allowance >= 0 ? allowance : PERSONAL_ALLOWANCE;
-  result.marginal = getMarginalRate(gross, pensionPct, pensionType, studentLoanPlan, isScotland, result.taxCodeAllowance);
+  result.marginal = MW_TAX.marginalRate(gross, {
+    scottish: isScotland, allowance: result.taxCodeAllowance, ni: 'employee',
+    studentLoan: loanPlans(studentLoanPlan), pensionShare: pensionPct / 100, sacrifice: pensionType === 'sacrifice'
+  });
 
   lastResult = result;
   renderResults(result);

@@ -485,24 +485,6 @@ function fmtWhole(n) {
 /* Tax figures and sums: /assets/tax-rates.js */
 const PA = MW_TAX.incomeTax.personalAllowance;
 
-/* Student loan thresholds */
-const STUDENT_LOANS = {
-  plan1: { threshold: MW_TAX.studentLoan.plan1.threshold, rate: MW_TAX.studentLoan.plan1.rate },
-  plan2: { threshold: MW_TAX.studentLoan.plan2.threshold, rate: MW_TAX.studentLoan.plan2.rate },
-  plan4: { threshold: MW_TAX.studentLoan.plan4.threshold, rate: MW_TAX.studentLoan.plan4.rate },
-  plan5: { threshold: MW_TAX.studentLoan.plan5.threshold, rate: MW_TAX.studentLoan.plan5.rate },
-  postgrad: { threshold: MW_TAX.studentLoan.postgrad.threshold, rate: MW_TAX.studentLoan.postgrad.rate }
-};
-
-/* ── Income tax on taxable income: the shared sum ── */
-function calcIncomeTaxRUK(taxableIncome) {
-  return MW_TAX.incomeTaxOn(taxableIncome, false);
-}
-
-function calcIncomeTaxScotland(taxableIncome) {
-  return MW_TAX.incomeTaxOn(taxableIncome, true);
-}
-
 /* ── Simplified mileage: approved rates from /assets/tax-rates.js ── */
 function mileageAllowanceFor(miles) {
   const m = MW_TAX.mileage;
@@ -555,23 +537,14 @@ function calculate() {
   const taxableIncome = Math.max(0, totalIncome - personalAllowance);
 
   // Income tax on total income
-  let incomeTaxTotal;
-  if (isScotland) {
-    incomeTaxTotal = calcIncomeTaxScotland(taxableIncome);
-  } else {
-    incomeTaxTotal = calcIncomeTaxRUK(taxableIncome);
-  }
+  const incomeTaxTotal = MW_TAX.incomeTaxOn(taxableIncome, isScotland);
 
   // If also employed, calculate tax on employment income alone to get SE portion
   let incomeTaxOnEmployment = 0;
   if (otherIncome > 0) {
     // Employment income uses personal allowance first
     const empTaxableIncome = Math.max(0, otherIncome - personalAllowance);
-    if (isScotland) {
-      incomeTaxOnEmployment = calcIncomeTaxScotland(empTaxableIncome);
-    } else {
-      incomeTaxOnEmployment = calcIncomeTaxRUK(empTaxableIncome);
-    }
+    incomeTaxOnEmployment = MW_TAX.incomeTaxOn(empTaxableIncome, isScotland);
   }
 
   // Income tax attributable to self-employment
@@ -588,10 +561,7 @@ function calculate() {
   let studentLoan = 0;
   let studentLoanLabel = '';
   if (studentLoanType !== 'none') {
-    const sl = STUDENT_LOANS[studentLoanType];
-    if (totalIncome > sl.threshold) {
-      studentLoan = (totalIncome - sl.threshold) * sl.rate;
-    }
+    studentLoan = MW_TAX.studentLoanRepayment(totalIncome, studentLoanType);
     studentLoanLabel = studentLoanType === 'postgrad' ? 'Postgraduate loan' :
       'Student loan (' + studentLoanType.replace('plan', 'Plan ') + ')';
   }
