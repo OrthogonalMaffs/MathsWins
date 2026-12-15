@@ -294,7 +294,8 @@ function pageProblems(html, entry, partials, sitemap, topics) {
   partialsGen.lint(html, partials, entry.page).forEach(function (p) { out.push(p); });
 
   var url = 'https://mathswins.co.uk' + entry.url;
-  var title = (/<title>([^<]*)<\/title>/.exec(html) || [])[1] || '';
+  // Measured as a reader and a search engine see it, with HTML entities decoded ("&amp;" is one character).
+  var title = ((/<title>([^<]*)<\/title>/.exec(html) || [])[1] || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
   var desc = (/<meta name="description" content="([^"]*)">/.exec(html) || [])[1] || '';
   if (!/ \| MathsWins$/.test(title) || title.length >= 60) out.push('title must end "| MathsWins" and be under 60 characters: "' + title + '"');
   if (!desc || desc.length >= 155) out.push('meta description must be present and under 155 characters');
@@ -666,6 +667,10 @@ var RELIES_ON = {
   'mortgages/03': [],
   'mortgages/04': [],
   'mortgages/05': [],
+  'compound-interest/01': [],
+  'compound-interest/02': [],
+  'compound-interest/03': [],
+  'compound-interest/04': [],
   'craps/01': [],
   'craps/02': [],
   'craps/03': [],

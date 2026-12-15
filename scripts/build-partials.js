@@ -81,6 +81,8 @@ var PAGE_PARTIALS = {
   // The statutory mortgage warning, on the Mortgage maths topic and its lessons
   // (they take it from the topic's notices in scripts/data/everyday.js).
   'mortgage-notice': [],
+  // Where to get free debt help, on the Compound interest & debt topic and its lessons.
+  'debt-notice': [],
   'risk-notice': [
     'academy/trading/index.html',
     'academy/options/index.html'
