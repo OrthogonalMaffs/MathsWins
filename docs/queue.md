@@ -960,3 +960,35 @@ SUCCESS CONDITION:
 
 STOP IF: lesson.js or any page script needs pricing.js or mwAuth to show a free page; an academy or article page changes by any byte after the build; build-partials.js cannot give a page notices without a course page and the fix would change how academy lessons get theirs; the access-ladder test cannot run lesson.js against a free page without restructuring it; any test fails other than under the mutations.
 ```
+
+## Q30. Page sign-in buttons owned by mw-auth.js, so none is dead when signed in (CC implements)
+
+Branch: `q/signin-buttons`, from `main` at 22d88db (#93).
+
+```
+TASK: Make auth/mw-auth.js wire and show or hide every page's own sign-in button and signed-in/signed-out text on each sign-in change, so a signed-in visitor never sees a "Sign in" button that does nothing.
+
+ROOT CAUSE: Jon reported on 15 Dec 2026 that clicking "Sign in" on /restore/ does nothing. He was signed in at the time (the bar showed his name, My account and Sign out). restore/index.html always shows its own button #restore-signin and binds it to mwAuth.openSignIn, and openSignIn() begins `if (currentUser) return;`. So for a signed-in visitor the button is dead and the page doesn't say they are already signed in. The bug came in with the Four Signs redesign (c5c9ff4, #34, 10 Dec), not with Q25–Q29. account/index.html avoids it only because it redraws its own button when signed out. Each page decides for itself whether to show a sign-in button, and only one of the two gets it right.
+
+CLASS CHECK: Yes: missing safety in a function called from several paths (restore, account, the buy gates), with each page that has its own sign-in control deciding visibility itself. The fix is in the shared layer that already knows the sign-in state and has listeners (onAuthChange): mw-auth.js owns page sign-in controls through attributes, and the pages stop wiring them.
+
+EXACT CHANGE:
+1. auth/mw-auth.js, in updateUI() (it runs on every sign-in change): every element with `data-mw-signin` gets a click listener calling openSignIn, bound once (for example, by marking it `data-mw-bound`); every element with `data-mw-when="signed-out"` is hidden when signed in, and every `data-mw-when="signed-in"` is hidden when signed out (use the `hidden` property). Inside a signed-in block, an element with `data-mw-user` gets the signed-in email address as textContent (never innerHTML). No change to openSignIn itself, the dialog, the bar or the buy gates.
+2. restore/index.html: the left-hand panel's heading, paragraph and button go inside `<div data-mw-when="signed-out">`, and the button gets `data-mw-signin` (keep id restore-signin). Add, in the same panel, `<div data-mw-when="signed-in" hidden>` with an h2 "You're signed in", the paragraph "Purchases made with <span data-mw-user></span> are open on this device. Bought with a different address? Ask for a link by email." and a link `<a class="fs-btn" href="/account/">My account</a>`. Delete the page's own wiring (the two lines after the comment "Sign in" opens the shared sign-in pop-up). The email-link panel is unchanged: it serves someone who bought with another address.
+3. account/index.html: the signed-out block it draws keeps its own markup, but its button gets `data-mw-signin` and the page's own addEventListener line for it goes. render() must call a mw-auth function that wires new buttons (expose `mwAuth.wireSignIn(root)` used by updateUI and by any page that draws a button after load; account calls it after setting innerHTML).
+4. Test: in the test that already runs auth/mw-auth.js in a stand-in page (cloudflare-worker/test-access-ladder.mjs, or a new scripts/test-signin-controls.js if that one can't hold it), assert: signed out, a `data-mw-signin` button is visible and clicking it opens the dialog; signed in, it is hidden, the signed-in block is visible and shows the email address as text; a button added later and passed to wireSignIn opens the dialog. Plus a check over every published .html: any element whose own text is "Sign in" and that is not inside the bar or the dialog carries `data-mw-signin`, and no page's own script calls `mwAuth.openSignIn` directly.
+5. PROJECT.md and .claude/rules (wherever sign-in is described): one line saying page sign-in controls use data-mw-signin and data-mw-when, owned by mw-auth.js.
+6. Run the build check and every test.
+7. Mutations, each restored: (a) in updateUI, stop hiding `data-mw-when="signed-out"` blocks: the test must fail; (b) put `signIn.addEventListener('click', mwAuth.openSignIn)` back in restore/index.html: the published-pages check must fail.
+8. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: openSignIn's early return (a signed-in visitor has no need of the dialog); the sign-in dialog's markup and the Google button; the bar's own Sign in and Sign out; gateSection and the buy gates; the restore email request and verify code paths; the Worker; any lesson, article or course page.
+
+SUCCESS CONDITION:
+- `grep -rn "openSignIn" --include=*.html .` prints nothing (pages don't call it directly).
+- `grep -c "data-mw-signin" restore/index.html` = 1 and `grep -c 'data-mw-when="signed-in"' restore/index.html` = 1.
+- Build check clean; every test passes; each mutation fails and is restored.
+- Jon (live): signed in, /restore/ shows "You're signed in" with his address and a My account link, and no Sign in button. Signed out (Sign out in the bar, no reload), the Sign in panel reappears and its button opens the pop-up. /account/ signed out: its Sign in button opens the pop-up.
+
+STOP IF: updateUI is not called on every sign-in change (sign in, sign out, session expiry, restore by link); the stand-in page used by the existing tests cannot run updateUI without restructuring; any page other than restore and account has its own sign-in button; any test fails other than under the mutations.
+```
