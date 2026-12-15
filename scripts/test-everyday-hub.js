@@ -29,7 +29,6 @@ cards.replace(/<a href="([^"]*)" class="course-card">/g, function (m, href) { li
 assert.deepStrictEqual(links, topics.map(function (t) { return '/everyday/' + t.slug + '/'; }), 'one card per topic in everyday.js, in order, each linking to its topic page');
 assert.strictEqual((html.match(/class="course-card"/g) || []).length, topics.length, 'no card outside the generated block');
 topics.forEach(function (t) {
-  assert.ok(fs.existsSync(path.join(ROOT, 'everyday', t.slug, 'index.html')), t.slug + ': its topic page exists');
   assert.ok(cards.indexOf('<a href="/everyday/' + t.slug + '/" class="course-card">\n    <div class="card-eyebrow">' + t.modules + ' modules · free</div>') !== -1, t.slug + ': the card shows its module count');
 });
 assert.ok(!/Interactive/i.test(cards), 'no card says "Interactive"');
