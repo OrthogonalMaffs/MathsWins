@@ -16,7 +16,9 @@
 //    lesson page; nothing opens a module in the page (no loadMod); no inline
 //    access check, no hand-written tier ranges;
 //  - the lesson pages (academy/<slug>/module-N/): the real assets/lesson.js
-//    shows the lesson exactly when canOpen allows the module.
+//    shows the lesson exactly when canOpen allows the module;
+//  - a free-series lesson (everyday/<topic>/module-N/, data-series="free"):
+//    the real lesson.js never locks it, whoever is signed in, with no pricing.js.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -29,8 +31,9 @@ const root = join(here, '..');
 const PRICING_SRC = readFileSync(join(root, 'assets', 'pricing.js'), 'utf8');
 const AUTH_SRC = readFileSync(join(root, 'auth', 'mw-auth.js'), 'utf8');
 const LESSON_SRC = readFileSync(join(root, 'assets', 'lesson.js'), 'utf8');
-// Every lesson page, from its content file (scripts/lessons-index.js).
-const LESSONS = createRequire(import.meta.url)(join(root, 'scripts', 'lessons-index.js')).list();
+// Every academy lesson page, from its content file (scripts/lessons-index.js).
+// Free-series (everyday) lessons belong to no course in pricing.js; section 7 tests them.
+const LESSONS = createRequire(import.meta.url)(join(root, 'scripts', 'lessons-index.js')).list().filter((e) => e.series === 'academy');
 
 // Course data, read from pricing.js (never typed in here).
 const P = (() => {
@@ -73,7 +76,9 @@ function element(extra = {}) {
 // the markup, the rest .locked, as the real pages ship) and one buy box per tier.
 // With `lessonModule`, the page is that module's lesson page instead: the same
 // buy boxes, a <main class="lesson locked"> and the real assets/lesson.js.
-function coursePage(slug, storageInit, responder, lessonModule) {
+// With `free`, it is a free-series lesson page instead: <main class="lesson"
+// data-series="free">, as built, and no pricing.js.
+function coursePage(slug, storageInit, responder, lessonModule, free = false) {
   const modules = (LADDER[slug] || { modules: SINGLE[slug] }).modules;
   const cards = range(modules).map((n) => {
     const c = element();
@@ -104,7 +109,8 @@ function coursePage(slug, storageInit, responder, lessonModule) {
   const main = element();
   main.setAttribute('data-course', slug);
   main.setAttribute('data-module', lessonModule);
-  main.classList = classList(['lesson', 'locked']);
+  main.classList = classList(free ? ['lesson'] : ['lesson', 'locked']);
+  if (free) main.setAttribute('data-series', 'free');
   const document = {
     querySelector: (sel) => (lessonModule && sel.startsWith('main.lesson') ? main : null),
     readyState: 'complete', currentScript: null, body, head,
@@ -135,7 +141,7 @@ function coursePage(slug, storageInit, responder, lessonModule) {
   };
   sandbox.window = sandbox;
   vm.createContext(sandbox);
-  vm.runInContext(PRICING_SRC, sandbox);
+  if (!free) vm.runInContext(PRICING_SRC, sandbox);
   vm.runInContext(AUTH_SRC, sandbox);
   if (lessonModule) vm.runInContext(LESSON_SRC, sandbox);
   const page = {
@@ -164,8 +170,8 @@ const SIGNED_IN = { mw_session: 'tok', mw_user: JSON.stringify({ email: 'buyer@x
 // A Worker that is unreachable: the session and the stored flags are kept, so
 // these cases test canOpen against exactly the flags given.
 const DOWN = () => ({ status: 503, body: { ok: false, retryable: true } });
-async function load(slug, flags, { signedIn = true, responder = DOWN, lessonModule } = {}) {
-  const page = coursePage(slug, { ...(signedIn ? SIGNED_IN : {}), ...flags }, responder, lessonModule);
+async function load(slug, flags, { signedIn = true, responder = DOWN, lessonModule, free = false } = {}) {
+  const page = coursePage(slug, { ...(signedIn ? SIGNED_IN : {}), ...flags }, responder, lessonModule, free);
   await page.settle();
   return page;
 }
@@ -515,6 +521,33 @@ for (const { course: slug, module: n, page: file } of LESSONS) {
       assert.equal(owner.labels()[low].label, 'Owned', `${file}: owned tier labelled`);
     }
   }
+}
+
+// --- 7. Free-series lesson pages -------------------------------------------------
+// The real assets/lesson.js on a free page (everyday/<topic>/module-N/): open to
+// everyone, signed in or out, with or without flags, after a 401 and after a
+// sign-in; it leaves no "carry on" note; the page has no pricing.js to ask.
+{
+  const topics = createRequire(import.meta.url)(join(root, 'scripts', 'data', 'everyday.js'));
+  assert.ok(topics.length > 0, 'at least one free topic');
+  for (const t of topics) assert.ok(!P.course(t.slug), `${t.slug}: a free topic is not a course in pricing.js`);
+  const slug = topics[0].slug, n = topics[0].modules;
+  const free = (flags, opts = {}) => load(slug, flags, { ...opts, lessonModule: n, free: true });
+  for (const [why, page] of [
+    ['signed in', await free({})],
+    ['signed out', await free({}, { signedIn: false })],
+    ['a stray flag', await free({ mw_premium: 'true', [`mw_access_${slug}`]: 'true' }, { signedIn: false })],
+    ['a 401', await free({}, { responder: () => ({ status: 401, body: { ok: false } }) })],
+  ]) {
+    assert.equal(page.lessonShown(), true, `free lesson open: ${why}`);
+    assert.equal(page.sandbox.MW_PRICES, undefined, `free lesson: no pricing.js (${why})`);
+    assert.equal(page.storage.has('mw_resume'), false, `free lesson leaves no resume note (${why})`);
+  }
+  const visitor = await free({}, { signedIn: false });
+  visitor.mwAuth.setSessionFromResponse({ ok: true, session: 's', user: { email: 'b@x.com' }, products: [], premium: false });
+  assert.equal(visitor.lessonShown(), true, 'free lesson stays open on sign-in');
+  // Self-test: the same page without data-series="free" is locked like any module past the first.
+  assert.equal((await load(slug, {}, { lessonModule: n })).lessonShown(), false, 'self-test: without data-series="free" the page locks');
 }
 
 console.log('test-access-ladder: all passed');

@@ -1,0 +1,47 @@
+/* Tax figures for built pages, from the one table /assets/tax-rates.js.
+ *
+ * A content file (a Learn article, or a lesson in either series) never types a
+ * tax figure: it names each one under `tax` as a path into the table
+ * ({ allowance: 'incomeTax.personalAllowance' }), and the figure arrives as an
+ * input. A file whose other figures belong to one tax year (pay scales, prices)
+ * declares `taxYear`; when the table moves to another year the build stops
+ * until the file is brought up to date. Used by scripts/build-articles.js and
+ * scripts/build-lessons.js, and by their tests.
+ */
+'use strict';
+var fs = require('fs');
+var path = require('path');
+var vm = require('vm');
+
+var ROOT = path.join(__dirname, '..');
+
+// /assets/tax-rates.js, run as the browser runs it, for window.MW_TAX.
+function loadTax() {
+  var sandbox = { window: {}, document: undefined };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'assets', 'tax-rates.js'), 'utf8'), sandbox);
+  if (!sandbox.window.MW_TAX) throw new Error('assets/tax-rates.js did not set window.MW_TAX');
+  return sandbox.window.MW_TAX;
+}
+
+function taxValue(T, p) {
+  var v = p.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, T);
+  if (typeof v !== 'number') throw new Error('tax figure "' + p + '" is not a number in assets/tax-rates.js');
+  return v;
+}
+
+// The inputs a content file's sums use: its own, plus each tax figure it names.
+// A name may not be both typed and taken from the tax table.
+function withTax(content, T) {
+  // A file whose other figures belong to one tax year (pay scales, prices)
+  // says so; when the tax table moves to a new year the build stops, so the
+  // file is brought up to date instead of mixing two years.
+  if (content.taxYear && content.taxYear !== T.year) throw new Error('the tax table is for ' + T.year + ' but this file\'s other figures are for ' + content.taxYear + ': update its figures and taxYear');
+  var inputs = Object.assign({}, content.inputs || {});
+  Object.keys(content.tax || {}).forEach(function (name) {
+    if (Object.prototype.hasOwnProperty.call(inputs, name)) throw new Error('"' + name + '" is both typed in inputs and named under tax: take it from the tax table only');
+    inputs[name] = taxValue(T, content.tax[name]);
+  });
+  return Object.assign({}, content, { inputs: inputs, results: content.results || {} });
+}
+
+module.exports = { loadTax: loadTax, taxValue: taxValue, withTax: withTax };
