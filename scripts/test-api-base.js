@@ -53,7 +53,7 @@ assert.ok(/\bapiBase: API_BASE\b/.test(auth), 'mw-auth.js exposes API_BASE as mw
 // 3.
 var restore = fs.readFileSync(path.join(ROOT, 'restore/index.html'), 'utf8');
 assert.deepStrictEqual(hits(restore, 'restore/index.html'), []);
-var planted = restore.replace("fetch(window.mwAuth.apiBase + '/request'", "fetch('https://mathswins-restore.jonfox78." + ADDRESSES[0] + "/request'");
+var planted = restore.replace("fetch(window.mwAuth.apiBase + '/request'", "fetch('https://mathswins-restore.example." + ADDRESSES[0] + "/request'");
 assert.notStrictEqual(planted, restore, 'self-test: the plant went in');
 assert.strictEqual(hits(planted, 'restore/index.html').length, 1, 'self-test: a planted address is caught');
 
