@@ -1490,3 +1490,56 @@ SUCCESS CONDITION: the new test passes; the audit lists differences or says none
 
 STOP IF: a tool shows a figure the engine can't give without a new function that would need more than a few lines (report it); the poker engine's equity for a baseline hand differs from the tool's and from an independent count (report all three); a tool's page needs a markup change to load the engines.
 ```
+
+## Q48. One tested money engine for the savings, debt and mortgage tools (CC implements)
+
+Branch: `q/money-engine`, from `main` after Q47.
+
+```
+TASK: Move the compound growth, loan repayment and payoff arithmetic of compound-interest, mortgage-overpayment, savings-goal, debt-snowball, pension-gap, habit-cost and rent-vs-buy's mortgage payment into one new engine, /assets/money-engine.js, tested by scripts/test-money-engine.js, and make the seven tools call it.
+
+ROOT CAUSE: Each of these tools does the same few sums its own way, untested: savings-goal has futureValue, requiredPMT and monthsToGoal; debt-snowball calculatePayoff and payoffDate; pension-gap calculatePension and findRequiredPct; rent-vs-buy monthlyPayment; habit-cost calculateHabitCost; compound-interest and mortgage-overpayment do theirs inside calculate. The Everyday Maths lessons now teach these sums with checked working (Compound interest Modules 1–2, Mortgage maths Modules 1–4, Pension maths Module 2), so a tool that differs would contradict the lesson beside it.
+
+CLASS CHECK: Yes: the same arithmetic in seven components, with no shared layer. The fix is the engine every course already has: one shared file of pure functions, a test against independent figures, and tools that only read inputs and show results (as the betting tools do with betting-engine.js).
+
+EXACT CHANGE:
+1. Baseline each tool's outputs over a fixed grid before changing it (amounts £1,000 to £300,000, rates 0% to 25%, terms 1 to 40 years, overpayments £0 to £500, debts of 1 to 4 balances), into docs/audits/money-tools-baseline.json.
+2. New /assets/money-engine.js, pure functions on numbers: growth(amount, rate, periods), futureValue(lump, payment, ratePerPeriod, periods), payment(loan, ratePerPeriod, periods) (rounded to the penny with nearest() from tool-numbers.js, as a lender rounds), monthsToClear(balance, ratePerPeriod, payment), balanceAfter(loan, ratePerPeriod, payment, k), requiredPayment(target, lump, ratePerPeriod, periods), payoffSchedule(debts, extra, order) for snowball and avalanche, and anything else a tool needs that is the same kind of sum. It loads after tool-numbers.js.
+3. New scripts/test-money-engine.js: each function against independent figures: £200,000 at 5% over 25 years gives £1,169.18 a month and £150,754.00 interest (Mortgage maths Modules 1–2); £1,000 at 5% for 10 years gives £1,628.89 (Compound interest Module 1); a £3,000 balance at 1.6% a month paid £100 a month clears in 41.2 months (Module 2, to one place); £2,400 a year at 5% for 40 years gives £289,919 (Pension maths Module 2); a month-by-month loop for every closed form at a spread of inputs; payoffSchedule against a hand-worked two-debt case.
+4. Change the seven tools to load tool-numbers.js and money-engine.js and call it; delete their own copies. A new scripts/test-money-tools.js: none of the seven defines the deleted functions' names, and each gives the engine's figures at five grid points through a stand-in page.
+5. docs/audits/money-tools-after.md: every grid point where a tool's figure changed by more than £0.01, with both figures and which the engine test backs.
+6. Run node scripts/build.js, the build check and every test; check savings-goal and debt-snowball at 390px.
+7. Mutations, each restored: (a) make payment() skip the penny rounding: test-money-engine.js must fail; (b) put futureValue back into savings-goal: test-money-tools.js must fail; (c) make payoffSchedule ignore the order: test-money-engine.js must fail.
+8. directory-structure.md and tools-list.md: the engine, its test and the tools that use it. PROJECT.md: the catalogue's tools line.
+
+DO NOT TOUCH: the tax tools (Q45–Q46); the lesson tools and engines; the tools' text, layout and charts (charts read the engine's numbers, drawn as now); rent-vs-buy's stamp duty (Q46).
+
+SUCCESS CONDITION: test-money-engine.js passes with the step 3 figures; test-money-tools.js passes for all seven; the audit lists differences or says none; build check clean; every test passes; each mutation fails and is restored; no horizontal scroll at 390px on the two pages.
+
+STOP IF: a tool's figure changes by more than £1 at a grid point and the engine's figure doesn't match the independent figures or the month-by-month loop (report it); a tool models something the step 2 functions can't express in a few lines (report it); a tool's charts need restructuring to read the engine.
+```
+
+## Q49. The remaining tools' rule figures from tax-rates.js, with their arithmetic tested (CC implements)
+
+Branch: `q/rule-tools`, from `main` after Q48.
+
+```
+TASK: Make childcare-costs, vat-threshold, mileage-expenses, emergency-fund and life-insurance take every government figure from assets/tax-rates.js, and test each tool's arithmetic through a stand-in page, so that every tool on the site is tested.
+
+ROOT CAUSE: After Q45–Q48, these five are the only tools with no test. vat-threshold and mileage-expenses already load tax-rates.js (its vat and mileage figures); childcare-costs types its scheme figures (free hours, Tax-Free Childcare's top-up and cap) in the page; emergency-fund and life-insurance are plain arithmetic on the visitor's figures, with no government figures.
+
+CLASS CHECK: Partly. The typed childcare figures are the class tax-rates.js exists for: figures from GOV.UK that change, kept in one sourced, dated table and scanned for by test-tax-rates.js. The missing tests are the class Q45–Q48 close for the other tools: one stand-in-page test per tool. emergency-fund and life-insurance's own arithmetic is local (sums of the visitor's inputs); it stays in the page, tested.
+
+EXACT CHANGE:
+1. assets/tax-rates.js: a childcare section with the figures childcare-costs types (free hours per week and weeks a year by age band, Tax-Free Childcare's top-up rate, yearly cap and disabled-child cap, the income limits), each with the GOV.UK page the tool already links as its source and "Checked <date>"; childcare-costs reads them and types none. Add their retired or current values to test-tax-rates.js's list of literals a page may not type, as for the other figures.
+2. A new scripts/test-rule-tools.js: each of the five tools, through a stand-in page, gives hand-worked results at three inputs each (for example: 12,000 business miles by car is 10,000 × the first rate + 2,000 × the second, read from the table; a VAT turnover of the registration threshold plus £1 in the rolling 12 months crosses it; a Tax-Free Childcare payment of £8,000 gets the yearly cap); and none types a figure the table holds.
+3. Run node scripts/build.js, the build check and every test; check childcare-costs at 390px.
+4. Mutations, each restored: (a) type a free-hours figure back into childcare-costs: test-tax-rates.js or test-rule-tools.js must fail; (b) change the mileage tool to use the first rate for all miles: test-rule-tools.js must fail.
+5. tools-list.md: every tool is tested, and how. PROJECT.md: the tools line, and close any open item this completes.
+
+DO NOT TOUCH: the tools moved in Q45–Q48; the tools' text and layout beyond the figures they read; the figures' values (move them; if one looks out of date, report it rather than change it).
+
+SUCCESS CONDITION: test-rule-tools.js passes; `grep` finds no childcare scheme figure typed in tools/childcare-costs/index.html outside data-tax spans; every tool page under tools/ is named in at least one test file (`for d in tools/*/; do s=$(basename $d); grep -q "tools/$s/\|'$s'" scripts/test-*.js || echo "untested $s"; done` prints nothing); build check clean; every test passes; each mutation fails and is restored.
+
+STOP IF: a childcare figure in the page doesn't match the GOV.UK page it links (report both; change neither); a tool's arithmetic gives a different answer from the hand-worked one in step 2 (report it; don't change the tool's logic beyond reading the table).
+```
