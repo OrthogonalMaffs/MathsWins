@@ -154,7 +154,29 @@
     // High Income Child Benefit Charge: 1% of the benefit for every 200 of adjusted
     // net income above hicbcFrom, all of it from hicbcTo. Source: gov.uk/child-benefit-tax-charge.
     // Checked 10 Dec 2026.
-    childBenefit: { eldest: 27.05, other: 17.90, hicbcFrom: 60000, hicbcTo: 80000 }
+    childBenefit: { eldest: 27.05, other: 17.90, hicbcFrom: 60000, hicbcTo: 80000 },
+    // Pensions. annualAllowance: the most that can go in a year (yours and your
+    // employer's) with tax relief kept; mpaa: the money purchase annual allowance,
+    // once taxable money has been taken flexibly from a defined contribution pot;
+    // taper: the annual allowance falls by 1 for every 2 of adjusted income above
+    // taperAdjusted (when threshold income is above taperThreshold), to no less
+    // than taperMinimum. lumpSumAllowance: the most that can be taken tax-free in
+    // lump sums across all pensions; taxFreeShare: the share of each pension
+    // usually tax-free. minimumAge: the normal minimum pension age, rising to
+    // minimumAgeFrom2028 on 6 April 2028.
+    // Source: gov.uk/tax-on-your-private-pension/annual-allowance,
+    // gov.uk/guidance/pension-schemes-work-out-your-tapered-annual-allowance,
+    // gov.uk/tax-on-your-private-pension/lump-sum-allowance and
+    // gov.uk/hmrc-internal-manuals/pensions-tax-manual/ptm171000. Checked 15 Dec 2026.
+    pension: { annualAllowance: 60000, mpaa: 10000, taperThreshold: 200000, taperAdjusted: 260000, taperMinimum: 10000,
+               lumpSumAllowance: 268275, taxFreeShare: 0.25, minimumAge: 55, minimumAgeFrom2028: 57 },
+    // Workplace pension automatic enrolment: the earnings trigger, the qualifying
+    // earnings band, and the legal minimum contributions on qualifying earnings
+    // (8% in all, at least 3% from the employer), unchanged for 2026/27.
+    // Source: gov.uk/government/publications/review-of-the-automatic-enrolment-
+    // earnings-trigger-and-qualifying-earnings-band-for-202627 and
+    // gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay. Checked 15 Dec 2026.
+    autoEnrolment: { trigger: 10000, lower: 6240, upper: 50270, minimumTotal: 0.08, minimumEmployer: 0.03 }
   };
 
   // The sums every tool shares. Each takes yearly amounts in pounds.

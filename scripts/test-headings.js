@@ -51,6 +51,16 @@ var NAMES = ['NHS Employers', 'Three Card Brag', 'VaR', 'Ltd', 'Scottish', 'PhD'
   'Options Maths', 'Crypto Trading Maths', 'Lottery Maths', 'Everyday Maths', 'Roulette Reality Check', 'Craps Decoded',
   'Baccarat Breakdown', 'Plan A', 'Plan B', 'Policy Statement', 'Slots Maths', 'Maths Always Wins', 'MathsWins', 'Academy', 'Alice', 'Bob', 'Google', 'Stripe', 'GamCare'];
 
+// The name of every course and Everyday Maths topic, as the lesson build writes it
+// ("Back to Pension maths"), is a name too: taken from the data the build uses, so a
+// new course or topic needs no entry here.
+(function () {
+  var lessons = require('./build-lessons.js');
+  var ctx = lessons.context();
+  Object.keys(ctx.everyday).forEach(function (k) { NAMES.push(ctx.everyday[k].title); });
+  ctx.pricing.courses.forEach(function (c) { NAMES.push(lessons.titleCase(c.name)); });
+})();
+
 // Text allowed as it is: { page: { text: reason } }. A text matches if it
 // contains the listed text. Use '*' for every page.
 var EXCEPTIONS = {
