@@ -41,8 +41,8 @@ module.exports = [
   },
   {
     slug: 'compound-interest', title: 'Compound interest & debt', modules: 4,
-    description: 'Why minimum payments on a £3,000 credit card cost over £7,000. Compound interest for and against you, APR decoded, the Rule of 72. Free.',
-    notices: [], related: { tools: ['compound-interest', 'debt-snowball', 'savings-goal'] }
+    description: 'Compound interest for and against you: interest on interest, what paying a card\'s minimum costs, monthly and yearly rates, and the Rule of 72.',
+    notices: ['debt-notice'], related: { tools: ['compound-interest', 'debt-snowball', 'savings-goal'] }
   },
   {
     slug: 'inflation', title: 'Inflation & real returns', modules: 3,

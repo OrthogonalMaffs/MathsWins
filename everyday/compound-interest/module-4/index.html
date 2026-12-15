@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rule of 72: Compound interest &amp; debt Module 4 | MathsWins</title>
+<meta name="description" content="The Rule of 72 for doubling times, checked against the exact formula at 4% to 24%: when the shortcut is close, and when it is not.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/compound-interest/module-4/">
+<meta property="og:title" content="Rule of 72: Compound interest &amp; debt Module 4">
+<meta property="og:description" content="The Rule of 72 for doubling times, checked against the exact formula at 4% to 24%: when the shortcut is close, and when it is not.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/compound-interest/module-4/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Rule of 72","description":"The Rule of 72 for doubling times, checked against the exact formula at 4% to 24%: when the shortcut is close, and when it is not.","url":"https://mathswins.co.uk/everyday/compound-interest/module-4/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Compound interest & debt","url":"https://mathswins.co.uk/everyday/compound-interest/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/compound-interest/04.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="compound-interest" data-module="4">
+
+<div class="kicker"><a href="/everyday/compound-interest/">Compound interest &amp; debt</a> · Module 4</div>
+<h1>Rule of 72</h1>
+<p class="sub">A quick way to see how long compound growth takes to double an amount, how close it comes to the exact answer, and where it stops being close.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Money grows at a steady 6% a year. Someone works out in their head that it doubles in about 12.0 years.</p>
+<p>How long does it really take, and how did they work it out so fast?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in sections 1 and 2.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Dividing 72 by the yearly percentage gives the years to double, close to the exact answer for rates of a few per cent and further off for high ones.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The rule</div>
+<div><b>2</b>The exact answer</div>
+<div><b>3</b>Debts double too</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Estimate a doubling time with the Rule of 72.</li>
+<li>Work out the exact doubling time with logarithms.</li>
+<li>Say for which rates the rule is close.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Doubling times turn a percentage into something you can picture, for savings, for prices and for a debt left unpaid, and the rule lets you do it in your head.</div>
+
+<h2><span class="num">1</span>The rule</h2>
+<p>In this module the rates are suppositions, steady every year, compounded once a year.</p>
+<div class="box term"><span class="tag">Term</span>
+<p>The <dfn>Rule of 72</dfn>: the years an amount takes to double are about 72 divided by the yearly rate written as a whole number.</p></div>
+<div class="box example"><span class="tag">Worked example: at 6%</span>
+<div class="mb">Rule: 72 ÷ 6 = <span class="hl">12.0</span> years</div>
+<p class="pln">At 6% a year, the rule says money doubles in about 12.0 years.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Years to double ≈ 72 ÷ the rate.</li>
+<li>At 6% that is about 12.0 years.</li></ol></div>
+
+<h2><span class="num">2</span>The exact answer</h2>
+<p>An amount doubles when (one + rate) to the power of the years reaches two, so the years are ln(two) ÷ ln(one + rate), where ln is the natural logarithm.</p>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">ln of two: 0.6931
+ln of one plus the rate: 0.0583
+Years: ln(two) ÷ ln(1 + 6%)
+Years: <span class="hl">11.90</span></div>
+<p class="pln">At 6% money doubles in 11.90 years. The rule's 12.0 is close: 72 is near 69.3 (a hundred times ln of two), and divides easily by many rates.</p></div>
+<div class="tw"><table><thead><tr><th>Rate</th><th class="n">Rule of 72</th><th class="n">Exact</th></tr></thead>
+<tbody><tr><td>4%</td><td class="n">18.0</td><td class="n">17.7</td></tr><tr><td>6%</td><td class="n">12.0</td><td class="n">11.90</td></tr><tr><td>8%</td><td class="n">9.0</td><td class="n">9.0</td></tr><tr><td>10%</td><td class="n">7.2</td><td class="n">7.3</td></tr><tr><td>24%</td><td class="n">3.0</td><td class="n">3.22</td></tr></tbody></table></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"For everyday rates the rule is within a few months. At a card's rate it is a few months out too, but those months are a bigger share of the answer."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Exact years = ln(two) ÷ ln(one + rate).</li>
+<li>The rule is close for rates of a few per cent.</li></ol></div>
+
+<h2><span class="num">3</span>Debts double too</h2>
+<p>A debt left unpaid compounds the same way. At 24% a year, compounded yearly, it doubles in about 3.0 years by the rule and 3.22 by the formula.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>£2,000 owed at 24% a year, nothing paid. Does it take 24 years to double, because 24 is a big number?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: about 3.22 years.</strong> A high rate means a short doubling time: in about 3.22 years £2,000 becomes £4,000.</p>
+</details></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> By the Rule of 72, how long does money take to double at 8%?</p>
+<p><strong>Q2.</strong> Exactly, how long at 6%?</p>
+<p><strong>Q3.</strong> By the rule, how long does a debt take to double at 24%?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 9.0 years.</strong> 72 ÷ 8 = 9.0.<br>
+<em>Think: "Seventy-two over the rate."</em></p>
+<p><strong>Q2. 11.90 years.</strong> ln(two) ÷ ln(one + 6%) gives 11.90.<br>
+<em>Think: "Logs turn a power into a division."</em></p>
+<p><strong>Q3. 3.0 years.</strong> 72 ÷ 24 = 3.0.<br>
+<em>Think: "The same rule, the other way round for me."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> using the rule's answer as exact. <span class="right">Right:</span> at 6% it says 12.0; the exact answer is 11.90.</li>
+<li><span class="wrong">Wrong:</span> dividing 72 by the rate as a decimal. <span class="right">Right:</span> use the percentage: 72 ÷ 6, not 72 ÷ 6%.</li>
+<li><span class="wrong">Wrong:</span> forgetting that debts double too. <span class="right">Right:</span> at 24%, unpaid, in about 3.22 years.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Rule: years ≈ seventy-two ÷ rate
+Exact: ln(two) ÷ ln(one + rate)</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>High rates double debts quickly.</li>
+<li>The rule is a check, not a calculator.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 4 correct</p>
+<div class="box pq" data-format="dec1" data-answer="18">
+<p class="pq-q"><strong>1.</strong> By the Rule of 72, how many years to double at 4%?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>18.0</strong></p>
+<p>72 ÷ 4 = 18.0.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec1" data-answer="7.2">
+<p class="pq-q"><strong>2.</strong> By the rule, how many years at 10%?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>7.2</strong></p>
+<p>72 ÷ 10 = 7.2.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec2" data-answer="11.895661045941875">
+<p class="pq-q"><strong>3.</strong> Exactly, how many years to double at 6%?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>11.90</strong></p>
+<p>ln(two) ÷ ln(one + 6%) gives 11.90.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Rates of a few per cent&quot;,&quot;Rates above 20%&quot;,&quot;All rates equally&quot;]" data-answer="Rates of a few per cent">
+<p class="pq-q"><strong>4.</strong> For which rates is the Rule of 72 closest?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Rates of a few per cent</strong></p>
+<p>It rests on ln(one + rate) being close to the rate, which holds best when the rate is small.</p>
+</details>
+</div>
+</div>
+
+<p class="next">That is the end of Compound interest and debt. Inflation and real returns uses the same growth to work out what money buys over time.</p>
+<p class="next-link"><a class="fs-btn" href="/everyday/compound-interest/">Back to Compound interest &amp; debt</a></p>
+</div>
+</main>
+<h2 class="fs-band">Free tools and articles for this module</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/tools/compound-interest/"><span class="fs-tile-title">Compound interest calculator</span><span class="fs-tile-desc">See how compound interest grows savings or destroys debt. Monthly contributions, inflation adjustment, and the Rule of 72.</span><span class="fs-tile-foot">Open the tool</span></a>
+</div>
+<!-- gen:debt-notice -->
+<aside class="mw-notice" role="note"><strong>Struggling with debt?</strong> Free, confidential help: <a href="https://www.stepchange.org/">StepChange</a> and <a href="https://www.moneyhelper.org.uk/en/money-troubles">MoneyHelper</a>. This page teaches the mathematics; it does not recommend any product.</aside>
+<!-- /gen:debt-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>
