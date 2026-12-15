@@ -36,8 +36,8 @@ module.exports = [
   },
   {
     slug: 'mortgages', title: 'Mortgage maths', modules: 5,
-    description: 'How your mortgage payment splits between interest and capital: amortisation, overpayment savings, 25 vs 30 years, with interactive calculators. Free.',
-    notices: [], related: { tools: ['mortgage-overpayment', 'stamp-duty', 'rent-vs-buy'] }
+    description: 'How a repayment mortgage works: the payment formula, what is still owed year by year, longer terms, overpaying, and what a change of rate costs.',
+    notices: ['mortgage-notice'], related: { tools: ['mortgage-overpayment', 'stamp-duty', 'rent-vs-buy'] }
   },
   {
     slug: 'compound-interest', title: 'Compound interest & debt', modules: 4,

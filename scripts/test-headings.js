@@ -71,6 +71,12 @@ var EXCEPTIONS = {
   '*': { 'SEND + MORE = MONEY': 'the best-known cryptarithm: the puzzle is written in capitals', 'AA KK QQ JJ': 'a list of poker hands', 'AK AJ KQ': 'a list of poker hands', 'A · Source': 'the pegs of Towers of Hanoi are named', 'B · Spare': 'as above', 'C · Target': 'as above' }
 };
 
+// The statutory mortgage warning is printed in capitals on every page that
+// carries the mortgage notice partial, wherever build-partials.js puts it.
+(partials.PAGE_PARTIALS['mortgage-notice'] || []).forEach(function (page) {
+  EXCEPTIONS[page] = Object.assign({}, EXCEPTIONS[page], { 'YOUR HOME MAY BE REPOSSESSED IF YOU DO NOT KEEP UP REPAYMENTS ON YOUR MORTGAGE': 'the statutory warning, printed in capitals by convention' });
+});
+
 // Every piece of visible text on a page, and every string a script writes.
 var fs=require('fs'),path=require('path');
 var partials=require('./build-partials.js');
