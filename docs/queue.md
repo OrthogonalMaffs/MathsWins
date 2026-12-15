@@ -1443,6 +1443,10 @@ SUCCESS CONDITION:
 STOP IF: any tool's figure changes by more than £1 at any grid point and the shared function's figure does not match the independent figures in step 2 (the shared function would be wrong: report it, change nothing in tax-rates.js's sums); a tool's page script can't run in the stand-in page without changing its markup (report which); a tool works something out that no shared function covers and step 2 doesn't name (report it rather than invent a function).
 ```
 
+**Q45 amendments (PC, 15 Dec, at CC's request mid-run; Jon relays):**
+1. The name check in scripts/test-tax-tools.js keeps dividend-vs-salary and ir35-calculator on a list that may only shrink (each with the reason "moved in Q46"); the test fails if a listed tool no longer has a banned name. Q46 empties the list.
+2. child-benefit's "tax saving" must not multiply the sacrifice by one marginal rate: a sacrifice can span bands. Work it as the income tax (and, where the tool shows it, the Child Benefit charge) at the income before, less the same at the income after, both through the shared functions. Check: at £100,000 with a sacrifice that brings adjusted net income to £60,000, the income tax saving is £27,432.00 − £11,432.00 = £16,000.00. Add that case to test-tax-tools.js. Any other of the seven tools that multiplies an amount by a single marginal rate to get a saving gets the same change; list them in the report.
+
 ## Q46. Company and property tax tools on the shared functions (CC implements)
 
 Branch: `q/tax-tools-shared-2`, from `main` after Q45.
