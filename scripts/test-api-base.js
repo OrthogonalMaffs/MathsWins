@@ -4,7 +4,9 @@
  *   1. outside auth/mw-auth.js, cloudflare-worker/ and docs/, no code file
  *      (.html, .js, .mjs) contains the Worker's workers-dot-dev address or the
  *      api subdomain of mathswins (ADDRESSES below);
- *   2. mw-auth.js holds API_BASE and exposes it as apiBase;
+ *   2. mw-auth.js's API_BASE is exactly the site's api subdomain (pages call
+ *      the Worker there, not on its workers-dot-dev address), and it is exposed
+ *      as apiBase;
  *   3. self-test: an address planted in a copy of restore/index.html is caught.
  * The .md files are notes, not code, and are not published (_config.yml), so
  * PROJECT.md may name the addresses.
@@ -43,7 +45,9 @@ assert.deepStrictEqual(problems, [], 'the Worker address outside auth/mw-auth.js
 
 // 2.
 var auth = fs.readFileSync(path.join(ROOT, 'auth/mw-auth.js'), 'utf8');
-assert.ok(/var API_BASE = 'https:\/\/[^']+';/.test(auth), 'mw-auth.js holds API_BASE');
+var base = /var API_BASE = '([^']*)';/.exec(auth);
+assert.ok(base, 'mw-auth.js holds API_BASE');
+assert.strictEqual(base[1], 'https://' + ADDRESSES[1], 'mw-auth.js API_BASE is the site\'s api subdomain');
 assert.ok(/\bapiBase: API_BASE\b/.test(auth), 'mw-auth.js exposes API_BASE as mwAuth.apiBase');
 
 // 3.

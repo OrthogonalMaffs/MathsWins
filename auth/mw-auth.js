@@ -15,7 +15,7 @@
   // Configuration
   // ---------------------------------------------------------------------------
 
-  var API_BASE = 'https://mathswins-restore.jonfox78.workers.dev';
+  var API_BASE = 'https://api.mathswins.co.uk';
   var GOOGLE_CLIENT_ID = '1089996130721-h164od8sb2hag3l5dp6ef73vclsb24v7.apps.googleusercontent.com';
   var SESSION_KEY = 'mw_session';
   var USER_KEY = 'mw_user';
