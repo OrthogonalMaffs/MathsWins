@@ -191,7 +191,8 @@ var FORMATS = {
   oneIn: function (v) { var n = 1 / v; return '1 in ' + (n < 10 ? n.toFixed(1) : grouped(String(Math.round(n)))); }
 };
 
-// { values: name -> number or true/false, formats: name -> default format }
+// { values: name -> number or true/false, formats: name -> default format,
+//   taxYear: the tax table's year, for content that came through withTax(), else undefined }
 function compute(lesson) {
   var values = {}, formats = {};
   Object.keys(lesson.inputs || {}).forEach(function (k) {
@@ -212,11 +213,11 @@ function compute(lesson) {
       if (!(r.sign === 'positive' ? values[k] > 0 : values[k] < 0)) throw new Error('result "' + k + '" is declared ' + r.sign + ' but comes to ' + values[k] + ' at these figures; the words around it say which way it goes, so change the words or the figures');
     }
   });
-  return { values: values, formats: formats };
+  return { values: values, formats: formats, taxYear: lesson.taxYearLabel };
 }
 
 // ---------------------------------------------------------------------------
-// Text: {{name}}, {{name|format}} and [[card]]
+// Text: {{name}}, {{name|format}}, [[card]] and {tax year}
 // ---------------------------------------------------------------------------
 
 var TOKEN = /\{\{\s*([A-Za-z_]\w*)\s*(?:\|\s*(\w+)\s*)?\}\}/g;
@@ -231,14 +232,25 @@ function card(code, large) {
   return '<span class="' + cls + ' pc-' + suit + '">' + rank + (large ? '<i>' + SUIT[suit] + '</i>' : SUIT[suit]) + '</span>';
 }
 
+// {tax year} -> the tax table's year. The one substitution, used by fill() and by
+// the article test's prepare (build-articles.js), which shows text without fill().
+function withTaxYear(text, year) {
+  text = String(text);
+  if (text.indexOf('{tax year}') === -1) return text;
+  if (year === undefined) throw new Error('{tax year} used, but this file has no tax table');
+  return text.split('{tax year}').join(year);
+}
+
 function fill(text, nums) {
-  var out = String(text).replace(TOKEN, function (m, name, fmt) {
+  var out = withTaxYear(text, nums.taxYear).replace(TOKEN, function (m, name, fmt) {
     if (!(name in nums.values)) throw new Error('unknown value {{' + name + '}}');
     fmt = fmt || nums.formats[name];
     if (!FORMATS[fmt]) throw new Error('unknown format in ' + m);
     return FORMATS[fmt](nums.values[name]);
   }).replace(/\[\[(\w+)\]\]/g, function (m, code) { return card(code, false); });
-  if (/\{\{|\}\}|\[\[|\]\]/.test(out)) throw new Error('unfinished {{ }} or [[ ]] in: ' + text);
+  // Any token left over: an unfinished {{ }} or [[ ]], or a single-brace {word} that
+  // fill() does not know ({tax year} is the only one).
+  if (/\{\{|\}\}|\[\[|\]\]|\{[a-z][a-z ]*\}/.test(out)) throw new Error('unfinished {{ }} or [[ ]], or unknown {word} token, in: ' + text);
   return out;
 }
 
@@ -707,6 +719,6 @@ function main(argv) {
   return run({ check: argv.indexOf('--check') !== -1 });
 }
 
-module.exports = { run: run, seriesOf: seriesOf, renderer: renderer, esc: esc, render: render, compute: compute, evaluate: evaluate, fill: fill, card: card, context: context, load: load, tierLinks: tierLinks, titleCase: titleCase, FORMATS: FORMATS, FUNCTIONS: FUNCTIONS, ASSUMPTIONS: ASSUMPTIONS, withAssumptions: withAssumptions, TOKEN: TOKEN, TAGS: TAGS, TOOLS: TOOLS };
+module.exports = { run: run, seriesOf: seriesOf, renderer: renderer, esc: esc, render: render, compute: compute, evaluate: evaluate, fill: fill, withTaxYear: withTaxYear, card: card, context: context, load: load, tierLinks: tierLinks, titleCase: titleCase, FORMATS: FORMATS, FUNCTIONS: FUNCTIONS, ASSUMPTIONS: ASSUMPTIONS, withAssumptions: withAssumptions, TOKEN: TOKEN, TAGS: TAGS, TOOLS: TOOLS };
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
