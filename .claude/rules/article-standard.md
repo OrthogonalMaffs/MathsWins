@@ -26,6 +26,7 @@ How every Learn article is written and built. The decision and the rollout: PROJ
 - **Examples are examples.** Invented prices or figures are said to be, and are never put against a real fixture, firm or person.
 - Working rules, formats, signs and line lengths: as `lesson-standard.md` §Maths. A sum stays on one line; a continuation line starts with `=`.
 - Notices come from the partials, as for every page.
+- **An article's address changes only through `scripts/data/redirects.js`**, which forwards the old address to the new one.
 
 ## Adding an article
 1. Write `scripts/data/articles/<slug>.js`. Start from an existing article.
