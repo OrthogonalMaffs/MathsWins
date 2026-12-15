@@ -182,6 +182,7 @@ scripts/
   build-pay-links.js                # Writes the href of every <a data-link> from the links in assets/pricing.js
   lesson-links.js                   # Links between tools, articles and the lesson modules that teach their maths, from each tool's `lessons` and each article's `related.lessons`; the one tile renderer for both directions
   build-lesson-links.js             # Writes each tool page's lesson links between its LESSON-LINKS markers
+  build-page-jsonld.js              # JSON-LD for pages with none of their own (games, privacy), from each page's own title, description and canonical, between gen:page-jsonld markers
   build-tool-cards.js               # Tools hub cards and every tool count on tools/index.html, from data/tools.js
   data/tools.js                     # The one list of tools: slug, section, card text. Build-time only
   build-partials.js                 # Writes scripts/partials/ into every page between gen: markers; lints for stray analytics or banner code
@@ -214,7 +215,8 @@ scripts/
   tool-harness.js                   # Runs lesson tools in Node in a stand-in page; used by test-betting-tools.js, test-lottery-tools.js and test-casino-tools.js
   test-headings.js                  # No heading or module tile name is typed in capitals
   test-tax-rates.js                 # Tools read tax figures from tax-rates.js; no page types one or shows an earlier year's
-  test-seo.js                       # Every indexable page has a short title, description, canonical, Open Graph tags; JSON-LD parses and course prices match; one h1; no broken links; no "coming soon" on any page
+  test-page-jsonld.js               # Every marked page's JSON-LD is build-page-jsonld.js's output from its own head, and parses
+  test-seo.js                       # Every indexable page has a short title, description, canonical, Open Graph tags and JSON-LD; JSON-LD parses and course prices match; one h1; no broken links; no "coming soon" on any page
   audit-seo.js                      # The full SEO report (node scripts/audit-seo.js); test-seo.js uses its readers
   test-poker-engine.js              # /assets/poker-engine.js against independent counts, a separate evaluator, a simulation and the lessons' own figures
   test-betting-tools.js             # Runs the Sports Betting tools on thousands of inputs; every line of working must give the result shown (working-check.js)

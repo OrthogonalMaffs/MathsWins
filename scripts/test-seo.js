@@ -7,7 +7,9 @@
  *   - exactly one meta description, at most DESC_MAX characters;
  *   - a canonical link to its own address;
  *   - og:title, og:description, og:url, og:type and og:image, with og:url equal
- *     to the canonical.
+ *     to the canonical;
+ *   - at least one JSON-LD block (a page with none of its own carries the
+ *     gen:page-jsonld markers, filled by scripts/build-page-jsonld.js).
  * Every page:
  *   - JSON-LD that parses, and each course page's Course offers price equal to
  *     the course's lowest tier in /assets/pricing.js;
@@ -42,6 +44,7 @@ function pageProblems(p) {
   if (p.canon.length !== 1 || p.canon[0] !== want) out.push('canonical should be ' + want + ', found ' + (p.canon.join(', ') || 'none'));
   OG.forEach(function (k) { if (!p.og[k]) out.push('no ' + k); });
   if (p.og['og:url'] && p.og['og:url'] !== want) out.push('og:url ' + p.og['og:url'] + ' is not the canonical ' + want);
+  if (!p.jsonld.length) out.push('no JSON-LD block: add the <!-- gen:page-jsonld --><!-- /gen:page-jsonld --> markers to its <head> and run node scripts/build.js');
   return out;
 }
 
@@ -78,7 +81,7 @@ if (+m[2]) failures.push(m[2] + ' course page(s) whose JSON-LD price is not the 
 
 // Self-checks: each page rule catches its fault and passes the right form.
 var good = { path: '/x/', noindex: false, titles: ['A good title | MathsWins'], descs: ['A description of the right length for a search result.'],
-  canon: [SITE + '/x/'], og: { 'og:title': 't', 'og:description': 'd', 'og:url': SITE + '/x/', 'og:type': 'website', 'og:image': 'i' } };
+  canon: [SITE + '/x/'], og: { 'og:title': 't', 'og:description': 'd', 'og:url': SITE + '/x/', 'og:type': 'website', 'og:image': 'i' }, jsonld: ['{}'] };
 function variant(change) { var p = JSON.parse(JSON.stringify(good)); change(p); return pageProblems(p).length; }
 assert.strictEqual(variant(function () {}), 0, 'a complete page passes');
 assert.strictEqual(variant(function (p) { p.titles = [new Array(62).join('x')]; }), 1, 'a long title is caught');
@@ -87,6 +90,8 @@ assert.strictEqual(variant(function (p) { p.canon = []; }), 1, 'a missing canoni
 assert.strictEqual(variant(function (p) { delete p.og['og:type']; }), 1, 'a missing og:type is caught');
 assert.strictEqual(variant(function (p) { p.og['og:url'] = SITE + '/x'; }), 1, 'og:url that differs from the canonical is caught');
 assert.strictEqual(variant(function (p) { p.noindex = true; p.titles = []; p.og = {}; }), 0, 'a noindex page is not held to these');
+assert.strictEqual(variant(function (p) { p.jsonld = []; }), 1, 'an indexable page with no JSON-LD is caught');
+assert.strictEqual(variant(function (p) { p.noindex = true; p.jsonld = []; }), 0, 'a noindex page with no JSON-LD passes');
 assert.strictEqual(variant(function (p) { p.comingSoon = 1; }), 1, '"coming soon" is caught');
 assert.strictEqual(audit.pageFromHtml('<p>Mortgage maths: Coming\n  Soon</p><!-- COMING SOON -->', 'x/index.html').comingSoon, 1, 'the reader counts "coming soon" in the page, across a line break, and not in a comment');
 assert.strictEqual(variant(function (p) { p.noindex = true; p.titles = []; p.og = {}; p.comingSoon = 2; }), 1, '"coming soon" is caught on a noindex page too');
