@@ -923,3 +923,40 @@ SUCCESS CONDITION:
 
 STOP IF: Q27 is not merged on main; the article build writes anything other than the new folder for this article; a test other than test-redirects.js treats the forwarder as an article or a lesson and fails on it; build-partials.js refuses the forwarder page; any published file outside the forwarder still links to the old address after the build; any test fails other than under the mutations.
 ```
+
+## Q29. Free lesson series: Everyday Maths on the lesson build (CC implements)
+
+Branch: `q/free-series`, from `main` at 9af904c (#92).
+
+```
+TASK: Teach the shared lesson build a second kind of series, a free one written under everyday/<topic>/, so the Everyday Maths topics can be rebuilt to the lesson standard with no buy panel, no locking and tax figures taken from assets/tax-rates.js.
+
+ROOT CAUSE: The six Everyday Maths pages are the last hand-written maths on the site (25 modules, about 560 typed £ figures, none tied to tax-rates.js, no working checked; the Tax page still says the thresholds are frozen "until at least 2028"). Jon decided on 15 Dec 2026 to rebuild them as one lesson page per module, free, with practice sets. The lesson build cannot make such a page today: scripts/lessons-index.js only knows scripts/data/lessons/<course>/ and writes to academy/<course>/module-N/; scripts/build-lessons.js looks the course up in assets/pricing.js, takes its Payment Links and adds a buy panel to every module after the first; assets/lesson.js locks <main> unless mwAuth.canOpen(course, N), which is false for a slug pricing.js doesn't know; build-partials.js gives a lesson the notices of its course page, which for a topic is the page being replaced; and lessons cannot take figures from the tax table, which build-articles.js can.
+
+CLASS CHECK: Yes: shared infrastructure used by every lesson. A separate builder for everyday/ would be a second lesson engine to drift from the first. The fix is in the shared layer: the index, the builder, lesson.js and the partials learn "free series" as a kind of series, declared in one data file, and the tax-figure mechanism moves to a shared module that articles and lessons both use.
+
+EXACT CHANGE:
+1. New scripts/data/everyday.js: exports the free series, each { slug, title, description, modules (the planned count), notices (partial names from build-partials.js's PAGE_PARTIALS vocabulary, for example the mortgage repossession warning if it is a partial; otherwise none), related { tools } }. Declare all six topics with their current slugs (tax, pensions, mortgages, compound-interest, inflation, probability), titles and descriptions from their current pages, and module counts 5, 4, 5, 4, 3, 4. No content files are added in this contract.
+2. scripts/lessons-index.js: also list scripts/data/everyday/<topic>/<NN>.js, giving each entry series: 'everyday', course: <topic>, page 'everyday/<topic>/module-<N>/index.html', url '/everyday/<topic>/module-<N>/'. Course entries get series: 'academy'. Everything that calls list() keeps working; a caller that is academy-only (test-access-ladder, the casino/options/trading engine tests, test-course-screens) filters on series === 'academy'.
+3. Tax figures: move build-articles.js's tax-table loading and path lookup (loadTax, taxValue and the taxYear check) into a new scripts/tax-figures.js required by both builders, unchanged in behaviour for articles. A lesson (either series) may name figures under `tax` as paths and declare `taxYear`, exactly as an article does.
+4. scripts/build-lessons.js, for an entry whose series is 'everyday': the name, description and URL come from everyday.js; every module is free; no buy panel, no .paid wrapper's lock, no pricing lookup or Payment Links; the kicker links to /everyday/<topic>/; JSON-LD is a LearningResource (isAccessibleForFree true) inside a Course with no offers; <main> carries data-series="free"; the page loads no /assets/pricing.js. Academy entries are built exactly as now (the built academy pages must not change by one byte).
+5. assets/lesson.js: if <main> has data-series="free", never add "locked" (and still run practice). Academy behaviour unchanged.
+6. scripts/build-partials.js: a free-series lesson takes the notices listed for its topic in everyday.js (not from a course page).
+7. New scripts/build-everyday.js (generator with --check, in build.js after build-lessons.js and before build-redirects.js, build-partials.js and build-sitemap.js): for each topic that has content files, writes everyday/<topic>/index.html as a topic page of module cards (crawlable <a> links, the house course-page card markup without prices or tiers), and fails the build if that topic's content files are not exactly modules 1..N for its declared N, so a topic is never published half-rebuilt. It never writes a topic page for a topic with no content files (the six hand-written pages stay as they are), and it refuses to overwrite a page it did not write except when that topic's full set of content files exists.
+8. Tests: test-lessons.js covers both series. A new scripts/test-everyday.js builds a fixture topic from a temp folder (two tiny content files, one naming a tax figure by path) and asserts: page at everyday/<fixture>/module-N/; no "lesson-buy", "buy.stripe.com", "locked" or pricing.js in it; data-series="free"; the tax figure's value appears; a partial topic (module 2 of 3 missing) fails the build; a module numbered beyond N fails. lesson.js's free path is tested where the access-ladder test already runs lesson.js.
+9. .claude/rules/lesson-standard.md: a short "Free series" section (where content lives, no buy panel, the all-modules rule, tax figures by path). .claude/rules/directory-structure.md: list scripts/data/everyday.js, scripts/data/everyday/, scripts/tax-figures.js, scripts/build-everyday.js, scripts/test-everyday.js, and also the five scripts added by Q25–Q28 that it does not yet list (build-pay-links.js, test-pay-links.js, test-api-base.js, build-redirects.js, test-redirects.js). PROJECT.md: the build-step row names the free series and the new generator.
+10. Run the build check and every test.
+11. Mutations, each restored: (a) in build-lessons.js, give free-series pages the buy panel: test-everyday.js must fail; (b) in lesson.js, remove the data-series="free" check: the lesson.js test must fail; (c) in build-everyday.js, drop the all-modules check: test-everyday.js must fail.
+12. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: everyday/*/index.html (the six hand-written pages stay until each topic's content lands); any academy lesson content file or built academy page (byte-identical after the build); any article's built page (byte-identical); assets/pricing.js; assets/tax-rates.js; cloudflare-worker/; auth/mw-auth.js.
+
+SUCCESS CONDITION:
+- `node scripts/build.js --check` clean and `git status --porcelain academy learn everyday` empty after a full `node scripts/build.js` (no built page changed).
+- `ls scripts/data/everyday 2>/dev/null | wc -l` = 0 (no content yet) and `node -e "console.log(require('./scripts/data/everyday.js').length)"` = 6 (or the equivalent count if it exports an object keyed by slug: 6 keys).
+- Every test passes, including the new test-everyday.js; each mutation fails and is restored.
+- `grep -rn "data-series" --include=*.html academy learn` prints nothing (academy pages untouched).
+- Greps in this contract's report use --exclude-dir, not ^./ path filters (this grep prints paths without ./).
+
+STOP IF: lesson.js or any page script needs pricing.js or mwAuth to show a free page; an academy or article page changes by any byte after the build; build-partials.js cannot give a page notices without a course page and the fix would change how academy lessons get theirs; the access-ladder test cannot run lesson.js against a free page without restructuring it; any test fails other than under the mutations.
+```
