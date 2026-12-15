@@ -196,6 +196,7 @@ scripts/
   test-course-meta.js               # Every course page's description tags are the course's meta; a meta change reaches the page
   test-related-tiles.js             # Every course page's tiles are the generator's output; a tile change reaches every page that relates to it
   test-lesson-links.js              # Every declared lesson is built; tool blocks are the generator's; each page links to its lessons and each lesson links back; at most three
+  test-lesson-next.js               # Every lesson ends with one link: to the next module, or back to its course or topic page
   test-tool-cards.js                # The tools list equals the tools/ folders; the hub's cards and counts match it
   test-partials.js                  # The partials and the lint
   test-ground-truth.js              # CLAUDE.md and the rules hold no module counts, prices or Payment Link counts
