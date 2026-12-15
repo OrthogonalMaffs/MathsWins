@@ -58,8 +58,10 @@ academy/                            # Courses (see academy-courses.md)
   crypto-trading/
     module-1/ … module-10/          # Lesson pages, as poker/module-1/; the course page only lists and sells them
 
-everyday/                           # Everyday Maths courses
+everyday/                           # Everyday Maths: free topics, declared in scripts/data/everyday.js
   index.html                        # Hub
+  <topic>/index.html                # Hand-written until the topic's lessons land; then written by scripts/build-everyday.js
+  <topic>/module-<N>/               # Free lesson pages, built by scripts/build-lessons.js from scripts/data/everyday/<topic>/ (lesson-standard.md, Free series)
   tax/
   compound-interest/
   mortgages/
@@ -163,8 +165,13 @@ scripts/
   build-lessons.js                  # Lesson pages (academy/<course>/module-N/) from data/lessons/
   lessons-index.js                  # Finds the lessons from their content files; the only list of them
   data/lessons/<course>/<NN>.js     # One lesson's content and example inputs. Build-time only
+  data/everyday.js                  # The free series: the Everyday Maths topics (slug, title, description, modules, notices, related tools)
+  data/everyday/<topic>/<NN>.js     # One free lesson's content, as data/lessons/. Build-time only
+  build-everyday.js                 # Each free topic's page, once content files exist for all its modules; refuses a partial topic
+  tax-figures.js                    # Tax figures by path from assets/tax-rates.js, and the taxYear check; shared by the lesson and article builds
   build-articles.js                 # Learn articles (learn/<slug>/) from data/articles/ (article-standard.md)
   data/articles/<slug>.js           # One article's content, inputs, tax figures by path, and sources. Build-time only
+  build-redirects.js                # A forwarding page at each old address in data/redirects.js
   data/redirects.js                 # The one table of moved addresses; scripts/build-redirects.js writes a forwarding page at each old address, checked by scripts/test-redirects.js
   content-checks.js                 # The checks lessons and articles share: figures worked again, working, nudges, typed numbers, line lengths, signs, styles
   marketing-phrases.js              # The one list of marketing and advice wording the site's copy may not use
@@ -172,6 +179,7 @@ scripts/
   build-course-jsonld.js            # Course JSON-LD in each course page's <head> (name, description, entry price), from pricing.js
   build-related-tiles.js            # "More in the Academy" tiles on every course page, from each course's tile and related in pricing.js
   build-course-meta.js              # Each course page's description and og:description, from the course's meta in pricing.js
+  build-pay-links.js                # Writes the href of every <a data-link> from the links in assets/pricing.js
   build-tool-cards.js               # Tools hub cards and every tool count on tools/index.html, from data/tools.js
   data/tools.js                     # The one list of tools: slug, section, card text. Build-time only
   build-partials.js                 # Writes scripts/partials/ into every page between gen: markers; lints for stray analytics or banner code
@@ -190,7 +198,11 @@ scripts/
   test-ground-truth.js              # CLAUDE.md and the rules hold no module counts, prices or Payment Link counts
   test-maths-boxes.js               # Maths boxes use the shared rule and the one source convention
   test-course-screens.js            # On every course page the screens are siblings and <div> tags balance
-  test-lessons.js                   # Every lesson page matches its content file and the lesson standard
+  test-lessons.js                   # Every lesson page, in both series, matches its content file and the lesson standard
+  test-everyday.js                  # The free series on a fixture topic: open pages, tax figures by path, the all-modules rule
+  test-pay-links.js                 # Every payment link comes from pricing.js; none is typed anywhere else
+  test-api-base.js                  # The Worker's address is written once, in mw-auth.js
+  test-redirects.js                 # The forwarding pages, the sitemap, and no published page linking to an old address
   test-articles.js                  # Every article page matches its content file and the article standard
   working-check.js                  # The one check that shown working gives the shown result, and the one reader of shown figures and bounds (readShown); used by test-lessons.js and the tool tests
   test-working-check.js             # working-check.js: a correct rounding passes at any size of figure, superscript powers, bounds as results, bounds refused as operands

@@ -6,7 +6,7 @@ The standard is the Poker pot-odds pilot Jon approved, as it stood, plus the two
 
 ## Files
 - `scripts/data/lessons/<course>/<NN>.js` — one lesson's words and the inputs of its examples. The only file an author edits.
-- `scripts/build-lessons.js` — builds `academy/<course>/module-<N>/index.html` from it. Supplies the head, the shared stylesheets, the partials, the course's notices, the buy panel and every worked-out number. Never edit a built page by hand.
+- `scripts/build-lessons.js` — builds `academy/<course>/module-<N>/index.html` from it (a free topic's lessons: see Free series). Supplies the head, the shared stylesheets, the partials, the course's notices, the buy panel and every worked-out number. Never edit a built page by hand.
 - `scripts/lessons-index.js` — finds the lessons from their content files. Nothing else lists them: no partials list, notice list or sitemap entry is edited when a lesson is added.
 - `/assets/lesson.css` — every box, colour and layout rule of a lesson. `/assets/cards.css` — how a playing card looks. `/assets/lesson.js` — shows the lesson or its locked view, and runs its practice set. `/assets/practice-check.js` — the one place a practice answer is marked.
 - `scripts/test-lessons.js` — the standard, as a test. Access is tested in `cloudflare-worker/test-access-ladder.mjs`.
@@ -115,6 +115,17 @@ A lesson may end with a calculator: `tool: { name, intro }`. It is built after t
 - The first module of a course is free: its lesson is built unlocked, with no buy panel.
 - The lesson's text is in the page's HTML whether or not it is shown, as with every course (PROJECT.md §Open Items, tier enforcement). The JSON-LD marks the `.paid` part as not free.
 - A module with a lesson page has a link card on its course page and no content there (`academy-courses.md`).
+
+## Free series
+A second kind of series, for free topics: Everyday Maths. Everything above applies, except access.
+- The topics are declared once, in `scripts/data/everyday.js` (slug, title, description, planned `modules`, `notices`, related tools). A topic's lessons are `scripts/data/everyday/<topic>/<NN>.js`, built at `everyday/<topic>/module-<N>/`. `lessons-index.js` gives each lesson its `series` (`academy` or `everyday`).
+- Every module is free: no buy panel, no lock, no `pricing.js` and no Payment Link. `<main>` carries `data-series="free"`, and `lesson.js` never locks such a page or leaves a "carry on" note. The JSON-LD marks the lesson and its topic free, with no offer.
+- A free lesson carries the notices its topic lists in `everyday.js`, not those of a course page.
+- **All modules or none.** `scripts/build-everyday.js` writes the topic page (`everyday/<topic>/index.html`, a card per module) only when content files exist for exactly modules 1 to `modules`; a missing module, or one numbered beyond, fails the build. A topic with no content files keeps its hand-written page. So a topic's lessons land in one PR.
+- `scripts/test-everyday.js` checks this on a fixture topic built in a temporary folder.
+
+## Tax figures
+A lesson in either series takes tax figures as an article does (`article-standard.md`): it names each under `tax` as a path into `/assets/tax-rates.js` (`{ allowance: 'incomeTax.personalAllowance' }`), and the figure arrives as an input. A name both typed and under `tax` is a build error. A lesson whose other figures belong to one tax year declares `taxYear`, and the build stops when the table moves on. The loading and lookup are `scripts/tax-figures.js`, shared with the article build.
 
 ## Adding a lesson
 1. Write `scripts/data/lessons/<course>/<NN>.js`. Start from an existing lesson.

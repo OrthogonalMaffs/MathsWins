@@ -6,14 +6,18 @@
  * rest. Load it after /assets/pricing.js and /auth/mw-auth.js. It reads no
  * purchase flag itself.
  *
+ * A lesson of a free series (Everyday Maths) carries data-series="free" on
+ * <main>: every module is open to everyone, so this never locks it and does not
+ * ask mwAuth, and the page loads no pricing.js.
+ *
  * Practice: each question (.pq) is built with its answer in a "Show the answer"
  * block, so it works without this script. This adds the input or the option
  * buttons, and Check. Marking is /assets/practice-check.js, which a page with a
  * practice set loads before this file. No answer or score is stored.
  *
- * Carry on where you left off: when a module is open this tells
- * mwAuth.noteModule(), which keeps the note for a signed-in visitor. This file
- * touches no storage itself.
+ * Carry on where you left off: when a module of a paid course is open this
+ * tells mwAuth.noteModule(), which keeps the note for a signed-in visitor. A
+ * free lesson leaves no note. This file touches no storage itself.
  */
 (function () {
   'use strict';
@@ -21,6 +25,7 @@
   if (!main) return;
   var course = main.getAttribute('data-course');
   var moduleNumber = Number(main.getAttribute('data-module'));
+  var free = main.getAttribute('data-series') === 'free';
 
   function apply() {
     var open = !!(window.mwAuth && window.mwAuth.canOpen(course, moduleNumber));
@@ -34,9 +39,12 @@
 
   // mw-auth restores a stored sign-in when the page has loaded, and tells its
   // listeners whenever the session or the purchases change after that.
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
-  else apply();
-  if (window.mwAuth && typeof window.mwAuth.onAuthChange === 'function') window.mwAuth.onAuthChange(apply);
+  // A free lesson is never locked, whoever is signed in.
+  if (!free) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+    else apply();
+    if (window.mwAuth && typeof window.mwAuth.onAuthChange === 'function') window.mwAuth.onAuthChange(apply);
+  }
 
   // --- Practice -----------------------------------------------------------
   var check = window.mwPracticeCheck;

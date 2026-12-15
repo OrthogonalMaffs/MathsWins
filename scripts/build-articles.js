@@ -12,7 +12,7 @@
  * related links (course lines from assets/pricing.js, tool lines from
  * scripts/data/tools.js) and every number that is the result of a sum.
  * Tax figures are never typed: an article names them under `tax`, as paths
- * into /assets/tax-rates.js, and they arrive as inputs.
+ * into /assets/tax-rates.js, and they arrive as inputs (scripts/tax-figures.js).
  * The standard and the content format: .claude/rules/article-standard.md.
  *
  *   node scripts/build-articles.js           write the pages
@@ -24,10 +24,10 @@
 'use strict';
 var fs = require('fs');
 var path = require('path');
-var vm = require('vm');
 var lessons = require('./build-lessons.js');
 var partialsGen = require('./build-partials.js');
 var toolsData = require('./data/tools.js');
+var taxFigures = require('./tax-figures.js');
 
 var ROOT = path.join(__dirname, '..');
 var SITE = 'https://mathswins.co.uk';
@@ -51,34 +51,9 @@ function load(entry) {
   return require(entry.source);
 }
 
-// /assets/tax-rates.js, run as the browser runs it, for window.MW_TAX.
-function loadTax() {
-  var sandbox = { window: {}, document: undefined };
-  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'assets', 'tax-rates.js'), 'utf8'), sandbox);
-  if (!sandbox.window.MW_TAX) throw new Error('assets/tax-rates.js did not set window.MW_TAX');
-  return sandbox.window.MW_TAX;
-}
-
-function taxValue(T, p) {
-  var v = p.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, T);
-  if (typeof v !== 'number') throw new Error('tax figure "' + p + '" is not a number in assets/tax-rates.js');
-  return v;
-}
-
-// The inputs an article's sums use: its own, plus each tax figure it names.
-// A name may not be both typed and taken from the tax table.
-function withTax(article, T) {
-  // An article whose other figures belong to one tax year (pay scales, prices)
-  // says so; when the tax table moves to a new year the build stops, so the
-  // article is brought up to date instead of mixing two years.
-  if (article.taxYear && article.taxYear !== T.year) throw new Error('the tax table is for ' + T.year + ' but this article\'s other figures are for ' + article.taxYear + ': update its figures and taxYear');
-  var inputs = Object.assign({}, article.inputs || {});
-  Object.keys(article.tax || {}).forEach(function (name) {
-    if (Object.prototype.hasOwnProperty.call(inputs, name)) throw new Error('"' + name + '" is both typed in inputs and named under tax: take it from the tax table only');
-    inputs[name] = taxValue(T, article.tax[name]);
-  });
-  return Object.assign({}, article, { inputs: inputs, results: article.results || {} });
-}
+// Tax figures by path: scripts/tax-figures.js, shared with the lesson build.
+var loadTax = taxFigures.loadTax;
+var withTax = taxFigures.withTax;
 
 // ---------------------------------------------------------------------------
 // Citations: ^[key] in any text becomes a numbered link to the source list
@@ -302,6 +277,6 @@ function main(argv) {
   return 0;
 }
 
-module.exports = { hubHtml: hubHtml, hubCards: hubCards, HUB: HUB, TOPICS: TOPICS, prepare: function (order, T) { var c = citer(order); return function (t) { return c(t).split('{tax year}').join(T.year); }; }, list: list, load: load, render: render, context: context, withTax: withTax, citationOrder: citationOrder, citer: citer, loadTax: loadTax, CITE: CITE };
+module.exports = { relatedTiles: relatedTiles, hubHtml: hubHtml, hubCards: hubCards, HUB: HUB, TOPICS: TOPICS, prepare: function (order, T) { var c = citer(order); return function (t) { return c(t).split('{tax year}').join(T.year); }; }, list: list, load: load, render: render, context: context, withTax: withTax, citationOrder: citationOrder, citer: citer, loadTax: loadTax, CITE: CITE };
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));

@@ -1,12 +1,20 @@
 #!/usr/bin/env node
-/* Builds one page per lesson: scripts/data/lessons/<course>/<NN>.js becomes
- * academy/<course>/module-<N>/index.html.
+/* Builds one page per lesson, in two series (scripts/lessons-index.js):
+ *   academy   scripts/data/lessons/<course>/<NN>.js -> academy/<course>/module-<N>/index.html
+ *   everyday  scripts/data/everyday/<topic>/<NN>.js -> everyday/<topic>/module-<N>/index.html
  *
  * The content file holds the words and the inputs of each example. This script
  * supplies everything else, the same for every lesson: the head (title, meta,
  * canonical, Open Graph, JSON-LD), the shared stylesheets, the page partials,
- * the notices of the lesson's course, the buy panel shown to a visitor who
- * cannot open the module, and every number that is the result of a sum.
+ * the lesson's notices, and every number that is the result of a sum. Tax
+ * figures a content file names under `tax` come from /assets/tax-rates.js
+ * (scripts/tax-figures.js).
+ *
+ * An academy lesson belongs to a paid course in assets/pricing.js: Module 1 is
+ * free, and every other module is locked behind a buy panel. An everyday lesson
+ * belongs to a free topic in scripts/data/everyday.js: every module is open,
+ * with no buy panel, no lock and no pricing.js, and <main> carries
+ * data-series="free" so /assets/lesson.js never locks it.
  * The teaching standard and the content format: .claude/rules/lesson-standard.md.
  *
  *   node scripts/build-lessons.js           write the pages
@@ -21,6 +29,8 @@ var path = require('path');
 var vm = require('vm');
 var index = require('./lessons-index.js');
 var partialsGen = require('./build-partials.js');
+var taxFigures = require('./tax-figures.js');
+var everydayTopics = require('./data/everyday.js');
 var practiceCheck = require('../assets/practice-check.js');
 
 var ROOT = index.ROOT;
@@ -531,13 +541,35 @@ function buyPanel(course, courseName, links) {
     '</section>';
 }
 
-function render(lesson, entry, ctx) {
+// What a lesson's series gives its page: the course or topic it belongs to,
+// its name, its home page, how many modules it has, whether every module is
+// free, and its notices.
+function seriesOf(entry, ctx) {
+  if (entry.series === 'everyday') {
+    var topic = Object.prototype.hasOwnProperty.call(ctx.everyday, entry.course) && ctx.everyday[entry.course];
+    if (!topic) throw new Error('no topic "' + entry.course + '" in scripts/data/everyday.js');
+    (topic.notices || []).forEach(function (n) {
+      if (!Object.prototype.hasOwnProperty.call(partialsGen.PAGE_PARTIALS, n)) throw new Error('topic "' + topic.slug + '": unknown notice "' + n + '"; notices are named in PAGE_PARTIALS in scripts/build-partials.js');
+    });
+    return { free: true, course: null, name: topic.title, home: '/everyday/' + entry.course + '/', modules: topic.modules, notices: topic.notices || [] };
+  }
   var course = ctx.pricing.course(entry.course);
   if (!course) throw new Error('no course "' + entry.course + '" in assets/pricing.js');
+  return {
+    free: false, course: course, name: titleCase(course.name), home: '/academy/' + entry.course + '/', modules: course.modules,
+    // An academy lesson carries the notices of its course page (build-partials.js lists it with them).
+    notices: Object.keys(partialsGen.PAGE_PARTIALS).filter(function (n) { return partialsGen.PAGE_PARTIALS[n].indexOf(entry.page) !== -1; })
+  };
+}
+
+function render(raw, entry, ctx) {
+  var series = seriesOf(entry, ctx);
+  var course = series.course;
+  var lesson = taxFigures.withTax(raw, ctx.tax);
   if (lesson.course !== entry.course || lesson.module !== entry.module) throw new Error('course/module in the file do not match its path');
-  if (!(entry.module >= 1 && entry.module <= course.modules)) throw new Error('module ' + entry.module + ' is outside the course');
-  var courseName = titleCase(course.name);
-  var free = entry.module === 1;
+  if (!(entry.module >= 1 && entry.module <= series.modules)) throw new Error('module ' + entry.module + ' is outside the ' + (series.free ? 'topic' : 'course'));
+  var courseName = series.name;
+  var free = series.free || entry.module === 1;
   var nums = compute(lesson);
   var r = renderer(lesson, nums);
   var url = SITE + entry.url;
@@ -551,15 +583,16 @@ function render(lesson, entry, ctx) {
     name: lesson.title, description: lesson.description, url: url, inLanguage: 'en-GB',
     learningResourceType: 'lesson', isAccessibleForFree: free,
     // The course's entry price, from pricing.js: it follows a price change at the next build.
-    isPartOf: {
-      '@type': 'Course', name: courseName, url: SITE + '/academy/' + entry.course + '/',
+    // A free topic is a course with no offer.
+    isPartOf: series.free ? { '@type': 'Course', name: courseName, url: SITE + series.home, isAccessibleForFree: true } : {
+      '@type': 'Course', name: courseName, url: SITE + series.home,
       offers: { '@type': 'Offer', price: Math.min.apply(null, Object.keys(course.tiers).map(function (t) { return course.tiers[t]; })).toFixed(2), priceCurrency: 'GBP' }
     },
     provider: { '@type': 'Organization', name: 'MathsWins', url: SITE }
   };
   if (!free) ld.hasPart = { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.paid' };
 
-  var notices = Object.keys(partialsGen.PAGE_PARTIALS).filter(function (n) { return partialsGen.PAGE_PARTIALS[n].indexOf(entry.page) !== -1; });
+  var notices = series.notices;
   var marker = function (n) { return partialsGen.open(n) + '\n' + partialsGen.close(n) + '\n'; };
 
   var head = '<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n<meta charset="UTF-8">\n' +
@@ -589,8 +622,8 @@ function render(lesson, entry, ctx) {
 
   var body = '<body class="lesson-page fs">\n' +
     '<!-- Built by scripts/build-lessons.js from ' + path.relative(ROOT, entry.source).split(path.sep).join('/') + '. Do not edit by hand. -->\n' +
-    '<main class="lesson' + (free ? '' : ' locked') + '" data-course="' + entry.course + '" data-module="' + entry.module + '">\n\n' +
-    '<div class="kicker"><a href="/academy/' + entry.course + '/">' + esc(courseName) + '</a> · Module ' + entry.module + '</div>\n' +
+    '<main class="lesson' + (free ? '' : ' locked') + '"' + (series.free ? ' data-series="free"' : '') + ' data-course="' + entry.course + '" data-module="' + entry.module + '">\n\n' +
+    '<div class="kicker"><a href="' + series.home + '">' + esc(courseName) + '</a> · Module ' + entry.module + '</div>\n' +
     '<h1>' + r.fill(lesson.title) + '</h1>\n' +
     '<p class="sub">' + r.fill(lesson.sub) + '</p>\n\n' +
     '<div class="paid">\n' + opener + '\n</div>\n\n' +
@@ -608,7 +641,7 @@ function render(lesson, entry, ctx) {
     '</div>\n</main>\n' +
     notices.map(marker).join('') +
     marker('cookie-banner') +
-    '<script src="/assets/pricing.js"></script>\n' +
+    (series.free ? '' : '<script src="/assets/pricing.js"></script>\n') +
     '<script src="/auth/mw-auth.js"></script>\n' +
     (lesson.practice ? '<script src="/assets/practice-check.js"></script>\n' : '') +
     '<script src="/assets/lesson.js"></script>\n' +
@@ -621,8 +654,12 @@ function render(lesson, entry, ctx) {
 
 function context() {
   var pricing = loadPricing();
+  var everyday = {};
+  everydayTopics.forEach(function (t) { everyday[t.slug] = t; });
   return {
     pricing: pricing,
+    everyday: everyday,
+    tax: taxFigures.loadTax(),
     partials: partialsGen.loadPartials(),
     links: function (slug) { return tierLinks(pricing.course(slug)); }
   };
@@ -633,15 +670,18 @@ function load(entry) {
   return require(entry.source);
 }
 
-function main(argv) {
-  var check = argv.indexOf('--check') !== -1;
-  var ctx = context(), stale = [], failed = false;
-  var lessons = index.list();
+// Builds every lesson in `entries` into `root`; with `check`, writes nothing and
+// fails if a page differs. Options default to the repo's own lessons and root;
+// scripts/test-everyday.js passes a temporary folder.
+function run(opts) {
+  var check = !!opts.check, root = opts.root || ROOT;
+  var ctx = opts.ctx || context(), stale = [], failed = false;
+  var lessons = opts.entries || index.list();
   lessons.forEach(function (entry) {
     var html;
     try { html = render(load(entry), entry, ctx); }
     catch (e) { console.error(entry.page + ': ' + e.message); failed = true; return; }
-    var file = path.join(ROOT, entry.page);
+    var file = path.join(root, entry.page);
     var before = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
     if (before === html) return;
     stale.push(entry.page);
@@ -653,10 +693,14 @@ function main(argv) {
     console.error('Run: node scripts/build.js   and commit the result.');
     return 1;
   }
-  console.log(check ? 'Lesson pages match their content files (' + lessons.length + ').' : (stale.length ? 'Updated: ' + stale.join(', ') : 'Already up to date.'));
+  if (!opts.quiet) console.log(check ? 'Lesson pages match their content files (' + lessons.length + ').' : (stale.length ? 'Updated: ' + stale.join(', ') : 'Already up to date.'));
   return 0;
 }
 
-module.exports = { renderer: renderer, esc: esc, render: render, compute: compute, evaluate: evaluate, fill: fill, card: card, context: context, load: load, tierLinks: tierLinks, titleCase: titleCase, FORMATS: FORMATS, FUNCTIONS: FUNCTIONS, ASSUMPTIONS: ASSUMPTIONS, withAssumptions: withAssumptions, TOKEN: TOKEN, TAGS: TAGS, TOOLS: TOOLS };
+function main(argv) {
+  return run({ check: argv.indexOf('--check') !== -1 });
+}
+
+module.exports = { run: run, seriesOf: seriesOf, renderer: renderer, esc: esc, render: render, compute: compute, evaluate: evaluate, fill: fill, card: card, context: context, load: load, tierLinks: tierLinks, titleCase: titleCase, FORMATS: FORMATS, FUNCTIONS: FUNCTIONS, ASSUMPTIONS: ASSUMPTIONS, withAssumptions: withAssumptions, TOKEN: TOKEN, TAGS: TAGS, TOOLS: TOOLS };
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));

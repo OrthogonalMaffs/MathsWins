@@ -21,8 +21,10 @@
  *   - neither it nor a script it loads has the gambling helpline number outside
  *     the gambling-notice block, or names GambleAware, which has closed.
  * To give a page a notice, add it to PAGE_PARTIALS and put the empty markers
- * directly before its cookie-banner block. Lesson pages are the exception: each
- * takes the notices of its course page, with no entry of its own.
+ * directly before its cookie-banner block. Lesson pages are the exception: an
+ * academy lesson takes the notices of its course page, and an everyday lesson
+ * (and its topic page) those its topic lists in scripts/data/everyday.js, with
+ * no entry of its own.
  * A page sends an analytics event only through mwTrack(name, params), which
  * is defined in the analytics partial; gtag may not be called from a page.
  */
@@ -82,11 +84,25 @@ var PAGE_PARTIALS = {
   ]
 };
 
-// A lesson page (built by scripts/build-lessons.js) carries the notices of its
-// course page. Lessons are found from their content files, never listed here.
-require('./lessons-index.js').list().forEach(function (lesson) {
+// A lesson page (built by scripts/build-lessons.js) of an academy course
+// carries the notices of its course page. Lessons are found from their content
+// files, never listed here.
+var lessonEntries = require('./lessons-index.js').list();
+lessonEntries.forEach(function (lesson) {
+  if (lesson.series !== 'academy') return;
   Object.keys(PAGE_PARTIALS).forEach(function (name) {
     if (PAGE_PARTIALS[name].indexOf('academy/' + lesson.course + '/index.html') !== -1) PAGE_PARTIALS[name].push(lesson.page);
+  });
+});
+// A free-series topic (scripts/data/everyday.js) has no course page: its topic
+// page and every one of its lesson pages carry the notices the topic lists.
+require('./data/everyday.js').forEach(function (topic) {
+  (topic.notices || []).forEach(function (name) {
+    if (!Object.prototype.hasOwnProperty.call(PAGE_PARTIALS, name)) throw new Error('scripts/data/everyday.js: topic "' + topic.slug + '" names an unknown notice "' + name + '"');
+    PAGE_PARTIALS[name].push('everyday/' + topic.slug + '/index.html');
+    lessonEntries.forEach(function (lesson) {
+      if (lesson.series === 'everyday' && lesson.course === topic.slug) PAGE_PARTIALS[name].push(lesson.page);
+    });
   });
 });
 

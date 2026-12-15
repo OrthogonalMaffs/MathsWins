@@ -1,7 +1,9 @@
 #!/usr/bin/env node
-/* Lesson pages (academy/<course>/module-<N>/index.html) are built by
- * scripts/build-lessons.js from scripts/data/lessons/<course>/<NN>.js to the
- * standard in .claude/rules/lesson-standard.md. For every lesson there is,
+/* Lesson pages are built by scripts/build-lessons.js to the standard in
+ * .claude/rules/lesson-standard.md, in two series: academy/<course>/module-<N>/
+ * from scripts/data/lessons/<course>/<NN>.js (a paid course), and
+ * everyday/<topic>/module-<N>/ from scripts/data/everyday/<topic>/<NN>.js (a
+ * free topic: every module open, no buy panel). For every lesson there is,
  * this test fails if
  *   1. the page on disk is not what the builder makes from the content file;
  *   2. the standard's parts are missing or out of order;
@@ -12,8 +14,10 @@
  *      result shown;
  *   5. the page styles itself: a <style> block, a style attribute, a colour or
  *      a CSS variable of its own, or a stylesheet other than the shared ones;
- *   6. it lacks a page partial, a notice its course page carries, or part of
- *      the head every page needs; or is missing from the sitemap;
+ *   6. it lacks a page partial, a notice its course page carries (an everyday
+ *      lesson: a notice its topic lists), or part of the head every page
+ *      needs; or is missing from the sitemap; or, for an everyday lesson, it
+ *      is locked, sells anything or loads pricing.js;
  *   7. a practice question has no explanation, or an answer that is neither a
  *      value in the content file nor one of its options; or the page shows or
  *      records a different answer from the one worked out again here;
@@ -36,6 +40,7 @@ var path = require('path');
 var assert = require('assert');
 var vm = require('vm');
 var index = require('./lessons-index.js');
+var taxFigures = require('./tax-figures.js');
 var builder = require('./build-lessons.js');
 var partialsGen = require('./build-partials.js');
 var check = require('../assets/practice-check.js');
@@ -255,15 +260,21 @@ function wordingProblems(html) {
 // 6. Partials, notices and the head
 // ---------------------------------------------------------------------------
 
-function pageProblems(html, entry, partials, sitemap) {
+function pageProblems(html, entry, partials, sitemap, topics) {
   var out = [];
   var count = function (s) { return html.split(s).length - 1; };
   partialsGen.REQUIRED.forEach(function (name) {
     if (count(partialsGen.open(name)) !== 1) out.push('needs exactly one ' + partialsGen.open(name) + ' block');
   });
+  var free = entry.series === 'everyday';
+  var home = '/' + (free ? 'everyday' : 'academy') + '/' + entry.course + '/';
+  // An academy lesson carries its course page's notices; an everyday lesson those its topic lists.
+  topics = topics || ctx.everyday;
+  var topic = free && Object.prototype.hasOwnProperty.call(topics, entry.course) ? topics[entry.course] : null;
+  if (free && !topic) out.push('topic "' + entry.course + '" is not in scripts/data/everyday.js');
   var coursePage = 'academy/' + entry.course + '/index.html';
   Object.keys(partialsGen.PAGE_PARTIALS).forEach(function (name) {
-    var courseHas = partialsGen.PAGE_PARTIALS[name].indexOf(coursePage) !== -1;
+    var courseHas = free ? !!topic && (topic.notices || []).indexOf(name) !== -1 : partialsGen.PAGE_PARTIALS[name].indexOf(coursePage) !== -1;
     var listed = partialsGen.PAGE_PARTIALS[name].indexOf(entry.page) !== -1;
     if (courseHas !== listed) out.push('the ' + name + ' list does not treat the lesson as it treats its course page');
     var body = partials[name] || '';
@@ -285,11 +296,18 @@ function pageProblems(html, entry, partials, sitemap) {
   try {
     var data = JSON.parse(ld[1]);
     if (data.url !== url) out.push('JSON-LD url is not the page');
-    if (data.isAccessibleForFree !== (entry.module === 1)) out.push('JSON-LD isAccessibleForFree must be true only for Module 1');
-    if (entry.module !== 1 && !(data.hasPart && data.hasPart.cssSelector === '.paid' && count('<div class="paid">') > 0)) out.push('JSON-LD must mark the paid part of the page (.paid)');
+    if (free) {
+      if (data.isAccessibleForFree !== true || data.hasPart || !data.isPartOf || data.isPartOf.offers || data.isPartOf.isAccessibleForFree !== true) out.push('JSON-LD must mark an everyday lesson and its topic free, with no offer and no paid part');
+    } else if (data.isAccessibleForFree !== (entry.module === 1)) out.push('JSON-LD isAccessibleForFree must be true only for Module 1');
+    if (!free && entry.module !== 1 && !(data.hasPart && data.hasPart.cssSelector === '.paid' && count('<div class="paid">') > 0)) out.push('JSON-LD must mark the paid part of the page (.paid)');
   } catch (e) { out.push('JSON-LD missing or not valid JSON'); }
   if (/<a\b[^>]*href="#?"/.test(html)) out.push('an empty link');
-  if (count('<a href="/academy/' + entry.course + '/">') < 1) out.push('no link back to the course page');
+  if (count('<a href="' + home + '">') < 1) out.push('no link back to the ' + (free ? 'topic' : 'course') + ' page');
+  if (free) {
+    if (count('<main class="lesson" data-series="free" data-course="' + entry.course + '" data-module="' + entry.module + '">') !== 1) out.push('an everyday lesson\'s <main> must be open and carry data-series="free"');
+    // The payment-link host is read from pricing.js, so this file types no payment link (test-pay-links.js).
+    ['lesson-buy', 'mw-buy-section', new URL(ctx.pricing.links.annual).hostname, 'data-link=', 'data-price=', '/assets/pricing.js', ' locked'].forEach(function (s) { if (count(s) > 0) out.push('an everyday lesson must not contain "' + s + '"'); });
+  } else if (count(' data-series=') > 0) out.push('an academy lesson must not carry data-series');
   return out;
 }
 
@@ -1018,11 +1036,13 @@ var practiceQuestions = 0;
 var toolsBuilt = [];
 
 lessons.forEach(function (entry) {
-  var lesson = builder.load(entry);
+  // The content file as written, and with the tax figures it names by path as inputs.
+  var raw = builder.load(entry);
+  var lesson = taxFigures.withTax(raw, ctx.tax);
   var fail = function (p) { failures.push(entry.page + ': ' + p); };
   assert.ok(fs.existsSync(path.join(ROOT, entry.page)), entry.page + ' has not been built: run node scripts/build.js');
   var html = read(entry.page);
-  if (builder.render(lesson, entry, ctx) !== html) fail('differs from what scripts/build-lessons.js makes: run node scripts/build.js');
+  if (builder.render(raw, entry, ctx) !== html) fail('differs from what scripts/build-lessons.js makes: run node scripts/build.js');
 
   structureProblems(lesson, html).forEach(fail);
   termProblems(html, lesson.termWaivers).forEach(fail);
@@ -1065,6 +1085,33 @@ lessons.forEach(function (entry) {
   shuffled.sections[0].body.pop();
   assert.ok(structureProblems(shuffled, html).length >= 1, 'a section without its recap is caught');
 });
+
+// ---------------------------------------------------------------------------
+// The everyday (free) series: a page built from an academy lesson's content
+// as a module of a fixture topic passes the page checks, and they catch a lock,
+// a buy panel and a missing data-series.
+// ---------------------------------------------------------------------------
+
+(function () {
+  var source = lessons.filter(function (e) { return e.series === 'academy' && e.module > 1 && !builder.load(e).tool; })[0];
+  var content = Object.assign({}, builder.load(source), { course: 'fixture-topic' });
+  var entry = { series: 'everyday', course: 'fixture-topic', module: source.module, source: source.source,
+    page: 'everyday/fixture-topic/module-' + source.module + '/index.html', url: '/everyday/fixture-topic/module-' + source.module + '/' };
+  var topics = { 'fixture-topic': { slug: 'fixture-topic', title: 'Fixture', modules: source.module, notices: [], related: { tools: [] } } };
+  var fctx = Object.assign({}, ctx, { everyday: topics });
+  var html = builder.render(content, entry, fctx);
+  var listed = sitemap + '<loc>https://mathswins.co.uk' + entry.url + '</loc>';
+  assert.deepStrictEqual(pageProblems(html, entry, partials, listed, topics), [], 'a free-series page passes the page checks');
+  var mainTag = '<main class="lesson" data-series="free"';
+  assert.ok(html.indexOf(mainTag) !== -1, 'the free page\'s <main> is open and marked free');
+  assert.ok(pageProblems(html.replace(mainTag, '<main class="lesson locked" data-series="free"'), entry, partials, listed, topics).length >= 1, 'a locked free page is caught');
+  assert.ok(pageProblems(html.replace(' data-series="free"', ''), entry, partials, listed, topics).length >= 1, 'a free page without data-series is caught');
+  assert.ok(pageProblems(html.replace('</main>', '<section class="lesson-buy"></section></main>'), entry, partials, listed, topics).length >= 1, 'a buy panel on a free page is caught');
+  assert.ok(pageProblems(html.replace('</body>', '<script src="/assets/pricing.js"></script></body>'), entry, partials, listed, topics).length >= 1, 'pricing.js on a free page is caught');
+  assert.throws(function () { builder.render(content, Object.assign({}, entry, { course: 'nowhere' }), fctx); }, /no topic "nowhere" in scripts\/data\/everyday\.js/, 'a lesson of an undeclared topic is refused');
+  var beyond = Object.assign({}, entry, { module: source.module + 1, page: 'everyday/fixture-topic/module-' + (source.module + 1) + '/index.html' });
+  assert.throws(function () { builder.render(Object.assign({}, content, { module: source.module + 1 }), beyond, fctx); }, /outside the topic/, 'a module beyond the topic\'s count is refused');
+})();
 
 // ---------------------------------------------------------------------------
 // The assumption, nudge and typed-figure checks catch what they are for
