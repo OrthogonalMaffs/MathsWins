@@ -1052,7 +1052,7 @@ EXACT CHANGE:
 9. Mutations, each restored: (a) in tools.js, change accumulator-calculator's 'sports-betting/5' to 'sports-betting/99': the build must fail; (b) delete the block between the markers in tools/poker-odds/index.html: `node scripts/build.js --check` must fail; (c) in build-lessons.js, skip the back-link block: test-lesson-links.js must fail.
 10. Open the pull request into main; when its checks pass, squash-merge it.
 
-DO NOT TOUCH: the tool calculators, their scripts, FAQs and JSON-LD; any lesson's or article's own content (only `related.lessons` is added to articles); titles and descriptions (Q33 changes four titles); course pages; assets/pricing.js; the sitemap generator.
+DO NOT TOUCH: the tool calculators, their scripts, FAQs and JSON-LD; any lesson's or article's own content (only `related.lessons` is added to articles); titles and descriptions (Q33 changes three titles); course pages; assets/pricing.js; the sitemap generator.
 
 SUCCESS CONDITION:
 - `grep -c 'href="/academy/sports-betting/module-5/"' tools/accumulator-calculator/index.html` ≥ 1; `grep -c 'href="/academy/poker/module-2/"' tools/poker-odds/index.html learn/how-to-calculate-pot-odds/index.html` ≥ 1 for each; `grep -c 'href="/everyday/tax/module-2/"' tools/child-benefit/index.html` ≥ 1.
@@ -1063,12 +1063,12 @@ SUCCESS CONDITION:
 STOP IF: Q31 is not merged (the tax lessons must exist); a tool page has no single <main> to put the markers in; the tile markup needs CSS that /assets/lesson.css or four-signs.css doesn't already give lesson and tool pages; a lesson page's notices (gambling, crypto) would end up on a page that doesn't already carry them; any test fails other than under the mutations.
 ```
 
-## Q33. Four titles matched to what people search for (CC implements)
+## Q33. Three titles matched to what people search for (CC implements)
 
 Branch: `q/search-titles`, from `main` after Q32.
 
 ```
-TASK: Change the title (and its og:title and twitter:title where present) of four pages to the wording people search with, per Search Console.
+TASK: Change the title (and its og:title and twitter:title where present) of three pages to the wording people search with, per Search Console.
 
 ROOT CAUSE: Search Console, 90 days to 13 Dec 2026: the overround article ranks about 9 for "the overround" (671 impressions) and "overround" (331), but gets 0.1% CTR, and its title opens with "How bookmaker odds work". The Lottery course page ranks 9.4 for "lottery mathematics" (386 impressions, no clicks) under the title "Lottery Maths — …". The accumulator calculator's searches are "acca odds", "acca calculator", "accumulator calculator" and "accumulator odds calculator", and its title ends "true cost", which nobody searches. Jon asked for this on 15 Dec, and the new wording is his to approve: it is approved by his starting this run.
 
