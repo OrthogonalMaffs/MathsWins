@@ -961,7 +961,7 @@ SUCCESS CONDITION:
 STOP IF: lesson.js or any page script needs pricing.js or mwAuth to show a free page; an academy or article page changes by any byte after the build; build-partials.js cannot give a page notices without a course page and the fix would change how academy lessons get theirs; the access-ladder test cannot run lesson.js against a free page without restructuring it; any test fails other than under the mutations.
 ```
 
-## Q30. Page sign-in buttons owned by mw-auth.js, so none is dead when signed in (CC implements)
+## Q30. Page sign-in buttons owned by mw-auth.js, so none is dead when signed in (CC implements) (Done: #94)
 
 Branch: `q/signin-buttons`, from `main` at 22d88db (#93).
 
@@ -993,7 +993,7 @@ SUCCESS CONDITION:
 STOP IF: updateUI is not called on every sign-in change (sign in, sign out, session expiry, restore by link); the stand-in page used by the existing tests cannot run updateUI without restructuring; any page other than restore and account has its own sign-in button; any test fails other than under the mutations.
 ```
 
-## Q31. Everyday Maths: UK Tax as five free lessons (PC-built)
+## Q31. Everyday Maths: UK Tax as five free lessons (PC-built) (Done: #95)
 
 Branch: `q/everyday-tax`, from `main` after Q30. PC's commit: 438acd9 on `pc/everyday-tax` (one commit on 22d88db, #93; its tree is 77d0fb66e56f9dfed284f29a1d163d96e32a8323).
 
@@ -1024,7 +1024,7 @@ SUCCESS CONDITION:
 STOP IF: the cherry-pick conflicts in anything but PROJECT.md (a PROJECT.md conflict: keep both sides' text and say so); any test fails other than under the mutations; the build writes a topic page for any topic other than tax; a figure in SUCCESS CONDITION differs on the built page.
 ```
 
-## Q32. Links between tools, articles and lessons, generated from one declaration (CC implements)
+## Q32. Links between tools, articles and lessons, generated from one declaration (CC implements) (Done: #96)
 
 Branch: `q/lesson-links`, from `main` after Q31.
 
@@ -1063,7 +1063,7 @@ SUCCESS CONDITION:
 STOP IF: Q31 is not merged (the tax lessons must exist); a tool page has no single <main> to put the markers in; the tile markup needs CSS that /assets/lesson.css or four-signs.css doesn't already give lesson and tool pages; a lesson page's notices (gambling, crypto) would end up on a page that doesn't already carry them; any test fails other than under the mutations.
 ```
 
-## Q33. Three titles matched to what people search for (CC implements)
+## Q33. Three titles matched to what people search for (CC implements) (Done: #97)
 
 Branch: `q/search-titles`, from `main` after Q32.
 
@@ -1089,4 +1089,146 @@ SUCCESS CONDITION:
 - Each page's og:title equals its title without " | MathsWins". Build check clean; every test passes (test-seo's 60-character limit included).
 
 STOP IF: a title is generated from somewhere other than the file named and changing it would change other pages; test-seo.js fails on length or uniqueness; any other test fails.
+```
+
+Q34 (`{tax year}` in the shared fill(), #98) and Q35 (next-module links, #99) were sent straight to a cloud session on 15 Dec and are merged; they never sat in this file.
+
+## Q36. Everyday Maths: Pension maths as four free lessons (PC-built)
+
+Branch: `q/everyday-pensions`, from `main` at b187ca4 (#99). PC's commit: 5c8ae4a on `pc/everyday-pensions` (one commit on b187ca4; its tree is 5b35de87ee4860ff1f0ca8e5499e88aae494dff0).
+
+```
+TASK: Land PC's Pension maths rebuild (four free lesson pages and the generated topic page) by cherry-picking 5c8ae4a onto main.
+
+ROOT CAUSE: everyday/pensions/index.html is hand-written maths with no link to assets/tax-rates.js and no checked working. PC's audit (15 Dec) found it lists relief of 62% in the £100,000 band under relief at source, which never returns National Insurance (60% is right; the 2% NI comes only with salary sacrifice); presents a 5% employer match on the whole salary as the norm and calls it a "200% return" (the legal minimum is 8% of qualifying earnings, at least 3% from the employer); labels the £60,000 annual allowance "2025/26" on a 2026/27 site; and quotes unsourced annuity rates, "10–20% more" from shopping around, enhanced-annuity uplifts and a "4% rule" with a 95% success chance. The pension and automatic enrolment figures it types are in no shared table.
+
+CLASS CHECK: Two class fixes, both in shared layers. (1) Pension figures are tax-table figures that more than one page needs (this topic, the pension gap and salary sacrifice tools, the Tax topic); typing them per page is how the "2025/26" label drifted. They go into assets/tax-rates.js as `pension` and `autoEnrolment`, each with its GOV.UK source and checked date, and the lessons take them by path. (2) Q35's generated "Back to <topic>" link put "Back to Pension maths" on Module 4, which test-headings.js failed as Title Case: its NAMES list holds the course names typed by hand and no topic names. test-headings.js now adds every course and topic name from the data the lesson build uses (pricing.js and scripts/data/everyday.js), so a new course or topic needs no entry. The content itself sits on Q29's free-series layer, checked by the shared lesson tests.
+
+EXACT CHANGE:
+1. Confirm origin/pc/everyday-pensions is at 5c8ae4a, one commit on b187ca4, with tree 5b35de87ee4860ff1f0ca8e5499e88aae494dff0.
+2. From main, make q/everyday-pensions and cherry-pick 5c8ae4a. It changes 24 files:
+   - New: scripts/data/everyday/pensions/01.js–04.js; built everyday/pensions/module-1/ to module-4/.
+   - assets/tax-rates.js: new `pension` and `autoEnrolment` sections (figures, sources, checked dates).
+   - scripts/test-headings.js: course and topic names added to NAMES from lessons.context().
+   - scripts/test-lessons.js: RELIES_ON gains 'pensions/01'–'pensions/04' (empty, as every non-poker lesson).
+   - scripts/data/everyday.js: the pensions topic's description only.
+   - scripts/data/tools.js: pension-gap gains lessons ['pensions/2', 'pensions/4']; salary-sacrifice gains 'pensions/1'.
+   - scripts/data/articles/salary-sacrifice-explained.js: related.lessons gains 'pensions/1'.
+   - scripts/data/everyday/tax/02.js and 04.js: the link to Pension maths now points at /everyday/pensions/module-1/.
+   - Rebuilt: everyday/pensions/index.html (now generated by build-everyday.js), everyday/tax/module-2/ and module-4/, learn/salary-sacrifice-explained/, tools/pension-gap/, tools/salary-sacrifice/, sitemap.xml.
+   - PROJECT.md: §Technical Stack's tax-figures row and §Catalogue's Everyday Maths line.
+3. Run `node scripts/build.js` (commit any regenerated page in the same branch and say so), then `node scripts/build.js --check` and every test.
+4. Mutations, each restored: (a) in scripts/data/everyday/pensions/02.js, change potA's formula from 'yearly * (fA - whole) / g' to 'yearly * fA / g', rebuild: test-lessons.js must fail; (b) in assets/tax-rates.js set pension.annualAllowance to 60001 without rebuilding: `node scripts/build.js --check` must fail; (c) in scripts/test-headings.js remove the block that adds course and topic names: test-headings.js must fail on everyday/pensions/module-4/.
+5. Check everyday/pensions/ and module-1 to module-4 at 390px (python3 -m http.server and Playwright): no horizontal scroll.
+6. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: any other topic in everyday/ (mortgages, compound-interest, inflation, probability keep their hand-written pages); the lesson build, lessons-index.js, build-everyday.js, lesson.js; the pension gap and salary sacrifice tools' own calculators and text (only their generated LESSON-LINKS blocks change); the hand-typed course names already in NAMES (report them as now redundant; don't remove them); the wording of the content files (if a test fails on wording, STOP and report: PC fixes content).
+
+SUCCESS CONDITION:
+- `ls everyday/pensions` lists index.html and module-1 to module-4; `grep -c 'data-series="free"' everyday/pensions/module-*/index.html` gives 1 for each.
+- `grep -c "lesson-buy\|buy.stripe.com\|pricing.js" everyday/pensions/module-*/index.html` gives 0 for each.
+- `grep -c "2025/26" everyday/pensions/index.html everyday/pensions/module-*/index.html` gives 0 for every file.
+- Module 1 shows "£80", "£58" and "£6,000" (the relief on £10,000 at £110,000); Module 2 shows "£2,300.80" and "£289,919"; Module 3 shows "£1,073,100" and "£4,460"; Module 4 shows "21.6" and "7.0%".
+- `grep -c 'href="/everyday/pensions/module-1/"' tools/salary-sacrifice/index.html learn/salary-sacrifice-explained/index.html everyday/tax/module-2/index.html` gives at least 1 for each; `grep -c 'href="/everyday/pensions/module-2/"' tools/pension-gap/index.html` gives at least 1.
+- Module 4 ends with "Back to Pension maths", and test-headings passes.
+- Build check clean; every test passes; each mutation fails and is restored; no horizontal scroll at 390px.
+
+STOP IF: the cherry-pick conflicts in anything but PROJECT.md (a PROJECT.md conflict: keep both sides' text and say so); any test fails other than under the mutations; the build writes a topic page for any topic other than tax and pensions; a figure in SUCCESS CONDITION differs on the built page.
+```
+
+## Q37. Three documentation gaps (CC implements)
+
+Branch: `q/docs-gaps`, from `main` after Q36.
+
+```
+TASK: Bring lesson-standard.md, directory-structure.md and PROJECT.md Open Item 11 into line with the code.
+
+ROOT CAUSE: Three documents describe the code as it was. (1) Q34 (#98) made {tax year} a token of the shared fill(), used by lessons and articles alike, but only article-standard.md mentions it; lesson-standard.md's "Tax figures" section doesn't. (2) Q35 (#99) added scripts/test-lesson-next.js; directory-structure.md's tree doesn't list it (CC reported this in #99). (3) PROJECT.md Open Item 11 says the Poker course page's stylesheet "still carries the old engine's unused rules (.les-top, .hud, .pbar, .an, .res and the like)". On main the page has no <style> block (it links fonts.css, four-signs.css and maths-box.css only), and `grep -rln "\.les-top\|\.hud\b\|\.pbar" assets/*.css academy/*/index.html` finds nothing: the rules went with the redesign.
+
+CLASS CHECK: Local. Each is one stale passage in one document; no code changes.
+
+EXACT CHANGE:
+1. .claude/rules/lesson-standard.md, section "Tax figures": add one sentence: "`{tax year}` in any text is the table's year, written by the shared `fill()` for lessons and articles alike; a lesson with no tax table that uses it fails the build, and `fill()` refuses any other single-brace `{word}` token."
+2. .claude/rules/directory-structure.md, scripts/ tree: after the `test-lesson-links.js` line add `test-lesson-next.js               # Every lesson ends with one link: to the next module, or back to its course or topic page`, aligned with its neighbours.
+3. PROJECT.md, Open Item 11: replace the sentence beginning "The course page's stylesheet still carries the old engine's unused rules" with "The old engine's unused stylesheet rules went with the Four Signs redesign: the course page has no <style> block of its own (checked 15 Dec 2026)."
+
+DO NOT TOUCH: any code, test or page; any other passage of the three files; CLAUDE.md.
+
+SUCCESS CONDITION:
+- `grep -c "{tax year}" .claude/rules/lesson-standard.md` gives at least 1.
+- `grep -c "test-lesson-next.js" .claude/rules/directory-structure.md` gives 1.
+- `grep -c "still carries the old engine" PROJECT.md` gives 0.
+- `node scripts/test-ground-truth.js` passes (no count, price or link count written into the rules); build check clean; every test passes.
+
+STOP IF: academy/poker/index.html has a <style> block or any of .les-top, .hud, .pbar, .an, .res is still defined in a stylesheet it loads (then Open Item 11 is not stale: report, don't edit it).
+```
+
+## Q38. Tool working lines that fit a phone, by one shared rule (CC implements)
+
+Branch: `q/tool-line-lengths`, from `main` after Q37.
+
+```
+TASK: Make the shared tool runner fit every line of working to the 38-character maths-box width, and make the tool tests fail on any line that doesn't, closing PROJECT.md Open Item 15.
+
+ROOT CAUSE: Lesson pages are held to 38 characters a maths-box line (content-checks.js, MB_MAX; lines wider than that wrap on a 320px phone), but nothing holds the lesson tools to it. Each tool builds its own lines; only lesson-tools.js's sumLines() breaks a line, and only lines it builds itself, at 34 characters. PC ran every tool test on main (b187ca4) with a probe in tool-harness.js recording any maths-box line over 38: 3,485 distinct lines across 30-plus tools, up to 90 characters (most at large inputs: value 357, poolloss 350, lines 278, bjdrill 190, cryptomix 172, freebet 153). Examples: "Fees less the loss: £139,078.42 − £0.00 = £139,078.42"; "Hard 15 against a dealer 10: stand, not hit: £0.33".
+
+CLASS CHECK: Yes, twice over. The same bug shape is in most of the tools (two or more components), and the missing check is in shared infrastructure (tool-harness.js, which every tool test uses). Patching tools one by one is the wrong answer. The fix is one line-fitting rule in the shared runner, which every tool's maths boxes pass through, and one check in the shared harness.
+
+EXACT CHANGE:
+1. scripts/content-checks.js: export MB_MAX (38) at module level, alongside what make() already returns. Nothing else changes there.
+2. assets/lesson-tools.js: a constant MB_MAX = 38 and one function fitLine(line), applied to every line in mathsBox() before it joins them:
+   - a line of MB_MAX characters or fewer is returned as it is;
+   - otherwise, if it contains " = ", it becomes [left of the last " = ", "  = " + right of it];
+   - then, if the first part is still over MB_MAX and contains ": " (a label), it becomes [label + ":", "  " + the rest] (the label line keeps its colon; working-check reads label lines as labels, as on lesson pages);
+   - a part still over MB_MAX is left as it is, for the test to report.
+   sumLines() keeps its own 34-character rule.
+3. scripts/tool-harness.js, use(): collect every maths-box line over MB_MAX (from content-checks.js). A new list in tool-harness.js, LONG_LINES_ALLOWED = { <tool name>: '<reason>' }, may only shrink. The harness, on process exit, sets a failing exit code and prints each tool, with up to three example lines, that showed a long line and isn't in the list, and each listed tool that showed none (stale entry).
+4. Fill LONG_LINES_ALLOWED with exactly the tools that still show a long line after step 2, each with the reason "a figure wider than the box at large inputs", and list them in the report with an example line each. Change no tool's own code to shorten its lines.
+5. A test in scripts/test-tool-numbers.js (or a new scripts/test-tool-lines.js): fitLine() leaves a short line alone; splits "A: £1 + £2 + £3 + £4 + £5 + £6 + £7 + £8 = £36" at its last " = "; splits a long label off its working; and lesson-tools.js's MB_MAX equals content-checks.js's.
+6. An existing has() expectation in a tool test that fails only because its line is now split may be changed to the split form of the same text; list each such change in the report.
+7. PROJECT.md Open Item 15: replace "Still open: tool working lines wrap on a 320px phone when fields are at their limits (ordinary inputs are unaffected)." with a sentence saying lines are now fitted by lesson-tools.js's fitLine() and checked by tool-harness.js, and naming the tools still in LONG_LINES_ALLOWED. .claude/rules/lesson-standard.md §Tool: one line on fitLine() and the harness check.
+8. Run node scripts/build.js, the build check and every test. Check one tool with a long working line at 390px and 320px (a lesson tool and /tools/free-bet-calculator/): no horizontal scroll.
+9. Mutations, each restored: (a) make fitLine() return its input unchanged: the harness must fail on tools not in the list; (b) add a tool that shows no long line to LONG_LINES_ALLOWED: the harness must fail (stale entry); (c) set lesson-tools.js's MB_MAX to 40: the new test must fail.
+
+DO NOT TOUCH: any engine (assets/*-engine.js); any tool's own working text beyond what mathsBox() does to it; tool-numbers.js's rounding; lesson content files; content-checks.js beyond the export.
+
+SUCCESS CONDITION:
+- Every tool test passes with the harness check in place; `grep -c "LONG_LINES_ALLOWED" scripts/tool-harness.js` ≥ 1, and the report lists its tools and gives the count before (3,485 distinct lines on main) and after.
+- The three fitLine() cases in step 5 pass; each mutation fails and is restored.
+- Build check clean; every test passes; no horizontal scroll at 390px or 320px on the two pages checked.
+
+STOP IF: working-check.js reports a line of working that no longer gives its result after the split (the split changed how working is read: report the tool and line, don't change working-check.js); more than ten tools would need to go into LONG_LINES_ALLOWED (report the list and stop: PC will look at input limits instead); a tool's maths boxes don't pass through mathsBox().
+```
+
+## Q39. JSON-LD on every indexable page, generated from the page's own head (CC implements)
+
+Branch: `q/page-jsonld`, from `main` after Q38.
+
+```
+TASK: Give the seven game pages and the privacy notice a JSON-LD block written by a generator from each page's own title, description and canonical, and make test-seo.js fail any indexable page without JSON-LD.
+
+ROOT CAUSE: Eight indexable pages carry no JSON-LD: games/countdown-numbers, games/cryptarithmetic-club, games/dont-press-it, games/memory-matrix, games/rps-vs-machine, games/sudoku-duel, games/towers-of-hanoi, and privacy/ (`grep -rL 'application/ld+json' --include=index.html .`, less the five noindex pages). audit-seo.js reports "13 pages with none" but test-seo.js doesn't fail on it, so nothing stops a new page shipping without it.
+
+CLASS CHECK: Yes. The missing safety is in shared infrastructure: test-seo.js checks every indexable page for title, description, canonical and Open Graph, but not for JSON-LD. And hand-writing eight blocks would type each page's name and description a second time, which drifts when a title changes (Q33 just changed three). The fix is the check in test-seo.js, and one generator that builds the block from the head tags each page already has.
+
+EXACT CHANGE:
+1. New scripts/build-page-jsonld.js (with --check, registered in build.js after build-lesson-links.js and before build-partials.js): for every page carrying the marker pair <!-- gen:page-jsonld --><!-- /gen:page-jsonld --> in its <head>, write between them one <script type="application/ld+json"> block from the page's own <title> (less " | MathsWins"), meta description and canonical:
+   - a page under games/: {"@context":"https://schema.org","@type":"WebApplication","name","description","url","applicationCategory":"GameApplication","operatingSystem":"Any","isAccessibleForFree":true};
+   - any other page: {"@context":"https://schema.org","@type":"WebPage","name","description","url"}.
+   A page with the markers but no title, description or canonical is a build error. Escape "<" as <, as build-lessons.js does.
+2. Add the marker pair to the <head> of the eight pages named in ROOT CAUSE, and run the build.
+3. scripts/test-seo.js: fail any indexable page with no JSON-LD block; self-tests: a page without one fails; a noindex page without one passes.
+4. A new scripts/test-page-jsonld.js: each marked page's block is the generator's output and parses; changing a marked page's <title> without rebuilding fails `node scripts/build.js --check`.
+5. .claude/rules/directory-structure.md: the new scripts. CLAUDE.md "Building pages": one line on the marker pair. PROJECT.md: the build-step row.
+6. Run node scripts/build.js, the build check and every test.
+7. Mutations, each restored: (a) remove the marker pair from games/sudoku-duel/index.html and its block: test-seo.js must fail; (b) edit games/memory-matrix/index.html's <title> without rebuilding: `node scripts/build.js --check` must fail; (c) delete privacy/index.html's canonical: the build must fail.
+
+DO NOT TOUCH: any page that already has JSON-LD (the tools, lessons, articles, course pages, home page, hubs); the games' own scripts and markup outside <head>; the noindex pages; the page titles and descriptions themselves.
+
+SUCCESS CONDITION:
+- `grep -rL 'application/ld+json' --include=index.html .` lists only account/, terms/, restore/, qf-dapp/ and learn/why-your-pay-rise-is-making-you-poorer/ (all noindex).
+- `node scripts/audit-seo.js` reports 5 pages with no JSON-LD (was 13), 0 that do not parse.
+- Build check clean; every test passes; each mutation fails and is restored.
+
+STOP IF: any of the eight pages lacks a <title>, meta description or canonical (report it; don't write one); a game page's <head> is shared with another page or generated by something else; test-seo.js's change fails any page other than the eight.
 ```
