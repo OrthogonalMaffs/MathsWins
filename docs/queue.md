@@ -1163,7 +1163,9 @@ SUCCESS CONDITION:
 STOP IF: academy/poker/index.html has a <style> block or any of .les-top, .hud, .pbar, .an, .res is still defined in a stylesheet it loads (then Open Item 11 is not stale: report, don't edit it).
 ```
 
-## Q38. Tool working lines that fit a phone, by one shared rule (CC implements) (Deferred: skip)
+## Q38. Tool working lines that fit a phone, by one shared rule (CC implements) (Dropped: skip)
+
+**Jon, 15 Dec: accept the wrapping.** Long tool working lines wrap on narrow phones (maths-box.css's pre-wrap), with no sideways scroll; kept as a to-do in PROJECT.md Open Item 15 (Q49 step 5 rewords it). `q/tool-line-lengths` can be deleted.
 
 **CC: skip this contract and go on to Q39.** It stopped on its own STOP IF on 15 Dec (33 tools still over 38 characters after fitLine(); most long lines have no " = " or label to split on; the probability checks, bjplay and the lottery places check read whole lines). Its work stays on `q/tool-line-lengths` (14329a4), unmerged; leave that branch alone. PC will reissue it as a new contract after a design decision. The two counts differ because PC's probe counted distinct line shapes (digits normalised), 3,485, and CC counted distinct lines, 46,386; both are right for what they counted.
 
@@ -1535,7 +1537,7 @@ EXACT CHANGE:
 2. A new scripts/test-rule-tools.js: each of the five tools, through a stand-in page, gives hand-worked results at three inputs each (for example: 12,000 business miles by car is 10,000 × the first rate + 2,000 × the second, read from the table; a VAT turnover of the registration threshold plus £1 in the rolling 12 months crosses it; a Tax-Free Childcare payment of £8,000 gets the yearly cap); and none types a figure the table holds.
 3. Run node scripts/build.js, the build check and every test; check childcare-costs at 390px.
 4. Mutations, each restored: (a) type a free-hours figure back into childcare-costs: test-tax-rates.js or test-rule-tools.js must fail; (b) change the mileage tool to use the first rate for all miles: test-rule-tools.js must fail.
-5. tools-list.md: every tool is tested, and how. PROJECT.md: the tools line, and close any open item this completes.
+5. tools-list.md: every tool is tested, and how. PROJECT.md: the tools line, and close any open item this completes. Also reword Open Item 15 to: "To do, accepted for now (Jon, 15 Dec 2026): a tool's long working lines wrap on a narrow phone; maths-box.css's pre-wrap keeps the page from scrolling sideways. A fix would break long lines at operators and teach the tool tests to read working across lines; the attempt is recorded in docs/queue.md, Q38."
 
 DO NOT TOUCH: the tools moved in Q45–Q48; the tools' text and layout beyond the figures they read; the figures' values (move them; if one looks out of date, report it rather than change it).
 
