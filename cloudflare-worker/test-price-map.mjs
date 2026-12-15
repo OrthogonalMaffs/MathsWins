@@ -4,6 +4,8 @@
 // 1. mapPrice() returns exactly the expected { key, value } for every Stripe
 //    price ID, and null for an unknown ID.
 // 2. Every amount below matches /assets/pricing.js (course tiers and Premium).
+// 3. worker.js's copy of the two Premium Payment Links (LIFETIME_LINK,
+//    ANNUAL_LINK) equals pricing.js's links.lifetime and links.annual.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -94,4 +96,12 @@ for (const c of P.courses) {
   }
 }
 
-console.log(`OK: ${TABLE.length} price IDs map as contracted; unknown ID returns null with a warning; ${compared} amounts match pricing.js.`);
+// --- 3. the Worker's Premium links vs /assets/pricing.js ---
+for (const [name, key] of [['LIFETIME_LINK', 'lifetime'], ['ANNUAL_LINK', 'annual']]) {
+  const lm = new RegExp('^const ' + name + " = '([^']*)';", 'm').exec(worker);
+  assert.ok(lm, `${name} not found in worker.js`);
+  assert.ok(P.links && P.links[key], `pricing.js has no links.${key}`);
+  assert.equal(lm[1], P.links[key], `worker.js ${name} differs from pricing.js links.${key}`);
+}
+
+console.log(`OK: ${TABLE.length} price IDs map as contracted; unknown ID returns null with a warning; ${compared} amounts match pricing.js; the Worker's two Premium links match pricing.js.`);

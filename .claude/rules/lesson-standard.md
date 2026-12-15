@@ -111,7 +111,7 @@ A lesson may end with a calculator: `tool: { name, intro }`. It is built after t
 ## Access
 - The built page is `<main class="lesson locked" data-course data-module>`. `lesson.js` asks `mwAuth.canOpen(course, module)` and removes `locked` when it allows the module. Neither the page nor `lesson.js` reads a purchase flag.
 - Locked, the page shows the title, the roadmap, "By the end you can…" and the buy panel; everything inside `.paid` is hidden. Open, the buy panel is hidden.
-- The buy panel is the standard `#mw-buy-section`, one box per tier, with prices and ranges from `pricing.js`. Its payment links are read from the course page's buy section at build time, which stays the one place a link is written.
+- The buy panel is the standard `#mw-buy-section`, one box per tier, with prices and ranges from `pricing.js`. Its payment links come from the course's `links` in `pricing.js`, the one place a link is written, and each carries `data-link`.
 - The first module of a course is free: its lesson is built unlocked, with no buy panel.
 - The lesson's text is in the page's HTML whether or not it is shown, as with every course (PROJECT.md §Open Items, tier enforcement). The JSON-LD marks the `.paid` part as not free.
 - A module with a lesson page has a link card on its course page and no content there (`academy-courses.md`).

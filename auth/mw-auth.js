@@ -605,7 +605,7 @@
       var box = boxes[i];
       var tier = box.getAttribute('data-tier');
       var covered = !!owned && Object.prototype.hasOwnProperty.call(ladder, tier) && ladder[tier] <= ladder[owned];
-      var link = box.querySelector('a[href*="buy.stripe.com"]');
+      var link = box.querySelector('a[data-link]');
       var label = box.querySelector('.mw-owned-label');
       if (link) {
         if (!link.hasAttribute('data-mw-display')) link.setAttribute('data-mw-display', link.style.display || '');
@@ -627,21 +627,14 @@
   // Inject upgrade credit promo codes into Premium payment links
   // ---------------------------------------------------------------------------
 
-  var PREMIUM_LINK_LIFETIME = 'buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m';
-  var PREMIUM_LINK_ANNUAL = 'buy.stripe.com/4gMcMY4YZdS7bR9gPncwg0n';
-
+  // A Premium link is an <a data-link="lifetime"> or <a data-link="annual">
+  // (its href is written from /assets/pricing.js by scripts/build-pay-links.js).
   function injectUpgradeCredit() {
     var token = getSession();
     if (!token) return;
 
     // Only fetch if there are Premium links on this page
-    var allLinks = document.querySelectorAll('a[href*="buy.stripe.com"]');
-    var premiumLinks = [];
-    allLinks.forEach(function (a) {
-      if (a.href.indexOf(PREMIUM_LINK_LIFETIME) !== -1 || a.href.indexOf(PREMIUM_LINK_ANNUAL) !== -1) {
-        premiumLinks.push(a);
-      }
-    });
+    var premiumLinks = Array.prototype.slice.call(document.querySelectorAll('a[data-link="lifetime"], a[data-link="annual"]'));
     if (premiumLinks.length === 0) return;
 
     apiGet('/auth/upgrade-credit', token)
@@ -656,14 +649,15 @@
           // Base prices come from /assets/pricing.js (window.MW_PRICES) when the page loads it;
           // pages without it fall back to the base price the API returned.
           var MP = window.MW_PRICES;
-          if (a.href.indexOf(PREMIUM_LINK_LIFETIME) !== -1 && data.lifetimeEffective < data.lifetimePrice) {
+          var which = a.getAttribute('data-link');
+          if (which === 'lifetime' && data.lifetimeEffective < data.lifetimePrice) {
             var text = a.textContent || a.innerText;
             var lifeBase = '£' + (MP ? MP.lifetime : data.lifetimePrice).toFixed(2);
             if (text.indexOf(lifeBase) !== -1) {
               a.textContent = text.replace(lifeBase, '£' + data.lifetimeEffective.toFixed(2));
             }
           }
-          if (a.href.indexOf(PREMIUM_LINK_ANNUAL) !== -1 && data.annualEffective < data.annualPrice) {
+          if (which === 'annual' && data.annualEffective < data.annualPrice) {
             var text2 = a.textContent || a.innerText;
             var annBase = '£' + (MP ? MP.annual : data.annualPrice).toFixed(2);
             if (text2.indexOf(annBase) !== -1) {

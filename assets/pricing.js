@@ -13,6 +13,12 @@
  *   engines and link previews show: scripts/build-course-meta.js writes it into
  *   the course page's description and og:description tags.
  * - auth/mw-auth.js reads annual/lifetime from window.MW_PRICES.
+ * - `links` holds every Stripe Payment Link: P.links (annual, lifetime) and, on
+ *   each course, one link per key of its `tiers`. A page's payment link is an
+ *   <a data-link="<key>"> (annual, lifetime or <slug>.<tier>); its href is
+ *   written from here by scripts/build-pay-links.js, and code finds a link by
+ *   that attribute, never by its URL. cloudflare-worker/worker.js keeps its own
+ *   copy of the two Premium links, checked against these by test-price-map.mjs.
  * - `unlocks` is the access ladder for a tiered course: tier -> the highest
  *   module that tier opens (it opens every module from 1 up to that number).
  *   Module 1 is always free. The keys are the tier names the Worker stores in
@@ -31,10 +37,12 @@
   var P = {
     annual: 99.99,
     lifetime: 149.99,
+    links: { annual: 'https://buy.stripe.com/4gMcMY4YZdS7bR9gPncwg0n', lifetime: 'https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m' },
     courses: [
     {
       slug: 'blackjack', name: "BLACKJACK ACADEMY", accent: 'var(--gold)', modules: 11,
       tiers: { basic: 6.99, advanced: 12.99, master: 17.99 },
+      links: { basic: 'https://buy.stripe.com/eVq9AMezzaFV9J1gPncwg0B', advanced: 'https://buy.stripe.com/8x2aEQ0IJ01h1cv9mVcwg0C', master: 'https://buy.stripe.com/14A9AM1MN7tJ08reHfcwg0D' },
       unlocks: { basic: 4, advanced: 7, master: 11 },
       desc: "The value of every play, worked out hand by hand; insurance and side bets; what each table rule costs; swings and ruin; and card counting with index plays.",
       tile: "The value of every play, worked out hand by hand, and what each table rule does to the house edge.",
@@ -44,6 +52,7 @@
     {
       slug: 'poker', name: "POKER SCHOOL", accent: 'var(--green)', modules: 21,
       tiers: { basic: 6.99, advanced: 12.99, master: 17.99, pro: 24.99 },
+      links: { basic: 'https://buy.stripe.com/eVq00c7775lBbR9eHfcwg0o', advanced: 'https://buy.stripe.com/8x228k0IJ01h7AT7eNcwg0q', master: 'https://buy.stripe.com/8x2cMYcrr3dt9J156Fcwg0r', pro: 'https://buy.stripe.com/7sY4gs2QR3dt1cv56Fcwg0p' },
       unlocks: { basic: 7, advanced: 14, master: 17, pro: 21 },
       desc: "Pot odds, equity vs range, GTO, ICM, Nash push/fold, bankroll and Kelly. 21 modules. The house doesn't play against you: it takes a fee, and your edge comes from your opponents' mistakes.",
       tile: "Pot odds, equity and ranges: the maths of a card game played against other players.",
@@ -53,6 +62,7 @@
     {
       slug: 'sports-betting', name: "SPORTS BETTING MATHS", accent: 'var(--blue)', modules: 16,
       tiers: { basic: 6.99, advanced: 12.99, master: 17.99 },
+      links: { basic: 'https://buy.stripe.com/00w9AM1MNeWbf3lbv3cwg0y', advanced: 'https://buy.stripe.com/eVqcMY6339BR6wPdDbcwg0z', master: 'https://buy.stripe.com/5kQ7sEbnn3dtaN5eHfcwg0A' },
       unlocks: { basic: 5, advanced: 11, master: 16 },
       desc: "Odds and implied probability, the bookmaker's margin, value, accumulators, Poisson goal models, Asian handicaps, Kelly staking, exchanges, free bets, hedging and in-play prices. 16 modules.",
       tile: "Implied probability, the bookmaker's margin, expected value and staking, from reading a price to betting in-play.",
@@ -62,6 +72,7 @@
     {
       slug: 'roulette', name: "ROULETTE REALITY CHECK", accent: 'var(--red)', modules: 5,
       tiers: { full: 3.99 },
+      links: { full: 'https://buy.stripe.com/cNi14gfDD6pF3kD56Fcwg0v' },
       desc: "Every bet's 2.70% edge, the Martingale and other systems worked out exactly, how often streaks happen, and what a session costs on average.",
       tile: "A wheel where every bet has the same 2.70% edge, and no betting system changes it.",
       meta: "5 modules on the maths of roulette: every bet's 2.70% edge, the Martingale and other systems worked out exactly, streaks, and what a session costs.",
@@ -70,6 +81,7 @@
     {
       slug: 'craps', name: "CRAPS DECODED", accent: 'var(--gold)', modules: 5,
       tiers: { full: 3.99 },
+      links: { full: 'https://buy.stripe.com/dRm6oA1MN7tJ5sL6aJcwg0u' },
       desc: "Two-dice chances, the pass line worked out exactly, why odds bets have no edge, the edge on every bet from 1.36% to 16.67%, and what an hour of play costs.",
       tile: "Two dice, and bets with edges from 0% to 16.67% on the same table.",
       meta: "5 modules on the maths of craps: two-dice chances, the pass line, odds bets, the edge on every bet, and what an hour at the table costs.",
@@ -78,6 +90,7 @@
     {
       slug: 'slots', name: "SLOTS MATHS", accent: '#e040fb', modules: 7,
       tiers: { full: 1.99 },
+      links: { full: 'https://buy.stripe.com/8x29AM633aFVaN5cz7cwg0t' },
       desc: "What a return to player means, counted from the reels and pay table; near misses on fair reels; volatility; free spins and jackpots valued; a whole session worked out exactly.",
       tile: "What return to player means, counted from a game's reels; near misses on fair reels; and what a session costs.",
       meta: "7 modules on the maths of slot machines: what RTP means, reels and pay tables, near misses, volatility, features, jackpots and a whole session.",
@@ -86,6 +99,7 @@
     {
       slug: 'lottery', name: "LOTTERY MATHS", accent: '#facc15', modules: 6,
       tiers: { full: 1.99 },
+      links: { full: 'https://buy.stripe.com/4gMcMYcrr3dtaN59mVcwg0s' },
       desc: "Two rounds, 6 from 59: counting the lines, what a £2 line is worth, lucky and hot numbers, syndicates and Must Be Won rolldowns, the lifetime cost, and Powerball's 30-year jackpot.",
       tile: "The chance of every prize, what a ticket returns on average, and where the rest of the money goes.",
       meta: "6 modules on lottery maths: two-round Lotto odds, the value of a £2 line (−55%), rolldowns, the £5,200 lifetime cost and Powerball's 30-year jackpot.",
@@ -94,6 +108,7 @@
     {
       slug: 'baccarat', name: "BACCARAT BREAKDOWN", accent: '#b8860b', modules: 4,
       tiers: { full: 1.99 },
+      links: { full: 'https://buy.stripe.com/dRm7sE2QR6pFg7pbv3cwg0l' },
       desc: "How the cards are dealt, the Banker drawing table, Banker, Player and Tie worked out exactly, what commission does, and how often scorecard runs turn up.",
       tile: "Banker, Player and Tie: three bets on the same cards, with edges from about 1% to over 14%.",
       meta: "4 modules on the maths of baccarat: how it is dealt, the three bets and their edges, commission, and what scorecard runs mean.",
@@ -102,6 +117,7 @@
     {
       slug: 'trading', name: "TRADING MATHS", accent: '#10b981', modules: 6,
       tiers: { basic: 6.99, advanced: 12.99 },
+      links: { basic: 'https://buy.stripe.com/14AdR2633g0f5sL8iRcwg0w', advanced: 'https://buy.stripe.com/bJe14g1MN3dt5sL8iRcwg0x' },
       unlocks: { basic: 3, advanced: 6 },
       desc: "The costs of a trade and what leverage does, reward and risk, position sizing and the Kelly fraction, how many trades it takes to know an edge, survivorship, and drawdowns.",
       tile: "Risk and reward, position sizing and the Kelly criterion: the arithmetic of a trade.",
@@ -111,6 +127,7 @@
     {
       slug: 'crypto-trading', name: "CRYPTO TRADING MATHS", accent: '#f97316', modules: 10,
       tiers: { basic: 9.99, advanced: 14.99, master: 24.99 },
+      links: { basic: 'https://buy.stripe.com/fZu28kgHHaFV5sLdDbcwg0E', advanced: 'https://buy.stripe.com/8x228kdvvaFVg7pbv3cwg0G', master: 'https://buy.stripe.com/5kQ5kwcrrcO38EXdDbcwg0F' },
       unlocks: { basic: 4, advanced: 7, master: 10 },
       desc: "Fees and pegs, volatility, leverage and liquidation, liquidity pools and impermanent loss, funding rates, token supply, forced selling, correlation, APR and APY, and fat tails.",
       tile: "Volatility, leverage, funding rates and impermanent loss, worked out.",
@@ -120,6 +137,7 @@
     {
       slug: 'options', name: "OPTIONS MATHS", accent: '#06b6d4', modules: 10,
       tiers: { basic: 9.99, advanced: 17.99, master: 29.99 },
+      links: { basic: 'https://buy.stripe.com/6oU14gcrrdS76wPgPncwg0H', advanced: 'https://buy.stripe.com/5kQ7sEdvvbJZf3l6aJcwg0J', master: 'https://buy.stripe.com/14A28k7778xN4oHaqZcwg0I' },
       unlocks: { basic: 4, advanced: 7, master: 10 },
       desc: "What calls and puts pay, the binomial model and Black-Scholes, the five Greeks, implied volatility, strategies built from several options, the risk of a position, and three worked cases.",
       tile: "Black-Scholes, the Greeks and implied volatility, from first principles.",
