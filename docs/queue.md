@@ -1341,3 +1341,34 @@ SUCCESS CONDITION:
 
 STOP IF: the cherry-pick conflicts in anything but PROJECT.md or a generated page (PROJECT.md: keep both sides' text and say so; a generated page: take either side and rebuild); Q41 is not on main; any test fails other than under the mutations; a figure in SUCCESS CONDITION differs on the built page.
 ```
+
+## Q43. Everyday Maths: Everyday probability as four free lessons (PC-built)
+
+Branch: `q/everyday-probability`, from `main` after Q42. PC's commit: 0923b5c on `pc/everyday-probability`, built on Q42's commit 6cd2559 (tree 11bc82e0e270c621bce7646dde763db5ce08fffd).
+
+```
+TASK: Land PC's Everyday probability rebuild (four free lesson pages and the generated topic page) by cherry-picking 0923b5c onto main after Q42, so that every Everyday Maths topic is on the lesson standard.
+
+ROOT CAUSE: everyday/probability/index.html is the last hand-written Everyday Maths page, with no checked working. Its figures are right (9.0%, 2/3, 23 people, 50.7%), but it states "99% accurate" without saying it means 99% right both for people with the condition and without it; it says "Always switch" without the host's rules the answer depends on; and it makes unsourced claims ("your brain is wired to get probability wrong", "almost everyone, including many doctors").
+
+CLASS CHECK: Local to this topic's content, on the free-series layer and the shared lesson tests; no shared code changes. One figure is typed as an input, the exact 50.7% birthday chance (a product of 23 fractions the formula language can't write), with the content file's header saying how it was worked; the module's own working uses the pairs approximation and says so.
+
+EXACT CHANGE:
+1. Confirm origin/pc/everyday-probability is at 0923b5c, whose parent is 6cd2559 (Q42's commit), with tree 11bc82e0e270c621bce7646dde763db5ce08fffd.
+2. From main (after Q42's merge), make q/everyday-probability and cherry-pick 0923b5c. It changes: new scripts/data/everyday/probability/01.js–04.js and built everyday/probability/module-1/ to module-4/; scripts/data/everyday.js (the probability topic's description); scripts/test-lessons.js (RELIES_ON 'probability/01'–'04'); rebuilt everyday/probability/index.html (now generated) and sitemap.xml; PROJECT.md §Catalogue (and Jon's 15 Dec decision to keep the repossession warning).
+3. Run `node scripts/build.js` (commit any regenerated page and say so), then `node scripts/build.js --check` and every test.
+4. Mutations, each restored: (a) in 01.js change post's formula from 'truePos / allPos' to 'truePos / ill': test-lessons.js must fail; (b) in 02.js change post2's formula to 'top2 / top2': test-lessons.js must fail; (c) move 04.js out of the folder: `node scripts/build.js` must fail (all modules or none).
+5. Check everyday/probability/ and module-1 to module-4 at 390px: no horizontal scroll.
+6. Open the pull request into main; when its checks pass, squash-merge it.
+
+DO NOT TOUCH: every other Everyday Maths topic; the everyday/ hub page; the wording of the content files (if a test fails on wording, STOP and report).
+
+SUCCESS CONDITION:
+- `ls everyday/probability` lists index.html and module-1 to module-4; `grep -c 'data-series="free"' everyday/probability/module-*/index.html` gives 1 for each.
+- No Everyday Maths topic page is hand-written: `ls scripts/data/everyday` lists compound-interest, inflation, mortgages, pensions, probability and tax.
+- Module 1 shows "9.0%", "1,098" and "96.1%"; Module 2 "9.02%" and "90.75%"; Module 3 "66.7%"; Module 4 "253", "50.7%" and "5.9%".
+- `grep -c "Always switch\|wired to get" everyday/probability/index.html everyday/probability/module-*/index.html` gives 0 for every file.
+- Build check clean; every test passes; each mutation fails and is restored; no horizontal scroll at 390px.
+
+STOP IF: the cherry-pick conflicts in anything but PROJECT.md or a generated page (PROJECT.md: keep both sides' text and say so; a generated page: take either side and rebuild); Q42 is not on main; any test fails other than under the mutations; a figure in SUCCESS CONDITION differs on the built page.
+```
