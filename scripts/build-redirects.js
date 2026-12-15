@@ -63,6 +63,7 @@ function render(r, partials) {
     '<html lang="en">\n' +
     '<head>\n' +
     MARK + '\n' +
+    '<!-- Moved ' + esc(r.date) + ' from ' + esc(r.from) + ' to ' + to + ': ' + esc(r.reason) + '. -->\n' +
     '<meta charset="UTF-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
     '<meta name="robots" content="noindex">\n' +
