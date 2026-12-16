@@ -1579,3 +1579,37 @@ SUCCESS CONDITION:
 
 STOP IF: a page shows a percentage in a way percent() can't produce without a change to tool-numbers.js; a page's figures (other than the format of percentages, the three poker-odds labels and the currency sign) change at any baseline grid point; the extended check flags something that is not a shown percentage and can't be told apart without a list of exceptions longer than three.
 ```
+
+## Q51. Salary sacrifice and invoice reserve worked as before-and-after differences; salary-sacrifice copy corrected (CC implements) — run next
+
+Branch: `q/sacrifice-difference`, from `main` after whichever contract is running when this is taken (it touches only the two pages and test-tax-tools.js).
+
+```
+TASK: Make salary-sacrifice's "costs you" figures and invoice-tax-reserve's reserve come from the tax (and NI) at the income before, less the same at the income after, through the shared functions, and correct salary-sacrifice's stale and advisory copy.
+
+ROOT CAUSE: Q45 put both pages on MW_TAX.marginalRate(), the rate of the next pound up. A sacrifice goes down from the salary and an invoice goes up across bands, so one rate is wrong at band edges and across them. Q45's audit shows the result on main: at exactly £12,570 the page now says every £1 sacrificed costs £0.72, though the pound below pays no tax or NI (it costs £1.00, as the old page said); at exactly £100,000 it says 62%, though the pound below pays 40% + 2% (the old 42% was right there). This is the error PC ruled on for child-benefit (Q45 amendment 2) in another form. invoice-tax-reserve's reserve is the invoice × the marginal rate at the year's income, wrong whenever the invoice crosses a band. salary-sacrifice's FAQ (and its FAQPage JSON-LD) also says basic-rate NI is 12% (8% since April 2024, as tax-rates.js holds), calls the saving an "instant return", answers "Usually yes" to whether sacrifice is better (advice), and shows its taper message from exactly £100,000.
+
+CLASS CHECK: Yes: the same shape (an amount × one marginal rate standing for the change in tax over that amount) in three components (child-benefit, fixed in Q45; salary-sacrifice; invoice-tax-reserve). The fix is one shared function in assets/tax-rates.js, T.taxChange(incomeBefore, incomeAfter, opts) returning the income tax, NI (employee or Class 4, as opts says) and, where asked, student loan at each income and their difference, tested; the pages call it and child-benefit is moved onto it too. marginalRate() stays for what it is right for: the "next £1" line in take-home-pay.
+
+EXACT CHANGE:
+1. assets/tax-rates.js: T.taxChange as above, built only from the existing shared functions. scripts/test-tax-rates.js: £100 sacrificed in England from £12,570 changes tax and NI by £0.00; from £50,270 by £28.00; from £100,000 by £42.00; from £110,000 by £62.00; from £150,000 by £47.00; and the child-benefit case £100,000 to £60,000 by £16,000.00 of income tax.
+2. salary-sacrifice: "Every £1 sacrificed costs you only…" and "every £100 into your pension costs you only…" use T.taxChange(salary, salary − 100, …) for a £100 sacrifice, and the yearly figures use the visitor's actual sacrifice; delete the combined-marginal-rate arithmetic. The taper message shows only when the salary is above taperFrom and at or below additionalFrom, and its "less than 40p" sentence is replaced by the worked cost per £1 from T.taxChange.
+3. salary-sacrifice copy, in the page and its FAQPage JSON-LD, with no typed rate (test-tax-rates.js's rule):
+   - "How much tax do I save with salary sacrifice?": "Each £1 sacrificed saves the income tax and National Insurance that £1 of pay would have paid, so the saving depends on where your salary sits. The calculator above works it out at your salary."
+   - "Is salary sacrifice better than personal pension contributions?": "Salary sacrifice also saves National Insurance, which a personal contribution does not. It can also lower things worked out from your salary, such as what a mortgage lender sees. Salary sacrifice explained works through both." with "Salary sacrifice explained" linking /learn/salary-sacrifice-explained/.
+   - Delete the "instant return" sentence; the "costs you" sentence stays, with the worked figure.
+4. invoice-tax-reserve: the reserve is T.taxChange(income, income + invoice, { ni: 'class4' }) (plus student loan where the page offers it); delete the invoice × marginal arithmetic.
+5. child-benefit: its saving calls T.taxChange instead of its own two calculations; figures unchanged.
+6. scripts/test-tax-tools.js: through the stand-in page, salary-sacrifice at £12,570 shows "£1.00" per £1 and "£100.00" per £100; at £100,000 "£0.58" and "£58.00"; invoice-tax-reserve on a £10,000 invoice at a £45,000 year (crossing £50,270) reserves the difference T.taxChange gives, checked against a hand-worked figure in the test; no page under tools/ multiplies an amount by marginalRate() (scan for `marginalRate(` used other than for a displayed rate; list any exception in the test with its reason).
+7. Run node scripts/build.js, the build check and every test; check the two pages at 390px.
+8. Mutations, each restored: (a) make salary-sacrifice use marginalRate() again: test-tax-tools.js must fail at £12,570 or £100,000; (b) make T.taxChange ignore NI: test-tax-rates.js must fail; (c) put "12% NI" back into the FAQ: test-tax-rates.js must fail (add 0.12-as-NI to its retired literals if it doesn't already catch it).
+
+DO NOT TOUCH: take-home-pay's "next £1" line (marginalRate() is right there); the other tools; tax-rates.js's figures.
+
+SUCCESS CONDITION:
+- The step 1 and step 6 figures pass; `grep -c "12%\|instant\|Usually yes" tools/salary-sacrifice/index.html` gives 0.
+- docs/audits/sacrifice-difference.md lists every grid point (scripts/tax-tools-baseline.js) where a figure on the two pages changed against main, with the T.taxChange figure.
+- Build check clean; every test passes; each mutation fails and is restored; no horizontal scroll at 390px.
+
+STOP IF: T.taxChange can't be built from the existing shared functions without changing them; a figure in steps 1 or 6 differs from what the function gives (report both: PC rechecks the hand working); Q48 or Q49 is mid-change in any file this touches (finish or pause that contract first).
+```
