@@ -275,26 +275,39 @@
     return p * c.mainRate - (c.upperLimit - p) * c.fraction;
   };
 
-  // Tax on buying a home: nation is 'england', 'scotland' or 'wales'.
+  // Tax on buying a home, band by band: nation is 'england', 'scotland' or 'wales'.
   // opts: firstTime, additional (you will own more than one home), nonResident (England only).
-  T.propertyTaxOn = function (nation, price, opts) {
-    var r = T.propertyTax[nation], o = opts || {}, bands = r.standard, extra = 0;
-    function banded(bs) {
-      var tax = 0;
-      for (var i = 0; i < bs.length; i++) {
-        if (price > bs[i].from) tax += (Math.min(price, bs[i].to) - bs[i].from) * bs[i].rate / 100;
-      }
-      return tax;
-    }
+  // rates: a rate set shaped like an entry of propertyTax (standard, firstTime,
+  // higher, additionalSurcharge, additionalMinPrice, nonResidentSurcharge); the
+  // table's own for the nation if left out. Returns
+  // { rows: [{ from, to, rate, taxable, tax }], firstTime: 'applied' | 'lost' | null,
+  //   surcharge: { rate, tax } | null, nonResident: { rate, tax } | null, total }.
+  T.propertyTaxBands = function (nation, price, opts, rates) {
+    var r = rates || T.propertyTax[nation], o = opts || {}, bands = r.standard, firstTime = null;
+    var surcharge = null, nonResident = null;
     if (o.additional) {
-      if (nation === 'wales') bands = r.higher;
-      else if (nation === 'england') extra += price * r.additionalSurcharge / 100;
-      else if (price >= r.additionalMinPrice) extra += price * r.additionalSurcharge / 100;
-    } else if (o.firstTime && r.firstTime && price <= r.firstTime.maxPrice) {
-      bands = r.firstTime.bands;
+      if (r.higher) bands = r.higher;
+      else if (price >= (r.additionalMinPrice || 0)) surcharge = { rate: r.additionalSurcharge, tax: price * r.additionalSurcharge / 100 };
+    } else if (o.firstTime && r.firstTime) {
+      if (price <= r.firstTime.maxPrice) { bands = r.firstTime.bands; firstTime = 'applied'; }
+      else firstTime = 'lost';
     }
-    if (o.nonResident && nation === 'england') extra += price * r.nonResidentSurcharge / 100;
-    return banded(bands) + extra;
+    if (o.nonResident && nation === 'england') nonResident = { rate: r.nonResidentSurcharge, tax: price * r.nonResidentSurcharge / 100 };
+    var rows = [], total = 0;
+    for (var i = 0; i < bands.length; i++) {
+      if (price <= bands[i].from) continue;
+      var taxable = Math.min(price, bands[i].to) - bands[i].from;
+      var tax = taxable * bands[i].rate / 100;
+      rows.push({ from: bands[i].from, to: bands[i].to, rate: bands[i].rate, taxable: taxable, tax: tax });
+      total += tax;
+    }
+    total += (surcharge ? surcharge.tax : 0) + (nonResident ? nonResident.tax : 0);
+    return { rows: rows, firstTime: firstTime, surcharge: surcharge, nonResident: nonResident, total: total };
+  };
+
+  // Tax on buying a home: the total of propertyTaxBands.
+  T.propertyTaxOn = function (nation, price, opts) {
+    return T.propertyTaxBands(nation, price, opts).total;
   };
 
   // Dividend tax on `dividends`, stacked on top of `otherTaxable` (other income

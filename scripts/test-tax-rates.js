@@ -187,6 +187,28 @@ near(T.class4NI(T.class4.lowerProfitsLimit), 0, 'no Class 4 at the lower profits
 near(T.propertyTaxOn('wales', 300000, { additional: true }), 180000 * 0.05 + 70000 * 0.085 + 50000 * 0.10, 'Welsh higher rates are their own bands');
 near(T.propertyTaxOn('england', 400000, { firstTime: true }), 100000 * 0.05, 'first-time buyer relief in England');
 near(T.propertyTaxOn('england', 500001, { firstTime: true }), T.propertyTaxOn('england', 500001, {}), 'no relief over the first-time buyer cap');
+// propertyTaxBands: the band rows that propertyTaxOn totals.
+(function () {
+  var b = T.propertyTaxBands('england', 300000, {});
+  assert.strictEqual(JSON.stringify(b.rows.map(function (r) { return [r.from, r.rate, r.taxable, r.tax]; })), JSON.stringify([[0, 0, 125000, 0], [125000, 2, 125000, 2500], [250000, 5, 50000, 2500]]), 'England bands on £300,000');
+  near(b.total, 5000, 'England, moving home, £300,000');
+  assert.strictEqual(T.propertyTaxBands('england', 500001, { firstTime: true }).firstTime, 'lost', 'relief is lost over the cap');
+  assert.strictEqual(T.propertyTaxBands('england', 400000, { firstTime: true }).firstTime, 'applied', 'relief applies under the cap');
+  near(T.propertyTaxBands('scotland', 197000, { additional: true }).surcharge.tax, 197000 * 0.08, 'the Scottish surcharge is its own line');
+  assert.strictEqual(T.propertyTaxBands('wales', 300000, { additional: true }).surcharge, null, 'Wales has higher bands, not a surcharge');
+  var old = { standard: [{ from: 0, to: 250000, rate: 0 }, { from: 250000, to: Infinity, rate: 5 }], additionalSurcharge: 5 };
+  near(T.propertyTaxBands('england', 300000, { additional: true }, old).total, 50000 * 0.05 + 300000 * 0.05, 'a rate set passed in is used instead of the table');
+  [100000, 300000, 650000, 2000000].forEach(function (p) {
+    ['england', 'scotland', 'wales'].forEach(function (n) {
+      [{}, { firstTime: true }, { additional: true }].forEach(function (o) {
+        var rows = T.propertyTaxBands(n, p, o);
+        var sum = rows.rows.reduce(function (a, r) { return a + r.tax; }, 0) + (rows.surcharge ? rows.surcharge.tax : 0);
+        near(rows.total, sum, n + ' ' + p + ' ' + JSON.stringify(o) + ': the rows add up to the total');
+        near(T.propertyTaxOn(n, p, o), rows.total, n + ' ' + p + ' ' + JSON.stringify(o) + ': propertyTaxOn is the total');
+      });
+    });
+  });
+})();
 
 // The shared personal-tax sums, against figures worked independently (Q45):
 // UK tax maths Module 1 (£55,000 in England), the student loan rule on GOV.UK
