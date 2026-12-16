@@ -419,6 +419,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 </div>
 
+<script src="/assets/tool-numbers.js"></script><script src="/assets/money-engine.js"></script>
 <script>
 // ── State ──
 let currentMode = 'goal';
@@ -450,60 +451,7 @@ function setMode(mode) {
   document.getElementById('results').classList.remove('show');
 }
 
-// ── Core maths ──
-// Future value of annuity (monthly deposits) + existing balance growth
-function futureValue(pv, pmt, r, n) {
-  if (r === 0) return pv + pmt * n;
-  return pv * Math.pow(1 + r, n) + pmt * ((Math.pow(1 + r, n) - 1) / r);
-}
-
-// Required monthly payment to reach target
-function requiredPMT(pv, fv, r, n) {
-  if (r === 0) return (fv - pv) / n;
-  const pvGrown = pv * Math.pow(1 + r, n);
-  return (fv - pvGrown) / ((Math.pow(1 + r, n) - 1) / r);
-}
-
-// Months to reach goal with given PMT
-function monthsToGoal(pv, pmt, r, target) {
-  if (pv >= target) return 0;
-  if (r === 0) {
-    if (pmt <= 0) return Infinity;
-    return Math.ceil((target - pv) / pmt);
-  }
-  // Iterative — compound month by month
-  let balance = pv;
-  let months = 0;
-  const maxMonths = 1200; // 100 years cap
-  while (balance < target && months < maxMonths) {
-    balance = balance * (1 + r) + pmt;
-    months++;
-  }
-  return months >= maxMonths ? Infinity : months;
-}
-
-// Build month-by-month schedule
-function buildSchedule(pv, pmt, r, totalMonths) {
-  const schedule = [];
-  let balance = pv;
-  let totalContributions = pv;
-  let totalInterest = 0;
-  for (let m = 1; m <= totalMonths; m++) {
-    const interest = balance * r;
-    balance += interest + pmt;
-    totalContributions += pmt;
-    totalInterest += interest;
-    schedule.push({
-      month: m,
-      deposit: pmt,
-      interest: interest,
-      totalInterest: totalInterest,
-      balance: balance,
-      contributions: totalContributions
-    });
-  }
-  return schedule;
-}
+// ── Core maths: /assets/money-engine.js (mwMoney) ──
 
 // ── Calculate ──
 function calculate() {
@@ -541,8 +489,8 @@ function calculateGoalMode() {
     return;
   }
 
-  const pmt = Math.max(0, requiredPMT(current, target, r, months));
-  const schedule = buildSchedule(current, pmt, r, months);
+  const pmt = Math.max(0, mwMoney.requiredPayment(target, current, r, months));
+  const schedule = mwMoney.savingSchedule(current, pmt, r, months);
   const endDate = addMonths(new Date(), months);
   const totalContributions = current + pmt * months;
   const totalInterest = schedule.length > 0 ? schedule[schedule.length - 1].totalInterest : 0;
@@ -580,7 +528,7 @@ function calculateBudgetMode() {
   }
 
   const r = rate / 100 / 12;
-  const months = monthsToGoal(current, pmt, r, target);
+  const months = mwMoney.monthsToTarget(current, pmt, r, target);
 
   if (months === Infinity) {
     const heroEl = document.getElementById('resultHero');
@@ -595,7 +543,7 @@ function calculateBudgetMode() {
     return;
   }
 
-  const schedule = buildSchedule(current, pmt, r, months);
+  const schedule = mwMoney.savingSchedule(current, pmt, r, months);
   const endDate = addMonths(new Date(), months);
   const totalContributions = current + pmt * months;
   const totalInterest = schedule[schedule.length - 1].totalInterest;
@@ -728,7 +676,7 @@ function updateWhatIf() {
   const val = parseFloat(slider.value);
   document.getElementById('whatifVal').textContent = fmt(val);
 
-  const months = monthsToGoal(lastCalc.current, val, lastCalc.r, lastCalc.target);
+  const months = mwMoney.monthsToTarget(lastCalc.current, val, lastCalc.r, lastCalc.target);
   const resultEl = document.getElementById('whatifResult');
 
   if (months === Infinity) {
@@ -757,7 +705,7 @@ function renderMotivation(pmt, current, r) {
   ];
 
   row.innerHTML = periods.map(p => {
-    const total = futureValue(current, pmt, r, p.months);
+    const total = mwMoney.futureValue(current, pmt, r, p.months);
     const contributed = current + pmt * p.months;
     const interest = total - contributed;
     return `<div class="motivation-card">

@@ -365,6 +365,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 </div>
 
+<script src="/assets/tool-numbers.js"></script><script src="/assets/money-engine.js"></script>
 <script>
 const HABITS = {
   cigarettes: { name: 'Cigarettes', daily: 14, hint: 'One pack of 20 at ~\u00A314/pack' },
@@ -447,13 +448,7 @@ function calculateHabitCost(dailyCost, yearsHad, growthRate) {
 
   for (const years of [1, 5, 10, 20, 30, 40]) {
     const months = years * 12;
-    let fv;
-    if (monthlyRate === 0) {
-      fv = monthlyInvestment * months;
-    } else {
-      fv = monthlyInvestment * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate);
-    }
-    projections[years] = fv;
+    projections[years] = mwMoney.futureValue(0, monthlyInvestment, monthlyRate, months);
     cumulativeSpend[years] = annual * years;
   }
 
@@ -648,12 +643,7 @@ function drawChart(r, growthRate) {
   const points = [];
   for (let y = 0; y <= 40; y++) {
     const months = y * 12;
-    let invested;
-    if (monthlyRate === 0) {
-      invested = monthlyInvestment * months;
-    } else {
-      invested = y === 0 ? 0 : monthlyInvestment * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate);
-    }
+    const invested = mwMoney.futureValue(0, monthlyInvestment, monthlyRate, months);
     const spent = r.annual * y;
     points.push({ year: y, invested, spent });
   }

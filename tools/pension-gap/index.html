@@ -410,6 +410,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 </div>
 
+<script src="/assets/tool-numbers.js"></script><script src="/assets/money-engine.js"></script>
 <script>
 const STATE_PENSION = 11502;
 const WITHDRAWAL_RATE = 0.04;
@@ -433,15 +434,13 @@ function calculatePension(age, retirementAge, salary, currentPot, employeePct, e
   const monthlyEmployee = salary * employeePct / 100 / 12;
   const monthlyEmployer = salary * employerPct / 100 / 12;
 
-  let pot = currentPot;
-  const yearlyPots = [pot];
-
-  for (let year = 0; year < yearsToRetirement; year++) {
-    for (let month = 0; month < 12; month++) {
-      pot = pot * (1 + monthlyGrowth) + monthlyContrib;
-    }
-    yearlyPots.push(pot);
+  // The pot each year: what is there now grown, plus each month's contribution
+  // at the end of the month (/assets/money-engine.js)
+  const yearlyPots = [];
+  for (let year = 0; year <= yearsToRetirement; year++) {
+    yearlyPots.push(mwMoney.futureValue(currentPot, monthlyContrib, monthlyGrowth, 12 * year));
   }
+  const pot = yearlyPots[yearsToRetirement];
 
   const totalEmployeeContrib = monthlyEmployee * 12 * yearsToRetirement;
   const totalEmployerContrib = monthlyEmployer * 12 * yearsToRetirement;
@@ -471,31 +470,12 @@ function calculatePension(age, retirementAge, salary, currentPot, employeePct, e
   };
 }
 
-function findRequiredPct(age, retirementAge, salary, currentPot, employerPct, growthRate, targetIncome) {
-  // Binary search for the employee % needed to hit targetIncome
-  let lo = 0, hi = 100;
-  for (let i = 0; i < 100; i++) {
-    const mid = (lo + hi) / 2;
-    const result = calculatePension(age, retirementAge, salary, currentPot, mid, employerPct, growthRate);
-    if (result.annualIncome < targetIncome) {
-      lo = mid;
-    } else {
-      hi = mid;
-    }
-  }
-  return (lo + hi) / 2;
-}
-
-function calculateExtraImpact(age, retirementAge, extraMonthly, growthRate) {
-  const yearsToRetirement = retirementAge - age;
-  const monthlyGrowth = growthRate / 100 / 12;
-  let pot = 0;
-  for (let year = 0; year < yearsToRetirement; year++) {
-    for (let month = 0; month < 12; month++) {
-      pot = pot * (1 + monthlyGrowth) + extraMonthly;
-    }
-  }
-  return pot;
+// The employee contribution, as a % of salary, whose pot gives targetIncome a
+// year with the employer's share and the state pension; never below 0.
+function requiredPct(age, retirementAge, salary, currentPot, employerPct, growthRate, targetIncome) {
+  const pot = (targetIncome - STATE_PENSION) / WITHDRAWAL_RATE;
+  const monthly = mwMoney.requiredPayment(pot, currentPot, growthRate / 100 / 12, 12 * (retirementAge - age));
+  return Math.max(0, monthly * 12 / salary * 100 - employerPct);
 }
 
 function calculate() {
@@ -550,10 +530,10 @@ function calculate() {
   // Close the gap section
   let gapHTML = '';
   if (hasGap) {
-    const target100 = findRequiredPct(age, retirementAge, salary, currentPot, employerPct, growthRate, salary);
-    const target80 = findRequiredPct(age, retirementAge, salary, currentPot, employerPct, growthRate, salary * 0.8);
-    const target67 = findRequiredPct(age, retirementAge, salary, currentPot, employerPct, growthRate, salary * 0.67);
-    const extra50Impact = calculateExtraImpact(age, retirementAge, 50, growthRate);
+    const target100 = requiredPct(age, retirementAge, salary, currentPot, employerPct, growthRate, salary);
+    const target80 = requiredPct(age, retirementAge, salary, currentPot, employerPct, growthRate, salary * 0.8);
+    const target67 = requiredPct(age, retirementAge, salary, currentPot, employerPct, growthRate, salary * 0.67);
+    const extra50Impact = mwMoney.futureValue(0, 50, growthRate / 100 / 12, 12 * (retirementAge - age));
 
     gapHTML = `
     <div class="gap-section">
@@ -575,7 +555,7 @@ function calculate() {
       </div>
     </div>`;
   } else {
-    const extra50Impact = calculateExtraImpact(age, retirementAge, 50, growthRate);
+    const extra50Impact = mwMoney.futureValue(0, 50, growthRate / 100 / 12, 12 * (retirementAge - age));
     gapHTML = `
     <div class="gap-section">
       <div class="gap-title">You are on track</div>

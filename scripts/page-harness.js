@@ -109,7 +109,9 @@ function seeded(seed) {
 // opts: seed (Math.random repeats from it), timers: 'now' (setTimeout runs its
 // function at once, for pages that defer a calculation), after: { file: code }
 // (code run in the page straight after that script file loads, so a test can
-// change what a shared engine returns and see whether the page follows it).
+// change what a shared engine returns and see whether the page follows it),
+// now: a time in milliseconds that `new Date()` and Date.now() return, so dates
+// a page works out from today repeat.
 function load(file, opts) {
   var o = opts || {};
   var html = fs.readFileSync(path.join(ROOT, file), 'utf8');
@@ -145,6 +147,11 @@ function load(file, opts) {
     mwBand: new Proxy({}, { get: function () { return function () { return ''; }; } }),
     Intl: Intl, Math: o.seed == null ? Math : Object.assign(Object.create(Math), { random: seeded(o.seed) }), Number: Number, String: String, Array: Array, Object: Object, JSON: JSON, Date: Date, parseFloat: parseFloat, parseInt: parseInt, isNaN: isNaN, isFinite: isFinite
   };
+  if (o.now != null) {
+    var Fixed = function () { var a = Array.prototype.slice.call(arguments); return new (Function.prototype.bind.apply(Date, [null].concat(a.length ? a : [o.now])))(); };
+    Fixed.prototype = Date.prototype; Fixed.now = function () { return o.now; }; Fixed.UTC = Date.UTC; Fixed.parse = Date.parse;
+    context.Date = Fixed;
+  }
   context.addEventListener = function () {};
   context.scrollTo = function () {};
   context.removeEventListener = function () {};

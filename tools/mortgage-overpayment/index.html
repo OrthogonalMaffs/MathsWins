@@ -182,6 +182,7 @@ the faster the balance drops further.</div>
 <p class="fs-smallprint">Not financial advice.</p>
 </div>
 
+<script src="/assets/tool-numbers.js"></script><script src="/assets/money-engine.js"></script>
 <script>
 function fmt(n){return '£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function calculate(){
@@ -194,27 +195,15 @@ function calculate(){
 
   const r = annualRate/12;
   const n = termYears*12;
-  const M = P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  const M = mwMoney.payment(P, r, n);
 
-  // Without overpayment
-  let bal1=P, totalInt1=0, months1=0;
-  while(bal1>0.01 && months1<n+1){
-    const interest=bal1*r;
-    totalInt1+=interest;
-    bal1-=(M-interest);
-    months1++;
-  }
+  // Without overpayment: the payment each month, the last clearing what is left
+  const plain = mwMoney.repay(P, r, M, { term: n });
+  const totalInt1 = plain.interest, months1 = plain.months;
 
-  // With overpayment
-  let bal2=P-lump, totalInt2=0, months2=0, totalOverpaid=lump;
-  while(bal2>0.01 && months2<600){
-    const interest=bal2*r;
-    totalInt2+=interest;
-    const payment=Math.min(M+overpay, bal2+interest);
-    bal2-=(payment-interest);
-    if(overpay>0) totalOverpaid+=Math.min(overpay, bal2+overpay);
-    months2++;
-  }
+  // With overpayment: the lump off first, then the payment plus the overpayment
+  const over = mwMoney.repay(P - lump, r, M, { extra: overpay, term: n });
+  const totalInt2 = over.interest, months2 = over.months;
 
   const savedInterest=totalInt1-totalInt2;
   const savedMonths=months1-months2;

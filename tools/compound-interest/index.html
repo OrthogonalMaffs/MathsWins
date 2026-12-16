@@ -160,6 +160,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <p class="fs-smallprint">Not financial advice.</p>
 </div>
 
+<script src="/assets/tool-numbers.js"></script><script src="/assets/money-engine.js"></script>
 <script>
 function fmt(n){return '£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function calculate(){
@@ -173,30 +174,18 @@ function calculate(){
   const rPer=effectiveRate/freq;
   const monthlyPeriods=12;
 
-  // Year-by-year calculation
-  let balance=P;
-  const data=[{year:0,balance:P,totalContrib:P,totalInterest:0}];
-  let totalInterest=0;
-  let totalContrib=P;
-
-  for(let y=1;y<=years;y++){
-    let yearInterest=0;
-    for(let m=1;m<=12;m++){
-      // Add monthly contribution
-      balance+=monthly;
-      totalContrib+=monthly;
-      // Apply interest (simplified: monthly compounding equivalent)
-      const monthInt=balance*(effectiveRate/12);
-      balance+=monthInt;
-      yearInterest+=monthInt;
-    }
-    totalInterest+=yearInterest;
-    data.push({year:y,balance,totalContrib,totalInterest});
+  // Year-by-year: each month's contribution goes in, then the month's interest
+  // (mwMoney.futureValue with payments at the start of each month).
+  const rMonth=effectiveRate/12;
+  const data=[];
+  for(let y=0;y<=years;y++){
+    const bal=mwMoney.futureValue(P,monthly,rMonth,12*y,true);
+    const contrib=P+monthly*12*y;
+    data.push({year:y,balance:bal,totalContrib:contrib,totalInterest:bal-contrib});
   }
-
-  // Simple interest comparison
-  const simpleTotal=P+monthly*12*years+((P+monthly*12*years/2)*effectiveRate*years);
-  const compoundAdvantage=balance-simpleTotal;
+  const balance=data[years].balance;
+  const totalContrib=data[years].totalContrib;
+  const totalInterest=data[years].totalInterest;
 
   // Doubling time (Rule of 72)
   const doubleTime=effectiveRate>0?(72/(effectiveRate*100)).toFixed(1):'∞';
