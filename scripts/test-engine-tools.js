@@ -5,7 +5,8 @@
  * 1. poker-odds, crypto-liquidation and impermanent-loss define none of the
  *    functions they used to carry;
  * 2. run in the stand-in page (scripts/page-harness.js) at the baseline grid's
- *    points, each shows the engine's figures.
+ *    points, each shows the engine's figures; poker-odds ranks every complete
+ *    board as it did before the move.
  */
 'use strict';
 var fs = require('fs');
@@ -35,6 +36,7 @@ Object.keys(GONE).forEach(function (slug) {
 global.window = global.window || {};
 var mwNumbers = require(path.join(ROOT, 'assets', 'tool-numbers.js'));
 var mwCrypto = require(path.join(ROOT, 'assets', 'crypto-engine.js'));
+var mwPoker = require(path.join(ROOT, 'assets', 'poker-engine.js'));
 function money(n) { return '$' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
 grid.grid({ 'crypto-liquidation': grid.TOOLS['crypto-liquidation'], 'impermanent-loss': grid.TOOLS['impermanent-loss'] }).forEach(function (g) {
@@ -52,6 +54,25 @@ grid.grid({ 'crypto-liquidation': grid.TOOLS['crypto-liquidation'], 'impermanent
     var w2 = il.toFixed(2) + '% Impermanent loss';
     check(text.indexOf(w2) !== -1, g.tool + ' ' + JSON.stringify(g.point) + ' should show "' + w2 + '"');
   }
+});
+
+// poker-odds: the page draws from Math.random seeded as the grid seeds it, so
+// the engine run on the same generator must give the very counts it shows.
+// With the board complete the deal is fixed, and the ranking must also be the
+// one recorded before the move (docs/audits/engine-tools-baseline.json).
+var before = {};
+require('../docs/audits/engine-tools-baseline.json').forEach(function (b) { if (b.tool === 'poker-odds') before[b.point.name] = b.shown.results; });
+grid.grid({ 'poker-odds': grid.TOOLS['poker-odds'] }).forEach(function (g) {
+  var pt = g.point, text = g.shown.results || '';
+  function cards(t) { return t ? t.split(' ').map(mwPoker.card) : []; }
+  check(!g.shown.error, 'poker-odds ' + pt.name + ' runs: ' + g.shown.error);
+  var opps = pt.opp ? [cards(pt.opp)] : Array.apply(null, Array(pt.opps)).map(function () { return null; });
+  var r = mwPoker.equityMulti(cards(pt.hero), cards(pt.board), opps, 10000, harness.seeded(47));
+  var wins = Math.round(r.win * 10000), ties = Math.round(r.tie * 10000), losses = 10000 - wins - ties;
+  var want = ['Win ' + (wins / 100).toFixed(1) + '%', 'Lose ' + (losses / 100).toFixed(1) + '%'];
+  if (ties >= 10) want.push('Tie ' + (ties / 100).toFixed(1) + '%');
+  want.forEach(function (w) { check(text.indexOf(w) !== -1, 'poker-odds ' + pt.name + ' should show "' + w + '"'); });
+  if (cards(pt.board).length === 5) check(text === before[pt.name], 'poker-odds ' + pt.name + ' ranks the hands as before the move');
 });
 
 if (failures) { console.log(failures + ' failure(s)'); process.exit(1); }

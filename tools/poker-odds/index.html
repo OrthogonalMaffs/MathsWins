@@ -285,6 +285,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 </div>
 
+<script src="/assets/tool-numbers.js"></script><script src="/assets/poker-engine.js"></script>
 <script>
 (function(){
 const RANKS=['A','K','Q','J','T','9','8','7','6','5','4','3','2'];
@@ -294,7 +295,6 @@ const SUITS=[
   {key:'d',sym:'♦',cls:'s-d',label:'Diamonds',color:'var(--suit-diamond)'},
   {key:'c',sym:'♣',cls:'s-c',label:'Clubs',color:'var(--suit-club)'}
 ];
-const RANK_VAL={A:14,K:13,Q:12,J:11,T:10,'9':9,'8':8,'7':7,'6':6,'5':5,'4':4,'3':3,'2':2};
 
 let heroCards=[], villainCards=[], boardCards=[];
 let currentTarget='hero'; // 'hero','villain','board'
@@ -452,40 +452,6 @@ window.setFlop=setFlop;
 // Build initial grid
 buildGrid('grid1','hero');
 
-// ===== HAND EVALUATION =====
-function handRank(cards){
-  const vals=cards.map(c=>RANK_VAL[c[0]]).sort((a,b)=>b-a);
-  const suits=cards.map(c=>c[1]);
-  const isFlush=suits.every(s=>s===suits[0]);
-  let isStraight=false,straightHigh=0;
-  if(vals[0]-vals[4]===4&&new Set(vals).size===5){isStraight=true;straightHigh=vals[0];}
-  if(vals[0]===14&&vals[1]===5&&vals[2]===4&&vals[3]===3&&vals[4]===2){isStraight=true;straightHigh=5;}
-  const counts={};vals.forEach(v=>{counts[v]=(counts[v]||0)+1;});
-  const groups=Object.entries(counts).map(([v,c])=>({val:+v,count:c})).sort((a,b)=>b.count-a.count||b.val-a.val);
-  if(isFlush&&isStraight)return[8,straightHigh];
-  if(groups[0].count===4)return[7,groups[0].val,groups[1].val];
-  if(groups[0].count===3&&groups[1].count===2)return[6,groups[0].val,groups[1].val];
-  if(isFlush)return[5,...vals];
-  if(isStraight)return[4,straightHigh];
-  if(groups[0].count===3)return[3,groups[0].val,...groups.slice(1).map(g=>g.val)];
-  if(groups[0].count===2&&groups[1].count===2)return[2,Math.max(groups[0].val,groups[1].val),Math.min(groups[0].val,groups[1].val),groups[2].val];
-  if(groups[0].count===2)return[1,groups[0].val,...groups.slice(1).map(g=>g.val)];
-  return[0,...vals];
-}
-function bestHand(cards){
-  let best=null;const combos=combinations(cards,5);
-  for(const c of combos){const r=handRank(c);if(!best||compareRanks(r,best)>0)best=r;}
-  return best;
-}
-function combinations(arr,k){
-  const res=[];
-  function go(s,c){if(c.length===k){res.push([...c]);return;}for(let i=s;i<arr.length;i++){c.push(arr[i]);go(i+1,c);c.pop();}}
-  go(0,[]);return res;
-}
-function compareRanks(a,b){
-  for(let i=0;i<Math.max(a.length,b.length);i++){if((a[i]||0)>(b[i]||0))return 1;if((a[i]||0)<(b[i]||0))return-1;}return 0;
-}
-
 // ===== MONTE CARLO =====
 function calculate(){
   if(heroCards.length!==2)return;
@@ -495,33 +461,13 @@ function calculate(){
   btn.disabled=true;btn.textContent='Calculating...';
 
   setTimeout(()=>{
-    const used=[...heroCards,...villainCards,...boardCards];
-    const deck=[];
-    SUITS.forEach(s=>RANKS.forEach(r=>{const c=r+s.key;if(!used.includes(c))deck.push(c);}));
-
     const SIMS=10000;
-    let wins=0,ties=0,losses=0;
-    const boardNeeded=5-boardCards.length;
-
-    for(let sim=0;sim<SIMS;sim++){
-      const d=[...deck];
-      for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]];}
-      let idx=0;
-      const simBoard=[...boardCards];
-      for(let i=0;i<boardNeeded;i++)simBoard.push(d[idx++]);
-      const opponents=[];
-      if(villainCards.length===2&&numOpponents===1){opponents.push(villainCards);}
-      else{for(let o=0;o<numOpponents;o++)opponents.push([d[idx++],d[idx++]]);}
-      const heroRank=bestHand([...heroCards,...simBoard]);
-      let heroBest=true,tied=false;
-      for(const opp of opponents){
-        const oppRank=bestHand([...opp,...simBoard]);
-        const cmp=compareRanks(heroRank,oppRank);
-        if(cmp<0){heroBest=false;break;}
-        if(cmp===0)tied=true;
-      }
-      if(!heroBest)losses++;else if(tied)ties++;else wins++;
-    }
+    const toEngine=arr=>arr.map(mwPoker.card);
+    const opponents=[];
+    if(villainCards.length&&numOpponents===1){opponents.push(toEngine(villainCards));}
+    else{for(let o=0;o<numOpponents;o++)opponents.push(null);}
+    const r=mwPoker.equityMulti(toEngine(heroCards),toEngine(boardCards),opponents,SIMS,Math.random);
+    const wins=Math.round(r.win*SIMS),ties=Math.round(r.tie*SIMS),losses=SIMS-wins-ties;
 
     const winPct=wins/SIMS*100;
     const tiePct=ties/SIMS*100;

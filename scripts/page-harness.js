@@ -189,4 +189,4 @@ function load(file, opts) {
   };
 }
 
-module.exports = { load: load, strip: strip, scriptsOf: scriptsOf };
+module.exports = { load: load, strip: strip, scriptsOf: scriptsOf, seeded: seeded };

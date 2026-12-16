@@ -354,6 +354,16 @@ check(k4.need === 0.45 && Math.round(k4.ev) === 1480 && k4.better, 'Module 12: K
     near(m.tie, e.tie, se(e.tie), 'equityMulti ' + cs.hero + ' on ' + cs.board + ' against ' + cs.opps.join(', ') + ': tie');
     check(Math.abs(m.win + m.tie + m.lose - 1) < 1e-12, 'equityMulti shares add to one');
   });
+  // One card of the opponent's hand known: every second card is equally likely,
+  // and each leaves as many boards, so the exact share is the mean over them.
+  [{ hero: 'AsKs', board: 'Qs7s2dJh', known: 'Ts' }, { hero: '9c9d', board: '9h5h2cKd4s', known: 'Kh' }].forEach(function (cs) {
+    var hero = hand(cs.hero), board = hand(cs.board), known = hand(cs.known)[0], dead = hero.concat(board, [known]);
+    var w = 0, t = 0, k = 0;
+    for (var q = 0; q < 52; q++) if (dead.indexOf(q) === -1) { var e = exact(hero, board, [[known, q]]); w += e.win; t += e.tie; k++; }
+    var m = P.equityMulti(hero, board, [[known]], 60000, r), se = function (p) { return 4 * Math.sqrt(p * (1 - p) / m.n) + 1e-9; };
+    near(m.win, w / k, se(w / k), 'equityMulti ' + cs.hero + ' on ' + cs.board + ' against ' + cs.known + ' and one unknown card: win');
+    near(m.tie, t / k, se(t / k), 'equityMulti ' + cs.hero + ' on ' + cs.board + ' against ' + cs.known + ' and one unknown card: tie');
+  });
   // Before the flop, one opponent: Ac Ad against Kh Ks. Counting all 1,712,304
   // boards gives 81.0646% won and 0.3818% tied, equity 81.2555%.
   var one = P.equityMulti(hand('AcAd'), [], [hand('KhKs')], 100000, P.generator(3));
