@@ -64,6 +64,8 @@ var RETIRED = [
   // Scottish income tax bands, 2023/24 to 2025/26, as income and as taxable income
   '14,876', '14876', '26,561', '26561', '15,397', '15397', '27,491', '27491',
   '2306', '13991', '2827', '11962', '17025', '30537', '62649',
+  // Employee NI's main rate before April 2024 (12%; 8% since)
+  '12% NI', 'extra 12%', '12% National Insurance',
   // Approved mileage rate for cars before April 2026
   '45p/mile', 'miles &times; 45p', 'u00D7 45p', 'First 10,000 at 45p'
 ];
@@ -208,6 +210,26 @@ near(T.propertyTaxOn('england', 500001, { firstTime: true }), T.propertyTaxOn('e
       });
     });
   });
+})();
+
+// taxChange: the change in tax and NI between two incomes, worked at both (Q51).
+// £100 sacrificed in England, employee NI: from £12,570 nothing (the pound below
+// the allowance pays neither); from £50,270 20% + 8%; from £100,000 40% + 2% (the
+// taper starts above £100,000); from £110,000 the taper's 60% + 2%; from
+// £150,000 45% + 2%. And Child Benefit's case: £100,000 to £60,000 is £16,000
+// of income tax (£27,432 - £11,432).
+(function () {
+  [[12570, 0], [50270, 28], [100000, 42], [110000, 62], [150000, 47]].forEach(function (c) {
+    var d = T.taxChange(c[0], c[0] - 100, { ni: 'employee' });
+    assert.strictEqual(d.total.toFixed(2), (-c[1]).toFixed(2), '£100 sacrificed from £' + c[0] + ' changes tax and NI by £' + c[1] + ', got ' + d.total);
+  });
+  assert.strictEqual(T.taxChange(100000, 60000).tax.toFixed(2), '-16000.00', '£100,000 to £60,000 is £16,000 of income tax');
+  assert.strictEqual(T.taxChange(100000, 60000).before.tax.toFixed(2), '27432.00', 'income tax on £100,000');
+  var up = T.taxChange(45000, 55000, { ni: 'class4' });
+  near(up.total, up.after.total - up.before.total, 'after less before');
+  near(up.ni, T.class4NI(55000) - T.class4NI(45000), 'Class 4 when asked');
+  near(T.taxChange(45000, 55000, { studentLoan: 'plan2' }).sl, T.studentLoanRepayment(55000, 'plan2') - T.studentLoanRepayment(45000, 'plan2'), 'student loan when asked');
+  near(T.taxChange(45000, 55000).ni, 0, 'no NI unless asked');
 })();
 
 // The shared personal-tax sums, against figures worked independently (Q45):

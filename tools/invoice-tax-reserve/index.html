@@ -360,16 +360,18 @@ function calculate() {
   const selfEmploymentProfit = annualIncome * (1 - expenseRate);
   const totalIncome = employmentIncome + selfEmploymentProfit;
 
-  // Get marginal rates based on total income
-  // The tool treats the whole of it as profit for Class 4, as before.
-  const marginal = MW_TAX.marginalRate(totalIncome, { ni: 'class4' });
-  const taxRate = marginal.tax, niRate = marginal.ni;
+  // The reserve is the tax and NI on the year with this invoice, less the same
+  // without it (MW_TAX.taxChange), so an invoice that crosses a band is priced
+  // at each band it crosses. The tool treats the whole of the income as profit
+  // for Class 4, as before.
+  const change = MW_TAX.taxChange(totalIncome, totalIncome + taxableInvoice, { ni: 'class4' });
+  const taxReserve = change.tax;
+  const niReserve = change.ni;
+  const totalReserve = change.total;
+  // The rates shown are those the invoice pays: its tax and NI over its taxable amount.
+  const taxRate = taxableInvoice > 0 ? taxReserve / taxableInvoice : 0;
+  const niRate = taxableInvoice > 0 ? niReserve / taxableInvoice : 0;
   const totalRate = taxRate + niRate;
-
-  // Calculate reserves
-  const taxReserve = taxableInvoice * taxRate;
-  const niReserve = taxableInvoice * niRate;
-  const totalReserve = taxReserve + niReserve;
   const conservativeReserve = Math.ceil(totalReserve * 1.2);
 
   // Percentage of invoice
