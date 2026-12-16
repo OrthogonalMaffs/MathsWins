@@ -369,6 +369,13 @@ function chargePct(income) {
   return MW_TAX.childBenefitCharge(income, 100);
 }
 
+// Income tax on a year's income (England, Wales and Northern Ireland bands).
+// A saving is this at the income before less this at the income after, never
+// the amount times one rate: a sacrifice can span bands.
+function incomeTax(income) {
+  return MW_TAX.incomeTaxOn(income - MW_TAX.personalAllowance(income), false);
+}
+
 function calculate() {
   const children = parseInt(document.getElementById('numChildren').value) || 1;
   const income = parseFloat(document.getElementById('income').value);
@@ -440,8 +447,7 @@ function calculate() {
     const newClawback = MW_TAX.childBenefitCharge(adjustedIncome, totalBenefit);
     const newKeep = totalBenefit - newClawback;
     const benefitGain = newKeep - keepAmount;
-    const marginalRate = MW_TAX.marginalRate(income).tax;
-    const taxSaving = pensionAnnual * marginalRate;
+    const taxSaving = incomeTax(income) - incomeTax(adjustedIncome);
     const totalGain = benefitGain + taxSaving;
 
     html += '<div class="pension-box">';
@@ -460,7 +466,7 @@ function calculate() {
     if (benefitGain > 0) {
       html += '<div class="result-row"><span class="result-label">Extra benefit retained</span><span class="result-val green">+' + fmt(benefitGain) + '/year</span></div>';
     }
-    html += '<div class="result-row"><span class="result-label">Tax saving on sacrifice (' + Math.round(marginalRate * 100) + '% marginal rate)</span><span class="result-val green">+' + fmt(taxSaving) + '/year</span></div>';
+    html += '<div class="result-row"><span class="result-label">Tax saving on sacrifice</span><span class="result-val green">+' + fmt(taxSaving) + '/year</span></div>';
     if (totalGain > 0) {
       html += '<div class="result-row"><span class="result-label"><strong>Total net gain</strong></span><span class="result-val green"><strong>+' + fmt(totalGain) + '/year</strong></span></div>';
     }
@@ -473,14 +479,13 @@ function calculate() {
     // Suggest pension sacrifice
     const needed = income - HICBC_THRESHOLD;
     const neededMonthly = Math.ceil(needed / 12);
-    const marginalRate = MW_TAX.marginalRate(income).tax;
-    const taxSaving = needed * marginalRate;
+    const taxSaving = incomeTax(income) - incomeTax(income - needed);
 
     html += '<div class="pension-box">';
     html += '<h4>Pension sacrifice &mdash; could you eliminate the charge?</h4>';
     html += '<div class="result-row"><span class="result-label">Sacrifice needed to reach &pound;60,000</span><span class="result-val">' + fmt(neededMonthly) + '/month (' + fmtInt(needed) + '/year)</span></div>';
     html += '<div class="result-row"><span class="result-label">Benefit saved</span><span class="result-val green">' + fmt(clawbackAmount) + '/year</span></div>';
-    html += '<div class="result-row"><span class="result-label">Tax saving (' + Math.round(marginalRate * 100) + '% marginal rate)</span><span class="result-val green">' + fmt(taxSaving) + '/year</span></div>';
+    html += '<div class="result-row"><span class="result-label">Tax saving</span><span class="result-val green">' + fmt(taxSaving) + '/year</span></div>';
     html += '<div class="result-row"><span class="result-label"><strong>Combined gain</strong></span><span class="result-val green"><strong>' + fmt(clawbackAmount + taxSaving) + '/year</strong></span></div>';
     html += '</div>';
     html += '<div class="pln">Tick the pension sacrifice checkbox above and enter ' + fmt(neededMonthly) + '/month to see the full breakdown.</div>';

@@ -21,6 +21,8 @@
  *             the next pound: 40% tax + 20% lost allowance = 60%, NI 2%
  *   Child Benefit, two children, £2,337.40 a year: at £70,000 half is taken
  *             back, £1,168.70; at £110,000 all of it.
+ *   A sacrifice from £100,000 to £60,000 saves income tax of
+ *             27,432.00 − 11,432.00 = 16,000.00.
  */
 'use strict';
 var fs = require('fs');
@@ -37,7 +39,7 @@ function check(ok, msg) {
 var FORBIDDEN = /\bfunction\s+(calculateTax|calcTax|calculateNI|calcNI|calculateIncomeTax|calcIncomeTax\w*|calculateStudentLoan|calcLoan|calcStudentLoan|getMarginalRate\w*|calcClawbackPct|getTaxRate|englandTax|scotlandTax)\s*\(|\b(calculateTax|calcTax|calculateNI|calcNI|calculateIncomeTax|calcIncomeTax\w*|calculateStudentLoan|calcLoan|calcStudentLoan|getMarginalRate\w*|calcClawbackPct|getTaxRate|englandTax|scotlandTax)\s*=\s*(function\b|\([^)]*\)\s*=>|\w+\s*=>)/;
 // Tools not yet moved onto the shared sums, each with the contract that moves
 // it. The list may only shrink: a listed tool that no longer has its own sum fails.
-var NOT_YET_MOVED = { 'dividend-vs-salary': 'Q46', 'ir35-calculator': 'Q46' };
+var NOT_YET_MOVED = { 'dividend-vs-salary': 'moved in Q46', 'ir35-calculator': 'moved in Q46' };
 var toolsDir = path.join(ROOT, 'tools');
 fs.readdirSync(toolsDir).forEach(function (slug) {
   var file = path.join(toolsDir, slug, 'index.html');
@@ -103,7 +105,14 @@ var cb = function (income) {
 };
 shows('child-benefit', '£55,000', cb(55000), 'results', ['£2,337.40/year No clawback']);
 shows('child-benefit', '£70,000', cb(70000), 'results', ['Clawback 50% of benefit = £1,168.70']);
-shows('child-benefit', '£110,000', cb(110000), 'results', ['100% clawed back', 'The entire £2,337.40', 'Tax saving (60% marginal rate)']);
+shows('child-benefit', '£110,000', cb(110000), 'results', ['100% clawed back', 'The entire £2,337.40']);
+// The tax saving on a sacrifice is income tax before less income tax after,
+// not the sacrifice times one rate: at £100,000, a sacrifice down to £60,000
+// saves 27,432.00 − 11,432.00 = 16,000.00 (one rate would give 24,000.00).
+shows('child-benefit', '£100,000 to £60,000', cb(100000), 'results', ['Tax saving £16,000.00/year']);
+shows('child-benefit', '£100,000 sacrificing £40,000', run('child-benefit',
+  { numChildren: '2', income: '100000', pensionCheck: true, pensionAmount: String(40000 / 12) }, {}, 'calculate()'),
+'results', ['Tax saving on sacrifice +£16,000.00/year']);
 
 if (failures) { console.log(failures + ' failure(s)'); process.exit(1); }
 console.log('test-tax-tools: the seven personal-tax tools use the shared sums and show the hand-worked figures');
