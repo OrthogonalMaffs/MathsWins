@@ -251,6 +251,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
 <script src="/assets/tax-rates.js"></script>
+<script src="/assets/tool-numbers.js"></script><script src="/assets/money-engine.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
@@ -421,14 +422,6 @@ function toggleFaq(el) {
   el.parentElement.classList.toggle('open');
 }
 
-/* ── Mortgage monthly payment ── */
-function monthlyPayment(principal, annualRate, years) {
-  const r = annualRate / 100 / 12;
-  const n = years * 12;
-  if (r === 0) return principal / n;
-  return principal * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
-}
-
 /* ── Format currency ── */
 function fmt(val) {
   const abs = Math.abs(val);
@@ -462,7 +455,7 @@ function calculate() {
   }
 
   const loanAmount = price - deposit;
-  const mortPayment = monthlyPayment(loanAmount, mortRate, mortTerm);
+  const mortPayment = mwMoney.payment(loanAmount, mortRate / 100 / 12, mortTerm * 12);
   const stampDuty = MW_TAX.propertyTaxOn('england', price, {}); // England and NI, standard rates
   const totalMonths = years * 12;
   const mortTermMonths = mortTerm * 12;
@@ -472,13 +465,15 @@ function calculate() {
   let cumRent = 0;
   let cumMortgage = 0;
   let cumMaintenance = 0;
-  let currentRent = rent;
   let mortgageBalance = loanAmount;
   const monthlyMortRate = mortRate / 100 / 12;
+  // The mortgage month by month (/assets/money-engine.js); its last payment
+  // clears whatever the penny rounding of the payment left.
+  const mortRows = mwMoney.repay(loanAmount, monthlyMortRate, mortPayment, { term: mortTermMonths }).rows;
 
   for (let y = 1; y <= years; y++) {
     // Rent for this year
-    const yearRent = currentRent * 12;
+    const yearRent = mwMoney.growth(rent, rentInc, y - 1) * 12;
     cumRent += yearRent;
 
     // Mortgage for this year (month by month for amortisation accuracy)
@@ -486,26 +481,23 @@ function calculate() {
     let yearInterest = 0;
     let yearPrincipal = 0;
     for (let m = 0; m < 12; m++) {
-      const monthNum = (y - 1) * 12 + m + 1;
-      if (monthNum <= mortTermMonths && mortgageBalance > 0) {
-        const intPayment = mortgageBalance * monthlyMortRate;
-        const prinPayment = Math.min(mortPayment - intPayment, mortgageBalance);
-        mortgageBalance -= prinPayment;
-        if (mortgageBalance < 0.01) mortgageBalance = 0;
-        yearMortPaid += mortPayment;
-        yearInterest += intPayment;
-        yearPrincipal += prinPayment;
+      const row = mortRows[(y - 1) * 12 + m];
+      if (row) {
+        mortgageBalance = row.balance;
+        yearMortPaid += row.payment;
+        yearInterest += row.interest;
+        yearPrincipal += row.principal;
       }
     }
     cumMortgage += yearMortPaid;
 
     // Maintenance (based on current property value)
-    const propertyValueNow = price * Math.pow(1 + houseGr, y);
-    const yearMaint = price * Math.pow(1 + houseGr, y - 1) * maintPct;
+    const propertyValueNow = mwMoney.growth(price, houseGr, y);
+    const yearMaint = mwMoney.growth(price, houseGr, y - 1) * maintPct;
     cumMaintenance += yearMaint;
 
     // Deposit invested (for renter)
-    const depositInvested = deposit * Math.pow(1 + investRet, y);
+    const depositInvested = mwMoney.growth(deposit, investRet, y);
 
     // Renter also invests monthly savings (if mortgage+maint > rent)
     // We track the difference each year and compound it
@@ -519,9 +511,6 @@ function calculate() {
     // (mortgage payments are the cost; equity built is property value - remaining mortgage)
     const equity = propertyValueNow - mortgageBalance;
     const buyNetPosition = equity - stampDuty - cumMaintenance;
-
-    // Escalate rent for next year
-    currentRent *= (1 + rentInc);
 
     yearlyData.push({
       year: y,

@@ -37,15 +37,6 @@ function loopSave(lump, pay, rate, n, due) {
 }
 function loopOwed(loan, rate, pay, k) { var b = loan; for (var i = 0; i < k; i++) b = b * (1 + rate) - pay; return b; }
 function loopClear(balance, rate, pay) { var b = balance, k = 0; while (b > 1e-9 && k < 100000) { b = b * (1 + rate) - pay; k++; } return k; }
-function loopSimple(lump, pay, rate, n, due) {
-  var total = lump, interest = 0, k;
-  for (k = 1; k <= n; k++) {
-    if (due) total += pay;
-    interest += lump * rate + pay * rate * (due ? k : k - 1);
-    if (!due) total += pay;
-  }
-  return total + interest;
-}
 [1000, 25000, 300000].forEach(function (amount) {
   [0, 0.005, 0.02 / 12, 0.05 / 12, 0.25 / 12].forEach(function (rate) {
     [1, 12, 300, 480].forEach(function (n) {
@@ -55,7 +46,6 @@ function loopSimple(lump, pay, rate, n, due) {
         [false, true].forEach(function (due) {
           var fv = loopSave(amount, pay, rate, n, due);
           near(M.futureValue(amount, pay, rate, n, due), fv, 1e-9 * fv, 'futureValue' + (due ? ' (due)' : '') + tag);
-          near(M.simpleTotal(amount, pay, rate, n, due), loopSimple(amount, pay, rate, n, due), 1e-9 * fv, 'simpleTotal' + (due ? ' (due)' : '') + tag);
           if (pay > 0) {
             var target = fv + 1000, need = M.requiredPayment(target, amount, rate, n, due);
             near(loopSave(amount, need, rate, n, due), target, 1e-7 * target, 'requiredPayment' + (due ? ' (due)' : '') + tag);

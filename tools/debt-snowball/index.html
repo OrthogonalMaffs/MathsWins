@@ -389,6 +389,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 </div>
 
+<script src="/assets/tool-numbers.js"></script><script src="/assets/money-engine.js"></script>
 <script>
 const DEBT_COLOURS = ['var(--gold)','var(--sky)','var(--green)','var(--purple)','var(--red)','var(--cyan)','var(--gold)','var(--blue)','var(--green)','var(--amber)','var(--purple)','var(--purple)'];
 
@@ -480,96 +481,6 @@ function payoffDate(months) {
   return d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
 }
 
-function calculatePayoff(debts, extraPayment, strategy) {
-  const sorted = [...debts].sort((a, b) =>
-    strategy === 'snowball' ? a.balance - b.balance : b.apr - a.apr
-  );
-
-  let balances = sorted.map(d => ({ ...d, remaining: d.balance, paidOffMonth: 0 }));
-  let month = 0;
-  let totalInterest = 0;
-  let timeline = [];
-  let monthlyDetails = [];
-  const maxMonths = 600;
-
-  while (balances.some(d => d.remaining > 0.005) && month < maxMonths) {
-    month++;
-    let availableExtra = extraPayment;
-
-    // Add freed-up minimums from paid-off debts
-    balances.forEach(d => {
-      if (d.remaining <= 0.005 && d.paidOffMonth > 0) availableExtra += d.minPayment;
-    });
-
-    let monthDetail = { month, payments: [] };
-
-    // Apply interest to all active debts
-    balances.forEach(d => {
-      if (d.remaining <= 0.005) return;
-      const monthlyRate = d.apr / 100 / 12;
-      const interest = d.remaining * monthlyRate;
-      totalInterest += interest;
-      d.remaining += interest;
-    });
-
-    // Pay minimums on all active debts
-    balances.forEach(d => {
-      if (d.remaining <= 0.005) return;
-      const payment = Math.min(d.minPayment, d.remaining);
-      d.remaining -= payment;
-      monthDetail.payments.push({ name: d.name, payment: payment, remaining: d.remaining });
-    });
-
-    // Put extra toward the target debt
-    for (const d of balances) {
-      if (d.remaining <= 0.005 || availableExtra <= 0) continue;
-      const payment = Math.min(availableExtra, d.remaining);
-      d.remaining -= payment;
-      availableExtra -= payment;
-      // Update the payment record
-      const rec = monthDetail.payments.find(p => p.name === d.name);
-      if (rec) {
-        rec.payment += payment;
-        rec.remaining = d.remaining;
-      }
-    }
-
-    // Mark paid-off debts
-    balances.forEach(d => {
-      if (d.remaining <= 0.005 && d.paidOffMonth === 0) {
-        d.remaining = 0;
-        d.paidOffMonth = month;
-      }
-    });
-
-    // Update remaining in payment records
-    monthDetail.payments.forEach(p => {
-      const d = balances.find(b => b.name === p.name);
-      if (d) p.remaining = Math.max(0, d.remaining);
-    });
-
-    timeline.push({
-      month,
-      balances: balances.map(d => ({ name: d.name, remaining: Math.max(0, d.remaining) }))
-    });
-    monthlyDetails.push(monthDetail);
-  }
-
-  const payoffOrder = balances
-    .filter(d => d.paidOffMonth > 0)
-    .sort((a, b) => a.paidOffMonth - b.paidOffMonth)
-    .map(d => ({ name: d.name, month: d.paidOffMonth }));
-
-  return {
-    months: month,
-    totalInterest,
-    timeline,
-    monthlyDetails,
-    payoffOrder,
-    sortedNames: sorted.map(d => d.name)
-  };
-}
-
 function calculate() {
   const debts = getDebts();
   const errEl = document.getElementById('errorMsg');
@@ -594,9 +505,11 @@ function calculate() {
   const extraPayment = parseFloat(document.getElementById('extraPayment').value) || 0;
 
   // Current path: just minimums, no extra
-  const current = calculatePayoff(debts, 0, 'avalanche');
-  const snowball = calculatePayoff(debts, extraPayment, 'snowball');
-  const avalanche = calculatePayoff(debts, extraPayment, 'avalanche');
+  // The payoff month by month is /assets/money-engine.js's (mwMoney.payoffSchedule)
+  const forEngine = debts.map(d => ({ name: d.name, balance: d.balance, rate: d.apr / 100 / 12, minimum: d.minPayment }));
+  const current = mwMoney.payoffSchedule(forEngine, 0, 'avalanche');
+  const snowball = mwMoney.payoffSchedule(forEngine, extraPayment, 'snowball');
+  const avalanche = mwMoney.payoffSchedule(forEngine, extraPayment, 'avalanche');
 
   const totalDebt = debts.reduce((s, d) => s + d.balance, 0);
 

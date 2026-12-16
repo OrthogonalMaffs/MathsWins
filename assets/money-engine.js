@@ -3,8 +3,8 @@
  * Compound growth, the future value of a lump sum and regular payments, the
  * payment that clears a loan (rounded to the penny, as a lender rounds it), what
  * is still owed after some payments, how long a balance takes to clear or a
- * saving to reach a target, the payment a target needs, simple interest, and a
- * month-by-month repayment, saving or debt payoff (snowball or avalanche).
+ * saving to reach a target, the payment a target needs, and a month-by-month
+ * repayment, saving or debt payoff (snowball or avalanche).
  *
  * A rate is per period (a month's rate for monthly payments): the caller turns a
  * yearly rate into a period's. Payments come at the end of each period unless
@@ -72,14 +72,6 @@
     while (n > 1 && futureValue(lump, pay, rate, n - 1) >= target) n--;
     while (futureValue(lump, pay, rate, n) < target && (rate === 0 || n <= cap)) n++;
     return rate > 0 && n >= cap ? Infinity : n;
-  }
-
-  // Simple interest: the lump and each payment earn `rate` a period on what was
-  // put in, never on interest. Payments come at the start of each period (`due`)
-  // or the end.
-  function simpleTotal(lump, pay, rate, periods, due) {
-    var payPeriods = due ? periods * (periods + 1) / 2 : periods * (periods - 1) / 2;
-    return lump + pay * periods + lump * rate * periods + pay * rate * payPeriods;
   }
 
   // A saving month by month: interest on the balance, then the payment.
@@ -173,7 +165,7 @@
   var api = {
     growth: growth, futureValue: futureValue, requiredPayment: requiredPayment, payment: payment,
     totalInterest: totalInterest, balanceAfter: balanceAfter, monthsToClear: monthsToClear,
-    monthsToTarget: monthsToTarget, simpleTotal: simpleTotal, savingSchedule: savingSchedule,
+    monthsToTarget: monthsToTarget, savingSchedule: savingSchedule,
     repay: repay, payoffSchedule: payoffSchedule
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
