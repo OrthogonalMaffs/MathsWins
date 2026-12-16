@@ -178,6 +178,7 @@ near(T.incomeTaxOn(150000, false), B.basicBand * T.incomeTax.basic + (B.addition
   'the additional rate starts at the threshold in taxable income');
 near(T.personalAllowance(B.taperFrom + 10001), B.personalAllowance - 5000, 'the allowance tapers 1 for every whole 2');
 near(T.personalAllowance(B.additionalFrom), 0, 'the allowance is gone at the additional-rate threshold');
+near(T.personalAllowance(150000, -5000), -5000, 'a K code\'s negative allowance adds to taxable income and does not taper');
 var S = T.scottishIncomeTax.bands;
 near(T.incomeTaxOn(S[1].to, true), S[0].to * S[0].rate + (S[1].to - S[0].to) * S[1].rate, 'Scottish starter and basic bands');
 assert.strictEqual(S[S.length - 2].to, B.additionalFrom, 'the Scottish top rate starts where the UK additional rate does');
@@ -186,6 +187,30 @@ near(T.class4NI(T.class4.lowerProfitsLimit), 0, 'no Class 4 at the lower profits
 near(T.propertyTaxOn('wales', 300000, { additional: true }), 180000 * 0.05 + 70000 * 0.085 + 50000 * 0.10, 'Welsh higher rates are their own bands');
 near(T.propertyTaxOn('england', 400000, { firstTime: true }), 100000 * 0.05, 'first-time buyer relief in England');
 near(T.propertyTaxOn('england', 500001, { firstTime: true }), T.propertyTaxOn('england', 500001, {}), 'no relief over the first-time buyer cap');
+
+// The shared personal-tax sums, against figures worked independently (Q45):
+// UK tax maths Module 1 (£55,000 in England), the student loan rule on GOV.UK
+// (9% of income over the plan's threshold) and Module 2's Child Benefit example.
+near(T.incomeTaxOn(55000 - T.personalAllowance(55000), false), 9432.00, '£55,000 in England pays £9,432.00 income tax (UK tax maths, Module 1)');
+near(T.employeeNIOn(55000), 3110.60, '£55,000 pays £3,110.60 employee NI (UK tax maths, Module 1)');
+near(T.studentLoanRepayment(35000, 'plan2'), 505.35, 'Plan 2 at £35,000 repays (35,000 − 29,385) × 9% = £505.35');
+near(T.studentLoanRepayment(35000, 'plan1'), (35000 - 26900) * 0.09, 'Plan 1 at £35,000 uses its own threshold');
+near(T.studentLoanRepayment(35000, 'postgrad'), (35000 - 21000) * 0.06, 'a postgraduate loan repays 6% over £21,000');
+near(T.studentLoanRepayment(20000, 'plan2'), 0, 'nothing below the threshold');
+near(T.studentLoanRepayment(35000, 'none'), 0, 'no plan repays nothing');
+near(T.childBenefitCharge(70000, 2337.40), 1168.70, 'adjusted net income £70,000 takes back half of £2,337.40 (UK tax maths, Module 2)');
+near(T.childBenefitCharge(60000, 2337.40), 0, 'no charge at £60,000');
+near(T.childBenefitCharge(60399, 2337.40), 2337.40 * 0.01, '1% for each whole £200 over £60,000');
+near(T.childBenefitCharge(80000, 2337.40), 2337.40, 'all of it from £80,000');
+var M = T.marginalRate(110000);
+near(M.tax, 0.60, 'the £100,000–£125,140 taper gives 60% on income tax alone', 1e-9);
+near(T.marginalRate(110001).tax, 0.60, 'at an odd pound too', 1e-9);
+near(T.marginalRate(55000, { ni: 'employee' }).total, 0.42, '40% tax and 2% NI at £55,000', 1e-9);
+near(T.marginalRate(30000, { ni: 'class4', studentLoan: 'plan2' }).total, 0.20 + 0.06 + 0.09, 'basic rate, Class 4 main rate and Plan 2 at £30,000', 1e-9);
+near(T.marginalRate(50270).tax, 0.40, 'the next pound at the end of the basic band is a higher-rate pound', 1e-9);
+near(T.marginalRate(160000, { scottish: true }).tax, 0.48, 'the Scottish top rate', 1e-9);
+near(T.marginalRate(55000, { ni: 'employee', pensionShare: 0.05, sacrifice: true }).total, 0.95 * 0.42, 'salary sacrifice takes its share off both tax and NI', 1e-9);
+near(T.marginalRate(55000, { ni: 'employee', pensionShare: 0.05 }).total, 0.95 * 0.40 + 0.02, 'relief at source takes its share off tax only', 1e-9);
 
 // 2–5. Every page.
 var failures = 0, files = pages(), using = 0;

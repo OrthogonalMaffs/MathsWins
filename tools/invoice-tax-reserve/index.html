@@ -334,49 +334,6 @@ function fmt2(n) {
   Class 2 NI: abolished from 2024/25
 */
 
-function getMarginalRates(totalIncome) {
-  // totalIncome = employment income + taxable self-employment profit
-  // Returns the marginal income tax rate and marginal Class 4 NI rate
-  // that applies to the NEXT pound of self-employment income
-
-  const it = MW_TAX.incomeTax, c4 = MW_TAX.class4;
-  const pa = it.personalAllowance;
-  const basicLimit = it.personalAllowance + it.basicBand;
-  const higherLimit = it.additionalFrom; // PA fully tapered away
-  const paTaperStart = it.taperFrom;
-
-  // Effective personal allowance after taper
-  const effectivePA = MW_TAX.personalAllowance(totalIncome);
-
-  let taxRate = 0;
-  let niRate = 0;
-
-  if (totalIncome <= effectivePA) {
-    // Below personal allowance
-    taxRate = 0;
-  } else if (totalIncome <= basicLimit) {
-    taxRate = it.basic;
-  } else if (totalIncome <= paTaperStart) {
-    taxRate = it.higher;
-  } else if (totalIncome <= higherLimit) {
-    // PA trap: each extra pound also loses 50p of allowance, taxed at the higher rate
-    taxRate = it.higher * 1.5;
-  } else {
-    taxRate = it.additional;
-  }
-
-  // Class 4 NI
-  if (totalIncome <= c4.lowerProfitsLimit) {
-    niRate = 0;
-  } else if (totalIncome <= c4.upperProfitsLimit) {
-    niRate = c4.main;
-  } else {
-    niRate = c4.upper;
-  }
-
-  return { taxRate, niRate };
-}
-
 function getBandIndex(totalIncome) {
   const it = MW_TAX.incomeTax;
   if (totalIncome <= it.personalAllowance) return 0;
@@ -404,7 +361,9 @@ function calculate() {
   const totalIncome = employmentIncome + selfEmploymentProfit;
 
   // Get marginal rates based on total income
-  const { taxRate, niRate } = getMarginalRates(totalIncome);
+  // The tool treats the whole of it as profit for Class 4, as before.
+  const marginal = MW_TAX.marginalRate(totalIncome, { ni: 'class4' });
+  const taxRate = marginal.tax, niRate = marginal.ni;
   const totalRate = taxRate + niRate;
 
   // Calculate reserves

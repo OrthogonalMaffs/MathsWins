@@ -1,0 +1,154 @@
+/* Runs a tool page's own scripts in Node, against a stand-in page, for the
+ * tests that check a hand-built tool page's figures (scripts/test-tax-tools.js)
+ * and the baseline of those figures (scripts/tax-tools-baseline.js).
+ *
+ * The page runs unchanged: /assets/tax-rates.js (and any other /assets/ script
+ * the page loads before its own), then each inline <script> in order, except
+ * JSON-LD and the generated analytics and cookie-banner blocks. The stand-in
+ * gives every element the page asks for by id; a test sets the inputs, calls the
+ * page's function (calculate(), say) and reads back the text the page wrote.
+ * No network, no browser, nothing stored.
+ *
+ *   var page = require('./page-harness.js').load('tools/take-home-pay/index.html');
+ *   page.set({ grossSalary: '55000' }, { 'input[name="pensionType"]:checked': 'sacrifice' });
+ *   page.run('calculate()');
+ *   page.text('results')   ->  the text the page wrote into #results, tags removed
+ *   page.all()             ->  { id: text } for every element the page wrote into
+ */
+'use strict';
+var fs = require('fs');
+var path = require('path');
+var vm = require('vm');
+
+var ROOT = path.join(__dirname, '..');
+
+function decode(s) {
+  return s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&times;/g, '×').replace(/&minus;/g, '−').replace(/&pound;/g, '£');
+}
+function strip(html) { return decode(String(html).replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim(); }
+
+function El(id, page) {
+  this.id = id || '';
+  this._page = page;
+  this._html = '';
+  this.value = '';
+  this.checked = false;
+  this.disabled = false;
+  this.style = {};
+  this.dataset = {};
+  this.children = [];
+  this.attrs = {};
+  var cls = {};
+  this.classList = {
+    add: function () { Array.prototype.forEach.call(arguments, function (c) { cls[c] = 1; }); },
+    remove: function () { Array.prototype.forEach.call(arguments, function (c) { delete cls[c]; }); },
+    toggle: function (c, on) { var v = on === undefined ? !cls[c] : !!on; if (v) cls[c] = 1; else delete cls[c]; return v; },
+    contains: function (c) { return !!cls[c]; }
+  };
+}
+Object.defineProperty(El.prototype, 'innerHTML', {
+  get: function () { return this._html; },
+  set: function (v) { this._html = String(v); this._page.written[this.id] = true; }
+});
+Object.defineProperty(El.prototype, 'textContent', {
+  get: function () { return strip(this._html); },
+  set: function (v) { this._html = String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;'); this._page.written[this.id] = true; }
+});
+Object.defineProperty(El.prototype, 'innerText', {
+  get: function () { return this.textContent; },
+  set: function (v) { this.textContent = v; }
+});
+Object.defineProperty(El.prototype, 'parentElement', { get: function () { return new El('', this._page); } });
+El.prototype.addEventListener = function () {};
+El.prototype.removeEventListener = function () {};
+El.prototype.scrollIntoView = function () {};
+El.prototype.focus = function () {};
+El.prototype.appendChild = function (c) { this.children.push(c); return c; };
+El.prototype.insertAdjacentHTML = function (where, html) { this.innerHTML = this._html + html; };
+El.prototype.setAttribute = function (k, v) { this.attrs[k] = String(v); };
+El.prototype.getAttribute = function (k) { return k in this.attrs ? this.attrs[k] : null; };
+El.prototype.removeAttribute = function (k) { delete this.attrs[k]; };
+El.prototype.querySelector = function () { return new El('', this._page); };
+El.prototype.querySelectorAll = function () { return []; };
+El.prototype.closest = function () { return new El('', this._page); };
+El.prototype.getBoundingClientRect = function () { return { top: 0, left: 0, width: 0, height: 0 }; };
+
+// The page's inline scripts, in order, less JSON-LD and the generated analytics
+// and cookie-banner blocks; and the /assets/ scripts it loads by src.
+function scriptsOf(html) {
+  var body = html.replace(/<!-- gen:analytics -->[\s\S]*?<!-- \/gen:analytics -->/, '').replace(/<!-- gen:cookie-banner -->[\s\S]*?<!-- \/gen:cookie-banner -->/, '');
+  var out = [], re = /<script\b([^>]*)>([\s\S]*?)<\/script>/g, m;
+  while ((m = re.exec(body))) {
+    var src = /\bsrc="([^"]*)"/.exec(m[1]);
+    if (src) { if (/^\/assets\/[\w.-]+\.js$/.test(src[1])) out.push({ file: src[1].slice(1) }); continue; }
+    if (/type="application\/(ld\+)?json"/.test(m[1])) continue;
+    out.push({ code: m[2] });
+  }
+  return out;
+}
+
+function load(file) {
+  var html = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  var page = { written: {}, els: {}, selectors: {} };
+  function byId(id) { if (!page.els[id]) page.els[id] = new El(id, page); return page.els[id]; }
+  var document = {
+    readyState: 'complete',
+    getElementById: byId,
+    querySelector: function (sel) {
+      if (sel in page.selectors) { var e = new El('', page); e.value = page.selectors[sel]; e.checked = true; return e; }
+      var id = /^#([\w-]+)$/.exec(sel);
+      return id ? byId(id[1]) : new El('', page);
+    },
+    querySelectorAll: function () { return []; },
+    createElement: function () { return new El('', page); },
+    addEventListener: function () {},
+    body: new El('body', page),
+    documentElement: new El('html', page),
+    cookie: ''
+  };
+  var store = {};
+  var context = {
+    document: document,
+    localStorage: { getItem: function (k) { return k in store ? store[k] : null; }, setItem: function (k, v) { store[k] = String(v); }, removeItem: function (k) { delete store[k]; } },
+    location: { hostname: 'mathswins.co.uk', href: 'https://mathswins.co.uk/' + file.replace(/index\.html$/, ''), search: '', hash: '' },
+    navigator: { userAgent: 'node' },
+    console: console,
+    alert: function (m) { page.alert = String(m); },
+    setTimeout: function (fn) { return 0; },
+    clearTimeout: function () {},
+    requestAnimationFrame: function () { return 0; },
+    mwTrack: function () {},
+    mwBand: new Proxy({}, { get: function () { return function () { return ''; }; } }),
+    Intl: Intl, Math: Math, Number: Number, String: String, Array: Array, Object: Object, JSON: JSON, Date: Date, parseFloat: parseFloat, parseInt: parseInt, isNaN: isNaN, isFinite: isFinite
+  };
+  context.window = context;
+  context.self = context;
+  vm.createContext(context);
+  scriptsOf(html).forEach(function (s) {
+    if (s.file) vm.runInContext(fs.readFileSync(path.join(ROOT, s.file), 'utf8'), context, { filename: s.file });
+    else vm.runInContext(s.code, context, { filename: file });
+  });
+  return {
+    context: context,
+    // values: { id: value } for inputs (a boolean sets .checked); selectors:
+    // { 'css selector': value } for a querySelector the page asks for, such as
+    // the checked radio button.
+    set: function (values, selectors) {
+      Object.keys(values || {}).forEach(function (id) {
+        var v = values[id];
+        if (typeof v === 'boolean') byId(id).checked = v; else byId(id).value = String(v);
+      });
+      Object.keys(selectors || {}).forEach(function (k) { page.selectors[k] = selectors[k]; });
+    },
+    run: function (code) { page.written = {}; page.alert = null; return vm.runInContext(code, context); },
+    text: function (id) { return page.els[id] ? page.els[id].textContent : ''; },
+    all: function () {
+      var out = {};
+      Object.keys(page.written).sort().forEach(function (id) { if (id) out[id] = page.els[id].textContent; });
+      if (page.alert) out.alert = page.alert;
+      return out;
+    }
+  };
+}
+
+module.exports = { load: load, strip: strip, scriptsOf: scriptsOf };

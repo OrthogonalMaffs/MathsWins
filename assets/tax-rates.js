@@ -185,6 +185,7 @@
   // above taperFrom. `base` is a different starting allowance (a tax code), if any.
   T.personalAllowance = function (adjustedNetIncome, base) {
     var pa = base == null ? T.incomeTax.personalAllowance : base;
+    if (pa <= 0) return pa; // a K code's negative allowance, or none, does not taper
     var over = Math.max(0, adjustedNetIncome - T.incomeTax.taperFrom);
     return Math.max(0, pa - Math.floor(over / 2));
   };
@@ -222,6 +223,47 @@
     var c = T.class4, p = Math.max(0, profit);
     return Math.max(0, Math.min(p, c.upperProfitsLimit) - c.lowerProfitsLimit) * c.main +
       Math.max(0, p - c.upperProfitsLimit) * c.upper;
+  };
+
+  // Student loan repayment on a year's income, for one plan (a key of
+  // studentLoan: plan1, plan2, plan4, plan5, postgrad). Any other key, such as
+  // 'none', repays nothing.
+  T.studentLoanRepayment = function (income, planKey) {
+    var p = planKey && planKey !== 'rpi' ? T.studentLoan[planKey] : null;
+    return p ? Math.max(0, income - p.threshold) * p.rate : 0;
+  };
+
+  // High Income Child Benefit Charge on a year's benefit: 1% of it for every
+  // whole 200 of adjusted net income above hicbcFrom, all of it from hicbcTo.
+  T.childBenefitCharge = function (adjustedNetIncome, benefit) {
+    var c = T.childBenefit;
+    if (adjustedNetIncome <= c.hicbcFrom) return 0;
+    var pct = adjustedNetIncome >= c.hicbcTo ? 100 : Math.min(100, Math.floor((adjustedNetIncome - c.hicbcFrom) / 200));
+    return benefit * pct / 100;
+  };
+
+  // The share of the next pound of income taken by income tax, National
+  // Insurance and student loan, worked from the sums above over the next 2
+  // pounds (the allowance tapers by whole pounds, 1 for every 2).
+  // opts: scottish; allowance (a tax code's starting allowance); ni: 'employee'
+  // or 'class4' (none if left out); studentLoan: a plan key, or a list of them;
+  // pensionShare: the share of each pound paid into a pension, which comes off
+  // the income taxed, and off the earnings NI is on too when sacrifice is true.
+  // Returns { tax, ni, sl, total }.
+  T.marginalRate = function (income, opts) {
+    var o = opts || {}, share = o.pensionShare || 0, plans = [].concat(o.studentLoan || []);
+    function parts(g) {
+      var taxable = g * (1 - share);
+      var tax = T.incomeTaxOn(taxable - T.personalAllowance(taxable, o.allowance), o.scottish);
+      var niOn = o.sacrifice ? taxable : g;
+      var ni = o.ni === 'employee' ? T.employeeNIOn(niOn) : o.ni === 'class4' ? T.class4NI(niOn) : 0;
+      var sl = plans.reduce(function (a, k) { return a + T.studentLoanRepayment(g, k); }, 0);
+      return { tax: tax, ni: ni, sl: sl };
+    }
+    var a = parts(income), b = parts(income + 2);
+    var r = { tax: (b.tax - a.tax) / 2, ni: (b.ni - a.ni) / 2, sl: (b.sl - a.sl) / 2 };
+    r.total = r.tax + r.ni + r.sl;
+    return r;
   };
 
   // Corporation tax on a year's profit, with marginal relief between the limits

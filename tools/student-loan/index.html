@@ -382,8 +382,7 @@ function calculate(){
   let clearedYear=null;
 
   for(let y=1;y<=plan.writeOff;y++){
-    const aboveThreshold=Math.max(0,salary-plan.threshold);
-    const annualRepayment=aboveThreshold*plan.rate;
+    const annualRepayment=MW_TAX.studentLoanRepayment(salary,currentPlan);
     const annualInterest=balance*interestRate;
 
     const repaymentApplied=Math.min(annualRepayment,balance+annualInterest);
@@ -409,13 +408,14 @@ function calculate(){
   }
 
   const writtenOff=!clearedYear;
-  const monthlyRepayment=Math.max(0,startSalary-plan.threshold)*plan.rate/12;
+  const currentRepayment=MW_TAX.studentLoanRepayment(startSalary,currentPlan);
+  const monthlyRepayment=currentRepayment/12;
   const amountWrittenOff=writtenOff?balance:0;
 
   // Results
   const resHTML=`
     <div class="calc-result-cell"><span class="calc-result-num" style="color:var(--accent)">£${fmt(monthlyRepayment)}</span><span class="calc-result-label">Monthly repayment (current)</span></div>
-    <div class="calc-result-cell"><span class="calc-result-num" style="color:var(--accent)">£${fmt(Math.max(0,startSalary-plan.threshold)*plan.rate)}</span><span class="calc-result-label">Annual repayment (current)</span></div>
+    <div class="calc-result-cell"><span class="calc-result-num" style="color:var(--accent)">£${fmt(currentRepayment)}</span><span class="calc-result-label">Annual repayment (current)</span></div>
     <div class="calc-result-cell"><span class="calc-result-num" style="color:${writtenOff?'var(--gold)':'var(--green-bright)'}">£${fmt(totalRepaid)}</span><span class="calc-result-label">Total you'll repay</span></div>
     <div class="calc-result-cell"><span class="calc-result-num" style="color:var(--red-bright)">£${fmt(totalInterest)}</span><span class="calc-result-label">Total interest charged</span></div>
     <div class="calc-result-cell"><span class="calc-result-num" style="color:var(--text-bright)">${clearedYear?clearedYear+' years':'Written off'}</span><span class="calc-result-label">${clearedYear?'Time to clear':'After '+plan.writeOff+' years'}</span></div>
