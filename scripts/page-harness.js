@@ -59,7 +59,8 @@ Object.defineProperty(El.prototype, 'innerText', {
   set: function (v) { this.textContent = v; }
 });
 Object.defineProperty(El.prototype, 'parentElement', { get: function () { return new El('', this._page); } });
-El.prototype.addEventListener = function () {};
+// Listeners are kept, so a test can press a button the page drew (page.click).
+El.prototype.addEventListener = function (type, fn) { (this._on = this._on || {})[type] = (this._on[type] || []).concat([fn]); };
 El.prototype.removeEventListener = function () {};
 El.prototype.scrollIntoView = function () {};
 El.prototype.focus = function () {};
@@ -94,9 +95,23 @@ function scriptsOf(html) {
   return out;
 }
 
-function load(file) {
+// A small seeded generator (mulberry32), for pages that draw random numbers.
+function seeded(seed) {
+  var a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// opts: seed (Math.random repeats from it), timers: 'now' (setTimeout runs its
+// function at once, for pages that defer a calculation).
+function load(file, opts) {
+  var o = opts || {};
   var html = fs.readFileSync(path.join(ROOT, file), 'utf8');
-  var page = { written: {}, els: {}, selectors: {} };
+  var page = { written: {}, els: {}, selectors: {}, created: [] };
   function byId(id) { if (!page.els[id]) page.els[id] = new El(id, page); return page.els[id]; }
   var document = {
     readyState: 'complete',
@@ -107,7 +122,7 @@ function load(file) {
       return id ? byId(id[1]) : new El('', page);
     },
     querySelectorAll: function () { return []; },
-    createElement: function () { return new El('', page); },
+    createElement: function () { var e = new El('', page); page.created.push(e); return e; },
     addEventListener: function () {},
     body: new El('body', page),
     documentElement: new El('html', page),
@@ -121,14 +136,15 @@ function load(file) {
     navigator: { userAgent: 'node' },
     console: console,
     alert: function (m) { page.alert = String(m); },
-    setTimeout: function (fn) { return 0; },
+    setTimeout: function (fn) { if (o.timers === 'now') fn(); return 0; },
     clearTimeout: function () {},
     requestAnimationFrame: function () { return 0; },
     mwTrack: function () {},
     mwBand: new Proxy({}, { get: function () { return function () { return ''; }; } }),
-    Intl: Intl, Math: Math, Number: Number, String: String, Array: Array, Object: Object, JSON: JSON, Date: Date, parseFloat: parseFloat, parseInt: parseInt, isNaN: isNaN, isFinite: isFinite
+    Intl: Intl, Math: o.seed == null ? Math : Object.assign(Object.create(Math), { random: seeded(o.seed) }), Number: Number, String: String, Array: Array, Object: Object, JSON: JSON, Date: Date, parseFloat: parseFloat, parseInt: parseInt, isNaN: isNaN, isFinite: isFinite
   };
   context.addEventListener = function () {};
+  context.scrollTo = function () {};
   context.removeEventListener = function () {};
   context.devicePixelRatio = 1;
   context.innerWidth = 390;
@@ -152,6 +168,17 @@ function load(file) {
       Object.keys(selectors || {}).forEach(function (k) { page.selectors[k] = selectors[k]; });
     },
     run: function (code) { page.written = {}; page.alert = null; return vm.runInContext(code, context); },
+    // Press the element the page created last whose dataset holds these values
+    // ({ text: '3' } matches its text instead)
+    // (a page that redraws a control leaves the old one behind in this list).
+    click: function (dataset) {
+      var hits = page.created.filter(function (e) {
+        return Object.keys(dataset).every(function (k) { return k === 'text' ? e.textContent === dataset[k] : e.dataset[k] === dataset[k]; });
+      });
+      if (!hits.length) throw new Error('nothing to press with ' + JSON.stringify(dataset));
+      var e = hits[hits.length - 1];
+      ((e._on || {}).click || []).forEach(function (fn) { fn({ target: e }); });
+    },
     text: function (id) { return page.els[id] ? page.els[id].textContent : ''; },
     all: function () {
       var out = {};
