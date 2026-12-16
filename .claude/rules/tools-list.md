@@ -19,6 +19,7 @@ Which tools exist: PROJECT.md §Catalogue. Their folders: `directory-structure.m
 - A GOV.UK link where the tool concerns a government scheme or entitlement the visitor can check or apply for.
 - The notice for its content type (PROJECT.md §Compliance): betting and crypto tools carry theirs.
 - Where the calculator is a course tool (the free bet, overround and accumulator pages use the Sports Betting tools `freebet`, `book` and `acca`), the page mounts it with `<section class="tool" data-tool="<name>">` and loads `/assets/tool-numbers.js`, `/assets/lesson-tools.js`, the engine and the course's tools file, never its own copy of the arithmetic. Its hand-written worked examples are checked against the engine by the course's tool test.
+- A tool whose sums a course engine already does (poker-odds on `/assets/poker-engine.js`; crypto-liquidation and impermanent-loss on `/assets/crypto-engine.js`) loads the engine, with `/assets/tool-numbers.js` first, and calls it; it keeps no copy of its own. If the engine lacks a figure the tool shows, the engine gains it, with a test. `scripts/test-engine-tools.js` checks this.
 
 ## Analytics
 A tool that reports a calculation calls `mwTrack('<event>', { tool: '<slug>', ... })` with bands and labels only, never the visitor's figures. Band helpers (`mwBand`) and the list of allowed parameters are in `scripts/partials/analytics.html`; to send a new parameter, add it there and run the build.

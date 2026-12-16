@@ -182,11 +182,12 @@ IL is "impermanent" only if price returns to entry level.</div>
 </div>
 </div>
 
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/crypto-engine.js"></script>
 <script>
 function $(id){return document.getElementById(id);}
 function fmt(n){return '$'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
 
-function ilCalc(r){return 2*Math.sqrt(r)/(1+r)-1;}
 
 function calculate(){
   const pA1=parseFloat($('priceA1').value);
@@ -204,7 +205,7 @@ function calculate(){
   const relativeEntry=pA1/pB1;
   const relativeNow=pA2/pB2;
   const r=relativeNow/relativeEntry;
-  const il=ilCalc(r);
+  const il=mwCrypto.impermanentLoss(r);
   const ilPct=il*100;
 
   // Value calculations
@@ -234,7 +235,7 @@ function calculate(){
   let tableRows='';
   ratios.forEach(rr=>{
     const pctChange=((rr-1)*100);
-    const thisIL=ilCalc(rr)*100;
+    const thisIL=mwCrypto.impermanentLoss(rr)*100;
     const isCurrent=Math.abs(rr-r)<0.05;
     tableRows+=`<tr class="${isCurrent?'current':''}"><td>${pctChange>0?'+':''}${pctChange.toFixed(0)}%</td><td>${rr.toFixed(2)}</td><td style="color:${thisIL<-5?'var(--red)':thisIL<-1?'var(--text)':'var(--green)'};">${thisIL.toFixed(2)}%</td></tr>`;
   });

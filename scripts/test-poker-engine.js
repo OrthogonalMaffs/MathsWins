@@ -306,5 +306,70 @@ check(P.chipUnit(0.5) === 0.01 && P.chipUnit(25) === 0.1 && P.chipUnit(500) === 
 var k4 = P.callShove({ stack: 10000, bb: 1000, equity: 0.524 });
 check(k4.need === 0.45 && Math.round(k4.ev) === 1480 && k4.better, 'Module 12: K-4 calls for +1,480');
 
+// equityMulti: several opponents, checked against exact counts of every deal.
+(function () {
+  // Exact share won, tied and lost, counting every remaining board and every
+  // pair of cards a random opponent could hold, each deal equally likely.
+  function exact(hero, board, opps) {
+    var used = {}, w = 0, t = 0, n = 0;
+    hero.concat(board).forEach(function (x) { used[x] = true; });
+    opps.forEach(function (o) { if (o) o.forEach(function (x) { used[x] = true; }); });
+    function deal(b, i, taken) {
+      if (b.length < 5) {
+        for (var c = 0; c < 52; c++) if (!used[c] && !taken[c] && (b.length === board.length || c > b[b.length - 1])) { taken[c] = 1; deal(b.concat([c]), i, taken); delete taken[c]; }
+        return;
+      }
+      if (i < opps.length && !opps[i]) {
+        for (var p = 0; p < 52; p++) for (var q = p + 1; q < 52; q++) {
+          if (used[p] || used[q] || taken[p] || taken[q]) continue;
+          taken[p] = taken[q] = 1; var o2 = opps.slice(); o2[i] = [p, q]; deal2(b, o2, taken); delete taken[p]; delete taken[q];
+        }
+        return;
+      }
+      deal2(b, opps, taken);
+    }
+    function deal2(b, o2, taken) {
+      var next = o2.indexOf(null);
+      if (next !== -1) { var saved = opps; opps = o2; deal(b, next, taken); opps = saved; return; }
+      var x = P.evaluate(hero.concat(b)), beaten = false, tied = false;
+      o2.forEach(function (h) { var y = P.evaluate(h.concat(b)); if (y > x) beaten = true; else if (y === x) tied = true; });
+      if (!beaten) { if (tied) t++; else w++; }
+      n++;
+    }
+    deal(board.slice(), opps.indexOf(null), {});
+    return { win: w / n, tie: t / n, n: n };
+  }
+  var cases = [
+    { hero: 'AhKh', board: 'QhJh2c7d', opps: ['7c7s', 'QcQd'] },
+    { hero: 'AsKd', board: 'QsJsTh2d9c', opps: [null] },
+    { hero: '7c2d', board: 'Ah8c3sKd', opps: ['QhQs', null] },
+    { hero: 'AcAd', board: 'KhKsQdJc', opps: [null, '9s9h'] }
+  ];
+  var r = P.generator(47);
+  cases.forEach(function (cs) {
+    var hero = hand(cs.hero), board = hand(cs.board), opps = cs.opps.map(function (o) { return o ? hand(o) : null; });
+    var e = exact(hero, board, opps), m = P.equityMulti(hero, board, opps, 60000, r);
+    var se = function (p) { return 4 * Math.sqrt(p * (1 - p) / m.n) + 1e-9; };
+    near(m.win, e.win, se(e.win), 'equityMulti ' + cs.hero + ' on ' + cs.board + ' against ' + cs.opps.join(', ') + ': win');
+    near(m.tie, e.tie, se(e.tie), 'equityMulti ' + cs.hero + ' on ' + cs.board + ' against ' + cs.opps.join(', ') + ': tie');
+    check(Math.abs(m.win + m.tie + m.lose - 1) < 1e-12, 'equityMulti shares add to one');
+  });
+  // One card of the opponent's hand known: every second card is equally likely,
+  // and each leaves as many boards, so the exact share is the mean over them.
+  [{ hero: 'AsKs', board: 'Qs7s2dJh', known: 'Ts' }, { hero: '9c9d', board: '9h5h2cKd4s', known: 'Kh' }].forEach(function (cs) {
+    var hero = hand(cs.hero), board = hand(cs.board), known = hand(cs.known)[0], dead = hero.concat(board, [known]);
+    var w = 0, t = 0, k = 0;
+    for (var q = 0; q < 52; q++) if (dead.indexOf(q) === -1) { var e = exact(hero, board, [[known, q]]); w += e.win; t += e.tie; k++; }
+    var m = P.equityMulti(hero, board, [[known]], 60000, r), se = function (p) { return 4 * Math.sqrt(p * (1 - p) / m.n) + 1e-9; };
+    near(m.win, w / k, se(w / k), 'equityMulti ' + cs.hero + ' on ' + cs.board + ' against ' + cs.known + ' and one unknown card: win');
+    near(m.tie, t / k, se(t / k), 'equityMulti ' + cs.hero + ' on ' + cs.board + ' against ' + cs.known + ' and one unknown card: tie');
+  });
+  // Before the flop, one opponent: Ac Ad against Kh Ks. Counting all 1,712,304
+  // boards gives 81.0646% won and 0.3818% tied, equity 81.2555%.
+  var one = P.equityMulti(hand('AcAd'), [], [hand('KhKs')], 100000, P.generator(3));
+  near(one.win, 0.810646, 4 * Math.sqrt(0.81 * 0.19 / 1e5), 'equityMulti: Ac Ad against Kh Ks before the flop, won');
+  near(one.tie, 0.003818, 4 * Math.sqrt(0.0038 / 1e5), 'equityMulti: Ac Ad against Kh Ks before the flop, tied');
+})();
+
 if (failures.length) { console.error('Poker engine:\n  ' + failures.join('\n  ')); process.exit(1); }
 console.log('poker engine: 2,598,960 five-card hands in their textbook counts; ranges, exact and simulated equities, ICM and the short-stack sums agree with independent figures and Modules 11-13');
