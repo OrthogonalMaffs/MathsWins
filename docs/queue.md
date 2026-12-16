@@ -1549,3 +1549,33 @@ SUCCESS CONDITION: test-rule-tools.js passes; `grep` finds no childcare scheme f
 
 STOP IF: a childcare figure in the page doesn't match the GOV.UK page it links (report both; change neither); a tool's arithmetic gives a different answer from the hand-worked one in step 2 (report it; don't change the tool's logic beyond reading the table).
 ```
+
+## Q50. Free tools' percentages through percent(), and Q47's three leftovers (CC implements)
+
+Branch: `q/tool-percentages`, from `main` after Q49.
+
+```
+TASK: Make every free tool page show percentages through percent() from /assets/tool-numbers.js, extend the shared check that refuses hand-made percentages to tool pages, and fix the three faults Q47's report found in poker-odds and crypto-liquidation.
+
+ROOT CAUSE: scripts/test-tool-numbers.js refuses percentages made by hand (toFixed on a value × 100, then '%') only in /assets/*-tools.js, so the free tool pages were never checked. On main at 4fd3e74, eleven of them do it (compound-interest 1, impermanent-loss 1, invoice-tax-reserve 1, ir35-calculator 1, mortgage-overpayment 2, pension-gap 1, poker-odds 3, rent-vs-buy 1, salary-sacrifice 3, stamp-duty 1, take-home-pay 5, by `grep -c "\* *100).toFixed\|\*100).toFixed\|toFixed([0-9]) *+ *'%'\|toFixed([0-9])+'%'"`), so a small chance can show as "0.0%" (crypto-liquidation's 30-day chance at 2× long, 0.037%, does). Q47 also found that poker-odds shows "Maximum you should call $Infinity" at 100% equity (line 491 divides by 100 − equity) and shows its amounts in dollars on a pounds site; and crypto-liquidation works its funding cost inline (line 200: position × funding ÷ 100 × 3) beside crypto-engine.js's tested funding().
+
+CLASS CHECK: Yes. The missing safety is in shared infrastructure: the one check that guards percentages covers lesson tools and not tool pages, and the same hand-made percentage appears in eleven pages. The fix extends the check in test-tool-numbers.js to the inline scripts of tools/*/index.html and moves every page onto percent(). The three leftovers are local to two pages, but the funding sum is the same class as Q47 (a tool duplicating an engine) and is fixed by calling the engine.
+
+EXACT CHANGE:
+1. scripts/test-tool-numbers.js: the hand-made-percentage check also scans the inline <script> blocks of every tools/*/index.html (not the analytics or cookie partials), with a self-test on a stand-in page.
+2. Every tool page it flags loads /assets/tool-numbers.js (before its own script) and shows each percentage with percent() or signedPercent(), at the places it shows now; a chance that can be exactly 0 or 1 passes { uncertain: true } as lesson-standard.md §Tool says. Bar widths in CSS (style="width:…%") are layout, not shown figures: leave them, and the check must not flag them.
+3. poker-odds: the break-even call is shown only when equity is below 100%; at 100% the row reads "Any bet: you cannot lose this hand". Amounts are shown in pounds (£), as the poker lessons use. The label "Maximum you should call" becomes "Break-even call" (the arithmetic, not advice), and its explanation line says what the figure means in the same terms.
+4. crypto-liquidation: the funding cost comes from crypto-engine.js's funding(position, rate, perDay, days) with three payments a day, as the page states; delete the inline sum. Add the page to scripts/test-engine-tools.js's banned-inline check for this sum.
+5. Run node scripts/build.js, the build check and every test; check take-home-pay, poker-odds and crypto-liquidation at 390px.
+6. Mutations, each restored: (a) put one `(x * 100).toFixed(1) + '%'` back into take-home-pay: test-tool-numbers.js must fail; (b) set poker-odds' equity to 100% in the stand-in page: no "Infinity" in its output (test-engine-tools.js gains this case); (c) put the inline funding sum back: test-engine-tools.js must fail.
+
+DO NOT TOUCH: the tools' arithmetic beyond what each step names; their text beyond the three poker-odds labels; the lesson tools; tool-numbers.js itself (use it; if percent() lacks something a page needs, STOP and report).
+
+SUCCESS CONDITION:
+- `grep -c "\* *100).toFixed\|\*100).toFixed\|toFixed([0-9]) *+ *'%'\|toFixed([0-9])+'%'" tools/*/index.html` gives 0 for every page.
+- crypto-liquidation at 2× long shows its 30-day chance as "less than 0.1%", not "0.0%" (in the stand-in page).
+- poker-odds shows no "$" before an amount and no "Infinity" at any grid point of scripts/engine-tools-baseline.js.
+- Build check clean; every test passes; each mutation fails as stated and is restored; no horizontal scroll at 390px on the three pages.
+
+STOP IF: a page shows a percentage in a way percent() can't produce without a change to tool-numbers.js; a page's figures (other than the format of percentages, the three poker-odds labels and the currency sign) change at any baseline grid point; the extended check flags something that is not a shown percentage and can't be told apart without a list of exceptions longer than three.
+```
