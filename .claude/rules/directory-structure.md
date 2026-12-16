@@ -154,7 +154,7 @@ assets/
   options-engine.js                 # Options: payoffs and profits, intrinsic and time value, put-call parity, price ranges on the log scale, the normal curve, Black-Scholes and its Greeks (delta, gamma, theta, vega, rho), the one-step hedge and risk-neutral chance, binomial trees and the Cox-Ross-Rubinstein tree, implied volatility, the straddle, strategies built from legs with their limits, break-evens, risk-neutral average and chance of a profit, the Kelly fraction and the normal curve's far tails; tested by scripts/test-options-engine.js
   options-tools.js                  # The options lesson tools (optpayoff, optrange, optbinom, bsprice, optdelta, greeks, impliedvol, optstrategy, optrisk, optcase), registered with lesson-tools.js
   poker-tools.js                    # The poker lesson tools (combos, shove, deal, bubble, bluff, sizing, reads, bankroll, swings, tilt, bully), registered with lesson-tools.js
-  poker-engine.js                   # Poker hands, ranges, equity, short-stack sums, ICM, deals, all-in pressure, bluffs, bet sizes, reads, bankroll, swings and the hand ranking; tested by scripts/test-poker-engine.js
+  poker-engine.js                   # Poker hands, ranges, equity, short-stack sums, ICM, deals, all-in pressure, bluffs, bet sizes, reads, bankroll, swings, the hand ranking and equity against several opponents (equityMulti); tested by scripts/test-poker-engine.js
   cards.css                         # How a playing card looks; the four-colour deck
   cards.js                          # The same card markup for scripts
   fonts/                            # Self-hosted woff2 files, fonts.css and licences
@@ -218,8 +218,10 @@ scripts/
   test-headings.js                  # No heading or module tile name is typed in capitals
   test-tax-rates.js                 # Tools read tax figures from tax-rates.js; no page types one or shows an earlier year's; the shared sums against hand-worked figures
   test-tax-tools.js                 # No tool page defines its own tax sum; the eleven tax tools show hand-worked figures
-  page-harness.js                   # Runs a tool page's own scripts in Node in a stand-in page; used by test-tax-tools.js and tax-tools-baseline.js
+  page-harness.js                   # Runs a tool page's own scripts in Node in a stand-in page; used by test-tax-tools.js, tax-tools-baseline.js, test-engine-tools.js and engine-tools-baseline.js
   tax-tools-baseline.js             # Records the tax tools' figures over a grid of incomes, profits and prices, and compares two such records (docs/audits/tax-tools-*.{json,md})
+  test-engine-tools.js              # poker-odds, crypto-liquidation and impermanent-loss carry no copy of their engine's arithmetic, show the engine's figures, and follow the engine when it is changed
+  engine-tools-baseline.js          # Records those three tools' figures over a grid of hands, leverages and price ratios, and compares two such records (docs/audits/engine-tools-*.{json,md})
   test-page-jsonld.js               # Every marked page's JSON-LD is build-page-jsonld.js's output from its own head, and parses
   test-seo.js                       # Every indexable page has a short title, description, canonical, Open Graph tags and JSON-LD; JSON-LD parses and course prices match; one h1; no broken links; no "coming soon" on any page
   audit-seo.js                      # The full SEO report (node scripts/audit-seo.js); test-seo.js uses its readers
