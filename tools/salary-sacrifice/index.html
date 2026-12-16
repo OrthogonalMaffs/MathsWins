@@ -213,7 +213,7 @@ function calculate(){
   // the salary less the same at £100 below it (MW_TAX.taxChange), never £100
   // times the rate of the next pound up.
   const hundred=MW_TAX.taxChange(salary,salary-100,{scottish:region==='scotland',ni:'employee',studentLoan:loan==='none'?[]:loanPlan(loan)});
-  const saving100=-hundred.total;
+  const saving100=0-hundred.total; // 0 - x: no saving shows as £0.00, not £-0.00
   const cost100=100-saving100;
   const loanWords=loan!=='none'?', NI and student loan':' and NI';
 
