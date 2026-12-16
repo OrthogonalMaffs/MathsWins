@@ -127,7 +127,7 @@ qf-dapp/index.html                  # Notice that QF Games has closed (noindex)
 
 assets/
   pricing.js                        # Single source for prices, course data and the access ladder
-  tax-rates.js                      # Single source for the tax figures the tools use, one tax year, each sourced and dated; the shared tax sums (allowance taper, income tax, NI, student loan, Child Benefit charge, marginal rate, dividend tax and others)
+  tax-rates.js                      # Single source for the tax figures the tools use, one tax year, each sourced and dated; the shared tax sums (allowance taper, income tax, NI, student loan, Child Benefit charge, marginal rate, dividend tax, corporation tax, property tax and its bands)
   og-image.png                      # Social sharing image
   mathswins-wordmark.svg            # The wordmark in the top bar (dark backgrounds only)
   mathswins-favicon.svg             # The tab icon, linked from the fonts partial
@@ -217,9 +217,9 @@ scripts/
   tool-harness.js                   # Runs lesson tools in Node in a stand-in page; used by test-betting-tools.js, test-lottery-tools.js and test-casino-tools.js
   test-headings.js                  # No heading or module tile name is typed in capitals
   test-tax-rates.js                 # Tools read tax figures from tax-rates.js; no page types one or shows an earlier year's; the shared sums against hand-worked figures
-  test-tax-tools.js                 # No tool page defines its own tax sum; the seven personal-tax tools show hand-worked figures at two incomes
+  test-tax-tools.js                 # No tool page defines its own tax sum; the eleven tax tools show hand-worked figures
   page-harness.js                   # Runs a tool page's own scripts in Node in a stand-in page; used by test-tax-tools.js and tax-tools-baseline.js
-  tax-tools-baseline.js             # Records the personal-tax tools' figures over a grid of incomes, and compares two such records (docs/audits/tax-tools-*.{json,md})
+  tax-tools-baseline.js             # Records the tax tools' figures over a grid of incomes, profits and prices, and compares two such records (docs/audits/tax-tools-*.{json,md})
   test-page-jsonld.js               # Every marked page's JSON-LD is build-page-jsonld.js's output from its own head, and parses
   test-seo.js                       # Every indexable page has a short title, description, canonical, Open Graph tags and JSON-LD; JSON-LD parses and course prices match; one h1; no broken links; no "coming soon" on any page
   audit-seo.js                      # The full SEO report (node scripts/audit-seo.js); test-seo.js uses its readers

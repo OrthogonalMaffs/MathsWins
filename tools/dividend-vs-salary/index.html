@@ -354,56 +354,15 @@ const EMPLOYER_NI_THRESHOLD = MW_TAX.employerNI.threshold;
 const EMPLOYER_NI_RATE = MW_TAX.employerNI.rate;
 const DIVIDEND_ALLOWANCE = MW_TAX.dividend.allowance;
 
-/* Student loan thresholds and rates */
-const STUDENT_LOANS = {
-  none:  { threshold: Infinity, rate: 0 },
-  plan1: { threshold: MW_TAX.studentLoan.plan1.threshold, rate: MW_TAX.studentLoan.plan1.rate },
-  plan2: { threshold: MW_TAX.studentLoan.plan2.threshold, rate: MW_TAX.studentLoan.plan2.rate },
-  plan4: { threshold: MW_TAX.studentLoan.plan4.threshold, rate: MW_TAX.studentLoan.plan4.rate },
-  plan5: { threshold: MW_TAX.studentLoan.plan5.threshold, rate: MW_TAX.studentLoan.plan5.rate },
-  pg:    { threshold: MW_TAX.studentLoan.postgrad.threshold, rate: MW_TAX.studentLoan.postgrad.rate }
-};
+/* ===== Tax sums: the shared functions in /assets/tax-rates.js ===== */
 
-/* ===== Tax Calculation Functions ===== */
+/* Student loan plans: the keys of MW_TAX.studentLoan ('pg' is the Postgraduate Loan). */
+function loanPlan(plan) { return plan === 'pg' ? 'postgrad' : plan; }
 
-function getPersonalAllowance(totalIncome) {
-  return MW_TAX.personalAllowance(totalIncome);
-}
-
-function calculateIncomeTax(taxableIncome, isScotland) {
-  return MW_TAX.incomeTaxOn(taxableIncome, isScotland);
-}
-
-function calculateIncomeTaxOnAmount(amount, existingIncome, isScotland) {
-  /* Tax on (existingIncome + amount) minus tax on (existingIncome) */
-  const totalIncome = existingIncome + amount;
-  const taxableTotal = Math.max(0, totalIncome - getPersonalAllowance(totalIncome));
-  const taxableExisting = Math.max(0, existingIncome - getPersonalAllowance(existingIncome));
-  return calculateIncomeTax(taxableTotal, isScotland) - calculateIncomeTax(taxableExisting, isScotland);
-}
-
-function calculateEmployeeNI(salary) {
-  return MW_TAX.employeeNIOn(salary);
-}
-
-function calculateEmployerNI(salary) {
-  return MW_TAX.employerNICost(salary);
-}
-
-function calculateCorpTax(profit) {
-  return MW_TAX.corporationTaxOn(profit);
-}
-
-/* Dividend tax: the shared function in /assets/tax-rates.js. otherTaxableIncome is
-   other income after the personal allowance; unusedPA is allowance left for dividends. */
-function calculateDividendTax(dividends, otherTaxableIncome, unusedPA) {
-  return MW_TAX.dividendTax(dividends, otherTaxableIncome, unusedPA);
-}
-
-function calculateStudentLoan(grossIncome, plan) {
-  const loan = STUDENT_LOANS[plan];
-  if (!loan || grossIncome <= loan.threshold) return 0;
-  return (grossIncome - loan.threshold) * loan.rate;
+/* Income tax on (existingIncome + amount) less income tax on existingIncome. */
+function incomeTaxOnTop(amount, existingIncome, isScotland) {
+  const taxOn = income => MW_TAX.incomeTaxOn(income - MW_TAX.personalAllowance(income), isScotland);
+  return taxOn(existingIncome + amount) - taxOn(existingIncome);
 }
 
 /* ===== Scenario Builder ===== */
@@ -417,27 +376,27 @@ function maxSalaryFor(companyProfit) {
 }
 
 function buildScenario(companyProfit, salary, otherIncome, studentLoan, isScotland) {
-  const employerNI = calculateEmployerNI(salary);
+  const employerNI = MW_TAX.employerNICost(salary);
   const totalSalaryCost = salary + employerNI;
 
   /* Company side */
   const profitAfterSalary = Math.max(0, companyProfit - totalSalaryCost);
-  const corpTax = calculateCorpTax(profitAfterSalary);
+  const corpTax = MW_TAX.corporationTaxOn(profitAfterSalary);
   const availableDividends = Math.max(0, profitAfterSalary - corpTax);
 
   /* Personal side — salary */
-  const salaryTax = calculateIncomeTaxOnAmount(salary, otherIncome, isScotland);
-  const employeeNI = calculateEmployeeNI(salary);
+  const salaryTax = incomeTaxOnTop(salary, otherIncome, isScotland);
+  const employeeNI = MW_TAX.employeeNIOn(salary);
 
   /* Personal side — dividends */
   const totalNonDivIncome = salary + otherIncome;
-  const paNonDiv = getPersonalAllowance(totalNonDivIncome + availableDividends);
+  const paNonDiv = MW_TAX.personalAllowance(totalNonDivIncome + availableDividends);
   const taxableNonDiv = Math.max(0, totalNonDivIncome - paNonDiv);
-  const dividendTax = calculateDividendTax(availableDividends, taxableNonDiv, Math.max(0, paNonDiv - totalNonDivIncome));
+  const dividendTax = MW_TAX.dividendTax(availableDividends, taxableNonDiv, Math.max(0, paNonDiv - totalNonDivIncome));
 
   /* Student loan on salary + dividends (combined gross income) */
-  const studentLoanAmount = calculateStudentLoan(salary + availableDividends + otherIncome, studentLoan)
-                          - calculateStudentLoan(otherIncome, studentLoan);
+  const studentLoanAmount = MW_TAX.studentLoanRepayment(salary + availableDividends + otherIncome, loanPlan(studentLoan))
+                          - MW_TAX.studentLoanRepayment(otherIncome, loanPlan(studentLoan));
 
   /* Totals */
   const totalTax = employerNI + corpTax + salaryTax + employeeNI + dividendTax + studentLoanAmount;
@@ -519,7 +478,7 @@ function optimise() {
       <ul>
         <li>Take &pound;${fmt(optimal.salary)} as salary &mdash; ${optimal.salary <= PERSONAL_ALLOWANCE ? 'within your personal allowance (&pound;0 income tax on salary)' : 'partially covered by your personal allowance'}</li>
         <li>${optimal.salary <= NI_PRIMARY_THRESHOLD ? 'Below the NI primary threshold (&pound;0 employee NI)' : 'Employee NI applies above &pound;' + fmt(NI_PRIMARY_THRESHOLD)}</li>
-        <li>Salary reduces company profits by &pound;${fmt(optimal.salary)} (saving ${(calculateCorpTax(companyProfit) - optimal.corpTax > 0 ? '&pound;' + fmt(calculateCorpTax(companyProfit) - optimal.corpTax) : 'on')} corp tax)</li>
+        <li>Salary reduces company profits by &pound;${fmt(optimal.salary)} (saving ${(MW_TAX.corporationTaxOn(companyProfit) - optimal.corpTax > 0 ? '&pound;' + fmt(MW_TAX.corporationTaxOn(companyProfit) - optimal.corpTax) : 'on')} corp tax)</li>
         <li>The rest comes out as dividends at ${MW_TAX.show('dividend.ordinary')} basic rate (vs 20% income tax + 8% NI)</li>
       </ul>
     </div>` : ''}

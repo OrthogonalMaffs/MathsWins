@@ -354,43 +354,29 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 // STAMP DUTY RATE TABLES
 // ============================================================
 
-// Current rates come from /assets/tax-rates.js. The "before April 2025" rates are kept
-// here for the England comparison only; they are not this year's figures.
-function currentRates(nation) {
-  const r = MW_TAX.propertyTax[nation];
-  return {
-    standard: r.standard,
-    ftb: r.firstTime,
-    surcharge: r.additionalSurcharge || 0,
-    surchargeMin: r.additionalMinPrice || 0,
-    higher: r.higher || null
-  };
-}
-const RATES = {
+// Current rates and the sums come from /assets/tax-rates.js. The "before April 2025"
+// England rates are kept here for the comparison only, shaped like a tax-rates.js
+// entry; they are not this year's figures. null means this year's rates from the table.
+const BEFORE_APRIL_2025 = {
   england: {
-    after: currentRates('england'),
-    before: {
-      standard: [
-        { from: 0, to: 250000, rate: 0 },
-        { from: 250000, to: 925000, rate: 5 },
-        { from: 925000, to: 1500000, rate: 10 },
-        { from: 1500000, to: Infinity, rate: 12 }
-      ],
-      ftb: {
-        maxPrice: 625000,
-        bands: [
-          { from: 0, to: 425000, rate: 0 },
-          { from: 425000, to: 625000, rate: 5 }
-        ]
-      },
-      surcharge: 5,
-      surchargeMin: 0,
-      higher: null
-    }
+    standard: [
+      { from: 0, to: 250000, rate: 0 },
+      { from: 250000, to: 925000, rate: 5 },
+      { from: 925000, to: 1500000, rate: 10 },
+      { from: 1500000, to: Infinity, rate: 12 }
+    ],
+    firstTime: {
+      maxPrice: 625000,
+      bands: [
+        { from: 0, to: 425000, rate: 0 },
+        { from: 425000, to: 625000, rate: 5 }
+      ]
+    },
+    additionalSurcharge: 5
   },
   // Scotland and Wales did not change their rates on 1 April 2025, so both dates use the current rates.
-  scotland: { after: currentRates('scotland'), before: currentRates('scotland') },
-  wales: { after: currentRates('wales'), before: currentRates('wales') }
+  scotland: null,
+  wales: null
 };
 // ============================================================
 // HELPERS
@@ -433,31 +419,6 @@ priceInput.addEventListener('keydown', function(e) {
 // CALCULATION
 // ============================================================
 
-function calcBands(price, bands) {
-  const result = [];
-  let remaining = price;
-  for (const band of bands) {
-    if (remaining <= 0) break;
-    const bandWidth = band.to === Infinity ? remaining : Math.min(band.to - band.from, remaining);
-    const taxable = Math.max(0, Math.min(bandWidth, remaining));
-    const tax = taxable * (band.rate / 100);
-    result.push({
-      from: band.from,
-      to: band.to === Infinity ? price : band.to,
-      rate: band.rate,
-      taxable: taxable,
-      tax: tax,
-      isInfinity: band.to === Infinity
-    });
-    remaining -= taxable;
-  }
-  return result;
-}
-
-function totalTax(bandResults) {
-  return bandResults.reduce((sum, b) => sum + b.tax, 0);
-}
-
 function monthlyMortgageCost(lumpSum, ratePercent, years) {
   const r = ratePercent / 100 / 12;
   const n = years * 12;
@@ -473,51 +434,21 @@ function calculate() {
   const location = getRadio('location');
   const dateKey = getRadio('date');
 
-  const rateSet = RATES[location][dateKey];
+  const rates = dateKey === 'before' ? BEFORE_APRIL_2025[location] : null;
+  const rateSet = rates || MW_TAX.propertyTax[location];
   const isAdditional = buyer === 'additional';
   const isFtb = buyer === 'ftb';
 
-  // Determine which bands to use
-  let useBands;
-  let ftbApplied = false;
-  let ftbLost = false;
-
-  if (isAdditional && rateSet.higher) {
-    // Wales: an additional home is taxed on its own higher-rate bands, not a surcharge
-    useBands = rateSet.higher;
-  } else if (isFtb && rateSet.ftb) {
-    if (price <= rateSet.ftb.maxPrice) {
-      useBands = rateSet.ftb.bands;
-      ftbApplied = true;
-    } else {
-      // FTB relief lost — revert to standard
-      useBands = rateSet.standard;
-      ftbLost = true;
-    }
-  } else {
-    useBands = rateSet.standard;
-  }
-
-  // Calculate base tax
-  const bandResults = calcBands(price, useBands);
-  let baseTax = totalTax(bandResults);
-
-  // Calculate surcharge if additional property
-  let surchargeAmount = 0;
-  if (isAdditional && !rateSet.higher && price >= rateSet.surchargeMin) {
-    surchargeAmount = price * (rateSet.surcharge / 100);
-  }
-
-  const totalStampDuty = baseTax + surchargeAmount;
+  const result = MW_TAX.propertyTaxBands(location, price, { firstTime: isFtb, additional: isAdditional }, rates);
+  const bandResults = result.rows;
+  const ftbApplied = result.firstTime === 'applied';
+  const ftbLost = result.firstTime === 'lost';
+  const surchargeAmount = result.surcharge ? result.surcharge.tax : 0;
+  const totalStampDuty = result.total;
   const effectiveRate = price > 0 ? (totalStampDuty / price * 100) : 0;
 
-  // Calculate FTB saving (compare to standard)
-  let ftbSaving = 0;
-  if (ftbApplied) {
-    const standardBands = calcBands(price, rateSet.standard);
-    const standardTax = totalTax(standardBands);
-    ftbSaving = standardTax - baseTax;
-  }
+  // First-time buyer saving: standard rates less what is paid
+  const ftbSaving = ftbApplied ? MW_TAX.propertyTaxBands(location, price, {}, rates).total - totalStampDuty : 0;
 
   // Monthly mortgage cost of stamp duty
   const monthlyCost = monthlyMortgageCost(totalStampDuty, 5, 25);
@@ -552,7 +483,7 @@ function calculate() {
   // FTB lost warning
   if (ftbLost) {
     html += '<div class="info-box surcharge">';
-    html += 'First-time buyer relief is not available on properties over ' + fmt(rateSet.ftb.maxPrice) + '. Standard rates apply to the full purchase price.';
+    html += 'First-time buyer relief is not available on properties over ' + fmt(rateSet.firstTime.maxPrice) + '. Standard rates apply to the full purchase price.';
     html += '</div>';
   }
 
@@ -570,7 +501,7 @@ function calculate() {
     html += '</div>';
   } else if (surchargeAmount > 0) {
     html += '<div class="info-box surcharge">';
-    html += 'The ' + rateSet.surcharge + '% surcharge adds <span class="big-num">' + fmt(Math.round(surchargeAmount)) + '</span> to your ' + (location === 'scotland' ? 'LBTT' : location === 'wales' ? 'LTT' : 'stamp duty') + '.';
+    html += 'The ' + result.surcharge.rate + '% surcharge adds <span class="big-num">' + fmt(Math.round(surchargeAmount)) + '</span> to your ' + (location === 'scotland' ? 'LBTT' : location === 'wales' ? 'LTT' : 'stamp duty') + '.';
     html += '</div>';
   }
 
@@ -589,7 +520,7 @@ function calculate() {
   html += '<tbody>';
 
   for (const b of bandResults) {
-    const bandLabel = fmt(b.from) + ' &ndash; ' + (b.isInfinity ? fmt(price) : fmt(b.to));
+    const bandLabel = fmt(b.from) + ' &ndash; ' + (b.to === Infinity ? fmt(price) : fmt(b.to));
     const rateLabel = b.rate + '%';
     html += '<tr>';
     html += '<td>' + bandLabel + '</td>';
@@ -603,7 +534,7 @@ function calculate() {
   if (surchargeAmount > 0) {
     html += '<tr class="surcharge-row">';
     html += '<td>Additional property surcharge</td>';
-    html += '<td>' + rateSet.surcharge + '%</td>';
+    html += '<td>' + result.surcharge.rate + '%</td>';
     html += '<td>' + fmt(price) + '</td>';
     html += '<td>' + fmt(Math.round(surchargeAmount)) + '</td>';
     html += '</tr>';

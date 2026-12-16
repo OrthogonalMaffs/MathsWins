@@ -71,6 +71,13 @@ El.prototype.removeAttribute = function (k) { delete this.attrs[k]; };
 El.prototype.querySelector = function () { return new El('', this._page); };
 El.prototype.querySelectorAll = function () { return []; };
 El.prototype.closest = function () { return new El('', this._page); };
+// A canvas's 2D context that draws nothing: charts run, figures are read from text.
+El.prototype.getContext = function () {
+  return new Proxy({}, {
+    get: function (t, k) { return k in t ? t[k] : k === 'measureText' ? function (x) { return { width: String(x).length * 6 }; } : function () {}; },
+    set: function (t, k, v) { t[k] = v; return true; }
+  });
+};
 El.prototype.getBoundingClientRect = function () { return { top: 0, left: 0, width: 0, height: 0 }; };
 
 // The page's inline scripts, in order, less JSON-LD and the generated analytics
@@ -121,6 +128,10 @@ function load(file) {
     mwBand: new Proxy({}, { get: function () { return function () { return ''; }; } }),
     Intl: Intl, Math: Math, Number: Number, String: String, Array: Array, Object: Object, JSON: JSON, Date: Date, parseFloat: parseFloat, parseInt: parseInt, isNaN: isNaN, isFinite: isFinite
   };
+  context.addEventListener = function () {};
+  context.removeEventListener = function () {};
+  context.devicePixelRatio = 1;
+  context.innerWidth = 390;
   context.window = context;
   context.self = context;
   vm.createContext(context);

@@ -36,10 +36,10 @@ function check(ok, msg) {
 }
 
 // 1. No tool defines its own tax sum.
-var FORBIDDEN = /\bfunction\s+(calculateTax|calcTax|calculateNI|calcNI|calculateIncomeTax|calcIncomeTax\w*|calculateStudentLoan|calcLoan|calcStudentLoan|getMarginalRate\w*|calcClawbackPct|getTaxRate|englandTax|scotlandTax)\s*\(|\b(calculateTax|calcTax|calculateNI|calcNI|calculateIncomeTax|calcIncomeTax\w*|calculateStudentLoan|calcLoan|calcStudentLoan|getMarginalRate\w*|calcClawbackPct|getTaxRate|englandTax|scotlandTax)\s*=\s*(function\b|\([^)]*\)\s*=>|\w+\s*=>)/;
+var FORBIDDEN = /\bfunction\s+(calculateTax|calcTax|calculateNI|calcNI|calculateIncomeTax\w*|calcIncomeTax\w*|calculateStudentLoan|calcLoan|calcStudentLoan|getMarginalRate\w*|calcClawbackPct|getTaxRate|englandTax|scotlandTax|getPersonalAllowance|calculateEmployeeNI|calculateEmployerNI|calculateCorpTax|calculateDividendTax|calcEmployeeNI|calcEmployerNI|calcCorpTax\w*|calcDividendTax|calcBands|totalTax|calcStampDuty)\s*\(|\b(calculateTax|calcTax|calculateNI|calcNI|calculateIncomeTax\w*|calcIncomeTax\w*|calculateStudentLoan|calcLoan|calcStudentLoan|getMarginalRate\w*|calcClawbackPct|getTaxRate|englandTax|scotlandTax|getPersonalAllowance|calculateEmployeeNI|calculateEmployerNI|calculateCorpTax|calculateDividendTax|calcEmployeeNI|calcEmployerNI|calcCorpTax\w*|calcDividendTax|calcBands|totalTax|calcStampDuty)\s*=\s*(function\b|\([^)]*\)\s*=>|\w+\s*=>)/;
 // Tools not yet moved onto the shared sums, each with the contract that moves
 // it. The list may only shrink: a listed tool that no longer has its own sum fails.
-var NOT_YET_MOVED = { 'dividend-vs-salary': 'moved in Q46', 'ir35-calculator': 'moved in Q46' };
+var NOT_YET_MOVED = {};
 var toolsDir = path.join(ROOT, 'tools');
 fs.readdirSync(toolsDir).forEach(function (slug) {
   var file = path.join(toolsDir, slug, 'index.html');
@@ -114,5 +114,37 @@ shows('child-benefit', '£100,000 sacrificing £40,000', run('child-benefit',
   { numChildren: '2', income: '100000', pensionCheck: true, pensionAmount: String(40000 / 12) }, {}, 'calculate()'),
 'results', ['Tax saving on sacrifice +£16,000.00/year']);
 
+// The company and property tax tools (Q46). Corporation tax, worked by hand
+// from the table's rates: at the lower limit, £50,000 × 19% = £9,500.00; at
+// £105,000, the main rate less marginal relief:
+// 105,000 × 25% − (250,000 − 105,000) × 3/200 = 26,250 − 2,175 = £24,075.00.
+global.window = global.window || {};
+require(path.join(ROOT, 'assets', 'tax-rates.js'));
+var T = global.window.MW_TAX, ct = T.corporationTax;
+function near(a, b, msg) { check(Math.abs(a - b) < 0.005, msg + ': ' + a + ' against ' + b); }
+near(ct.smallRate, 0.19, 'the small profits rate the hand-worked figures use');
+near(ct.mainRate, 0.25, 'the main rate the hand-worked figures use');
+near(ct.fraction, 3 / 200, 'the marginal relief fraction the hand-worked figures use');
+near(T.corporationTaxOn(50000), 9500.00, 'corporation tax on £50,000');
+near(T.corporationTaxOn(105000), 24075.00, 'corporation tax on £105,000, with marginal relief');
+// Stamp duty for a £300,000 home mover in England, by the table's bands:
+// 125,000 × 0% + 125,000 × 2% + 50,000 × 5% = 0 + 2,500 + 2,500 = £5,000.
+near(T.propertyTaxOn('england', 300000, {}), 5000, 'stamp duty on £300,000, moving home in England');
+var sd = T.propertyTaxBands('england', 300000, {});
+check(sd.rows.length === 3 && sd.rows[1].tax === 2500 && sd.rows[2].taxable === 50000, 'stamp duty bands on £300,000: 3 rows, £2,500 in the 2% band, £50,000 in the 5% band');
+
+shows('dividend-vs-salary', '£50,000 profit', run('dividend-vs-salary',
+  { companyProfit: '50000', otherIncome: '0', studentLoan: 'none', isScotland: false }, {}, 'optimise()'),
+'results', ['All dividends Salary £0 Employer NI £0 Corp tax £9,500']);
+shows('ir35-calculator', '£500 a day for 220 days', run('ir35-calculator',
+  { dayRate: '500', workDays: '220', expenses: '5000', studentLoan: 'none', scotland: false }, {}, 'compare()'),
+'results', ['Corporation tax -£24,075']);
+shows('stamp-duty', '£300,000 moving home in England', run('stamp-duty', { price: '300000' },
+  { 'input[name="buyer"]:checked': 'standard', 'input[name="location"]:checked': 'england', 'input[name="date"]:checked': 'after' }, 'calculate()'),
+'results', ['Stamp Duty Land Tax (SDLT) £5,000', '£250,000 2% £125,000 £2,500', '5% £50,000 £2,500 Total: £5,000']);
+shows('rent-vs-buy', '£300,000', run('rent-vs-buy',
+  { monthlyRent: '1200', rentIncrease: '3', propertyPrice: '300000', deposit: '30000', mortgageRate: '5', mortgageTerm: '25', maintenancePct: '1', houseGrowth: '3', investReturn: '7' }, {}, 'calculate()'),
+'results', ['Stamp duty £5,000']);
+
 if (failures) { console.log(failures + ' failure(s)'); process.exit(1); }
-console.log('test-tax-tools: the seven personal-tax tools use the shared sums and show the hand-worked figures');
+console.log('test-tax-tools: no tool has a tax sum of its own; the eleven tax tools show the hand-worked figures');
