@@ -378,67 +378,25 @@ const EMPLOYER_NI_RATE = MW_TAX.employerNI.rate;
 const DIVIDEND_ALLOWANCE = MW_TAX.dividend.allowance;
 const OPTIMAL_SALARY = MW_TAX.incomeTax.personalAllowance; // salary at the personal allowance
 
-// Student loan thresholds and rates
-const STUDENT_LOANS = {
-  none:  { threshold: Infinity, rate: 0 },
-  plan1: { threshold: MW_TAX.studentLoan.plan1.threshold, rate: MW_TAX.studentLoan.plan1.rate },
-  plan2: { threshold: MW_TAX.studentLoan.plan2.threshold, rate: MW_TAX.studentLoan.plan2.rate },
-  plan4: { threshold: MW_TAX.studentLoan.plan4.threshold, rate: MW_TAX.studentLoan.plan4.rate },
-  plan5: { threshold: MW_TAX.studentLoan.plan5.threshold, rate: MW_TAX.studentLoan.plan5.rate },
-  pg:    { threshold: MW_TAX.studentLoan.postgrad.threshold, rate: MW_TAX.studentLoan.postgrad.rate }
-};
+// Tax sums: the shared functions in /assets/tax-rates.js. Student loan plans are
+// the keys of MW_TAX.studentLoan ('pg' is the Postgraduate Loan).
+function loanPlan(plan) { return plan === 'pg' ? 'postgrad' : plan; }
 
-// Income tax on gross income less the allowance: the shared sum, UK or Scottish bands.
-function englandTax(taxableIncome, personalAllowance) {
-  return MW_TAX.incomeTaxOn(taxableIncome - personalAllowance, false);
-}
-
-function scotlandTax(taxableIncome, personalAllowance) {
-  return MW_TAX.incomeTaxOn(taxableIncome - personalAllowance, true);
-}
-
-function getPersonalAllowance(income) {
-  return MW_TAX.personalAllowance(income);
-}
-
-function calcStudentLoan(grossSalary, plan) {
-  const sl = STUDENT_LOANS[plan];
-  if (!sl || sl.rate === 0) return 0;
-  return Math.max(0, (grossSalary - sl.threshold) * sl.rate);
-}
-
-function calcEmployeeNI(grossSalary) {
-  return MW_TAX.employeeNIOn(grossSalary);
-}
-
-function calcEmployerNI(grossSalary) {
-  return MW_TAX.employerNICost(grossSalary);
-}
-
-// Corporation tax with marginal relief: the shared sum.
-function calcCorpTax(profit) {
-  return MW_TAX.corporationTaxOn(profit);
-}
-
-function calcCorpTaxPrecise(profit) {
-  return MW_TAX.corporationTaxOn(profit);
-}
-
-function calcDividendTax(dividends, otherIncome, pa, isScotland) {
-  // Shared function in /assets/tax-rates.js. Dividends use the UK bands in Scotland too.
-  return MW_TAX.dividendTax(dividends, Math.max(0, otherIncome - pa), Math.max(0, pa - otherIncome));
+// Income tax on a year's income after its allowance; UK or Scottish bands.
+function incomeTaxOnIncome(income, isScotland) {
+  return MW_TAX.incomeTaxOn(income - MW_TAX.personalAllowance(income), isScotland);
 }
 
 function calcInsideIR35(gross, studentPlan, isScotland) {
   const umbrellaMargin = gross * 0.05;
   const afterUmbrella = gross - umbrellaMargin;
-  const employerNI = calcEmployerNI(afterUmbrella);
+  const employerNI = MW_TAX.employerNICost(afterUmbrella);
   const taxableSalary = afterUmbrella - employerNI;
 
-  const pa = getPersonalAllowance(taxableSalary);
-  const incomeTax = isScotland ? scotlandTax(taxableSalary, pa) : englandTax(taxableSalary, pa);
-  const employeeNI = calcEmployeeNI(taxableSalary);
-  const studentLoan = calcStudentLoan(taxableSalary, studentPlan);
+  const pa = MW_TAX.personalAllowance(taxableSalary);
+  const incomeTax = incomeTaxOnIncome(taxableSalary, isScotland);
+  const employeeNI = MW_TAX.employeeNIOn(taxableSalary);
+  const studentLoan = MW_TAX.studentLoanRepayment(taxableSalary, loanPlan(studentPlan));
 
   const takeHome = taxableSalary - incomeTax - employeeNI - studentLoan;
 
@@ -459,25 +417,26 @@ function calcInsideIR35(gross, studentPlan, isScotland) {
 
 function calcOutsideIR35(gross, expenses, studentPlan, isScotland) {
   const profit = gross - expenses;
-  const corpTax = calcCorpTaxPrecise(profit);
+  const corpTax = MW_TAX.corporationTaxOn(profit);
   const afterCorpTax = profit - corpTax;
 
   const salary = OPTIMAL_SALARY;
-  const employerNIOnSalary = calcEmployerNI(salary);
+  const employerNIOnSalary = MW_TAX.employerNICost(salary);
   const totalSalaryCost = salary + employerNIOnSalary;
 
   // Available for dividends is after corp tax minus total salary cost
   const dividends = Math.max(0, afterCorpTax - totalSalaryCost);
 
-  const pa = getPersonalAllowance(salary);
-  const incomeTaxOnSalary = isScotland ? scotlandTax(salary, pa) : englandTax(salary, pa);
-  const employeeNIOnSalary = calcEmployeeNI(salary);
-  const dividendTax = calcDividendTax(dividends, salary, pa, isScotland);
+  const pa = MW_TAX.personalAllowance(salary);
+  const incomeTaxOnSalary = incomeTaxOnIncome(salary, isScotland);
+  const employeeNIOnSalary = MW_TAX.employeeNIOn(salary);
+  // Dividends use the UK bands in Scotland too.
+  const dividendTax = MW_TAX.dividendTax(dividends, Math.max(0, salary - pa), Math.max(0, pa - salary));
 
   // Student loan: based on salary + dividends as total income for SL purposes
   // Actually, dividends count towards student loan repayment via self-assessment
   const totalIncomeForSL = salary + dividends;
-  const studentLoan = calcStudentLoan(totalIncomeForSL, studentPlan);
+  const studentLoan = MW_TAX.studentLoanRepayment(totalIncomeForSL, loanPlan(studentPlan));
 
   const takeHome = salary + dividends - incomeTaxOnSalary - employeeNIOnSalary - dividendTax - studentLoan;
 

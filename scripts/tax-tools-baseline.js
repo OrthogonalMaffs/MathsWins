@@ -5,6 +5,7 @@
  * showed before (Q45).
  *
  *   node scripts/tax-tools-baseline.js <out.json>      write the grid's figures
+ *   node scripts/tax-tools-baseline.js --set 2 <out.json>   the same for the Q46 tools
  *   node scripts/tax-tools-baseline.js --compare <before.json> <after.json> <report.md>
  *
  * Each grid point is a tool, its inputs, and every element the page wrote into,
@@ -54,6 +55,34 @@ var TOOLS = {
   'invoice-tax-reserve': function (each) {
     INCOMES.forEach(function (i) {
       each({ income: i, invoice: 1000 }, { invoiceAmount: '1000', annualIncome: String(i), employmentIncome: '0', expenseRate: '20' }, {}, 'calculate()');
+    });
+  }
+};
+
+// Q46: the company and property tax tools.
+var PROFITS = [30000, 50000, 100000, 150000, 250000];
+var DAY_RATES = [300, 500, 750];
+var PRICES = [125000, 250000, 300000, 500000, 925000, 1500000];
+var TOOLS_2 = {
+  'dividend-vs-salary': function (each) {
+    PROFITS.forEach(function (profit) { [false, true].forEach(function (scot) { ['none', 'plan2'].forEach(function (plan) {
+      each({ profit: profit, scotland: scot, plan: plan }, { companyProfit: String(profit), otherIncome: '0', studentLoan: plan, isScotland: scot }, {}, 'optimise()');
+    }); }); });
+  },
+  'ir35-calculator': function (each) {
+    DAY_RATES.forEach(function (rate) { [false, true].forEach(function (scot) { ['none', 'plan2'].forEach(function (plan) {
+      each({ dayRate: rate, days: 220, scotland: scot, plan: plan }, { dayRate: String(rate), workDays: '220', expenses: '5000', studentLoan: plan, scotland: scot }, {}, 'compare()');
+    }); }); });
+  },
+  'stamp-duty': function (each) {
+    PRICES.forEach(function (price) { ['ftb', 'standard', 'additional'].forEach(function (buyer) { ['england', 'scotland', 'wales'].forEach(function (nation) { ['after', 'before'].forEach(function (date) {
+      each({ price: price, buyer: buyer, nation: nation, date: date }, { price: String(price) },
+        { 'input[name="buyer"]:checked': buyer, 'input[name="location"]:checked': nation, 'input[name="date"]:checked': date }, 'calculate()');
+    }); }); }); });
+  },
+  'rent-vs-buy': function (each) {
+    PRICES.forEach(function (price) {
+      each({ price: price }, { monthlyRent: '1200', rentIncrease: '3', propertyPrice: String(price), deposit: String(price / 10), mortgageRate: '5', mortgageTerm: '25', maintenancePct: '1', houseGrowth: '3', investReturn: '7' }, {}, 'calculate()');
     });
   }
 };
@@ -134,11 +163,14 @@ if (require.main === module) {
     fs.writeFileSync(args[3], md.join('\n') + '\n');
     console.log(JSON.stringify(res.counts));
   } else {
-    var file = args[0] || path.join(__dirname, '..', 'docs', 'audits', 'tax-tools-baseline.json');
-    var g = grid(TOOLS);
+    // --set 2: the Q46 tools.
+    var set2 = args[0] === '--set' && args[1] === '2';
+    if (set2) args = args.slice(2);
+    var file = args[0] || path.join(__dirname, '..', 'docs', 'audits', set2 ? 'tax-tools-2-baseline.json' : 'tax-tools-baseline.json');
+    var g = grid(set2 ? TOOLS_2 : TOOLS);
     fs.writeFileSync(file, JSON.stringify(g, null, 1) + '\n');
     console.log(g.length + ' grid points written to ' + file);
   }
 }
 
-module.exports = { INCOMES: INCOMES, TOOLS: TOOLS, grid: grid, money: money, figures: figures, moved: moved, compare: compare };
+module.exports = { INCOMES: INCOMES, TOOLS: TOOLS, TOOLS_2: TOOLS_2, grid: grid, money: money, figures: figures, moved: moved, compare: compare };

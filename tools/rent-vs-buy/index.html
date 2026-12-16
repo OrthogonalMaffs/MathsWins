@@ -421,11 +421,6 @@ function toggleFaq(el) {
   el.parentElement.classList.toggle('open');
 }
 
-/* ── Stamp Duty (SDLT): England and NI, standard rates, from /assets/tax-rates.js ── */
-function calcStampDuty(price) {
-  return MW_TAX.propertyTaxOn('england', price, {});
-}
-
 /* ── Mortgage monthly payment ── */
 function monthlyPayment(principal, annualRate, years) {
   const r = annualRate / 100 / 12;
@@ -468,7 +463,7 @@ function calculate() {
 
   const loanAmount = price - deposit;
   const mortPayment = monthlyPayment(loanAmount, mortRate, mortTerm);
-  const stampDuty = calcStampDuty(price);
+  const stampDuty = MW_TAX.propertyTaxOn('england', price, {}); // England and NI, standard rates
   const totalMonths = years * 12;
   const mortTermMonths = mortTerm * 12;
 
