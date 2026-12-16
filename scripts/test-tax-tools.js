@@ -65,9 +65,9 @@ function shows(slug, label, shown, id, figures) {
 
 var CASES = [
   { income: 55000, tax: '£9,432.00', ni: '£3,110.60', c4: '£2,356.60', plan2: '£2,305.35', plan2Whole: '£2,305',
-    rates: { tax: '40%', ni: '2%' }, combined: '42%' },
+    rates: { tax: '40%', ni: '2%' }, combined: '42%', last100: '£51.00' },
   { income: 110000, tax: '£33,432.00', ni: '£4,210.60', c4: '£3,456.60', plan2: '£7,255.35', plan2Whole: '£7,255',
-    rates: { tax: '60%', ni: '2%' }, combined: '62%' }
+    rates: { tax: '60%', ni: '2%' }, combined: '62%', last100: '£71.00' }
 ];
 
 CASES.forEach(function (c) {
@@ -80,7 +80,7 @@ CASES.forEach(function (c) {
 
   shows('salary-sacrifice', at, run('salary-sacrifice',
     { salary: String(c.income), sacrifice: '300', region: 'england', loan: 'plan2' }, {}, 'calculate()'),
-  'results', ['Income tax -' + c.tax, 'Employee NI -' + c.ni, 'Student loan -' + c.plan2, 'Your marginal combined rate: ' + c.combined]);
+  'results', ['Income tax -' + c.tax, 'Employee NI -' + c.ni, 'Student loan -' + c.plan2, 'Tax, NI and student loan on the last £100 of your salary: ' + c.last100]);
 
   shows('student-loan', at, run('student-loan',
     { sl_salary: String(c.income), sl_balance: '45000', sl_payrise: '3', sl_interest: '6' }, {}, 'currentPlan = "plan2"; calculate()'),
@@ -113,6 +113,43 @@ shows('child-benefit', '£100,000 to £60,000', cb(100000), 'results', ['Tax sav
 shows('child-benefit', '£100,000 sacrificing £40,000', run('child-benefit',
   { numChildren: '2', income: '100000', pensionCheck: true, pensionAmount: String(40000 / 12) }, {}, 'calculate()'),
 'results', ['Tax saving on sacrifice +£16,000.00/year']);
+
+// A sum that moves income is priced by the tax at both incomes (MW_TAX.taxChange),
+// never as the amount times the rate of the next pound (Q51).
+// Salary sacrifice, England, no student loan: £100 sacrificed from £12,570 saves
+// nothing (the pound below the allowance pays no tax or NI), so £1 costs £1.00;
+// from £100,000 it saves 40% tax + 2% NI = £42 (the taper starts above
+// £100,000), so £1 costs £0.58 and £100 costs £58.00.
+[[12570, '£1.00', '£100.00'], [100000, '£0.58', '£58.00']].forEach(function (c) {
+  shows('salary-sacrifice', '£' + c[0].toLocaleString('en-GB'), run('salary-sacrifice',
+    { salary: String(c[0]), sacrifice: '100', region: 'england', loan: 'none' }, {}, 'calculate()'),
+  'results', ['Every £1 sacrificed costs you only ' + c[1] + ' in take-home', 'every £100 into your pension costs you only ' + c[2] + ' in lost take-home']);
+});
+// The taper message only above £100,000: at exactly £100,000 the next pound keeps its allowance.
+check((run('salary-sacrifice', { salary: '100000', sacrifice: '100', region: 'england', loan: 'none' }, {}, 'calculate()').results || '').indexOf('taper zone') === -1, 'salary-sacrifice at £100,000 shows no taper message');
+check((run('salary-sacrifice', { salary: '110000', sacrifice: '100', region: 'england', loan: 'none' }, {}, 'calculate()').results || '').indexOf('every £1 sacrificed costs you £0.38') !== -1, 'salary-sacrifice at £110,000: the taper message gives the worked £0.38');
+// Invoice tax reserve, a £10,000 invoice on a £45,000 year, crossing £50,270:
+//   tax     (50,270 − 45,000) × 20% + (55,000 − 50,270) × 40% = 1,054 + 1,892 = 2,946.00
+//   Class 4 (50,270 − 45,000) × 6%  + (55,000 − 50,270) × 2%  = 316.20 + 94.60 = 410.80
+//   total 3,356.80; with the page's 20% buffer, rounded up, 4,029.
+// One marginal rate (20% + 6%) would have reserved 2,600.
+shows('invoice-tax-reserve', '£10,000 on £45,000', run('invoice-tax-reserve',
+  { invoiceAmount: '10000', annualIncome: '45000', employmentIncome: '0', expenseRate: '0' }, {}, 'calculate()'),
+'breakdown', ['Tax reserve £2,946', 'NI reserve £411', 'Total to set aside £3,357', 'Conservative buffer (+20%) £4,029']);
+
+// No tool multiplies an amount by marginalRate(): it is the rate of the next
+// pound only. Pages that call it, and why that is right there:
+var MARGINAL_RATE_SHOWN = {
+  'take-home-pay': 'shows the next £1 line: what the next pound of pay keeps',
+  'side-hustle-tax': 'shows the income tax rate of the next pound as a label'
+};
+fs.readdirSync(toolsDir).forEach(function (slug) {
+  var file = path.join(toolsDir, slug, 'index.html');
+  if (!fs.existsSync(file)) return;
+  var uses = /marginalRate\s*\(/.test(fs.readFileSync(file, 'utf8'));
+  if (slug in MARGINAL_RATE_SHOWN) check(uses, 'tools/' + slug + ' no longer calls marginalRate(): take it off MARGINAL_RATE_SHOWN');
+  else check(!uses, 'tools/' + slug + ' calls marginalRate(): price a change in income with MW_TAX.taxChange, or list the page with its reason');
+});
 
 // The company and property tax tools (Q46). Corporation tax, worked by hand
 // from the table's rates: at the lower limit, £50,000 × 19% = £9,500.00; at

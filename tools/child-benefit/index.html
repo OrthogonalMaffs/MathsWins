@@ -369,11 +369,11 @@ function chargePct(income) {
   return MW_TAX.childBenefitCharge(income, 100);
 }
 
-// Income tax on a year's income (England, Wales and Northern Ireland bands).
-// A saving is this at the income before less this at the income after, never
-// the amount times one rate: a sacrifice can span bands.
-function incomeTax(income) {
-  return MW_TAX.incomeTaxOn(income - MW_TAX.personalAllowance(income), false);
+// The income tax saved when income falls from `before` to `after` (England,
+// Wales and Northern Ireland bands): the tax at each, through MW_TAX.taxChange,
+// never the amount times one rate, since a sacrifice can span bands.
+function taxSaved(before, after) {
+  return -MW_TAX.taxChange(before, after).tax;
 }
 
 function calculate() {
@@ -447,7 +447,7 @@ function calculate() {
     const newClawback = MW_TAX.childBenefitCharge(adjustedIncome, totalBenefit);
     const newKeep = totalBenefit - newClawback;
     const benefitGain = newKeep - keepAmount;
-    const taxSaving = incomeTax(income) - incomeTax(adjustedIncome);
+    const taxSaving = taxSaved(income, adjustedIncome);
     const totalGain = benefitGain + taxSaving;
 
     html += '<div class="pension-box">';
@@ -479,7 +479,7 @@ function calculate() {
     // Suggest pension sacrifice
     const needed = income - HICBC_THRESHOLD;
     const neededMonthly = Math.ceil(needed / 12);
-    const taxSaving = incomeTax(income) - incomeTax(income - needed);
+    const taxSaving = taxSaved(income, income - needed);
 
     html += '<div class="pension-box">';
     html += '<h4>Pension sacrifice &mdash; could you eliminate the charge?</h4>';

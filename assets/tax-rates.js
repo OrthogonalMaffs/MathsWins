@@ -266,6 +266,27 @@
     return r;
   };
 
+  // The change in income tax, National Insurance and student loan when income
+  // moves from incomeBefore to incomeAfter: each worked at both incomes with the
+  // sums above, after less before. A sum of money that moves income across a
+  // band, or away from a band's edge, is priced here, never as the amount times
+  // one marginal rate (the rate of the next pound is right only for the next
+  // pound). opts: scottish; allowance (a tax code's starting allowance); ni:
+  // 'employee' or 'class4' (none if left out); studentLoan: a plan key, or a
+  // list of them. Returns { before, after, tax, ni, sl, total }, before and
+  // after each { tax, ni, sl, total }; tax, ni, sl and total are after less before.
+  T.taxChange = function (incomeBefore, incomeAfter, opts) {
+    var o = opts || {}, plans = [].concat(o.studentLoan || []);
+    function at(g) {
+      var tax = T.incomeTaxOn(g - T.personalAllowance(g, o.allowance), o.scottish);
+      var ni = o.ni === 'employee' ? T.employeeNIOn(g) : o.ni === 'class4' ? T.class4NI(g) : 0;
+      var sl = plans.reduce(function (a, k) { return a + T.studentLoanRepayment(g, k); }, 0);
+      return { tax: tax, ni: ni, sl: sl, total: tax + ni + sl };
+    }
+    var b = at(incomeBefore), a = at(incomeAfter);
+    return { before: b, after: a, tax: a.tax - b.tax, ni: a.ni - b.ni, sl: a.sl - b.sl, total: a.total - b.total };
+  };
+
   // Corporation tax on a year's profit, with marginal relief between the limits
   // (one company, no associated companies).
   T.corporationTaxOn = function (profit) {
