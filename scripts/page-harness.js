@@ -107,7 +107,9 @@ function seeded(seed) {
 }
 
 // opts: seed (Math.random repeats from it), timers: 'now' (setTimeout runs its
-// function at once, for pages that defer a calculation).
+// function at once, for pages that defer a calculation), after: { file: code }
+// (code run in the page straight after that script file loads, so a test can
+// change what a shared engine returns and see whether the page follows it).
 function load(file, opts) {
   var o = opts || {};
   var html = fs.readFileSync(path.join(ROOT, file), 'utf8');
@@ -152,7 +154,10 @@ function load(file, opts) {
   context.self = context;
   vm.createContext(context);
   scriptsOf(html).forEach(function (s) {
-    if (s.file) vm.runInContext(fs.readFileSync(path.join(ROOT, s.file), 'utf8'), context, { filename: s.file });
+    if (s.file) {
+      vm.runInContext(fs.readFileSync(path.join(ROOT, s.file), 'utf8'), context, { filename: s.file });
+      if (o.after && o.after[s.file]) vm.runInContext(o.after[s.file], context, { filename: s.file + ' (after)' });
+    }
     else vm.runInContext(s.code, context, { filename: file });
   });
   return {

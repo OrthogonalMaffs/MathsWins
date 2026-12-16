@@ -6,7 +6,8 @@
  *    functions they used to carry;
  * 2. run in the stand-in page (scripts/page-harness.js) at the baseline grid's
  *    points, each shows the engine's figures; poker-odds ranks every complete
- *    board as it did before the move.
+ *    board as it did before the move;
+ * 3. with the engine changed to give other answers, each page shows them.
  */
 'use strict';
 var fs = require('fs');
@@ -73,6 +74,38 @@ grid.grid({ 'poker-odds': grid.TOOLS['poker-odds'] }).forEach(function (g) {
   if (ties >= 10) want.push('Tie ' + (ties / 100).toFixed(1) + '%');
   want.forEach(function (w) { check(text.indexOf(w) !== -1, 'poker-odds ' + pt.name + ' should show "' + w + '"'); });
   if (cards(pt.board).length === 5) check(text === before[pt.name], 'poker-odds ' + pt.name + ' ranks the hands as before the move');
+});
+
+// 3. The figures follow the engine: with the engine changed to give other
+// answers, each page must show those answers. A page that works a figure its
+// own way, under any name, keeps showing the old one and fails here.
+var FOLLOW = {
+  'poker-odds': {
+    file: 'assets/poker-engine.js',
+    code: 'mwPoker.equityMulti = function () { return { win: 0.1234, tie: 0.0321, lose: 0.8445, n: 10000 }; };',
+    want: function () { return ['Win 12.3%', 'Tie 3.2%', 'Lose 84.5%']; }
+  },
+  'crypto-liquidation': {
+    file: 'assets/crypto-engine.js',
+    code: '(function (f) { mwCrypto.liquidationPrice = function () { return f.apply(null, arguments) * 1.01; }; })(mwCrypto.liquidationPrice);',
+    want: function (pt) { return [money(mwCrypto.liquidationPrice(60000, pt.leverage, 0.005, pt.direction) * 1.01) + ' Liquidation price']; }
+  },
+  'impermanent-loss': {
+    file: 'assets/crypto-engine.js',
+    code: '(function (f) { mwCrypto.impermanentLoss = function (r) { return f(r) - 0.0123; }; })(mwCrypto.impermanentLoss);',
+    want: function (pt) { return [((mwCrypto.impermanentLoss(pt.ratio) - 0.0123) * 100).toFixed(2) + '% Impermanent loss']; }
+  }
+};
+Object.keys(FOLLOW).forEach(function (tool) {
+  var f = FOLLOW[tool];
+  grid.TOOLS[tool](function (point, values, code, opts) {
+    var o = Object.assign({}, opts || {}), after = {};
+    after[f.file] = f.code; o.after = after;
+    var page = harness.load('tools/' + tool + '/index.html', o), text;
+    page.set(values);
+    try { if (typeof code === 'function') code(page); else page.run(code); text = page.all().results || ''; } catch (e) { text = 'error: ' + e.message; }
+    f.want(point).forEach(function (w) { check(text.indexOf(w) !== -1, tool + ' ' + JSON.stringify(point) + ' should follow the engine and show "' + w + '"'); });
+  });
 });
 
 if (failures) { console.log(failures + ' failure(s)'); process.exit(1); }
