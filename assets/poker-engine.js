@@ -213,6 +213,30 @@
     return { win: w / n, tie: t / n, n: n, exact: false };
   }
 
+  // { win, tie, lose, n }: one known hand against several opponents, each a known
+  // hand ([c1, c2]) or null for a random hand, over `sims` random deals of the
+  // cards not yet seen. A deal is won when the hand beats every opponent, tied
+  // when nobody beats it and at least one opponent matches it, lost otherwise.
+  function equityMulti(hero, board, opponents, sims, rand) {
+    rand = rand || Math.random;
+    var used = {}, deck = [], w = 0, t = 0, n = 0, c;
+    hero.concat(board).forEach(function (x) { used[x] = true; });
+    opponents.forEach(function (o) { if (o) o.forEach(function (x) { used[x] = true; }); });
+    for (c = 0; c < 52; c++) if (!used[c]) deck.push(c);
+    var toCome = 5 - board.length, need = toCome + 2 * opponents.filter(function (o) { return !o; }).length;
+    for (var k = 0; k < sims; k++) {
+      for (var i = 0; i < need; i++) { var j = i + Math.floor(rand() * (deck.length - i)); var s = deck[i]; deck[i] = deck[j]; deck[j] = s; }
+      var b = board.concat(deck.slice(0, toCome)), next = toCome, x = evaluate(hero.concat(b)), beaten = false, tied = false;
+      for (var o = 0; o < opponents.length && !beaten; o++) {
+        var h = opponents[o] || [deck[next++], deck[next++]], y = evaluate(h.concat(b));
+        if (y > x) beaten = true; else if (y === x) tied = true;
+      }
+      if (!beaten) { if (tied) t++; else w++; }
+      n++;
+    }
+    return { win: w / n, tie: t / n, lose: (n - w - t) / n, n: n };
+  }
+
   // ---------------------------------------------------------------------------
   // Short stacks: small blind against big blind, no antes, chips only
   // ---------------------------------------------------------------------------
@@ -418,7 +442,7 @@
     card: card, cardName: cardName, cards: cards,
     evaluate: evaluate, category: category,
     range: range, kindName: kindName, combosOfKind: combosOfKind, combos: combos,
-    generator: generator, equity: equity,
+    generator: generator, equity: equity, equityMulti: equityMulti,
     shove: shove, callShove: callShove, allInPrice: allInPrice, mixedRate: mixedRate, breakEvenShare: breakEvenShare, chipUnit: chipUnit, roundTo: roundTo,
     chipChop: chipChop, floorChop: floorChop, icm: icm, roundToTotal: roundToTotal,
     icmWithBusts: icmWithBusts, allIn: allIn,
