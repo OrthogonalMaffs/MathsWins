@@ -163,22 +163,19 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </div>
 </div>
 
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/crypto-engine.js"></script>
 <script>
 function $(id){return document.getElementById(id);}
 function fmt(n){return '$'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
 
-function pLiq(distPct, dailyVol, days){
-  // Simplified: P(hit barrier) using normal approximation
-  const sigma=dailyVol/100;
-  const barrier=distPct/100;
-  const z=barrier/(sigma*Math.sqrt(days));
-  // CDF approximation
-  const t=1/(1+0.2316419*Math.abs(z));
-  const d=0.3989422802*Math.exp(-z*z/2);
-  const p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.8212560+t*1.3302744))));
-  const cdf=z>0?1-p:p;
-  // Barrier hitting probability (reflection principle): ~2 × P(below barrier)
-  return Math.min(2*(1-cdf),0.999);
+// Liquidation prices and the chance of touching them: /assets/crypto-engine.js
+// (a random walk in the log price with no drift; the reflection principle).
+const MAINT=0.005; // maintenance margin, a share of the position
+function liqPriceAt(entry, lev, dir){ return mwCrypto.liquidationPrice(entry, lev, MAINT, dir); }
+function liqChance(entry, liq, dir, dailyVol, days){
+  const gap=dir==='long'?mwCrypto.longGap(entry, liq):mwCrypto.shortGap(entry, liq);
+  return mwCrypto.touchChance(gap, dailyVol/100, days);
 }
 
 function calculate(){
@@ -191,20 +188,13 @@ function calculate(){
   if(!entry||!lev||!margin) return;
 
   const position=margin*lev;
-  const maintMargin=0.005;
-  let liqPrice, distPct;
-  if(dir==='long'){
-    liqPrice=entry*(1-1/lev+maintMargin);
-    distPct=(entry-liqPrice)/entry*100;
-  } else {
-    liqPrice=entry*(1+1/lev-maintMargin);
-    distPct=(liqPrice-entry)/entry*100;
-  }
+  const liqPrice=liqPriceAt(entry, lev, dir);
+  const distPct=Math.abs(entry-liqPrice)/entry*100;
 
-  const p1=pLiq(distPct,vol,1)*100;
-  const p7=pLiq(distPct,vol,7)*100;
-  const p30=pLiq(distPct,vol,30)*100;
-  const p90=pLiq(distPct,vol,90)*100;
+  const p1=liqChance(entry,liqPrice,dir,vol,1)*100;
+  const p7=liqChance(entry,liqPrice,dir,vol,7)*100;
+  const p30=liqChance(entry,liqPrice,dir,vol,30)*100;
+  const p90=liqChance(entry,liqPrice,dir,vol,90)*100;
 
   const dailyFunding=position*funding/100*3;
   const monthlyFunding=dailyFunding*30;
@@ -217,9 +207,9 @@ function calculate(){
   const levs=[2,3,5,10,20,50,100];
   let tableRows='';
   levs.forEach(l=>{
-    const lp=dir==='long'?entry*(1-1/l+0.005):entry*(1+1/l-0.005);
+    const lp=liqPriceAt(entry, l, dir);
     const dp=Math.abs(entry-lp)/entry*100;
-    const pp=pLiq(dp,vol,30)*100;
+    const pp=liqChance(entry,lp,dir,vol,30)*100;
     const isCurrent=l===lev;
     tableRows+=`<tr class="${isCurrent?'current':''}">
       <td>${l}×</td>
