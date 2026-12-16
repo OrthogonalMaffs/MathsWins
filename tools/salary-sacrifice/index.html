@@ -120,7 +120,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 {"@context":"https://schema.org","@type":"WebApplication","name":"Salary Sacrifice Calculator","url":"https://mathswins.co.uk/tools/salary-sacrifice/","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does salary sacrifice work?","acceptedAnswer":{"@type":"Answer","text":"You agree to reduce your gross salary. Your employer puts the difference into your pension. You save on income tax and National Insurance."}},{"@type":"Question","name":"How much tax do I save with salary sacrifice?","acceptedAnswer":{"@type":"Answer","text":"A basic rate taxpayer saves 32% (20% tax + 12% NI). A higher rate taxpayer saves 42% (40% tax + 2% NI). The savings are immediate."}},{"@type":"Question","name":"Does salary sacrifice affect my mortgage application?","acceptedAnswer":{"@type":"Answer","text":"Yes — lenders look at your reduced gross salary. If you're planning a mortgage application, consider timing your salary sacrifice carefully."}},{"@type":"Question","name":"Can salary sacrifice take me below minimum wage?","acceptedAnswer":{"@type":"Answer","text":"No. Your employer cannot reduce your cash salary below National Minimum Wage through salary sacrifice."}},{"@type":"Question","name":"Is salary sacrifice better than personal pension contributions?","acceptedAnswer":{"@type":"Answer","text":"Usually yes. Personal contributions give back income tax via tax relief, but salary sacrifice also saves National Insurance — an extra 12% for basic rate taxpayers."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does salary sacrifice work?","acceptedAnswer":{"@type":"Answer","text":"You agree to reduce your gross salary. Your employer puts the difference into your pension. You save on income tax and National Insurance."}},{"@type":"Question","name":"How much tax do I save with salary sacrifice?","acceptedAnswer":{"@type":"Answer","text":"Each £1 sacrificed saves the income tax and National Insurance that £1 of pay would have paid, so the saving depends on where your salary sits. The calculator above works it out at your salary."}},{"@type":"Question","name":"Does salary sacrifice affect my mortgage application?","acceptedAnswer":{"@type":"Answer","text":"Yes — lenders look at your reduced gross salary. If you're planning a mortgage application, consider timing your salary sacrifice carefully."}},{"@type":"Question","name":"Can salary sacrifice take me below minimum wage?","acceptedAnswer":{"@type":"Answer","text":"No. Your employer cannot reduce your cash salary below National Minimum Wage through salary sacrifice."}},{"@type":"Question","name":"Is salary sacrifice better than personal pension contributions?","acceptedAnswer":{"@type":"Answer","text":"Salary sacrifice also saves National Insurance, which a personal contribution does not. It can also lower things worked out from your salary, such as what a mortgage lender sees. Salary sacrifice explained (https://mathswins.co.uk/learn/salary-sacrifice-explained/) works through both."}}]}
 </script>
 </head>
 <body class="fs fs-page fs-tool">
@@ -209,8 +209,13 @@ function calculate(){
   const effectiveCost=takeHomeDrop;
   const pensionPerPoundCost=annualSac/takeHomeDrop;
 
-  const marginal=MW_TAX.marginalRate(salary,{scottish:region==='scotland',ni:'employee'});
-  const combinedMarginal=(marginal.tax+marginal.ni)*100;
+  // What £100 sacrificed from this salary saves: the tax, NI and student loan at
+  // the salary less the same at £100 below it (MW_TAX.taxChange), never £100
+  // times the rate of the next pound up.
+  const hundred=MW_TAX.taxChange(salary,salary-100,{scottish:region==='scotland',ni:'employee',studentLoan:loan==='none'?[]:loanPlan(loan)});
+  const saving100=0-hundred.total; // 0 - x: no saving shows as £0.00, not £-0.00
+  const cost100=100-saving100;
+  const loanWords=loan!=='none'?', NI and student loan':' and NI';
 
   const r=document.getElementById('results');
   r.classList.add('show');
@@ -258,12 +263,12 @@ Tax saved: ${fmt(taxSaved)} (${(taxSaved/annualSac*100).toFixed(1)}% of sacrific
 NI saved:  ${fmt(niSaved)} (${(niSaved/annualSac*100).toFixed(1)}% of sacrifice)
 ${loan!=='none'?`Loan saved: ${fmt(loanSaved)} (${(loanSaved/annualSac*100).toFixed(1)}% of sacrifice)`:''}
 
-Your marginal combined rate: ${combinedMarginal.toFixed(0)}%
-Every £1 sacrificed costs you only ${fmt(1-combinedMarginal/100)} in take-home.</div>
+Tax${loanWords} on the last £100 of your salary: ${fmt(saving100)}
+Every £1 sacrificed costs you only ${fmt(cost100/100)} in take-home.</div>
 
-    <div class="pln">Salary sacrifice is one of the most efficient ways to build a pension because you save both income tax <strong>and</strong> National Insurance. A personal pension contribution only saves you income tax — you've already paid NI. Sacrifice saves both. At your marginal rate, every £100 into your pension costs you only ${fmt((1-combinedMarginal/100)*100)} in lost take-home pay. That's a ${(combinedMarginal).toFixed(0)}% instant "return" before your pension even invests a penny.</div>
+    <div class="pln">Salary sacrifice is one of the most efficient ways to build a pension because you save both income tax <strong>and</strong> National Insurance. A personal pension contribution only saves you income tax — you've already paid NI. Sacrifice saves both. At your salary, every £100 into your pension costs you only ${fmt(cost100)} in lost take-home pay.</div>
 
-    ${salary>=MW_TAX.incomeTax.taperFrom&&salary<=MW_TAX.incomeTax.additionalFrom?`<div class="pln" style="border-left-color:var(--green);color:var(--green);background:var(--green-dim);">You're in the £100k-£125,140 personal allowance taper zone. Your effective marginal rate here is 60%+. Salary sacrifice in this band is exceptionally valuable — every £1 sacrificed costs you less than 40p in take-home. This is covered in detail in our UK Tax Maths course.</div>`:''}
+    ${salary>MW_TAX.incomeTax.taperFrom&&salary<=MW_TAX.incomeTax.additionalFrom?`<div class="pln" style="border-left-color:var(--green);color:var(--green);background:var(--green-dim);">You're in the £${MW_TAX.incomeTax.taperFrom.toLocaleString('en-GB')}-£${MW_TAX.incomeTax.additionalFrom.toLocaleString('en-GB')} personal allowance taper zone, where the tax-free allowance shrinks as pay rises. Here every £1 sacrificed costs you ${fmt(cost100/100)} in take-home. This is covered in detail in our UK Tax Maths course.</div>`:''}
   `;
 }
 calculate();
@@ -272,10 +277,10 @@ calculate();
 <div class="faq-section">
 <h2 class="faq-title">Frequently asked questions</h2>
 <details class="faq-item"><summary>How does salary sacrifice work?</summary><p>You agree to reduce your gross salary. Your employer puts the difference into your pension. You save on income tax and National Insurance.</p></details>
-<details class="faq-item"><summary>How much tax do I save with salary sacrifice?</summary><p>A basic rate taxpayer saves 32% (20% tax + 12% NI). A higher rate taxpayer saves 42% (40% tax + 2% NI). The savings are immediate.</p></details>
+<details class="faq-item"><summary>How much tax do I save with salary sacrifice?</summary><p>Each £1 sacrificed saves the income tax and National Insurance that £1 of pay would have paid, so the saving depends on where your salary sits. The calculator above works it out at your salary.</p></details>
 <details class="faq-item"><summary>Does salary sacrifice affect my mortgage application?</summary><p>Yes — lenders look at your reduced gross salary. If you're planning a mortgage application, consider timing your salary sacrifice carefully.</p></details>
 <details class="faq-item"><summary>Can salary sacrifice take me below minimum wage?</summary><p>No. Your employer cannot reduce your cash salary below National Minimum Wage through salary sacrifice.</p></details>
-<details class="faq-item"><summary>Is salary sacrifice better than personal pension contributions?</summary><p>Usually yes. Personal contributions give back income tax via tax relief, but salary sacrifice also saves National Insurance — an extra 12% for basic rate taxpayers.</p></details>
+<details class="faq-item"><summary>Is salary sacrifice better than personal pension contributions?</summary><p>Salary sacrifice also saves National Insurance, which a personal contribution does not. It can also lower things worked out from your salary, such as what a mortgage lender sees. <a href="/learn/salary-sacrifice-explained/">Salary sacrifice explained</a> works through both.</p></details>
 </div>
 <!-- LESSON-LINKS -->
 <h2 class="fs-band">Modules that teach this</h2>
