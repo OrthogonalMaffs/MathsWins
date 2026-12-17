@@ -22,6 +22,9 @@ Which tools exist: PROJECT.md §Catalogue. Their folders: `directory-structure.m
 - A tool whose sums a course engine already does (poker-odds on `/assets/poker-engine.js`; crypto-liquidation and impermanent-loss on `/assets/crypto-engine.js`) loads the engine, with `/assets/tool-numbers.js` first, and calls it; it keeps no copy of its own. If the engine lacks a figure the tool shows, the engine gains it, with a test. `scripts/test-engine-tools.js` checks this.
 - The savings, debt and mortgage tools (compound interest, mortgage overpayment, savings goal, debt snowball, pension gap, habit cost, rent vs buy) work compound growth, loan payments, balances, months to clear or to a target and debt payoff only through `/assets/money-engine.js` (`window.mwMoney`), loaded after `/assets/tool-numbers.js`; none raises a number to a power itself. A loan payment is rounded to the penny by the engine, as a lender rounds it. `scripts/test-money-tools.js` checks this; the engine is checked by `scripts/test-money-engine.js`.
 
+## Percentages
+A tool page shows every percentage through `percent()` or `signedPercent()` from `/assets/tool-numbers.js` (`window.mwNumbers`), loaded before its own script, as the lesson tools do (`lesson-standard.md` §Tool): a value strictly between nought and a whole never shows as 0% or 100%, and a chance that the sums can give as exactly 0 or 1 passes `{ uncertain: true }`. `scripts/test-tool-numbers.js` fails on a percentage made by hand in a tool page's own script (`(x * 100).toFixed(n)`, `x.toFixed(n) + '%'`, `${x.toFixed(n)}%`). A bar's CSS width is layout, not a shown figure.
+
 ## Every tool is tested
 Each tool page is run by a test, in Node, in a stand-in page or the lesson tool harness:
 - the course tools (free bet, overround, accumulator) by their course's tool test;
