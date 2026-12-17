@@ -46,6 +46,7 @@
 .cc-val{font-family:var(--fs-mono);font-weight:500;font-size:1rem}
 .cc-val.green{color:var(--green)}
 .cc-val.red{color:var(--red)}
+.cc-note{font-size:0.85rem;color:var(--muted);padding:0.4rem 0;border-bottom:1px solid var(--border)}
 .cc-val.bright{color:var(--text-bright)}
 .saving-box{background:var(--green-dim);border:1px solid var(--green);padding:1.25rem;text-align:center;margin-bottom:1.5rem}
 .saving-box .big{font-family:var(--fs-mono);font-size:2rem;font-weight:500;color:var(--green)}
@@ -200,6 +201,9 @@ function calculate(){
   // Without overpayment: the payment each month, the last clearing what is left
   const plain = mwMoney.repay(P, r, M, { term: n });
   const totalInt1 = plain.interest, months1 = plain.months;
+  // The last payment of the plain schedule, when it is £1 or more off the others
+  const note = mwMoney.lastPaymentNote(plain, M);
+  const money = x => '£'+Number(mwNumbers.decimals(x,2)).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
 
   // With overpayment: the lump off first, then the payment plus the overpayment
   const over = mwMoney.repay(P - lump, r, M, { extra: overpay, term: n });
@@ -226,6 +230,7 @@ function calculate(){
       <div class="compare-card">
         <div class="cc-title">Without overpayment</div>
         <div class="cc-row"><span class="cc-label">Monthly payment</span><span class="cc-val bright">${fmt(M)}</span></div>
+        ${note?`<div class="cc-note">The last payment is ${money(note.last)}, ${note.larger?'more':'less'} than the others: the pennies that rounding each payment leaves add up over the term.</div>`:''}
         <div class="cc-row"><span class="cc-label">Term</span><span class="cc-val bright">${years1}y ${rem1}m</span></div>
         <div class="cc-row"><span class="cc-label">Total interest</span><span class="cc-val red">${fmt(totalInt1)}</span></div>
         <div class="cc-row"><span class="cc-label">Total cost</span><span class="cc-val red">${fmt(totalCost1)}</span></div>

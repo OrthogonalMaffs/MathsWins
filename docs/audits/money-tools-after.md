@@ -28,7 +28,7 @@ Every grid point (scripts/money-tools-baseline.js) where the text a tool shows c
 - compound-interest reads the compounding frequency (`freq`) and works out a rate for it, but never uses it: every choice compounds monthly.
 - pension-gap and habit-cost treat a growth rate of 0% as blank and use 5% and 7% instead (`|| 5`, `|| 7`).
 - pension-gap types the state pension (£11,502, labelled "2025/26 full new state pension") instead of reading it from tax-rates.js, and its 4% withdrawal rate is typed too.
-- At high rates over long terms, mortgage-overpayment's last payment can differ greatly from the others (above), and the page doesn't say so.
+- At high rates over long terms, mortgage-overpayment's last payment can differ greatly from the others (above), and the page doesn't say so. Answered by Q52 (17 Dec 2026): the engine's `lastPaymentNote()` says when the last payment is £1 or more off the others, and mortgage overpayment states it under the monthly payment; rent vs buy states it under its total mortgage payments when the period compared covers the whole term.
 
 ## mortgage-overpayment {"balance":50000,"rate":2,"term":25,"overpay":0,"lump":0}
 

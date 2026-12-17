@@ -101,7 +101,19 @@
       months++; interestSum += interest; paid += p; extraPaid += Math.max(0, p - pay);
       rows.push({ month: months, interest: interest, payment: p, principal: p - interest, balance: balance });
     }
-    return { months: months, interest: interestSum, paid: paid, extraPaid: extraPaid, balance: balance, rows: rows };
+    return { months: months, interest: interestSum, paid: paid, extraPaid: extraPaid, balance: balance, rows: rows,
+      lastPayment: rows.length ? rows[rows.length - 1].payment : 0 };
+  }
+
+  // Whether a repay() result's last payment needs saying: null when it is
+  // within £1 of the regular payment `pay`, otherwise the two figures and
+  // whether the last is the larger. Over a long term the part of a penny
+  // that rounding each payment leaves adds up, so the last payment, which
+  // clears what is left, can be far from the others.
+  function lastPaymentNote(result, pay) {
+    var last = N.nearest(result.lastPayment * 100) / 100;
+    if (Math.abs(last - pay) < 1) return null;
+    return { last: last, pay: pay, larger: last > pay };
   }
 
   // Several debts paid off together. Each debt: { name, balance, rate (a
@@ -166,7 +178,7 @@
     growth: growth, futureValue: futureValue, requiredPayment: requiredPayment, payment: payment,
     totalInterest: totalInterest, balanceAfter: balanceAfter, monthsToClear: monthsToClear,
     monthsToTarget: monthsToTarget, savingSchedule: savingSchedule,
-    repay: repay, payoffSchedule: payoffSchedule
+    repay: repay, lastPaymentNote: lastPaymentNote, payoffSchedule: payoffSchedule
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwMoney = api;

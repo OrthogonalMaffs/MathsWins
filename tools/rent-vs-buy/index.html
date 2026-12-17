@@ -126,6 +126,7 @@
 .rc-label{font-size:0.918rem}
 .rc-val{font-family:var(--fs-mono);font-weight:500;font-size:1rem}
 .rc-val.bright{color:var(--text-bright)}
+.rc-note{font-size:0.85rem;color:var(--muted);padding:0.35rem 0;border-bottom:1px solid var(--border)}
 .rc-val.green{color:var(--green)}
 .rc-val.red{color:var(--red)}
 .rc-val.amber{color:var(--amber)}
@@ -469,7 +470,12 @@ function calculate() {
   const monthlyMortRate = mortRate / 100 / 12;
   // The mortgage month by month (/assets/money-engine.js); its last payment
   // clears whatever the penny rounding of the payment left.
-  const mortRows = mwMoney.repay(loanAmount, monthlyMortRate, mortPayment, { term: mortTermMonths }).rows;
+  const mortRepay = mwMoney.repay(loanAmount, monthlyMortRate, mortPayment, { term: mortTermMonths });
+  const mortRows = mortRepay.rows;
+  // The last payment, when it is £1 or more off the others and falls inside
+  // the period compared (otherwise it is in none of the figures shown)
+  const note = totalMonths >= mortTermMonths ? mwMoney.lastPaymentNote(mortRepay, mortPayment) : null;
+  const money = x => '\u00A3'+Number(mwNumbers.decimals(x,2)).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
 
   for (let y = 1; y <= years; y++) {
     // Rent for this year
@@ -572,6 +578,7 @@ function calculate() {
   html += `<div class="result-card buying">
     <div class="rc-title">Buying</div>
     <div class="rc-row"><span class="rc-label">Total mortgage payments</span><span class="rc-val red">${fmt(final.cumMortgage)}</span></div>
+    ${note?`<div class="rc-note">The last payment is ${money(note.last)}, ${note.larger?'more':'less'} than the others: the pennies that rounding each payment leaves add up over the term.</div>`:''}
     <div class="rc-row"><span class="rc-label">Total maintenance</span><span class="rc-val red">${fmt(final.cumMaintenance)}</span></div>
     <div class="rc-row"><span class="rc-label">Stamp duty</span><span class="rc-val red">${fmt(stampDuty)}</span></div>
     <div class="rc-row"><span class="rc-label">Property value</span><span class="rc-val green">${fmt(final.propertyValue)}</span></div>
