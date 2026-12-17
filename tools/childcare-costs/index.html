@@ -63,7 +63,7 @@
       "name": "Am I eligible for Tax-Free Childcare?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Both parents must earn at least £8,670/year and neither can earn over £100,000. You must be working (employed or self-employed). Single parents just need to meet the income requirements themselves."
+        "text": "Both parents must earn at least £10,574.72/year and neither can earn over £100,000. You must be working (employed or self-employed). Single parents just need to meet the income requirements themselves."
       }
     },
     {
@@ -95,7 +95,7 @@
       "name": "Is Tax-Free Childcare better than Universal Credit childcare?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You can't use both. Universal Credit covers up to 85% of childcare costs (max £951/month for one child). If you're on UC, that's usually more generous. This calculator compares your options."
+        "text": "You can't use both. Universal Credit covers up to 85% of childcare costs (max £1,071.09/month for one child). If you're on UC, that's usually more generous. This calculator compares your options."
       }
     }
   ]
@@ -319,7 +319,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <div class="formula">For every &pound;8 you pay in &rarr; Government adds &pound;2 &rarr; Maximum <span data-tax="childcare.taxFree.cap">&pound;2,000</span>/child/year</div>
 
   <h3>Who is eligible?</h3>
-  <p>Both parents (or a single parent) must earn at least <span data-tax="childcare.taxFree.minimumEarnings">&pound;8,670</span> per year &mdash; that is equivalent to 16 hours per week at the National Minimum Wage. Neither parent can earn more than <span data-tax="childcare.taxFree.incomeLimit">&pound;100,000</span>. You must be employed or self-employed. If you are on certain benefits (like disability benefits), different rules may apply.</p>
+  <p>Both parents (or a single parent) must earn at least <span data-tax="childcare.taxFree.minimumEarnings">&pound;10,574.72</span> per year &mdash; that is equivalent to 16 hours per week at the National Minimum Wage. Neither parent can earn more than <span data-tax="childcare.taxFree.incomeLimit">&pound;100,000</span>. You must be employed or self-employed. If you are on certain benefits (like disability benefits), different rules may apply.</p>
   <p>Your child must be <span data-tax="childcare.taxFree.ageLimit">11</span> or younger, or <span data-tax="childcare.taxFree.disabledAgeLimit">16</span> or younger if they have a disability. For disabled children, the maximum government top-up doubles to <span data-tax="childcare.taxFree.disabledCap">&pound;4,000</span> per year.</p>
 
   <h3>Free hours entitlements</h3>
@@ -347,7 +347,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div class="faq-item">
     <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Am I eligible for Tax-Free Childcare?</div>
-    <div class="faq-a"><p>Both parents must earn at least <span data-tax="childcare.taxFree.minimumEarnings">&pound;8,670</span>/year and neither can earn over <span data-tax="childcare.taxFree.incomeLimit">&pound;100,000</span>. You must be working (employed or self-employed). Single parents just need to meet the income requirements themselves.</p></div>
+    <div class="faq-a"><p>Both parents must earn at least <span data-tax="childcare.taxFree.minimumEarnings">&pound;10,574.72</span>/year and neither can earn over <span data-tax="childcare.taxFree.incomeLimit">&pound;100,000</span>. You must be working (employed or self-employed). Single parents just need to meet the income requirements themselves.</p></div>
   </div>
 
   <div class="faq-item">
@@ -357,7 +357,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div class="faq-item">
     <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Can I use Tax-Free Childcare and free hours?</div>
-    <div class="faq-a"><p>Yes! Use your <span data-tax="childcare.freeHours.two">15</span> or <span data-tax="childcare.freeHours.threeFour">30</span> free hours first, then Tax-Free Childcare for any remaining costs. They work together.</p></div>
+    <div class="faq-a"><p>Yes! Use your <span data-tax="childcare.freeHours.universal">15</span> or <span data-tax="childcare.freeHours.threeFour">30</span> free hours first, then Tax-Free Childcare for any remaining costs. They work together.</p></div>
   </div>
 
   <div class="faq-item">
@@ -367,7 +367,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div class="faq-item">
     <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is Tax-Free Childcare better than Universal Credit childcare?</div>
-    <div class="faq-a"><p>You can't use both. Universal Credit covers up to <span data-tax="childcare.universalCredit.share">85%</span> of childcare costs (max <span data-tax="childcare.universalCredit.oneChild">&pound;951</span>/month for one child). If you're on UC, that's usually more generous. This calculator compares your options.</p></div>
+    <div class="faq-a"><p>You can't use both. Universal Credit covers up to <span data-tax="childcare.universalCredit.share">85%</span> of childcare costs (max <span data-tax="childcare.universalCredit.oneChild">&pound;1,071.09</span>/month for one child). If you're on UC, that's usually more generous. This calculator compares your options.</p></div>
   </div>
 </div>
 
@@ -509,10 +509,10 @@ function calculate() {
     reason = 'Neither parent can earn over ' + fmt(TFC.incomeLimit) + ' per year.';
   } else if (income1 < TFC.minimumEarnings) {
     eligible = false;
-    reason = 'You need to earn at least ' + fmt(TFC.minimumEarnings) + '/year (equivalent to 16 hrs/week at minimum wage).';
+    reason = 'You need to earn at least ' + fmt2(TFC.minimumEarnings) + '/year (equivalent to 16 hrs/week at minimum wage).';
   } else if (!isSingleParent && income2 < TFC.minimumEarnings) {
     eligible = false;
-    reason = 'Your partner also needs to earn at least ' + fmt(TFC.minimumEarnings) + '/year, or leave blank if you are a single parent.';
+    reason = 'Your partner also needs to earn at least ' + fmt2(TFC.minimumEarnings) + '/year, or leave blank if you are a single parent.';
   }
 
   var TERM_WEEKS = FREE.weeks;
@@ -680,7 +680,7 @@ function renderResults(r) {
   html += '<thead><tr><th>Age</th><th>Free hours</th><th>Worth (approx)</th></tr></thead>';
   html += '<tbody>';
   var worth = function (age) { return '~' + fmt(getFreeHoursPerWeek(age) * WORTH_PER_WEEKLY_HOUR) + '/year'; };
-  html += '<tr><td>Under 2</td><td>' + getFreeHoursLabel('under2') + '</td><td>' + worth('under2') + ' (from Sept 2024)</td></tr>';
+  html += '<tr><td>Under 2</td><td>' + getFreeHoursLabel('under2') + '</td><td>' + worth('under2') + ' (from Sept 2025)</td></tr>';
   html += '<tr><td>2 years</td><td>' + getFreeHoursLabel('2') + '</td><td>' + worth('2') + '</td></tr>';
   html += '<tr><td>3-4 years</td><td>' + getFreeHoursLabel('3-4') + '</td><td>' + worth('3-4') + ' (if eligible)</td></tr>';
   html += '<tr><td>5-11 (school age)</td><td>None</td><td>&mdash;</td></tr>';

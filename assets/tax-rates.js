@@ -183,17 +183,19 @@
     // the September after turning ageLimit (disabledAgeLimit if disabled); no
     // parent may expect adjusted net income above incomeLimit, and each must
     // expect to earn at least minimumEarnings a year (the National Minimum Wage
-    // for 16 hours a week, aged 21 or over). freeHours: free hours a week by the
-    // child's age, for weeks of the year (term time). universalCredit: share of
+    // for 16 hours a week, aged 21 or over: £2,643.68 every 3 months). freeHours:
+    // free hours a week by the child's age for working parents who qualify (from 9
+    // months, since September 2025), and universal, the hours every 3 and 4 year old
+    // gets, for weeks of the year (term time). universalCredit: share of
     // childcare costs paid back, up to oneChild or twoOrMore a month.
     // Source: gov.uk/tax-free-childcare, gov.uk/tax-free-childcare/check-if-youre-eligible,
     // gov.uk/free-childcare-if-working and gov.uk/help-with-childcare-costs/universal-credit.
     // Checked 17 Dec 2026.
     childcare: {
       taxFree: { rate: 0.20, cap: 2000, quarterCap: 500, disabledCap: 4000, disabledQuarterCap: 1000,
-                 ageLimit: 11, disabledAgeLimit: 16, incomeLimit: 100000, minimumEarnings: 8670 },
-      freeHours: { under2: 15, two: 15, threeFour: 30, schoolAge: 0, weeks: 38 },
-      universalCredit: { share: 0.85, oneChild: 951, twoOrMore: 1630 }
+                 ageLimit: 11, disabledAgeLimit: 16, incomeLimit: 100000, minimumEarnings: 10574.72 },
+      freeHours: { under2: 30, two: 30, threeFour: 30, schoolAge: 0, universal: 15, weeks: 38 },
+      universalCredit: { share: 0.85, oneChild: 1071.09, twoOrMore: 1836.16 }
     }
   };
 

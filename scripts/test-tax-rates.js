@@ -67,7 +67,10 @@ var RETIRED = [
   // Employee NI's main rate before April 2024 (12%; 8% since)
   '12% NI', 'extra 12%', '12% National Insurance',
   // Approved mileage rate for cars before April 2026
-  '45p/mile', 'miles &times; 45p', 'u00D7 45p', 'First 10,000 at 45p'
+  '45p/mile', 'miles &times; 45p', 'u00D7 45p', 'First 10,000 at 45p',
+  // Childcare figures the childcare-costs page typed before 17 Dec 2026: the earnings minimum at
+  // the 2023/24 minimum wage, and Universal Credit's childcare caps before April 2025
+  '8,670', '8670', '£951', '&pound;951', '£1,630', '&pound;1,630'
 ];
 
 // Pages that use tax figures in the browser, and so must load the table. (The
