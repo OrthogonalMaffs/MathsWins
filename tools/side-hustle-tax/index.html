@@ -246,6 +246,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
 <script src="/assets/tax-rates.js"></script>
+<script src="/assets/tool-numbers.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
@@ -531,7 +532,7 @@ function calculate() {
   html += '</div>';
   html += '<div class="summary-card rate-card">';
   html += '<div class="sc-label">Effective tax rate</div>';
-  html += '<div class="sc-big sky">' + result.effectiveRate.toFixed(1) + '%</div>';
+  html += '<div class="sc-big sky">' + mwNumbers.percent(result.effectiveRate / 100, 1) + '</div>';
   html += '</div>';
   html += '<div class="summary-card keep-card">';
   html += '<div class="sc-label">You keep</div>';
@@ -580,7 +581,7 @@ function calculate() {
 
   html += '<div class="bk-row total"><span class="bk-label" style="font-weight:700;">Total tax owed on side income</span><span class="bk-val red" style="font-size:1.05rem;">' + fmt(result.totalTax) + '</span></div>';
   html += '<div class="bk-row"><span class="bk-label" style="font-weight:700;">You keep</span><span class="bk-val green" style="font-size:1.05rem;">' + fmt(result.takeHome) + '</span></div>';
-  html += '<div class="bk-row"><span class="bk-label">Effective rate on side income</span><span class="bk-val gold">' + result.effectiveRate.toFixed(1) + '%</span></div>';
+  html += '<div class="bk-row"><span class="bk-label">Effective rate on side income</span><span class="bk-val gold">' + mwNumbers.percent(result.effectiveRate / 100, 1) + '</span></div>';
 
   html += '</div>';
 

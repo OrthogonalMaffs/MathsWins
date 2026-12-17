@@ -227,7 +227,7 @@ function calculate(){
       <div class="legend-item"><div class="legend-dot" style="background:var(--green);"></div>Interest</div>
     </div>
     <div class="bar-chart">${bars}</div>
-    <div class="pln">After ${years} years, ${fmt(totalInterest)} of your total came from interest alone — money you didn't earn or deposit. ${totalInterest>totalContrib?'Your interest exceeded your total contributions. That\'s compound interest doing the heavy lifting.':'As you continue, compound interest accelerates — the green bar grows faster each year because interest earns interest.'} The Rule of 72 says your money doubles every ${doubleTime} years at ${(effectiveRate*100).toFixed(1)}%.</div>
+    <div class="pln">After ${years} years, ${fmt(totalInterest)} of your total came from interest alone — money you didn't earn or deposit. ${totalInterest>totalContrib?'Your interest exceeded your total contributions. That\'s compound interest doing the heavy lifting.':'As you continue, compound interest accelerates — the green bar grows faster each year because interest earns interest.'} The Rule of 72 says your money doubles every ${doubleTime} years at ${mwNumbers.percent(effectiveRate,1)}.</div>
   `;
 }
 calculate();

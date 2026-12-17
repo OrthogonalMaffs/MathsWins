@@ -126,6 +126,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
 <script src="/assets/tax-rates.js"></script>
+<script src="/assets/tool-numbers.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
@@ -259,9 +260,9 @@ The difference (${fmt((annualSac-takeHomeDrop)/12)}/month) is the tax + NI savin
 For every £1 sacrificed, your pension receives £1.00
 but your take-home only drops by ${fmt(takeHomeDrop/annualSac)}.
 
-Tax saved: ${fmt(taxSaved)} (${(taxSaved/annualSac*100).toFixed(1)}% of sacrifice)
-NI saved:  ${fmt(niSaved)} (${(niSaved/annualSac*100).toFixed(1)}% of sacrifice)
-${loan!=='none'?`Loan saved: ${fmt(loanSaved)} (${(loanSaved/annualSac*100).toFixed(1)}% of sacrifice)`:''}
+Tax saved: ${fmt(taxSaved)} (${mwNumbers.percent(taxSaved/annualSac,1)} of sacrifice)
+NI saved:  ${fmt(niSaved)} (${mwNumbers.percent(niSaved/annualSac,1)} of sacrifice)
+${loan!=='none'?`Loan saved: ${fmt(loanSaved)} (${mwNumbers.percent(loanSaved/annualSac,1)} of sacrifice)`:''}
 
 Tax${loanWords} on the last £100 of your salary: ${fmt(saving100)}
 Every £1 sacrificed costs you only ${fmt(cost100/100)} in take-home.</div>

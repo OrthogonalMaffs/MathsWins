@@ -206,7 +206,6 @@ function calculate(){
   const relativeNow=pA2/pB2;
   const r=relativeNow/relativeEntry;
   const il=mwCrypto.impermanentLoss(r);
-  const ilPct=il*100;
 
   // Value calculations
   // At entry: deposit split 50/50 by value
@@ -219,7 +218,6 @@ function calculate(){
   // Fee income
   const dailyFees=vol*fee*share;
   const totalFees=dailyFees*days;
-  const feeAPR=(dailyFees*365/dep)*100;
 
   // Net
   const netReturn=lpValue+totalFees-dep;
@@ -234,17 +232,16 @@ function calculate(){
   const ratios=[0.25,0.50,0.75,0.90,1.00,1.10,1.25,1.50,2.00,3.00,5.00];
   let tableRows='';
   ratios.forEach(rr=>{
-    const pctChange=((rr-1)*100);
     const thisIL=mwCrypto.impermanentLoss(rr)*100;
     const isCurrent=Math.abs(rr-r)<0.05;
-    tableRows+=`<tr class="${isCurrent?'current':''}"><td>${pctChange>0?'+':''}${pctChange.toFixed(0)}%</td><td>${rr.toFixed(2)}</td><td style="color:${thisIL<-5?'var(--red)':thisIL<-1?'var(--text)':'var(--green)'};">${thisIL.toFixed(2)}%</td></tr>`;
+    tableRows+=`<tr class="${isCurrent?'current':''}"><td>${mwNumbers.signedPercent(rr-1,0)}</td><td>${rr.toFixed(2)}</td><td style="color:${thisIL<-5?'var(--red)':thisIL<-1?'var(--text)':'var(--green)'};">${mwNumbers.percent(thisIL/100,2)}</td></tr>`;
   });
 
   const res=$('results');
   res.classList.add('show');
   res.innerHTML=`
     <div class="il-display">
-      <div class="il-pct il-neg">${ilPct.toFixed(2)}%</div>
+      <div class="il-pct il-neg">${mwNumbers.percent(il,2)}</div>
       <div class="il-label">Impermanent loss · price ratio: ${r.toFixed(3)}</div>
     </div>
 
@@ -254,7 +251,7 @@ function calculate(){
         <div class="cc-row"><span>Token A value</span><span class="cc-val bright">${fmt(tokenA_qty*pA2)}</span></div>
         <div class="cc-row"><span>Token B value</span><span class="cc-val bright">${fmt(tokenB_qty*pB2)}</span></div>
         <div class="cc-row"><span>Total value</span><span class="cc-val ${holdReturn>=0?'green':'red'}">${fmt(holdValue)}</span></div>
-        <div class="cc-row"><span>Return</span><span class="cc-val ${holdReturn>=0?'green':'red'}">${fmt(holdReturn)} (${(holdReturn/dep*100).toFixed(1)}%)</span></div>
+        <div class="cc-row"><span>Return</span><span class="cc-val ${holdReturn>=0?'green':'red'}">${fmt(holdReturn)} (${mwNumbers.percent(holdReturn/dep,1)})</span></div>
       </div>
       <div class="compare-card hl">
         <div class="cc-title" style="color:var(--orange);">LP position</div>
@@ -266,8 +263,8 @@ function calculate(){
       </div>
     </div>
 
-    <div class="mb">Fee income: ${fmt(dailyFees)}/day (${feeAPR.toFixed(1)}% APR)
-IL cost: ${fmt(ilDollar)} (${ilPct.toFixed(2)}%)
+    <div class="mb">Fee income: ${fmt(dailyFees)}/day (${mwNumbers.percent(dailyFees*365/dep,1)} APR)
+IL cost: ${fmt(ilDollar)} (${mwNumbers.percent(il,2)})
 Net: ${lpVsHold>=0?'LP wins':'Holding wins'} by ${fmt(Math.abs(lpVsHold))}
 
 Break-even daily volume: ${fmt(breakEvenVolume)}

@@ -399,7 +399,7 @@ function updateDepositPct() {
   const dep = parseFloat(depositEl.value) || 0;
   const price = parseFloat(priceEl.value) || 0;
   if (price > 0 && dep > 0) {
-    depositPctEl.textContent = (dep / price * 100).toFixed(1) + '% deposit';
+    depositPctEl.textContent = mwNumbers.percent(dep / price, 1) + ' deposit';
   } else {
     depositPctEl.textContent = '';
   }

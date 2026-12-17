@@ -259,6 +259,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
 <script src="/assets/tax-rates.js"></script>
+<script src="/assets/tool-numbers.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
@@ -598,7 +599,7 @@ function renderResults(r) {
 
   // Hero card
   const heroCard = document.getElementById('heroCard');
-  const pctGross = ((r.takeHome / r.gross) * 100).toFixed(1);
+  const pctGross = mwNumbers.percent(r.takeHome / r.gross, 1);
   heroCard.innerHTML = `
     <div style="font-size:0.75rem;font-weight:600;color:var(--muted);margin-bottom:0.5rem;">${pLabel} take-home pay</div>
     <div class="big-num">${fmt(r.takeHome / d)}</div>
@@ -608,7 +609,7 @@ function renderResults(r) {
       ${currentPeriod !== 'weekly' ? `${fmt(r.takeHome / 52)}/week` : ''}
       ${currentPeriod !== 'daily' ? `${fmt(r.takeHome / 365)}/day` : ''}
     </div>
-    <div class="pct-line">That's ${pctGross}% of your gross salary</div>
+    <div class="pct-line">That's ${pctGross} of your gross salary</div>
   `;
 
   // Stacked bar
@@ -669,10 +670,10 @@ function renderResults(r) {
   // Marginal rate
   const mc = document.getElementById('marginalCard');
   const m = r.marginal;
-  const marginalPct = (m.total * 100).toFixed(0);
-  let marginalBreakdown = `${(m.tax * 100).toFixed(0)}% tax`;
-  if (m.ni > 0) marginalBreakdown += ` + ${(m.ni * 100).toFixed(0)}% NI`;
-  if (m.sl > 0) marginalBreakdown += ` + ${(m.sl * 100).toFixed(0)}% student loan`;
+  const marginalPct = mwNumbers.percent(m.total, 0);
+  let marginalBreakdown = `${mwNumbers.percent(m.tax, 0)} tax`;
+  if (m.ni > 0) marginalBreakdown += ` + ${mwNumbers.percent(m.ni, 0)} NI`;
+  if (m.sl > 0) marginalBreakdown += ` + ${mwNumbers.percent(m.sl, 0)} student loan`;
 
   let warnings = '';
   const effectiveGross = r.pensionType === 'sacrifice' ? r.taxableIncome : r.gross;
@@ -699,7 +700,7 @@ function renderResults(r) {
   }
 
   mc.innerHTML = `
-    <div class="marginal-main">Your next &pound;1 of income would be taxed at <strong>${marginalPct}%</strong> (${marginalBreakdown})</div>
+    <div class="marginal-main">Your next &pound;1 of income would be taxed at <strong>${marginalPct}</strong> (${marginalBreakdown})</div>
     ${warnings}
   `;
 

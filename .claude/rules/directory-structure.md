@@ -245,6 +245,6 @@ scripts/
   test-options-tools.js             # Runs the options tools on many inputs; every line of working must give the result shown (working-check.js)
   test-casino-tools.js              # Runs the casino tools on many inputs; every line of working must give the result shown (working-check.js)
   test-betting-engine.js            # /assets/betting-engine.js against exact whole-number and fraction arithmetic and a search of every fraction
-  test-tool-numbers.js              # /assets/tool-numbers.js: halves away from zero, huge figures in digits, enough places for the working
+  test-tool-numbers.js              # /assets/tool-numbers.js: halves away from zero, huge figures in digits, enough places for the working; no lesson tool or tool page makes a percentage by hand
   test-publish-scope.js             # _config.yml excludes every internal file and nothing the site loads or the sitemap lists
 ```

@@ -243,8 +243,8 @@ function calculate(){
 Overpayment: ${fmt(overpay)}/month${lump>0?' + '+fmt(lump)+' lump sum':''}
 Interest saved: ${fmt(savedInterest)}
 Term reduced by: ${savedYears>0?savedYears+' years':''}${savedRemMonths>0?(savedYears>0?' ':'') +savedRemMonths+' months':''}
-Effective "return" on overpayments: ${(annualRate*100).toFixed(1)}% guaranteed, tax-free</div>
-    <div class="pln">Every £${overpay.toFixed(0)} you overpay each month saves you ${fmt(savedInterest)} in interest over the life of the mortgage. That is a ${(savedInterest/(overpay*months2)*100).toFixed(0)}% return on your overpayments — guaranteed, tax-free, and risk-free. No investment offers that combination.</div>
+Effective "return" on overpayments: ${mwNumbers.percent(annualRate,1)} guaranteed, tax-free</div>
+    <div class="pln">Every £${overpay.toFixed(0)} you overpay each month saves you ${fmt(savedInterest)} in interest over the life of the mortgage. That is a ${mwNumbers.percent(savedInterest/(overpay*months2),0)} return on your overpayments — guaranteed, tax-free, and risk-free. No investment offers that combination.</div>
   `;
 }
 calculate();

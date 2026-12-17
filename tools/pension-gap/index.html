@@ -424,7 +424,8 @@ function fmtFull(n) {
 }
 
 function fmtPct(n) {
-  return n.toFixed(1) + '%';
+  // n is a percentage; shown through percent() (/assets/tool-numbers.js)
+  return mwNumbers.percent(n / 100, 1);
 }
 
 function calculatePension(age, retirementAge, salary, currentPot, employeePct, employerPct, growthRate) {

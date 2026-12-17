@@ -211,6 +211,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
 <script src="/assets/tax-rates.js"></script>
+<script src="/assets/tool-numbers.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
@@ -375,13 +376,13 @@ function calculate() {
   const conservativeReserve = Math.ceil(totalReserve * 1.2);
 
   // Percentage of invoice
-  const pctOfInvoice = (conservativeReserve / invoiceAmount * 100).toFixed(1);
+  const pctOfInvoice = mwNumbers.percent(conservativeReserve / invoiceAmount, 1);
 
   // Hero answer
   document.getElementById('heroAnswer').innerHTML = `
     <div class="amount">${fmt(conservativeReserve)}</div>
     <div class="label">Set aside from this invoice</div>
-    <div class="pct">That's ${pctOfInvoice}% of the invoice</div>
+    <div class="pct">That's ${pctOfInvoice} of the invoice</div>
   `;
 
   // Breakdown
