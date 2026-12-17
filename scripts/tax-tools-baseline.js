@@ -6,6 +6,7 @@
  *
  *   node scripts/tax-tools-baseline.js <out.json>      write the grid's figures
  *   node scripts/tax-tools-baseline.js --set 2 <out.json>   the same for the Q46 tools
+ *   node scripts/tax-tools-baseline.js --set 3 <out.json>   the same for the Q54 rule tools
  *   node scripts/tax-tools-baseline.js --compare <before.json> <after.json> <report.md>
  *
  * Each grid point is a tool, its inputs, and every element the page wrote into,
@@ -88,11 +89,41 @@ var TOOLS_2 = {
   }
 };
 
+// Q54: the rule tools whose savings moved onto taxChange and the table's flat
+// rates. Each point sets the old page's tax-rate choice and the new page's
+// profit, so one grid runs on both.
+var TOOLS_3 = {
+  'mileage-expenses': function (each) {
+    [[30000, '20'], [52000, '40'], [80000, '40']].forEach(function (pr) { [20, 60, 120].forEach(function (hours) {
+      each({ profit: pr[0], hours: hours, miles: 8000, other: 5000 },
+        { businessMiles: '8000', phoneBill: '0', expInsurance: '5000', profitBefore: String(pr[0]), homeHours: String(hours) },
+        { 'input[name="vehicleType"]:checked': 'car', 'input[name="homeMethod"]:checked': 'simplified', 'input[name="taxRate"]:checked': pr[1] }, 'calculate()');
+    }); });
+  },
+  'childcare-costs': function (each) {
+    [[35000], [60000, 130000], [35000, 35000], [110000]].forEach(function (inc) { ['3-4', '5-11'].forEach(function (age) {
+      each({ incomes: inc, age: age, weekly: 250 }, { income1: String(inc[0]), income2: inc[1] ? String(inc[1]) : '', weeksPerYear: '50', over100k: false }, {}, 'calculate()',
+        function (page) {
+          var rows = [{ querySelector: function (sel) { return { value: /age/.test(sel) ? age : '250' }; }, remove: function () {} }];
+          page.context.document.querySelectorAll = function (sel) { return sel === '.child-row' ? rows : []; };
+        });
+    }); });
+  },
+  'vat-threshold': function (each) {
+    [60000, 89999, 90001].forEach(function (total) {
+      var v = { pricePerJob: '100', expensesPct: '30', flatRatePct: '12' };
+      for (var i = 0; i < 12; i++) v['month-' + i] = String(i < 11 ? Math.floor(total / 12) : total - 11 * Math.floor(total / 12));
+      each({ total: total }, v, {}, 'calculate()');
+    });
+  }
+};
+
 function grid(tools) {
   var out = [];
   Object.keys(tools).forEach(function (tool) {
-    tools[tool](function (point, values, selectors, code) {
+    tools[tool](function (point, values, selectors, code, prepare) {
       var page = harness.load('tools/' + tool + '/index.html');
+      if (prepare) prepare(page);
       page.set(values, selectors);
       var shown;
       try { page.run(code); shown = page.all(); } catch (e) { shown = { error: String(e && e.message || e) }; }
@@ -164,11 +195,11 @@ if (require.main === module) {
     fs.writeFileSync(args[3], md.join('\n') + '\n');
     console.log(JSON.stringify(res.counts));
   } else {
-    // --set 2: the Q46 tools.
-    var set2 = args[0] === '--set' && args[1] === '2';
-    if (set2) args = args.slice(2);
-    var file = args[0] || path.join(__dirname, '..', 'docs', 'audits', set2 ? 'tax-tools-2-baseline.json' : 'tax-tools-baseline.json');
-    var g = grid(set2 ? TOOLS_2 : TOOLS);
+    // --set 2: the Q46 tools; --set 3: the Q54 rule tools.
+    var set = args[0] === '--set' ? args[1] : '1';
+    if (args[0] === '--set') args = args.slice(2);
+    var file = args[0] || path.join(__dirname, '..', 'docs', 'audits', set === '1' ? 'tax-tools-baseline.json' : 'tax-tools-' + set + '-baseline.json');
+    var g = grid({ '1': TOOLS, '2': TOOLS_2, '3': TOOLS_3 }[set]);
     fs.writeFileSync(file, JSON.stringify(g, null, 1) + '\n');
     console.log(g.length + ' grid points written to ' + file);
   }

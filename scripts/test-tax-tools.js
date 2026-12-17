@@ -141,7 +141,8 @@ shows('invoice-tax-reserve', '£10,000 on £45,000', run('invoice-tax-reserve',
 // pound only. Pages that call it, and why that is right there:
 var MARGINAL_RATE_SHOWN = {
   'take-home-pay': 'shows the next £1 line: what the next pound of pay keeps',
-  'side-hustle-tax': 'shows the income tax rate of the next pound as a label'
+  'side-hustle-tax': 'shows the income tax rate of the next pound as a label',
+  'childcare-costs': 'reads which band the next pound is in to pick a parent\'s childcare voucher limit (basic, higher, additional); multiplies nothing by it (Q54)'
 };
 fs.readdirSync(toolsDir).forEach(function (slug) {
   var file = path.join(toolsDir, slug, 'index.html');
@@ -150,6 +151,46 @@ fs.readdirSync(toolsDir).forEach(function (slug) {
   if (slug in MARGINAL_RATE_SHOWN) check(uses, 'tools/' + slug + ' no longer calls marginalRate(): take it off MARGINAL_RATE_SHOWN');
   else check(!uses, 'tools/' + slug + ' calls marginalRate(): price a change in income with MW_TAX.taxChange, or list the page with its reason');
 });
+
+// No tool prices a change in income at one rate it picked itself (Q54): no page
+// multiplies by the Class 4 rates (MW_TAX.class4.main or .upper), and none reads a
+// radio button or select that offers income tax rates (one valued at the basic
+// and the higher rate, as 20 or 0.2 and 40 or 0.4). Such a change is priced by
+// MW_TAX.taxChange. Pages that may, and why, are listed here; none today.
+var ONE_RATE_ALLOWED = {};
+(function () {
+  var I = T0().incomeTax;
+  function asValues(r) { return [String(r), String(Math.round(r * 100))]; }
+  fs.readdirSync(toolsDir).forEach(function (slug) {
+    var file = path.join(toolsDir, slug, 'index.html');
+    if (!fs.existsSync(file)) return;
+    var html = fs.readFileSync(file, 'utf8');
+    var js = harness.scriptsOf(html).filter(function (x) { return x.code; }).map(function (x) { return x.code; }).join('\n')
+      .replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+    var found = [];
+    if (/class4\.(main|upper)\b/.test(js)) found.push('uses MW_TAX.class4.main or .upper');
+    // Radio groups and selects whose values include the basic and the higher rate.
+    var groups = {};
+    var m, re = /<input[^>]*type="radio"[^>]*name="([^"]+)"[^>]*value="([^"]*)"|<input[^>]*name="([^"]+)"[^>]*type="radio"[^>]*value="([^"]*)"/g;
+    while ((m = re.exec(html))) { var n = m[1] || m[3]; (groups[n] = groups[n] || []).push(m[2] || m[4]); }
+    var sel = /<select[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/select>/g;
+    while ((m = sel.exec(html))) {
+      var vals = [], o, ore = /<option[^>]*value="([^"]*)"/g;
+      while ((o = ore.exec(m[2]))) vals.push(o[1]);
+      groups[m[1]] = (groups[m[1]] || []).concat(vals);
+    }
+    Object.keys(groups).forEach(function (name) {
+      var v = groups[name];
+      var rates = asValues(I.basic).some(function (x) { return v.indexOf(x) !== -1; }) && asValues(I.higher).some(function (x) { return v.indexOf(x) !== -1; });
+      if (!rates) return;
+      var esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (new RegExp('name=[\'"]?' + esc + '[\'"]?|getElementById\\([\'"]' + esc + '[\'"]\\)').test(js)) found.push('reads the tax-rate control "' + name + '"');
+    });
+    if (slug in ONE_RATE_ALLOWED) check(found.length, 'tools/' + slug + ' no longer prices at one rate: take it off ONE_RATE_ALLOWED');
+    else found.forEach(function (f) { check(false, 'tools/' + slug + ' ' + f + ': price a change in income with MW_TAX.taxChange, or list the page with its reason'); });
+  });
+})();
+function T0() { if (!global.window || !global.window.MW_TAX) { global.window = global.window || {}; require(path.join(ROOT, 'assets', 'tax-rates.js')); } return global.window.MW_TAX; }
 
 // The company and property tax tools (Q46). Corporation tax, worked by hand
 // from the table's rates: at the lower limit, £50,000 × 19% = £9,500.00; at
