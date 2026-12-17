@@ -1639,3 +1639,85 @@ SUCCESS CONDITION:
 
 STOP IF: rent-vs-buy's inputs cannot reach 25% or 40 years (use its highest rate and longest term that give a last payment £1 or more off, and report the figures used); either page already shows a last payment anywhere; a figure in step 1 differs from the engine's (report both).
 ```
+
+## Q53. IR35: corporation tax after salary, employer NI on the salary the pot pays; England's surcharge from £40,000 (CC implements)
+
+```
+TASK: Make ir35-calculator deduct the salary and its employer NI before corporation tax outside IR35, and charge employer NI inside IR35 on the salary the umbrella's pot pays, through a new shared function; and start England's additional-home surcharge at £40,000.
+
+ROOT CAUSE: calcOutsideIR35 works corporation tax on gross − expenses and only then takes the salary and employer NI out of what is left, so the salary saves no corporation tax: at £500 a day, 220 days, £5,000 expenses it shows £24,075 where the right figure is £20,443.04 (profit £105,000 − £12,570 − £1,135.50 = £91,294.50). calcInsideIR35 charges employer NI on the whole pot after the umbrella's margin (MW_TAX.employerNICost(afterUmbrella)), but the pot pays salary S plus employer NI on S, so NI is due on S, not on the pot: on a £104,500 pot the page takes £14,925 where S + NI(S) = pot gives S = £91,521.74 and NI £12,978.26. Separately, assets/tax-rates.js gives England no additionalMinPrice, so T.propertyTaxBands applies the 5% surcharge to an additional home at any price, where GOV.UK starts the higher rates at £40,000 (Scotland already has it).
+
+CLASS CHECK: The corporation-tax order is local: ir35-calculator is the only tool that calls corporationTaxOn on a profit before deducting salary (dividend-vs-salary deducts it first, line 383). The inverse of employer NI is a sum of NI, which CLAUDE.md says a tool works only through tax-rates.js's shared functions, so it goes there as T.salaryFromEmployerBudget(budget), tested; no page solves it inline. The surcharge threshold is a missing figure in the shared table, so the fix is in the table and every caller of propertyTaxBands gets it.
+
+EXACT CHANGE:
+1. assets/tax-rates.js:
+   - T.salaryFromEmployerBudget(budget): the salary S with S + T.employerNICost(S) = budget (budget itself at or below employerNI.threshold; otherwise (budget + rate × threshold) ÷ (1 + rate)).
+   - propertyTax.england gains additionalMinPrice: 40000, with the GOV.UK source (gov.uk/stamp-duty-land-tax/residential-property-rates, higher rates for additional properties) and "Checked <date>" in the comment.
+2. scripts/test-tax-rates.js:
+   - salaryFromEmployerBudget(104500) gives 91,521.74 to the penny and 91,521.74 + employerNICost of it gives 104,500.00; a budget of £4,000 gives £4,000.
+   - England, additional home: £39,999 pays no surcharge; £40,000 pays 5% of £40,000 (£2,000).
+3. tools/ir35-calculator/index.html:
+   - calcOutsideIR35: profit for corporation tax = gross − expenses − salary − employer NI on salary; dividends = that profit − corporation tax (not below 0). The result rows show the salary and its employer NI as deductions before corporation tax.
+   - calcInsideIR35: salary = T.salaryFromEmployerBudget(gross − margin); employerNI = (gross − margin) − salary.
+   - The umbrella margin becomes an input, "Umbrella margin (% of gross)", default 5, with the text "an assumption: enter your umbrella's own fee", replacing "typically 5%". One sentence under the inside-IR35 explainer: the calculator leaves out the Apprenticeship Levy and holiday pay arrangements.
+   - Copy, in the page and its FAQPage JSON-LD: delete "most contractors add 15-25% to their day rate" and "The employer NI alone costs roughly £12,000-£15,000 per year"; replace "The optimal strategy is to take a salary at the personal allowance" with "This calculator takes a salary at the personal allowance"; the formula line becomes "Taxable salary = what the pot pays after the umbrella's margin and employer NI on that salary". No new typed rate (test-tax-rates.js's rule).
+4. scripts/test-tax-tools.js, through the stand-in page, at £500 a day, 220 days, £5,000 expenses, England, no student loan, 5% margin: outside shows corporation tax "£20,443.04" (hand-worked in the test as above); inside shows employer NI "£12,978.26" and taxable salary "£91,521.74". The equivalent day rate shown is the one whose inside take-home is at least the outside take-home and whose rate less £1 is below it (the test checks both sides).
+5. Mutations, each restored: (a) put corporationTaxOn back on gross − expenses: test-tax-tools.js fails; (b) make salaryFromEmployerBudget return the budget: test-tax-rates.js fails; (c) delete England's additionalMinPrice: test-tax-rates.js fails.
+6. Run node scripts/build.js, the build check and every test; tax-tools-baseline.js before and after, compared into docs/audits/ir35-order.md; check ir35-calculator and stamp-duty at 390px.
+
+DO NOT TOUCH: dividend-vs-salary (already right); the salary choice (personal allowance) beyond its wording; Wales's and Scotland's property figures; any other tool.
+
+SUCCESS CONDITION:
+- Steps 2 and 4 pass; each mutation fails and is restored.
+- `grep -c "15-25%\|optimal strategy\|12,000-" tools/ir35-calculator/index.html` gives 0.
+- docs/audits/ir35-order.md lists every changed grid point on ir35-calculator and stamp-duty, and stamp-duty changes only for additional homes in England under £40,000.
+- Build check clean; every test passes; no horizontal scroll at 390px.
+
+STOP IF: GOV.UK's page doesn't state £40,000 for England's higher rates (report what it says); a figure in steps 2 or 4 differs from what the code gives (report both: PC rechecks the hand working); employerNICost has any term other than rate × (earnings − threshold), so the inverse above would be wrong.
+```
+
+## Q54. mileage-expenses and childcare-costs: savings through taxChange, GOV.UK's flat rates, and typed figures as table spans (CC implements)
+
+```
+TASK: Price mileage-expenses' tax saving and childcare-costs' voucher saving as T.taxChange differences, replace the employee home-working allowance and the bicycle rate on the self-employed page with GOV.UK's simplified-expense figures from tax-rates.js, and turn the typed table figures in vat-threshold's and mileage-expenses' text into data-tax spans.
+
+ROOT CAUSE:
+- mileage-expenses' saving is the expenses × (a chosen 20% or 40% + one Class 4 rate): the amount-times-one-rate shape Q51 removed elsewhere, wrong whenever the expenses cross a band.
+- Its home-office "simplified" claim is £312 (£6 × 52), the employee working-from-home allowance. Self-employed simplified expenses are £10, £18 or £26 a month for 25–50, 51–100 or 101+ hours a month at home, and nothing under 25 hours (gov.uk/simpler-income-tax-simplified-expenses/working-from-home).
+- It offers bicycles at 20p, an employee's approved mileage rate. GOV.UK's simplified vehicle rates cover cars, goods vehicles and motorcycles only (gov.uk/simpler-income-tax-simplified-expenses/vehicles).
+- childcare-costs' voucher row uses a typed £933 per parent (£243 × 12 × 32%, the 12% employee NI before April 2024), caps it at 20% of the cost (a cap with no source), and ignores the free hours that the other rows take off. Its copy says "For most people, Tax-Free Childcare is better" and "this shows whether to switch" (advice), and types £124, £993 and £933.
+- vat-threshold and mileage-expenses type table figures (£90,000, 20%, 55p, 25p, 24p and others) outside data-tax spans (Q49's report).
+
+CLASS CHECK: Yes. Pricing a change in income by one rate appears in two more components; the shared layer (T.taxChange) exists, so both pages call it, and scripts/test-tax-tools.js gains a scan that fails any tool page multiplying by MW_TAX.class4.main, class4.upper, or a tax rate read from a radio or select, with exceptions listed and reasoned in the test. The flat rates are missing shared figures: they go into tax-rates.js. Typed figures are the class Q49 fixed for childcare, extended to the two pages it scoped out.
+
+EXACT CHANGE:
+1. assets/tax-rates.js, sourced and dated:
+   - homeWorking: { minHours: 25, bands: [ { from: 25, to: 50, month: 10 }, { from: 51, to: 100, month: 18 }, { from: 101, to: Infinity, month: 26 } ] }.
+   - childcare.vouchers: { basicWeek: 55, higherWeek: 28, additionalWeek: 25 }, from gov.uk/expenses-and-benefits-childcare (the limits for those who joined from 6 April 2011).
+   - mileage.bicycle stays (an employee rate), with its comment saying so.
+2. tools/mileage-expenses/index.html:
+   - Replace the 20%/40% choice with "Yearly profit before these expenses (£)"; saving = −T.taxChange(profit, profit − claimable, { ni: 'class4' }).total, shown as income tax and Class 4 NI separately; the formula line becomes "Tax saving = tax and NI on your profit − tax and NI on your profit less these expenses".
+   - Home office simplified: a "Hours a month worked from home" input; the claim is 12 × the band's monthly rate from MW_TAX.homeWorking, or £0 with "Under 25 hours a month: use actual costs" below minHours. Every £312 and £6 goes, in the page and its FAQPage JSON-LD.
+   - Remove the bicycle option and its text; one line: "Cycling is claimed as actual costs: the flat rates cover cars, vans and motorcycles."
+   - Every figure the table holds in the body text is a data-tax span; the head's (meta, JSON-LD) are checked against the table as Q49 did for childcare.
+3. tools/childcare-costs/index.html:
+   - Voucher row: each parent's voucher limit from childcare.vouchers by the band T.marginalRate puts their income in (basic, higher, additional), × 52; vouchers used = the lesser of the parents' limits added together and the cost after free hours; each parent's saving = −T.taxChange(income, income − their vouchers, { ni: 'employee' }).total; you pay = cost − free hours − savings. Delete 933, the 0.2 cap and the comment.
+   - Copy, in the page and its FAQPage JSON-LD: "For most people, Tax-Free Childcare is better" goes; "this shows whether to switch" becomes "this shows the two side by side"; the £124, £993 and £933 sentences are replaced by spans of the weekly limits and "The table works out the saving at your income." Keep the GOV.UK rule that you can't keep claiming vouchers once Tax-Free Childcare is approved.
+4. tools/vat-threshold/index.html: body figures the table holds become data-tax spans; the head is checked against the table.
+5. scripts/test-rule-tools.js (or test-tax-tools.js, where the stand-in page runs them):
+   - mileage, England, profit £40,000, expenses £5,000: saving £1,300.00 (5,000 × (20% + 6%)); profit £52,000, expenses £5,000: £1,576.80 (1,730 × 42% + 3,270 × 26%); home working 60 hours a month: £216; 20 hours: £0.
+   - childcare, one parent on £35,000, one child, £250 a week for 50 weeks, age 3 with free hours: vouchers = the lesser of £2,860 and the cost after free hours; saving = 2,860 × (20% + 8%) = £800.80 if the cost after free hours is at least £2,860 (hand-worked in the test).
+   - The scan in CLASS CHECK.
+6. Mutations, each restored: (a) put £312 back: test fails; (b) price the mileage saving at one rate again: test fails; (c) put 933 back: test fails.
+7. Run node scripts/build.js, the build check and every test; tax-tools-baseline.js before and after into docs/audits/rule-tools-change.md; check the three pages at 390px.
+
+DO NOT TOUCH: the Tax-Free Childcare and Universal Credit rows; the mileage rates themselves; vat-threshold's arithmetic; any other tool.
+
+SUCCESS CONDITION:
+- Step 5 passes; each mutation fails and is restored.
+- `grep -c "312\|933\|993\|most people, Tax-Free\|whether to switch" tools/mileage-expenses/index.html tools/childcare-costs/index.html` gives 0 for each file; no bicycle option on mileage-expenses.
+- docs/audits/rule-tools-change.md lists every changed grid point.
+- Build check clean; every test passes; no horizontal scroll at 390px.
+
+STOP IF: GOV.UK doesn't give the £28 and £25 voucher limits (use £55 for every band and report it); the mileage page cannot take a profit input without changing its layout beyond one input; a hand-worked figure in step 5 differs from the code's (report both).
+```
