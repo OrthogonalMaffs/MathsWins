@@ -1613,3 +1613,29 @@ SUCCESS CONDITION:
 
 STOP IF: T.taxChange can't be built from the existing shared functions without changing them; a figure in steps 1 or 6 differs from what the function gives (report both: PC rechecks the hand working); Q48 or Q49 is mid-change in any file this touches (finish or pause that contract first).
 ```
+
+## Q52. Mortgage tools state the last payment when it differs from the others (CC implements) — after Q49 and Q50
+
+```
+TASK: Make every tool that repays a loan over a fixed term state the last payment whenever it differs from the regular payment by £1 or more, with the rule in the money engine.
+
+ROOT CAUSE: mwMoney.payment() rounds the level payment to the nearest penny, and repay(..., { term }) makes the last payment clear whatever is left. The part of a penny gained or lost each month compounds over the term: at £300,000, 25% a year, 40 years, the payment is £6,250.31 (exact £6,250.3145), and the last payment is £10,513.38; at £200,000 on the same terms it is £4,166.88 and the last is £649.00. mortgage-overpayment and rent-vs-buy show the regular payment and totals that include the different last payment, and never say so (flagged in Q48's report and docs/audits/money-tools-after.md).
+
+CLASS CHECK: Yes: the same omission in two components (mortgage-overpayment, rent-vs-buy), both calling the shared engine. The fix goes in assets/money-engine.js: repay() returns lastPayment (the payment in its last row), and a new mwMoney.lastPaymentNote(result, pay) returns null when |lastPayment − pay| is under £1, otherwise { last, pay, larger: true/false }. Each page shows one line from it, and a test makes every page that calls repay() with a term show it. The rounding stays to the nearest penny: rounding up would put the tools a penny off the Mortgages modules (£1,169.18 would become £1,169.19) and would disclose nothing that this line does not.
+
+EXACT CHANGE:
+1. assets/money-engine.js: repay() adds lastPayment to its result; add lastPaymentNote(result, pay) as above; export it. scripts/test-money-engine.js: £200,000, 5%, 25 years gives null (last £1,169.23 against £1,169.18); £300,000, 25%, 40 years gives { last: 10513.38, pay: 6250.31, larger: true } to the penny; £200,000, 25%, 40 years gives { last: 649.00, pay: 4166.88, larger: false }.
+2. tools/mortgage-overpayment/index.html and tools/rent-vs-buy/index.html: under the monthly payment, when the note is not null, one line: "The last payment is £X, [more|less] than the others: the pennies that rounding each payment leaves add up over the term." (figures through tool-numbers.js; the sign word from `larger`). On mortgage-overpayment it applies to the schedule without overpayments; the overpaid schedule's shorter last payment is not this note.
+3. scripts/test-money-tools.js: through the stand-in page, both pages at £300,000, 25%, 40 years show "£10,513.38"; at £200,000, 5%, 25 years show no such line; any page under tools/ whose script calls repay( with term: and not lastPaymentNote( fails the test.
+4. Mutation, restored: make lastPaymentNote always return null: test-money-engine.js and test-money-tools.js must fail.
+5. Run node scripts/build.js, the build check and every test; check both pages at 390px.
+
+DO NOT TOUCH: payment()'s rounding; the Mortgages modules and pence(); the other five money tools; any figure other than the new line.
+
+SUCCESS CONDITION:
+- The step 1 and step 3 figures pass; the mutation fails and is restored.
+- docs/audits/money-tools-after.md gains a line saying the Q48 last-payment flag is answered by Q52.
+- Build check clean; every test passes; no horizontal scroll at 390px.
+
+STOP IF: rent-vs-buy's inputs cannot reach 25% or 40 years (use its highest rate and longest term that give a last payment £1 or more off, and report the figures used); either page already shows a last payment anywhere; a figure in step 1 differs from the engine's (report both).
+```
