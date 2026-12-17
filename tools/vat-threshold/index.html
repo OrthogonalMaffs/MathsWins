@@ -255,6 +255,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
 <script src="/assets/tax-rates.js"></script>
+<script src="/assets/tool-numbers.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
@@ -612,7 +613,7 @@ function recalcVatImpact() {
     '<div class="vi-row indent"><span class="vi-label">VAT on expenses (reclaimable)</span><span class="vi-val green">-' + fmt(Math.round(vatOnExpenses)) + '</span></div>' +
     '<div class="vi-row indent"><span class="vi-label">VAT you owe HMRC</span><span class="vi-val red">' + fmt(Math.round(vatOwed)) + '</span></div>' +
     '<div class="vi-row indent"><span class="vi-label">Per quarter</span><span class="vi-val">' + fmt(Math.round(perQuarter)) + '</span></div>' +
-    '<div class="vi-row" style="border-top:2px solid var(--border);margin-top:0.5rem;padding-top:0.75rem;"><span class="vi-label"><strong>Effective cost of VAT</strong></span><span class="vi-val cyan">' + effectivePct.toFixed(1) + '% of turnover (not ' + VAT_PCT + ')</span></div>';
+    '<div class="vi-row" style="border-top:2px solid var(--border);margin-top:0.5rem;padding-top:0.75rem;"><span class="vi-label"><strong>Effective cost of VAT</strong></span><span class="vi-val cyan">' + mwNumbers.percent(effectivePct / 100, 1) + ' of turnover (not ' + VAT_PCT + ')</span></div>';
 }
 
 function recalcFlatRate() {

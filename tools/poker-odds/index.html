@@ -262,7 +262,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div style="margin-bottom:1.25rem">
     <div style="font-weight:600;color:var(--text-bright);font-size:1rem;margin-bottom:0.4rem">What are "pot odds"?</div>
-    <div style="font-family:var(--fs-body);color:var(--cyan);font-size:1rem">Pot odds tell you whether calling a bet is worth it. If there is $50 in the pot and someone bets $25, you are being asked to pay $25 to win $75 (the $50 pot + their $25 bet). That is 75:25, or 3:1. If your chance of winning is better than 1 in 4 (25%), calling makes money in the long run.</div>
+    <div style="font-family:var(--fs-body);color:var(--cyan);font-size:1rem">Pot odds tell you whether calling a bet is worth it. If there is £50 in the pot and someone bets £25, you are being asked to pay £25 to win £75 (the £50 pot + their £25 bet). That is 75:25, or 3:1. If your chance of winning is better than 1 in 4 (25%), calling makes money in the long run.</div>
   </div>
 
   <div style="margin-bottom:1.25rem">
@@ -488,9 +488,17 @@ function calculate(){
 
     // Money examples at various pot sizes
     const exPot = 50;
-    const maxCall = (exPot * equity / (100 - equity)).toFixed(2);
     const exPot100 = 100;
-    const maxCall100 = (exPot100 * equity / (100 - equity)).toFixed(2);
+    // Shares as fractions, shown through percent() (/assets/tool-numbers.js).
+    const pct=(x,places)=>mwNumbers.percent(x/100,places);
+    // The call that breaks even against a pot: pot × equity ÷ (1 − equity).
+    // At 100% equity there is none: no call can lose.
+    const breakEven=(pot)=>equity<100?'£'+mwNumbers.decimals(pot*equity/(100-equity),2):null;
+    const maxCall=breakEven(exPot), maxCall100=breakEven(exPot100);
+    const moneyRow=(pot,call)=>call===null
+      ? `<div class="result-row"><span class="result-label">Any bet</span><span class="result-value rv-green">you cannot lose this hand</span></div>`
+      : `<div class="result-row"><span class="result-label">Break-even call</span><span class="result-value rv-green">${call}</span></div>
+        <div style="font-family:var(--fs-body);font-size:0.85rem;color:var(--cyan);margin-top:0.5rem;">With £${pot} in the pot (the bet included), a call of ${call} breaks even over many hands: a smaller call wins money on average, a larger one loses it.</div>`;
 
     const res=document.getElementById('results');
     res.classList.add('show');
@@ -504,48 +512,46 @@ function calculate(){
       </div>
 
       <div class="equity-big">
-        <div class="num">${equity.toFixed(1)}%</div>
+        <div class="num">${pct(equity,1)}</div>
         <div class="label">Your chance of winning this hand</div>
       </div>
 
       <div class="eq-bar">
-        <div class="eq-win" style="width:${winPct}%">${winPct>=8?winPct.toFixed(0)+'%':''}</div>
-        ${tiePct>=1?`<div class="eq-tie" style="width:${tiePct}%">${tiePct>=5?tiePct.toFixed(0)+'%':''}</div>`:''}
-        <div class="eq-lose" style="width:${losePct}%">${losePct>=8?losePct.toFixed(0)+'%':''}</div>
+        <div class="eq-win" style="width:${winPct}%">${winPct>=8?pct(winPct,0):''}</div>
+        ${tiePct>=1?`<div class="eq-tie" style="width:${tiePct}%">${tiePct>=5?pct(tiePct,0):''}</div>`:''}
+        <div class="eq-lose" style="width:${losePct}%">${losePct>=8?pct(losePct,0):''}</div>
       </div>
       <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--muted);margin-bottom:1.25rem;">
-        <span style="color:var(--green);">Win ${winPct.toFixed(1)}%</span>
-        ${tiePct>=0.1?`<span style="color:var(--gold);">Tie ${tiePct.toFixed(1)}%</span>`:''}
-        <span style="color:var(--red);">Lose ${losePct.toFixed(1)}%</span>
+        <span style="color:var(--green);">Win ${pct(winPct,1)}</span>
+        ${tiePct>=0.1?`<span style="color:var(--gold);">Tie ${pct(tiePct,1)}</span>`:''}
+        <span style="color:var(--red);">Lose ${pct(losePct,1)}</span>
       </div>
 
       <div style="font-family:var(--fs-display);font-weight:800;font-size:1rem;color:var(--text-bright);margin-bottom:0.75rem;">What does this mean in money?</div>
 
       <div style="background:var(--surface2);border:1px solid var(--border2);padding:1.25rem;margin-bottom:1rem;">
-        <div style="font-size:0.9rem;color:var(--text-bright);margin-bottom:0.75rem;font-weight:600;">If the pot is <span style="font-family:var(--fs-mono);color:var(--green);">$${exPot}</span>:</div>
-        <div class="result-row"><span class="result-label">Maximum you should call</span><span class="result-value rv-green">$${maxCall}</span></div>
-        <div style="font-family:var(--fs-body);font-size:0.85rem;color:var(--cyan);margin-top:0.5rem;">If someone bets less than $${maxCall} into a $${exPot} pot, calling is profitable long-term. If they bet more, fold.</div>
+        <div style="font-size:0.9rem;color:var(--text-bright);margin-bottom:0.75rem;font-weight:600;">If the pot is <span style="font-family:var(--fs-mono);color:var(--green);">£${exPot}</span>:</div>
+        ${moneyRow(exPot,maxCall)}
       </div>
 
       <div style="background:var(--surface2);border:1px solid var(--border2);padding:1.25rem;margin-bottom:1rem;">
-        <div style="font-size:0.9rem;color:var(--text-bright);margin-bottom:0.75rem;font-weight:600;">If the pot is <span style="font-family:var(--fs-mono);color:var(--green);">$${exPot100}</span>:</div>
-        <div class="result-row"><span class="result-label">Maximum you should call</span><span class="result-value rv-green">$${maxCall100}</span></div>
-        <div style="font-family:var(--fs-body);font-size:0.85rem;color:var(--cyan);margin-top:0.5rem;">If someone bets less than $${maxCall100} into a $${exPot100} pot, calling makes money over time. More than that, let it go.</div>
+        <div style="font-size:0.9rem;color:var(--text-bright);margin-bottom:0.75rem;font-weight:600;">If the pot is <span style="font-family:var(--fs-mono);color:var(--green);">£${exPot100}</span>:</div>
+        ${moneyRow(exPot100,maxCall100)}
       </div>
 
       <div style="font-family:var(--fs-display);font-weight:800;font-size:1rem;color:var(--text-bright);margin:1.25rem 0 0.75rem;">The maths behind it</div>
 
       <div class="result-row">
         <span class="result-label">Your equity <span style="font-size:0.75rem;color:var(--muted);">(your share of the pot based on your chance of winning)</span></span>
-        <span class="result-value rv-green">${equity.toFixed(1)}%</span>
+        <span class="result-value rv-green">${pct(equity,1)}</span>
       </div>
       <div class="result-row">
         <span class="result-label">Pot odds needed <span style="font-size:0.75rem;color:var(--muted);">(the pot must offer you at least this ratio to call)</span></span>
-        <span class="result-value rv-bright">${potOdds.toFixed(1)} : 1</span>
+        <span class="result-value rv-bright">${equity>0?mwNumbers.decimals(potOdds,1)+' : 1':'none: you cannot win this hand'}</span>
       </div>
       <div class="result-row">
         <span class="result-label">Break-even call <span style="font-size:0.75rem;color:var(--muted);">(call is profitable if it costs less than this % of the total pot)</span></span>
-        <span class="result-value rv-bright">${(100/(potOdds+1)).toFixed(1)}%</span>
+        <span class="result-value rv-bright">${pct(100/(potOdds+1),1)}</span>
       </div>
       <div class="result-row">
         <span class="result-label">Simulations <span style="font-size:0.75rem;color:var(--muted);">(how many random deals we ran to get these numbers)</span></span>

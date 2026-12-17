@@ -221,6 +221,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
 <script src="/assets/tax-rates.js"></script>
+<script src="/assets/tool-numbers.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
@@ -391,7 +392,8 @@ function fmt2(n) {
 }
 
 function pct(n) {
-  return n.toFixed(2) + '%';
+  // n is a percentage; shown through percent() (/assets/tool-numbers.js)
+  return mwNumbers.percent(n / 100, 2);
 }
 
 function parsePrice(str) {

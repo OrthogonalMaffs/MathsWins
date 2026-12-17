@@ -49,6 +49,32 @@ toolFiles.forEach(function (f) {
 });
 check(adHoc('stand-in', "lines.push('x: ' + fixed(p * 100, 2) + '%');").length === 1, 'the check finds a percentage made by hand');
 
+// The same on every tool page under tools/: its own inline scripts (not the
+// generated analytics or cookie-banner blocks) show no percentage made with
+// toFixed, as (x * 100).toFixed(n), x.toFixed(n) + '%' or ${x.toFixed(n)}%.
+// A bar's CSS width (style="width:${x}%") is layout, not a shown figure.
+var harness = require('./page-harness.js');
+var PAGE_AD_HOC = [/\*\s*100\s*\)\s*\.toFixed\(/, /\.toFixed\(\s*\d\s*\)\s*\+\s*['"`]\s*%/, /\.toFixed\(\s*\d\s*\)\s*\}\s*%/];
+function pageAdHoc(file, html) {
+  var js = harness.scriptsOf(html).filter(function (s) { return s.code; }).map(function (s) { return s.code; }).join('\n');
+  return js.split('\n').map(function (l, i) { return PAGE_AD_HOC.some(function (re) { return re.test(l); }) ? file + ': ' + l.trim().slice(0, 100) : null; }).filter(Boolean);
+}
+var TOOLS = path.join(__dirname, '..', 'tools');
+fs.readdirSync(TOOLS).filter(function (d) { return fs.existsSync(path.join(TOOLS, d, 'index.html')); }).forEach(function (d) {
+  var html = fs.readFileSync(path.join(TOOLS, d, 'index.html'), 'utf8');
+  pageAdHoc('tools/' + d, html).forEach(function (hit) { check(false, 'a percentage made by hand, not by percent(): ' + hit); });
+  if (/\bmwNumbers\.(signedP|p)ercent\(/.test(html)) {
+    var i = html.indexOf('<script src="/assets/tool-numbers.js"></script>'), use = html.search(/\bmwNumbers\./);
+    check(i !== -1 && i < use, 'tools/' + d + ' uses percent() and loads /assets/tool-numbers.js before its own script');
+  }
+});
+(function () {
+  var stand = '<script>\nel.textContent = (a / b * 100).toFixed(1) + "% deposit";\nh += `<b>${p30.toFixed(1)}%</b>`;\nreturn n.toFixed(2) + \'%\';\nh += `<div style="width:${pct}%">${mwNumbers.percent(p, 1)}</div>`;\n</script>' +
+    '<!-- gen:analytics --><script>var x = (a * 100).toFixed(0) + "%";</script><!-- /gen:analytics -->';
+  var hits = pageAdHoc('stand-in', stand);
+  check(hits.length === 3, 'the page check finds the three hand-made percentages in a stand-in page, and not a bar width, a percent() call or the analytics block (found ' + hits.length + ')');
+})();
+
 // atLeastOnce() and never(): worked in logarithms, so a tiny chance keeps its digits.
 function near(a, b) { return Math.abs(a - b) <= 1e-9 * Math.abs(b); }
 check(near(N.atLeastOnce(1e-20, 1000), 1e-17), 'atLeastOnce(1e-20, 1000) is 1e-17, not wiped out: ' + N.atLeastOnce(1e-20, 1000));

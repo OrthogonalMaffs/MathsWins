@@ -239,6 +239,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
 <script src="/assets/tax-rates.js"></script>
+<script src="/assets/tool-numbers.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
@@ -540,7 +541,7 @@ function renderCard(title, cls, badge, data) {
   /* Totals */
   html += `<div class="sc-row sc-total"><span class="sc-label"><strong>Total tax</strong></span><span class="sc-val red">&pound;${fmt(data.totalTax)}</span></div>`;
   html += `<div class="sc-row"><span class="sc-label"><strong>You keep</strong></span><span class="sc-val green">&pound;${fmt(data.youKeep)}</span></div>`;
-  html += `<div class="sc-row"><span class="sc-label">Effective rate</span><span class="sc-val ${cls === 'optimal' ? 'gold' : ''}">${data.effectiveRate.toFixed(1)}%</span></div>`;
+  html += `<div class="sc-row"><span class="sc-label">Effective rate</span><span class="sc-val ${cls === 'optimal' ? 'gold' : ''}">${mwNumbers.percent(data.effectiveRate / 100, 1)}</span></div>`;
 
   if (cls === 'optimal') {
     const allSalaryKeep = buildScenario(
