@@ -71,11 +71,12 @@ var TOOLS_2 = {
   },
   'ir35-calculator': function (each) {
     DAY_RATES.forEach(function (rate) { [false, true].forEach(function (scot) { ['none', 'plan2'].forEach(function (plan) {
-      each({ dayRate: rate, days: 220, scotland: scot, plan: plan }, { dayRate: String(rate), workDays: '220', expenses: '5000', studentLoan: plan, scotland: scot }, {}, 'compare()');
+      each({ dayRate: rate, days: 220, scotland: scot, plan: plan }, { dayRate: String(rate), workDays: '220', expenses: '5000', studentLoan: plan, scotland: scot, umbrellaMargin: '5' }, {}, 'compare()');
     }); }); });
   },
   'stamp-duty': function (each) {
-    PRICES.forEach(function (price) { ['ftb', 'standard', 'additional'].forEach(function (buyer) { ['england', 'scotland', 'wales'].forEach(function (nation) { ['after', 'before'].forEach(function (date) {
+    // Q53: prices either side of the £40,000 floor of England's higher rates.
+    PRICES.concat([30000, 39999, 40000]).forEach(function (price) { ['ftb', 'standard', 'additional'].forEach(function (buyer) { ['england', 'scotland', 'wales'].forEach(function (nation) { ['after', 'before'].forEach(function (date) {
       each({ price: price, buyer: buyer, nation: nation, date: date }, { price: String(price) },
         { 'input[name="buyer"]:checked': buyer, 'input[name="location"]:checked': nation, 'input[name="date"]:checked': date }, 'calculate()');
     }); }); }); });

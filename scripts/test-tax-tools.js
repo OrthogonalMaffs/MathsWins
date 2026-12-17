@@ -173,9 +173,34 @@ check(sd.rows.length === 3 && sd.rows[1].tax === 2500 && sd.rows[2].taxable === 
 shows('dividend-vs-salary', '£50,000 profit', run('dividend-vs-salary',
   { companyProfit: '50000', otherIncome: '0', studentLoan: 'none', isScotland: false }, {}, 'optimise()'),
 'results', ['All dividends Salary £0 Employer NI £0 Corp tax £9,500']);
-shows('ir35-calculator', '£500 a day for 220 days', run('ir35-calculator',
-  { dayRate: '500', workDays: '220', expenses: '5000', studentLoan: 'none', scotland: false }, {}, 'compare()'),
-'results', ['Corporation tax -£24,075']);
+// IR35 (Q53), £500 a day for 220 days, £5,000 expenses, England, 5% margin.
+// Outside: the salary and its employer NI come off before corporation tax:
+// 110,000 − 5,000 − 12,570 − (12,570 − 5,000) × 15% = 105,000 − 12,570 − 1,135.50
+// = £91,294.50; corporation tax 91,294.50 × 25% − (250,000 − 91,294.50) × 3/200
+// = 22,823.625 − 2,380.5825 = £20,443.04.
+// Inside: the pot 110,000 × 95% = £104,500 pays the salary S and NI on S:
+// S = (104,500 + 15% × 5,000) ÷ 1.15 = £91,521.74, NI 104,500 − S = £12,978.26.
+near(T.employerNICost(T.incomeTax.personalAllowance), 1135.50, 'employer NI on a salary at the personal allowance');
+near(T.corporationTaxOn(91294.50), 20443.04, 'corporation tax on £91,294.50, with marginal relief');
+var IR35_IN = { dayRate: '500', workDays: '220', expenses: '5000', studentLoan: 'none', scotland: false, umbrellaMargin: '5' };
+shows('ir35-calculator', '£500 a day for 220 days', run('ir35-calculator', IR35_IN, {}, 'compare()'),
+'results', ['Corporation tax -£20,443.04', 'Employer NI on the salary -£12,978.26', 'Taxable salary £91,521.74']);
+// The equivalent day rate: the inside take-home at that rate reaches the outside
+// take-home, and a pound a day less falls short of it.
+(function () {
+  var page = harness.load('tools/ir35-calculator/index.html');
+  page.set(IR35_IN, {});
+  page.run('compare()');
+  var m = /day rate of £([\d,]+)/.exec(page.all().results || '');
+  check(!!m, 'ir35-calculator shows an equivalent day rate');
+  if (!m) return;
+  var rate = Number(m[1].replace(/,/g, ''));
+  var outside = page.run('calcOutsideIR35(110000, 5000, "none", false).takeHome');
+  var at = page.run('calcInsideIR35(' + rate + ' * 220, 5, "none", false).takeHome');
+  var below = page.run('calcInsideIR35(' + (rate - 1) + ' * 220, 5, "none", false).takeHome');
+  check(at >= outside, 'ir35-calculator: inside at £' + rate + ' a day (' + at + ') reaches the outside take-home (' + outside + ')');
+  check(below < outside, 'ir35-calculator: inside at £' + (rate - 1) + ' a day (' + below + ') falls short of the outside take-home (' + outside + ')');
+})();
 shows('stamp-duty', '£300,000 moving home in England', run('stamp-duty', { price: '300000' },
   { 'input[name="buyer"]:checked': 'standard', 'input[name="location"]:checked': 'england', 'input[name="date"]:checked': 'after' }, 'calculate()'),
 'results', ['Stamp Duty Land Tax (SDLT) £5,000', '£250,000 2% £125,000 £2,500', '5% £50,000 £2,500 Total: £5,000']);

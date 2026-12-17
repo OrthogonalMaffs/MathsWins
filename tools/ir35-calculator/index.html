@@ -71,7 +71,7 @@
       "name": "Why does inside IR35 pay so much less?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Two reasons: employer NI (15%) is deducted from your gross, and you can't extract profits as dividends (which are taxed at lower rates than salary). The employer NI alone costs roughly £12,000-£15,000 per year."
+        "text": "Two reasons: employer NI (15%) is deducted from your gross, and you can't extract profits as dividends (which are taxed at lower rates than salary)."
       }
     },
     {
@@ -87,7 +87,7 @@
       "name": "Should I increase my day rate for inside IR35?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes — most contractors add 15-25% to their day rate to compensate for the tax difference. This calculator shows you the exact uplift needed."
+        "text": "This calculator shows the inside IR35 day rate that gives the same take-home as outside IR35, at your figures."
       }
     },
     {
@@ -254,6 +254,11 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       <input type="number" id="workDays" value="220" min="1" max="365" step="1">
       <div class="hint">220 = 44 weeks &times; 5 days, allowing for holidays and gaps</div>
     </div>
+    <div class="fg">
+      <label for="umbrellaMargin">Umbrella margin (% of gross)</label>
+      <input type="number" id="umbrellaMargin" value="5" min="0" max="100" step="0.5">
+      <div class="hint">An assumption: enter your umbrella's own fee</div>
+    </div>
   </div>
   <div class="input-row-3">
     <div class="fg">
@@ -289,18 +294,19 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <h2>How the maths works</h2>
 
   <h3>Inside IR35 &mdash; the umbrella model</h3>
-  <p>When you work inside IR35, your income passes through an umbrella company. The umbrella deducts its margin (typically 5%), then pays employer NI (<span data-tax="employerNI.rate">15%</span> above <span data-tax="employerNI.threshold">&pound;5,000</span>) from what remains. Whatever is left becomes your taxable salary &mdash; subject to income tax and employee NI, just like any PAYE employee.</p>
-  <div class="formula">Taxable salary = gross &minus; umbrella margin &minus; employer NI</div>
+  <p>When you work inside IR35, your income passes through an umbrella company. The umbrella deducts its margin (an assumption: enter your umbrella's own fee). What remains is the pot that pays your salary and the employer NI on that salary (<span data-tax="employerNI.rate">15%</span> of the salary above <span data-tax="employerNI.threshold">&pound;5,000</span>). The salary is the amount that, with its employer NI added, uses the whole pot. It is subject to income tax and employee NI, just like any PAYE employee's.</p>
+  <div class="formula">Taxable salary = what the pot pays after the umbrella's margin and employer NI on that salary</div>
+  <p>The calculator leaves out the Apprenticeship Levy and holiday pay arrangements.</p>
   <p>The critical point: employer NI comes out of <strong>your</strong> gross, not on top of it. This is the single biggest cost of being inside IR35.</p>
 
   <h3>Outside IR35 &mdash; the Ltd company model</h3>
-  <p>Outside IR35, your limited company invoices the client directly. After deducting legitimate business expenses, the company pays corporation tax on its profits. You then extract money as a combination of salary and dividends.</p>
+  <p>Outside IR35, your limited company invoices the client directly. The company deducts its business expenses, your salary and the employer NI on that salary, and pays corporation tax on the profit that is left. What remains after corporation tax is paid out as dividends.</p>
   <div class="formula">Take-home = Salary (at personal allowance) + Dividends (taxed at lower rates)</div>
-  <p>The optimal strategy is to take a salary at the personal allowance (&pound;12,570) &mdash; no income tax, no employee NI &mdash; and take the rest as dividends. Dividend tax rates (<span data-tax="dividend.ordinary">10.75%</span> basic, <span data-tax="dividend.upper">35.75%</span> higher) are lower than income tax rates.</p>
+  <p>This calculator takes a salary at the personal allowance (&pound;12,570) &mdash; no income tax, no employee NI &mdash; and take the rest as dividends. Dividend tax rates (<span data-tax="dividend.ordinary">10.75%</span> basic, <span data-tax="dividend.upper">35.75%</span> higher) are lower than income tax rates.</p>
 
   <h3>Why the gap is so large</h3>
   <p>Two compounding factors create the IR35 gap:</p>
-  <p><strong>1. Employer NI:</strong> At <span data-tax="employerNI.rate">15%</span> above the threshold, this alone costs &pound;12,000&ndash;&pound;15,000/year on a typical contractor income. Inside IR35, this comes from your gross. Outside IR35, you only pay employer NI on the small salary portion.</p>
+  <p><strong>1. Employer NI:</strong> At <span data-tax="employerNI.rate">15%</span> of salary above the threshold. Inside IR35, this comes from your gross. Outside IR35, you only pay employer NI on the small salary portion.</p>
   <p><strong>2. Dividend efficiency:</strong> Corporation tax (25%) plus dividend tax (<span data-tax="dividend.ordinary">10.75%</span> basic rate) gives an effective combined rate of about 33.1% on basic-rate dividends &mdash; compared to 40% income tax plus 2% NI for a higher-rate PAYE employee.</p>
 
   <div class="worked">
@@ -311,9 +317,9 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       </thead>
       <tbody>
         <tr><td>Gross income</td><td>&pound;110,000</td><td>&pound;110,000</td></tr>
-        <tr><td>Deductions before tax</td><td>Umbrella + Employer NI</td><td>Expenses + corp tax</td></tr>
+        <tr><td>Deductions before tax</td><td>Umbrella + Employer NI</td><td>Expenses, salary and its employer NI, then corp tax</td></tr>
         <tr><td>Tax method</td><td>Full PAYE on everything</td><td>Small salary + dividends</td></tr>
-        <tr><td>Approximate take-home</td><td>~&pound;67,000</td><td>~&pound;80,000</td></tr>
+        <tr><td>Approximate take-home</td><td>~&pound;63,600</td><td>~&pound;67,600</td></tr>
       </tbody>
     </table>
     <p>The exact figures depend on expenses, student loans, and Scottish tax status &mdash; use the calculator above for your specific numbers.</p>
@@ -335,7 +341,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">Why does inside IR35 pay so much less?</div>
-    <div class="faq-a"><p>Two reasons: employer NI (15%) is deducted from your gross, and you can't extract profits as dividends (which are taxed at lower rates than salary). The employer NI alone costs roughly &pound;12,000&ndash;&pound;15,000 per year.</p></div>
+    <div class="faq-a"><p>Two reasons: employer NI (15%) is deducted from your gross, and you can't extract profits as dividends (which are taxed at lower rates than salary).</p></div>
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">What's the optimal salary for a Ltd company?</div>
@@ -343,7 +349,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">Should I increase my day rate for inside IR35?</div>
-    <div class="faq-a"><p>Yes &mdash; most contractors add 15&ndash;25% to their day rate to compensate for the tax difference. This calculator shows you the exact uplift needed.</p></div>
+    <div class="faq-a"><p>This calculator shows the inside IR35 day rate that gives the same take-home as outside IR35, at your figures.</p></div>
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">Can I work outside IR35?</div>
@@ -389,11 +395,13 @@ function incomeTaxOnIncome(income, isScotland) {
   return MW_TAX.incomeTaxOn(income - MW_TAX.personalAllowance(income), isScotland);
 }
 
-function calcInsideIR35(gross, studentPlan, isScotland) {
-  const umbrellaMargin = gross * 0.05;
+// Inside IR35: the pot left after the umbrella's margin pays the salary and the
+// employer NI on that salary, so NI is due on the salary, not on the pot.
+function calcInsideIR35(gross, marginPct, studentPlan, isScotland) {
+  const umbrellaMargin = gross * marginPct / 100;
   const afterUmbrella = gross - umbrellaMargin;
-  const employerNI = MW_TAX.employerNICost(afterUmbrella);
-  const taxableSalary = afterUmbrella - employerNI;
+  const taxableSalary = MW_TAX.salaryFromEmployerBudget(afterUmbrella);
+  const employerNI = afterUmbrella - taxableSalary;
 
   const pa = MW_TAX.personalAllowance(taxableSalary);
   const incomeTax = incomeTaxOnIncome(taxableSalary, isScotland);
@@ -417,17 +425,17 @@ function calcInsideIR35(gross, studentPlan, isScotland) {
   };
 }
 
+// Outside IR35: the salary and its employer NI are costs of the company, so they
+// come off before corporation tax; what is left after corporation tax is paid
+// out as dividends.
 function calcOutsideIR35(gross, expenses, studentPlan, isScotland) {
-  const profit = gross - expenses;
-  const corpTax = MW_TAX.corporationTaxOn(profit);
-  const afterCorpTax = profit - corpTax;
-
   const salary = OPTIMAL_SALARY;
   const employerNIOnSalary = MW_TAX.employerNICost(salary);
-  const totalSalaryCost = salary + employerNIOnSalary;
+  const profit = gross - expenses - salary - employerNIOnSalary;
+  const corpTax = MW_TAX.corporationTaxOn(profit);
+  const afterCorpTax = Math.max(0, profit - corpTax);
 
-  // Available for dividends is after corp tax minus total salary cost
-  const dividends = Math.max(0, afterCorpTax - totalSalaryCost);
+  const dividends = afterCorpTax;
 
   const pa = MW_TAX.personalAllowance(salary);
   const incomeTaxOnSalary = incomeTaxOnIncome(salary, isScotland);
@@ -463,12 +471,12 @@ function calcOutsideIR35(gross, expenses, studentPlan, isScotland) {
 }
 
 // Find the inside IR35 day rate that gives the same take-home as outside
-function findEquivalentRate(outsideTakeHome, workDays, studentPlan, isScotland) {
+function findEquivalentRate(outsideTakeHome, workDays, marginPct, studentPlan, isScotland) {
   let lo = 1, hi = 5000;
   for (let i = 0; i < 100; i++) {
     const mid = (lo + hi) / 2;
     const gross = mid * workDays;
-    const result = calcInsideIR35(gross, studentPlan, isScotland);
+    const result = calcInsideIR35(gross, marginPct, studentPlan, isScotland);
     if (result.takeHome < outsideTakeHome) {
       lo = mid;
     } else {
@@ -484,16 +492,17 @@ function compare() {
   const expenses = parseFloat(document.getElementById('expenses').value) || 0;
   const studentPlan = document.getElementById('studentLoan').value;
   const isScotland = document.getElementById('scotland').checked;
+  const marginPct = parseFloat(document.getElementById('umbrellaMargin').value) || 0;
 
   if (!dayRate || dayRate <= 0 || !workDays || workDays <= 0) {
     return;
   }
 
   const gross = dayRate * workDays;
-  const inside = calcInsideIR35(gross, studentPlan, isScotland);
+  const inside = calcInsideIR35(gross, marginPct, studentPlan, isScotland);
   const outside = calcOutsideIR35(gross, expenses, studentPlan, isScotland);
   const diff = outside.takeHome - inside.takeHome;
-  const equivRate = findEquivalentRate(outside.takeHome, workDays, studentPlan, isScotland);
+  const equivRate = findEquivalentRate(outside.takeHome, workDays, marginPct, studentPlan, isScotland);
 
   const resultsEl = document.getElementById('results');
   resultsEl.className = 'results show';
@@ -502,31 +511,32 @@ function compare() {
     <div class="result-cards">
       <div class="result-card inside">
         <div class="rc-title">Inside IR35 (umbrella)</div>
-        <div class="rc-row"><span class="rc-label">Gross income</span><span class="rc-val bright">${fmt(inside.gross)}</span></div>
-        <div class="rc-row"><span class="rc-label indent">Umbrella margin (5%)</span><span class="rc-val red">-${fmt(inside.umbrellaMargin)}</span></div>
-        <div class="rc-row"><span class="rc-label indent">Employer NI (${Math.round(MW_TAX.employerNI.rate*100)}%)</span><span class="rc-val red">-${fmt(inside.employerNI)}</span></div>
-        <div class="rc-row section-break"><span class="rc-label">Taxable salary</span><span class="rc-val bright">${fmt(inside.taxableSalary)}</span></div>
-        <div class="rc-row"><span class="rc-label indent">Income tax</span><span class="rc-val red">-${fmt(inside.incomeTax)}</span></div>
-        <div class="rc-row"><span class="rc-label indent">Employee NI</span><span class="rc-val red">-${fmt(inside.employeeNI)}</span></div>
-        ${inside.studentLoan > 0 ? `<div class="rc-row"><span class="rc-label indent">Student loan</span><span class="rc-val red">-${fmt(inside.studentLoan)}</span></div>` : ''}
-        <div class="rc-row total-row"><span class="rc-label">Annual take-home</span><span class="rc-val bright">${fmt(inside.takeHome)}</span></div>
-        <div class="rc-row"><span class="rc-label">Monthly take-home</span><span class="rc-val bright">${fmt(inside.monthly)}</span></div>
+        <div class="rc-row"><span class="rc-label">Gross income</span><span class="rc-val bright">${fmt2(inside.gross)}</span></div>
+        <div class="rc-row"><span class="rc-label indent">Umbrella margin (${pct(marginPct)})</span><span class="rc-val red">-${fmt2(inside.umbrellaMargin)}</span></div>
+        <div class="rc-row"><span class="rc-label indent">Employer NI on the salary</span><span class="rc-val red">-${fmt2(inside.employerNI)}</span></div>
+        <div class="rc-row section-break"><span class="rc-label">Taxable salary</span><span class="rc-val bright">${fmt2(inside.taxableSalary)}</span></div>
+        <div class="rc-row"><span class="rc-label indent">Income tax</span><span class="rc-val red">-${fmt2(inside.incomeTax)}</span></div>
+        <div class="rc-row"><span class="rc-label indent">Employee NI</span><span class="rc-val red">-${fmt2(inside.employeeNI)}</span></div>
+        ${inside.studentLoan > 0 ? `<div class="rc-row"><span class="rc-label indent">Student loan</span><span class="rc-val red">-${fmt2(inside.studentLoan)}</span></div>` : ''}
+        <div class="rc-row total-row"><span class="rc-label">Annual take-home</span><span class="rc-val bright">${fmt2(inside.takeHome)}</span></div>
+        <div class="rc-row"><span class="rc-label">Monthly take-home</span><span class="rc-val bright">${fmt2(inside.monthly)}</span></div>
         <div class="rc-row"><span class="rc-label">Effective rate</span><span class="rc-val red">${pct(inside.effectiveRate)}</span></div>
       </div>
       <div class="result-card outside">
         <div class="rc-title">Outside IR35 (Ltd company)</div>
-        <div class="rc-row"><span class="rc-label">Gross income</span><span class="rc-val bright">${fmt(outside.gross)}</span></div>
-        <div class="rc-row"><span class="rc-label indent">Less expenses</span><span class="rc-val red">-${fmt(outside.expenses)}</span></div>
-        <div class="rc-row"><span class="rc-label indent">Corporation tax</span><span class="rc-val red">-${fmt(outside.corpTax)}</span></div>
-        <div class="rc-row section-break"><span class="rc-label">Available for extraction</span><span class="rc-val bright">${fmt(outside.afterCorpTax)}</span></div>
-        <div class="rc-row"><span class="rc-label indent">Salary (personal allowance)</span><span class="rc-val">${fmt(outside.salary)}</span></div>
-        <div class="rc-row"><span class="rc-label indent">Employer NI on salary</span><span class="rc-val">${fmt(outside.employerNIOnSalary)}</span></div>
-        <div class="rc-row"><span class="rc-label indent">Dividends</span><span class="rc-val">${fmt(outside.dividends)}</span></div>
-        <div class="rc-row section-break"><span class="rc-label indent">Income tax on salary</span><span class="rc-val">${fmt(outside.incomeTaxOnSalary)}</span></div>
-        <div class="rc-row"><span class="rc-label indent">Tax on dividends</span><span class="rc-val red">-${fmt(outside.dividendTax)}</span></div>
-        ${outside.studentLoan > 0 ? `<div class="rc-row"><span class="rc-label indent">Student loan</span><span class="rc-val red">-${fmt(outside.studentLoan)}</span></div>` : ''}
-        <div class="rc-row total-row"><span class="rc-label">Annual take-home</span><span class="rc-val green">${fmt(outside.takeHome)}</span></div>
-        <div class="rc-row"><span class="rc-label">Monthly take-home</span><span class="rc-val green">${fmt(outside.monthly)}</span></div>
+        <div class="rc-row"><span class="rc-label">Gross income</span><span class="rc-val bright">${fmt2(outside.gross)}</span></div>
+        <div class="rc-row"><span class="rc-label indent">Less expenses</span><span class="rc-val red">-${fmt2(outside.expenses)}</span></div>
+        <div class="rc-row"><span class="rc-label indent">Less salary (personal allowance)</span><span class="rc-val red">-${fmt2(outside.salary)}</span></div>
+        <div class="rc-row"><span class="rc-label indent">Less employer NI on salary</span><span class="rc-val red">-${fmt2(outside.employerNIOnSalary)}</span></div>
+        <div class="rc-row section-break"><span class="rc-label">Profit for corporation tax</span><span class="rc-val bright">${fmt2(outside.profit)}</span></div>
+        <div class="rc-row"><span class="rc-label indent">Corporation tax</span><span class="rc-val red">-${fmt2(outside.corpTax)}</span></div>
+        <div class="rc-row section-break"><span class="rc-label">Dividends (profit after corporation tax)</span><span class="rc-val bright">${fmt2(outside.dividends)}</span></div>
+        <div class="rc-row"><span class="rc-label indent">Salary paid to you</span><span class="rc-val">${fmt2(outside.salary)}</span></div>
+        <div class="rc-row section-break"><span class="rc-label indent">Income tax on salary</span><span class="rc-val">${fmt2(outside.incomeTaxOnSalary)}</span></div>
+        <div class="rc-row"><span class="rc-label indent">Tax on dividends</span><span class="rc-val red">-${fmt2(outside.dividendTax)}</span></div>
+        ${outside.studentLoan > 0 ? `<div class="rc-row"><span class="rc-label indent">Student loan</span><span class="rc-val red">-${fmt2(outside.studentLoan)}</span></div>` : ''}
+        <div class="rc-row total-row"><span class="rc-label">Annual take-home</span><span class="rc-val green">${fmt2(outside.takeHome)}</span></div>
+        <div class="rc-row"><span class="rc-label">Monthly take-home</span><span class="rc-val green">${fmt2(outside.monthly)}</span></div>
         <div class="rc-row"><span class="rc-label">Effective rate</span><span class="rc-val green">${pct(outside.effectiveRate)}</span></div>
       </div>
     </div>
