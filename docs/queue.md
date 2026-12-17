@@ -1748,3 +1748,30 @@ SUCCESS CONDITION:
 
 STOP IF: the CONC App 1.2 page cannot be reached or does not describe the APR as computed with compounding over yearly intervals (report what it says); another page states an APR is monthly × 12.
 ```
+
+## Q56. Upgrade credit reuses an unused code instead of creating a new coupon each day (CC implements; Worker change)
+
+```
+TASK: Make /auth/upgrade-credit reuse a buyer's existing unused upgrade promotion code when the credit is unchanged, and switch off the old code when the credit changes, so the Worker creates at most one live upgrade coupon per buyer.
+
+ROOT CAUSE: handleUpgradeCredit caches its answer in KV for 24 hours (upgrade-credit:<email>); on every cache miss (each day, and after /auth/refresh-purchases or the webhook clears the key) it calls createUpgradeCoupon, which creates a new single-use coupon and promotion code and keeps no record of the last one. Stripe's coupon list (Jon, 17 Dec) holds 20 unused "MathsWins Upgrade Credit" coupons of £3.98, all 0/1 redemptions, from one buyer: one per cache miss since 5 Dec. They are harmless one at a time (single use, only the Premium links take codes) but grow without limit, and every old code stays redeemable.
+
+CLASS CHECK: No: one function's missing record (createUpgradeCoupon is the only place the Worker creates coupons; grep for 'coupons' and 'promotion_codes' to confirm). The fix is local to the upgrade-credit path in cloudflare-worker/worker.js.
+
+EXACT CHANGE:
+1. cloudflare-worker/worker.js:
+   - A KV record upgrade-promo:<email> = { promoId, code, couponId, pence }, with no expiry, written whenever a code is created.
+   - In handleUpgradeCredit, before creating: if the record exists and its pence equals the capped credit now, GET /v1/promotion_codes/<promoId>; if it is active and times_redeemed is 0, reuse its code. Otherwise, if the record's code is still active, POST /v1/promotion_codes/<promoId> with active=false, then create a new one as today and overwrite the record.
+   - Any Stripe error on the lookup or the switch-off falls back to creating a new code (as today) and logs the error; the response shape is unchanged.
+2. cloudflare-worker/test-upgrade-credit.mjs (new; the existing tests' stub-fetch pattern): same credit on a second call reuses the code and creates no coupon; a changed credit switches the old code off and creates one; a redeemed code is not reused; a Stripe error on the lookup still returns a code.
+3. .claude/rules/payment-config.md, Upgrade credit: one line saying the Worker keeps one live code per buyer (upgrade-promo:<email>) and switches off a superseded one. PROJECT.md §Technical Stack, User data: add the upgrade-promo key and that it has no expiry. PROJECT.md Open Item 6: mark the redirects and test links done (Jon checked and switched off the test links and the 100%-off test coupons on 17 Dec 2026).
+4. Run every test.
+
+DO NOT TOUCH: the credit amount, thresholds and caps; the Premium links and prefilled_promo_code; the 24-hour upgrade-credit cache; any existing coupon in Stripe (Jon deletes old ones by hand if he wishes).
+
+SUCCESS CONDITION:
+- test-upgrade-credit.mjs passes all four cases; every other test passes.
+- The report says worker.js changed and gives the commit for Jon to paste after the merge.
+
+STOP IF: the Stripe key lacks write access to update a promotion code's active flag (payment-config.md lists Write on Promotion Codes; if the API version pinned rejects active=false, report the error); handleUpgradeCredit is called anywhere other than GET /auth/upgrade-credit.
+```
