@@ -224,6 +224,27 @@ near(T.propertyTaxOn('england', 500001, { firstTime: true }), T.propertyTaxOn('e
   });
 })();
 
+// England's higher rates for an additional home start at £40,000 (Q53): at
+// £39,999 the standard bands alone (nil), at £40,000 the surcharge on the whole
+// price, 40,000 × 5% = £2,000.
+near(T.propertyTaxOn('england', 39999, { additional: true }), 0, 'England, additional home at £39,999: no surcharge');
+assert.strictEqual(T.propertyTaxBands('england', 39999, { additional: true }).surcharge, null, 'England, additional home at £39,999: no surcharge line');
+near(T.propertyTaxOn('england', 40000, { additional: true }), 2000, 'England, additional home at £40,000: 5% of £40,000');
+
+// salaryFromEmployerBudget: the salary a budget pays with employer NI on it (Q53).
+// £104,500: S = (104,500 + 15% × 5,000) ÷ 1.15 = 105,250 ÷ 1.15 = £91,521.74, and
+// S + (S − 5,000) × 15% = 91,521.74 + 12,978.26 = £104,500.00. Under the
+// threshold no NI is due: £4,000 pays £4,000.
+near(T.employerNI.rate, 0.15, 'the employer NI rate the hand-worked salary uses');
+near(T.employerNI.threshold, 5000, 'the employer NI threshold the hand-worked salary uses');
+(function () {
+  var s = T.salaryFromEmployerBudget(104500);
+  assert.strictEqual(s.toFixed(2), '91521.74', 'salary from a £104,500 budget: got ' + s);
+  assert.strictEqual((s + T.employerNICost(s)).toFixed(2), '104500.00', 'that salary and its employer NI make the budget');
+  near(T.salaryFromEmployerBudget(4000), 4000, 'a budget under the threshold is all salary');
+  near(T.salaryFromEmployerBudget(T.employerNI.threshold), T.employerNI.threshold, 'a budget at the threshold is all salary');
+})();
+
 // taxChange: the change in tax and NI between two incomes, worked at both (Q51).
 // £100 sacrificed in England, employee NI: from £12,570 nothing (the pound below
 // the allowance pays neither); from £50,270 20% + 8%; from £100,000 40% + 2% (the

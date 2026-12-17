@@ -106,7 +106,10 @@
           { from: 1500000, to: Infinity, rate: 12 }
         ],
         firstTime: { maxPrice: 500000, bands: [ { from: 0, to: 300000, rate: 0 }, { from: 300000, to: 500000, rate: 5 } ] },
-        additionalSurcharge: 5, nonResidentSurcharge: 2
+        // Higher rates for an additional home start at a price of 40,000.
+        // Source: gov.uk/guidance/stamp-duty-land-tax-buying-an-additional-residential-property
+        // ("for £40,000 or more"). Checked 17 Dec 2026.
+        additionalSurcharge: 5, additionalMinPrice: 40000, nonResidentSurcharge: 2
       },
       scotland: {
         standard: [
@@ -236,6 +239,16 @@
   // Employer Class 1 National Insurance on yearly earnings.
   T.employerNICost = function (earnings) {
     return Math.max(0, earnings - T.employerNI.threshold) * T.employerNI.rate;
+  };
+
+  // The salary an employer's budget pays when the budget must cover the salary
+  // and the employer NI on it: S + employerNICost(S) = budget. At or below the
+  // threshold no NI is due, so the salary is the budget; above it,
+  // S + rate × (S − threshold) = budget, so S = (budget + rate × threshold) ÷ (1 + rate).
+  T.salaryFromEmployerBudget = function (budget) {
+    var n = T.employerNI, b = Math.max(0, budget);
+    if (b <= n.threshold) return b;
+    return (b + n.rate * n.threshold) / (1 + n.rate);
   };
 
   // Self-employed Class 4 National Insurance on yearly profit.
