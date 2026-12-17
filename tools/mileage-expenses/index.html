@@ -496,14 +496,14 @@ function calculate() {
   const M = MW_TAX.mileage;
   const pence = r => Math.round(r * 100) + 'p';
   if (vehicleType === 'car') {
-    if (miles <= 10000) {
+    if (miles <= M.carMiles) {
       mileageClaim = miles * M.carFirst10000;
       mileageDesc = miles.toLocaleString('en-GB') + ' miles \u00D7 ' + pence(M.carFirst10000);
     } else {
-      const first = 10000 * M.carFirst10000;
-      const rest = (miles - 10000) * M.carAfter10000;
+      const first = M.carMiles * M.carFirst10000;
+      const rest = (miles - M.carMiles) * M.carAfter10000;
       mileageClaim = first + rest;
-      mileageDesc = '10,000 miles \u00D7 ' + pence(M.carFirst10000) + ' + ' + (miles - 10000).toLocaleString('en-GB') + ' miles \u00D7 ' + pence(M.carAfter10000);
+      mileageDesc = M.carMiles.toLocaleString('en-GB') + ' miles \u00D7 ' + pence(M.carFirst10000) + ' + ' + (miles - M.carMiles).toLocaleString('en-GB') + ' miles \u00D7 ' + pence(M.carAfter10000);
     }
   } else if (vehicleType === 'motorcycle') {
     mileageClaim = miles * M.motorcycle;

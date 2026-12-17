@@ -72,7 +72,7 @@ var RETIRED = [
 
 // Pages that use tax figures in the browser, and so must load the table. (The
 // Everyday Maths tax lessons take theirs at build time: scripts/tax-figures.js.)
-var MUST_LOAD = ['tools/child-benefit', 'tools/dividend-vs-salary', 'tools/invoice-tax-reserve', 'tools/ir35-calculator',
+var MUST_LOAD = ['tools/child-benefit', 'tools/childcare-costs', 'tools/dividend-vs-salary', 'tools/invoice-tax-reserve', 'tools/ir35-calculator',
   'tools/mileage-expenses', 'tools/rent-vs-buy', 'tools/salary-sacrifice', 'tools/self-employment-tax', 'tools/side-hustle-tax',
   'tools/stamp-duty', 'tools/student-loan', 'tools/take-home-pay', 'tools/vat-threshold'].map(function (d) { return d + '/index.html'; });
 
@@ -98,6 +98,15 @@ function literals(t) {
   return out;
 }
 
+// Childcare scheme figures typed into childcare-costs' script (Q49). Only that
+// page: whole numbers such as 2000 are common elsewhere (a timer, a slider).
+function childcareLiterals(t) {
+  var c = t.childcare;
+  return [new RegExp('\\b(' + [c.taxFree.cap, c.taxFree.disabledCap, c.taxFree.minimumEarnings,
+    c.universalCredit.oneChild, c.universalCredit.twoOrMore].join('|') + ')\\b'),
+    /getFreeHoursPerWeek[\s\S]{0,80}return\s+[1-9]\d*\s*;/, /TERM_WEEKS\s*=\s*\d/];
+}
+
 function scripts(html) {
   var out = [], m, re = /<script(?![^>]*(?:src=|application\/ld\+json))[^>]*>([\s\S]*?)<\/script>/gi;
   while ((m = re.exec(html))) out.push(m[1]);
@@ -121,7 +130,7 @@ function problems(file, html, t) {
     if (i !== -1) out.push('shows a figure from an earlier tax year: "' + v + '" (…' + html.slice(Math.max(0, i - 40), i + v.length + 20).replace(/\s+/g, ' ') + '…)');
   });
   var js = scripts(html);
-  literals(t).forEach(function (re) {
+  literals(t).concat(file === 'tools/childcare-costs/index.html' ? childcareLiterals(t) : []).forEach(function (re) {
     var m = js.match(re);
     if (m) out.push('types a figure that is in the tax table: ' + m[0] + ' (read it from MW_TAX)');
   });
