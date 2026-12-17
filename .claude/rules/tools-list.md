@@ -22,6 +22,16 @@ Which tools exist: PROJECT.md §Catalogue. Their folders: `directory-structure.m
 - A tool whose sums a course engine already does (poker-odds on `/assets/poker-engine.js`; crypto-liquidation and impermanent-loss on `/assets/crypto-engine.js`) loads the engine, with `/assets/tool-numbers.js` first, and calls it; it keeps no copy of its own. If the engine lacks a figure the tool shows, the engine gains it, with a test. `scripts/test-engine-tools.js` checks this.
 - The savings, debt and mortgage tools (compound interest, mortgage overpayment, savings goal, debt snowball, pension gap, habit cost, rent vs buy) work compound growth, loan payments, balances, months to clear or to a target and debt payoff only through `/assets/money-engine.js` (`window.mwMoney`), loaded after `/assets/tool-numbers.js`; none raises a number to a power itself. A loan payment is rounded to the penny by the engine, as a lender rounds it. `scripts/test-money-tools.js` checks this; the engine is checked by `scripts/test-money-engine.js`.
 
+## Every tool is tested
+Each tool page is run by a test, in Node, in a stand-in page or the lesson tool harness:
+- the course tools (free bet, overround, accumulator) by their course's tool test;
+- the tax tools by `scripts/test-tax-tools.js`, and every page's tax figures by `scripts/test-tax-rates.js`;
+- poker odds, crypto liquidation and impermanent loss by `scripts/test-engine-tools.js`;
+- the savings, debt and mortgage tools by `scripts/test-money-tools.js`;
+- childcare costs, VAT threshold, mileage & expenses, emergency fund and life insurance by `scripts/test-rule-tools.js`, against hand-worked figures, with every government figure read from `/assets/tax-rates.js`.
+
+A new tool joins one of these tests, or a new one, in the PR that adds it.
+
 ## Analytics
 A tool that reports a calculation calls `mwTrack('<event>', { tool: '<slug>', ... })` with bands and labels only, never the visitor's figures. Band helpers (`mwBand`) and the list of allowed parameters are in `scripts/partials/analytics.html`; to send a new parameter, add it there and run the build.
 

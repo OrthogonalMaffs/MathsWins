@@ -63,7 +63,7 @@
       "name": "Am I eligible for Tax-Free Childcare?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Both parents must earn at least £8,670/year and neither can earn over £100,000. You must be working (employed or self-employed). Single parents just need to meet the income requirements themselves."
+        "text": "Both parents must earn at least £10,574.72/year and neither can earn over £100,000. You must be working (employed or self-employed). Single parents just need to meet the income requirements themselves."
       }
     },
     {
@@ -95,7 +95,7 @@
       "name": "Is Tax-Free Childcare better than Universal Credit childcare?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You can't use both. Universal Credit covers up to 85% of childcare costs (max £951/month for one child). If you're on UC, that's usually more generous. This calculator compares your options."
+        "text": "You can't use both. Universal Credit covers up to 85% of childcare costs (max £1,071.09/month for one child). If you're on UC, that's usually more generous. This calculator compares your options."
       }
     }
   ]
@@ -264,13 +264,14 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 </head>
 <body class="fs fs-page fs-tool">
 <a class="fs-skip" href="#main">Skip to content</a>
+<script src="/assets/tax-rates.js"></script>
 <script src="/auth/mw-auth.js"></script>
 <div class="fs-site">
 <main id="main">
 <div class="fs-head t-ink" data-sign="−">
 <p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Childcare cost calculator</span></p>
 <h1>Childcare cost calculator</h1>
-<p>See exactly how much you can save with Tax-Free Childcare. The government adds &pound;2 for every &pound;8 you pay &mdash; up to &pound;2,000 per child per year. Many parents don't realise this exists.</p>
+<p>See exactly how much you can save with Tax-Free Childcare. The government adds &pound;2 for every &pound;8 you pay &mdash; up to <span data-tax="childcare.taxFree.cap">&pound;2,000</span> per child per year. Many parents don't realise this exists.</p>
 </div>
 <div class="container">
 <div class="panel">
@@ -300,7 +301,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div class="checkbox-row">
     <input type="checkbox" id="over100k">
-    <label for="over100k">Does either of you earn over &pound;100,000?</label>
+    <label for="over100k">Does either of you earn over <span data-tax="childcare.taxFree.incomeLimit">&pound;100,000</span>?</label>
   </div>
 
   <div class="error-msg" id="errorMsg"></div>
@@ -313,25 +314,25 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div class="edu-section">
   <h2>How Tax-Free Childcare works</h2>
 
-  <h3>The 20% top-up</h3>
-  <p>Tax-Free Childcare is a government scheme that adds 20% to the money you put into a special childcare account. For every &pound;8 you deposit, the government adds &pound;2. The maximum government contribution is &pound;2,000 per child per year (&pound;500 per quarter), which means the scheme tops up your first &pound;10,000 of annual childcare spending per child.</p>
-  <div class="formula">For every &pound;8 you pay in &rarr; Government adds &pound;2 &rarr; Maximum &pound;2,000/child/year</div>
+  <h3>The <span data-tax="childcare.taxFree.rate">20%</span> top-up</h3>
+  <p>Tax-Free Childcare is a government scheme that adds <span data-tax="childcare.taxFree.rate">20%</span> to the money you put into a special childcare account. For every &pound;8 you deposit, the government adds &pound;2. The maximum government contribution is <span data-tax="childcare.taxFree.cap">&pound;2,000</span> per child per year (<span data-tax="childcare.taxFree.quarterCap">&pound;500</span> per quarter), which means the scheme tops up your first &pound;10,000 of annual childcare spending per child.</p>
+  <div class="formula">For every &pound;8 you pay in &rarr; Government adds &pound;2 &rarr; Maximum <span data-tax="childcare.taxFree.cap">&pound;2,000</span>/child/year</div>
 
   <h3>Who is eligible?</h3>
-  <p>Both parents (or a single parent) must earn at least &pound;8,670 per year &mdash; that is equivalent to 16 hours per week at the National Minimum Wage. Neither parent can earn more than &pound;100,000. You must be employed or self-employed. If you are on certain benefits (like disability benefits), different rules may apply.</p>
-  <p>Your child must be under 12 years old, or under 17 if they have a disability. For disabled children, the maximum government top-up doubles to &pound;4,000 per year.</p>
+  <p>Both parents (or a single parent) must earn at least <span data-tax="childcare.taxFree.minimumEarnings">&pound;10,574.72</span> per year &mdash; that is equivalent to 16 hours per week at the National Minimum Wage. Neither parent can earn more than <span data-tax="childcare.taxFree.incomeLimit">&pound;100,000</span>. You must be employed or self-employed. If you are on certain benefits (like disability benefits), different rules may apply.</p>
+  <p>Your child must be <span data-tax="childcare.taxFree.ageLimit">11</span> or younger, or <span data-tax="childcare.taxFree.disabledAgeLimit">16</span> or younger if they have a disability. For disabled children, the maximum government top-up doubles to <span data-tax="childcare.taxFree.disabledCap">&pound;4,000</span> per year.</p>
 
   <h3>Free hours entitlements</h3>
-  <p>On top of Tax-Free Childcare, the government provides free childcare hours. These are term-time only (38 weeks per year), though some providers let you "stretch" them across more weeks at fewer hours per week. Use your free hours first, then Tax-Free Childcare for the remaining cost.</p>
+  <p>On top of Tax-Free Childcare, the government provides free childcare hours. These are term-time only (<span data-tax="childcare.freeHours.weeks">38</span> weeks per year), though some providers let you "stretch" them across more weeks at fewer hours per week. Use your free hours first, then Tax-Free Childcare for the remaining cost.</p>
 
   <h3>Combining free hours + Tax-Free Childcare</h3>
-  <p>This is where the real savings stack up. A 3-year-old getting 30 free hours could save you roughly &pound;15,000 per year in free hours alone. On top of that, Tax-Free Childcare can save another &pound;2,000 on any remaining costs. This calculator shows you the full picture.</p>
+  <p>This is where the real savings stack up. A 3-year-old getting <span data-tax="childcare.freeHours.threeFour">30</span> free hours could save you roughly &pound;15,000 per year in free hours alone. On top of that, Tax-Free Childcare can save another <span data-tax="childcare.taxFree.cap">&pound;2,000</span> on any remaining costs. This calculator shows you the full picture.</p>
 
   <div class="pln">Tax-Free Childcare is not a tax deduction &mdash; it is free money deposited directly into your childcare account. You do not need to do a tax return to claim it. Register at childcare.service.gov.uk and reconfirm every 3 months.</div>
 
   <h3>Childcare vouchers vs Tax-Free Childcare</h3>
-  <p>Childcare vouchers closed to new entrants in September 2018. If you are still on the scheme, you can continue using them, but you cannot use both vouchers and Tax-Free Childcare at the same time. For most people, Tax-Free Childcare gives a bigger saving &mdash; especially higher-rate taxpayers who were limited to &pound;124/month in vouchers (saving &pound;993/year) versus &pound;2,000/year with Tax-Free Childcare.</p>
-  <p>Basic-rate taxpayers saved up to &pound;933/year with vouchers vs &pound;2,000/year with Tax-Free Childcare. The comparison table in this calculator shows both options side by side.</p>
+  <p>Childcare vouchers closed to new entrants in September 2018. If you are still on the scheme, you can continue using them, but you cannot use both vouchers and Tax-Free Childcare at the same time. For most people, Tax-Free Childcare gives a bigger saving &mdash; especially higher-rate taxpayers who were limited to &pound;124/month in vouchers (saving &pound;993/year) versus <span data-tax="childcare.taxFree.cap">&pound;2,000</span>/year with Tax-Free Childcare.</p>
+  <p>Basic-rate taxpayers saved up to &pound;933/year with vouchers vs <span data-tax="childcare.taxFree.cap">&pound;2,000</span>/year with Tax-Free Childcare. The comparison table in this calculator shows both options side by side.</p>
 </div>
 
 <!-- FAQ -->
@@ -341,12 +342,12 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div class="faq-item">
     <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What is Tax-Free Childcare?</div>
-    <div class="faq-a"><p>A government scheme where for every &pound;8 you pay into a childcare account, the government adds &pound;2. That's a 20% saving, up to &pound;2,000 per child per year. You pay your childcare provider from this account.</p></div>
+    <div class="faq-a"><p>A government scheme where for every &pound;8 you pay into a childcare account, the government adds &pound;2. That's a <span data-tax="childcare.taxFree.rate">20%</span> saving, up to <span data-tax="childcare.taxFree.cap">&pound;2,000</span> per child per year. You pay your childcare provider from this account.</p></div>
   </div>
 
   <div class="faq-item">
     <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Am I eligible for Tax-Free Childcare?</div>
-    <div class="faq-a"><p>Both parents must earn at least &pound;8,670/year and neither can earn over &pound;100,000. You must be working (employed or self-employed). Single parents just need to meet the income requirements themselves.</p></div>
+    <div class="faq-a"><p>Both parents must earn at least <span data-tax="childcare.taxFree.minimumEarnings">&pound;10,574.72</span>/year and neither can earn over <span data-tax="childcare.taxFree.incomeLimit">&pound;100,000</span>. You must be working (employed or self-employed). Single parents just need to meet the income requirements themselves.</p></div>
   </div>
 
   <div class="faq-item">
@@ -356,7 +357,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div class="faq-item">
     <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Can I use Tax-Free Childcare and free hours?</div>
-    <div class="faq-a"><p>Yes! Use your 15 or 30 free hours first, then Tax-Free Childcare for any remaining costs. They work together.</p></div>
+    <div class="faq-a"><p>Yes! Use your <span data-tax="childcare.freeHours.universal">15</span> or <span data-tax="childcare.freeHours.threeFour">30</span> free hours first, then Tax-Free Childcare for any remaining costs. They work together.</p></div>
   </div>
 
   <div class="faq-item">
@@ -366,7 +367,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div class="faq-item">
     <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is Tax-Free Childcare better than Universal Credit childcare?</div>
-    <div class="faq-a"><p>You can't use both. Universal Credit covers up to 85% of childcare costs (max &pound;951/month for one child). If you're on UC, that's usually more generous. This calculator compares your options.</p></div>
+    <div class="faq-a"><p>You can't use both. Universal Credit covers up to <span data-tax="childcare.universalCredit.share">85%</span> of childcare costs (max <span data-tax="childcare.universalCredit.oneChild">&pound;1,071.09</span>/month for one child). If you're on UC, that's usually more generous. This calculator compares your options.</p></div>
   </div>
 </div>
 
@@ -448,19 +449,23 @@ function fmt2(n) {
   return '\u00A3' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
+/* ========== Scheme figures: /assets/tax-rates.js ========== */
+var TFC = MW_TAX.childcare.taxFree;
+var FREE = MW_TAX.childcare.freeHours;
+var UC = MW_TAX.childcare.universalCredit;
+// The page's own estimate of what free hours are worth: about £500 a year for
+// each free hour a week.
+var WORTH_PER_WEEKLY_HOUR = 500;
+
 /* ========== Free Hours Logic ========== */
+var AGE_KEY = { 'under2': 'under2', '2': 'two', '3-4': 'threeFour', '5-11': 'schoolAge' };
 function getFreeHoursPerWeek(age) {
-  if (age === 'under2') return 15;
-  if (age === '2') return 15;
-  if (age === '3-4') return 30;
-  return 0; // 5-11 no free hours
+  return FREE[AGE_KEY[age]] || 0;
 }
 
 function getFreeHoursLabel(age) {
-  if (age === 'under2') return '15 hrs/week';
-  if (age === '2') return '15 hrs/week';
-  if (age === '3-4') return '30 hrs/week';
-  return 'None';
+  var h = getFreeHoursPerWeek(age);
+  return h ? h + ' hrs/week' : 'None';
 }
 
 /* ========== Calculation ========== */
@@ -501,16 +506,16 @@ function calculate() {
 
   if (over100k) {
     eligible = false;
-    reason = 'Neither parent can earn over \u00A3100,000 per year.';
-  } else if (income1 < 8670) {
+    reason = 'Neither parent can earn over ' + fmt(TFC.incomeLimit) + ' per year.';
+  } else if (income1 < TFC.minimumEarnings) {
     eligible = false;
-    reason = 'You need to earn at least \u00A38,670/year (equivalent to 16 hrs/week at minimum wage).';
-  } else if (!isSingleParent && income2 < 8670) {
+    reason = 'You need to earn at least ' + fmt2(TFC.minimumEarnings) + '/year (equivalent to 16 hrs/week at minimum wage).';
+  } else if (!isSingleParent && income2 < TFC.minimumEarnings) {
     eligible = false;
-    reason = 'Your partner also needs to earn at least \u00A38,670/year, or leave blank if you are a single parent.';
+    reason = 'Your partner also needs to earn at least ' + fmt2(TFC.minimumEarnings) + '/year, or leave blank if you are a single parent.';
   }
 
-  var TERM_WEEKS = 38;
+  var TERM_WEEKS = FREE.weeks;
 
   var totalAnnualCost = 0;
   var totalFreeHoursValue = 0;
@@ -520,7 +525,7 @@ function calculate() {
     var annualCost = child.weeklyCost * child.weeks;
     totalAnnualCost += annualCost;
 
-    // Free hours: term-time only (38 weeks), based on implied hourly rate
+    // Free hours: term-time only, based on implied hourly rate
     var freeHoursPerWeek = getFreeHoursPerWeek(child.age);
     var freeHoursValue = 0;
     if (freeHoursPerWeek > 0 && child.weeklyCost > 0) {
@@ -533,9 +538,9 @@ function calculate() {
     }
     totalFreeHoursValue += freeHoursValue;
 
-    // Tax-Free Childcare: 20% top-up on cost AFTER free hours, max 2000/child
+    // Tax-Free Childcare: the top-up on cost AFTER free hours, up to the yearly cap per child
     var costAfterFreeHours = Math.max(0, annualCost - freeHoursValue);
-    var topUp = eligible ? Math.min(costAfterFreeHours * 0.20, 2000) : 0;
+    var topUp = eligible ? Math.min(costAfterFreeHours * TFC.rate, TFC.cap) : 0;
     totalTopUp += topUp;
   });
 
@@ -550,10 +555,10 @@ function calculate() {
   var voucherSaving = Math.min(maxVoucherSaving, totalAnnualCost * 0.2);
   var voucherYouPay = totalAnnualCost - voucherSaving;
 
-  // Universal Credit: up to 85% of costs, max £951/month for 1 child, £1,630/month for 2+
-  var ucMonthlyMax = children.length === 1 ? 951 : 1630;
+  // Universal Credit: a share of costs, up to a monthly limit for one child or for 2+
+  var ucMonthlyMax = children.length === 1 ? UC.oneChild : UC.twoOrMore;
   var ucAnnualMax = ucMonthlyMax * 12;
-  var ucCoverage = Math.min(totalAnnualCost * 0.85, ucAnnualMax);
+  var ucCoverage = Math.min(totalAnnualCost * UC.share, ucAnnualMax);
   var ucYouPay = totalAnnualCost - ucCoverage;
 
   // Compound growth of savings
@@ -632,7 +637,7 @@ function renderResults(r) {
     html += '<span class="label">You pay:</span> <span class="val">' + fmt(youPortion) + '</span><br>';
     html += '<span class="label">Government pays:</span> <span class="val green">' + fmt(govPortion) + '</span><br>';
     html += '<span class="label">You save:</span> <span class="val green">' + fmt(r.totalTopUp + r.totalFreeHoursValue) + '</span>';
-    html += '<div class="max-note">Maximum: &pound;2,000 per child per year (&pound;500 per quarter)</div>';
+    html += '<div class="max-note">Maximum: ' + fmt(TFC.cap) + ' per child per year (' + fmt(TFC.quarterCap) + ' per quarter)</div>';
     html += '</div></div>';
   }
 
@@ -674,12 +679,13 @@ function renderResults(r) {
   html += '<div class="free-hours-wrap"><table class="free-hours-table">';
   html += '<thead><tr><th>Age</th><th>Free hours</th><th>Worth (approx)</th></tr></thead>';
   html += '<tbody>';
-  html += '<tr><td>Under 2</td><td>15 hrs/week</td><td>~&pound;7,500/year (from Sept 2024)</td></tr>';
-  html += '<tr><td>2 years</td><td>15 hrs/week</td><td>~&pound;7,500/year</td></tr>';
-  html += '<tr><td>3-4 years</td><td>30 hrs/week</td><td>~&pound;15,000/year (if eligible)</td></tr>';
+  var worth = function (age) { return '~' + fmt(getFreeHoursPerWeek(age) * WORTH_PER_WEEKLY_HOUR) + '/year'; };
+  html += '<tr><td>Under 2</td><td>' + getFreeHoursLabel('under2') + '</td><td>' + worth('under2') + ' (from Sept 2025)</td></tr>';
+  html += '<tr><td>2 years</td><td>' + getFreeHoursLabel('2') + '</td><td>' + worth('2') + '</td></tr>';
+  html += '<tr><td>3-4 years</td><td>' + getFreeHoursLabel('3-4') + '</td><td>' + worth('3-4') + ' (if eligible)</td></tr>';
   html += '<tr><td>5-11 (school age)</td><td>None</td><td>&mdash;</td></tr>';
   html += '</tbody></table></div>';
-  html += '<p class="free-hours-note">Free hours are term-time only (38 weeks). You can \'stretch\' them across more weeks at fewer hours. Not all providers offer the full 30 hours.</p>';
+  html += '<p class="free-hours-note">Free hours are term-time only (' + FREE.weeks + ' weeks). You can \'stretch\' them across more weeks at fewer hours. Not all providers offer the full ' + FREE.threeFour + ' hours.</p>';
   html += '</div>';
 
   // Monthly budget impact

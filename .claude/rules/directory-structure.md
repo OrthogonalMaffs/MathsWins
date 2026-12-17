@@ -127,7 +127,7 @@ qf-dapp/index.html                  # Notice that QF Games has closed (noindex)
 
 assets/
   pricing.js                        # Single source for prices, course data and the access ladder
-  tax-rates.js                      # Single source for the tax figures the tools use, one tax year, each sourced and dated; the shared tax sums (allowance taper, income tax, NI, student loan, Child Benefit charge, marginal rate, the change in tax between two incomes, dividend tax, corporation tax, property tax and its bands)
+  tax-rates.js                      # Single source for the tax figures the tools use, one tax year, each sourced and dated; the shared tax sums (allowance taper, income tax, NI, student loan, Child Benefit charge, marginal rate, the change in tax between two incomes, dividend tax, corporation tax, property tax and its bands); and the childcare scheme figures
   og-image.png                      # Social sharing image
   mathswins-wordmark.svg            # The wordmark in the top bar (dark backgrounds only)
   mathswins-favicon.svg             # The tab icon, linked from the fonts partial
@@ -219,7 +219,8 @@ scripts/
   test-headings.js                  # No heading or module tile name is typed in capitals
   test-tax-rates.js                 # Tools read tax figures from tax-rates.js; no page types one or shows an earlier year's; the shared sums against hand-worked figures
   test-tax-tools.js                 # No tool page defines its own tax sum; the eleven tax tools show hand-worked figures
-  page-harness.js                   # Runs a tool page's own scripts in Node in a stand-in page; used by test-tax-tools.js, tax-tools-baseline.js, test-engine-tools.js, engine-tools-baseline.js, test-money-tools.js and money-tools-baseline.js; can fix today's date and seed Math.random
+  test-rule-tools.js                # Childcare costs, VAT threshold, mileage, emergency fund and life insurance show hand-worked figures; none types a figure the tax table holds
+  page-harness.js                   # Runs a tool page's own scripts in Node in a stand-in page; used by test-tax-tools.js, tax-tools-baseline.js, test-engine-tools.js, engine-tools-baseline.js, test-money-tools.js, money-tools-baseline.js and test-rule-tools.js; can fix today's date and seed Math.random
   tax-tools-baseline.js             # Records the tax tools' figures over a grid of incomes, profits and prices, and compares two such records (docs/audits/tax-tools-*.{json,md})
   test-engine-tools.js              # poker-odds, crypto-liquidation and impermanent-loss carry no copy of their engine's arithmetic, show the engine's figures, and follow the engine when it is changed
   engine-tools-baseline.js          # Records those three tools' figures over a grid of hands, leverages and price ratios, and compares two such records (docs/audits/engine-tools-*.{json,md})

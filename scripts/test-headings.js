@@ -89,6 +89,8 @@ function textsOfHtml(h,out,where){
   // a script string can end part-way through a tag: its attributes are read above, the rest is not text
   h=h.replace(/<[a-z][^>]*$/i,' ');
   // text between tags; inline tags (b, strong, em, span, a, i) do not split a run
+  // a data-tax span is a figure inside a sentence, not a break in it
+  h=h.replace(/<span data-tax="[^"]*">([^<]*)<\/span>/g,'$1');
   var flat=h.replace(/<\/?(?:b|strong|em|i|a|sup|sub|abbr|dfn|kbd|mark|small|u)\b[^>]*>/gi,'').replace(/<[^>]+>/g,'\n');
   flat.split('\n').forEach(function(t){t=decode(t).replace(/\s+/g,' ').trim(); if(/[A-Za-z]/.test(t)) out.push({t:t,where:where});});
 }

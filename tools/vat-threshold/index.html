@@ -403,8 +403,9 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 const MONTHS = ['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
 const VAT_THRESHOLD = MW_TAX.vat.registration; // /assets/tax-rates.js
 const AMBER_ZONE = 75000;
-const DEREG_THRESHOLD = 88000;
+const DEREG_THRESHOLD = MW_TAX.vat.deregistration;
 const VAT_RATE = MW_TAX.vat.standardRate;
+const VAT_PCT = MW_TAX.show('vat.standardRate');
 
 // Build month inputs
 (function buildMonthGrid() {
@@ -604,14 +605,14 @@ function recalcVatImpact() {
   const rows = document.getElementById('vatImpactRows');
   rows.innerHTML =
     '<div class="vi-row"><span class="vi-label">Your current pricing</span><span class="vi-val">' + fmt2(price) + ' per job</span></div>' +
-    '<div class="vi-row"><span class="vi-label">With VAT (20%)</span><span class="vi-val">' + fmt2(priceWithVat) + ' per job</span></div>' +
+    '<div class="vi-row"><span class="vi-label">With VAT (' + VAT_PCT + ')</span><span class="vi-val">' + fmt2(priceWithVat) + ' per job</span></div>' +
     '<div class="vi-sub">&mdash; but you reclaim VAT on expenses</div>' +
     '<div class="vi-row"><span class="vi-label">If your expenses are ' + expPct + '% of turnover (' + fmt(Math.round(expenses)) + '):</span><span class="vi-val"></span></div>' +
     '<div class="vi-row indent"><span class="vi-label">VAT on sales</span><span class="vi-val red">' + fmt(Math.round(vatOnSales)) + '</span></div>' +
     '<div class="vi-row indent"><span class="vi-label">VAT on expenses (reclaimable)</span><span class="vi-val green">-' + fmt(Math.round(vatOnExpenses)) + '</span></div>' +
     '<div class="vi-row indent"><span class="vi-label">VAT you owe HMRC</span><span class="vi-val red">' + fmt(Math.round(vatOwed)) + '</span></div>' +
     '<div class="vi-row indent"><span class="vi-label">Per quarter</span><span class="vi-val">' + fmt(Math.round(perQuarter)) + '</span></div>' +
-    '<div class="vi-row" style="border-top:2px solid var(--border);margin-top:0.5rem;padding-top:0.75rem;"><span class="vi-label"><strong>Effective cost of VAT</strong></span><span class="vi-val cyan">' + effectivePct.toFixed(1) + '% of turnover (not 20%)</span></div>';
+    '<div class="vi-row" style="border-top:2px solid var(--border);margin-top:0.5rem;padding-top:0.75rem;"><span class="vi-label"><strong>Effective cost of VAT</strong></span><span class="vi-val cyan">' + effectivePct.toFixed(1) + '% of turnover (not ' + VAT_PCT + ')</span></div>';
 }
 
 function recalcFlatRate() {
@@ -627,7 +628,7 @@ function recalcFlatRate() {
   const standardOwed = vatOnSales - vatOnExpenses;
 
   // Flat rate scheme — you pay flat% of gross (inc. VAT) turnover
-  const grossTurnover = total * 1.2; // turnover + VAT you charge
+  const grossTurnover = total * (1 + VAT_RATE); // turnover + VAT you charge
   const flatOwed = grossTurnover * (flatPct / 100);
 
   const diff = flatOwed - standardOwed;

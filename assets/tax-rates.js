@@ -87,7 +87,7 @@
     // Approved mileage rates per business mile (cars and vans rose from 45p on
     // 6 April 2026). Source: gov.uk/government/publications/rates-and-allowances-
     // travel-mileage-and-fuel-allowances. Checked 10 Dec 2026.
-    mileage: { carFirst10000: 0.55, carAfter10000: 0.25, motorcycle: 0.24, bicycle: 0.20, passenger: 0.05 },
+    mileage: { carMiles: 10000, carFirst10000: 0.55, carAfter10000: 0.25, motorcycle: 0.24, bicycle: 0.20, passenger: 0.05 },
 
     // Property purchase taxes on a residential home, by nation. Bands are { from, to, rate% }.
     // England and Northern Ireland, Stamp Duty Land Tax: rates from 1 April 2025.
@@ -176,7 +176,27 @@
     // Source: gov.uk/government/publications/review-of-the-automatic-enrolment-
     // earnings-trigger-and-qualifying-earnings-band-for-202627 and
     // gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay. Checked 15 Dec 2026.
-    autoEnrolment: { trigger: 10000, lower: 6240, upper: 50270, minimumTotal: 0.08, minimumEmployer: 0.03 }
+    autoEnrolment: { trigger: 10000, lower: 6240, upper: 50270, minimumTotal: 0.08, minimumEmployer: 0.03 },
+    // Childcare, England. taxFree: Tax-Free Childcare adds rate (£2 for every £8
+    // paid in) up to cap a year (quarterCap a quarter) for each child, or
+    // disabledCap (disabledQuarterCap) for a disabled child; a child counts until
+    // the September after turning ageLimit (disabledAgeLimit if disabled); no
+    // parent may expect adjusted net income above incomeLimit, and each must
+    // expect to earn at least minimumEarnings a year (the National Minimum Wage
+    // for 16 hours a week, aged 21 or over: £2,643.68 every 3 months). freeHours:
+    // free hours a week by the child's age for working parents who qualify (from 9
+    // months, since September 2025), and universal, the hours every 3 and 4 year old
+    // gets, for weeks of the year (term time). universalCredit: share of
+    // childcare costs paid back, up to oneChild or twoOrMore a month.
+    // Source: gov.uk/tax-free-childcare, gov.uk/tax-free-childcare/check-if-youre-eligible,
+    // gov.uk/free-childcare-if-working and gov.uk/help-with-childcare-costs/universal-credit.
+    // Checked 17 Dec 2026.
+    childcare: {
+      taxFree: { rate: 0.20, cap: 2000, quarterCap: 500, disabledCap: 4000, disabledQuarterCap: 1000,
+                 ageLimit: 11, disabledAgeLimit: 16, incomeLimit: 100000, minimumEarnings: 10574.72 },
+      freeHours: { under2: 30, two: 30, threeFour: 30, schoolAge: 0, universal: 15, weeks: 38 },
+      universalCredit: { share: 0.85, oneChild: 1071.09, twoOrMore: 1836.16 }
+    }
   };
 
   // The sums every tool shares. Each takes yearly amounts in pounds.
@@ -362,7 +382,8 @@
   }
   function show(path, v) {
     if (typeof v !== 'number') return String(v);
-    if (v < 1 && /rate|ordinary|upper|additional/.test(path)) {
+    if (/freeHours|AgeLimit|ageLimit/.test(path)) return String(v);
+    if (v < 1 && /rate|ordinary|upper|additional|share/i.test(path)) {
       return (Math.round(v * 10000) / 100).toString() + '%';
     }
     return '£' + v.toLocaleString('en-GB', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
