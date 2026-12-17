@@ -1721,3 +1721,30 @@ SUCCESS CONDITION:
 
 STOP IF: GOV.UK doesn't give the £28 and £25 voucher limits (use £55 for every band and report it); the mileage page cannot take a profit input without changing its layout beyond one input; a hand-worked figure in step 5 differs from the code's (report both).
 ```
+
+## Q55. Compound Interest Module 3 says a UK APR is an effective rate (CC implements)
+
+```
+TASK: State in Everyday Maths, Compound Interest Module 3, that an APR on UK consumer credit is an effective yearly rate (compounding included), with its regulatory source, and remove the module's "doesn't say which a card uses" hedge.
+
+ROOT CAUSE: Module 3 teaches both readings of a yearly rate and deliberately does not say which an APR is, pending jon-checks C1. Jon's card statement settles it: it gives an "Annual Compound Rate" of 43.65% beside a monthly rate of 3.06%. Compounded, 3.06% a month is 43.58% (the monthly figure is rounded: 43.65% is 3.0644% a month), and times twelve it would be 36.72%, so the yearly figure is the compounded one. The rule behind it is the APR formula in the FCA Handbook, CONC App 1.2, which works out the APR as an effective yearly rate.
+
+CLASS CHECK: No: one content file's wording. Scripts/data/everyday/compound-interest/03.js is the only page that discusses which kind of rate an APR is (grep for "APR" across scripts/data and tools/ to confirm; if another page says an APR is a monthly rate times twelve, STOP).
+
+EXACT CHANGE:
+1. scripts/data/everyday/compound-interest/03.js, section "What an APR includes":
+   - After the Term box, one paragraph: "In the UK, an APR on a credit card or loan is an effective rate: the rules for working it out compound the monthly charges (FCA Handbook, CONC App 1.2)." with "FCA Handbook, CONC App 1.2" linking https://www.handbook.fca.org.uk/handbook/CONC/App/1/2.html (or the address the Handbook gives for it; check it opens).
+   - A `wonder` box, title "Can I check this on my own statement?", body: a statement that shows a monthly rate beside the yearly rate lets you check it: compound the monthly rate, as in section 1, and it gives the yearly figure, give or take the rounding of the monthly rate; times twelve it falls short. Use new inputs (a supposed monthly rate and the yearly rate it compounds to, as results), not Jon's figures, and no typed number in a maths box.
+   - Section 2's sentence "A yearly rate can mean either." stays (it is true of yearly rates in general); add after it: "A UK APR is the effective kind (section 3)."
+2. The same file: update the header comment (drop "does not say which a given card uses … jon-checks C1"; say it was settled 17 Dec 2026 from a statement and CONC App 1.2); add one practice choice question: "A UK credit card's APR is…" with options "An effective rate", "A monthly rate times twelve", "The monthly rate", answer "An effective rate", explanation naming CONC App 1.2.
+3. Run node scripts/build.js, the build check and every test; check the page at 390px.
+
+DO NOT TOUCH: sections 1 and 2's worked examples and their figures; the other compound interest modules; any tool.
+
+SUCCESS CONDITION:
+- The built page /everyday/compound-interest/module-3/ contains "CONC App 1.2" as a working link and the new wonder box; test-lessons.js passes (line lengths, working, nudges, terms before use).
+- `grep -c "does not say which" scripts/data/everyday/compound-interest/03.js` gives 0.
+- Build check clean; every test passes; no horizontal scroll at 390px.
+
+STOP IF: the CONC App 1.2 page cannot be reached or does not describe the APR as computed with compounding over yearly intervals (report what it says); another page states an APR is monthly × 12.
+```
