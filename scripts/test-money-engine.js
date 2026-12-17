@@ -84,6 +84,24 @@ var od = M.repay(200000, r5, M.payment(200000, r5, 300), { extra: 200, term: 300
 var odLoop = (function () { var b = 200000, k = 0, i = 0; while (b > 0.005) { var x = b * r5; i += x; b = b + x - Math.min(1169.18 + 200, b + x); k++; } return { k: k, i: i }; })();
 check(od.months === odLoop.k, 'repay with £200 a month extra: months ' + od.months + ' against ' + odLoop.k);
 near(od.interest, odLoop.i, 1e-6, 'repay with £200 a month extra: interest');
+
+// The last payment (Q52): a lender's last payment clears what the penny
+// rounding left. Worked again by a separate loop: owed after n − 1 payments,
+// plus a month's interest.
+function lastByLoop(loan, rate, n) { var pay = M.payment(loan, rate, n); return money(loopOwed(loan, rate, pay, n - 1) * (1 + rate)); }
+[
+  [200000, 0.05, 25, null, '1169.23'],
+  [300000, 0.25, 40, { last: 10513.38, pay: 6250.31, larger: true }, '10513.38'],
+  [200000, 0.25, 40, { last: 649.00, pay: 4166.88, larger: false }, '649.00']
+].forEach(function (c) {
+  var rate = c[1] / 12, n = c[2] * 12, pay = M.payment(c[0], rate, n), res = M.repay(c[0], rate, pay, { term: n });
+  var tag = ' (£' + c[0] + ', ' + c[1] * 100 + '%, ' + c[2] + ' years)';
+  check(money(res.lastPayment) === c[4], 'repay lastPayment' + tag + ': got ' + money(res.lastPayment) + ', want ' + c[4]);
+  check(lastByLoop(c[0], rate, n) === c[4], 'the loop\'s last payment' + tag + ': got ' + lastByLoop(c[0], rate, n));
+  var note = M.lastPaymentNote(res, pay);
+  check(JSON.stringify(note) === JSON.stringify(c[3]), 'lastPaymentNote' + tag + ': got ' + JSON.stringify(note) + ', want ' + JSON.stringify(c[3]));
+});
+check(M.lastPaymentNote({ lastPayment: 100.99 }, 100) === null && M.lastPaymentNote({ lastPayment: 101 }, 100) !== null && M.lastPaymentNote({ lastPayment: 99 }, 100) !== null, 'lastPaymentNote: under £1 off is null, £1 off either way is a note');
 var sched = M.savingSchedule(500, 100, 0.004, 24);
 near(sched[23].balance, M.futureValue(500, 100, 0.004, 24), 1e-9, 'savingSchedule ends at the future value');
 near(sched[23].totalInterest, sched[23].balance - 500 - 2400, 1e-9, 'savingSchedule interest is the balance less what was paid in');
@@ -128,4 +146,4 @@ function loopPayoff(debts, extra, first) {
 });
 
 if (failures.length) { console.error('Money engine:\n  ' + failures.slice(0, 30).join('\n  ') + (failures.length > 30 ? '\n  … and ' + (failures.length - 30) + ' more' : '')); process.exit(1); }
-console.log('money engine: the lessons\' mortgage, compound interest, credit card and pension figures; every closed form against a month-by-month loop; snowball and avalanche against a hand-worked case and a separate loop');
+console.log('money engine: the lessons\' mortgage, compound interest, credit card and pension figures; every closed form against a month-by-month loop; the last payment and when it needs saying; snowball and avalanche against a hand-worked case and a separate loop');
