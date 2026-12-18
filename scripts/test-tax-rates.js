@@ -306,6 +306,7 @@ assert.strictEqual(problems('x', '<p>Plan 2: 9% above £27,295</p>', T).length, 
 assert.strictEqual(problems('x', ok + '<script>const P = { plan2: { threshold: ' + T.studentLoan.plan2.threshold + ', rate: 0.09 } };</script>', T).length, 1, 'a typed current threshold in a script is caught');
 assert.strictEqual(problems('x', ok + '<script>tax += d * ' + T.dividend.ordinary + ';</script>', T).length, 1, 'a typed dividend rate in a script is caught');
 assert.strictEqual(problems('x', ok + '<span data-tax="dividend.ordinary">8.5%</span>', T).length, 1, 'a data-tax element showing the wrong figure is caught');
+['autoEnrolment.minimumTotal', 'autoEnrolment.minimumEmployer'].forEach(function (p) { assert.strictEqual(T.show(p), Math.round(T.get(p) * 100) + '%', p + ' shows as a percentage'); });
 assert.deepStrictEqual(problems('x', ok + '<span data-tax="dividend.ordinary">' + T.show('dividend.ordinary') + '</span>', T), [], 'a data-tax element showing the table figure passes');
 assert.strictEqual(problems('x', ok + '<span data-tax="dividend.nothing">1%</span>', T).length, 1, 'a data-tax path not in the table is caught');
 assert.strictEqual(problems('x', ok + '<title>Tax calculator 2025/26</title>', T).length, 1, 'a title naming another tax year is caught');

@@ -12,7 +12,9 @@
  * 5. no tool page divides a rate or a growth figure by twelve itself: a yearly
  *    rate becomes a month's only through mwMoney.monthlyRate(yearly, kind)
  *    (Q57), and the worked examples on savings-goal and debt-snowball are the
- *    engine's figures.
+ *    engine's figures;
+ * 6. engine figures in worked examples are filled from the engine (Q58);
+ * 7. a rate of 0 is never replaced by a non-zero default (Q58).
  */
 'use strict';
 var fs = require('fs');
@@ -75,14 +77,14 @@ var EXPECT = {
     ];
   },
   'pension-gap': function (E, p) {
-    var g = E.monthlyRate((p.growth || 5) / 100, 'effective'), n = 12 * (67 - p.age);
+    var g = E.monthlyRate(p.growth / 100, 'effective'), n = 12 * (67 - p.age);
     return [
       ['pot at 67', /Projected pot at \d+ £([\d,.]+)/, E.futureValue(p.pot, p.salary * 8 / 100 / 12, g, n)],
       ['£50 a month more', /adds £([\d,.]+) to your pot/, E.futureValue(0, 50, g, n)]
     ];
   },
   'habit-cost': function (E, p) {
-    return [['ten years invested', /After 10 years £([\d,.]+)/, E.futureValue(0, p.daily * 30.44, E.monthlyRate((p.growth || 7) / 100, 'effective'), 120)]];
+    return [['ten years invested', /After 10 years £([\d,.]+)/, E.futureValue(0, p.daily * 30.44, E.monthlyRate(p.growth / 100, 'effective'), 120)]];
   },
   'rent-vs-buy': function (E, p) {
     var r = E.monthlyRate(p.rate / 100, 'nominal'), n = p.term * 12, loan = p.price - p.deposit;
@@ -271,6 +273,108 @@ if (dsRows.length === 3 && dsText) {
   check(+dsText[3] === second - first, 'debt-snowball: the credit card clears ' + (second - first) + ' months after the store card by the engine, the page says roughly ' + dsText[3]);
   check(+dsText[2] === dsExtra + dsRows[0].minimum && +dsText[4] === dsExtra + dsRows[0].minimum + dsRows[1].minimum + dsRows[2].minimum, 'debt-snowball: the freed-up payments in the worked example add up');
 }
+
+// 6. Worked examples show the engine's figures (Q58). A figure the engine works
+// out is written in the page's text only inside a data-worked (or savings-goal's
+// data-saving) span that the page fills from the engine on load, and the span's
+// own text, for a reader without JavaScript, is that same figure. A pound
+// figure anywhere else in a money tool's text is one the example states (an
+// input, a fact, or plain arithmetic on inputs), listed in STATED with nothing
+// else needed, or an engine figure still typed, listed in TYPED_ENGINE_FIGURES,
+// which may only shrink: each awaits its own contract (the other five tools
+// were outside Q58).
+function bodyFigures(html) {
+  var body = html.replace(/<head>[\s\S]*?<\/head>/, '').replace(/<script[\s\S]*?<\/script>/g, '')
+    .replace(/<!-- LESSON-LINKS -->[\s\S]*?<!-- \/LESSON-LINKS -->/, '')
+    .replace(/<span data-(?:worked|saving)="[^"]*">[^<]*<\/span>/g, '');
+  var out = [], re = /(?:&pound;|£)(\d[\d,]*(?:\.\d+)?)/g, m;
+  while ((m = re.exec(body))) { var f = m[1].replace(/[,.]$/, ''); if (out.indexOf(f) === -1) out.push(f); }
+  return out;
+}
+var STATED = {
+  'compound-interest': ['1,000'],
+  'mortgage-overpayment': ['200,000', '200'],
+  'savings-goal': ['200', '12,000', '100', '2,400', '24,000'],
+  'debt-snowball': ['50', '5,000', '95.42', '200', '800', '25', '4,200', '85', '8,500', '180', '225', '490', '1,000'],
+  'pension-gap': ['100', '50,400', '38,400', '12,000', '35,000', '1,750', '11,502', '8,000', '145.83', '87.50', '300', '23,000', '221.20'],
+  'habit-cost': ['14', '4', '1,460', '5,110', '51,100'],
+  'rent-vs-buy': ['1,200', '30,000', '270,000', '2,500', '300,000', '125,000', '250,001', '925,000', '60,000']
+};
+var TYPED_ENGINE_FIGURES = {
+  'compound-interest': ['1,050', '1,102.50', '50'],
+  'mortgage-overpayment': ['45,000'],
+  'savings-goal': ['3,800', '1,400', '29,490', '5,490', '25,000'],
+  'debt-snowball': ['86.66', '6,145', '1,145'],
+  'rent-vs-buy': ['1,619', '2,184', '437,000', '162,637', '473,486', '203,486', '627,892', '1,578', '1,125', '453']
+};
+TOOLS.forEach(function (slug) {
+  var figs = bodyFigures(fs.readFileSync(path.join(ROOT, 'tools', slug, 'index.html'), 'utf8'));
+  var stated = STATED[slug] || [], typed = TYPED_ENGINE_FIGURES[slug] || [];
+  figs.forEach(function (f) {
+    check(stated.indexOf(f) !== -1 || typed.indexOf(f) !== -1, 'tools/' + slug + ' types £' + f + ' in its text: a figure the engine works out goes in a data-worked span filled from the engine; a figure the example states goes in STATED');
+  });
+  stated.concat(typed).forEach(function (f) {
+    check(figs.indexOf(f) !== -1, 'tools/' + slug + ': £' + f + ' is listed but no longer typed in the page: remove it from the list');
+  });
+});
+['pension-gap', 'habit-cost'].forEach(function (slug) {
+  check(!TYPED_ENGINE_FIGURES[slug], 'tools/' + slug + ' types no engine figure (Q58)');
+  var html = fs.readFileSync(path.join(ROOT, 'tools', slug, 'index.html'), 'utf8');
+  var spans = [], re = /<span data-worked="([\w]+)">([^<]*)<\/span>/g, m;
+  while ((m = re.exec(html))) spans.push([m[1], m[2].replace(/&pound;/g, '£')]);
+  check(spans.length > 0, 'tools/' + slug + ' has data-worked spans');
+  var page = harness.load('tools/' + slug + '/index.html');
+  var figures = JSON.parse(page.run('JSON.stringify(workedFigures())'));
+  spans.forEach(function (x) {
+    check(figures[x[0]] === x[1], 'tools/' + slug + ': data-worked="' + x[0] + '" is typed ' + x[1] + ', the engine gives ' + figures[x[0]]);
+  });
+  // The page fills each span from workedFigures().
+  page.run('var __spans = ' + JSON.stringify(spans.map(function (x) { return x[0]; })) + '.map(function (k) { return { getAttribute: function () { return k; }, textContent: "" }; });' +
+    ' document.querySelectorAll = function (s) { return s === "[data-worked]" ? __spans : []; }; fillWorkedExample();');
+  var filled = page.run('__spans.map(function (e) { return e.textContent; })');
+  spans.forEach(function (x, i) { check(filled[i] === figures[x[0]], 'tools/' + slug + ': the page fills data-worked="' + x[0] + '" with ' + filled[i]); });
+  // The figures, worked here from the engine directly.
+  var g5 = engine.monthlyRate(0.05, 'effective'), g7 = engine.monthlyRate(0.07, 'effective');
+  function pounds(x) { return '£' + Math.round(x).toLocaleString('en-GB'); }
+  var want = slug === 'pension-gap'
+    ? { early: pounds(engine.futureValue(0, 100, g5, 504)), late: pounds(engine.futureValue(0, 100, g5, 384)), pot: pounds(engine.futureValue(8000, 35000 * 0.08 / 12, g5, 444)), match: pounds(engine.futureValue(0, 1750 / 12, g5, 384)) }
+    : { coffee30: pounds(engine.futureValue(0, 4 * 30.44, g7, 360)), smoke10: pounds(engine.futureValue(0, 14 * 30.44, g7, 120)), smoke40: pounds(engine.futureValue(0, 14 * 30.44, g7, 480)) };
+  Object.keys(want).forEach(function (k) { check(figures[k] === want[k], 'tools/' + slug + ': ' + k + ' is ' + figures[k] + ', the engine gives ' + want[k]); });
+  // FAQPage JSON-LD cannot hold a span: an engine figure there is checked here.
+  if (slug === 'habit-cost') {
+    var ld = (/<script type="application\/ld\+json">[^<]*"FAQPage"[\s\S]*?<\/script>/.exec(html) || [''])[0];
+    check(ld.indexOf('that becomes ' + want.coffee30 + '.') !== -1, 'habit-cost FAQPage JSON-LD gives the coffee figure as ' + want.coffee30);
+    check(ld.indexOf('Invested at 7%: ' + want.smoke10 + '.') !== -1 && ld.indexOf('invested at 7%: ' + want.smoke40 + '.') !== -1, 'habit-cost FAQPage JSON-LD gives the smoking figures as ' + want.smoke10 + ' and ' + want.smoke40);
+  }
+});
+
+// 7. A rate read from the page is never replaced by a default when it is 0
+// (Q58): `|| <non-zero>` on a rate or growth field turns a typed 0% into that.
+TOOLS.forEach(function (slug) {
+  var code = harness.scriptsOf(fs.readFileSync(path.join(ROOT, 'tools', slug, 'index.html'), 'utf8')).filter(function (x) { return x.code; }).map(function (x) { return x.code; }).join('\n');
+  code.split('\n').forEach(function (line) {
+    if (/(rate|Rate|growth|Growth|Return)/.test(line) && /\|\|\s*[1-9]/.test(line)) check(false, 'tools/' + slug + ' reads a rate with || a non-zero default, so a typed 0% becomes that: ' + line.trim());
+  });
+});
+// 0% gives no growth: the pot is the contributions.
+(function () {
+  var page = harness.load('tools/pension-gap/index.html');
+  page.set({ age: '30', retirementAge: '67', salary: '35000', currentPot: '8000', employeePct: '5', employerPct: '3', growthRate: '0' });
+  page.run('calculate()');
+  var text = page.all().results || '', pot = /Projected pot at \d+ £([\d,]+)/.exec(text);
+  check(pot && pot[1] === Math.round(8000 + 35000 * 0.08 * 37).toLocaleString('en-GB'), 'pension-gap at 0% growth: the pot is the contributions, shows ' + (pot && pot[1]));
+  page.set({ growthRate: '' }); page.run('calculate()');
+  var pot5 = /Projected pot at \d+ £([\d,]+)/.exec(page.all().results || '');
+  check(pot5 && pot5[1] === '339,674', 'pension-gap with the growth field blank uses 5%: shows ' + (pot5 && pot5[1]));
+  var h = harness.load('tools/habit-cost/index.html');
+  h.set({ dailyCost: '4', weeklyCost: '', yearsHad: '10', growthRate: '0', habitName: 'Test' });
+  h.run('calculate()');
+  var ten = /After 10 years £([\d,]+)/.exec(h.all().results || '');
+  check(ten && ten[1] === Math.round(4 * 30.44 * 120).toLocaleString('en-GB'), 'habit-cost at 0% growth: ten years is the money put in, shows ' + (ten && ten[1]));
+  h.set({ growthRate: '' }); h.run('calculate()');
+  var ten7 = /After 10 years £([\d,]+)/.exec(h.all().results || '');
+  check(ten7 && ten7[1] === Math.round(engine.futureValue(0, 4 * 30.44, engine.monthlyRate(0.07, 'effective'), 120)).toLocaleString('en-GB'), 'habit-cost with the growth field blank uses 7%: shows ' + (ten7 && ten7[1]));
+})();
 
 if (failures) { console.log(failures + ' failure(s)'); process.exit(1); }
 console.log('test-money-tools: the seven savings, debt and mortgage tools show money-engine.js\'s figures, follow it when it changes, carry no copies of their own, state a last payment £1 or more off the others, and turn a yearly rate into a month\'s only through monthlyRate');

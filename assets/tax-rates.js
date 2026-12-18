@@ -415,7 +415,7 @@
     if (/freeHours|AgeLimit|ageLimit|minHours|homeWorking\.bands\.\d+\.(from|to)$/.test(path)) return String(v);
     if (/Miles$/.test(path)) return v.toLocaleString('en-GB');
     if (/^mileage\./.test(path) && v < 1) return Math.round(v * 100) + 'p';
-    if (v < 1 && /rate|ordinary|upper|additional|share|main|basic|higher/i.test(path)) {
+    if (v < 1 && (/rate|ordinary|upper|additional|share|main|basic|higher/i.test(path) || /^autoEnrolment\.minimum/.test(path))) {
       return (Math.round(v * 10000) / 100).toString() + '%';
     }
     return '£' + v.toLocaleString('en-GB', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
