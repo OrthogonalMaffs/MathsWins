@@ -7,7 +7,7 @@
  * repayment, saving or debt payoff (snowball or avalanche).
  *
  * A rate is per period (a month's rate for monthly payments): the caller turns a
- * yearly rate into a period's. Payments come at the end of each period unless
+ * yearly rate into a period's, an APR through monthlyFromApr(). Payments come at the end of each period unless
  * `due` is set, when they come at the start (before that period's interest).
  * Nothing is rounded except payment(); figures are rounded for display by the
  * page. scripts/test-money-engine.js checks every closed form against a
@@ -23,6 +23,12 @@
   function factor(rate, periods) { return Math.pow(1 + rate, periods); }
   // What a payment of one a period adds up to after `periods` (end of each period).
   function annuity(rate, periods) { return rate === 0 ? periods : (factor(rate, periods) - 1) / rate; }
+
+  // The monthly rate behind a UK APR. An APR is an effective yearly rate: the
+  // FCA's rules for it (CONC App 1.2) compound the charges over the year, so
+  // twelve months at this rate compound to the APR. It is not the APR divided
+  // by twelve. `apr` is a fraction (0.229 for 22.9%).
+  function monthlyFromApr(apr) { return Math.expm1(Math.log1p(apr) / 12); }
 
   // `amount` grown for `periods` at `rate` a period.
   function growth(amount, rate, periods) { return amount * factor(rate, periods); }
@@ -175,7 +181,7 @@
   }
 
   var api = {
-    growth: growth, futureValue: futureValue, requiredPayment: requiredPayment, payment: payment,
+    monthlyFromApr: monthlyFromApr, growth: growth, futureValue: futureValue, requiredPayment: requiredPayment, payment: payment,
     totalInterest: totalInterest, balanceAfter: balanceAfter, monthsToClear: monthsToClear,
     monthsToTarget: monthsToTarget, savingSchedule: savingSchedule,
     repay: repay, lastPaymentNote: lastPaymentNote, payoffSchedule: payoffSchedule

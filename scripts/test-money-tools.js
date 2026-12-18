@@ -41,9 +41,9 @@ TOOLS.forEach(function (slug) {
 
 // What each page shows, worked from an engine E: [label, pattern with the
 // figure in its first group, the engine's value].
-function debtsFor(point) {
+function debtsFor(point, E) {
   var set = baseline.DEBT_SETS.filter(function (s) { return JSON.stringify(s.map(function (d) { return d.slice(0, 4).join(' ') + (d[4] ? ' (interest in balance)' : ''); })) === JSON.stringify(point.debts); })[0];
-  return set.map(function (d) { return { name: d[0], balance: d[1], rate: (d[4] ? 0 : d[2]) / 100 / 12, minimum: d[3] }; });
+  return set.map(function (d) { return { name: d[0], balance: d[1], rate: E.monthlyFromApr((d[4] ? 0 : d[2]) / 100), minimum: d[3] }; });
 }
 var EXPECT = {
   'compound-interest': function (E, p) {
@@ -62,7 +62,7 @@ var EXPECT = {
     return [['months to the goal', /in (\d+) months/, E.monthsToTarget(p.current, p.monthly, p.rate / 100 / 12, p.goal)]];
   },
   'debt-snowball': function (E, p) {
-    var d = debtsFor(p);
+    var d = debtsFor(p, E);
     return [
       ['snowball interest', /Snowball method Total interest £([\d,.]+)/, E.payoffSchedule(d, p.extra, 'snowball').totalInterest],
       ['avalanche interest', /Avalanche method Total interest £([\d,.]+)/, E.payoffSchedule(d, p.extra, 'avalanche').totalInterest]
@@ -94,7 +94,7 @@ function matches(shown, value) {
 // Other answers: each function the tools use is changed, the same way in the
 // page and here.
 var CHANGE = '(function (m) {' +
-  ' var f = m.futureValue, q = m.requiredPayment, p = m.payment, r = m.repay, t = m.monthsToTarget, s = m.payoffSchedule, g = m.growth;' +
+  ' var f = m.futureValue, q = m.requiredPayment, p = m.payment, r = m.repay, t = m.monthsToTarget, s = m.payoffSchedule, g = m.growth, a = m.monthlyFromApr;' +
   ' m.futureValue = function () { return f.apply(null, arguments) * 1.01; };' +
   ' m.requiredPayment = function () { return q.apply(null, arguments) * 1.01; };' +
   ' m.payment = function () { return p.apply(null, arguments) + 0.37; };' +
@@ -102,6 +102,7 @@ var CHANGE = '(function (m) {' +
   ' m.monthsToTarget = function () { return t.apply(null, arguments) + 1; };' +
   ' m.payoffSchedule = function () { var x = s.apply(null, arguments); x.totalInterest *= 1.01; return x; };' +
   ' m.growth = function () { return g.apply(null, arguments) * 1.01; };' +
+  ' m.monthlyFromApr = function () { return a.apply(null, arguments) * 1.1; };' +
   '})';
 var engine = require('../assets/money-engine.js');
 // A second copy of the engine, loaded afresh, to change.

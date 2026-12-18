@@ -29,6 +29,19 @@ check(std.months === 300, 'the standard mortgage clears in 300 months, got ' + s
 near(std.rows[299].payment, 1169.18, 0.10, 'the last payment is the others give or take pence');
 near(std.interest, 150754, 0.10, 'month-by-month interest is the lesson\'s give or take pence');
 
+// A UK APR is an effective yearly rate (FCA Handbook, CONC App 1.2): twelve
+// months at monthlyFromApr() compound back to it, worked here by a loop; it is
+// not the APR over twelve; and it matches Compound interest Module 3's 21.9%.
+[0, 0.001, 0.069, 0.219, 0.229, 0.299, 0.4365, 1, 5].forEach(function (apr) {
+  var m = M.monthlyFromApr(apr), b = 1;
+  for (var k = 0; k < 12; k++) b *= 1 + m;
+  near(b - 1, apr, 1e-12 * (1 + apr), 'monthlyFromApr(' + apr + ') compounded twelve times');
+  if (apr > 0) check(m < apr / 12, 'monthlyFromApr(' + apr + ') is below the APR over twelve, got ' + m);
+});
+check(M.monthlyFromApr(0) === 0, 'monthlyFromApr(0) is 0');
+check((M.monthlyFromApr(0.219) * 100).toFixed(3) === '1.664', 'Compound interest Module 3: 21.9% a year as an effective rate is 1.664% a month, got ' + M.monthlyFromApr(0.219));
+check(money(5000 * M.monthlyFromApr(0.229)) === '86.66', 'debt snowball: £5,000 at 22.9% APR is £86.66 in the first month, got ' + 5000 * M.monthlyFromApr(0.229));
+
 // 2. Every closed form against a month-by-month loop.
 function loopSave(lump, pay, rate, n, due) {
   var b = lump;
