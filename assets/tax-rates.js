@@ -86,8 +86,19 @@
 
     // Approved mileage rates per business mile (cars and vans rose from 45p on
     // 6 April 2026). Source: gov.uk/government/publications/rates-and-allowances-
-    // travel-mileage-and-fuel-allowances. Checked 10 Dec 2026.
+    // travel-mileage-and-fuel-allowances. Checked 10 Dec 2026. bicycle is an
+    // employee's approved rate only: the self-employed simplified vehicle rates
+    // cover cars, goods vehicles and motorcycles, so a self-employed person claims
+    // cycling as actual costs (gov.uk/simpler-income-tax-simplified-expenses/vehicles).
     mileage: { carMiles: 10000, carFirst10000: 0.55, carAfter10000: 0.25, motorcycle: 0.24, bicycle: 0.20, passenger: 0.05 },
+
+    // Self-employed simplified expenses for working from home: a flat amount a
+    // month by the hours of business use at home that month; none under minHours
+    // (actual costs instead). Source: gov.uk/simpler-income-tax-simplified-expenses/working-from-home.
+    // Checked 17 Dec 2026.
+    homeWorking: { minHours: 25, bands: [
+      { from: 25, to: 50, month: 10 }, { from: 51, to: 100, month: 18 }, { from: 101, to: Infinity, month: 26 }
+    ] },
 
     // Property purchase taxes on a residential home, by nation. Bands are { from, to, rate% }.
     // England and Northern Ireland, Stamp Duty Land Tax: rates from 1 April 2025.
@@ -198,7 +209,13 @@
       taxFree: { rate: 0.20, cap: 2000, quarterCap: 500, disabledCap: 4000, disabledQuarterCap: 1000,
                  ageLimit: 11, disabledAgeLimit: 16, incomeLimit: 100000, minimumEarnings: 10574.72 },
       freeHours: { under2: 30, two: 30, threeFour: 30, schoolAge: 0, universal: 15, weeks: 38 },
-      universalCredit: { share: 0.85, oneChild: 1071.09, twoOrMore: 1836.16 }
+      universalCredit: { share: 0.85, oneChild: 1071.09, twoOrMore: 1836.16 },
+      // Employer-supported childcare vouchers, for those who joined from 6 April
+      // 2011: the most a week that is free of tax and NI, by the rate of income
+      // tax the parent pays (basic, higher, additional). The scheme closed to new
+      // members in October 2018. Source: gov.uk/expenses-and-benefits-childcare/whats-exempt.
+      // Checked 17 Dec 2026.
+      vouchers: { basicWeek: 55, higherWeek: 28, additionalWeek: 25 }
     }
   };
 
@@ -395,8 +412,10 @@
   }
   function show(path, v) {
     if (typeof v !== 'number') return String(v);
-    if (/freeHours|AgeLimit|ageLimit/.test(path)) return String(v);
-    if (v < 1 && /rate|ordinary|upper|additional|share/i.test(path)) {
+    if (/freeHours|AgeLimit|ageLimit|minHours|homeWorking\.bands\.\d+\.(from|to)$/.test(path)) return String(v);
+    if (/Miles$/.test(path)) return v.toLocaleString('en-GB');
+    if (/^mileage\./.test(path) && v < 1) return Math.round(v * 100) + 'p';
+    if (v < 1 && /rate|ordinary|upper|additional|share|main|basic|higher/i.test(path)) {
       return (Math.round(v * 10000) / 100).toString() + '%';
     }
     return '£' + v.toLocaleString('en-GB', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });

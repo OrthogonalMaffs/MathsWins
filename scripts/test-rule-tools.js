@@ -54,11 +54,7 @@ var OWN = {
 // may only shrink.
 var NOT_TABLE = {
   // The page's own estimate of what a free hour a week is worth in a year.
-  'childcare-costs': ['WORTH_PER_WEEKLY_HOUR = 500',
-    // The childcare-voucher saving, capped at 20% of the cost (the basic rate),
-    // beside a typed £933 worked with the 12% NI of before April 2024: reported
-    // in Q49 for a ruling, not moved.
-    'totalAnnualCost * 0.2)']
+  'childcare-costs': ['WORTH_PER_WEEKLY_HOUR = 500']
 };
 Object.keys(OWN).forEach(function (slug) {
   var js = code(slug).replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
@@ -93,6 +89,53 @@ Object.keys(OWN).forEach(function (slug) {
     var f = v.toLocaleString('en-GB');
     check(body.indexOf('&pound;' + f) === -1 && body.indexOf('£' + f) === -1, 'childcare-costs types £' + f + ' outside a data-tax span');
   });
+})();
+
+// VAT threshold and mileage (Q54): every figure the table holds in the body is a
+// data-tax span, and the head's figures (meta and JSON-LD, which cannot hold a
+// span) are the table's.
+function headBody(slug) {
+  var html = fs.readFileSync(path.join(ROOT, 'tools', slug, 'index.html'), 'utf8');
+  return {
+    head: html.slice(0, html.indexOf('</head>')).replace(/<style[\s\S]*?<\/style>/g, ''),
+    body: html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<span data-tax="[^"]*">[^<]*<\/span>/g, '').replace(/<script[\s\S]*?<\/script>/g, '')
+  };
+}
+function typedIn(text, shown) {
+  var forms = [shown, shown.replace('£', '&pound;')];
+  return forms.some(function (f) { return new RegExp('(?<![\\d.,])' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?!\\d|[.,]\\d)').test(text); });
+}
+(function () {
+  var v = headBody('vat-threshold');
+  ['vat.registration', 'vat.deregistration', 'vat.standardRate'].forEach(function (p) {
+    check(!typedIn(v.body, T.show(p)), 'vat-threshold types ' + T.show(p) + ' (' + p + ') outside a data-tax span');
+  });
+  (v.head.match(/£[\d,]+/g) || []).forEach(function (f) {
+    check([T.vat.registration, T.vat.deregistration].indexOf(Number(f.replace(/[£,]/g, ''))) !== -1, 'vat-threshold head types ' + f + ', which is not the table\'s figure');
+  });
+  (v.head.match(/\d+(?:\.\d+)?%/g) || []).forEach(function (f) {
+    check(f === T.show('vat.standardRate'), 'vat-threshold head types ' + f + ', which is not the table\'s VAT rate');
+  });
+
+  var m = headBody('mileage-expenses'), M = T.mileage, H = T.homeWorking;
+  var shownPaths = ['mileage.carFirst10000', 'mileage.carAfter10000', 'mileage.motorcycle', 'mileage.carMiles', 'class4.main', 'class4.upper',
+    'class4.lowerProfitsLimit', 'class4.upperProfitsLimit'].concat(H.bands.map(function (b, i) { return 'homeWorking.bands.' + i + '.month'; }));
+  shownPaths.forEach(function (p) {
+    check(!typedIn(m.body, T.show(p)), 'mileage-expenses types ' + T.show(p) + ' (' + p + ') outside a data-tax span');
+  });
+  // The head: pence are the table's car and motorcycle rates, or 45p, the car
+  // rate before 6 April 2026, named as history; pounds are the home-working
+  // flat rates; hours are the home-working bands.
+  var pence = [M.carFirst10000, M.carAfter10000, M.motorcycle].map(function (r) { return Math.round(r * 100); }).concat([45]);
+  (m.head.match(/\d+p\b/g) || []).forEach(function (f) {
+    check(pence.indexOf(Number(f.slice(0, -1))) !== -1, 'mileage-expenses head types ' + f + ', which is not the table\'s rate');
+  });
+  var months = H.bands.map(function (b) { return b.month; });
+  (m.head.match(/£[\d,]+/g) || []).forEach(function (f) {
+    check(months.indexOf(Number(f.replace(/[£,]/g, ''))) !== -1, 'mileage-expenses head types ' + f + ', which is not a home-working flat rate');
+  });
+  check(m.head.indexOf(H.minHours + ' hours or more a month') !== -1, 'mileage-expenses head gives the minimum hours as ' + H.minHours);
+  check(!/value="bicycle"/.test(fs.readFileSync(path.join(ROOT, 'tools', 'mileage-expenses', 'index.html'), 'utf8')), 'mileage-expenses offers no bicycle option');
 })();
 
 // 2. Hand-worked figures.
@@ -138,6 +181,15 @@ function childcare(kids, inc1, inc2, weeks) {
   has(r, 'You may not be eligible', 'childcare c: not eligible');
   has(r, 'Government top-up £0', 'childcare c: no top-up');
   has(r, 'Universal Credit help ' + gbp(cost) + ' ' + gbp(cost - uc) + ' ' + gbp(uc), 'childcare c: Universal Credit row');
+  // d. Childcare vouchers (Q54): one parent on £35,000, one child aged 3,
+  //    £250 a week for 50 weeks. Cost 250 × 50 = £12,500; free hours
+  //    30 × 38 × (250 ÷ 50) = £5,700, so £6,800 is left, more than the basic-rate
+  //    limit of 55 × 52 = £2,860. The vouchers come off pay that is all in the
+  //    basic band and above the NI threshold, so they save 2,860 × (20% + 8%) = £800.80.
+  check(T.childcare.vouchers.basicWeek === 55 && T.incomeTax.basic === 0.2 && T.employeeNI.main === 0.08, 'childcare d: the figures the hand working uses');
+  r = childcare([{ age: '3-4', weekly: 250 }], 35000);
+  has(r, 'Childcare vouchers: £2,860.00 a year in vouchers saves £800.80 in income tax and NI', 'childcare d: voucher saving');
+  has(r, 'Childcare vouchers* £12,500 £5,999 £6,501', 'childcare d: the voucher row (12,500 − 5,700 − 800.80; 5,700 + 800.80)');
 })();
 
 // VAT: twelve months of turnover.
@@ -171,12 +223,12 @@ function spread(total) { var m = []; for (var i = 0; i < 11; i++) m.push(Math.fl
 })();
 
 // Mileage: business miles and the approved rates.
-function mileage(miles, vehicle) {
+function mileage(miles, vehicle, more) {
   var page = harness.load('tools/mileage-expenses/index.html');
-  page.set({ businessMiles: miles, phoneBill: 0 }, {
+  var o = more || {};
+  page.set({ businessMiles: miles, phoneBill: 0, profitBefore: o.profit || '', expInsurance: o.other || '', homeHours: o.hours || '' }, {
     'input[name="vehicleType"]:checked': vehicle,
-    'input[name="homeMethod"]:checked': 'actual',
-    'input[name="taxRate"]:checked': '20'
+    'input[name="homeMethod"]:checked': o.hours != null ? 'simplified' : 'actual'
   });
   page.run('calculate()');
   return page.text('results');
@@ -190,9 +242,25 @@ function mileage(miles, vehicle) {
   // b. 8,000 car miles, all at the first rate.
   r = mileage(8000, 'car');
   has(r, '8,000 miles × ' + Math.round(M.carFirst10000 * 100) + 'p ' + gbp(8000 * M.carFirst10000, 2), 'mileage b: 8,000 car miles');
-  // c. 3,000 bicycle miles.
-  r = mileage(3000, 'bicycle');
-  has(r, '3,000 miles × ' + Math.round(M.bicycle * 100) + 'p ' + gbp(3000 * M.bicycle, 2), 'mileage c: 3,000 bicycle miles');
+  // c. 3,000 motorcycle miles.
+  r = mileage(3000, 'motorcycle');
+  has(r, '3,000 miles × ' + Math.round(M.motorcycle * 100) + 'p ' + gbp(3000 * M.motorcycle, 2), 'mileage c: 3,000 motorcycle miles');
+  // d. The tax saving (Q54), England, £5,000 of expenses. On £40,000 every pound
+  //    is in the basic band and the main Class 4 band: 5,000 × (20% + 6%) = £1,300.00.
+  //    On £52,000 the expenses take profit to £47,000, across £50,270:
+  //    1,730 × (40% + 2%) + 3,270 × (20% + 6%) = 726.60 + 850.20 = £1,576.80.
+  check(T.incomeTax.basic === 0.2 && T.incomeTax.higher === 0.4 && T.class4.main === 0.06 && T.class4.upper === 0.02 &&
+    T.incomeTax.personalAllowance + T.incomeTax.basicBand === 50270 && T.class4.upperProfitsLimit === 50270, 'mileage d: the figures the hand working uses');
+  r = mileage(0, 'car', { profit: 40000, other: 5000 });
+  has(r, 'Tax you save £1,300.00', 'mileage d: £5,000 off £40,000');
+  r = mileage(0, 'car', { profit: 52000, other: 5000 });
+  has(r, 'Tax you save £1,576.80', 'mileage d: £5,000 off £52,000');
+  // e. Home working, simplified: 60 hours a month is the 51 to 100 band,
+  //    12 × £18 = £216; 20 hours is under 25, so nothing.
+  r = mileage(0, 'car', { hours: 60 });
+  has(r, '60 hours a month: 12 months × £18 £216.00', 'mileage e: 60 hours a month');
+  r = mileage(0, 'car', { hours: 20 });
+  has(r, 'Under 25 hours a month: use actual costs £0.00', 'mileage e: 20 hours a month');
 })();
 
 // Emergency fund: months covered and the three targets.

@@ -87,7 +87,7 @@
       "name": "What about childcare vouchers?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Childcare vouchers closed to new members in September 2018. If you're still on them, this calculator shows which scheme saves more. For most people, Tax-Free Childcare is better."
+        "text": "Childcare vouchers closed to new members in September 2018. If you're still on them, this calculator shows the two schemes side by side, with the voucher saving worked out at your income."
       }
     },
     {
@@ -331,8 +331,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <div class="pln">Tax-Free Childcare is not a tax deduction &mdash; it is free money deposited directly into your childcare account. You do not need to do a tax return to claim it. Register at childcare.service.gov.uk and reconfirm every 3 months.</div>
 
   <h3>Childcare vouchers vs Tax-Free Childcare</h3>
-  <p>Childcare vouchers closed to new entrants in September 2018. If you are still on the scheme, you can continue using them, but you cannot use both vouchers and Tax-Free Childcare at the same time. For most people, Tax-Free Childcare gives a bigger saving &mdash; especially higher-rate taxpayers who were limited to &pound;124/month in vouchers (saving &pound;993/year) versus <span data-tax="childcare.taxFree.cap">&pound;2,000</span>/year with Tax-Free Childcare.</p>
-  <p>Basic-rate taxpayers saved up to &pound;933/year with vouchers vs <span data-tax="childcare.taxFree.cap">&pound;2,000</span>/year with Tax-Free Childcare. The comparison table in this calculator shows both options side by side.</p>
+  <p>Childcare vouchers closed to new entrants in September 2018. If you are still on the scheme, you can continue using them, but you cannot use both vouchers and Tax-Free Childcare at the same time.</p>
+  <p>Vouchers are taken from your pay before income tax and NI, up to a weekly limit set by the rate of income tax you pay: <span data-tax="childcare.vouchers.basicWeek">&pound;55</span> a week at the basic rate, <span data-tax="childcare.vouchers.higherWeek">&pound;28</span> at the higher rate and <span data-tax="childcare.vouchers.additionalWeek">&pound;25</span> at the additional rate (for those who joined from 6 April 2011). The table works out the saving at your income. The comparison table in this calculator shows both options side by side.</p>
 </div>
 
 <!-- FAQ -->
@@ -362,7 +362,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div class="faq-item">
     <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What about childcare vouchers?</div>
-    <div class="faq-a"><p>Childcare vouchers closed to new members in September 2018. If you're still on them, this calculator shows which scheme saves more. For most people, Tax-Free Childcare is better.</p></div>
+    <div class="faq-a"><p>Childcare vouchers closed to new members in September 2018. If you're still on them, this calculator shows the two schemes side by side, with the voucher saving worked out at your income.</p></div>
   </div>
 
   <div class="faq-item">
@@ -468,6 +468,17 @@ function getFreeHoursLabel(age) {
   return h ? h + ' hrs/week' : 'None';
 }
 
+/* ========== Childcare vouchers ========== */
+// A parent's yearly voucher limit: the weekly limit for the rate of income tax
+// the next pound of their income pays (basic, higher or additional; the
+// allowance taper counts as higher), for 52 weeks.
+function voucherLimit(income) {
+  var V = MW_TAX.childcare.vouchers, I = MW_TAX.incomeTax;
+  var r = MW_TAX.marginalRate(income).tax;
+  var week = Math.abs(r - I.additional) < 1e-9 ? V.additionalWeek : r > I.basic + 1e-9 ? V.higherWeek : V.basicWeek;
+  return week * 52;
+}
+
 /* ========== Calculation ========== */
 function calculate() {
   var errEl = document.getElementById('errorMsg');
@@ -546,14 +557,22 @@ function calculate() {
 
   var youPay = totalAnnualCost - totalTopUp - totalFreeHoursValue;
 
-  // Childcare voucher comparison (basic rate: max £243/month salary sacrifice = £933/yr saving per parent)
-  // Higher rate: max £124/month = £497/yr saving
-  // We'll use basic rate as it's most common
-  var voucherSavingPerParent = 933;
-  var voucherParents = isSingleParent ? 1 : 2;
-  var maxVoucherSaving = voucherSavingPerParent * voucherParents;
-  var voucherSaving = Math.min(maxVoucherSaving, totalAnnualCost * 0.2);
-  var voucherYouPay = totalAnnualCost - voucherSaving;
+  // Childcare vouchers (/assets/tax-rates.js): each parent's weekly limit is set
+  // by the income tax band their income is in, for 52 weeks. The vouchers used
+  // are the parents' limits together, or the cost after free hours if that is
+  // less, shared between the parents in proportion to their limits. Each
+  // parent's saving is the income tax and NI at their income less that at their
+  // income less their vouchers (MW_TAX.taxChange), never the vouchers times one rate.
+  var parents = isSingleParent ? [income1] : [income1, income2];
+  var limits = parents.map(voucherLimit);
+  var limitTotal = limits.reduce(function (a, b) { return a + b; }, 0);
+  var vouchersUsed = Math.min(limitTotal, Math.max(0, totalAnnualCost - totalFreeHoursValue));
+  var voucherTaxSaving = parents.reduce(function (sum, income, i) {
+    var theirs = limitTotal > 0 ? vouchersUsed * limits[i] / limitTotal : 0;
+    return sum + (-MW_TAX.taxChange(income, income - theirs, { ni: 'employee' }).total || 0);
+  }, 0);
+  var voucherSaving = totalFreeHoursValue + voucherTaxSaving;
+  var voucherYouPay = totalAnnualCost - totalFreeHoursValue - voucherTaxSaving;
 
   // Universal Credit: a share of costs, up to a monthly limit for one child or for 2+
   var ucMonthlyMax = children.length === 1 ? UC.oneChild : UC.twoOrMore;
@@ -578,6 +597,8 @@ function calculate() {
     totalFreeHoursValue: totalFreeHoursValue,
     youPay: youPay,
     voucherSaving: voucherSaving,
+    vouchersUsed: vouchersUsed,
+    voucherTaxSaving: voucherTaxSaving,
     voucherYouPay: voucherYouPay,
     ucCoverage: ucCoverage,
     ucYouPay: ucYouPay,
@@ -670,7 +691,8 @@ function renderResults(r) {
   });
 
   html += '</tbody></table></div>';
-  html += '<p class="free-hours-note" style="margin-top:0.5rem;">* Childcare vouchers closed to new entrants Sept 2018. If you\'re already on them, this shows whether to switch.</p>';
+  html += '<p class="free-hours-note" style="margin-top:0.5rem;">Childcare vouchers: ' + fmt2(r.vouchersUsed) + ' a year in vouchers saves ' + fmt2(r.voucherTaxSaving) + ' in income tax and NI at your income, on top of the free hours.</p>';
+  html += '<p class="free-hours-note" style="margin-top:0.5rem;">* Childcare vouchers closed to new entrants Sept 2018. If you\'re already on them, this shows the two side by side.</p>';
   html += '</div>';
 
   // Free hours entitlements
