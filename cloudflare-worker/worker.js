@@ -1220,9 +1220,13 @@ const ANNUAL_PRICE = 99.99;
 const LIFETIME_LINK = 'https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m';
 const ANNUAL_LINK = 'https://buy.stripe.com/4gMcMY4YZdS7bR9gPncwg0n';
 
-async function createUpgradeCoupon(spendPence, email, stripeKey) {
-  // Cap coupon at the lifetime price (no point giving more credit)
-  const cappedPence = Math.min(spendPence, Math.round(LIFETIME_PRICE * 100));
+// The credit a coupon is made for: capped at the lifetime price (no point
+// giving more credit).
+function upgradeCreditPence(spendPence) {
+  return Math.min(spendPence, Math.round(LIFETIME_PRICE * 100));
+}
+
+async function createUpgradeCoupon(cappedPence, email, stripeKey) {
 
   // Create a single-use coupon for the credit amount
   const coupon = await stripePost('coupons', {
@@ -1248,8 +1252,52 @@ async function createUpgradeCoupon(spendPence, email, stripeKey) {
 
   return {
     couponId: coupon.id,
+    promoId: promoCode.id,
     promoCode: promoCode.code,
   };
+}
+
+// One live upgrade code per buyer. KV upgrade-promo:<email> = { promoId, code,
+// couponId, pence } records the last code made, with no expiry (the 24-hour
+// upgrade-credit cache and its clearing don't touch it). While the credit is
+// unchanged and the code is active and unredeemed, it is reused; otherwise the
+// old code, if still active, is switched off and a new one made. A Stripe error
+// on the lookup or the switch-off is logged and a new code is made, as before.
+async function upgradePromoCode(spendPence, email, env) {
+  const pence = upgradeCreditPence(spendPence);
+  const key = `upgrade-promo:${email}`;
+  const stripeKey = env.STRIPE_SECRET_KEY;
+  let record = null;
+  try {
+    const raw = await env.RESTORE_KV.get(key);
+    record = raw ? JSON.parse(raw) : null;
+  } catch (err) {
+    console.error('Failed to read upgrade promo record:', err.message);
+  }
+
+  if (record && record.promoId) {
+    try {
+      const promo = await stripeGet(`promotion_codes/${encodeURIComponent(record.promoId)}`, {}, stripeKey);
+      if (record.pence === pence && promo.active && promo.times_redeemed === 0) {
+        return { promoCode: promo.code, couponId: record.couponId, promoId: record.promoId, reused: true };
+      }
+      if (promo.active) {
+        await stripePost(`promotion_codes/${encodeURIComponent(record.promoId)}`, { active: 'false' }, stripeKey);
+      }
+    } catch (err) {
+      console.error('Upgrade promo lookup or switch-off failed; creating a new code:', err.message);
+    }
+  }
+
+  const created = await createUpgradeCoupon(pence, email, stripeKey);
+  try {
+    await env.RESTORE_KV.put(key, JSON.stringify({
+      promoId: created.promoId, code: created.promoCode, couponId: created.couponId, pence,
+    }));
+  } catch (err) {
+    console.error('Failed to record upgrade promo code:', err.message);
+  }
+  return created;
 }
 
 // ---------------------------------------------------------------------------
@@ -1314,11 +1362,7 @@ async function handleUpgradeCredit(request, env) {
   // Create Stripe coupon if they have credit
   if (totalSpend > 0) {
     try {
-      const couponResult = await createUpgradeCoupon(
-        purchaseResult.totalSpendPence,
-        email,
-        env.STRIPE_SECRET_KEY,
-      );
+      const couponResult = await upgradePromoCode(purchaseResult.totalSpendPence, email, env);
       promoCode = couponResult.promoCode;
       lifetimeLink = LIFETIME_LINK + '?prefilled_promo_code=' + encodeURIComponent(promoCode);
       annualLink = ANNUAL_LINK + '?prefilled_promo_code=' + encodeURIComponent(promoCode);

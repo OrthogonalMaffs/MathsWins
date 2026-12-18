@@ -11,7 +11,7 @@ How a purchase is recognised, cached and turned into access. Prices, what is on 
 - If Stripe is unavailable, `/auth/session` answers from the purchases in the session token and marks the response `stale: true`.
 
 ## Cache and webhook
-- KV namespace `RESTORE_KV`: `purchases:<email>` and `upgrade-credit:<email>` (lifetimes: PROJECT.md §Technical Stack, User data; the upgrade-credit result is kept for 24 hours).
+- KV namespace `RESTORE_KV`: `purchases:<email>`, `upgrade-credit:<email>` and `upgrade-promo:<email>` (lifetimes: PROJECT.md §Technical Stack, User data; the upgrade-credit result is kept for 24 hours).
 - `POST /stripe/webhook` verifies Stripe's signature with `STRIPE_WEBHOOK_SECRET` and, on `checkout.session.completed` or `charge.refunded`, deletes both of the buyer's cache keys (`invalidatePurchases()`). A bad signature gets a 400 and deletes nothing.
 - `STRIPE_SECRET_KEY` needs Read on Checkout Sessions and Customers, and Write on Coupons and Promotion Codes.
 
@@ -36,8 +36,9 @@ The ladder (which tier opens which modules) is the `unlocks` table in `assets/pr
 - To change a price or add a product, follow PROJECT.md §Pricing.
 
 ## Upgrade credit
-- `GET /auth/upgrade-credit` totals the user's spend on individual courses, net of refunds, creates a single-use Stripe coupon and promotion code for that amount, and returns the effective Premium prices. Limits and thresholds: PROJECT.md §Access & Purchase Flow.
+- `GET /auth/upgrade-credit` totals the user's spend on individual courses, net of refunds, creates (or reuses, below) a single-use Stripe coupon and promotion code for that amount, and returns the effective Premium prices. Limits and thresholds: PROJECT.md §Access & Purchase Flow.
 - `/auth/refresh-purchases` and the webhook both discard the cached result.
+- The Worker keeps one live upgrade code per buyer (`upgrade-promo:<email>`, `upgradePromoCode()`): while the credit is unchanged and the code is active and unredeemed it is reused; otherwise a still-active old code is switched off and a new one made. `cloudflare-worker/test-upgrade-credit.mjs` checks this.
 - When a user is signed in, `mw-auth.js` calls the endpoint and adds `?prefilled_promo_code=CODE` and the effective price to every Premium link on the page. Both Premium Payment Links must have "Allow promotion codes" switched on in Stripe.
 
 ## What the pages show
