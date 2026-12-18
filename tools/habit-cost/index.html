@@ -55,7 +55,7 @@
       "name": "How much does smoking cost per year?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "At £14 per pack (20 cigarettes), a pack-a-day smoker spends £5,110 per year. Over 10 years: £51,100. Invested at 7%: £75,602. Over a lifetime: potentially close to £1 million."
+        "text": "At £14 per pack (20 cigarettes), a pack-a-day smoker spends £5,110 per year. Over 10 years: £51,100. Invested at 7%: £72,895. Over 40 years, invested at 7%: £1,053,272."
       }
     },
     {
@@ -63,7 +63,7 @@
       "name": "What's the opportunity cost of daily coffee?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A £4 daily coffee habit costs £1,460/year. Invested at 7% for 30 years, that becomes £147,000. The coffee isn't the problem — it's what the money could have become."
+        "text": "A £4 daily coffee habit costs £1,460/year. Invested at 7% for 30 years, that becomes £142,393. The coffee isn't the problem — it's what the money could have become."
       }
     },
     {
@@ -79,7 +79,7 @@
       "name": "Why use 7% growth rate?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "7% is the approximate long-term average return of global stock markets after inflation. It's not guaranteed, but it's a widely used benchmark for long-term investment projections."
+        "text": "The calculator starts at 7% a year as an example. Returns are not guaranteed and can be negative; try other rates to see how much the answer depends on it."
       }
     },
     {
@@ -296,7 +296,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <div class="fg">
       <label>Investment growth rate (%)</label>
       <input type="number" id="growthRate" value="7" min="0" max="30" step="0.5">
-      <div class="hint">Growth over a whole year. S&amp;P 500 average historical return</div>
+      <div class="hint">Growth over a whole year. An assumption, not a forecast.</div>
     </div>
   </div>
   <div class="fg" style="margin-top:1rem">
@@ -321,7 +321,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <p>Opportunity cost is what you give up by choosing one thing over another. When you spend &pound;14 on cigarettes, the cost isn't just &pound;14. It's &pound;14 plus everything that &pound;14 could have become if invested. Over decades, that's the difference between a habit and a house deposit.</p>
 
   <h3>Why daily amounts feel small but aren't</h3>
-  <p>Our brains are terrible at intuiting exponential growth. &pound;4 a day feels like nothing. &pound;1,460 a year feels manageable. &pound;147,000 over 30 years feels impossible. But it's the same money &mdash; just viewed through a wider lens. This calculator exists to widen that lens.</p>
+  <p>Our brains are terrible at intuiting exponential growth. &pound;4 a day feels like nothing. &pound;1,460 a year feels manageable. <span data-worked="coffee30">&pound;142,393</span> over 30 years feels impossible. But it's the same money &mdash; just viewed through a wider lens. This calculator exists to widen that lens.</p>
 
   <div class="pln">We're not your doctor, your mum, or your conscience. We just think you should see the numbers at least once. What you do with them is entirely up to you.</div>
 </div>
@@ -332,12 +332,12 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div class="faq-item">
     <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How much does smoking cost per year?</div>
-    <div class="faq-a"><p>At &pound;14 per pack (20 cigarettes), a pack-a-day smoker spends &pound;5,110 per year. Over 10 years: &pound;51,100. Invested at 7%: &pound;75,602. Over a lifetime: potentially close to &pound;1 million.</p></div>
+    <div class="faq-a"><p>At &pound;14 per pack (20 cigarettes), a pack-a-day smoker spends &pound;5,110 per year. Over 10 years: &pound;51,100. Invested at 7%: <span data-worked="smoke10">&pound;72,895</span>. Over 40 years, invested at 7%: <span data-worked="smoke40">&pound;1,053,272</span>.</p></div>
   </div>
 
   <div class="faq-item">
     <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What's the opportunity cost of daily coffee?</div>
-    <div class="faq-a"><p>A &pound;4 daily coffee habit costs &pound;1,460/year. Invested at 7% for 30 years, that becomes &pound;147,000. The coffee isn't the problem &mdash; it's what the money could have become.</p></div>
+    <div class="faq-a"><p>A &pound;4 daily coffee habit costs &pound;1,460/year. Invested at 7% for 30 years, that becomes <span data-worked="coffee30">&pound;142,393</span>. The coffee isn't the problem &mdash; it's what the money could have become.</p></div>
   </div>
 
   <div class="faq-item">
@@ -347,7 +347,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div class="faq-item">
     <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Why use 7% growth rate?</div>
-    <div class="faq-a"><p>7% is the approximate long-term average return of global stock markets after inflation. It's not guaranteed, but it's a widely used benchmark for long-term investment projections.</p></div>
+    <div class="faq-a"><p>The calculator starts at 7% a year as an example. Returns are not guaranteed and can be negative; try other rates to see how much the answer depends on it.</p></div>
   </div>
 
   <div class="faq-item">
@@ -470,7 +470,9 @@ function calculate() {
   }
 
   const yearsHad = parseFloat(document.getElementById('yearsHad').value) || 0;
-  const growthRate = parseFloat(document.getElementById('growthRate').value) || 7;
+  // A blank field takes the default shown in the input; a typed 0 is 0%.
+  const growthField = document.getElementById('growthRate').value.trim();
+  const growthRate = growthField === '' ? 7 : parseFloat(growthField);
 
   const habitName = selectedHabit && selectedHabit !== 'custom'
     ? HABITS[selectedHabit].name
@@ -766,6 +768,19 @@ window.addEventListener('resize', () => {
     drawChart(lastResult, lastResult.growthRate);
   }
 });
+
+// ── The worked examples' figures (data-worked="<name>"), from this page's own
+// calculateHabitCost() on the engine; each span's text in the HTML is the same
+// figure, for a reader without JavaScript (scripts/test-money-tools.js).
+function workedFigures() {
+  const coffee = calculateHabitCost(4, 0, 7), smoke = calculateHabitCost(14, 0, 7);
+  return { coffee30: fmtShort(coffee.projections[30]), smoke10: fmtShort(smoke.projections[10]), smoke40: '\u00A3' + Math.round(smoke.projections[40]).toLocaleString('en-GB') };
+}
+function fillWorkedExample() {
+  const figures = workedFigures();
+  document.querySelectorAll('[data-worked]').forEach(function (el) { el.textContent = figures[el.getAttribute('data-worked')]; });
+}
+fillWorkedExample();
 </script>
 <!-- LESSON-LINKS -->
 <!-- /LESSON-LINKS -->
