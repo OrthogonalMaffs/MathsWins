@@ -242,9 +242,9 @@ assert.ok(!/acacia|pi\.charges|\.charges\.data/.test(worker), 'no old version st
 // At the pinned version a promotion code names its coupon as promotion[coupon].
 {
   calls.length = 0;
-  stripe = (u) => (u.pathname.endsWith('/coupons') ? { id: 'co_1' } : { code: 'MW-TEST' });
+  stripe = (u) => (u.pathname.endsWith('/coupons') ? { id: 'co_1' } : { id: 'promo_1', code: 'MW-TEST' });
   const out = await W.createUpgradeCoupon(1299, 'a@b.com', 'rk_test');
-  assert.deepEqual(out, { couponId: 'co_1', promoCode: 'MW-TEST' });
+  assert.deepEqual(out, { couponId: 'co_1', promoId: 'promo_1', promoCode: 'MW-TEST' });
   const promo = new URLSearchParams(calls[1].body);
   assert.equal(promo.get('promotion[type]'), 'coupon');
   assert.equal(promo.get('promotion[coupon]'), 'co_1');

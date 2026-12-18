@@ -30,6 +30,7 @@ cloudflare-worker/
   test-mw-auth.mjs                  # Only a 401 signs out; checkout-return handling
   test-price-map.mjs                # PRICE_MAP against the hand-kept Stripe price list and pricing.js
   test-purchases-cache.mjs          # getPurchases cache and webhook invalidation
+  test-upgrade-credit.mjs           # One live upgrade promotion code per buyer: reused, switched off, replaced
   test-typed-tokens.mjs             # Token types per endpoint; magic-link sign-in
 
 academy/                            # Courses (see academy-courses.md)
