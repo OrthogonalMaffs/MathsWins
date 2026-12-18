@@ -35,7 +35,7 @@ var SHOUTED = ['AND', 'NOT', 'ANY', 'ALL', 'OR', 'IF', 'NO', 'BUT', 'THE', 'CAN'
 var ABBREVIATIONS = ['COBS', 'UKSC', 'SIFMA', 'VPIP', 'PFR', 'AF', 'MPAA', 'HODL', 'COVID', 'PECR', 'GDPR', 'MDF', 'ONS', 'BTTS', 'LEAPS', 'HMRC', 'SDLT', 'LBTT', 'IR35', 'LISA', 'SIPP', 'PAYE', 'HICBC', 'VWAP', 'TWAP',
   'MACD', 'EBITDA', 'ISAs', 'NICs', 'NFTs', 'ETFs', 'CFDs', 'RSUs', 'LDWs', 'FAQs', 'GCSE', 'UK', 'US', 'EU', 'VAT', 'ISA', 'APR', 'AER', 'LTV', 'CGT', 'IHT', 'ROI', 'RTP', 'RNG', 'ICM',
   'GTO', 'SPR', 'AMM', 'DeFi', 'ETF', 'BTC', 'ETH', 'USD', 'GBP', 'MEV', 'FAQ', 'NFT', 'DCA', 'ATR', 'RSI', 'VIX', 'OTM', 'ITM',
-  'ATM', 'CFD', 'KS3', 'DEX', 'CEX', 'VaR', 'DTE', 'CPI', 'CPIH', 'RPI', 'UFPLS', 'STPCD', 'NHS', 'DWP', 'FCA', 'GDP', 'USDT',
+  'ATM', 'CFD', 'KS3', 'DEX', 'CEX', 'VaR', 'DTE', 'CPI', 'CPIH', 'RPI', 'UFPLS', 'STPCD', 'NHS', 'DWP', 'FCA', 'CONC', 'GDP', 'USDT',
   'USDC', 'SNR', 'MathsWins', 'PDF', 'HTML', 'JSON', 'STAKE'];
 
 // Names keep their capitals wherever they appear.
