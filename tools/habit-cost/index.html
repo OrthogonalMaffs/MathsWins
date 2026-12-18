@@ -296,7 +296,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <div class="fg">
       <label>Investment growth rate (%)</label>
       <input type="number" id="growthRate" value="7" min="0" max="30" step="0.5">
-      <div class="hint">S&amp;P 500 average historical return</div>
+      <div class="hint">Growth over a whole year. S&amp;P 500 average historical return</div>
     </div>
   </div>
   <div class="fg" style="margin-top:1rem">
@@ -442,7 +442,7 @@ function calculateHabitCost(dailyCost, yearsHad, growthRate) {
   const alreadySpent = annual * yearsHad;
 
   const monthlyInvestment = monthly;
-  const monthlyRate = growthRate / 100 / 12;
+  const monthlyRate = mwMoney.monthlyRate(growthRate / 100, 'effective');
   const projections = {};
   const cumulativeSpend = {};
 
@@ -638,7 +638,7 @@ function drawChart(r, growthRate) {
   const ch = h - padT - padB;
 
   // Data points: years 0-40
-  const monthlyRate = growthRate / 100 / 12;
+  const monthlyRate = mwMoney.monthlyRate(growthRate / 100, 'effective');
   const monthlyInvestment = r.monthly;
   const points = [];
   for (let y = 0; y <= 40; y++) {

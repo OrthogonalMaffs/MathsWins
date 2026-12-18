@@ -71,7 +71,7 @@
       "name": "What interest rate should I use in the calculator?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Use the AER (Annual Equivalent Rate) of your savings account. In 2025-26, easy-access accounts typically offer 3-5%, while fixed-rate ISAs can offer 4-5%. If you are investing rather than saving, historical stock market returns average around 7-10% before inflation, but with much higher risk."
+        "text": "Use the AER (Annual Equivalent Rate) of your savings account. The calculator takes the rate you enter as an AER: it adds interest monthly, at the monthly rate that compounds to that AER over a whole year."
       }
     },
     {
@@ -79,7 +79,7 @@
       "name": "Should I save or pay off debt first?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If your debt charges more interest than your savings earn (which is almost always the case), paying off debt first is mathematically better. However, most financial advisers recommend keeping a small emergency fund of £1,000 before aggressively paying down debt. Use our Debt Snowball Calculator to optimise your debt payoff strategy."
+        "text": "If your debt charges more interest than your savings earn (which is almost always the case), paying off debt first is mathematically better. Use our Debt Snowball Calculator to optimise your debt payoff strategy."
       }
     },
     {
@@ -87,7 +87,7 @@
       "name": "How accurate is this savings calculator?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The calculator uses standard compound interest formulae with monthly compounding. Real-world results may differ slightly due to variable interest rates, tax on savings interest above your Personal Savings Allowance, and the timing of deposits within each month. It gives you an excellent planning estimate."
+        "text": "The calculator assumes a fixed AER, interest added monthly at the monthly rate that compounds to that AER over a year, and each deposit made at the end of its month. Real-world results may differ due to variable interest rates, tax on savings interest above your Personal Savings Allowance, and the timing of deposits within each month."
       }
     }
   ]
@@ -280,7 +280,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       <div class="fg">
         <label>Annual interest rate (%)</label>
         <input type="number" id="goalRate" value="4" min="0" max="30" step="0.1">
-        <div class="hint">AER on your savings account</div>
+        <div class="hint">The AER your account quotes</div>
       </div>
     </div>
   </div>
@@ -304,7 +304,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
       <div class="fg">
         <label>Annual interest rate (%)</label>
         <input type="number" id="budgetRate" value="4" min="0" max="30" step="0.1">
-        <div class="hint">AER on your savings account</div>
+        <div class="hint">The AER your account quotes</div>
       </div>
     </div>
   </div>
@@ -365,10 +365,10 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <h3>Simple vs compound growth</h3>
   <p>If you save &pound;200 per month with no interest, after 5 years you have &pound;12,000. Simple enough. But with compound interest, your savings earn interest, and then that interest earns interest. This is the most powerful force in personal finance.</p>
   <div class="formula">Future Value = PMT &times; [((1 + r)^n - 1) / r] + PV &times; (1 + r)^n</div>
-  <p>Where PMT is your monthly payment, r is the monthly interest rate (annual rate / 12), n is the number of months, and PV is your starting balance. The first term is the future value of your regular contributions. The second is the growth of what you already have.</p>
+  <p>Where PMT is your monthly payment, r is the monthly rate that compounds to the AER (twelve months at r give the AER), n is the number of months, and PV is your starting balance. The first term is the future value of your regular contributions. The second is the growth of what you already have.</p>
 
   <h3>Why consistency beats amount</h3>
-  <p>Saving &pound;100 every single month for 10 years at 4% gives you &pound;14,725. Saving &pound;200 a month for 5 years at the same rate gives you &pound;13,260. The person who saved <strong>half as much per month but stuck with it twice as long</strong> came out ahead. Time in the market beats timing the market. Time saving beats the amount saved.</p>
+  <p>Saving &pound;100 every single month for 10 years at an AER of 4% gives you <span data-saving="100 120 4">&pound;14,670</span>. Saving &pound;200 a month for 5 years at the same rate gives you <span data-saving="200 60 4">&pound;13,236</span>. The person who saved <strong>half as much per month but stuck with it twice as long</strong> came out ahead.</p>
 
   <h3>The Rule of 72</h3>
   <p>Want to know how long it takes your money to double? Divide 72 by the interest rate. At 4%, your money doubles in roughly 18 years. At 6%, roughly 12 years. At 8%, roughly 9 years. This is a quick mental shortcut for understanding the power of compound growth.</p>
@@ -396,17 +396,17 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">What interest rate should I use in the calculator?</div>
-    <div class="faq-a"><p>Use the AER (Annual Equivalent Rate) of your savings account. In 2025-26, easy-access accounts typically offer 3-5%, while fixed-rate ISAs can offer 4-5%. If you are investing rather than saving, historical stock market returns average around 7-10% before inflation, but with much higher risk.</p></div>
+    <div class="faq-a"><p>Use the AER (Annual Equivalent Rate) of your savings account. The calculator takes the rate you enter as an AER: it adds interest monthly, at the monthly rate that compounds to that AER over a whole year.</p></div>
   </div>
 
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">Should I save or pay off debt first?</div>
-    <div class="faq-a"><p>If your debt charges more interest than your savings earn (which is almost always the case), paying off debt first is mathematically better. However, most financial advisers recommend keeping a small emergency fund of &pound;1,000 before aggressively paying down debt. Use our <a href="/tools/debt-snowball/" style="color:var(--sky)">Debt Snowball Calculator</a> to optimise your debt payoff strategy.</p></div>
+    <div class="faq-a"><p>If your debt charges more interest than your savings earn (which is almost always the case), paying off debt first is mathematically better. Use our <a href="/tools/debt-snowball/" style="color:var(--sky)">Debt Snowball Calculator</a> to optimise your debt payoff strategy.</p></div>
   </div>
 
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">How accurate is this savings calculator?</div>
-    <div class="faq-a"><p>The calculator uses standard compound interest formulae with monthly compounding. Real-world results may differ slightly due to variable interest rates, tax on savings interest above your Personal Savings Allowance, and the timing of deposits within each month. It gives you an excellent planning estimate.</p></div>
+    <div class="faq-a"><p>The calculator assumes a fixed AER, interest added monthly at the monthly rate that compounds to that AER over a year, and each deposit made at the end of its month. Real-world results may differ due to variable interest rates, tax on savings interest above your Personal Savings Allowance, and the timing of deposits within each month.</p></div>
   </div>
 </div>
 
@@ -482,7 +482,7 @@ function calculateGoalMode() {
 
   if (!months || months <= 0) return;
 
-  const r = rate / 100 / 12;
+  const r = mwMoney.monthlyRate(rate / 100, 'effective');
   const remaining = target - current;
   if (remaining <= 0) {
     showAlreadyThere(target);
@@ -527,7 +527,7 @@ function calculateBudgetMode() {
     return;
   }
 
-  const r = rate / 100 / 12;
+  const r = mwMoney.monthlyRate(rate / 100, 'effective');
   const months = mwMoney.monthsToTarget(current, pmt, r, target);
 
   if (months === Infinity) {
@@ -776,6 +776,15 @@ function toggleFaq(el) {
   const iso = today.toISOString().split('T')[0];
   document.getElementById('goalDate').setAttribute('min', iso);
 })();
+
+// ── The worked example's figures (data-saving="monthly months AER%"), from the engine ──
+function fillWorkedExample() {
+  document.querySelectorAll('[data-saving]').forEach(function (el) {
+    const [pay, months, aer] = el.getAttribute('data-saving').split(' ').map(Number);
+    el.textContent = fmt(mwMoney.futureValue(0, pay, mwMoney.monthlyRate(aer / 100, 'effective'), months));
+  });
+}
+fillWorkedExample();
 </script>
 <!-- LESSON-LINKS -->
 <h2 class="fs-band">Modules that teach this</h2>

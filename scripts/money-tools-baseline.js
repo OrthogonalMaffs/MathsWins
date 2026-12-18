@@ -4,7 +4,7 @@
  * kept so a change to their arithmetic can be compared with what they showed before.
  *
  *   node scripts/money-tools-baseline.js <out.json>      write the grid's figures
- *   node scripts/money-tools-baseline.js --compare <before.json> <after.json> <report.md>
+ *   node scripts/money-tools-baseline.js --compare <before.json> <after.json> <report.md> [title]
  *
  * Each grid point is a tool, its inputs, and every element the page wrote into, as
  * text. Dates are worked from a fixed today (NOW), so a run repeats.
@@ -45,7 +45,9 @@ var TOOLS = {
   'compound-interest': function (each) {
     each3([1000, 25000, 300000], [0, 5, 25], [1, 20, 40], function (p, r, y) {
       [0, 200].forEach(function (m) {
-        each({ principal: p, rate: r, monthly: m, years: y }, { principal: String(p), rate: String(r), monthly: String(m), years: String(y), freq: '12', tax: '0' }, 'calculate()', OPTS);
+        [12, 4, 1, 365].forEach(function (f) {
+          each({ principal: p, rate: r, monthly: m, years: y, freq: f }, { principal: String(p), rate: String(r), monthly: String(m), years: String(y), freq: String(f), tax: '0' }, 'calculate()', OPTS);
+        });
       });
     });
   },
@@ -120,8 +122,8 @@ if (require.main === module) {
       r.changed.forEach(function (c) { r.gap = Math.max(r.gap, poundGap(c.before, c.after)); });
       if (r.gap > 0.01) big[r.tool] = (big[r.tool] || 0) + 1;
     });
-    var md = ['# Savings, debt and mortgage tools on the money engine: figures before and after Q48', '',
-      'Every grid point (scripts/money-tools-baseline.js) where the text a tool shows changed, after the tools were moved onto /assets/money-engine.js. "Largest £ change" pairs the pound figures in order.', '',
+    var md = ['# ' + (args[4] || 'Savings, debt and mortgage tools on the money engine: figures before and after Q48'), '',
+      'Every grid point (scripts/money-tools-baseline.js) where the text a tool shows changed' + (args[4] ? '' : ', after the tools were moved onto /assets/money-engine.js') + '. "Largest £ change" pairs the pound figures in order.', '',
       '| Tool | Grid points changed | Of which a £ figure moved by more than £0.01 |', '|---|---|---|'];
     Object.keys(res.counts).forEach(function (t) { md.push('| ' + t + ' | ' + res.counts[t] + ' | ' + (big[t] || 0) + ' |'); });
     md.push('');

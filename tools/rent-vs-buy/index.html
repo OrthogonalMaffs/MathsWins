@@ -292,6 +292,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <div class="fg">
       <label>Mortgage rate (%)</label>
       <input type="number" id="mortgageRate" value="5" min="0.1" max="20" step="0.1">
+      <div class="hint">The lender&rsquo;s yearly rate; interest is charged monthly at a twelfth of it</div>
     </div>
     <div class="fg">
       <label>Mortgage term (years)</label>
@@ -456,7 +457,7 @@ function calculate() {
   }
 
   const loanAmount = price - deposit;
-  const mortPayment = mwMoney.payment(loanAmount, mortRate / 100 / 12, mortTerm * 12);
+  const mortPayment = mwMoney.payment(loanAmount, mwMoney.monthlyRate(mortRate / 100, 'nominal'), mortTerm * 12);
   const stampDuty = MW_TAX.propertyTaxOn('england', price, {}); // England and NI, standard rates
   const totalMonths = years * 12;
   const mortTermMonths = mortTerm * 12;
@@ -467,7 +468,7 @@ function calculate() {
   let cumMortgage = 0;
   let cumMaintenance = 0;
   let mortgageBalance = loanAmount;
-  const monthlyMortRate = mortRate / 100 / 12;
+  const monthlyMortRate = mwMoney.monthlyRate(mortRate / 100, 'nominal');
   // The mortgage month by month (/assets/money-engine.js); its last payment
   // clears whatever the penny rounding of the payment left.
   const mortRepay = mwMoney.repay(loanAmount, monthlyMortRate, mortPayment, { term: mortTermMonths });

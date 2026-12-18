@@ -7,7 +7,8 @@
  * repayment, saving or debt payoff (snowball or avalanche).
  *
  * A rate is per period (a month's rate for monthly payments): the caller turns a
- * yearly rate into a period's, an APR through monthlyFromApr(). Payments come at the end of each period unless
+ * yearly rate into a month's through monthlyRate(), saying which kind of yearly
+ * rate it is. Payments come at the end of each period unless
  * `due` is set, when they come at the start (before that period's interest).
  * Nothing is rounded except payment(); figures are rounded for display by the
  * page. scripts/test-money-engine.js checks every closed form against a
@@ -24,11 +25,31 @@
   // What a payment of one a period adds up to after `periods` (end of each period).
   function annuity(rate, periods) { return rate === 0 ? periods : (factor(rate, periods) - 1) / rate; }
 
+  // A month's rate from a yearly one, by the kind of yearly rate it is. `yearly`
+  // is a fraction (0.05 for 5%).
+  // - 'effective': what a whole year comes to, compounding included (an AER, a
+  //   UK APR, an assumed yearly growth). Twelve months at the result compound
+  //   to `yearly` exactly; it is not `yearly` divided by twelve.
+  // - 'nominal': a yearly rate charged at a fraction of it each period, as a
+  //   lender charges a mortgage's yearly rate monthly at a twelfth. `perYear`
+  //   is how many periods it is split into (12 unless given); the result is the
+  //   monthly rate that grows as `perYear` periods a year at yearly / perYear do.
+  // Any other kind is refused.
+  function monthlyRate(yearly, kind, perYear) {
+    if (kind === 'effective') return Math.expm1(Math.log1p(yearly) / 12);
+    if (kind === 'nominal') {
+      var f = perYear === undefined ? 12 : perYear;
+      if (!(f > 0) || Math.floor(f) !== f) throw new Error('monthlyRate: perYear must be a whole number above 0, got ' + perYear);
+      return f === 12 ? yearly / 12 : Math.expm1(f * Math.log1p(yearly / f) / 12);
+    }
+    throw new Error('monthlyRate: kind must be \'effective\' or \'nominal\', got ' + kind);
+  }
+
   // The monthly rate behind a UK APR. An APR is an effective yearly rate: the
   // FCA's rules for it (CONC App 1.2) compound the charges over the year, so
   // twelve months at this rate compound to the APR. It is not the APR divided
   // by twelve. `apr` is a fraction (0.229 for 22.9%).
-  function monthlyFromApr(apr) { return Math.expm1(Math.log1p(apr) / 12); }
+  function monthlyFromApr(apr) { return monthlyRate(apr, 'effective'); }
 
   // `amount` grown for `periods` at `rate` a period.
   function growth(amount, rate, periods) { return amount * factor(rate, periods); }
@@ -181,7 +202,7 @@
   }
 
   var api = {
-    monthlyFromApr: monthlyFromApr, growth: growth, futureValue: futureValue, requiredPayment: requiredPayment, payment: payment,
+    monthlyRate: monthlyRate, monthlyFromApr: monthlyFromApr, growth: growth, futureValue: futureValue, requiredPayment: requiredPayment, payment: payment,
     totalInterest: totalInterest, balanceAfter: balanceAfter, monthsToClear: monthsToClear,
     monthsToTarget: monthsToTarget, savingSchedule: savingSchedule,
     repay: repay, lastPaymentNote: lastPaymentNote, payoffSchedule: payoffSchedule
