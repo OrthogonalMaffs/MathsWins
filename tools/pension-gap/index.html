@@ -294,7 +294,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <div class="fg">
       <label>Expected annual growth rate (%)</label>
       <input type="number" id="growthRate" value="5" min="0" max="20" step="0.5">
-      <div class="hint">5% is a common assumption after fees and inflation</div>
+      <div class="hint">Growth over a whole year. 5% is a common assumption after fees and inflation</div>
     </div>
   </div>
   <div class="error-msg" id="errorMsg"></div>
@@ -430,7 +430,7 @@ function fmtPct(n) {
 
 function calculatePension(age, retirementAge, salary, currentPot, employeePct, employerPct, growthRate) {
   const yearsToRetirement = retirementAge - age;
-  const monthlyGrowth = growthRate / 100 / 12;
+  const monthlyGrowth = mwMoney.monthlyRate(growthRate / 100, 'effective');
   const monthlyContrib = salary * (employeePct + employerPct) / 100 / 12;
   const monthlyEmployee = salary * employeePct / 100 / 12;
   const monthlyEmployer = salary * employerPct / 100 / 12;
@@ -475,7 +475,7 @@ function calculatePension(age, retirementAge, salary, currentPot, employeePct, e
 // year with the employer's share and the state pension; never below 0.
 function requiredPct(age, retirementAge, salary, currentPot, employerPct, growthRate, targetIncome) {
   const pot = (targetIncome - STATE_PENSION) / WITHDRAWAL_RATE;
-  const monthly = mwMoney.requiredPayment(pot, currentPot, growthRate / 100 / 12, 12 * (retirementAge - age));
+  const monthly = mwMoney.requiredPayment(pot, currentPot, mwMoney.monthlyRate(growthRate / 100, 'effective'), 12 * (retirementAge - age));
   return Math.max(0, monthly * 12 / salary * 100 - employerPct);
 }
 
@@ -534,7 +534,7 @@ function calculate() {
     const target100 = requiredPct(age, retirementAge, salary, currentPot, employerPct, growthRate, salary);
     const target80 = requiredPct(age, retirementAge, salary, currentPot, employerPct, growthRate, salary * 0.8);
     const target67 = requiredPct(age, retirementAge, salary, currentPot, employerPct, growthRate, salary * 0.67);
-    const extra50Impact = mwMoney.futureValue(0, 50, growthRate / 100 / 12, 12 * (retirementAge - age));
+    const extra50Impact = mwMoney.futureValue(0, 50, mwMoney.monthlyRate(growthRate / 100, 'effective'), 12 * (retirementAge - age));
 
     gapHTML = `
     <div class="gap-section">
@@ -556,7 +556,7 @@ function calculate() {
       </div>
     </div>`;
   } else {
-    const extra50Impact = mwMoney.futureValue(0, 50, growthRate / 100 / 12, 12 * (retirementAge - age));
+    const extra50Impact = mwMoney.futureValue(0, 50, mwMoney.monthlyRate(growthRate / 100, 'effective'), 12 * (retirementAge - age));
     gapHTML = `
     <div class="gap-section">
       <div class="gap-title">You are on track</div>

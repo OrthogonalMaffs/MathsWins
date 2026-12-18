@@ -141,7 +141,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <div class="panel-title">Your mortgage</div>
   <div class="form-grid">
     <div class="fg"><label>Outstanding balance (£)</label><input type="number" id="balance" value="200000" min="1000" step="1000"></div>
-    <div class="fg"><label>Interest rate (%)</label><input type="number" id="rate" value="4.5" min="0.1" max="15" step="0.1"></div>
+    <div class="fg"><label>Interest rate (%)</label><input type="number" id="rate" value="4.5" min="0.1" max="15" step="0.1"><div class="hint">The lender&rsquo;s yearly rate; interest is charged monthly at a twelfth of it</div></div>
     <div class="fg"><label>Remaining term (years)</label><input type="number" id="term" value="25" min="1" max="40" step="1"></div>
     <div class="fg"><label>Monthly overpayment (£)</label><input type="number" id="overpay" value="200" min="0" step="10"><div class="hint">Extra on top of your normal payment</div></div>
     <div class="fg"><label>One-off lump sum (£, optional)</label><input type="number" id="lump" value="0" min="0" step="1000"><div class="hint">Applied immediately to the balance</div></div>
@@ -194,7 +194,7 @@ function calculate(){
   const lump = parseFloat(document.getElementById('lump').value)||0;
   if(!P||!annualRate||!termYears) return;
 
-  const r = annualRate/12;
+  const r = mwMoney.monthlyRate(annualRate, 'nominal');
   const n = termYears*12;
   const M = mwMoney.payment(P, r, n);
 
