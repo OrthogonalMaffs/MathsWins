@@ -1808,3 +1808,40 @@ SUCCESS CONDITION:
 
 STOP IF: #118 is not merged; a mortgage tool's figures move (that would mean the nominal reading was not what it used); compound-interest cannot use the chosen frequency for monthly contributions without redesign (report what it would take).
 ```
+
+## Q58. pension-gap and habit-cost: worked figures from the engine, a 0% rate read as 0%, and unsourced claims out (CC implements) — after #120
+
+```
+TASK: Make pension-gap's and habit-cost's worked figures come from the money engine, make a growth rate of 0 mean 0%, and remove their unsourced return claims and advice, matching what Q57 did for savings-goal.
+
+ROOT CAUSE:
+- Typed worked figures that the tools themselves contradict (#120's report): pension-gap's table says £163,240, £89,890 and £270,300 where the tool gives £171,135, £94,478 and £349,467; habit-cost says £4 a day for 30 years at 7% "becomes £147,000" (page, FAQ and FAQPage JSON-LD) where the tool gives £142,393.
+- parseFloat(...) || 5 (pension-gap line 489) and || 7 (habit-cost line 473) turn a typed 0% growth into 5% or 7%.
+- Unsourced figures and advice: pension-gap's hint "5% is a common assumption after fees and inflation", its FAQ "Financial advisers often recommend 12-15% total to retire comfortably" and the Trinity Study answer ("your money has historically lasted 30+ years"; the Pensions topic dropped the 4% rule on 15 Dec for the same reason); habit-cost's hint "S&P 500 average historical return" and FAQ "7% is the approximate long-term average return of global stock markets after inflation … a widely used benchmark".
+
+CLASS CHECK: Yes for the figures: the same typed-figure drift Q57 fixed on savings-goal, now on two more money tools; the fix is the pattern Q57 set (engine-filled spans checked by test-money-tools.js), and the test gains a check that no money tool page types a pound figure in its worked examples outside such a span. The `|| default` on a rate is the same bug in two components: test-money-tools.js fails any money tool that reads a rate with `|| <non-zero>`. The copy is local to the two pages.
+
+EXACT CHANGE:
+1. tools/pension-gap/index.html:
+   - The worked table's pot figures and "Final pot at 67" become data-saving spans filled from the engine on load, with no-JavaScript fallbacks equal to the engine's figures; the test checks both.
+   - growthRate: a blank field uses the default shown in the input (5); a typed 0 is 0.
+   - Hint becomes "Growth over a whole year, after charges. An assumption, not a forecast."
+   - FAQ (page and FAQPage JSON-LD): delete the "Financial advisers often recommend 12-15%" sentence; the auto-enrolment minimums become data-tax spans from autoEnrolment in tax-rates.js; the Trinity Study answer is replaced by: "This calculator shows the pot. How long a pot lasts depends on what you take out, investment returns and how long you live; the Pension maths topic works through annuities and drawdown." linking /everyday/pensions/module-4/.
+2. tools/habit-cost/index.html:
+   - Every "£147,000" (body, FAQ, FAQPage JSON-LD) becomes the engine's figure for £4 a day, 30 years, 7%: a data-saving span on the page, and in the JSON-LD the figure test-money-tools.js computes (the test fails if they differ).
+   - growthRate: blank uses the default (7); 0 is 0.
+   - Hint becomes "Growth over a whole year. An assumption, not a forecast."; the FAQ answer about 7% becomes "The calculator starts at 7% a year as an example. Returns are not guaranteed and can be negative; try other rates to see how much the answer depends on it."
+3. scripts/test-money-tools.js: the typed-figure check and the `|| non-zero` rate check (CLASS CHECK); 0% on each of the two tools gives no growth (the pot equals the contributions).
+4. Mutations, each restored: put `|| 5` back: test fails; type £147,000 back into the body: test fails.
+5. Run node scripts/build.js, the build check and every test; money-tools-baseline.js before and after into docs/audits/money-copy.md (only the 0% points should move); check both pages at 390px.
+
+DO NOT TOUCH: the engine; the other five money tools; the tools' layout beyond the changed text.
+
+SUCCESS CONDITION:
+- Steps 3 and 4 pass; mutations fail and are restored.
+- `grep -c "163,240\|89,890\|270,300\|147,000\|advisers\|Trinity\|S&amp;P\|S&P\|widely used benchmark\|after fees and inflation" tools/pension-gap/index.html tools/habit-cost/index.html` gives 0 for both files.
+- docs/audits/money-copy.md shows changes only at 0% growth.
+- Build check clean; every test passes; no horizontal scroll at 390px.
+
+STOP IF: #120 is not merged; a money tool other than these two reads a rate with `|| <non-zero>` (report it: it joins this contract only with Jon's word); the engine's figures differ from those in #120's report (£171,135, £94,478, £349,467, £142,393) at the pages' defaults (report both).
+```
