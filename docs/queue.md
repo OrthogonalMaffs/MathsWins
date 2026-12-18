@@ -1775,3 +1775,36 @@ SUCCESS CONDITION:
 
 STOP IF: the Stripe key lacks write access to update a promotion code's active flag (payment-config.md lists Write on Promotion Codes; if the API version pinned rejects active=false, report the error); handleUpgradeCredit is called anywhere other than GET /auth/upgrade-credit.
 ```
+
+## Q57. Every money tool turns a yearly rate into a monthly one through the engine, by the kind of rate it is (CC implements) — after #118
+
+```
+TASK: Make every savings, debt and mortgage tool convert a yearly rate to a monthly one only through one money-engine function that is told whether the rate is effective (AER, APR, an assumed yearly growth) or nominal (a mortgage's yearly rate, charged monthly at a twelfth), and label each rate input with its kind.
+
+ROOT CAUSE: #118 fixed the debt snowball's APR ÷ 12, but the same conversion remains: savings-goal treats an AER as yearly ÷ 12 (its own hint says "AER", which is an effective rate, so the twelfth root applies; its text says "annual rate / 12"); pension-gap and habit-cost turn an assumed yearly growth rate into growthRate / 100 / 12, so a 5% year grows by more than 5%; compound-interest's year-by-year table uses effectiveRate / 12 whatever compounding frequency the visitor picked, while its other figures use the frequency. Rent-vs-buy and mortgage-overpayment divide a mortgage rate by twelve, which is how the Mortgages modules and lenders' monthly interest work (a nominal rate), but nothing says so and nothing distinguishes it from the wrong cases.
+
+CLASS CHECK: Yes: the same conversion in five components, all on the shared money engine. The fix is one engine function, mwMoney.monthlyRate(yearly, kind) with kind 'effective' (twelfth root of one plus it, less one) or 'nominal' (a twelfth), with monthlyFromApr kept as a name for the effective case; every tool converts through it, and test-money-tools.js refuses any money tool that divides a rate by twelve itself.
+
+EXACT CHANGE:
+1. assets/money-engine.js: monthlyRate(yearly, kind), refusing any other kind; monthlyFromApr(apr) returns monthlyRate(apr, 'effective'). scripts/test-money-engine.js: effective 5% compounds twelve times to 5% exactly (to 1e-12); nominal 5% is 0.05 ÷ 12; an unknown kind throws; monthlyFromApr unchanged at the £86.66 figure.
+2. Tools, each rate through mwMoney.monthlyRate, and each rate input's hint saying its kind in plain words:
+   - savings-goal: 'effective' ("the AER your account quotes"); the formula text says r is the monthly rate that compounds to the AER; the £14,725 and £13,260 example becomes engine figures as data-tax-style spans the page fills from the engine on load, or is rewritten without figures (CC's choice; say which).
+   - pension-gap and habit-cost: 'effective' ("growth over a whole year").
+   - compound-interest: the year-by-year table uses the visitor's compounding frequency, as the page's other figures do (nominal rate at that frequency); if the page's monthly contributions make that impossible without changing what the tool teaches, STOP.
+   - rent-vs-buy and mortgage-overpayment: 'nominal' ("the lender's yearly rate; interest is charged monthly at a twelfth of it").
+3. Copy on savings-goal (page and FAQPage JSON-LD): delete "In 2025-26, easy-access accounts typically offer 3-5%, while fixed-rate ISAs can offer 4-5%", "historical stock market returns average around 7-10% before inflation", "most financial advisers recommend keeping a small emergency fund of £1,000", "Time in the market beats timing the market. Time saving beats the amount saved." and "It gives you an excellent planning estimate." (unsourced figures, advice, marketing); nothing replaces them but plain statements of what the calculator assumes.
+4. debt-snowball: the worked example's "roughly 15 more months" becomes the figure the engine gives for that example (#118's report says 16), worked out in the test, not typed from memory.
+5. scripts/test-money-tools.js: a scan failing any money tool page whose script divides a name containing "rate", "Rate" or "growth" by 12 (contributions and salaries are not rates; list any exception with its reason); each tool's hand-worked figures updated through the engine; the "engine changed" run also changes monthlyRate.
+6. Mutations, each restored: savings-goal back to rate / 100 / 12 fails the scan and its figures; monthlyRate's effective case returning yearly ÷ 12 fails test-money-engine.js.
+7. Run node scripts/build.js, the build check and every test; money-tools-baseline.js before and after into docs/audits/money-rates.md; check the six pages at 390px.
+
+DO NOT TOUCH: the Mortgages and Compound Interest modules; the debt snowball's APR handling (#118); payment rounding and the last-payment note; any non-money tool.
+
+SUCCESS CONDITION:
+- Steps 1, 5 and 6 pass; the mutations fail and are restored.
+- `grep -nE "(rate|Rate|growth)[A-Za-z]* */ *(100 */ *)?12" tools/*/index.html` matches nothing outside listed exceptions.
+- docs/audits/money-rates.md lists every changed grid point by tool; mortgage tools change only where text or labels changed (no figure moves).
+- Build check clean; every test passes; no horizontal scroll at 390px.
+
+STOP IF: #118 is not merged; a mortgage tool's figures move (that would mean the nominal reading was not what it used); compound-interest cannot use the chosen frequency for monthly contributions without redesign (report what it would take).
+```
