@@ -208,7 +208,7 @@ async function account(storage, responder = DOWN) {
 
   // Premium: every course owned as Premium, badge shown, no upgrade offer.
   const p = await account({ ...SIGNED_IN, mw_premium: 'true', mw_access_poker: 'basic' });
-  assert.equal(Object.values(p.rows).filter((x) => x.owned && x.tier === 'Premium').length, 11);
+  assert.equal(Object.values(p.rows).filter((x) => x.owned && x.tier === 'Premium').length, MP.courses.length);
     assert.ok(p.html.includes('Premium opens every course.'));
   assert.ok(p.html.includes(`<span>Modules open</span><b>${MP.courses.reduce((n, c) => n + c.modules, 0)}</b>`), 'Premium opens every module of every course');
   assert.ok(!p.html.includes('upgrade-banner-slot'));

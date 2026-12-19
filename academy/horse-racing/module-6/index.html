@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dead heats: Horse Racing Maths Module 6 | MathsWins</title>
+<meta name="description" content="Dead heats in horse racing: why a dead heat pays full odds on part of the stake, ties for the last paid places, and settling each-way bets.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/horse-racing/module-6/">
+<meta property="og:title" content="Dead heats: Horse Racing Maths Module 6">
+<meta property="og:description" content="Dead heats in horse racing: why a dead heat pays full odds on part of the stake, ties for the last paid places, and settling each-way bets.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/horse-racing/module-6/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Dead heats","description":"Dead heats in horse racing: why a dead heat pays full odds on part of the stake, ties for the last paid places, and settling each-way bets.","url":"https://mathswins.co.uk/academy/horse-racing/module-6/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Horse Racing Maths","url":"https://mathswins.co.uk/academy/horse-racing/","offers":{"@type":"Offer","price":"4.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/horse-racing/06.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="horse-racing" data-module="6">
+
+<div class="kicker"><a href="/academy/horse-racing/">Horse Racing Maths</a> · Module 6</div>
+<h1>Dead heats</h1>
+<p class="sub">When two or more horses cannot be separated: the stake is divided, the odds are paid in full, and each-way bets are settled part by part.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You have £10 to win on a horse at <strong>6/1</strong> in an invented race. The photo can't separate it from another horse: a dead heat for first.</p>
+<p>A friend says a dead heat pays half the odds, so you'll get 3/1. Is that how it works, and what do you actually get back?</p>
+<p>Section 1 settles it.</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>In a dead heat the stake is divided by the number of horses tied and multiplied by the number of paid places they share, and that part is paid at full odds; the rest is lost.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Full odds on part of the stake</div>
+<div><b>2</b>More horses than places</div>
+<div><b>3</b>Each-way dead heats</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Settle a win bet on a horse that dead-heats for first.</li>
+<li>Settle a bet when more horses tie than there are paid places left.</li>
+<li>Settle each part of an each-way bet in a dead heat.</li>
+<li>Explain why a dead heat is full odds on part of the stake, not part of the odds.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Horse Racing Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="horse-racing.basic"></span></div><div class="range"><span data-tier-range="horse-racing.basic"></span></div><a class="buy" href="https://buy.stripe.com/cNi8wI9ff6pFaN5aqZcwg0O" data-link="horse-racing.basic" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="horse-racing.advanced"></span></div><div class="range"><span data-tier-range="horse-racing.advanced"></span></div><a class="buy" href="https://buy.stripe.com/4gMbIU9ff5lB4oH56Fcwg0P" data-link="horse-racing.advanced" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="horse-racing.master"></span></div><div class="range"><span data-tier-range="horse-racing.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQfZabnnbJZ5sL1Utcwg0Q" data-link="horse-racing.master" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/horse-racing/">See everything in Horse Racing Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Dead heats are rare but not very rare, and the settlement surprises people. The sum is short once you see what is being divided.</div>
+
+<h2><span class="num">1</span>Full odds on part of the stake</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A dead heat</dfn>: two or more horses finish together and the judge cannot separate them, so they share the place.</p></div>
+<p>Tattersalls' rules say a bet on a horse in a dead heat loses half its stake, and full odds are paid on the other half; with three or more horses tied, the stake is divided in proportion. (Source: Tattersalls Committee, <em>Rules on Betting and Racecourse Each Way Terms</em>, Rule 10, issued 1 January 2015, published by The Jockey Club.)</p>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">Stake kept:  £10 ÷ 2 = £5.00
+Winnings:  £5.00 × 6 ÷ 1 = £30.00
+Returns:  £5.00 + £30.00 = <span class="hl">£35.00</span></div>
+<p class="pln">You get £35.00 back, half of the £70.00 an outright win would have paid. The other £5.00 of the stake is lost.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Two horses share first: half my tenner counts, at the full six to one. Five pounds at six to one is thirty, plus the five back."</p></div>
+<div class="box trap"><span class="tag">Trap question: half the odds?</span>
+<p>Your friend says a dead heat pays half the odds: £10 at 3/1. Is that the same thing?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> Half the odds on the whole stake would pay more:</p>
+<div class="mb">Half the odds:  £10 + £10 × 3
+  = £40.00
+Full odds, half the stake:
+  £5.00 + £30.00 = £35.00</div>
+<p class="pln">Halving the stake halves the stake that comes back too, so the true settlement is £5.00 less than "half the odds" would give.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A dead heat for first between two horses: half the stake, at full odds.</li>
+<li>£10 at 6/1 returns £35.00, not £40.00.</li></ol></div>
+
+<h2><span class="num">2</span>More horses than places</h2>
+<p>The same idea covers any tie: divide the stake by the number of horses tied, and multiply by the number of paid places they share between them.</p>
+<div class="box example"><span class="tag">Worked example: three horses tie for the last two places</span>
+<p>In an eight-runner race, three horses dead-heat for second. Places two and three are paid, so three horses share two places. Your place bet is £6 at 2/1.</p>
+<div class="mb">Stake kept:  £6 × 2 ÷ 3 = £4.00
+Returns:  £4.00 + £4.00 × 2 ÷ 1
+  = <span class="hl">£12.00</span></div>
+<p class="pln">Two thirds of the stake counts, at the full place odds. A horse that ties for a place everyone gets paid on, such as a tie for first when two places are paid, keeps its whole stake: the places cover all the horses tied.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"How many horses tied, and how many paid places do they cover? Stake times places, divided by horses."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Stake kept = stake × paid places shared ÷ horses tied, paid at full odds.</li>
+<li>Three horses for two places keep two thirds of the stake: £4.00 of £6.</li></ol></div>
+
+<h2><span class="num">3</span>Each-way dead heats</h2>
+<p>An each-way bet is two bets (Module 3), and each part is settled on its own.</p>
+<div class="box example"><span class="tag">Worked example: £5 each-way at 10/1, a fifth, three places</span>
+<div class="mb">Dead heat for first, two horses:
+Win part:  £5 ÷ 2 = £2.50
+  £2.50 + £2.50 × 10 ÷ 1 = £27.50
+Place part, in full at 2/1:
+  £5 + £5 × 2 = £15.00
+Total:  £27.50 + £15.00
+  = <span class="hl">£42.50</span>
+
+Dead heat for third, two horses:
+Place part:  £5 ÷ 2 = £2.50
+  £2.50 + £2.50 × 2 = £7.50</div>
+<p class="pln">A tie for first halves the win part only: both horses are placed, so the place part is paid in full. A tie for the last paid place halves the place part, and the win part has already lost.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Settle the win bet, then the place bet. For each, ask: did the tie share a place this part pays on?"</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> £10 to win at 6/1; a two-way dead heat for first. What comes back?</p>
+<p><strong>Q2.</strong> Three horses dead-heat for the last two paid places. Your place stake is £6 at 2/1. What comes back?</p>
+<p><strong>Q3.</strong> £5 each-way at 10/1, a fifth the odds, three places; a two-way dead heat for third. What comes back?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £35.00.</strong> Stake kept: £10 ÷ 2 = £5.00. Returns: £5.00 + £30.00 = £35.00.<br>
+<em>Think: "Half the stake at full odds."</em></p>
+<p><strong>Q2. £12.00.</strong> Stake kept: £6 × 2 ÷ 3 = £4.00. Returns: £4.00 + £4.00 × 2 ÷ 1 = £12.00.<br>
+<em>Think: "Two places among three horses: two thirds of the stake."</em></p>
+<p><strong>Q3. £7.50.</strong> The win part is lost. Place part: £5 ÷ 2 = £2.50, at 2/1: £2.50 + £2.50 × 2 = £7.50.<br>
+<em>Think: "Third is the last place, so the place part is shared."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> a dead heat pays half the odds on the whole stake. <span class="right">Right:</span> it pays full odds on part of the stake: £35.00, not £40.00.</li>
+<li><span class="wrong">Wrong:</span> halving every part of an each-way bet in a dead heat for first. <span class="right">Right:</span> only the win part is shared; the place part is paid in full.</li>
+<li><span class="wrong">Wrong:</span> always halving, whatever the number tied. <span class="right">Right:</span> stake × places shared ÷ horses tied: two thirds when three share two places.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Stake kept = stake × places shared
+  ÷ horses tied
+Paid at full odds on the stake kept
+Each-way: settle each part
+  on its own</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Each part of an each-way bet is settled on its own.</li>
+<li>A tie for first shares the win part; a tie for the last place shares the place part.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 5 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="35">
+<p class="pq-q"><strong>1.</strong> £10 to win at 6/1; two horses dead-heat for first. What comes back?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£35.00</strong></p>
+<p>Stake kept: £10 ÷ 2 = £5.00. Winnings: £5.00 × 6 ÷ 1 = £30.00. Returns: £5.00 + £30.00 = £35.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="4">
+<p class="pq-q"><strong>2.</strong> Three horses dead-heat for the last two paid places. How much of a £6 place stake is kept?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£4.00</strong></p>
+<p>£6 × 2 ÷ 3 = £4.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="42.5">
+<p class="pq-q"><strong>3.</strong> £5 each-way at 10/1, a fifth the odds, three places; two horses dead-heat for first. What comes back in all?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£42.50</strong></p>
+<p>Win part: £2.50 + £2.50 × 10 ÷ 1 = £27.50. Place part in full: £5 + £5 × 2 = £15.00. Total: £27.50 + £15.00 = £42.50.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="7.5">
+<p class="pq-q"><strong>4.</strong> The same each-way bet, but a two-way dead heat for third. What comes back?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£7.50</strong></p>
+<p>Place part only, halved: £2.50 + £2.50 × 2 = £7.50.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;The stake&quot;,&quot;The odds&quot;,&quot;Both&quot;]" data-answer="The stake">
+<p class="pq-q"><strong>5.</strong> In a dead heat, is the stake divided or are the odds divided?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The stake</strong></p>
+<p>Part of the stake is kept and paid at full odds; the rest of the stake is lost.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="deadheat">
+<h2>Tool: Dead heat calculator</h2>
+<p>Type the stake and price, how many horses tied and how many paid places they share; it gives the stake kept and the returns.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 7, the Starting Price: what it is, who returns it, and how it compares with a price taken earlier.</p>
+<p class="next-link"><a class="fs-btn" href="/academy/horse-racing/module-7/">Module 7: Starting Price</a></p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/racing-engine.js"></script>
+<script src="/assets/racing-tools.js"></script>
+</body>
+</html>

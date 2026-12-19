@@ -42,6 +42,8 @@ academy/                            # Courses (see academy-courses.md)
     module-2/ … module-21/          # Lesson pages, as module-1/
   sports-betting/
     module-1/ … module-16/          # Lesson pages, as poker/module-1/; the course page only lists and sells them
+  horse-racing/
+    module-1/ … module-12/          # Lesson pages, as poker/module-1/; the course page only lists and sells them
   roulette/
     module-1/ … module-5/           # Lesson pages, as poker/module-1/; the course page only lists and sells them
   craps/
@@ -142,6 +144,8 @@ assets/
   tool-numbers.js                   # The one rounding rule for every figure a tool shows (nearest, decimals, shownSoThat), percent(), which never rounds a chance to a certainty, and atLeastOnce() and never() for the engines; tested by scripts/test-tool-numbers.js
   betting-engine.js                 # Betting prices (reading, converting, implied probability, profit and returns), markets (book, overround, margin, equal-return stakes, fair probabilities), expected value, accumulators, Poisson goals (score grid, match result, under/over, both teams to score), half-time/full-time, Asian handicap settlement and fair prices, staking (Kelly, bankroll growth, losing runs), how far luck moves a record and closing-line value, Kelly for several bets at once, exchange commission and lay liability, free-bet lay-offs, hedging and cash-out, and in-play chances; tested by scripts/test-betting-engine.js
   betting-tools.js                  # The Sports Betting lesson tools (odds, book, fair, acca, goals, htft, asian, stake, record, kellymulti, exchange, freebet, hedge, inplay), registered with lesson-tools.js
+  racing-engine.js                  # Horse racing: the Tattersalls Rule 4 table and deductions, each-way terms and settlement, dead heats, Harville place and order chances, counting forecasts, tricasts and full-cover bets and settling them, and a pool's dividend; tested by scripts/test-racing-engine.js
+  racing-tools.js                   # The Horse Racing Maths lesson tools (rprice, rbook, eachway, rplace, rule4, deadheat, sp, dutch, tricast, multiples, pool, rseason), registered with lesson-tools.js; they use betting-engine.js and racing-engine.js
   lottery-engine.js                 # Lottery games: exact line counts, every prize tier with or without a bonus ball, chances over several rounds, a line's value, ball counts and jackpot shares, rollovers, rolldowns and syndicates, saving, two-drum games and jackpot instalments; tested by scripts/test-lottery-engine.js
   lottery-tools.js                  # The Lottery lesson tools (lines, value, hot, rolldown, cost, annuity), registered with lesson-tools.js
   casino-engine.js                  # Roulette, craps and baccarat: bets and their edges, the wheels, runs, Martingale sessions, other staking systems, flat sessions, every craps bet, the pass line, odds and rolls per decision, the baccarat drawing rules and every shoe's chances, and slots: the GB stake and speed limits, the example game's reels and pay table counted, near misses, a second game for volatility, sessions and bankrolls worked exactly, free spins and progressive jackpots; tested by scripts/test-casino-engine.js
@@ -233,6 +237,8 @@ scripts/
   audit-seo.js                      # The full SEO report (node scripts/audit-seo.js); test-seo.js uses its readers
   test-poker-engine.js              # /assets/poker-engine.js against independent counts, a separate evaluator, a simulation and the lessons' own figures
   test-betting-tools.js             # Runs the Sports Betting tools on thousands of inputs; every line of working must give the result shown (working-check.js)
+  test-racing-engine.js             # /assets/racing-engine.js against the Tattersalls table, every order of small fields, brute-force counts of every bet, and simulation
+  test-racing-tools.js              # Runs the Horse Racing Maths tools on thousands of inputs; every line of working must give the result shown (working-check.js), and the Modules' examples come out as the lessons show them
   test-lottery-engine.js            # /assets/lottery-engine.js against Pascal's triangle, brute-force counts of every line of small games, UK Lotto's published odds and exact fractions
   test-lottery-tools.js             # Runs the Lottery tools on thousands of games; every line of working must give the result shown (working-check.js)
   test-casino-engine.js             # /assets/casino-engine.js against exact fractions, every sequence of results for short sessions, and simulation

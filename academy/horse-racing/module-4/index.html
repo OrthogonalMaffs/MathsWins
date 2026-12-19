@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chances of a place: Horse Racing Maths Module 4 | MathsWins</title>
+<meta name="description" content="Place chances in horse racing: the Harville model from win chances on an invented race, what each part of an each-way bet is worth, and the limits.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/horse-racing/module-4/">
+<meta property="og:title" content="Chances of a place: Horse Racing Maths Module 4">
+<meta property="og:description" content="Place chances in horse racing: the Harville model from win chances on an invented race, what each part of an each-way bet is worth, and the limits.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/horse-racing/module-4/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Chances of a place","description":"Place chances in horse racing: the Harville model from win chances on an invented race, what each part of an each-way bet is worth, and the limits.","url":"https://mathswins.co.uk/academy/horse-racing/module-4/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Horse Racing Maths","url":"https://mathswins.co.uk/academy/horse-racing/","offers":{"@type":"Offer","price":"4.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/horse-racing/04.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="horse-racing" data-module="4">
+
+<div class="kicker"><a href="/academy/horse-racing/">Horse Racing Maths</a> · Module 4</div>
+<h1>Chances of a place</h1>
+<p class="sub">From each runner's chance of winning to its chance of finishing in the places, with the Harville model, and what that says about each part of an each-way bet.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>In Module 2's invented race, the 10/1 runner has a fair chance of winning of 7.79%. It is an eight-runner race, so each-way pays three places.</p>
+<p>What is its chance of finishing in the first three? Three times 7.79%? And at a fifth the odds, is the place part of an each-way bet on it any better value than the win part?</p>
+<p>Section 1 answers the first question, section 3 the trap in the second, and section 2 the value.</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A runner's chance of a place adds up its chance of finishing first, second and third, and the Harville model gives each from the win chances alone.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>From winning to placing</div>
+<div><b>2</b>What each part is worth</div>
+<div><b>3</b>What the model leaves out</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the chance a runner finishes second, given which horse wins, with the Harville model.</li>
+<li>Read each runner's place chance in a race from the model.</li>
+<li>Work out what each part of an each-way bet is worth per pound at those chances.</li>
+<li>Say what the model leaves out.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Horse Racing Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="horse-racing.basic"></span></div><div class="range"><span data-tier-range="horse-racing.basic"></span></div><a class="buy" href="https://buy.stripe.com/cNi8wI9ff6pFaN5aqZcwg0O" data-link="horse-racing.basic" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="horse-racing.advanced"></span></div><div class="range"><span data-tier-range="horse-racing.advanced"></span></div><a class="buy" href="https://buy.stripe.com/4gMbIU9ff5lB4oH56Fcwg0P" data-link="horse-racing.advanced" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="horse-racing.master"></span></div><div class="range"><span data-tier-range="horse-racing.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQfZabnnbJZ5sL1Utcwg0Q" data-link="horse-racing.master" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/horse-racing/">See everything in Horse Racing Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>The place part of an each-way bet is priced by a fixed fraction of the win odds, not by the horse's chance of a place. Only a place chance tells you what that part is worth.</div>
+
+<h2><span class="num">1</span>From winning to placing</h2>
+<p>The fair chances of Module 2 say how likely each runner is to win. To be placed, a runner must finish first, second or third, so we need the chance of each.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The Harville model</dfn>: a way to work out the chance of any finishing order from the win chances alone. Once a horse has won, each remaining horse's chance of coming next is its win chance as a share of the win chances of the horses left.</p></div>
+<div class="box example"><span class="tag">Worked example: second behind the favourite</span>
+<p>The favourite's fair chance is 24.48%. If it wins, the other seven share the rest: 100% − 24.48% = 75.52%. The 10/1 runner's share of that:</p>
+<div class="mb">If the favourite wins, 10/1 next:
+  7.789% ÷ 75.519% = 10.31%</div>
+<p class="pln">Given that the favourite wins, the 10/1 runner is second 10.31% of the time, so the chance of that one order is 24.48% times 10.31%, about 2.5%. Add up every way the runner can finish second, and every way it can finish third, and you have its place chance.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"If the favourite is out of the way, my horse's chance of the next place is its share of what's left."</p></div>
+<p>Done for every order of the first three, the model gives these place chances for the invented race. (Source for the model: D. A. Harville, "Assigning probabilities to the outcomes of multi-entry competitions", <em>Journal of the American Statistical Association</em> 68, 1973.)</p>
+<div class="tw"><table><thead><tr><th>Price</th><th class="n">Win</th><th class="n">Placed (first three)</th></tr></thead>
+<tbody><tr><td>5/2</td><td class="n">24.48%</td><td class="n">63.94%</td></tr><tr><td>7/2</td><td class="n">19.04%</td><td class="n">54.57%</td></tr><tr><td>4/1</td><td class="n">17.14%</td><td class="n">50.66%</td></tr><tr><td>6/1</td><td class="n">12.24%</td><td class="n">38.95%</td></tr><tr><td>8/1</td><td class="n">9.52%</td><td class="n">31.43%</td></tr><tr><td>10/1</td><td class="n">7.79%</td><td class="n"><strong>26.29%</strong></td></tr><tr><td>14/1</td><td class="n">5.71%</td><td class="n">19.77%</td></tr><tr><td>20/1</td><td class="n">4.08%</td><td class="n">14.39%</td></tr></tbody></table></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Harville: the next place goes to a remaining runner in proportion to its win chance.</li>
+<li>In the invented race the 10/1 runner wins 7.79% of the time and is placed 26.29% of the time.</li></ol></div>
+
+<h2><span class="num">2</span>What each part is worth</h2>
+<p>A bet's value per pound is the chance it wins times what it returns, less the pound staked. For the win part, Module 2 showed that stakes paying £1,000 on every runner cost £1,167.10, so every win bet at these prices gets back the same share of its stake.</p>
+<div class="box example"><span class="tag">Worked example: each-way at 10/1, a fifth, three places</span>
+<div class="mb">Win part, per £1:
+  £1,000 ÷ £1,167.10 = 85.68%
+  85.68% − 100% = <span class="hl">-14.32%</span>
+
+Place part: 10/1 × a fifth
+  = 2/1, decimal 3
+Place part, per £1:
+  26.292% × 3 − 100%
+  = <span class="hl">-21.12%</span></div>
+<p class="pln">At these chances the win part loses -14.32% of each pound on average, the margin, and the place part loses -21.12%. Here the place part is the worse of the two.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"The place part pays a fixed fifth of the odds. Whether that's generous depends on the real chance of a place, not on the win price."</p></div>
+<p>That isn't a rule. The place part's price is fixed by the terms, while its chance depends on the whole field, so in some races, often ones where the betting is lopsided or the field is just big enough for an extra place, the place part can be the better of the two. The tool works it out for any race.</p>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Win part per £1: chance × decimal − 1. At proportional chances it is minus the margin, -14.32% here.</li>
+<li>Place part per £1: place chance × place decimal − 1: -21.12% for the 10/1 runner.</li></ol></div>
+
+<h2><span class="num">3</span>What the model leaves out</h2>
+<div class="box trap"><span class="tag">Trap question: three places, three times the chance?</span>
+<p>With three places paid, a runner's place chance is three times its win chance. Right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> Three times would be 23.4% for the 10/1 runner and 73.4% for the favourite. The model gives 26.29% and 63.94%: more than triple for the outsider, much less for the favourite, whose chance of finishing first is already counted once.</p>
+<div class="mb">10/1:  3 × 7.789% = 23.4%
+Favourite:  3 × 24.481% = 73.4%</div>
+<p class="pln">Tripling ignores that the places are shared: every horse placed is one place fewer for the rest.</p>
+</details></div>
+<p>The model is simple, and it is a model. Studies that have compared it with real results have found that it tends to overstate favourites' chances of being placed and understate outsiders'. It also takes the prices as the only information about the runners, so it knows nothing about a horse that runs on late or one that only ever wins or finishes nowhere.</p>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> In the invented race, what is the 20/1 shot's chance of finishing in the first three? The prices are the only information about the runners. Places go to runners in proportion to their win chances (the Harville model).</p>
+<p><strong>Q2.</strong> If the favourite wins, what is the chance the 10/1 runner finishes second? The prices are the only information about the runners. Places go to runners in proportion to their win chances (the Harville model).</p>
+<p><strong>Q3.</strong> At these chances, what is the place part of an each-way bet at 10/1, a fifth the odds, worth per pound? The prices are the only information about the runners. Places go to runners in proportion to their win chances (the Harville model).</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 14.39%.</strong> From the model's table: its win chance, 4.08%, plus every order in which it finishes second or third, comes to 14.39%.<br>
+<em>Think: "Read it off the model: the outsider's place chance is several times its win chance."</em></p>
+<p><strong>Q2. 10.31%.</strong> Its win chance as a share of the chances left once the favourite has won: 7.789% ÷ 75.519% = 10.31%.<br>
+<em>Think: "Take the favourite out; my horse's share of what's left."</em></p>
+<p><strong>Q3. -21.12%.</strong> The place part pays 2/1, decimal 3. Value: 26.292% × 3 − 100% = -21.12%.<br>
+<em>Think: "Place chance times what the place part returns, less the pound."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> a place chance is the win chance times the number of places. <span class="right">Right:</span> add up every way to finish first, second or third: 26.29%, not 23.4%.</li>
+<li><span class="wrong">Wrong:</span> the place part is always the safer, better-value half. <span class="right">Right:</span> it can be worse: -21.12% against -14.32% per pound here.</li>
+<li><span class="wrong">Wrong:</span> treating the model's figures as facts about a race. <span class="right">Right:</span> they are a model from the prices alone, and it tends to flatter favourites' place chances.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Harville, next place for runner k:
+  p(k) ÷ (sum of p of those left)
+Place chance = chance of first
+  + of second + of third
+  (every order counted)
+
+Value per £1 of a part:
+  chance × decimal − 1
+Place decimal:
+  win odds × fraction + 1</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A place chance is not a multiple of the win chance.</li>
+<li>The model uses only the prices and is known to flatter favourites' place chances.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="pct2" data-answer="0.6394100092251847">
+<p class="pq-q"><strong>1.</strong> In the invented race, what is the favourite's chance of finishing in the first three? The prices are the only information about the runners. Places go to runners in proportion to their win chances (the Harville model).</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>63.94%</strong></p>
+<p>From the model: 63.94%, against a win chance of 24.48%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.26291886977421736">
+<p class="pq-q"><strong>2.</strong> What is the 10/1 runner's chance of finishing in the first three? The prices are the only information about the runners. Places go to runners in proportion to their win chances (the Harville model).</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>26.29%</strong></p>
+<p>From the model: 26.29%, against a win chance of 7.79%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.10314341846758353">
+<p class="pq-q"><strong>3.</strong> If the favourite wins, what is the chance the 10/1 runner is second? The prices are the only information about the runners. Places go to runners in proportion to their win chances (the Harville model).</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>10.31%</strong></p>
+<p>Its win chance as a share of the chances left: 7.789% ÷ 75.519% = 10.31%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="-0.14317539199725804">
+<p class="pq-q"><strong>4.</strong> At these chances, what is the win part of any bet in this race worth per pound? The prices are the only information about the runners.</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>-14.32%</strong></p>
+<p>Stakes paying £1,000 on every runner cost £1,167.10: £1,000 ÷ £1,167.10 = 85.68%, and 85.68% − 100% = -14.32%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="-0.21124339067734788">
+<p class="pq-q"><strong>5.</strong> At these chances, what is the place part at 10/1, a fifth the odds, worth per pound? The prices are the only information about the runners. Places go to runners in proportion to their win chances (the Harville model).</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>-21.12%</strong></p>
+<p>26.292% × 3 − 100% = -21.12%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;More than three times&quot;,&quot;Exactly three times&quot;,&quot;Less than three times&quot;]" data-answer="More than three times">
+<p class="pq-q"><strong>6.</strong> With three places, is the 10/1 runner's place chance more or less than three times its win chance? The prices are the only information about the runners. Places go to runners in proportion to their win chances (the Harville model).</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>More than three times</strong></p>
+<p>Three times is 3 × 7.789% = 23.4%; the model gives 26.29%.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="rplace">
+<h2>Tool: Place chance calculator</h2>
+<p>Type every runner's price and the number of places paid; it gives each runner's place chance by the Harville model and the value per pound of each part of an each-way bet.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 5, where a horse is withdrawn before the off and Rule 4 takes a deduction from your winnings.</p>
+<p class="next-link"><a class="fs-btn" href="/academy/horse-racing/module-5/">Module 5: Rule 4 deductions</a></p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/racing-engine.js"></script>
+<script src="/assets/racing-tools.js"></script>
+</body>
+</html>

@@ -19,7 +19,7 @@
  *      chances.
  *   5. Counting: ordered and choose against brute-force counts; every named
  *      full-cover bet's line count against a count of the subsets; a full-cover
- *      return against a brute-force sum.
+ *      return, and its list of winning lines, against a brute-force sum.
  *   6. Pool dividend on a hand-worked pool.
  *
  *   node scripts/test-racing-engine.js

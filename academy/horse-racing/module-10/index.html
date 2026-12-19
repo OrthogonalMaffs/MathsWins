@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiples: Horse Racing Maths Module 10 | MathsWins</title>
+<meta name="description" content="Multiple bets in horse racing: doubles to accumulators, counting Yankees, Lucky 15s and Heinz bets, settling one, and the margin over several legs.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/horse-racing/module-10/">
+<meta property="og:title" content="Multiples: Horse Racing Maths Module 10">
+<meta property="og:description" content="Multiple bets in horse racing: doubles to accumulators, counting Yankees, Lucky 15s and Heinz bets, settling one, and the margin over several legs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/horse-racing/module-10/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Multiples","description":"Multiple bets in horse racing: doubles to accumulators, counting Yankees, Lucky 15s and Heinz bets, settling one, and the margin over several legs.","url":"https://mathswins.co.uk/academy/horse-racing/module-10/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Horse Racing Maths","url":"https://mathswins.co.uk/academy/horse-racing/","offers":{"@type":"Offer","price":"4.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/horse-racing/10.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="horse-racing" data-module="10">
+
+<div class="kicker"><a href="/academy/horse-racing/">Horse Racing Maths</a> · Module 10</div>
+<h1>Multiples</h1>
+<p class="sub">Joining bets on different races together: doubles, trebles and accumulators, the full-cover bets with names, how many bets each one is, and what the margin does over several legs.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You pick four horses in four invented races, at <strong>2/1</strong>, <strong>3/1</strong>, <strong>5/2</strong> and <strong>evens</strong>, and ask for a £1 <strong>Yankee</strong>. It costs £11.</p>
+<p>Three win; the 5/2 loses. What comes back?</p>
+<p>Section 1 counts the bets; section 2 settles this one.</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A full-cover bet is one bet for every way of choosing two or more of your selections (and, in some, each single too), so it is counted by choosing, settled by multiplying each winning combination's prices, and pays the margin once for every leg.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Counting the bets</div>
+<div><b>2</b>Settling a full-cover bet</div>
+<div><b>3</b>The margin over several legs</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Say what a double, a treble and an accumulator are.</li>
+<li>Count the bets in a Trixie, a Yankee, a Lucky 15 and the rest.</li>
+<li>Settle a full-cover bet when some selections lose.</li>
+<li>Work out how the margin builds up over several legs.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Horse Racing Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="horse-racing.basic"></span></div><div class="range"><span data-tier-range="horse-racing.basic"></span></div><a class="buy" href="https://buy.stripe.com/cNi8wI9ff6pFaN5aqZcwg0O" data-link="horse-racing.basic" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="horse-racing.advanced"></span></div><div class="range"><span data-tier-range="horse-racing.advanced"></span></div><a class="buy" href="https://buy.stripe.com/4gMbIU9ff5lB4oH56Fcwg0P" data-link="horse-racing.advanced" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="horse-racing.master"></span></div><div class="range"><span data-tier-range="horse-racing.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQfZabnnbJZ5sL1Utcwg0Q" data-link="horse-racing.master" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/horse-racing/">See everything in Horse Racing Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>A full-cover bet is many bets sold as one, and its cost is the stake times their number. Counting them, and seeing what the margin does to a multiple, puts the price of the bet in plain view.</div>
+
+<h2><span class="num">1</span>Counting the bets</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A multiple</dfn>: one bet on several horses in different races, which wins only if every one of them wins. Its returns go on to the next leg. Two horses make a <strong>double</strong>, three a <strong>treble</strong>, four or more an <strong>accumulator</strong>.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A full-cover bet</dfn>: every double, treble and larger multiple that can be made from your selections, each a separate bet at the same stake. Some also add every single: the Patent and the "Lucky" bets.</p></div>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>Choosing which two of four friends sit together: four for the first seat, three for the second, and halve it, because the same pair counted twice is still one pair.</p></div>
+<div class="box example"><span class="tag">Worked example: a Yankee is eleven bets</span>
+<div class="mb">Doubles:  4 × 3 ÷ 2 = 6
+Trebles:
+  4 × 3 × 2 ÷ 6 = 4
+Four-fold:  1
+Yankee:
+  6 + 4 + 1 = <span class="hl">11</span>
+Lucky 15:  11 + 4 = 15</div>
+<p class="pln">Four selections make 6 doubles, 4 trebles and one four-fold: 11 bets. Add the 4 singles and it is a Lucky 15.</p></div>
+<p>A quicker count: each selection is either in a bet or out of it. With four selections that is two choices four times over, less the one "bet" with nothing in it, and less the four singles if they are not included.</p>
+<div class="mb">With singles:
+  2 × 2 × 2 × 2 − 1
+  = 15
+Without:  15 − 4 = 11</div>
+<p class="pln">Four selections: 15 bets with the singles, 11 without. The same count gives every bet with a name.</p>
+<div class="tw"><table><thead><tr><th>Selections</th><th class="n">Without singles</th><th class="n">With singles</th></tr></thead>
+<tbody><tr><td>3</td><td class="n">Trixie: 4</td><td class="n">Patent: 7</td></tr><tr><td>4</td><td class="n">Yankee: 11</td><td class="n">Lucky 15: 15</td></tr><tr><td>5</td><td class="n">Canadian: 26</td><td class="n">Lucky 31: 31</td></tr><tr><td>6</td><td class="n">Heinz: 57</td><td class="n">Lucky 63: 63</td></tr><tr><td>7</td><td class="n">Super Heinz: 120</td><td class="n"></td></tr><tr><td>8</td><td class="n">Goliath: 247</td><td class="n"></td></tr></tbody></table></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Each horse is in or out: two, four, eight, sixteen ways. Take away the empty one, and the singles if they're not in."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A full-cover bet is every multiple of two or more of your selections; the "Lucky" bets add the singles.</li>
+<li>Four selections: a Yankee is 11 bets and a Lucky 15 is 15, so the cost is the stake times that.</li></ol></div>
+
+<h2><span class="num">2</span>Settling a full-cover bet</h2>
+<p>Every bet that includes a loser loses. Every bet made only of winners pays its stake times each winner's decimal price. Here the 5/2 lost, so only the bets made from the other three pay. Their decimal prices are 3, 4 and 2.</p>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">2/1 and 3/1:
+  £1 × 3 × 4 = £12.00
+2/1 and evens:
+  £1 × 3 × 2 = £6.00
+3/1 and evens:
+  £1 × 4 × 2 = £8.00
+The treble of the three:
+  £1 × 3 × 4 × 2
+  = £24.00
+Back:  £12.00 + £6.00 + £8.00 + £24.00
+  = <span class="hl">£50.00</span></div>
+<p class="pln">Three doubles and one treble pay: £50.00 back for £11.00 staked. The other seven bets each held the losing horse.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Cross out every bet with the loser in it. What's left: three doubles and a treble. Multiply the decimal prices in each and add."</p></div>
+<div class="box trap"><span class="tag">Trap question: all four to pay?</span>
+<p>A friend says a Lucky 15 pays nothing unless all four horses win. Right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> A Lucky 15 includes the four singles, so one winner pays its single: one winner at 2/1 returns £3.00 of the £15.00 staked. Two winners also pay their double. Only the four-fold needs all four.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Only the bets made entirely of winners pay; each returns the stake times its winners' decimal prices.</li>
+<li>Here £50.00 came back for £11.00 staked.</li></ol></div>
+
+<h2><span class="num">3</span>The margin over several legs</h2>
+<p>Module 2 showed a book over 100%: a bookmaker's prices pay less than fair. In a multiple that happens once for every leg, because each leg's returns go on to the next.</p>
+<p>Suppose, as an invented example, every race has a book of 110%, and the prices are cut in the same proportion on every runner. Then a single pays 90.91% of its fair return, and a multiple pays that share once per leg.</p>
+<div class="box example"><span class="tag">Worked example: a book of 110% on each leg</span>
+<div class="mb">Double:  110% × 110% = 121.00%
+Four-fold:  121.00% × 121.00%
+  = 146.41%
+Single pays:
+  100% ÷ 110% = 90.91%
+Double pays:
+  100% ÷ 121.00% = 82.64%
+Four-fold pays:
+  100% ÷ 146.41% = <span class="hl">68.30%</span></div>
+<p class="pln">With the same margin on each leg, a four-fold pays only 68.30% of its fair return, where a single pays 90.91%.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Is a multiple always worse than singles?</p>
+<p>Not as arithmetic alone: a multiple is worth having only if the chances you see beat the prices on every leg, and the margin makes that harder with each leg added. This module makes no claim either way about any real bet.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> How many bets is a Trixie, on 3 selections?</p>
+<p><strong>Q2.</strong> In the opening Yankee, only the 2/1 and the 3/1 win. What comes back?</p>
+<p><strong>Q3.</strong> With a book of 110% on each leg, what share of its fair return does a double pay?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 4.</strong> Three doubles and one treble. By the quick count: 7 − 3 = 4.<br>
+<em>Think: "Two, four, eight ways; take away the empty one and the three singles."</em></p>
+<p><strong>Q2. £12.00.</strong> Only their double pays: £1 × 3 × 4 = £12.00.<br>
+<em>Think: "Every bet with a loser in it is gone. One double is left."</em></p>
+<p><strong>Q3. 82.64%.</strong> 110% × 110% = 121.00%, and 100% ÷ 121.00% = 82.64%.<br>
+<em>Think: "The margin once per leg: square the book, then divide."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> thinking a £1 Yankee costs £1. <span class="right">Right:</span> it is 11 bets, so £11.</li>
+<li><span class="wrong">Wrong:</span> thinking a Lucky 15 needs every horse to win. <span class="right">Right:</span> one winner pays its single.</li>
+<li><span class="wrong">Wrong:</span> treating a multiple's margin as one race's margin. <span class="right">Right:</span> it is paid once per leg: a four-fold pays 68.30% of fair here.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Bets with singles on n:
+  2 × 2 × … (n times) − 1
+Without singles: that, less n
+A winning multiple returns:
+  stake × each decimal price
+Share of fair over legs:
+  100% ÷ (book × book × …)</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The margin is paid once per leg, so it builds up in a multiple.</li>
+<li>With a book of 110% on each leg, a four-fold pays 68.30% of its fair return.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 5 correct</p>
+<div class="box pq" data-format="int" data-answer="11">
+<p class="pq-q"><strong>1.</strong> How many bets is a Yankee?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>11</strong></p>
+<p>6 doubles, 4 trebles and one four-fold: 6 + 4 + 1 = 11.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="57">
+<p class="pq-q"><strong>2.</strong> How many bets is a Heinz, on 6 selections?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>57</strong></p>
+<p>Every multiple of two or more of six: 63 − 6 = 57.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="50">
+<p class="pq-q"><strong>3.</strong> What does the opening £1 Yankee return, with the 5/2 losing?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£50.00</strong></p>
+<p>£12.00 + £6.00 + £8.00 + £24.00 = £50.00.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Yes, its single&quot;,&quot;No, nothing&quot;]" data-answer="Yes, its single">
+<p class="pq-q"><strong>4.</strong> Does a Lucky 15 pay anything when only one horse wins?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Yes, its single</strong></p>
+<p>A Lucky 15 includes the four singles, so one winner returns its single.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.6830134553650704">
+<p class="pq-q"><strong>5.</strong> With a book of 110% on each of four legs, what share of its fair return does the four-fold pay?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>68.30%</strong></p>
+<p>121.00% × 121.00% = 146.41%, and 100% ÷ 146.41% = 68.30%.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="multiples">
+<h2>Tool: Multiple bet calculator</h2>
+<p>Type your selections' prices, choose the bet and say which won; it counts the bets, settles them and shows what the margin does over the legs.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 11, where the price is not fixed when you bet: pool betting.</p>
+<p class="next-link"><a class="fs-btn" href="/academy/horse-racing/module-11/">Module 11: Pool betting</a></p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/racing-engine.js"></script>
+<script src="/assets/racing-tools.js"></script>
+</body>
+</html>

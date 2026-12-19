@@ -27,6 +27,9 @@ const TABLE = [
   ['price_1TBD7r5tIQAZCUbiX1fxwsrc', 'mw_access_sports-betting', 'basic', false, 'sports-betting', 'basic', 6.99],
   ['price_1TBD7r5tIQAZCUbiVM9iLG2c', 'mw_access_sports-betting', 'advanced', false, 'sports-betting', 'advanced', 12.99],
   ['price_1TBD7r5tIQAZCUbiL0OkahYM', 'mw_access_sports-betting', 'master', false, 'sports-betting', 'master', 17.99],
+  ['price_1UnkJP5tIQAZCUbihlD6UT46', 'mw_access_horse-racing', 'basic', false, 'horse-racing', 'basic', 4.99],
+  ['price_1UnkJP5tIQAZCUbie4nN7ZMP', 'mw_access_horse-racing', 'advanced', false, 'horse-racing', 'advanced', 8.99],
+  ['price_1UnkJP5tIQAZCUbib61e1oSL', 'mw_access_horse-racing', 'master', false, 'horse-racing', 'master', 12.99],
   ['price_1TBD8N5tIQAZCUbi4EmFO8rn', 'mw_access_trading', 'basic', false, 'trading', 'basic', 6.99],
   ['price_1TBD9w5tIQAZCUbi7p73J7Lx', 'mw_access_trading', 'advanced', false, 'trading', 'advanced', 12.99],
   ['price_1TBcg35tIQAZCUbiM33j8rrH', 'mw_access_crypto-trading', 'basic', false, 'crypto-trading', 'basic', 9.99],
@@ -55,8 +58,8 @@ const fakeConsole = { warn: (msg) => warnings.push(String(msg)) };
 const { PRICE_MAP, mapPrice } = new Function('console', `${m[1]}\nreturn { PRICE_MAP, mapPrice };`)(fakeConsole);
 
 // --- 1. mapping ---
-assert.equal(TABLE.length, 27);
-assert.equal(Object.keys(PRICE_MAP).length, 27, 'PRICE_MAP must hold exactly the 27 contracted IDs');
+assert.equal(TABLE.length, 30);
+assert.equal(Object.keys(PRICE_MAP).length, 30, 'PRICE_MAP must hold exactly the 30 contracted IDs');
 for (const [id, key, value, premium] of TABLE) {
   const expected = premium ? { key, value, premium: true } : { key, value };
   assert.deepEqual(mapPrice({ price: { id } }), expected, id);
