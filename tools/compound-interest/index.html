@@ -120,7 +120,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 {"@context":"https://schema.org","@type":"WebApplication","name":"Compound Interest Calculator","url":"https://mathswins.co.uk/tools/compound-interest/","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does compound interest work?","acceptedAnswer":{"@type":"Answer","text":"You earn interest on your interest. £1,000 at 5% becomes £1,050 after year one, then £1,102.50 after year two — the £50 interest also earns interest."}},{"@type":"Question","name":"What's the difference between simple and compound interest?","acceptedAnswer":{"@type":"Answer","text":"Simple interest is calculated on the original amount only. Compound interest includes previous interest. Over long periods, the difference is enormous."}},{"@type":"Question","name":"How long does it take to double my money?","acceptedAnswer":{"@type":"Answer","text":"Use the Rule of 72: divide 72 by the interest rate. At 6%, your money doubles in approximately 12 years."}},{"@type":"Question","name":"How often should interest compound?","acceptedAnswer":{"@type":"Answer","text":"The more frequently the better. Daily compounding beats monthly, which beats annual. The difference is small but adds up over decades."}},{"@type":"Question","name":"What's the effect of inflation on compound interest?","acceptedAnswer":{"@type":"Answer","text":"If inflation is 3% and your return is 5%, your real return is roughly 2%. Always think in real (inflation-adjusted) terms."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does compound interest work?","acceptedAnswer":{"@type":"Answer","text":"You earn interest on your interest. £1,000 at 5% becomes £1,050.00 after year one, then £1,102.50 after year two — the £50.00 interest also earns interest."}},{"@type":"Question","name":"What's the difference between simple and compound interest?","acceptedAnswer":{"@type":"Answer","text":"Simple interest is calculated on the original amount only. Compound interest includes previous interest. Over long periods, the difference is enormous."}},{"@type":"Question","name":"How long does it take to double my money?","acceptedAnswer":{"@type":"Answer","text":"Use the Rule of 72: divide 72 by the interest rate. At 6%, your money doubles in approximately 12 years."}},{"@type":"Question","name":"How often should interest compound?","acceptedAnswer":{"@type":"Answer","text":"The more frequently the better. Daily compounding beats monthly, which beats annual. The difference is small but adds up over decades."}},{"@type":"Question","name":"What's the effect of inflation on compound interest?","acceptedAnswer":{"@type":"Answer","text":"If inflation is 3% and your return is 5%, your real return is roughly 2%. Always think in real (inflation-adjusted) terms."}}]}
 </script>
 </head>
 <body class="fs fs-page fs-tool">
@@ -232,10 +232,24 @@ function calculate(){
   `;
 }
 calculate();
+
+// ── The worked examples' figures (data-worked="<name>"), from /assets/money-engine.js;
+// each span's text in the HTML is the same figure, for a reader without
+// JavaScript (scripts/test-money-tools.js).
+function workedFigures() {
+  // £1,000 at 5% a year, compounded once a year
+  return { y1: fmt(mwMoney.growth(1000, 0.05, 1)), y2: fmt(mwMoney.growth(1000, 0.05, 2)), i1: fmt(mwMoney.growth(1000, 0.05, 1) - 1000) };
+}
+function fillWorkedExample() {
+  const figures = workedFigures();
+  document.querySelectorAll('[data-worked]').forEach(function (el) { el.textContent = figures[el.getAttribute('data-worked')]; });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fillWorkedExample);
+else fillWorkedExample();
 </script>
 <div class="faq-section">
 <h2 class="faq-title">Frequently asked questions</h2>
-<details class="faq-item"><summary>How does compound interest work?</summary><p>You earn interest on your interest. £1,000 at 5% becomes £1,050 after year one, then £1,102.50 after year two — the £50 interest also earns interest.</p></details>
+<details class="faq-item"><summary>How does compound interest work?</summary><p>You earn interest on your interest. £1,000 at 5% becomes <span data-worked="y1">£1,050.00</span> after year one, then <span data-worked="y2">£1,102.50</span> after year two — the <span data-worked="i1">£50.00</span> interest also earns interest.</p></details>
 <details class="faq-item"><summary>What's the difference between simple and compound interest?</summary><p>Simple interest is calculated on the original amount only. Compound interest includes previous interest. Over long periods, the difference is enormous.</p></details>
 <details class="faq-item"><summary>How long does it take to double my money?</summary><p>Use the Rule of 72: divide 72 by the interest rate. At 6%, your money doubles in approximately 12 years.</p></details>
 <details class="faq-item"><summary>How often should interest compound?</summary><p>The more frequently the better. Daily compounding beats monthly, which beats annual. The difference is small but adds up over decades.</p></details>

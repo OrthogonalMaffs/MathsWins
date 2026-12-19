@@ -95,7 +95,7 @@
       "name": "Should I save or pay off debt first?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If your debt APR is higher than your savings interest rate, paying off debt first is mathematically better. But always keep a small emergency fund (£1,000) before aggressively paying down debt."
+        "text": "If your debt APR is higher than your savings interest rate, paying off debt first is mathematically better."
       }
     },
     {
@@ -316,7 +316,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <h3>Monthly interest</h3>
   <p>Every month, each debt accrues interest at its monthly rate. In the UK an APR is an effective yearly rate: the FCA's rules for working it out compound the monthly charges (<a href="https://handbook.fca.org.uk/handbook/concapp1/concapp1s2">FCA Handbook, CONC App 1.2</a>). So the monthly rate is the one that compounds to the APR over twelve months, not the APR divided by twelve:</p>
   <div class="formula">Monthly rate = (1 + APR) to the power 1/12, less 1<br>Monthly interest = Balance &times; monthly rate</div>
-  <p>A &pound;5,000 credit card at 22.9% APR has a monthly rate of 1.73%, so it generates &pound;86.66 in interest in the first month. That is money which reduces nothing &mdash; it just services the cost of borrowing. (Dividing the APR by twelve would give &pound;95.42, which overstates it.)</p>
+  <p>A &pound;5,000 credit card at 22.9% APR has a monthly rate of 1.73%, so it generates <span data-worked="firstMonth">&pound;86.66</span> in interest in the first month. That is money which reduces nothing &mdash; it just services the cost of borrowing. (Dividing the APR by twelve would give &pound;95.42, which overstates it.)</p>
 
   <h3>The snowball vs avalanche difference</h3>
   <p>Both methods pay the same minimum payments on every debt. The only difference is where the <strong>extra</strong> payment goes:</p>
@@ -324,7 +324,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <p><strong>Avalanche:</strong> Extra goes to the highest APR. This minimises total interest paid because you are attacking the most expensive debt first. Mathematically optimal, but the first payoff can take longer.</p>
 
   <h3>Why compounding makes high-APR debt so expensive</h3>
-  <p>Interest compounds monthly. Each month's interest is added to the balance, and next month you pay interest on that interest. At 22.9% APR, a &pound;5,000 balance left untouched grows to &pound;6,145 in one year &mdash; you owe &pound;1,145 more without borrowing a penny. Because the APR is an effective rate, that is simply 22.9% of the balance.</p>
+  <p>Interest compounds monthly. Each month's interest is added to the balance, and next month you pay interest on that interest. At 22.9% APR, a &pound;5,000 balance left untouched grows to <span data-worked="year">&pound;6,145</span> in one year &mdash; you owe <span data-worked="yearInterest">&pound;1,145</span> more without borrowing a penny. Because the APR is an effective rate, that is simply 22.9% of the balance.</p>
   <p>This is why the avalanche method saves money: it stops the most aggressive compounding first.</p>
 
   <div class="worked">
@@ -373,7 +373,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">Should I save or pay off debt first?</div>
-    <div class="faq-a"><p>If your debt APR is higher than your savings interest rate, paying off debt first is mathematically better. But always keep a small emergency fund (&pound;1,000) before aggressively paying down debt.</p></div>
+    <div class="faq-a"><p>If your debt APR is higher than your savings interest rate, paying off debt first is mathematically better.</p></div>
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">What about loans where interest is added upfront?</div>
@@ -711,6 +711,19 @@ function toggleFaq(el) {
 addDebtRow('Credit card', '', '', '');
 addDebtRow('Car loan', '', '', '');
 addDebtRow('Store card', '', '', '');
+
+// ── The worked examples' figures (data-worked="<name>"), from /assets/money-engine.js;
+// each span's text in the HTML is the same figure, for a reader without
+// JavaScript (scripts/test-money-tools.js). £5,000 at 22.9% APR.
+function workedFigures() {
+  const r = mwMoney.monthlyFromApr(0.229), year = mwMoney.growth(5000, r, 12);
+  return { firstMonth: fmt(5000 * r), year: fmtShort(year), yearInterest: fmtShort(year - 5000) };
+}
+function fillWorkedExample() {
+  const figures = workedFigures();
+  document.querySelectorAll('[data-worked]').forEach(function (el) { el.textContent = figures[el.getAttribute('data-worked')]; });
+}
+fillWorkedExample();
 </script>
 <!-- LESSON-LINKS -->
 <h2 class="fs-band">Modules that teach this</h2>

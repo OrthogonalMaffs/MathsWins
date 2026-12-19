@@ -191,6 +191,11 @@
     // earnings-trigger-and-qualifying-earnings-band-for-202627 and
     // gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay. Checked 15 Dec 2026.
     autoEnrolment: { trigger: 10000, lower: 6240, upper: 50270, minimumTotal: 0.08, minimumEmployer: 0.03 },
+    // The full new State Pension: fullWeekly a week for 2026/27; a year is weeks
+    // of it (yearly() below). Source: gov.uk/new-state-pension/what-youll-get and
+    // gov.uk/government/publications/benefit-and-pension-rates-2026-to-2027
+    // (Full rate, 2025/26 230.25, 2026/27 241.30). Checked 19 Dec 2026.
+    statePension: { fullWeekly: 241.30, weeks: 52 },
     // Childcare, England. taxFree: Tax-Free Childcare adds rate (£2 for every £8
     // paid in) up to cap a year (quarterCap a quarter) for each child, or
     // disabledCap (disabledQuarterCap) for a disabled child; a child counts until
@@ -374,6 +379,12 @@
     }
     total += (surcharge ? surcharge.tax : 0) + (nonResident ? nonResident.tax : 0);
     return { rows: rows, firstTime: firstTime, surcharge: surcharge, nonResident: nonResident, total: total };
+  };
+
+  // The full new State Pension for a year: the weekly rate times the weeks,
+  // to the penny.
+  T.statePensionYearly = function () {
+    return Math.round(T.statePension.fullWeekly * T.statePension.weeks * 100) / 100;
   };
 
   // Tax on buying a home: the total of propertyTaxBands.

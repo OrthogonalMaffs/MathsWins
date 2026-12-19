@@ -55,12 +55,12 @@
       "name": "How much pension do I need to retire?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A common rule of thumb is 67% of your pre-retirement salary. So if you earn £35,000, aim for ~£23,000/year in retirement. This calculator shows you whether you're on track."
+        "text": "How much you need depends on the income you want. This calculator compares against 67% of salary as its own example target: on £35,000, that is £23,450 a year. This calculator shows you whether you're on track."
       }
     },
     {
       "@type": "Question",
-      "name": "What is the 4% rule?",
+      "name": "How long will my pension pot last?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "This calculator shows the pot. How long a pot lasts depends on what you take out, investment returns and how long you live; the Pension maths topic works through annuities and drawdown."
@@ -84,10 +84,10 @@
     },
     {
       "@type": "Question",
-      "name": "What is the state pension in 2025/26?",
+      "name": "What is the full new State Pension?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The full new state pension is £11,502 per year (£221.20 per week). You need 35 qualifying years of National Insurance to get the full amount. This calculator adds the state pension to your private pension income."
+        "text": "The full new State Pension for 2026/27 is £241.30 a week, £12,547.60 a year. You need 35 qualifying years of National Insurance to get the full amount. This calculator adds the state pension to your private pension income."
       }
     },
     {
@@ -334,7 +334,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <p>If you earn &pound;35,000 and your employer matches up to 5%, that is &pound;1,750 per year in free money. Over 32 years at 5% growth, that employer match alone grows to roughly <span data-worked="match">&pound;134,766</span>. Not contributing enough to get the full employer match is leaving salary on the table.</p>
 
   <h3>The State Pension as your foundation</h3>
-  <p>The full new state pension is &pound;11,502 per year (2025/26). It provides a baseline &mdash; but it replaces only about 33% of the average UK salary. Think of it as the foundation, not the whole building. Your private pension needs to fill the gap between the state pension and the income you actually want in retirement.</p>
+  <p>The full new State Pension is <span data-worked="statePensionYear">&pound;12,547.60</span> a year (<span data-tax="year">2026/27</span>). It provides a baseline &mdash; but it replaces only about 33% of the average UK salary. Think of it as the foundation, not the whole building. Your private pension needs to fill the gap between the state pension and the income you actually want in retirement.</p>
 
   <div class="worked">
     <h4>Worked example: 30-year-old on &pound;35,000</h4>
@@ -361,12 +361,12 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
         <tr><td>Investment growth</td><td><span data-worked="growth">&pound;228,074</span></td></tr>
         <tr><td>Final pot at 67</td><td class="highlight"><span data-worked="pot">&pound;339,674</span></td></tr>
         <tr><td>Annual withdrawal (4%)</td><td><span data-worked="withdrawal">&pound;13,587</span></td></tr>
-        <tr><td>State pension</td><td>&pound;11,502</td></tr>
-        <tr><td>Total retirement income</td><td class="highlight"><span data-worked="income">&pound;25,089</span>/year</td></tr>
-        <tr><td>Salary replacement</td><td><span data-worked="replacement">71.7%</span></td></tr>
+        <tr><td>State pension</td><td><span data-worked="statePension">&pound;12,548</span></td></tr>
+        <tr><td>Total retirement income</td><td class="highlight"><span data-worked="income">&pound;26,135</span>/year</td></tr>
+        <tr><td>Salary replacement</td><td><span data-worked="replacement">74.7%</span></td></tr>
       </tbody>
     </table>
-    <p>At <span data-worked="replacement">71.7%</span> replacement, this person is <span data-worked="versus">above</span> the 67% rule of thumb.</p>
+    <p>At <span data-worked="replacement">74.7%</span> replacement, this person is <span data-worked="versus">above</span> the 67% of salary this calculator compares against.</p>
   </div>
 
   <div class="pln">The mathematics are unambiguous: time in the market matters more than the amount you invest. A 25-year-old contributing &pound;100/month will comfortably beat a 45-year-old contributing &pound;300/month. If you are reading this and you are young &mdash; start now. Even a small amount. The maths will do the heavy lifting.</div>
@@ -378,10 +378,10 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <h2>Frequently asked questions</h2>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">How much pension do I need to retire?</div>
-    <div class="faq-a"><p>A common rule of thumb is 67% of your pre-retirement salary. So if you earn &pound;35,000, aim for ~&pound;23,000/year in retirement. This calculator shows you whether you're on track.</p></div>
+    <div class="faq-a"><p>How much you need depends on the income you want. This calculator compares against 67% of salary as its own example target: on &pound;35,000, that is &pound;23,450 a year. This calculator shows you whether you're on track.</p></div>
   </div>
   <div class="faq-item">
-    <div class="faq-q" onclick="toggleFaq(this)">What is the 4% rule?</div>
+    <div class="faq-q" onclick="toggleFaq(this)">How long will my pension pot last?</div>
     <div class="faq-a"><p>This calculator shows the pot. How long a pot lasts depends on what you take out, investment returns and how long you live; the <a href="/everyday/pensions/module-4/" style="color:var(--sky)">Pension maths topic</a> works through annuities and drawdown.</p></div>
   </div>
   <div class="faq-item">
@@ -393,8 +393,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <div class="faq-a"><p>Yes &mdash; and it is essentially free money. If your employer matches up to 5%, not contributing at least 5% is leaving salary on the table. This calculator includes both your and your employer's contributions.</p></div>
   </div>
   <div class="faq-item">
-    <div class="faq-q" onclick="toggleFaq(this)">What is the state pension in 2025/26?</div>
-    <div class="faq-a"><p>The full new state pension is &pound;11,502 per year (&pound;221.20 per week). You need 35 qualifying years of National Insurance to get the full amount. This calculator adds the state pension to your private pension income.</p></div>
+    <div class="faq-q" onclick="toggleFaq(this)">What is the full new State Pension?</div>
+    <div class="faq-a"><p>The full new State Pension for <span data-tax="year">2026/27</span> is <span data-tax="statePension.fullWeekly">&pound;241.30</span> a week, <span data-worked="statePensionYear">&pound;12,547.60</span> a year. You need 35 qualifying years of National Insurance to get the full amount. This calculator adds the state pension to your private pension income.</p></div>
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">When can I access my pension?</div>
@@ -412,7 +412,8 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <script src="/assets/tax-rates.js"></script><script src="/assets/tool-numbers.js"></script><script src="/assets/money-engine.js"></script>
 <script>
-const STATE_PENSION = 11502;
+// The full new State Pension for a year, from the tax table (/assets/tax-rates.js)
+const STATE_PENSION = MW_TAX.statePensionYearly();
 const WITHDRAWAL_RATE = 0.04;
 
 function fmt(n) {
@@ -629,7 +630,7 @@ function calculate() {
         <span class="bd-val">${fmt(r.withdrawalIncome)}</span>
       </div>
       <div class="breakdown-row">
-        <span class="bd-label">State pension (2025/26 full new state pension)</span>
+        <span class="bd-label">State pension (${MW_TAX.year} full new State Pension)</span>
         <span class="bd-val">${fmt(r.statePension)}</span>
       </div>
       <div class="breakdown-row total">
@@ -651,7 +652,6 @@ function calculate() {
       <p>
         This calculator provides estimates only and is not financial advice.<br>
         Investment returns are not guaranteed &mdash; your pot could go up or down.<br>
-        The 4% rule is a guideline, not a guarantee.<br>
         State pension age and amount may change in future.<br>
         Consider speaking to a qualified financial adviser for personalised advice.
       </p>
@@ -677,7 +677,8 @@ function workedFigures() {
     early: fmt(early), late: fmt(late), extra: fmt(early - late), extraGrowth: fmt(early - late - 100 * 12 * 10),
     match: fmt(mwMoney.futureValue(0, 35000 * 5 / 100 / 12, g, 12 * 32)),
     contributions: fmt(ex.totalContributions), growth: fmt(ex.investmentGrowth), pot: fmt(ex.finalPot),
-    withdrawal: fmt(ex.withdrawalIncome), income: fmt(ex.annualIncome),
+    withdrawal: fmt(ex.withdrawalIncome), statePension: fmt(ex.statePension), income: fmt(ex.annualIncome),
+    statePensionYear: fmtFull(MW_TAX.statePensionYearly()),
     replacement: fmtPct(ex.salaryReplacement), versus: ex.salaryReplacement >= 67 ? 'above' : 'below'
   };
 }

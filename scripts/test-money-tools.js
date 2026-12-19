@@ -274,19 +274,17 @@ if (dsRows.length === 3 && dsText) {
   check(+dsText[2] === dsExtra + dsRows[0].minimum && +dsText[4] === dsExtra + dsRows[0].minimum + dsRows[1].minimum + dsRows[2].minimum, 'debt-snowball: the freed-up payments in the worked example add up');
 }
 
-// 6. Worked examples show the engine's figures (Q58). A figure the engine works
-// out is written in the page's text only inside a data-worked (or savings-goal's
-// data-saving) span that the page fills from the engine on load, and the span's
-// own text, for a reader without JavaScript, is that same figure. A pound
-// figure anywhere else in a money tool's text is one the example states (an
-// input, a fact, or plain arithmetic on inputs), listed in STATED with nothing
-// else needed, or an engine figure still typed, listed in TYPED_ENGINE_FIGURES,
-// which may only shrink: each awaits its own contract (the other five tools
-// were outside Q58).
+// 6. Worked examples show the engine's figures (Q58, Q59). A figure the engine
+// works out is written in a money tool's text only inside a data-worked (or
+// savings-goal's data-saving; a tax-table figure, data-tax) span that the page fills from the engine on load,
+// and the span's own text, for a reader without JavaScript, is that same
+// figure. Every other pound figure in a money tool's text is one the example
+// states (an input, a fact, or plain arithmetic on inputs), listed in STATED.
+// There are no exceptions.
 function bodyFigures(html) {
   var body = html.replace(/<head>[\s\S]*?<\/head>/, '').replace(/<script[\s\S]*?<\/script>/g, '')
     .replace(/<!-- LESSON-LINKS -->[\s\S]*?<!-- \/LESSON-LINKS -->/, '')
-    .replace(/<span data-(?:worked|saving)="[^"]*">[^<]*<\/span>/g, '');
+    .replace(/<span data-(?:worked|saving|tax)="[^"]*">[^<]*<\/span>/g, '');
   var out = [], re = /(?:&pound;|£)(\d[\d,]*(?:\.\d+)?)/g, m;
   while ((m = re.exec(body))) { var f = m[1].replace(/[,.]$/, ''); if (out.indexOf(f) === -1) out.push(f); }
   return out;
@@ -295,58 +293,85 @@ var STATED = {
   'compound-interest': ['1,000'],
   'mortgage-overpayment': ['200,000', '200'],
   'savings-goal': ['200', '12,000', '100', '2,400', '24,000'],
-  'debt-snowball': ['50', '5,000', '95.42', '200', '800', '25', '4,200', '85', '8,500', '180', '225', '490', '1,000'],
-  'pension-gap': ['100', '50,400', '38,400', '12,000', '35,000', '1,750', '11,502', '8,000', '145.83', '87.50', '300', '23,000', '221.20'],
+  'debt-snowball': ['50', '5,000', '95.42', '200', '800', '25', '4,200', '85', '8,500', '180', '225', '490'],
+  'pension-gap': ['100', '50,400', '38,400', '12,000', '35,000', '1,750', '8,000', '145.83', '87.50', '300', '23,450'],
   'habit-cost': ['14', '4', '1,460', '5,110', '51,100'],
-  'rent-vs-buy': ['1,200', '30,000', '270,000', '2,500', '300,000', '125,000', '250,001', '925,000', '60,000']
-};
-var TYPED_ENGINE_FIGURES = {
-  'compound-interest': ['1,050', '1,102.50', '50'],
-  'mortgage-overpayment': ['45,000'],
-  'savings-goal': ['3,800', '1,400', '29,490', '5,490', '25,000'],
-  'debt-snowball': ['86.66', '6,145', '1,145'],
-  'rent-vs-buy': ['1,619', '2,184', '437,000', '162,637', '473,486', '203,486', '627,892', '1,578', '1,125', '453']
+  'rent-vs-buy': ['1,200', '30,000', '270,000', '300,000', '125,000', '250,001', '925,000', '60,000']
 };
 TOOLS.forEach(function (slug) {
   var figs = bodyFigures(fs.readFileSync(path.join(ROOT, 'tools', slug, 'index.html'), 'utf8'));
-  var stated = STATED[slug] || [], typed = TYPED_ENGINE_FIGURES[slug] || [];
+  var stated = STATED[slug] || [];
   figs.forEach(function (f) {
-    check(stated.indexOf(f) !== -1 || typed.indexOf(f) !== -1, 'tools/' + slug + ' types £' + f + ' in its text: a figure the engine works out goes in a data-worked span filled from the engine; a figure the example states goes in STATED');
+    check(stated.indexOf(f) !== -1, 'tools/' + slug + ' types £' + f + ' in its text: a figure the engine works out goes in a data-worked span filled from the engine; a figure the example states goes in STATED');
   });
-  stated.concat(typed).forEach(function (f) {
-    check(figs.indexOf(f) !== -1, 'tools/' + slug + ': £' + f + ' is listed but no longer typed in the page: remove it from the list');
+  stated.forEach(function (f) {
+    check(figs.indexOf(f) !== -1, 'tools/' + slug + ': £' + f + ' is in STATED but no longer typed in the page: remove it');
   });
 });
-['pension-gap', 'habit-cost'].forEach(function (slug) {
-  check(!TYPED_ENGINE_FIGURES[slug], 'tools/' + slug + ' types no engine figure (Q58)');
+
+// Each page's data-worked spans: the typed text is the page's workedFigures(),
+// and the page fills each span from it.
+var TAX = (function () { var box = { window: {} }; require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'assets', 'tax-rates.js'), 'utf8'), box); return box.window.MW_TAX; })();
+var WORKED = {};
+TOOLS.forEach(function (slug) {
   var html = fs.readFileSync(path.join(ROOT, 'tools', slug, 'index.html'), 'utf8');
   var spans = [], re = /<span data-worked="([\w]+)">([^<]*)<\/span>/g, m;
   while ((m = re.exec(html))) spans.push([m[1], m[2].replace(/&pound;/g, '£')]);
   check(spans.length > 0, 'tools/' + slug + ' has data-worked spans');
   var page = harness.load('tools/' + slug + '/index.html');
-  var figures = JSON.parse(page.run('JSON.stringify(workedFigures())'));
+  var figures = WORKED[slug] = JSON.parse(page.run('JSON.stringify(workedFigures())'));
   spans.forEach(function (x) {
     check(figures[x[0]] === x[1], 'tools/' + slug + ': data-worked="' + x[0] + '" is typed ' + x[1] + ', the engine gives ' + figures[x[0]]);
   });
-  // The page fills each span from workedFigures().
+  var fill = page.run('typeof fillWorkedFigures === "function" ? "fillWorkedFigures" : "fillWorkedExample"');
   page.run('var __spans = ' + JSON.stringify(spans.map(function (x) { return x[0]; })) + '.map(function (k) { return { getAttribute: function () { return k; }, textContent: "" }; });' +
-    ' document.querySelectorAll = function (s) { return s === "[data-worked]" ? __spans : []; }; fillWorkedExample();');
+    ' document.querySelectorAll = function (s) { return s === "[data-worked]" ? __spans : []; }; ' + fill + '();');
   var filled = page.run('__spans.map(function (e) { return e.textContent; })');
   spans.forEach(function (x, i) { check(filled[i] === figures[x[0]], 'tools/' + slug + ': the page fills data-worked="' + x[0] + '" with ' + filled[i]); });
-  // The figures, worked here from the engine directly.
-  var g5 = engine.monthlyRate(0.05, 'effective'), g7 = engine.monthlyRate(0.07, 'effective');
-  function pounds(x) { return '£' + Math.round(x).toLocaleString('en-GB'); }
-  var want = slug === 'pension-gap'
-    ? { early: pounds(engine.futureValue(0, 100, g5, 504)), late: pounds(engine.futureValue(0, 100, g5, 384)), pot: pounds(engine.futureValue(8000, 35000 * 0.08 / 12, g5, 444)), match: pounds(engine.futureValue(0, 1750 / 12, g5, 384)) }
-    : { coffee30: pounds(engine.futureValue(0, 4 * 30.44, g7, 360)), smoke10: pounds(engine.futureValue(0, 14 * 30.44, g7, 120)), smoke40: pounds(engine.futureValue(0, 14 * 30.44, g7, 480)) };
-  Object.keys(want).forEach(function (k) { check(figures[k] === want[k], 'tools/' + slug + ': ' + k + ' is ' + figures[k] + ', the engine gives ' + want[k]); });
-  // FAQPage JSON-LD cannot hold a span: an engine figure there is checked here.
-  if (slug === 'habit-cost') {
-    var ld = (/<script type="application\/ld\+json">[^<]*"FAQPage"[\s\S]*?<\/script>/.exec(html) || [''])[0];
-    check(ld.indexOf('that becomes ' + want.coffee30 + '.') !== -1, 'habit-cost FAQPage JSON-LD gives the coffee figure as ' + want.coffee30);
-    check(ld.indexOf('Invested at 7%: ' + want.smoke10 + '.') !== -1 && ld.indexOf('invested at 7%: ' + want.smoke40 + '.') !== -1, 'habit-cost FAQPage JSON-LD gives the smoking figures as ' + want.smoke10 + ' and ' + want.smoke40);
-  }
 });
+
+// The figures, worked here from the engine (and the tax table) directly.
+(function () {
+  function pounds(x) { return '£' + Math.round(x).toLocaleString('en-GB'); }
+  function pence(x) { return '£' + x.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  var g5 = engine.monthlyRate(0.05, 'effective'), g7 = engine.monthlyRate(0.07, 'effective'), g4 = engine.monthlyRate(0.04, 'effective');
+  var n5 = engine.monthlyRate(0.05, 'nominal');
+  var ex = engine.futureValue(8000, 35000 * 0.08 / 12, g5, 444), sp = TAX.statePensionYearly();
+  var m = engine.payment(200000, n5, 300), plain = engine.repay(200000, n5, m, { term: 300 }), over = engine.repay(200000, n5, m, { extra: 200, term: 300 });
+  var rp = engine.payment(270000, n5, 300), loan = engine.repay(270000, n5, rp, { term: 300 }), rentTotal = 0;
+  for (var y = 1; y <= 25; y++) rentTotal += engine.growth(1200, 0.03, y - 1) * 12;
+  var want = {
+    'pension-gap': { early: pounds(engine.futureValue(0, 100, g5, 504)), late: pounds(engine.futureValue(0, 100, g5, 384)), pot: pounds(ex),
+      match: pounds(engine.futureValue(0, 1750 / 12, g5, 384)), statePension: pounds(sp), statePensionYear: pence(sp), income: pounds(ex * 0.04 + sp) },
+    'habit-cost': { coffee30: pounds(engine.futureValue(0, 4 * 30.44, g7, 360)), smoke10: pounds(engine.futureValue(0, 14 * 30.44, g7, 120)), smoke40: pounds(engine.futureValue(0, 14 * 30.44, g7, 480)) },
+    'compound-interest': { y1: pence(1000 * 1.05), y2: pence(1000 * 1.05 * 1.05), i1: pence(50) },
+    'mortgage-overpayment': { saved: pence(plain.interest - over.interest), early: Math.floor((300 - over.months) / 12) + ' years and ' + ((300 - over.months) % 12) + ' months' },
+    'savings-goal': { earlier: pounds(engine.futureValue(0, 200, g5, 132) - engine.futureValue(0, 200, g5, 120)), ten: pounds(engine.futureValue(0, 200, g4, 120)), twentyInterest: pounds(engine.futureValue(0, 200, g4, 240) - 48000) },
+    'debt-snowball': { firstMonth: pence(5000 * engine.monthlyFromApr(0.229)), year: pounds(5000 * 1.229), yearInterest: pounds(5000 * 0.229) },
+    'rent-vs-buy': { rent10: pounds(1200 * Math.pow(1.03, 10)), rentTotal: pounds(rentTotal), deposit25: pounds(30000 * Math.pow(1.07, 25)), paid: pounds(loan.paid),
+      stampDuty: pounds(TAX.propertyTaxOn('england', 300000, {})), house25: pounds(300000 * Math.pow(1.03, 25)), payment: pounds(rp), firstInterest: pounds(270000 * 0.05 / 12) }
+  };
+  Object.keys(want).forEach(function (slug) {
+    Object.keys(want[slug]).forEach(function (k) {
+      check(WORKED[slug] && WORKED[slug][k] === want[slug][k], 'tools/' + slug + ': ' + k + ' is ' + (WORKED[slug] || {})[k] + ', worked here it is ' + want[slug][k]);
+    });
+  });
+  // FAQPage JSON-LD cannot hold a span: each engine or table figure in it is
+  // checked here against the page's own figures.
+  var LD = {
+    'habit-cost': ['that becomes ' + WORKED['habit-cost'].coffee30 + '.', 'Invested at 7%: ' + WORKED['habit-cost'].smoke10 + '.', 'invested at 7%: ' + WORKED['habit-cost'].smoke40 + '.'],
+    'compound-interest': ['becomes ' + WORKED['compound-interest'].y1 + ' after year one, then ' + WORKED['compound-interest'].y2 + ' after year two — the ' + WORKED['compound-interest'].i1 + ' interest'],
+    'mortgage-overpayment': ['saves ' + WORKED['mortgage-overpayment'].saved + ' in interest and clears it ' + WORKED['mortgage-overpayment'].early + ' early.'],
+    'savings-goal': ['gives you ' + WORKED['savings-goal'].ten + ' —', 'The remaining ' + WORKED['savings-goal'].tenInterest + ' is', 'interest contributes ' + WORKED['savings-goal'].twentyInterest + ' on'],
+    'pension-gap': ['for ' + TAX.year + ' is ' + TAX.show('statePension.fullWeekly') + ' a week, ' + WORKED['pension-gap'].statePensionYear + ' a year.']
+  };
+  Object.keys(LD).forEach(function (slug) {
+    var html = fs.readFileSync(path.join(ROOT, 'tools', slug, 'index.html'), 'utf8');
+    var ld = (/<script type="application\/ld\+json">[^<]*"FAQPage"[\s\S]*?<\/script>/.exec(html) || [''])[0];
+    LD[slug].forEach(function (t) { check(ld.indexOf(t) !== -1, 'tools/' + slug + ' FAQPage JSON-LD should read "' + t + '"'); });
+    check(bodyFigures(ld.replace(/^<script[^>]*>/, '')).every(function (f) { return (STATED[slug] || []).indexOf(f) !== -1 || LD[slug].some(function (t) { return t.indexOf('£' + f) !== -1; }); }), 'tools/' + slug + ' FAQPage JSON-LD types a pound figure that is neither stated nor checked: ' + bodyFigures(ld.replace(/^<script[^>]*>/, '')).join(', '));
+  });
+})();
 
 // 7. A rate read from the page is never replaced by a default when it is 0
 // (Q58): `|| <non-zero>` on a rate or growth field turns a typed 0% into that.

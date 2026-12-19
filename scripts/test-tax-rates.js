@@ -70,7 +70,9 @@ var RETIRED = [
   '45p/mile', 'miles &times; 45p', 'u00D7 45p', 'First 10,000 at 45p',
   // Childcare figures the childcare-costs page typed before 17 Dec 2026: the earnings minimum at
   // the 2023/24 minimum wage, and Universal Credit's childcare caps before April 2025
-  '8,670', '8670', '£951', '&pound;951', '£1,630', '&pound;1,630'
+  '8,670', '8670', '£951', '&pound;951', '£1,630', '&pound;1,630',
+  // The full new State Pension, 2024/25 (£221.20 a week) and 2025/26 (£230.25), weekly and yearly
+  '221.20', '11,502', '11502', '230.25', '11,973', '11973'
 ];
 
 // Pages that use tax figures in the browser, and so must load the table. (The
@@ -92,6 +94,8 @@ function literals(t) {
   out.push(new RegExp('EMPLOYER_NI_RATE\\s*=\\s*[0-9.]'));
   out.push(new RegExp('EMPLOYER_NI_THRESHOLD\\s*=\\s*[0-9]'));
   out.push(new RegExp('DIVIDEND_ALLOWANCE\\s*=\\s*[0-9]'));
+  out.push(new RegExp('STATE_PENSION\\s*=\\s*[0-9]'));
+  out.push(new RegExp('\\b(' + String(t.statePension.fullWeekly).replace('.', '\\.') + '|' + Math.round(t.statePensionYearly()) + '|' + String(t.statePensionYearly()).replace('.', '\\.') + ')\\b'));
   out.push(new RegExp('_WEEKLY\\s*=\\s*' + String(t.childBenefit.eldest).replace('.', '\\.')));
   // Thresholds and band limits, and mileage rates, typed into a sum
   out.push(new RegExp('\\b(' + [t.incomeTax.personalAllowance, t.incomeTax.personalAllowance + t.incomeTax.basicBand,
@@ -306,6 +310,10 @@ assert.strictEqual(problems('x', '<p>Plan 2: 9% above £27,295</p>', T).length, 
 assert.strictEqual(problems('x', ok + '<script>const P = { plan2: { threshold: ' + T.studentLoan.plan2.threshold + ', rate: 0.09 } };</script>', T).length, 1, 'a typed current threshold in a script is caught');
 assert.strictEqual(problems('x', ok + '<script>tax += d * ' + T.dividend.ordinary + ';</script>', T).length, 1, 'a typed dividend rate in a script is caught');
 assert.strictEqual(problems('x', ok + '<span data-tax="dividend.ordinary">8.5%</span>', T).length, 1, 'a data-tax element showing the wrong figure is caught');
+assert.strictEqual(T.statePensionYearly(), Math.round(T.statePension.fullWeekly * 52 * 100) / 100, 'the yearly full new State Pension is the weekly rate times 52');
+assert.strictEqual(T.statePension.weeks, 52, 'the State Pension year is 52 weeks');
+assert.ok(problems('x', ok + '<script>const STATE_PENSION = 12547.6;</script>', T).length >= 1, 'a typed State Pension in a script is caught');
+assert.strictEqual(problems('x', ok + '<p>The full new State Pension is &pound;11,502 a year.</p>', T).length, 1, 'an earlier year\'s State Pension in a page is caught');
 ['autoEnrolment.minimumTotal', 'autoEnrolment.minimumEmployer'].forEach(function (p) { assert.strictEqual(T.show(p), Math.round(T.get(p) * 100) + '%', p + ' shows as a percentage'); });
 assert.deepStrictEqual(problems('x', ok + '<span data-tax="dividend.ordinary">' + T.show('dividend.ordinary') + '</span>', T), [], 'a data-tax element showing the table figure passes');
 assert.strictEqual(problems('x', ok + '<span data-tax="dividend.nothing">1%</span>', T).length, 1, 'a data-tax path not in the table is caught');
