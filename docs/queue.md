@@ -1845,3 +1845,32 @@ SUCCESS CONDITION:
 
 STOP IF: #120 is not merged; a money tool other than these two reads a rate with `|| <non-zero>` (report it: it joins this contract only with Jon's word); the engine's figures differ from those in #120's report (£171,135, £94,478, £349,467, £142,393) at the pages' defaults (report both).
 ```
+
+## Q59. Clear the money tools' remaining typed figures, the state pension into the tax table, and the last advice lines (CC implements) — after #121
+
+```
+TASK: Empty TYPED_ENGINE_FIGURES in scripts/test-money-tools.js by making every listed figure an engine-filled span, move the state pension into assets/tax-rates.js, price rent-vs-buy's stamp duty through T.propertyTaxOn, and remove the remaining advice and unsourced lines #121 reported.
+
+ROOT CAUSE: #121 left a list of engine figures still typed on five money tools (TYPED_ENGINE_FIGURES): savings goal £3,800, £1,400, £29,490, £5,490 and £25,000 (worked with the old ÷12); rent vs buy, ten figures; mortgage overpayment £45,000; compound interest's FAQ £1,050, £1,102.50 and £50; debt snowball £86.66, £6,145 and £1,145. Separately: pension-gap types STATE_PENSION = 11502 (52 × £221.20, the 2024/25 full new State Pension; two upratings out of date) and a 4% withdrawal; rent-vs-buy says stamp duty on £300,000 is £2,500, which is no buyer's figure in England from April 2025 (£5,000 for a mover, £0 for a first-time buyer); debt-snowball says to "keep a small emergency fund (£1,000)" (advice); pension-gap calls 67% "a common rule of thumb" with no source.
+
+CLASS CHECK: Yes. Typed derived figures are the class Q57 and Q58 fixed; this empties the shrink-only list so the check covers every money tool with no exceptions. A government figure typed in a page (state pension) and a tax worked by hand (stamp duty) are the classes the tax table and its shared functions exist for (CLAUDE.md, Building pages): the fix is the table and T.propertyTaxOn, not a new typed number.
+
+EXACT CHANGE:
+1. assets/tax-rates.js: statePension: { fullWeekly: <2026/27 full new State Pension, from GOV.UK>, weeks: 52 }, sourced (gov.uk/new-state-pension/what-youll-get) and dated; scripts/test-tax-rates.js checks the yearly figure is fullWeekly × 52 and that no page types it.
+2. tools/pension-gap/index.html: STATE_PENSION read from MW_TAX.statePension (tax-rates.js loaded before the page's script); the 4% withdrawal sentence goes (as the Trinity Study answer did in Q58); 67% either cites the Pensions Commission's 2005 report as the source of a two-thirds replacement benchmark for median earners, with a link, or is reworded as the tool's own chosen example target ("This calculator compares against 67% of salary; change it to your own target" — CC's choice, say which; if a target input does not exist, the second wording without "change it").
+3. tools/rent-vs-buy/index.html: stamp duty through T.propertyTaxOn for England, with first-time buyer shown as the page's buyer type if it has one, otherwise a mover, the text naming which; the £2,500 sentence becomes a span of that figure.
+4. tools/debt-snowball/index.html: delete "keep a small emergency fund (£1,000)" and the sentence carrying it.
+5. Every figure in TYPED_ENGINE_FIGURES becomes a data-saving span filled from the engine on load, with a no-JavaScript fallback equal to the engine's figure; the FAQPage JSON-LD figures are checked against the engine by the test. TYPED_ENGINE_FIGURES is deleted from the test, and the check runs with no exceptions.
+6. Mutations, each restored: type £29,490 back on savings goal: test fails; STATE_PENSION = 11502 back: test-tax-rates.js fails.
+7. Run node scripts/build.js, the build check and every test; money-tools-baseline.js before and after into docs/audits/money-typed.md (pension gap changes by the new state pension; nothing else's figures move); the five pages at 390px.
+
+DO NOT TOUCH: the engine; the money tools' calculations except STATE_PENSION and stamp duty; the Pension maths topic.
+
+SUCCESS CONDITION:
+- `grep -c "TYPED_ENGINE_FIGURES" scripts/test-money-tools.js` gives 0; every test passes.
+- `grep -c "11502\|small emergency fund" tools/pension-gap/index.html tools/debt-snowball/index.html` gives 0 for each.
+- docs/audits/money-typed.md shows pension gap moving only through the state pension.
+- Build check clean; no horizontal scroll at 390px.
+
+STOP IF: #121 is not merged; GOV.UK's page does not give the 2026/27 full new State Pension (report what it gives and for which year); a typed figure turns out to be an input the example states, not an engine result (report it, keep it typed, and remove it from the list with the reason in the report).
+```
