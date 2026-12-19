@@ -277,7 +277,9 @@ var ASSUMPTIONS = {
   separately: 'Each opponent decides separately.',
   chipChance: 'Each player\'s chance of finishing first is their share of the chips.',
   eachCalled: 'Every bet is called.',
-  icmPrize: 'Prize money is worked out with ICM.'
+  icmPrize: 'Prize money is worked out with ICM.',
+  pricesOnly: 'The prices are the only information about the runners.',
+  harville: 'Places go to runners in proportion to their win chances (the Harville model).'
 };
 var ASSUMPTION_ORDER = Object.keys(ASSUMPTIONS);
 
@@ -515,6 +517,18 @@ var TOOLS = {
   bjdrill: { title: 'Counting practice', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
   bjindex: { title: 'Index number calculator', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
   bjsession: { title: 'Session review', scripts: ['/assets/blackjack-engine.js', '/assets/blackjack-tools.js'] },
+  rprice: { title: 'Racing price converter', scripts: ['/assets/betting-engine.js', '/assets/racing-engine.js', '/assets/racing-tools.js'] },
+  rbook: { title: 'Race book calculator', scripts: ['/assets/betting-engine.js', '/assets/racing-engine.js', '/assets/racing-tools.js'] },
+  eachway: { title: 'Each-way calculator', scripts: ['/assets/betting-engine.js', '/assets/racing-engine.js', '/assets/racing-tools.js'] },
+  rplace: { title: 'Place chance calculator', scripts: ['/assets/betting-engine.js', '/assets/racing-engine.js', '/assets/racing-tools.js'] },
+  rule4: { title: 'Rule 4 calculator', scripts: ['/assets/betting-engine.js', '/assets/racing-engine.js', '/assets/racing-tools.js'] },
+  deadheat: { title: 'Dead heat calculator', scripts: ['/assets/betting-engine.js', '/assets/racing-engine.js', '/assets/racing-tools.js'] },
+  sp: { title: 'Starting Price comparison', scripts: ['/assets/betting-engine.js', '/assets/racing-engine.js', '/assets/racing-tools.js'] },
+  dutch: { title: 'Dutching calculator', scripts: ['/assets/betting-engine.js', '/assets/racing-engine.js', '/assets/racing-tools.js'] },
+  tricast: { title: 'Forecast and tricast calculator', scripts: ['/assets/betting-engine.js', '/assets/racing-engine.js', '/assets/racing-tools.js'] },
+  multiples: { title: 'Multiple bet calculator', scripts: ['/assets/betting-engine.js', '/assets/racing-engine.js', '/assets/racing-tools.js'] },
+  pool: { title: 'Pool dividend calculator', scripts: ['/assets/betting-engine.js', '/assets/racing-engine.js', '/assets/racing-tools.js'] },
+  rseason: { title: 'Season of bets calculator', scripts: ['/assets/betting-engine.js', '/assets/racing-engine.js', '/assets/racing-tools.js'] },
 };
 
 // The empty tool, with its heading and a line on what it does. Without

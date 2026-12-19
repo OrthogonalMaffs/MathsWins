@@ -51,6 +51,7 @@ var PAGE_PARTIALS = {
     'academy/blackjack/index.html',
     'academy/poker/index.html',
     'academy/sports-betting/index.html',
+    'academy/horse-racing/index.html',
     'academy/roulette/index.html',
     'academy/craps/index.html',
     'academy/slots/index.html',
