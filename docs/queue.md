@@ -1874,3 +1874,32 @@ SUCCESS CONDITION:
 
 STOP IF: #121 is not merged; GOV.UK's page does not give the 2026/27 full new State Pension (report what it gives and for which year); a typed figure turns out to be an input the example states, not an engine result (report it, keep it typed, and remove it from the list with the reason in the report).
 ```
+
+## Q60. Build Horse Racing Maths: all 12 modules, tools, course page and purchase wiring, in one PR (CC implements; Worker change) — after Q59
+
+```
+TASK: Build the Horse Racing Maths course to the lesson standard from docs/specs/horse-racing.md on PC's branch pc/racing-a: the racing engine (already built), 12 module content files, the racing tools and their test, the course page, the pricing.js entry, the Worker's PRICE_MAP and ALL_COURSE_KEYS, and every listing that names a course, landing as one PR.
+
+ROOT CAUSE: A new course, decided by Jon on 17 Dec 2026 (name, 12 modules, three tiers at £4.99, £8.99 and £12.99, Premium unchanged), with its Stripe product, three prices and three Payment Links created by Jon on 17 Dec. The course must land whole: test-access-ladder.mjs requires a card, a lesson content file and a built page for every module in pricing.js, and a buyer must not be able to pay before the Worker knows the prices.
+
+CLASS CHECK: Not a bug; new work built on the shared layers. Prices, the book, fair chances, equal-return stakes, accumulators, losing runs and record spread come from /assets/betting-engine.js; nothing of it is copied. What is new to racing is /assets/racing-engine.js (on pc/racing-a, tested by scripts/test-racing-engine.js). A figure any racing tool needs that neither engine holds goes into racing-engine.js with a test, never into the tools file.
+
+EXACT CHANGE:
+1. Branch q/horse-racing from main; merge pc/racing-a into it (two commits: c48c13d engine and test, b6e5333 the spec; a merge-of-main commit may sit between them). Read docs/specs/horse-racing.md, .claude/rules/lesson-standard.md, academy-courses.md and payment-config.md before writing anything.
+2. Modules: scripts/data/lessons/horse-racing/01.js to 12.js as the spec's module list says, starting each from an existing Sports Betting content file. Every figure through inputs and results; every source cited in-page as the spec's sources rule says; the spec's example figures must come out of the content files (state any that differ and why). Practice sets and tools as the standard requires. New `assumes` sentences are added to ASSUMPTIONS and lesson-standard.md if a question needs one (for example: "The prices are the only information about the runners."; "Places go to runners in proportion to their win chances (the Harville model)."). Commit after each three modules.
+3. Tools: /assets/racing-tools.js with rprice, rbook, eachway, rplace, rule4, deadheat, sp, dutch, tricast, multiples, pool, rseason, registered with lesson-tools.js and listed in TOOLS in build-lessons.js; scripts/test-racing-tools.js through the shared harness and working-check.js on many inputs, as test-betting-tools.js does. The rule4 tool offers the table's bands to choose from, not a typed price.
+4. Course page academy/horse-racing/index.html as academy-courses.md requires (Sports Betting's page as the model), with the gambling notice through PAGE_PARTIALS; "What this course is, and isn't" from the spec's paragraph.
+5. Wiring, exactly as the spec's Wiring section: pricing.js (an accent not used by another course), worker.js PRICE_MAP and ALL_COURSE_KEYS, test-price-map.mjs, sitemap.xml, PROJECT.md (§Pricing, §Catalogue, the Stripe price count, §Compliance, Open Item 6 if still open), directory-structure.md, lesson-standard.md's tools and engine lists.
+6. Run node scripts/build.js, the build check and every test; mutate one racing engine figure and one tool's working to see their tests fail, restored; check Module 1 signed out and Modules 2, 5 and 9 at 390px signed out (locked) and as each tier.
+7. Open one PR; its report lists every module's title, its source citations, any spec figure that changed, and says worker.js changed, with the commit for Jon to paste after the merge. Ask Jon to switch nothing on in Stripe: the links already exist.
+
+DO NOT TOUCH: other courses' content, tools and engines (betting-engine.js gains a function only if a racing tool needs one it lacks, with a test, reported); Stripe; the Premium prices; any existing price or link in pricing.js.
+
+SUCCESS CONDITION:
+- Every test passes, including test-access-ladder.mjs (12 cards, 12 lesson pages, tier unlocks 4, 8, 12), test-price-map.mjs (three new rows), test-lessons.js, test-racing-engine.js and test-racing-tools.js; the build check is clean.
+- `grep -c "price_1UnkJP5tIQAZCUbihlD6UT46\|price_1UnkJP5tIQAZCUbie4nN7ZMP\|price_1UnkJP5tIQAZCUbib61e1oSL" cloudflare-worker/worker.js` gives 3.
+- No real horse, race, jockey, trainer or bookmaker is named in any example (the report confirms it was checked); no marketing phrase (test-course-copy.js).
+- No horizontal scroll at 390px on the pages checked.
+
+STOP IF: a source the spec requires cannot be reached and the spec gives no fallback for it; a spec figure cannot be reproduced by the engines (report both figures); the lesson standard cannot express something a module needs without changing a shared check (report what and why, and do not change the check); the Tattersalls rules have a later edition whose figures differ from the spec's (report the differences before using them).
+```
