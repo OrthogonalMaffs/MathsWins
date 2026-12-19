@@ -167,6 +167,19 @@ for (var trial = 0; trial < 200; trial++) {
   }
   var got = R.fullCoverReturn(2, dec, won, singles);
   check(near(got.returns, want, 1e-9) && got.lines === R.fullCover(m, singles), 'Full-cover return, trial ' + trial + ': ' + got.returns + ' against ' + want);
+  // Its winning lines: every line made only of winners, once each, adding up to the return.
+  var wantLines = 0;
+  for (var mask2 = 1; mask2 < (1 << m); mask2++) {
+    var sel2 = []; for (var b2 = 0; b2 < m; b2++) if (mask2 & (1 << b2)) sel2.push(b2);
+    if (sel2.length >= (singles ? 1 : 2) && sel2.every(function (s) { return won[s]; })) wantLines++;
+  }
+  var sumLines = got.winning.reduce(function (t, w) { return t + w.returns; }, 0);
+  var linesOk = got.winning.every(function (w, i) {
+    return w.picks.every(function (s) { return won[s]; }) && w.picks.length >= (singles ? 1 : 2) &&
+      near(w.returns, 2 * w.picks.reduce(function (pp, s) { return pp * dec[s]; }, 1), 1e-9) &&
+      (i === 0 || got.winning[i - 1].picks.length <= w.picks.length);
+  });
+  check(got.winning.length === wantLines && linesOk && near(sumLines, want, 1e-9), 'Full-cover winning lines, trial ' + trial + ': ' + got.winning.length + ' lines against ' + wantLines);
 }
 
 // 6. Pool dividend: £10,000 pool, 20% deduction, £2,000 on the winner: £4 per £1.

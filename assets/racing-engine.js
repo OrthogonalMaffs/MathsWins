@@ -177,16 +177,18 @@
   // The return of a full-cover bet of `unit` on each line: `decimals` the
   // selections' decimal prices, `won` which selections won. Every line all of
   // whose selections won returns unit × the product of their prices.
+  // `winning` lists those lines, smallest first: { picks: [index...], returns }.
   function fullCoverReturn(unit, decimals, won, singles) {
-    var n = decimals.length, total = 0, lines = 0;
+    var n = decimals.length, total = 0, lines = 0, winning = [];
     for (var mask = 1; mask < (1 << n); mask++) {
-      var size = 0, all = true, prod = 1;
-      for (var i = 0; i < n; i++) if (mask & (1 << i)) { size++; if (!won[i]) all = false; prod *= decimals[i]; }
+      var size = 0, all = true, prod = 1, picks = [];
+      for (var i = 0; i < n; i++) if (mask & (1 << i)) { size++; picks.push(i); if (!won[i]) all = false; prod *= decimals[i]; }
       if (size < (singles ? 1 : 2)) continue;
       lines++;
-      if (all) total += unit * prod;
+      if (all) { total += unit * prod; winning.push({ picks: picks, returns: unit * prod }); }
     }
-    return { lines: lines, staked: unit * lines, returns: total };
+    winning.sort(function (x, y) { return x.picks.length - y.picks.length; });
+    return { lines: lines, staked: unit * lines, returns: total, winning: winning };
   }
 
   // ---------------------------------------------------------------------
