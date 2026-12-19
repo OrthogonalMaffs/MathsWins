@@ -139,7 +139,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <div class="panel-title">Your details</div>
   <div class="form-grid">
     <div class="fg"><label>Starting amount (£)</label><input type="number" id="principal" value="5000" min="0" step="100"></div>
-    <div class="fg"><label>Annual interest rate (%)</label><input type="number" id="rate" value="5" min="0" max="50" step="0.1"></div>
+    <div class="fg"><label>Annual interest rate (%)</label><input type="number" id="rate" value="5" min="0" max="50" step="0.1"><div style="font-family:var(--fs-body);font-size:0.875rem;color:var(--muted)">The yearly rate before compounding: each period adds its share of it, at the frequency below</div></div>
     <div class="fg"><label>Monthly contribution (£)</label><input type="number" id="monthly" value="200" min="0" step="10"></div>
     <div class="fg"><label>Time period (years)</label><input type="number" id="years" value="20" min="1" max="50" step="1"></div>
     <div class="fg"><label>Compound frequency</label>
@@ -171,12 +171,13 @@ function calculate(){
   const freq=parseInt(document.getElementById('freq').value);
   const taxRate=parseFloat(document.getElementById('tax').value)/100;
   const effectiveRate=annualRate*(1-taxRate);
-  const rPer=effectiveRate/freq;
   const monthlyPeriods=12;
 
   // Year-by-year: each month's contribution goes in, then the month's interest
-  // (mwMoney.futureValue with payments at the start of each month).
-  const rMonth=effectiveRate/12;
+  // (mwMoney.futureValue with payments at the start of each month). The rate is
+  // a nominal yearly rate compounded at the chosen frequency; the engine turns
+  // it into the monthly rate that grows the same.
+  const rMonth=mwMoney.monthlyRate(effectiveRate,'nominal',freq);
   const data=[];
   for(let y=0;y<=years;y++){
     const bal=mwMoney.futureValue(P,monthly,rMonth,12*y,true);

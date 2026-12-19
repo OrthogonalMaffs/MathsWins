@@ -7,7 +7,14 @@
  * 2. run in the stand-in page (scripts/page-harness.js) at five points of the
  *    baseline grid (scripts/money-tools-baseline.js), each shows the engine's
  *    figures, to the places it shows them;
- * 3. with the engine changed to give other answers, each page shows those.
+ * 3. with the engine changed to give other answers, each page shows those;
+ * 4. a loan repaid over a fixed term states its last payment (Q52);
+ * 5. no tool page divides a rate or a growth figure by twelve itself: a yearly
+ *    rate becomes a month's only through mwMoney.monthlyRate(yearly, kind)
+ *    (Q57), and the worked examples on savings-goal and debt-snowball are the
+ *    engine's figures;
+ * 6. engine figures in worked examples are filled from the engine (Q58);
+ * 7. a rate of 0 is never replaced by a non-zero default (Q58).
  */
 'use strict';
 var fs = require('fs');
@@ -47,10 +54,10 @@ function debtsFor(point, E) {
 }
 var EXPECT = {
   'compound-interest': function (E, p) {
-    return [['total value', /^£([\d,.]+) Total value after/, E.futureValue(p.principal, p.monthly, p.rate / 100 / 12, 12 * p.years, true)]];
+    return [['total value', /^£([\d,.]+) Total value after/, E.futureValue(p.principal, p.monthly, E.monthlyRate(p.rate / 100, 'nominal', p.freq), 12 * p.years, true)]];
   },
   'mortgage-overpayment': function (E, p) {
-    var r = p.rate / 100 / 12, n = p.term * 12, M = E.payment(p.balance, r, n);
+    var r = E.monthlyRate(p.rate / 100, 'nominal'), n = p.term * 12, M = E.payment(p.balance, r, n);
     return [
       ['monthly payment', /Without overpayment Monthly payment £([\d,.]+)/, M],
       ['interest without overpaying', /Without overpayment Monthly payment £[\d,.]+ (?:The last payment .*? over the term\. )?Term \S+ \S+ Total interest £([\d,.]+)/, E.repay(p.balance, r, M, { term: n }).interest],
@@ -58,8 +65,9 @@ var EXPECT = {
     ];
   },
   'savings-goal': function (E, p) {
-    if (p.mode === 'goal') return [['monthly saving', /Save £([\d,.]+) per month/, Math.max(0, E.requiredPayment(p.target, p.current, p.rate / 100 / 12, p.months))]];
-    return [['months to the goal', /in (\d+) months/, E.monthsToTarget(p.current, p.monthly, p.rate / 100 / 12, p.goal)]];
+    var r = E.monthlyRate(p.rate / 100, 'effective');
+    if (p.mode === 'goal') return [['monthly saving', /Save £([\d,.]+) per month/, Math.max(0, E.requiredPayment(p.target, p.current, r, p.months))]];
+    return [['months to the goal', /in (\d+) months/, E.monthsToTarget(p.current, p.monthly, r, p.goal)]];
   },
   'debt-snowball': function (E, p) {
     var d = debtsFor(p, E);
@@ -69,17 +77,17 @@ var EXPECT = {
     ];
   },
   'pension-gap': function (E, p) {
-    var g = (p.growth || 5) / 100 / 12, n = 12 * (67 - p.age);
+    var g = E.monthlyRate(p.growth / 100, 'effective'), n = 12 * (67 - p.age);
     return [
       ['pot at 67', /Projected pot at \d+ £([\d,.]+)/, E.futureValue(p.pot, p.salary * 8 / 100 / 12, g, n)],
       ['£50 a month more', /adds £([\d,.]+) to your pot/, E.futureValue(0, 50, g, n)]
     ];
   },
   'habit-cost': function (E, p) {
-    return [['ten years invested', /After 10 years £([\d,.]+)/, E.futureValue(0, p.daily * 30.44, (p.growth || 7) / 100 / 12, 120)]];
+    return [['ten years invested', /After 10 years £([\d,.]+)/, E.futureValue(0, p.daily * 30.44, E.monthlyRate(p.growth / 100, 'effective'), 120)]];
   },
   'rent-vs-buy': function (E, p) {
-    var r = p.rate / 100 / 12, n = p.term * 12, loan = p.price - p.deposit;
+    var r = E.monthlyRate(p.rate / 100, 'nominal'), n = p.term * 12, loan = p.price - p.deposit;
     var rows = E.repay(loan, r, E.payment(loan, r, n), { term: n }).rows.slice(0, 12 * p.years);
     return [['mortgage payments', /Total mortgage payments £([\d,.]+)/, rows.reduce(function (t, x) { return t + x.payment; }, 0)]];
   }
@@ -94,7 +102,7 @@ function matches(shown, value) {
 // Other answers: each function the tools use is changed, the same way in the
 // page and here.
 var CHANGE = '(function (m) {' +
-  ' var f = m.futureValue, q = m.requiredPayment, p = m.payment, r = m.repay, t = m.monthsToTarget, s = m.payoffSchedule, g = m.growth, a = m.monthlyFromApr;' +
+  ' var f = m.futureValue, q = m.requiredPayment, p = m.payment, r = m.repay, t = m.monthsToTarget, s = m.payoffSchedule, g = m.growth, a = m.monthlyFromApr, mr = m.monthlyRate;' +
   ' m.futureValue = function () { return f.apply(null, arguments) * 1.01; };' +
   ' m.requiredPayment = function () { return q.apply(null, arguments) * 1.01; };' +
   ' m.payment = function () { return p.apply(null, arguments) + 0.37; };' +
@@ -103,6 +111,7 @@ var CHANGE = '(function (m) {' +
   ' m.payoffSchedule = function () { var x = s.apply(null, arguments); x.totalInterest *= 1.01; return x; };' +
   ' m.growth = function () { return g.apply(null, arguments) * 1.01; };' +
   ' m.monthlyFromApr = function () { return a.apply(null, arguments) * 1.1; };' +
+  ' m.monthlyRate = function () { return mr.apply(null, arguments) * 1.1; };' +
   '})';
 var engine = require('../assets/money-engine.js');
 // A second copy of the engine, loaded afresh, to change.
@@ -154,7 +163,7 @@ TOOLS.forEach(function (tool) {
 // (mortgage overpayment's rate stops at 15%, rent vs buy's at 20% and its
 // comparison at 25 years); each worked again here by a month-by-month loop.
 function loopLast(loan, annual, years) {
-  var r = annual / 100 / 12, n = years * 12, pay = engine.payment(loan, r, n), b = loan;
+  var r = engine.monthlyRate(annual / 100, 'nominal'), n = years * 12, pay = engine.payment(loan, r, n), b = loan;
   for (var i = 0; i < n - 1; i++) b = b * (1 + r) - pay;
   return (Math.round(b * (1 + r) * 100) / 100).toLocaleString('en-GB', { minimumFractionDigits: 2 });
 }
@@ -191,5 +200,181 @@ fs.readdirSync(path.join(ROOT, 'tools')).forEach(function (slug) {
   if (/repay\([^;]*term\s*:/.test(code)) check(/lastPaymentNote\(/.test(code), 'tools/' + slug + ' repays a loan over a term (repay with term:) and does not call mwMoney.lastPaymentNote');
 });
 
+// 5. A yearly rate becomes a month's only through mwMoney.monthlyRate (Q57).
+// No tool page, in its script or its text, divides a name containing rate,
+// Rate or growth by 12 (perhaps after dividing it by 100): the same pattern as
+// the contract's grep. Contributions and salaries are not rates. Exceptions,
+// each matched by its whole line:
+var RATE_BY_TWELVE = /(rate|Rate|growth)[A-Za-z]* *\/ *(100 *\/ *)?12/;
+var RATE_EXCEPTIONS = [
+  ['stamp-duty', 'const r = ratePercent / 100 / 12;', 'not a savings, debt or mortgage tool (Q57 left it alone); a mortgage\'s yearly rate is nominal, so a twelfth is the right month\'s rate'],
+  ['mortgage-overpayment', 'r = monthly interest rate (annual rate / 12)', 'text in the page\'s maths box stating the nominal rule the tool uses through monthlyRate(rate, \'nominal\')']
+];
+fs.readdirSync(path.join(ROOT, 'tools')).forEach(function (slug) {
+  var file = path.join(ROOT, 'tools', slug, 'index.html');
+  if (!fs.existsSync(file)) return;
+  fs.readFileSync(file, 'utf8').split('\n').forEach(function (line, i) {
+    if (!RATE_BY_TWELVE.test(line)) return;
+    var ok = RATE_EXCEPTIONS.some(function (x) { return x[0] === slug && line.trim() === x[1]; });
+    check(ok, 'tools/' + slug + ':' + (i + 1) + ' divides a rate by 12 itself; turn a yearly rate into a month\'s with mwMoney.monthlyRate(yearly, kind): ' + line.trim());
+  });
+});
+RATE_EXCEPTIONS.forEach(function (x) {
+  var html = fs.readFileSync(path.join(ROOT, 'tools', x[0], 'index.html'), 'utf8');
+  check(html.split('\n').some(function (l) { return l.trim() === x[1]; }), 'the exception for tools/' + x[0] + ' (' + x[1] + ') is no longer needed: remove it');
+});
+// Each money tool that takes a yearly rate converts it through monthlyRate (or
+// monthlyFromApr, its effective case), and says the kind in the rate's hint.
+[['compound-interest', 'nominal', /The yearly rate before compounding/],
+ ['savings-goal', 'effective', /The AER your account quotes/],
+ ['pension-gap', 'effective', /Growth over a whole year/],
+ ['habit-cost', 'effective', /Growth over a whole year/],
+ ['mortgage-overpayment', 'nominal', /The lender(?:'|&rsquo;)s yearly rate; interest is charged monthly at a twelfth of it/],
+ ['rent-vs-buy', 'nominal', /The lender(?:'|&rsquo;)s yearly rate; interest is charged monthly at a twelfth of it/]
+].forEach(function (t) {
+  var html = fs.readFileSync(path.join(ROOT, 'tools', t[0], 'index.html'), 'utf8');
+  check(new RegExp('monthlyRate\\([^)]*\'' + t[1] + '\'').test(html), 'tools/' + t[0] + ' turns its yearly rate into a month\'s with mwMoney.monthlyRate(..., \'' + t[1] + '\')');
+  check(t[2].test(html), 'tools/' + t[0] + ': the rate\'s hint says what kind of rate it is (' + t[2] + ')');
+});
+
+// savings-goal's worked example: each figure, as typed for a reader without
+// JavaScript and as the page fills it, is the engine's, at the AER as an
+// effective rate.
+var sgHtml = fs.readFileSync(path.join(ROOT, 'tools', 'savings-goal', 'index.html'), 'utf8');
+var sgSpans = [], sgRe = /<span data-saving="(\d+) (\d+) ([\d.]+)">&pound;([\d,]+)<\/span>/g, sgM;
+while ((sgM = sgRe.exec(sgHtml))) sgSpans.push(sgM);
+check(sgSpans.length === 2, 'savings-goal: the worked example has two engine figures, found ' + sgSpans.length);
+sgSpans.forEach(function (x) {
+  var want = Math.round(engine.futureValue(0, +x[1], engine.monthlyRate(x[3] / 100, 'effective'), +x[2]));
+  check(Number(x[4].replace(/,/g, '')) === want, 'savings-goal: £' + x[1] + ' a month for ' + x[2] + ' months at an AER of ' + x[3] + '% shows £' + x[4] + ', the engine gives £' + want.toLocaleString('en-GB'));
+});
+check(/for 10 years at an AER of 4% gives you <span data-saving="100 120 4">/.test(sgHtml) && /for 5 years at the same rate gives you <span data-saving="200 60 4">/.test(sgHtml), 'savings-goal: the worked example\'s words and its data-saving figures agree');
+check(sgSpans.length === 2 && Number(sgSpans[0][4].replace(/,/g, '')) > Number(sgSpans[1][4].replace(/,/g, '')), 'savings-goal: the example says the longer saver came out ahead; the figures must agree');
+(function () {
+  var page = harness.load('tools/savings-goal/index.html');
+  page.run('var __spans = ' + JSON.stringify(sgSpans.map(function (x) { return x[1] + ' ' + x[2] + ' ' + x[3]; })) + '.map(function (v) { return { getAttribute: function () { return v; }, textContent: "" }; });' +
+    ' document.querySelectorAll = function (s) { return s === "[data-saving]" ? __spans : []; }; fillWorkedExample();');
+  var filled = page.run('__spans.map(function (e) { return e.textContent; })');
+  sgSpans.forEach(function (x, i) { check(filled[i] === '£' + x[4], 'savings-goal: the page fills ' + x[1] + ' ' + x[2] + ' ' + x[3] + ' with ' + filled[i] + ', typed £' + x[4]); });
+})();
+
+// debt-snowball's worked example: when each debt clears, from the table in the
+// page, by the engine (APRs through monthlyFromApr, as the tool does).
+var dsHtml = fs.readFileSync(path.join(ROOT, 'tools', 'debt-snowball', 'index.html'), 'utf8');
+var dsRows = [], dsRe = /<tr><td>([^<]+)<\/td><td>&pound;([\d,]+)<\/td><td>([\d.]+)%<\/td><td>&pound;([\d,]+)<\/td><\/tr>/g, dsM;
+while ((dsM = dsRe.exec(dsHtml))) dsRows.push({ name: dsM[1], balance: +dsM[2].replace(/,/g, ''), rate: engine.monthlyFromApr(dsM[3] / 100), minimum: +dsM[4].replace(/,/g, '') });
+var dsExtra = Number((/Three debts, &pound;(\d+)\/month extra/.exec(dsHtml) || [])[1]);
+var dsText = /The store card is gone in about (\d+) months\. That frees up &pound;(\d+)\/month for the credit card, which clears in roughly (\d+) more months\. Then &pound;(\d+)\/month hits the car loan\./.exec(dsHtml);
+check(dsRows.length === 3 && dsExtra > 0 && dsText, 'debt-snowball: the worked example (three debts, the extra, the payoff sentence) is in the page');
+if (dsRows.length === 3 && dsText) {
+  var dsOrder = engine.payoffSchedule(dsRows, dsExtra, 'snowball').payoffOrder;
+  var first = dsOrder[0].month, second = dsOrder[1].month;
+  check(+dsText[1] === first, 'debt-snowball: the store card clears in month ' + first + ' by the engine, the page says about ' + dsText[1]);
+  check(+dsText[3] === second - first, 'debt-snowball: the credit card clears ' + (second - first) + ' months after the store card by the engine, the page says roughly ' + dsText[3]);
+  check(+dsText[2] === dsExtra + dsRows[0].minimum && +dsText[4] === dsExtra + dsRows[0].minimum + dsRows[1].minimum + dsRows[2].minimum, 'debt-snowball: the freed-up payments in the worked example add up');
+}
+
+// 6. Worked examples show the engine's figures (Q58). A figure the engine works
+// out is written in the page's text only inside a data-worked (or savings-goal's
+// data-saving) span that the page fills from the engine on load, and the span's
+// own text, for a reader without JavaScript, is that same figure. A pound
+// figure anywhere else in a money tool's text is one the example states (an
+// input, a fact, or plain arithmetic on inputs), listed in STATED with nothing
+// else needed, or an engine figure still typed, listed in TYPED_ENGINE_FIGURES,
+// which may only shrink: each awaits its own contract (the other five tools
+// were outside Q58).
+function bodyFigures(html) {
+  var body = html.replace(/<head>[\s\S]*?<\/head>/, '').replace(/<script[\s\S]*?<\/script>/g, '')
+    .replace(/<!-- LESSON-LINKS -->[\s\S]*?<!-- \/LESSON-LINKS -->/, '')
+    .replace(/<span data-(?:worked|saving)="[^"]*">[^<]*<\/span>/g, '');
+  var out = [], re = /(?:&pound;|£)(\d[\d,]*(?:\.\d+)?)/g, m;
+  while ((m = re.exec(body))) { var f = m[1].replace(/[,.]$/, ''); if (out.indexOf(f) === -1) out.push(f); }
+  return out;
+}
+var STATED = {
+  'compound-interest': ['1,000'],
+  'mortgage-overpayment': ['200,000', '200'],
+  'savings-goal': ['200', '12,000', '100', '2,400', '24,000'],
+  'debt-snowball': ['50', '5,000', '95.42', '200', '800', '25', '4,200', '85', '8,500', '180', '225', '490', '1,000'],
+  'pension-gap': ['100', '50,400', '38,400', '12,000', '35,000', '1,750', '11,502', '8,000', '145.83', '87.50', '300', '23,000', '221.20'],
+  'habit-cost': ['14', '4', '1,460', '5,110', '51,100'],
+  'rent-vs-buy': ['1,200', '30,000', '270,000', '2,500', '300,000', '125,000', '250,001', '925,000', '60,000']
+};
+var TYPED_ENGINE_FIGURES = {
+  'compound-interest': ['1,050', '1,102.50', '50'],
+  'mortgage-overpayment': ['45,000'],
+  'savings-goal': ['3,800', '1,400', '29,490', '5,490', '25,000'],
+  'debt-snowball': ['86.66', '6,145', '1,145'],
+  'rent-vs-buy': ['1,619', '2,184', '437,000', '162,637', '473,486', '203,486', '627,892', '1,578', '1,125', '453']
+};
+TOOLS.forEach(function (slug) {
+  var figs = bodyFigures(fs.readFileSync(path.join(ROOT, 'tools', slug, 'index.html'), 'utf8'));
+  var stated = STATED[slug] || [], typed = TYPED_ENGINE_FIGURES[slug] || [];
+  figs.forEach(function (f) {
+    check(stated.indexOf(f) !== -1 || typed.indexOf(f) !== -1, 'tools/' + slug + ' types £' + f + ' in its text: a figure the engine works out goes in a data-worked span filled from the engine; a figure the example states goes in STATED');
+  });
+  stated.concat(typed).forEach(function (f) {
+    check(figs.indexOf(f) !== -1, 'tools/' + slug + ': £' + f + ' is listed but no longer typed in the page: remove it from the list');
+  });
+});
+['pension-gap', 'habit-cost'].forEach(function (slug) {
+  check(!TYPED_ENGINE_FIGURES[slug], 'tools/' + slug + ' types no engine figure (Q58)');
+  var html = fs.readFileSync(path.join(ROOT, 'tools', slug, 'index.html'), 'utf8');
+  var spans = [], re = /<span data-worked="([\w]+)">([^<]*)<\/span>/g, m;
+  while ((m = re.exec(html))) spans.push([m[1], m[2].replace(/&pound;/g, '£')]);
+  check(spans.length > 0, 'tools/' + slug + ' has data-worked spans');
+  var page = harness.load('tools/' + slug + '/index.html');
+  var figures = JSON.parse(page.run('JSON.stringify(workedFigures())'));
+  spans.forEach(function (x) {
+    check(figures[x[0]] === x[1], 'tools/' + slug + ': data-worked="' + x[0] + '" is typed ' + x[1] + ', the engine gives ' + figures[x[0]]);
+  });
+  // The page fills each span from workedFigures().
+  page.run('var __spans = ' + JSON.stringify(spans.map(function (x) { return x[0]; })) + '.map(function (k) { return { getAttribute: function () { return k; }, textContent: "" }; });' +
+    ' document.querySelectorAll = function (s) { return s === "[data-worked]" ? __spans : []; }; fillWorkedExample();');
+  var filled = page.run('__spans.map(function (e) { return e.textContent; })');
+  spans.forEach(function (x, i) { check(filled[i] === figures[x[0]], 'tools/' + slug + ': the page fills data-worked="' + x[0] + '" with ' + filled[i]); });
+  // The figures, worked here from the engine directly.
+  var g5 = engine.monthlyRate(0.05, 'effective'), g7 = engine.monthlyRate(0.07, 'effective');
+  function pounds(x) { return '£' + Math.round(x).toLocaleString('en-GB'); }
+  var want = slug === 'pension-gap'
+    ? { early: pounds(engine.futureValue(0, 100, g5, 504)), late: pounds(engine.futureValue(0, 100, g5, 384)), pot: pounds(engine.futureValue(8000, 35000 * 0.08 / 12, g5, 444)), match: pounds(engine.futureValue(0, 1750 / 12, g5, 384)) }
+    : { coffee30: pounds(engine.futureValue(0, 4 * 30.44, g7, 360)), smoke10: pounds(engine.futureValue(0, 14 * 30.44, g7, 120)), smoke40: pounds(engine.futureValue(0, 14 * 30.44, g7, 480)) };
+  Object.keys(want).forEach(function (k) { check(figures[k] === want[k], 'tools/' + slug + ': ' + k + ' is ' + figures[k] + ', the engine gives ' + want[k]); });
+  // FAQPage JSON-LD cannot hold a span: an engine figure there is checked here.
+  if (slug === 'habit-cost') {
+    var ld = (/<script type="application\/ld\+json">[^<]*"FAQPage"[\s\S]*?<\/script>/.exec(html) || [''])[0];
+    check(ld.indexOf('that becomes ' + want.coffee30 + '.') !== -1, 'habit-cost FAQPage JSON-LD gives the coffee figure as ' + want.coffee30);
+    check(ld.indexOf('Invested at 7%: ' + want.smoke10 + '.') !== -1 && ld.indexOf('invested at 7%: ' + want.smoke40 + '.') !== -1, 'habit-cost FAQPage JSON-LD gives the smoking figures as ' + want.smoke10 + ' and ' + want.smoke40);
+  }
+});
+
+// 7. A rate read from the page is never replaced by a default when it is 0
+// (Q58): `|| <non-zero>` on a rate or growth field turns a typed 0% into that.
+TOOLS.forEach(function (slug) {
+  var code = harness.scriptsOf(fs.readFileSync(path.join(ROOT, 'tools', slug, 'index.html'), 'utf8')).filter(function (x) { return x.code; }).map(function (x) { return x.code; }).join('\n');
+  code.split('\n').forEach(function (line) {
+    if (/(rate|Rate|growth|Growth|Return)/.test(line) && /\|\|\s*[1-9]/.test(line)) check(false, 'tools/' + slug + ' reads a rate with || a non-zero default, so a typed 0% becomes that: ' + line.trim());
+  });
+});
+// 0% gives no growth: the pot is the contributions.
+(function () {
+  var page = harness.load('tools/pension-gap/index.html');
+  page.set({ age: '30', retirementAge: '67', salary: '35000', currentPot: '8000', employeePct: '5', employerPct: '3', growthRate: '0' });
+  page.run('calculate()');
+  var text = page.all().results || '', pot = /Projected pot at \d+ £([\d,]+)/.exec(text);
+  check(pot && pot[1] === Math.round(8000 + 35000 * 0.08 * 37).toLocaleString('en-GB'), 'pension-gap at 0% growth: the pot is the contributions, shows ' + (pot && pot[1]));
+  page.set({ growthRate: '' }); page.run('calculate()');
+  var pot5 = /Projected pot at \d+ £([\d,]+)/.exec(page.all().results || '');
+  check(pot5 && pot5[1] === '339,674', 'pension-gap with the growth field blank uses 5%: shows ' + (pot5 && pot5[1]));
+  var h = harness.load('tools/habit-cost/index.html');
+  h.set({ dailyCost: '4', weeklyCost: '', yearsHad: '10', growthRate: '0', habitName: 'Test' });
+  h.run('calculate()');
+  var ten = /After 10 years £([\d,]+)/.exec(h.all().results || '');
+  check(ten && ten[1] === Math.round(4 * 30.44 * 120).toLocaleString('en-GB'), 'habit-cost at 0% growth: ten years is the money put in, shows ' + (ten && ten[1]));
+  h.set({ growthRate: '' }); h.run('calculate()');
+  var ten7 = /After 10 years £([\d,]+)/.exec(h.all().results || '');
+  check(ten7 && ten7[1] === Math.round(engine.futureValue(0, 4 * 30.44, engine.monthlyRate(0.07, 'effective'), 120)).toLocaleString('en-GB'), 'habit-cost with the growth field blank uses 7%: shows ' + (ten7 && ten7[1]));
+})();
+
 if (failures) { console.log(failures + ' failure(s)'); process.exit(1); }
-console.log('test-money-tools: the seven savings, debt and mortgage tools show money-engine.js\'s figures, follow it when it changes, carry no copies of their own, and state a last payment £1 or more off the others');
+console.log('test-money-tools: the seven savings, debt and mortgage tools show money-engine.js\'s figures, follow it when it changes, carry no copies of their own, state a last payment £1 or more off the others, and turn a yearly rate into a month\'s only through monthlyRate');

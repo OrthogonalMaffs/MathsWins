@@ -42,6 +42,37 @@ check(M.monthlyFromApr(0) === 0, 'monthlyFromApr(0) is 0');
 check((M.monthlyFromApr(0.219) * 100).toFixed(3) === '1.664', 'Compound interest Module 3: 21.9% a year as an effective rate is 1.664% a month, got ' + M.monthlyFromApr(0.219));
 check(money(5000 * M.monthlyFromApr(0.229)) === '86.66', 'debt snowball: £5,000 at 22.9% APR is £86.66 in the first month, got ' + 5000 * M.monthlyFromApr(0.229));
 
+// monthlyRate(yearly, kind): every tool turns a yearly rate into a month's
+// through it (Q57). Effective: twelve months compound to the yearly rate, by a
+// loop. Nominal: a twelfth, exactly; split into another number of periods a
+// year, a loop over a year of those periods gives what twelve months at the
+// result give. Any other kind is refused. monthlyFromApr is the effective case.
+[0, 0.01, 0.04, 0.05, 0.07, 0.25, 1].forEach(function (y) {
+  var m = M.monthlyRate(y, 'effective'), b = 1;
+  for (var k = 0; k < 12; k++) b *= 1 + m;
+  near(b - 1, y, 1e-12, 'monthlyRate(' + y + ', \'effective\') compounded twelve times');
+  check(M.monthlyFromApr(y) === m, 'monthlyFromApr(' + y + ') is monthlyRate(' + y + ', \'effective\')');
+  check(M.monthlyRate(y, 'nominal') === y / 12 && M.monthlyRate(y, 'nominal', 12) === y / 12, 'monthlyRate(' + y + ', \'nominal\') is ' + y + ' / 12');
+  [1, 4, 365].forEach(function (f) {
+    var mf = M.monthlyRate(y, 'nominal', f), yearByPeriods = 1, yearByMonths = 1;
+    for (var j = 0; j < f; j++) yearByPeriods *= 1 + y / f;
+    for (var k2 = 0; k2 < 12; k2++) yearByMonths *= 1 + mf;
+    near(yearByMonths, yearByPeriods, 1e-12, 'monthlyRate(' + y + ', \'nominal\', ' + f + ') grows as ' + f + ' periods a year at ' + y + ' / ' + f);
+  });
+});
+near(Math.pow(1 + M.monthlyRate(0.05, 'effective'), 12) - 1, 0.05, 1e-12, 'effective 5% compounds twelve times to 5%');
+check(M.monthlyRate(0.05, 'nominal') === 0.05 / 12, 'nominal 5% is 0.05 / 12');
+['', 'apr', 'Effective', undefined].forEach(function (kind) {
+  var threw = false;
+  try { M.monthlyRate(0.05, kind); } catch (e) { threw = true; }
+  check(threw, 'monthlyRate refuses the kind ' + JSON.stringify(kind));
+});
+[0, 2.5, -4].forEach(function (f) {
+  var threw = false;
+  try { M.monthlyRate(0.05, 'nominal', f); } catch (e) { threw = true; }
+  check(threw, 'monthlyRate refuses ' + f + ' periods a year');
+});
+
 // 2. Every closed form against a month-by-month loop.
 function loopSave(lump, pay, rate, n, due) {
   var b = lump;

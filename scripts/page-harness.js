@@ -5,7 +5,8 @@
  * The page runs unchanged: /assets/tax-rates.js (and any other /assets/ script
  * the page loads before its own), then each inline <script> in order, except
  * JSON-LD and the generated analytics and cookie-banner blocks. The stand-in
- * gives every element the page asks for by id; a test sets the inputs, calls the
+ * gives every element the page asks for by id (a <select> starting at its
+ * selected or first option, as in a browser); a test sets the inputs, calls the
  * page's function (calculate(), say) and reads back the text the page wrote.
  * No network, no browser, nothing stored.
  *
@@ -160,6 +161,15 @@ function load(file, opts) {
   context.window = context;
   context.self = context;
   vm.createContext(context);
+  // A <select> holds its selected option's value, or its first option's, before
+  // any script runs, as in a browser (a page that calculates on load reads it).
+  var selectRe = /<select\b[^>]*\bid="([\w-]+)"[^>]*>([\s\S]*?)<\/select>/g, sm;
+  while ((sm = selectRe.exec(html))) {
+    var options = [], om, optionRe = /<option\b([^>]*)>([^<]*)/g;
+    while ((om = optionRe.exec(sm[2]))) options.push(om);
+    var pick = options.filter(function (x) { return /\bselected\b/.test(x[1]); })[0] || options[0];
+    if (pick) { var val = /\bvalue="([^"]*)"/.exec(pick[1]); byId(sm[1]).value = val ? val[1] : decode(pick[2]).trim(); }
+  }
   scriptsOf(html).forEach(function (s) {
     if (s.file) {
       vm.runInContext(fs.readFileSync(path.join(ROOT, s.file), 'utf8'), context, { filename: s.file });

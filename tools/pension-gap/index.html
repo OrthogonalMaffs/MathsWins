@@ -63,7 +63,7 @@
       "name": "What is the 4% rule?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Based on the Trinity Study, if you withdraw 4% of your pension pot in year one and adjust for inflation each year, your money has historically lasted 30+ years. £400,000 pot = £16,000/year withdrawal."
+        "text": "This calculator shows the pot. How long a pot lasts depends on what you take out, investment returns and how long you live; the Pension maths topic works through annuities and drawdown."
       }
     },
     {
@@ -71,7 +71,7 @@
       "name": "How much should I contribute to my pension?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Auto-enrolment minimum is 8% total (5% you + 3% employer). Financial advisers often recommend 12-15% total to retire comfortably. The earlier you start, the less you need to save due to compound growth."
+        "text": "The auto-enrolment minimum is 8% in total, at least 3% of it from your employer and the rest from you. The earlier you start, the less you need to save due to compound growth."
       }
     },
     {
@@ -294,7 +294,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     <div class="fg">
       <label>Expected annual growth rate (%)</label>
       <input type="number" id="growthRate" value="5" min="0" max="20" step="0.5">
-      <div class="hint">5% is a common assumption after fees and inflation</div>
+      <div class="hint">Growth over a whole year, after charges. An assumption, not a forecast.</div>
     </div>
   </div>
   <div class="error-msg" id="errorMsg"></div>
@@ -322,16 +322,16 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
         <tr><th>Scenario</th><th>Monthly</th><th>Years</th><th>Total contributed</th><th>Pot at 67 (5% growth)</th></tr>
       </thead>
       <tbody>
-        <tr><td>Start at 25</td><td>&pound;100</td><td>42</td><td>&pound;50,400</td><td class="highlight">&pound;163,240</td></tr>
-        <tr><td>Start at 35</td><td>&pound;100</td><td>32</td><td>&pound;38,400</td><td class="highlight">&pound;89,890</td></tr>
+        <tr><td>Start at 25</td><td>&pound;100</td><td>42</td><td>&pound;50,400</td><td class="highlight"><span data-worked="early">&pound;165,964</span></td></tr>
+        <tr><td>Start at 35</td><td>&pound;100</td><td>32</td><td>&pound;38,400</td><td class="highlight"><span data-worked="late">&pound;92,411</span></td></tr>
       </tbody>
     </table>
-    <p>Ten extra years of contributions (&pound;12,000 more paid in) produces &pound;73,350 more in the pot. That extra &pound;73,350 came from compound growth &mdash; not from your pocket. Starting early is the closest thing to free money in finance.</p>
+    <p>Ten extra years of contributions (&pound;12,000 more paid in) produces <span data-worked="extra">&pound;73,553</span> more in the pot. <span data-worked="extraGrowth">&pound;61,553</span> of that extra came from compound growth &mdash; not from your pocket. Starting early is the closest thing to free money in finance.</p>
   </div>
 
   <h3>Why employer match is the best return in finance</h3>
   <p>If your employer matches your pension contributions, that match is an instant 100% return on your money. No investment in history consistently delivers 100% returns &mdash; but employer matching does, every single month.</p>
-  <p>If you earn &pound;35,000 and your employer matches up to 5%, that is &pound;1,750 per year in free money. Over 32 years at 5% growth, that employer match alone grows to roughly &pound;131,000. Not contributing enough to get the full employer match is leaving salary on the table.</p>
+  <p>If you earn &pound;35,000 and your employer matches up to 5%, that is &pound;1,750 per year in free money. Over 32 years at 5% growth, that employer match alone grows to roughly <span data-worked="match">&pound;134,766</span>. Not contributing enough to get the full employer match is leaving salary on the table.</p>
 
   <h3>The State Pension as your foundation</h3>
   <p>The full new state pension is &pound;11,502 per year (2025/26). It provides a baseline &mdash; but it replaces only about 33% of the average UK salary. Think of it as the foundation, not the whole building. Your private pension needs to fill the gap between the state pension and the income you actually want in retirement.</p>
@@ -357,16 +357,16 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
         <tr><th>Result</th><th>Value</th></tr>
       </thead>
       <tbody>
-        <tr><td>Total contributions</td><td>&pound;111,700</td></tr>
-        <tr><td>Investment growth</td><td>&pound;158,600</td></tr>
-        <tr><td>Final pot at 67</td><td class="highlight">&pound;270,300</td></tr>
-        <tr><td>Annual withdrawal (4%)</td><td>&pound;10,812</td></tr>
+        <tr><td>Total contributions</td><td><span data-worked="contributions">&pound;111,600</span></td></tr>
+        <tr><td>Investment growth</td><td><span data-worked="growth">&pound;228,074</span></td></tr>
+        <tr><td>Final pot at 67</td><td class="highlight"><span data-worked="pot">&pound;339,674</span></td></tr>
+        <tr><td>Annual withdrawal (4%)</td><td><span data-worked="withdrawal">&pound;13,587</span></td></tr>
         <tr><td>State pension</td><td>&pound;11,502</td></tr>
-        <tr><td>Total retirement income</td><td class="highlight">&pound;22,314/year</td></tr>
-        <tr><td>Salary replacement</td><td>64%</td></tr>
+        <tr><td>Total retirement income</td><td class="highlight"><span data-worked="income">&pound;25,089</span>/year</td></tr>
+        <tr><td>Salary replacement</td><td><span data-worked="replacement">71.7%</span></td></tr>
       </tbody>
     </table>
-    <p>At 64% replacement, this person is close to the 67% rule of thumb but not quite there. Increasing contributions from 5% to 7% would close the gap entirely. That is an extra &pound;58/month &mdash; about &pound;2 a day &mdash; to retire comfortably.</p>
+    <p>At <span data-worked="replacement">71.7%</span> replacement, this person is <span data-worked="versus">above</span> the 67% rule of thumb.</p>
   </div>
 
   <div class="pln">The mathematics are unambiguous: time in the market matters more than the amount you invest. A 25-year-old contributing &pound;100/month will comfortably beat a 45-year-old contributing &pound;300/month. If you are reading this and you are young &mdash; start now. Even a small amount. The maths will do the heavy lifting.</div>
@@ -382,11 +382,11 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">What is the 4% rule?</div>
-    <div class="faq-a"><p>Based on the Trinity Study, if you withdraw 4% of your pension pot in year one and adjust for inflation each year, your money has historically lasted 30+ years. &pound;400,000 pot = &pound;16,000/year withdrawal.</p></div>
+    <div class="faq-a"><p>This calculator shows the pot. How long a pot lasts depends on what you take out, investment returns and how long you live; the <a href="/everyday/pensions/module-4/" style="color:var(--sky)">Pension maths topic</a> works through annuities and drawdown.</p></div>
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">How much should I contribute to my pension?</div>
-    <div class="faq-a"><p>Auto-enrolment minimum is 8% total (5% you + 3% employer). Financial advisers often recommend 12-15% total to retire comfortably. The earlier you start, the less you need to save due to compound growth.</p></div>
+    <div class="faq-a"><p>The auto-enrolment minimum is <span data-tax="autoEnrolment.minimumTotal">8%</span> in total, at least <span data-tax="autoEnrolment.minimumEmployer">3%</span> of it from your employer and the rest from you. The earlier you start, the less you need to save due to compound growth.</p></div>
   </div>
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">Does my employer contribution count?</div>
@@ -410,7 +410,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 </div>
 
-<script src="/assets/tool-numbers.js"></script><script src="/assets/money-engine.js"></script>
+<script src="/assets/tax-rates.js"></script><script src="/assets/tool-numbers.js"></script><script src="/assets/money-engine.js"></script>
 <script>
 const STATE_PENSION = 11502;
 const WITHDRAWAL_RATE = 0.04;
@@ -430,7 +430,7 @@ function fmtPct(n) {
 
 function calculatePension(age, retirementAge, salary, currentPot, employeePct, employerPct, growthRate) {
   const yearsToRetirement = retirementAge - age;
-  const monthlyGrowth = growthRate / 100 / 12;
+  const monthlyGrowth = mwMoney.monthlyRate(growthRate / 100, 'effective');
   const monthlyContrib = salary * (employeePct + employerPct) / 100 / 12;
   const monthlyEmployee = salary * employeePct / 100 / 12;
   const monthlyEmployer = salary * employerPct / 100 / 12;
@@ -475,7 +475,7 @@ function calculatePension(age, retirementAge, salary, currentPot, employeePct, e
 // year with the employer's share and the state pension; never below 0.
 function requiredPct(age, retirementAge, salary, currentPot, employerPct, growthRate, targetIncome) {
   const pot = (targetIncome - STATE_PENSION) / WITHDRAWAL_RATE;
-  const monthly = mwMoney.requiredPayment(pot, currentPot, growthRate / 100 / 12, 12 * (retirementAge - age));
+  const monthly = mwMoney.requiredPayment(pot, currentPot, mwMoney.monthlyRate(growthRate / 100, 'effective'), 12 * (retirementAge - age));
   return Math.max(0, monthly * 12 / salary * 100 - employerPct);
 }
 
@@ -486,7 +486,9 @@ function calculate() {
   const currentPot = parseFloat(document.getElementById('currentPot').value) || 0;
   const employeePct = parseFloat(document.getElementById('employeePct').value) || 0;
   const employerPct = parseFloat(document.getElementById('employerPct').value) || 0;
-  const growthRate = parseFloat(document.getElementById('growthRate').value) || 5;
+  // A blank field takes the default shown in the input; a typed 0 is 0%.
+  const growthField = document.getElementById('growthRate').value.trim();
+  const growthRate = growthField === '' ? 5 : parseFloat(growthField);
 
   // Validation
   const errEl = document.getElementById('errorMsg');
@@ -534,7 +536,7 @@ function calculate() {
     const target100 = requiredPct(age, retirementAge, salary, currentPot, employerPct, growthRate, salary);
     const target80 = requiredPct(age, retirementAge, salary, currentPot, employerPct, growthRate, salary * 0.8);
     const target67 = requiredPct(age, retirementAge, salary, currentPot, employerPct, growthRate, salary * 0.67);
-    const extra50Impact = mwMoney.futureValue(0, 50, growthRate / 100 / 12, 12 * (retirementAge - age));
+    const extra50Impact = mwMoney.futureValue(0, 50, mwMoney.monthlyRate(growthRate / 100, 'effective'), 12 * (retirementAge - age));
 
     gapHTML = `
     <div class="gap-section">
@@ -556,7 +558,7 @@ function calculate() {
       </div>
     </div>`;
   } else {
-    const extra50Impact = mwMoney.futureValue(0, 50, growthRate / 100 / 12, 12 * (retirementAge - age));
+    const extra50Impact = mwMoney.futureValue(0, 50, mwMoney.monthlyRate(growthRate / 100, 'effective'), 12 * (retirementAge - age));
     gapHTML = `
     <div class="gap-section">
       <div class="gap-title">You are on track</div>
@@ -662,6 +664,28 @@ function calculate() {
 function toggleFaq(el) {
   el.parentElement.classList.toggle('open');
 }
+
+// ── The worked examples' figures (data-worked="<name>"), from the engine and
+// this page's own calculatePension(); each span's text in the HTML is the
+// same figure, for a reader without JavaScript (scripts/test-money-tools.js).
+function workedFigures() {
+  const g = mwMoney.monthlyRate(0.05, 'effective');
+  const early = mwMoney.futureValue(0, 100, g, 12 * 42);
+  const late = mwMoney.futureValue(0, 100, g, 12 * 32);
+  const ex = calculatePension(30, 67, 35000, 8000, 5, 3, 5);
+  return {
+    early: fmt(early), late: fmt(late), extra: fmt(early - late), extraGrowth: fmt(early - late - 100 * 12 * 10),
+    match: fmt(mwMoney.futureValue(0, 35000 * 5 / 100 / 12, g, 12 * 32)),
+    contributions: fmt(ex.totalContributions), growth: fmt(ex.investmentGrowth), pot: fmt(ex.finalPot),
+    withdrawal: fmt(ex.withdrawalIncome), income: fmt(ex.annualIncome),
+    replacement: fmtPct(ex.salaryReplacement), versus: ex.salaryReplacement >= 67 ? 'above' : 'below'
+  };
+}
+function fillWorkedExample() {
+  const figures = workedFigures();
+  document.querySelectorAll('[data-worked]').forEach(function (el) { el.textContent = figures[el.getAttribute('data-worked')]; });
+}
+fillWorkedExample();
 </script>
 <!-- LESSON-LINKS -->
 <h2 class="fs-band">Modules that teach this</h2>
