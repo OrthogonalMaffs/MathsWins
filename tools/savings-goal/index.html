@@ -63,7 +63,7 @@
       "name": "Does compound interest really make a big difference on savings?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, especially over longer timeframes. At 4% annual interest, saving £200 per month for 10 years gives you £29,490 — but only £24,000 of that is your contributions. The remaining £5,490 is free money from compound interest. Over 20 years, interest contributes over £25,000 on the same monthly saving."
+        "text": "Yes, especially over longer timeframes. At an AER of 4%, saving £200 per month for 10 years gives you £29,339 — but only £24,000 of that is your contributions. The remaining £5,339 is free money from compound interest. Over 20 years, interest contributes £24,768 on the same monthly saving."
       }
     },
     {
@@ -375,7 +375,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <div class="formula">Doubling time (years) &approx; 72 / interest rate (%)</div>
 
   <h3>The cost of waiting</h3>
-  <p>Starting one year earlier on &pound;200/month at 5% means an extra &pound;3,800 after 10 years &mdash; not just &pound;2,400 in contributions, but &pound;1,400 in compound growth you would have missed. Every month you delay is a month your money cannot work for you. The best time to start was yesterday. The second best time is today.</p>
+  <p>Starting one year earlier on &pound;200/month at an AER of 5% means an extra <span data-worked="earlier">&pound;3,998</span> by the time the later saver has saved for 10 years &mdash; not just &pound;2,400 in contributions, but <span data-worked="earlierGrowth">&pound;1,598</span> in compound growth you would have missed. Every month you delay is a month your money cannot work for you. The best time to start was yesterday. The second best time is today.</p>
 
   <div class="pln">Compound interest is mathematics working in your favour. Every month you save, the gap between effort and reward gets wider &mdash; in the right direction. Start small if you must, but start.</div>
 </div>
@@ -391,7 +391,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
   <div class="faq-item">
     <div class="faq-q" onclick="toggleFaq(this)">Does compound interest really make a big difference on savings?</div>
-    <div class="faq-a"><p>Yes, especially over longer timeframes. At 4% annual interest, saving &pound;200 per month for 10 years gives you &pound;29,490 &mdash; but only &pound;24,000 of that is your contributions. The remaining &pound;5,490 is free money from compound interest. Over 20 years, interest contributes over &pound;25,000 on the same monthly saving.</p></div>
+    <div class="faq-a"><p>Yes, especially over longer timeframes. At an AER of 4%, saving &pound;200 per month for 10 years gives you <span data-worked="ten">&pound;29,339</span> &mdash; but only &pound;24,000 of that is your contributions. The remaining <span data-worked="tenInterest">&pound;5,339</span> is free money from compound interest. Over 20 years, interest contributes <span data-worked="twentyInterest">&pound;24,768</span> on the same monthly saving.</p></div>
   </div>
 
   <div class="faq-item">
@@ -785,6 +785,21 @@ function fillWorkedExample() {
   });
 }
 fillWorkedExample();
+
+// ── The other worked figures (data-worked="<name>"), from the engine, at each AER
+// as an effective rate; each span's text in the HTML is the same figure.
+function workedFigures() {
+  const r5 = mwMoney.monthlyRate(0.05, 'effective'), r4 = mwMoney.monthlyRate(0.04, 'effective');
+  const eleven = mwMoney.futureValue(0, 200, r5, 132), ten5 = mwMoney.futureValue(0, 200, r5, 120);
+  const ten = mwMoney.futureValue(0, 200, r4, 120), twenty = mwMoney.futureValue(0, 200, r4, 240);
+  return { earlier: fmt(eleven - ten5), earlierGrowth: fmt(eleven - ten5 - 200 * 12),
+    ten: fmt(ten), tenInterest: fmt(ten - 200 * 120), twentyInterest: fmt(twenty - 200 * 240) };
+}
+function fillWorkedFigures() {
+  const figures = workedFigures();
+  document.querySelectorAll('[data-worked]').forEach(function (el) { el.textContent = figures[el.getAttribute('data-worked')]; });
+}
+fillWorkedFigures();
 </script>
 <!-- LESSON-LINKS -->
 <h2 class="fs-band">Modules that teach this</h2>

@@ -339,21 +339,21 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
   <h2>How the maths works</h2>
 
   <h3>The true cost of renting</h3>
-  <p>Rent is not just &pound;X per month. Rent escalates. At 3% annual increases, &pound;1,200/month becomes &pound;1,619/month after 10 years and &pound;2,184/month after 20 years. The total rent paid over 25 years at these rates is over &pound;437,000 &mdash; none of which builds equity.</p>
-  <p>But a renter who invests the deposit they would have used to buy is not standing still. A &pound;30,000 deposit invested at 7% annual return compounds to &pound;162,637 after 25 years. That is the opportunity cost a buyer gives up.</p>
+  <p>Rent is not just &pound;X per month. Rent escalates. At 3% annual increases, &pound;1,200/month becomes <span data-worked="rent10">&pound;1,613</span>/month after 10 years and <span data-worked="rent20">&pound;2,167</span>/month after 20 years. The total rent paid over 25 years at these rates is <span data-worked="rentTotal">&pound;525,013</span> &mdash; none of which builds equity.</p>
+  <p>But a renter who invests the deposit they would have used to buy is not standing still. A &pound;30,000 deposit invested at 7% annual return compounds to <span data-worked="deposit25">&pound;162,823</span> after 25 years. That is the opportunity cost a buyer gives up.</p>
 
   <h3>The true cost of buying</h3>
   <p>Buying involves costs that go far beyond the mortgage payment:</p>
   <div class="formula">Total cost = Mortgage payments + Stamp duty + Maintenance &minus; Property value growth</div>
-  <p>On a &pound;270,000 mortgage at 5% over 25 years, you pay &pound;473,486 in total &mdash; that is &pound;203,486 in interest alone. Add 1% annual maintenance on a property growing at 3% per year, plus stamp duty of &pound;2,500 on a &pound;300,000 property, and the true outlay is enormous.</p>
-  <p>However, the buyer builds equity. After 25 years the mortgage is gone, and if the house grew at 3% per year the property is worth &pound;627,892. That equity is the buyer&rsquo;s return.</p>
+  <p>On a &pound;270,000 mortgage at 5% over 25 years, you pay <span data-worked="paid">&pound;473,519</span> in total &mdash; that is <span data-worked="interest">&pound;203,519</span> in interest alone. Add 1% annual maintenance on a property growing at 3% per year, plus stamp duty of <span data-worked="stampDuty">&pound;5,000</span> on a &pound;300,000 property for a home mover (not a first-time buyer), and the true outlay is enormous.</p>
+  <p>However, the buyer builds equity. After 25 years the mortgage is gone, and if the house grew at 3% per year the property is worth <span data-worked="house25">&pound;628,133</span>. That equity is the buyer&rsquo;s return.</p>
 
   <h3>Mortgage amortisation</h3>
-  <p>Early mortgage payments are almost entirely interest. On a &pound;270,000 mortgage at 5%, your first month&rsquo;s payment of &pound;1,578 includes &pound;1,125 of interest and only &pound;453 of principal. It takes years before the majority of each payment goes toward the actual debt.</p>
+  <p>Early mortgage payments are almost entirely interest. On a &pound;270,000 mortgage at 5%, your first month&rsquo;s payment of <span data-worked="payment">&pound;1,578</span> includes <span data-worked="firstInterest">&pound;1,125</span> of interest and only <span data-worked="firstPrincipal">&pound;453</span> of principal. It takes years before the majority of each payment goes toward the actual debt.</p>
   <div class="formula">Monthly payment = P &times; r &times; (1 + r)^n / ((1 + r)^n &minus; 1)<br>where P = loan, r = monthly rate, n = total months</div>
 
   <h3>Stamp duty</h3>
-  <p>UK stamp duty (SDLT) applies in bands: 0% up to &pound;125,000, then 2% on the next &pound;125,000, 5% on &pound;250,001&ndash;&pound;925,000, and so on. On a &pound;300,000 property, stamp duty is &pound;2,500. This is a sunk cost &mdash; it never comes back.</p>
+  <p>UK stamp duty (SDLT) applies in bands: 0% up to &pound;125,000, then 2% on the next &pound;125,000, 5% on &pound;250,001&ndash;&pound;925,000, and so on. On a &pound;300,000 property in England, a home mover (not a first-time buyer) pays <span data-worked="stampDuty">&pound;5,000</span>. This is a sunk cost &mdash; it never comes back.</p>
 
   <div class="pln">Buying is not always better. If rent is low relative to the property price, investing the deposit can outperform property equity. This calculator shows your specific numbers &mdash; not generalisations, not rules of thumb, just the maths.</div>
 </div>
@@ -646,6 +646,27 @@ function calculate() {
   // Analytics event (bands and labels only; see mwTrack)
   mwTrack('rent_vs_buy_calculate', { tool: 'rent-vs-buy', price_band: mwBand.price(price), winner: buyerWins ? 'buy' : 'rent' });
 }
+
+// ── The worked examples' figures (data-worked="<name>"), from /assets/money-engine.js
+// and the tax table's propertyTaxOn (England, a home mover, as the calculator
+// uses); each span's text in the HTML is the same figure, for a reader without
+// JavaScript (scripts/test-money-tools.js).
+function workedFigures() {
+  const pounds = x => '\u00A3' + Math.round(x).toLocaleString('en-GB');
+  let rentTotal = 0;
+  for (let y = 1; y <= 25; y++) rentTotal += mwMoney.growth(1200, 0.03, y - 1) * 12;
+  const r = mwMoney.monthlyRate(0.05, 'nominal'), pay = mwMoney.payment(270000, r, 300);
+  const loan = mwMoney.repay(270000, r, pay, { term: 300 });
+  return { rent10: pounds(mwMoney.growth(1200, 0.03, 10)), rent20: pounds(mwMoney.growth(1200, 0.03, 20)), rentTotal: pounds(rentTotal),
+    deposit25: pounds(mwMoney.growth(30000, 0.07, 25)), paid: pounds(loan.paid), interest: pounds(loan.paid - 270000),
+    stampDuty: pounds(MW_TAX.propertyTaxOn('england', 300000, {})), house25: pounds(mwMoney.growth(300000, 0.03, 25)),
+    payment: pounds(pay), firstInterest: pounds(loan.rows[0].interest), firstPrincipal: pounds(loan.rows[0].principal) };
+}
+function fillWorkedExample() {
+  const figures = workedFigures();
+  document.querySelectorAll('[data-worked]').forEach(function (el) { el.textContent = figures[el.getAttribute('data-worked')]; });
+}
+fillWorkedExample();
 </script>
 <!-- LESSON-LINKS -->
 <h2 class="fs-band">Modules that teach this</h2>
