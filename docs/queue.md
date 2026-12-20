@@ -1903,3 +1903,33 @@ SUCCESS CONDITION:
 
 STOP IF: a source the spec requires cannot be reached and the spec gives no fallback for it; a spec figure cannot be reproduced by the engines (report both figures); the lesson standard cannot express something a module needs without changing a shared check (report what and why, and do not change the check); the Tattersalls rules have a later edition whose figures differ from the spec's (report the differences before using them).
 ```
+
+## Q61. Build the Premium Bonds Everyday Maths topic: 4 modules, engine functions, tools, figures in the table (CC implements)
+
+```
+TASK: Build the free Everyday Maths topic "Premium Bonds maths" from docs/specs/premium-bonds.md on PC's branch pc/premium-bonds: NS&I's December 2026 figures and the Personal Savings Allowance in assets/tax-rates.js, Premium Bond functions in assets/money-engine.js, four modules, their tools, and the topic's listings, in one PR.
+
+ROOT CAUSE: A new topic, decided by Jon on 17 Dec 2026 (Premium Bonds as a free Everyday Maths topic after Horse Racing). The free series is all-modules-or-none (build-everyday.js), so it lands whole.
+
+CLASS CHECK: Not a bug; new work on the shared layers. NS&I's figures are sourced, dated figures a page must never type, so they go in the one table of such figures (tax-rates.js), read by lessons through `tax:` paths, with their own totals checked. Saving arithmetic belongs in money-engine.js; the chance arithmetic uses atLeastOnce() and never() from tool-numbers.js. Nothing is computed in a page or a tools file.
+
+EXACT CHANGE:
+1. Branch from main; merge pc/premium-bonds (one commit, the spec). Read the spec, lesson-standard.md (Free series, Tax figures) and tools-list.md first.
+2. assets/tax-rates.js: premiumBonds (rate, odds, holdings, eligible Bonds, the prize table, the draw month) and personalSavingsAllowance (basic, higher, additional), each sourced and dated; scripts/test-tax-rates.js checks the table's totals as the spec lists.
+3. assets/money-engine.js: bondChances and bondPrizeDistribution as the spec says; scripts/test-money-engine.js with the three cross-checks.
+4. scripts/data/everyday/premium-bonds/01.js to 04.js and scripts/data/everyday.js; every figure through inputs, tax paths and results; each module names the draw its figures come from.
+5. /assets/bonds-tools.js and its test through the shared harness and working-check.js; TOOLS in build-lessons.js.
+6. Listings: sitemap, PROJECT.md (§Catalogue, §Content Currency), directory-structure.md, lesson-standard.md's tools list, tools.js `lessons` for savings-goal if it fits (at most three).
+7. Run node scripts/build.js, the build check and every test; mutate one prize count and see test-tax-rates.js fail, restored; check the four pages at 390px.
+8. One PR; the report lists the engine's median and mean for £1,000, £10,000 and £50,000 against the spec's figures, and every source.
+
+DO NOT TOUCH: other topics and courses; the money tools' figures (savings-goal gains only a lesson link, if any); Stripe and the Worker.
+
+SUCCESS CONDITION:
+- Every test passes and the build check is clean; the engine's mean equals holding × rate for every holding tested, to 1e-9 relative.
+- The spec's PC-checked figures (56.47%, 0.33%, 80.00%, 3.48%, 0.571, 28.6) come out of the pages.
+- No page calls Premium Bonds a bet or gambling except in a quotation, and none says whether to hold them.
+- No horizontal scroll at 390px.
+
+STOP IF: NS&I's figures have changed since the December 2026 draw by the time of building (use the latest draw, report the change, and recheck the spec's figures against it); a tax path into the prize array cannot be read by scripts/tax-figures.js; the exact distribution needs more than a few seconds in the browser for £50,000 (report the time and the method before choosing another).
+```
