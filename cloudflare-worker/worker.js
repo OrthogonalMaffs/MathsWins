@@ -40,6 +40,7 @@ const ALL_COURSE_KEYS = [
   'mw_access_blackjack',
   'mw_access_poker',
   'mw_access_sports-betting',
+  'mw_access_horse-racing',
   'mw_access_trading',
   'mw_access_roulette',
   'mw_access_craps',
@@ -71,6 +72,10 @@ const PRICE_MAP = {
   price_1TBD7r5tIQAZCUbiX1fxwsrc: { key: 'mw_access_sports-betting', value: 'basic' },     // 6.99
   price_1TBD7r5tIQAZCUbiVM9iLG2c: { key: 'mw_access_sports-betting', value: 'advanced' },  // 12.99
   price_1TBD7r5tIQAZCUbiL0OkahYM: { key: 'mw_access_sports-betting', value: 'master' },    // 17.99
+  // Horse Racing Maths
+  price_1UnkJP5tIQAZCUbihlD6UT46: { key: 'mw_access_horse-racing', value: 'basic' },       // 4.99
+  price_1UnkJP5tIQAZCUbie4nN7ZMP: { key: 'mw_access_horse-racing', value: 'advanced' },    // 8.99
+  price_1UnkJP5tIQAZCUbib61e1oSL: { key: 'mw_access_horse-racing', value: 'master' },      // 12.99
   // Trading Maths
   price_1TBD8N5tIQAZCUbi4EmFO8rn: { key: 'mw_access_trading', value: 'basic' },            // 6.99
   price_1TBD9w5tIQAZCUbi7p73J7Lx: { key: 'mw_access_trading', value: 'advanced' },         // 12.99

@@ -70,6 +70,16 @@
       related: ['poker', 'lottery', 'trading']
     },
     {
+      slug: 'horse-racing', name: "HORSE RACING MATHS", accent: '#d97706', modules: 12,
+      tiers: { basic: 4.99, advanced: 8.99, master: 12.99 },
+      links: { basic: 'https://buy.stripe.com/cNi8wI9ff6pFaN5aqZcwg0O', advanced: 'https://buy.stripe.com/4gMbIU9ff5lB4oH56Fcwg0P', master: 'https://buy.stripe.com/5kQfZabnnbJZ5sL1Utcwg0Q' },
+      unlocks: { basic: 4, advanced: 8, master: 12 },
+      desc: "Racing prices and the book, each-way terms, place chances, Rule 4 deductions, dead heats, the Starting Price, dutching, forecasts and tricasts, multiples, pool betting and a season of bets. 12 modules.",
+      tile: "The book on a race, each-way terms, Rule 4 and dead heats, forecasts, multiples and pools, worked out exactly.",
+      meta: "12 modules on the maths of horse racing bets: the book, each-way, place chances, Rule 4, dead heats, forecasts, multiples and pools. Module 1 free.",
+      related: ['sports-betting', 'poker', 'lottery']
+    },
+    {
       slug: 'roulette', name: "ROULETTE REALITY CHECK", accent: 'var(--red)', modules: 5,
       tiers: { full: 3.99 },
       links: { full: 'https://buy.stripe.com/cNi14gfDD6pF3kD56Fcwg0v' },

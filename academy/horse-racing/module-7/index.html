@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starting Price: Horse Racing Maths Module 7 | MathsWins</title>
+<meta name="description" content="The Starting Price in horse racing: how it is returned from a sample of bookmakers' prices, and comparing an early price with the SP.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/horse-racing/module-7/">
+<meta property="og:title" content="Starting Price: Horse Racing Maths Module 7">
+<meta property="og:description" content="The Starting Price in horse racing: how it is returned from a sample of bookmakers' prices, and comparing an early price with the SP.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/horse-racing/module-7/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Starting Price","description":"The Starting Price in horse racing: how it is returned from a sample of bookmakers' prices, and comparing an early price with the SP.","url":"https://mathswins.co.uk/academy/horse-racing/module-7/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Horse Racing Maths","url":"https://mathswins.co.uk/academy/horse-racing/","offers":{"@type":"Offer","price":"4.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/horse-racing/07.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="horse-racing" data-module="7">
+
+<div class="kicker"><a href="/academy/horse-racing/">Horse Racing Maths</a> · Module 7</div>
+<h1>Starting Price</h1>
+<p class="sub">What the Starting Price is, how it is returned from a sample of bookmakers' prices at the off, and comparing it with a price taken earlier.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>In the morning you take £10 at <strong>5/1</strong> on a horse in an invented race. By the off its price has shortened, and it wins at a Starting Price of <strong>4/1</strong>.</p>
+<p>Are you paid at 5/1 or 4/1? What difference does it make, and where does the 4/1 come from?</p>
+<p>Section 2 answers the first two questions; section 1 the last.</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>The Starting Price is the price at the off, returned from a sample of bookmakers' prices by a set method; a bet struck at a fixed price earlier is paid at that price, whatever the Starting Price.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>How the Starting Price is returned</div>
+<div><b>2</b>An early price against the SP</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Say what the Starting Price is and who is responsible for it.</li>
+<li>Find a Starting Price from a sample of prices by the published method.</li>
+<li>Compare the profit of an early price with the profit at the Starting Price.</li>
+<li>Compare the chances the two prices imply.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Horse Racing Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="horse-racing.basic"></span></div><div class="range"><span data-tier-range="horse-racing.basic"></span></div><a class="buy" href="https://buy.stripe.com/cNi8wI9ff6pFaN5aqZcwg0O" data-link="horse-racing.basic" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="horse-racing.advanced"></span></div><div class="range"><span data-tier-range="horse-racing.advanced"></span></div><a class="buy" href="https://buy.stripe.com/4gMbIU9ff5lB4oH56Fcwg0P" data-link="horse-racing.advanced" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="horse-racing.master"></span></div><div class="range"><span data-tier-range="horse-racing.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQfZabnnbJZ5sL1Utcwg0Q" data-link="horse-racing.master" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/horse-racing/">See everything in Horse Racing Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Many bets are settled at the Starting Price, and every early price is in effect a bet that the price will not shorten. The comparison is one subtraction.</div>
+
+<h2><span class="num">1</span>How the Starting Price is returned</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The Starting Price</dfn> (<dfn>SP</dfn>): the price of each horse at the off. A bet struck "at SP" is settled at it.</p></div>
+<p>The Starting Price Regulatory Commission is responsible for the SP. Since 1 May 2022 it has been based on the prices of a sample of betting operators in Great Britain who meet the Commission's criteria. For each horse, the prices in the sample at the off are listed from longest to shortest; the list is split into two equal halves, and the SP is the shortest price in the half holding the longest prices. So at least half the bookmakers in the sample offered the SP or longer. No SP is returned unless prices from at least three bookmakers can be sampled. (Source: Starting Price Regulatory Commission, <em>Rules for Returning the SP</em>, in force from 1 May 2022.)</p>
+<div class="box example"><span class="tag">Worked example: an SP from six prices</span>
+<p>Six bookmakers in the sample show a horse at 4/1, 5/1, 9/2, 6/1, 5/1 and 11/2 at the off.</p>
+<ol><li>Longest to shortest: 6/1, 11/2, 5/1, 5/1, 9/2, 4/1.</li>
+<li>Two equal halves: 6/1, 11/2, 5/1 and 5/1, 9/2, 4/1.</li>
+<li>The shortest price in the longer half: <strong>5/1</strong>. That is the SP.</li></ol>
+<p>Three of the six offered 5/1 or longer, so at least half did, as the method promises.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Line them up, longest first, cut the line in half, and take the last price in the top half."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The SP is the price at the off, returned from a sample of bookmakers' prices.</li>
+<li>It is the shortest price in the longer half of the sample, so at least half offered it or longer.</li></ol></div>
+
+<h2><span class="num">2</span>An early price against the SP</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>An early price</dfn>: a fixed price taken before the off. The bet is settled at the price you took, whatever the SP turns out to be.</p></div>
+<div class="box example"><span class="tag">Worked example: the opening problem</span>
+<div class="mb">At 5/1:  £10 × 5 ÷ 1 = £50.00
+At SP 4/1:  £10 × 4 ÷ 1 = £40.00
+Difference:  £50.00 − £40.00
+  = <span class="hl">+£10.00</span></div>
+<p class="pln">You took 5/1, so you are paid £50.00 profit: £10.00 more than a bet at SP.</p></div>
+<div class="mb">Implied at 5/1:  1 ÷ (5 + 1) = 16.67%
+Implied at 4/1:  1 ÷ (4 + 1) = 20.00%</div>
+<p class="pln">The market at the off implied a 20.00% chance, 3.3 points more than the price you took. Had the price drifted instead, to 6/1 say, the SP would have paid more than your early price.</p>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Two prices, same stake: work out the profit at each and subtract. The longer price pays more."</p></div>
+<div class="box trap"><span class="tag">Trap question: paid at the SP?</span>
+<p>Your horse was 5/1 when you bet and went off at 4/1. A friend says winners are always paid at the SP. Right?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> A bet struck at a fixed price is paid at that price: £50.00 profit here. Only bets struck at SP are paid at the SP. Some bookmakers offer to pay the SP when it is the longer of the two; that is an offer, not the rule.</p>
+</details></div>
+<p>This module makes no claim about which pays more on average, early prices or the SP: that depends on the race and the bookmaker, and on whether prices shorten or drift.</p>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> £10 at 5/1 early; the horse wins at an SP of 4/1. How much more profit than a bet at SP?</p>
+<p><strong>Q2.</strong> What chance does an SP of 4/1 imply?</p>
+<p><strong>Q3.</strong> Eight bookmakers show a horse at 7/1, 6/1, 6/1, 11/2, 5/1, 5/1, 9/2 and 4/1, longest first. What is the SP?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £10.00.</strong> Early: £10 × 5 ÷ 1 = £50.00. SP: £10 × 4 ÷ 1 = £40.00. Difference: £50.00 − £40.00 = +£10.00.<br>
+<em>Think: "Profit at each price, then subtract."</em></p>
+<p><strong>Q2. 20.00%.</strong> 1 ÷ (4 + 1) = 20.00%.<br>
+<em>Think: "One in five."</em></p>
+<p><strong>Q3. 11/2.</strong> The longer half is 7/1, 6/1, 6/1 and 11/2; its shortest price is 11/2.<br>
+<em>Think: "Cut the list after the fourth price; take the fourth."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> thinking every winner is paid at the SP. <span class="right">Right:</span> a fixed price taken earlier is paid at that price.</li>
+<li><span class="wrong">Wrong:</span> thinking the SP is the average of the bookmakers' prices. <span class="right">Right:</span> it is the shortest price in the longer half of the sample.</li>
+<li><span class="wrong">Wrong:</span> assuming early prices always beat the SP. <span class="right">Right:</span> they do when the price shortens, and lose out when it drifts.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">SP: sample prices at the off,
+  longest first; split in half;
+  shortest price in the longer half
+Early price: paid at the price taken
+Profit difference:
+  stake × (early odds − SP odds)</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A fixed price is paid at the price taken; a bet at SP at the SP.</li>
+<li>Here the early 5/1 paid £10.00 more than the SP of 4/1.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 5 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="50">
+<p class="pq-q"><strong>1.</strong> £10 at 5/1; the horse wins at an SP of 4/1. What is your profit?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£50.00</strong></p>
+<p>You are paid at the price you took: £10 × 5 ÷ 1 = £50.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="40">
+<p class="pq-q"><strong>2.</strong> What would the profit have been at the SP?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£40.00</strong></p>
+<p>£10 × 4 ÷ 1 = £40.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.16666666666666666">
+<p class="pq-q"><strong>3.</strong> What chance does 5/1 imply?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>16.67%</strong></p>
+<p>1 ÷ (5 + 1) = 16.67%.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;10/1&quot;,&quot;9/1&quot;,&quot;8/1&quot;]" data-answer="9/1">
+<p class="pq-q"><strong>4.</strong> Four bookmakers show 10/1, 9/1, 8/1 and 8/1, longest first. What is the SP?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>9/1</strong></p>
+<p>The longer half is 10/1 and 9/1; its shortest price is 9/1.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Each bookmaker&quot;,&quot;The Starting Price Regulatory Commission&quot;,&quot;The racecourse&quot;]" data-answer="The Starting Price Regulatory Commission">
+<p class="pq-q"><strong>5.</strong> Who is responsible for the Starting Price?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The Starting Price Regulatory Commission</strong></p>
+<p>The Commission returns it from a sample of bookmakers' prices at the off.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="sp">
+<h2>Tool: Starting Price comparison</h2>
+<p>Type the price you took, the Starting Price and your stake; it gives the profit at each, the difference and the chance each implies.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 8, where you back more than one horse in a race and spread the stakes so each pays the same.</p>
+<p class="next-link"><a class="fs-btn" href="/academy/horse-racing/module-8/">Module 8: Several runners</a></p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/racing-engine.js"></script>
+<script src="/assets/racing-tools.js"></script>
+</body>
+</html>

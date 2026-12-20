@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finishing orders: Horse Racing Maths Module 9 | MathsWins</title>
+<meta name="description" content="Forecasts and tricasts in horse racing: counting the bets in reverse and combination bets, and a fair tricast price on an invented race.">
+<link rel="canonical" href="https://mathswins.co.uk/academy/horse-racing/module-9/">
+<meta property="og:title" content="Finishing orders: Horse Racing Maths Module 9">
+<meta property="og:description" content="Forecasts and tricasts in horse racing: counting the bets in reverse and combination bets, and a fair tricast price on an invented race.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/academy/horse-racing/module-9/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Finishing orders","description":"Forecasts and tricasts in horse racing: counting the bets in reverse and combination bets, and a fair tricast price on an invented race.","url":"https://mathswins.co.uk/academy/horse-racing/module-9/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":false,"isPartOf":{"@type":"Course","name":"Horse Racing Maths","url":"https://mathswins.co.uk/academy/horse-racing/","offers":{"@type":"Offer","price":"4.99","priceCurrency":"GBP"}},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".paid"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/lessons/horse-racing/09.js. Do not edit by hand. -->
+<main class="lesson locked" data-course="horse-racing" data-module="9">
+
+<div class="kicker"><a href="/academy/horse-racing/">Horse Racing Maths</a> · Module 9</div>
+<h1>Finishing orders</h1>
+<p class="sub">Betting on the order horses finish in: straight, reverse and combination forecasts and tricasts, how many bets each one is, and a fair price for an exact order.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You like five horses in an invented race and ask for a <strong>combination tricast</strong> on them at £1 a bet. The bookmaker asks for 60 pounds.</p>
+<p>Why so many? And in Module 2's invented race, what chance is there that the first three in the betting finish first, second and third, in that order?</p>
+<p>Section 1 counts the bets; section 2 prices the order.</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A forecast or tricast names an exact order, so covering several runners means one bet for every order, and a fair price for one order comes from multiplying the chances of each place in turn.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Counting the orders</div>
+<div><b>2</b>A fair price for an exact order</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Say what straight, reverse and combination forecasts and tricasts are.</li>
+<li>Count the bets in a combination forecast or tricast.</li>
+<li>Work out the chance of an exact finishing order with the Harville model.</li>
+<li>Turn that chance into a fair price.</li>
+</ul>
+
+<section class="lesson-buy">
+<h3>Unlock this module</h3>
+<p>This module is part of Horse Racing Maths. Module 1 is free.</p>
+<div id="mw-buy-section">
+<div class="tiers">
+<div class="tier" data-tier="basic"><div class="name">Basic</div><div class="price"><span data-price="horse-racing.basic"></span></div><div class="range"><span data-tier-range="horse-racing.basic"></span></div><a class="buy" href="https://buy.stripe.com/cNi8wI9ff6pFaN5aqZcwg0O" data-link="horse-racing.basic" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="tier" data-tier="advanced"><div class="name">Advanced</div><div class="price"><span data-price="horse-racing.advanced"></span></div><div class="range"><span data-tier-range="horse-racing.advanced"></span></div><a class="buy" href="https://buy.stripe.com/4gMbIU9ff5lB4oH56Fcwg0P" data-link="horse-racing.advanced" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="tier" data-tier="master"><div class="name">Master</div><div class="price"><span data-price="horse-racing.master"></span></div><div class="range"><span data-tier-range="horse-racing.master"></span></div><a class="buy" href="https://buy.stripe.com/5kQfZabnnbJZ5sL1Utcwg0Q" data-link="horse-racing.master" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+</div>
+<p class="more"><a href="/academy/horse-racing/">See everything in Horse Racing Maths</a></p>
+</section>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>A combination bet multiplies the stake quickly, and the cost is easy to underestimate. The chance of an exact order is small, and seeing how small sets the price in context.</div>
+
+<h2><span class="num">1</span>Counting the orders</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>A forecast</dfn>: a bet on which two horses finish first and second, in order. <dfn>A tricast</dfn>: the same for the first three.</p></div>
+<p>A <strong>straight</strong> forecast names one order: one bet. A <strong>reverse</strong> forecast covers two horses in either order: two bets. A <strong>combination</strong> covers every order of the horses you choose.</p>
+<div class="box example"><span class="tag">Worked example: counting combinations</span>
+<div class="mb">Forecast, 5 horses:
+  5 × 4 = 20 bets
+Tricast, 5 horses:
+  5 × 4 × 3 = <span class="hl">60</span> bets
+Forecast, 8 horses:
+  8 × 7 = 56 bets
+Tricast, 8 horses:
+  8 × 7 × 6 = 336 bets</div>
+<p class="pln">Any of the chosen horses can be first; any of the rest second; any of the rest third. Five horses make 60 tricasts, so £1 a bet costs 60 pounds.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Five for first, four left for second, three left for third: five fours are twenty, times three is sixty."</p></div>
+<div class="box trap"><span class="tag">Trap question: one bet?</span>
+<p>A friend asks for a £5 reverse forecast and hands over £5. Is that the price?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: £10.</strong> A reverse forecast is two bets, one for each order, so £5 a bet is £10. Only one of the two can win.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Straight: one order. Reverse: two. Combination: every order of the horses chosen.</li>
+<li>Combination tricast on 5: 60 bets; forecast on 8: 56; tricast on 8: 336.</li></ol></div>
+
+<h2><span class="num">2</span>A fair price for an exact order</h2>
+<p>Module 4's Harville model gives the chance of any order: the first place at its win chance, then each next place in proportion among the horses left. In the invented race the first three in the betting have fair chances of 24.48%, 19.04% and 17.14%.</p>
+<div class="box example"><span class="tag">Worked example: the first three in the betting, in order</span>
+<div class="mb">Left after the favourite:
+  100% − 24.48% = 75.52%
+Left after the first two:
+  75.519% − 19.041% = 56.48%
+Second, given the first:
+  19.041% ÷ 75.519% = 25.21%
+Third, given the first two:
+  17.136% ÷ 56.479% = 30.34%
+First two in order:
+  24.481% × 25.213% = 6.17%
+All three in order:
+  6.172% × 30.342%
+  = <span class="hl">1.87%</span>
+Fair price:
+  1 ÷ 1.873% = 53</div>
+<p class="pln">Even the three most likely horses finish in exactly that order only about 1.87% of the time. A fair price for that tricast, with no margin, is about 53.40 in decimal.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"A quarter for the favourite to win, a quarter of what's left for the second, a bit under a third of what's left for the third. Multiply."</p></div>
+<p>Bookmakers settle tricasts by their own published method, not by this model, so the price you are paid can differ from a fair price either way. The model gives a yardstick, not the payout.</p>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> How many bets is a combination tricast on 5 horses?</p>
+<p><strong>Q2.</strong> How many bets is a combination forecast on 8 horses?</p>
+<p><strong>Q3.</strong> In the invented race, what is the chance the favourite wins and the second favourite is second? The prices are the only information about the runners. Places go to runners in proportion to their win chances (the Harville model).</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 60.</strong> 5 × 4 × 3 = 60.<br>
+<em>Think: "Five, then four, then three."</em></p>
+<p><strong>Q2. 56.</strong> 8 × 7 = 56.<br>
+<em>Think: "Eight for first, seven for second."</em></p>
+<p><strong>Q3. 6.17%.</strong> Second, given the favourite won: 19.041% ÷ 75.519% = 25.21%. The order: 24.481% × 25.213% = 6.17%.<br>
+<em>Think: "The favourite's chance, times the second favourite's share of what is left."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> a reverse forecast is one bet. <span class="right">Right:</span> it is two: one for each order.</li>
+<li><span class="wrong">Wrong:</span> a combination tricast on five horses is fifteen bets. <span class="right">Right:</span> it is 5 × 4 × 3 = 60.</li>
+<li><span class="wrong">Wrong:</span> the chance of an order is the three win chances multiplied. <span class="right">Right:</span> each later place is a share of the chances left: 1.87% here.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Combination forecast on n:
+  n × (n − 1) bets
+Combination tricast on n:
+  n × (n − 1) × (n − 2)
+Reverse forecast: two bets
+Exact order (Harville):
+  first × (second ÷ left)
+  × (third ÷ left)
+Fair price = 1 ÷ chance</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>An exact order's chance: each place's chance as a share of what is left, multiplied.</li>
+<li>The first three in the betting, in order: about 1.87%, a fair price of about 53.40.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 5 correct</p>
+<div class="box pq" data-format="int" data-answer="60">
+<p class="pq-q"><strong>1.</strong> How many bets is a combination tricast on 5 horses?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>60</strong></p>
+<p>5 × 4 × 3 = 60.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="336">
+<p class="pq-q"><strong>2.</strong> How many bets is a combination tricast on 8 horses?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>336</strong></p>
+<p>8 × 7 × 6 = 336.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;1&quot;,&quot;2&quot;,&quot;6&quot;]" data-answer="2">
+<p class="pq-q"><strong>3.</strong> How many bets is a reverse forecast?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>2</strong></p>
+<p>One for each order of the two horses.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.252128356254093">
+<p class="pq-q"><strong>4.</strong> If the favourite wins the invented race, what is the chance the second favourite is second? The prices are the only information about the runners. Places go to runners in proportion to their win chances (the Harville model).</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>25.21%</strong></p>
+<p>19.041% ÷ 75.519% = 25.21%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.01872763235920263">
+<p class="pq-q"><strong>5.</strong> What is the chance the first three in the betting finish in that order? The prices are the only information about the runners. Places go to runners in proportion to their win chances (the Harville model).</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>1.87%</strong></p>
+<p>First two in order: 24.481% × 25.213% = 6.17%. All three: 6.172% × 30.342% = 1.87%.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="tricast">
+<h2>Tool: Forecast and tricast calculator</h2>
+<p>Type the runners' prices and choose an order; it counts the bets in combination forecasts and tricasts, and gives the order's chance and fair price by the Harville model.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Next: Module 10, where bets on different races are joined together: doubles, trebles and the full-cover bets with names.</p>
+<p class="next-link"><a class="fs-btn" href="/academy/horse-racing/module-10/">Module 10: Multiples</a></p>
+</div>
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/racing-engine.js"></script>
+<script src="/assets/racing-tools.js"></script>
+</body>
+</html>

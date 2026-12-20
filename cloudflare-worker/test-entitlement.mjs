@@ -8,6 +8,8 @@ import assert from 'node:assert/strict';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const worker = readFileSync(join(here, 'worker.js'), 'utf8');
+// The courses, from pricing.js (the tests hold no course data of their own).
+const COURSES = new Function('window', `var document = window.document;\n${readFileSync(join(here, '..', 'assets', 'pricing.js'), 'utf8')}\nreturn window.MW_PRICES;`)({ document: { readyState: 'complete', querySelectorAll: () => [] } }).courses;
 
 // --- Load the real Worker with a stub fetch ---------------------------------
 const calls = []; // { url: URL, method, headers, body }
@@ -350,7 +352,7 @@ const emptyDb = () => ({ byEmail: {}, byCustomer: {}, customers: {}, lineItems: 
   assert.equal(r.totalSpendPence, 0);
   assert.equal(count(/pi_renew/), 1);
   assert.equal(count(/pi_first|pi_failed/), 0, 'only the last paid period\'s successful payment is read');
-  assert.equal(W.buildProductList(r).length, 12, 'Premium sets mw_premium and every course key');
+  assert.equal(W.buildProductList(r).length, COURSES.length + 1, 'Premium sets mw_premium and every course key');
 
   r = await W.lookupPurchases('a@b.com', 'rk_test', END + 1);
   assert.equal(r.isPremium, false, 'lapsed 1 s after the period end');

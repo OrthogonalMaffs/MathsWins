@@ -49,7 +49,9 @@ var NAMES = ['NHS Employers', 'Three Card Brag', 'VaR', 'Ltd', 'Scottish', 'PhD'
   'Countdown Numbers', 'Sudoku Duel', 'Towers of Hanoi', 'Cryptarithmetic Club', 'Memory Matrix', "Don't Press It",
   'RPS vs Machine', 'Hall of Resistance', 'Poker School', 'Blackjack Academy', 'Sports Betting Maths', 'Trading Maths',
   'Options Maths', 'Crypto Trading Maths', 'Lottery Maths', 'Everyday Maths', 'Roulette Reality Check', 'Craps Decoded',
-  'Baccarat Breakdown', 'Plan A', 'Plan B', 'Policy Statement', 'Slots Maths', 'Maths Always Wins', 'MathsWins', 'Academy', 'Alice', 'Bob', 'Google', 'Stripe', 'GamCare'];
+  'Baccarat Breakdown', 'Plan A', 'Plan B', 'Policy Statement', 'Slots Maths', 'Maths Always Wins', 'MathsWins', 'Academy', 'Alice', 'Bob', 'Google', 'Stripe', 'GamCare',
+  'Tattersalls', 'Harville', 'Starting Price Regulatory Commission', 'Starting Price', 'Trixie', 'Patent', 'Yankee', 'Lucky 15', 'Canadian',
+  'Lucky 31', 'Heinz', 'Lucky 63', 'Super Heinz', 'Goliath'];
 
 // The name of every course and Everyday Maths topic, as the lesson build writes it
 // ("Back to Pension maths"), is a name too: taken from the data the build uses, so a

@@ -1,0 +1,180 @@
+<!--
+  HORSE RACING MATHS: the course page. It lists the modules and sells the tiers.
+  Every module is a lesson page, academy/horse-racing/module-N/, built by
+  scripts/build-lessons.js; no module content or module code lives here.
+-->
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horse Racing Maths — 12 modules | MathsWins</title>
+<meta name="description" content="12 modules on the maths of horse racing bets: the book, each-way, place chances, Rule 4, dead heats, forecasts, multiples and pools. Module 1 free.">
+<meta property="og:title" content="Horse Racing Maths — 12 modules">
+<meta property="og:description" content="12 modules on the maths of horse racing bets: the book, each-way, place chances, Rule 4, dead heats, forecasts, multiples and pools. Module 1 free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mathswins.co.uk/academy/horse-racing/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mathswins.co.uk/academy/horse-racing/">
+<!-- COURSE-JSONLD:START generated from assets/pricing.js by scripts/build-course-jsonld.js; do not edit by hand -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Course","name":"Horse Racing Maths","description":"Racing prices and the book, each-way terms, place chances, Rule 4 deductions, dead heats, the Starting Price, dutching, forecasts and tricasts, multiples, pool betting and a season of bets. 12 modules.","provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"offers":{"@type":"Offer","price":"4.99","priceCurrency":"GBP"},"educationalLevel":"Adult Education","hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"Self-paced"}}
+</script>
+<!-- COURSE-JSONLD:END -->
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="fs">
+<a class="fs-skip" href="#main">Skip to content</a>
+<div class="fs-site">
+<main id="main">
+
+<div class="fs-head t-orange" data-sign="×">
+<p class="fs-crumbs"><a href="/academy/">Academy</a><span aria-hidden="true">/</span><span>Horse Racing Maths</span></p>
+<h1>Horse Racing Maths</h1>
+<p>12 modules on the maths of betting on horse racing, from reading a price to a whole season of bets.</p>
+<p>Module 1 is free. Each module ends with questions that are marked as you go.</p>
+<p class="fs-start"><a class="fs-btn" href="/academy/horse-racing/module-1/">Start module 1 for free</a></p>
+</div>
+
+<section class="fs-buy" aria-labelledby="buy-h">
+<h2 id="buy-h">Choose your access</h2>
+<div id="mw-buy-section">
+<div class="fs-tiers">
+<div class="fs-tier t-paper" data-tier="basic"><span class="fs-tier-name">Basic</span><span class="fs-tier-price" data-price="horse-racing.basic"></span><span class="fs-tier-range" data-tier-range="horse-racing.basic"></span><a class="fs-btn" href="https://buy.stripe.com/cNi8wI9ff6pFaN5aqZcwg0O" data-link="horse-racing.basic" target="_blank" rel="noopener">Get Basic</a></div>
+<div class="fs-tier t-lime" data-tier="advanced"><span class="fs-tier-name">Advanced</span><span class="fs-tier-price" data-price="horse-racing.advanced"></span><span class="fs-tier-range" data-tier-range="horse-racing.advanced"></span><a class="fs-btn" href="https://buy.stripe.com/4gMbIU9ff5lB4oH56Fcwg0P" data-link="horse-racing.advanced" target="_blank" rel="noopener">Get Advanced</a></div>
+<div class="fs-tier t-orange" data-tier="master"><span class="fs-tier-name">Master</span><span class="fs-tier-price" data-price="horse-racing.master"></span><span class="fs-tier-range" data-tier-range="horse-racing.master"></span><a class="fs-btn" href="https://buy.stripe.com/5kQfZabnnbJZ5sL1Utcwg0Q" data-link="horse-racing.master" target="_blank" rel="noopener">Get Master</a></div>
+</div>
+<p>One payment, no subscription. A higher tier includes every module of the tiers below it.</p>
+</div>
+<p>Want every course? <a href="https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m" data-link="lifetime" target="_blank" rel="noopener">MathsWins Premium</a> opens all of them.</p>
+</section>
+
+<h2 class="fs-band">Basic<span data-price="horse-racing.basic"></span><span data-tier-range="horse-racing.basic"></span></h2>
+<div class="fs-lessons">
+<a class="mc" data-module="1" href="/academy/horse-racing/module-1/"><span class="mc-n" aria-hidden="true">1</span><span class="mc-free">Free: start here</span><span class="mn">Reading the prices</span><span class="md">Fractional and decimal prices, returns and profit, and the chance inside every price.</span><span class="mq">Module 1</span></a>
+<a class="mc locked" data-module="2" href="/academy/horse-racing/module-2/"><span class="mc-n" aria-hidden="true">2</span><span class="mn">The book on a race</span><span class="md">Adding up a race's prices, the bookmaker's margin, and fair chances for every runner.</span><span class="mq">Module 2<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
+<a class="mc locked" data-module="3" href="/academy/horse-racing/module-3/"><span class="mc-n" aria-hidden="true">3</span><span class="mn">Each-way bets</span><span class="md">Each-way terms on course and off, settling both parts, and when a placed horse still loses money.</span><span class="mq">Module 3<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
+<a class="mc locked" data-module="4" href="/academy/horse-racing/module-4/"><span class="mc-n" aria-hidden="true">4</span><span class="mn">Chances of a place</span><span class="md">Place chances from win chances with the Harville model, and what the place part is worth.</span><span class="mq">Module 4<span class="mq-open">: open</span><span class="mq-locked">: needs Basic</span></span></a>
+</div>
+
+<h2 class="fs-band">Advanced<span data-price="horse-racing.advanced"></span><span data-tier-range="horse-racing.advanced"></span></h2>
+<div class="fs-lessons t-lime">
+<a class="mc locked" data-module="5" href="/academy/horse-racing/module-5/"><span class="mc-n" aria-hidden="true">5</span><span class="mn">Rule 4 deductions</span><span class="md">The Rule 4 table: what comes off your winnings when a horse is withdrawn, and several withdrawals.</span><span class="mq">Module 5<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
+<a class="mc locked" data-module="6" href="/academy/horse-racing/module-6/"><span class="mc-n" aria-hidden="true">6</span><span class="mn">Dead heats</span><span class="md">How a dead heat divides the stake, for a win bet and for an each-way place.</span><span class="mq">Module 6<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
+<a class="mc locked" data-module="7" href="/academy/horse-racing/module-7/"><span class="mc-n" aria-hidden="true">7</span><span class="mn">Starting Price</span><span class="md">How the Starting Price is returned, and a price taken early against the SP.</span><span class="mq">Module 7<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
+<a class="mc locked" data-module="8" href="/academy/horse-racing/module-8/"><span class="mc-n" aria-hidden="true">8</span><span class="mn">Several runners</span><span class="md">Dutching: stakes that pay the same whichever runner wins, and the one price they add up to.</span><span class="mq">Module 8<span class="mq-open">: open</span><span class="mq-locked">: needs Advanced</span></span></a>
+</div>
+
+<h2 class="fs-band">Master<span data-price="horse-racing.master"></span><span data-tier-range="horse-racing.master"></span></h2>
+<div class="fs-lessons t-orange">
+<a class="mc locked" data-module="9" href="/academy/horse-racing/module-9/"><span class="mc-n" aria-hidden="true">9</span><span class="mn">Finishing orders</span><span class="md">Forecasts and tricasts: counting combination bets, and a fair price for an exact order.</span><span class="mq">Module 9<span class="mq-open">: open</span><span class="mq-locked">: needs Master</span></span></a>
+<a class="mc locked" data-module="10" href="/academy/horse-racing/module-10/"><span class="mc-n" aria-hidden="true">10</span><span class="mn">Multiples</span><span class="md">Doubles to Goliaths: counting full-cover bets, settling them, and the margin over several legs.</span><span class="mq">Module 10<span class="mq-open">: open</span><span class="mq-locked">: needs Master</span></span></a>
+<a class="mc locked" data-module="11" href="/academy/horse-racing/module-11/"><span class="mc-n" aria-hidden="true">11</span><span class="mn">Pool betting</span><span class="md">Pool dividends, the deduction as a margin, and counting placepot lines.</span><span class="mq">Module 11<span class="mq-open">: open</span><span class="mq-locked">: needs Master</span></span></a>
+<a class="mc locked" data-module="12" href="/academy/horse-racing/module-12/"><span class="mc-n" aria-hidden="true">12</span><span class="mn">A season of bets</span><span class="md">Losing runs at long prices, and how far luck alone moves a season's record.</span><span class="mq">Module 12<span class="mq-open">: open</span><span class="mq-locked">: needs Master</span></span></a>
+</div>
+<div class="fs-text">
+<h2>What this course is, and isn't</h2>
+<p>This course teaches the arithmetic of betting on British and Irish horse racing: prices, the book, each-way, place chances, Rule 4, dead heats, the Starting Price, several runners, forecasts and tricasts, multiples, pools, and what a season of bets looks like. It gives no tips and no verdicts on real races.</p>
+<p>No example names a real horse, race, jockey, trainer or bookmaker. Every example race is invented and says so.</p>
+</div>
+
+<h2 class="fs-band">More in the Academy</h2>
+<div class="fs-tiles">
+<!-- RELATED-TILES:START generated from assets/pricing.js by scripts/build-related-tiles.js; do not edit by hand -->
+<a class="fs-tile" href="/academy/sports-betting/"><span class="fs-tile-title">Sports Betting Maths</span><span class="fs-tile-desc">Implied probability, the bookmaker's margin, expected value and staking, from reading a price to betting in-play.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/academy/poker/"><span class="fs-tile-title">Poker School</span><span class="fs-tile-desc">Pot odds, equity and ranges: the maths of a card game played against other players.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/academy/lottery/"><span class="fs-tile-title">Lottery Maths</span><span class="fs-tile-desc">The chance of every prize, what a ticket returns on average, and where the rest of the money goes.</span><span class="fs-tile-foot">Open the course</span></a>
+<!-- RELATED-TILES:END -->
+</div>
+
+</main>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+</body>
+</html>
