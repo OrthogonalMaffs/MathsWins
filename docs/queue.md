@@ -1967,3 +1967,40 @@ SUCCESS CONDITION:
 
 STOP IF: a course tool needs changes to work outside a lesson page (report what; the fix goes in lesson-tools.js or racing-tools.js for both uses, not in the page); a worked figure in step 2 differs from the engine's (report both); a title would break test-seo.js's length limit.
 ```
+
+## Q63. Three Learn articles: each-way bets, Rule 4 deductions, Premium Bonds odds (CC implements) — after Q61 and Q62
+
+```
+TASK: Write and build three Learn articles to the article standard: learn/each-way-bets-explained, learn/rule-4-deductions-explained and learn/premium-bonds-odds-explained, each linking to its free calculator or topic and the modules that teach it.
+
+ROOT CAUSE: Jon wants more people reaching the site (20 Dec 2026). Q62's calculators and Q61's topic answer searches with a tool or a lesson; an article answers the "explained" searches for the same subjects and gives each page a second way in from search, linking to both.
+
+CLASS CHECK: Not a bug; new content on the shared article build (article-standard.md). Every figure through inputs, results or tax-table paths; no arithmetic outside the build's checked working; sources as the standard requires.
+
+EXACT CHANGE:
+1. scripts/data/articles/each-way-bets-explained.js:
+   - title "Each-way bets explained: place terms and returns | MathsWins" (or shorter, under 60);
+   - sections: what an each-way bet is (two bets); place terms by field size (Tattersalls racecourse terms, and the off-course big-handicap terms as Horse Racing Module 3 states them); settling a bet that wins and one that places (£5 each-way at 10/1, a fifth the odds, three places: £70 and £15); when a placed horse still loses money (break-even at 5/1 with a fifth, 4/1 with a quarter); Rule 4 and dead heats apply to both parts, in a line each;
+   - hub betting; related: tools each-way-calculator and rule-4-calculator, course horse-racing, lessons horse-racing/3 and horse-racing/4.
+2. scripts/data/articles/rule-4-deductions-explained.js:
+   - title "Rule 4 deductions explained: non-runners and your returns | MathsWins" (shortened to under 60 if needed);
+   - sections: why a withdrawal changes the other prices; the Tattersalls table in full, cited; settling (£10 at 4/1, a 2/1 non-runner, 30p, £38); several withdrawals and the 90p cap; Rule 4 on each-way bets; what the table does not cover (a price between two bands is not on it);
+   - related: rule-4-calculator, each-way-calculator, horse-racing/5.
+3. scripts/data/articles/premium-bonds-odds-explained.js:
+   - title "Premium Bonds odds explained: what 21,000 to 1 means | MathsWins" (under 60; the odds through the tax-table path, so the title follows a change, or a title without the figure if the build cannot put one in a title);
+   - sections from the Premium Bonds topic: prize fund rate as an average; the chance of no prize in a year by holding; 80% of prize money in £25–£100 prizes; median below the mean; tax-free prizes against taxed interest, with no verdict; the draw the figures come from;
+   - hub finance; related: the four Premium Bonds modules (at most three lessons: 1, 2, 3), savings-goal.
+4. Each article: sources as `sources` with publisher, title, url and checked date (Tattersalls; NS&I's press release and product page; GOV.UK for the Personal Savings Allowance); a FAQ of 4 to 6 questions; a closing line saying it is not advice; the gambling notice on the two racing articles through PAGE_PARTIALS, none on Premium Bonds.
+5. Run node scripts/build.js (Learn hub cards are generated), sitemap (three addresses), PROJECT.md §Catalogue, directory-structure.md.
+6. Run the build check and every test; check the three pages at 390px.
+
+DO NOT TOUCH: the calculators, the course, the Premium Bonds topic and the engines; other articles.
+
+SUCCESS CONDITION:
+- Every test passes, including test-articles.js and test-seo.js; the build check is clean.
+- Each article's figures match its calculator's and module's (the build's checks, and the report confirms the £70, £15, 5/1, 4/1, £38 and 56.47% figures appear).
+- No marketing phrase (scripts/marketing-phrases.js), no tips, no verdict on holding Premium Bonds.
+- No horizontal scroll at 390px.
+
+STOP IF: Q61 or Q62 is not merged; NS&I has changed the figures since Q61 (report; the article follows the table); a title cannot be brought under 60 characters without losing its search words (report the options).
+```
