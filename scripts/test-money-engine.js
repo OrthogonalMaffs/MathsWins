@@ -6,9 +6,14 @@
  * - every closed form against a month-by-month loop written here, at a spread
  *   of amounts, rates and terms;
  * - payoffSchedule against a hand-worked two-debt case and a separate loop.
+ * - Premium Bonds (the draw in /assets/tax-rates.js): the spread's mean against
+ *   holding × rate, a seeded simulation of 100,000 years, every outcome of a
+ *   small invented table, and the Premium Bonds modules' engine figures.
  */
 'use strict';
 var M = require('../assets/money-engine.js');
+var fs = require('fs');
+var path = require('path');
 
 var failures = [];
 function check(ok, msg) { if (!ok) failures.push(msg); }
@@ -280,6 +285,37 @@ function simulateYears(h, years, seed) {
   });
   for (var x = 0; x < d.probs.length; x++) if (d.probs[x] && !(String(x * 25) in exact)) check(false, 'small table: a total of ' + x * 25 + ' cannot happen');
   near(d.mean, 6 * (50 + 2 * 25) / 20, 1e-12, 'small table: mean');
+})();
+
+// 4d. The Premium Bonds modules: each names the table's draw; every figure
+// typed from the engine or worked with a stated band (engineChecks) is what
+// the engine and T.savingsTax give; and the comparisons the modules make in
+// words still hold at the table's figures.
+(function () {
+  var dir = path.join(__dirname, 'data', 'everyday', 'premium-bonds'), B = require('./build-lessons.js'), TF = require('./tax-figures.js');
+  var V = {};
+  fs.readdirSync(dir).filter(function (f) { return /^\d\d\.js$/.test(f); }).forEach(function (f) {
+    var lesson = require(path.join(dir, f)), where = 'premium-bonds/' + f;
+    check(JSON.stringify(lesson).indexOf(PB.draw + ' draw') !== -1, where + ' names the draw its figures come from (' + PB.draw + ')');
+    var v = B.compute(TF.withTax(lesson, TAX)).values;
+    V[lesson.module] = v;
+    (lesson.engineChecks || []).forEach(function (c) {
+      if (c.figure === 'savingsTax') {
+        near(v[c.name], TAX.savingsTax(v[c.interest], v[c.otherIncome]).tax, 1e-9, where + ': ' + c.name + ' is T.savingsTax(' + c.interest + ', ' + c.otherIncome + ')');
+        return;
+      }
+      var d = bondSpread(c.holding);
+      var got = c.figure === 'median' ? d.median : c.figure === 'atLeastMean' ? d.atLeastMean : NaN;
+      check(got.toFixed(c.places) === v[c.name].toFixed(c.places), where + ': ' + c.name + ' is the engine\'s ' + c.figure + ' for £' + c.holding + ', ' + got.toFixed(c.places) + ', not ' + v[c.name]);
+    });
+  });
+  var m3 = V[3], m4 = V[4];
+  check(m3.medSmall === 0 && M.bondChances(1000, PB.odds, 12).none > 0.5, 'Module 3 says more than half of years on £1,000 bring no prize');
+  check(m3.upSmall < 0.5 && m3.upTen < 0.5 && m3.upMax < 0.5, 'Module 3 says most years fall short of the mean on every holding');
+  check(m4.afterHigh < m4.medMax && m4.medMax < m4.meanMax, 'Module 4 says the higher-rate saver\'s interest is below both Bond figures');
+  check(m4.medMax < m4.afterBasic && m4.afterBasic < m4.meanMax, 'Module 4 says the basic-rate saver\'s interest is between the median and the mean');
+  check(m4.intTen <= m4.psaHigher && m4.intTen > m4.meanTen && m4.intTen > m4.medTen, 'Module 4\'s trap: £10,000 of interest is inside the higher-rate allowance and above both Bond figures');
+  check(m4.salaryHigh - TAX.incomeTax.personalAllowance > TAX.incomeTax.basicBand && m4.salaryHigh + m4.intMax < TAX.incomeTax.taperFrom, 'Module 4: the higher-rate salary is in the higher-rate band, with a full allowance');
 })();
 
 if (failures.length) { console.error('Money engine:\n  ' + failures.slice(0, 30).join('\n  ') + (failures.length > 30 ? '\n  … and ' + (failures.length - 30) + ' more' : '')); process.exit(1); }

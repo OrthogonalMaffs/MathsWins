@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* The free lesson series (Everyday Maths), built from a fixture in a temporary
  * folder, so it runs before any real topic has content:
- *   - scripts/data/everyday.js declares the six topics, each with a whole
+ *   - scripts/data/everyday.js declares the seven topics, each with a whole
  *     number of modules, known notices and tools that exist;
  *   - a fixture topic's lessons are built at everyday/<topic>/module-N/: open
  *     (no "locked"), data-series="free", no buy panel, no payment link (the
@@ -27,7 +27,7 @@ var toolsData = require('./data/tools.js');
 var TOPICS = require('./data/everyday.js');
 
 // --- The topics ------------------------------------------------------------
-assert.deepStrictEqual(TOPICS.map(function (t) { return t.slug; }).sort(), ['compound-interest', 'inflation', 'mortgages', 'pensions', 'probability', 'tax'], 'the six Everyday Maths topics');
+assert.deepStrictEqual(TOPICS.map(function (t) { return t.slug; }).sort(), ['compound-interest', 'inflation', 'mortgages', 'pensions', 'premium-bonds', 'probability', 'tax'], 'the seven Everyday Maths topics');
 TOPICS.forEach(function (t) {
   assert.ok(fs.existsSync(path.join(index.ROOT, 'everyday', t.slug, 'index.html')), t.slug + ': a folder under everyday/');
   // The description is the hand-written page's, as it stands; build-everyday.js holds it to under 155 characters when it writes the topic page.
@@ -185,4 +185,4 @@ try {
 // No topic has content yet, so every topic page is still the hand-written one.
 assert.strictEqual(everyday.run({ check: true, quiet: true }), 0, 'the real topics pass the check');
 
-console.log('test-everyday: the six topics are declared; a free topic builds open lesson pages with tax figures by path, and its topic page only when every module exists');
+console.log('test-everyday: the seven topics are declared; a free topic builds open lesson pages with tax figures by path, and its topic page only when every module exists');

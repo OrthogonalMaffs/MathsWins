@@ -95,7 +95,7 @@ has('rule4', record('rule4', ['4/1', '10'], ['12', 'none'], true), ['Deduction: 
 has('rule4', record('rule4', ['4/1', '10'], ['0', '9'], true), ['At most 90p in the pound', '= £4.00']);
 // The Rule 4 tool offers the table's bands: a select listing every band, and no typed withdrawn price.
 (function () {
-  var ctx = harness.context, sec = ctx.document.querySelectorAll()[TOOLS.indexOf('rule4')];
+  var ctx = harness.context, sec = ctx.document.querySelectorAll('section.tool[data-tool]')[TOOLS.indexOf('rule4')];
   var selects = sec.all(function (n) { return n.tagName === 'SELECT'; });
   var inputs = sec.all(function (n) { return n.tagName === 'INPUT'; });
   if (selects.length !== 2 || selects[0].children.length !== R.RULE4.length + 1) failures.push('rule4: the withdrawn horses should be chosen from the ' + R.RULE4.length + ' bands of the table (and none beyond 14/1)');

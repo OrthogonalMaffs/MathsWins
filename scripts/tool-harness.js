@@ -53,7 +53,9 @@ function load(files, names) {
     readyState: 'loading',
     createElement: function (tag) { return new Node(tag); },
     addEventListener: function (type, fn) { if (type === 'DOMContentLoaded') loaded.push(fn); },
-    querySelectorAll: function () { return sections.map(function (s) { return s.section; }); }
+    // The tool sections for the runner's selector; nothing else on the stand-in
+    // page matches (no data-tax element, say, for /assets/tax-rates.js to fill).
+    querySelectorAll: function (sel) { return sel === 'section.tool[data-tool]' ? sections.map(function (s) { return s.section; }) : []; }
   };
   var context = { document: document };
   context.window = context;

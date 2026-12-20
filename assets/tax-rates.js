@@ -423,7 +423,8 @@
   // personalSavingsAllowance (by the band the two together reach: higher above
   // basicBand of taxable income, additional above additionalFrom) at nothing;
   // the rest at the band rates. Both nil bands still use up band, as HMRC
-  // applies them. Returns { tax, band, allowance, startingRate, nil, taxable }.
+  // applies them. Returns { tax, band, allowance, startingRate, nil, taxable,
+  // slices: [{ rate, amount, tax }] for the interest taxed at each rate above nothing }.
   T.savingsTax = function (interest, otherIncome) {
     var s = Math.max(0, interest || 0), o = Math.max(0, otherIncome || 0);
     var pa = T.personalAllowance(o + s);
@@ -433,14 +434,16 @@
     var starting = Math.min(taxable, Math.max(0, T.savingsStartingRate.limit - otherTaxable));
     var nil = Math.min(taxable - starting, T.personalSavingsAllowance[band]);
     var bands = [{ to: it.basicBand, rate: it.basic }, { to: it.additionalFrom, rate: it.higher }, { to: Infinity, rate: it.additional }];
-    var pos = otherTaxable + starting + nil, left = taxable - starting - nil, tax = starting * T.savingsStartingRate.rate;
+    var pos = otherTaxable + starting + nil, left = taxable - starting - nil, tax = starting * T.savingsStartingRate.rate, slices = [];
+    if (starting && T.savingsStartingRate.rate) slices.push({ rate: T.savingsStartingRate.rate, amount: starting, tax: starting * T.savingsStartingRate.rate });
     for (var i = 0; i < bands.length && left > 0; i++) {
       if (pos >= bands[i].to) continue;
       var take = Math.min(left, bands[i].to - pos);
       tax += take * bands[i].rate;
+      slices.push({ rate: bands[i].rate, amount: take, tax: take * bands[i].rate });
       pos += take; left -= take;
     }
-    return { tax: tax, band: band, allowance: T.personalSavingsAllowance[band], startingRate: starting, nil: nil, taxable: taxable };
+    return { tax: tax, band: band, allowance: T.personalSavingsAllowance[band], startingRate: starting, nil: nil, taxable: taxable, slices: slices };
   };
 
   // Tax on buying a home: the total of propertyTaxBands.

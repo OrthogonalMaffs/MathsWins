@@ -4,7 +4,9 @@
  * payment that clears a loan (rounded to the penny, as a lender rounds it), what
  * is still owed after some payments, how long a balance takes to clear or a
  * saving to reach a target, the payment a target needs, and a month-by-month
- * repayment, saving or debt payoff (snowball or avalanche).
+ * repayment, saving or debt payoff (snowball or avalanche), and Premium Bonds:
+ * the chance of a prize, and the exact spread of a year's prizes from a draw's
+ * prize table (bondChances, bondPrizeDistribution).
  *
  * A rate is per period (a month's rate for monthly payments): the caller turns a
  * yearly rate into a month's through monthlyRate(), saying which kind of yearly

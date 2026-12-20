@@ -529,6 +529,9 @@ var TOOLS = {
   multiples: { title: 'Multiple bet calculator', scripts: ['/assets/betting-engine.js', '/assets/racing-engine.js', '/assets/racing-tools.js'] },
   pool: { title: 'Pool dividend calculator', scripts: ['/assets/betting-engine.js', '/assets/racing-engine.js', '/assets/racing-tools.js'] },
   rseason: { title: 'Season of bets calculator', scripts: ['/assets/betting-engine.js', '/assets/racing-engine.js', '/assets/racing-tools.js'] },
+  bondodds: { title: 'Premium Bonds chances calculator', scripts: ['/assets/tax-rates.js', '/assets/money-engine.js', '/assets/bonds-tools.js'] },
+  bondspread: { title: 'Premium Bonds prize spread', scripts: ['/assets/tax-rates.js', '/assets/money-engine.js', '/assets/bonds-tools.js'] },
+  bondcompare: { title: 'Prizes against taxed interest', scripts: ['/assets/tax-rates.js', '/assets/money-engine.js', '/assets/bonds-tools.js'] },
 };
 
 // The empty tool, with its heading and a line on what it does. Without

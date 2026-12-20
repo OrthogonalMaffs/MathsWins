@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chance of a prize: Premium Bonds maths Module 2 | MathsWins</title>
+<meta name="description" content="Premium Bonds chances from NS&amp;I's December 2026 draw: no prize in a year on £1,000 and £10,000, average prizes, and the chance of a £1 million prize.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/premium-bonds/module-2/">
+<meta property="og:title" content="Chance of a prize: Premium Bonds maths Module 2">
+<meta property="og:description" content="Premium Bonds chances from NS&amp;I's December 2026 draw: no prize in a year on £1,000 and £10,000, average prizes, and the chance of a £1 million prize.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/premium-bonds/module-2/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Chance of a prize","description":"Premium Bonds chances from NS&I's December 2026 draw: no prize in a year on £1,000 and £10,000, average prizes, and the chance of a £1 million prize.","url":"https://mathswins.co.uk/everyday/premium-bonds/module-2/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Premium Bonds maths","url":"https://mathswins.co.uk/everyday/premium-bonds/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/premium-bonds/02.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="premium-bonds" data-module="2">
+
+<div class="kicker"><a href="/everyday/premium-bonds/">Premium Bonds maths</a> · Module 2</div>
+<h1>Chance of a prize</h1>
+<p class="sub">The chance that a holding gets no prize in a year, the average number of prizes, and how rare the largest prize is, from NS&I's December 2026 draw.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You hold £1,000 of Premium Bonds. With NS&I's odds from the December 2026 draw, one chance in 21,000 for each £1 Bond each month, you have 12,000 chances a year.</p>
+<p>What is the chance you get no prize at all this year?</p>
+<p>By the end of this module you'll be able to work it out. (The answer is in section 1.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>The chance of no prize is the chance of missing on one Bond in one draw, multiplied once for every Bond in every draw.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>No prize in a year</div>
+<div><b>2</b>Average prizes</div>
+<div><b>3</b>The largest prize</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the chance of no prize in a year, and of at least one.</li>
+<li>Work out the average number of prizes a year.</li>
+<li>Work out how rare the largest prize is for a holding.</li>
+<li>Explain what NS&I's odds do and don't say about how often a prize comes.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>An average of half a prize a year sounds like a prize every other year. The chance of a year with none says how often that is really so.</div>
+
+<h2><span class="num">1</span>No prize in a year</h2>
+<p>Every figure in this module is from NS&I's December 2026 draw. In this module each chance is taken to be separate from all the others: whether one Bond gets a prize says nothing about another, or about the same Bond next month.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Independent</dfn> chances are ones where the result of one does not change the chance of another. The chance that independent things all happen is their chances multiplied.</p></div>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>Roll a die twice: the chance of no six is five sixths times five sixths. A year of Premium Bonds is the same sum with thousands of rolls, each very unlikely to hit.</p></div>
+<div class="box example"><span class="tag">Worked example: £1,000 for a year</span>
+<div class="mb">Chances: £1,000 × 12 = 12,000
+No prize in a year:
+  (one − one ÷ 21,000),
+  to the power 12,000
+No prize: <span class="hl">56.47%</span>
+At least one: 100% − 56.47%
+  = 43.53%</div>
+<p class="pln">Each chance misses with chance one less one in 21,000. Missing all 12,000 times happens in 56.47% of years, so a £1,000 holding gets at least one prize in 43.53% of years.</p></div>
+<div class="box example"><span class="tag">Worked example: £10,000 for a year</span>
+<div class="mb">Chances: £10,000 × 12 = 120,000
+No prize in a year:
+  (one − one ÷ 21,000),
+  to the power 120,000
+No prize: <span class="hl">0.33%</span>
+At least one: 100% − 0.33%
+  = 99.67%</div>
+<p class="pln">Ten times the holding gives ten times the chances, and a year with no prize becomes rare: 0.33%.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>No prize = (one − one ÷ odds) to the power of the chances.</li>
+<li>At least one = one − no prize.</li></ol></div>
+
+<h2><span class="num">2</span>Average prizes</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>The <dfn>average number of prizes</dfn> is the chances divided by the odds: what a year gives on average over many years, not what any one year gives.</p></div>
+<div class="box example"><span class="tag">Worked example: three holdings</span>
+<div class="mb">Pound holding: 12,000 ÷ 21,000
+  = 0.571
+Ten thousand: 120,000 ÷ 21,000
+  = 5.71
+Largest: 600,000 ÷ 21,000
+  = 28.6</div>
+<p class="pln">£1,000 averages 0.571 prizes a year, £10,000 averages 5.71, and the largest holding, £50,000, averages 28.6. With that many chances, a year with no prize at all is 1 in 2,562,767,551,156.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Average prizes grow in step with the holding. The chance of none shrinks much faster, because every extra pound is one more miss that has to happen."</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>NS&I's odds are 21,000 to 1. Does a £1,000 holding get a prize once every 21,000 months?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> The odds are for each £1 Bond. £1,000 is 1,000 Bonds, each with its own chance every month, so a prize comes about once every 21,000 ÷ 1,000 = 21.0 months on average, and with no fixed gap between them.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Average prizes a year = holding × twelve ÷ odds.</li>
+<li>The odds are per £1 Bond per draw, not per holding.</li></ol></div>
+
+<h2><span class="num">3</span>The largest prize</h2>
+<p>The December 2026 draw had 2 prizes of £1,000,000 among 138,883,679,429 eligible Bonds, so each Bond's chance of one in a month was 2 in 138,883,679,429.</p>
+<div class="box example"><span class="tag">Worked example: the largest holding for a year</span>
+<div class="mb">Chances: £50,000 × 12 = 600,000
+Average such prizes a year:
+  600,000 × 2 ÷ 138,883,679,429
+Years for each: 138,883,679,429
+  ÷ (600,000 × 2)
+  = <span class="hl">115,736</span></div>
+<p class="pln">Even the largest holding, at these odds, would get a £1,000,000 prize about once in 115,736 years on average.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is the chance of no prize in a year on £10,000?</p>
+<p><strong>Q2.</strong> How many prizes does £10,000 average in a year?</p>
+<p><strong>Q3.</strong> On £1,000, how many months apart are prizes on average?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. 0.33%.</strong> (one − one ÷ 21,000) to the power 120,000: 0.33%.<br>
+<em>Think: "Miss on every chance."</em></p>
+<p><strong>Q2. 5.71.</strong> 120,000 ÷ 21,000 = 5.71.<br>
+<em>Think: "Chances over odds."</em></p>
+<p><strong>Q3. 21.0.</strong> 21,000 ÷ 1,000 = 21.0.<br>
+<em>Think: "The odds are per Bond: divide by the Bonds I hold."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> reading the odds as per holding. <span class="right">Right:</span> they are per £1 Bond per draw; £1,000 has 1,000 chances a month.</li>
+<li><span class="wrong">Wrong:</span> taking an average of 0.571 prizes to mean a prize every other year. <span class="right">Right:</span> there is no prize at all in 56.47% of years.</li>
+<li><span class="wrong">Wrong:</span> working at least one prize as chances ÷ odds. <span class="right">Right:</span> that is the average number; at least one is one − (one − one ÷ odds) to the power of the chances.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Chances: holding × twelve
+No prize: (one − one ÷ odds),
+  to the power of the chances
+At least one: one − no prize
+Average prizes: chances ÷ odds</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The largest prize is rare even for the largest holding.</li>
+<li>At least one prize and the average number of prizes are different sums.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 5 correct</p>
+<div class="box pq" data-format="count" data-answer="120000">
+<p class="pq-q"><strong>1.</strong> How many chances a year does £10,000 of Bonds have?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>120,000</strong></p>
+<p>£10,000 × 12 = 120,000.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.5647104385761735">
+<p class="pq-q"><strong>2.</strong> What is the chance of no prize in a year on £1,000?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>56.47%</strong></p>
+<p>(one − one ÷ 21,000) to the power 12,000 = 56.47%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.43528956142382647">
+<p class="pq-q"><strong>3.</strong> What is the chance of at least one prize in a year on £1,000?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>43.53%</strong></p>
+<p>100% − 56.47% = 43.53%.</p>
+</details>
+</div>
+<div class="box pq" data-format="dec1" data-answer="28.571428571428573">
+<p class="pq-q"><strong>4.</strong> How many prizes a year does £50,000 of Bonds average?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>28.6</strong></p>
+<p>600,000 ÷ 21,000 = 28.6.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Each £1 Bond in each monthly draw&quot;,&quot;Each holding in each monthly draw&quot;,&quot;Each holding over a year&quot;]" data-answer="Each £1 Bond in each monthly draw">
+<p class="pq-q"><strong>5.</strong> NS&I's odds are 21,000 to 1. What are they for?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Each £1 Bond in each monthly draw</strong></p>
+<p>The odds are the eligible Bonds for each prize, so they are the chance for one £1 Bond in one draw; a holding has one chance for each pound.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="bondodds">
+<h2>Tool: Premium Bonds chances calculator</h2>
+<p>Type a holding and a number of months to see its chances: no prize, at least one, the average number of prizes and the chance of the largest prize.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">Module 3 looks at the prize money itself: why most holdings get less than the average, and by how much.</p>
+<p class="next-link"><a class="fs-btn" href="/everyday/premium-bonds/module-3/">Module 3: Mean and median</a></p>
+</div>
+</main>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/tax-rates.js"></script>
+<script src="/assets/money-engine.js"></script>
+<script src="/assets/bonds-tools.js"></script>
+</body>
+</html>
