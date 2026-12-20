@@ -1933,3 +1933,37 @@ SUCCESS CONDITION:
 
 STOP IF: NS&I's figures have changed since the December 2026 draw by the time of building (use the latest draw, report the change, and recheck the spec's figures against it); a tax path into the prize array cannot be read by scripts/tax-figures.js; the exact distribution needs more than a few seconds in the browser for £50,000 (report the time and the method before choosing another).
 ```
+
+## Q62. Four free racing calculators: each-way, Rule 4, Lucky 15 and dutching (CC implements) — after Q61, or before it if Jon prefers
+
+```
+TASK: Add four free tool pages that mount the Horse Racing Maths course tools, as the free bet, overround and accumulator pages mount the Sports Betting ones: tools/each-way-calculator (eachway), tools/rule-4-calculator (rule4), tools/lucky-15-calculator (multiples) and tools/dutching-calculator (dutch).
+
+ROOT CAUSE: Jon wants more people reaching the site (20 Dec 2026). Calculators people search for by name are the site's best route in: the accumulator and free bet calculators already draw search impressions. Horse Racing Maths (#123) has tested tools for exactly these searches, but they sit only inside paid modules, which search engines mostly can't use.
+
+CLASS CHECK: Not a bug; new pages on the shared layer. Each page mounts the existing course tool with <section class="tool" data-tool="<name>"> and loads /assets/tool-numbers.js, /assets/lesson-tools.js, /assets/betting-engine.js, /assets/racing-engine.js and /assets/racing-tools.js (tools-list.md, the course-tool rule). No page keeps arithmetic of its own; a figure a page needs that the engines lack goes into racing-engine.js with a test.
+
+EXACT CHANGE:
+1. Four pages, each built as tools-list.md requires (the three generated marker pairs, WebApplication and FAQPage JSON-LD, title, description, canonical, Open Graph and twitter tags, the LESSON-LINKS markers), modelled on tools/free-bet-calculator/index.html. Titles (each under 60 characters with " | MathsWins"):
+   - "Each way calculator: returns and place terms"
+   - "Rule 4 calculator: non-runner deductions"
+   - "Lucky 15 calculator: Yankee, Patent and more"
+   - "Dutching calculator: equal-return stakes"
+   Each title starts with the words people search for; descriptions under 155 characters, factual.
+2. Below each calculator: plain-English teaching of what it works out, every term explained, one or two worked examples taken from the matching module (each-way: £5 each-way at 10/1, a fifth the odds, three places, £70 if it wins and £15 if it places, break-even when placed at 5/1 with a fifth and 4/1 with a quarter; Rule 4: £10 at 4/1 with a 2/1 non-runner, 30p, £38; Lucky 15 and Yankee: the line counts and the £1 Yankee at 2/1, 3/1, 5/2 and evens with the 5/2 losing, £11 staked, £50 back; dutching: £100 across 3/1, 4/1 and 6/1, £168.67 whichever wins), the sources the modules cite (Tattersalls for each-way terms and Rule 4, with the off-course terms as Module 3 states them), a FAQ of 4 to 6 factual questions, and a link to the course and its matching modules. No tips, no "value" verdicts, no claim that any staking plan wins; dutching says plainly it guarantees nothing.
+3. Each page carries the gambling notice through PAGE_PARTIALS in build-partials.js.
+4. scripts/data/tools.js: four entries in section 'betting', each with lessons (each-way: horse-racing/3 and 4; Rule 4: horse-racing/5; Lucky 15: horse-racing/10; dutching: horse-racing/8), so each module links back. Run node scripts/build.js (hub cards and counts are generated).
+5. scripts/test-racing-tools.js: each page's typed worked figures checked against the engines (as test-betting-tools.js does for the free bet page), each page mounts its tool and loads no arithmetic of its own, and none says "guaranteed profit", "value bet", "sure thing" or "beat the bookies".
+6. sitemap.xml (four addresses), PROJECT.md §Catalogue, directory-structure.md (the four folders).
+7. Run the build, the build check and every test; mutate one typed worked figure on one page and see the test fail, restored; check the four pages at 390px.
+
+DO NOT TOUCH: the racing tools and engines (except a missing figure, as CLASS CHECK says); the course and its modules; other tool pages.
+
+SUCCESS CONDITION:
+- Every test passes, including test-seo.js, test-tool-cards.js, test-lesson-links.js and test-racing-tools.js; the build check is clean.
+- The tools hub shows the four new cards under Betting, with counts updated by the generator.
+- Each Horse Racing module named in step 4 shows a link to its calculator.
+- No horizontal scroll at 390px.
+
+STOP IF: a course tool needs changes to work outside a lesson page (report what; the fix goes in lesson-tools.js or racing-tools.js for both uses, not in the page); a worked figure in step 2 differs from the engine's (report both); a title would break test-seo.js's length limit.
+```
