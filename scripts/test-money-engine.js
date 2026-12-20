@@ -189,5 +189,98 @@ function loopPayoff(debts, extra, first) {
   check(ea.months === la.months && Math.abs(ea.totalInterest - la.interest) < 1e-6, 'avalanche against the loop: ' + ea.months + '/' + la.months + ' months, ' + ea.totalInterest + '/' + la.interest);
 });
 
+// 4. Premium Bonds (Q61), on the draw in /assets/tax-rates.js.
+var TAX = require('./tax-figures.js').loadTax(), PB = TAX.premiumBonds;
+// The table's own yearly rate: a year of prize money over the eligible Bonds.
+var tableRate = PB.prizeTotal * 12 / PB.eligible;
+var bondCache = {};
+function bondSpread(h) { return bondCache[h] || (bondCache[h] = M.bondPrizeDistribution(h, PB, 12)); }
+// 4a. The spread's mean is the holding times the table's rate, at every holding.
+[25, 100, 1000, 5000, 10000, 25000, 50000].forEach(function (h) {
+  var d = bondSpread(h), want = h * tableRate;
+  check(Math.abs(d.mean - want) <= 1e-9 * want, 'Premium Bonds £' + h + ': the spread\'s mean ' + d.mean + ' is the holding × the rate, ' + want);
+  check(Math.abs(d.expected - want) <= 1e-12 * want, 'Premium Bonds £' + h + ': expected is holding × rate');
+  check(d.truncated < 1e-12, 'Premium Bonds £' + h + ': truncated ' + d.truncated + ' is below 1e-12');
+  var total = 0; for (var x = 0; x < d.probs.length; x++) total += d.probs[x];
+  check(Math.abs(total - 1) < 1e-12, 'Premium Bonds £' + h + ': the chances add up to 1, got ' + total);
+  check(Math.abs(d.none - M.bondChances(h, PB.eligible / PB.prizeCount, 12).none) < 1e-12, 'Premium Bonds £' + h + ': the spread\'s chance of nothing is bondChances\' at the table\'s own odds');
+});
+// bondChances against a direct product, and the spec's figures (PC, 20 Dec 2026).
+[[1, 21000, 1], [3, 7, 4], [25, 21000, 12]].forEach(function (c) {
+  var n = c[0] * c[2], none = 1;
+  for (var i = 0; i < n; i++) none *= 1 - 1 / c[1];
+  var r = M.bondChances(c[0], c[1], c[2]);
+  near(r.none, none, 1e-13, 'bondChances(' + c.join(', ') + ').none against a product');
+  near(r.atLeastOne, 1 - none, 1e-13, 'bondChances(' + c.join(', ') + ').atLeastOne against a product');
+});
+check(M.bondChances(1000, PB.odds, 12).expected.toFixed(3) === '0.571', 'spec: £1,000 averages 0.571 prizes a year');
+check((M.bondChances(1000, PB.odds, 12).none * 100).toFixed(2) === '56.47', 'spec: no prize in a year on £1,000 is 56.47%');
+check((M.bondChances(10000, PB.odds, 12).none * 100).toFixed(2) === '0.33', 'spec: no prize in a year on £10,000 is 0.33%');
+check(M.bondChances(50000, PB.odds, 12).expected.toFixed(1) === '28.6', 'spec: £50,000 averages 28.6 prizes a year');
+// 4b. A seeded simulation of 100,000 years, separate from the engine: each
+// chance in turn wins with chance prizeCount ÷ eligible (the gaps between wins
+// are geometric, so they are drawn directly), and a win is a prize picked in
+// proportion to the counts.
+function seeded(seed) {
+  return function () {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function simulateYears(h, years, seed) {
+  var rnd = seeded(seed), q = PB.prizeCount / PB.eligible, lq = Math.log1p(-q), n = h * 12, out = new Float64Array(years);
+  for (var y = 0; y < years; y++) {
+    var pos = 0, sum = 0;
+    for (;;) {
+      pos += Math.floor(Math.log(1 - rnd()) / lq) + 1;
+      if (pos > n) break;
+      var pick = rnd() * PB.prizeCount, j = 0;
+      while (pick >= PB.prizes[j].count) { pick -= PB.prizes[j].count; j++; }
+      sum += PB.prizes[j].value;
+    }
+    out[y] = sum;
+  }
+  return out;
+}
+[[1000, 61], [50000, 62]].forEach(function (c) {
+  var h = c[0], d = bondSpread(h), years = 100000, sim = simulateYears(h, years, c[1]);
+  var sorted = Array.prototype.slice.call(sim).sort(function (a, b) { return a - b; });
+  var none = 0, atLeast = 0, below = 0, sumSmall = 0, average = Math.round(d.expected * 100) / 100;
+  sim.forEach(function (v) { if (v === 0) none++; if (v >= average) atLeast++; if (v < d.median) below++; sumSmall += Math.min(v, 5000); });
+  function se(p) { return 4 * Math.sqrt(p * (1 - p) / years) + 1e-9; }
+  near(none / years, d.none, se(d.none), 'Premium Bonds £' + h + ' simulated: no prize');
+  near(atLeast / years, d.atLeastMean, se(d.atLeastMean), 'Premium Bonds £' + h + ' simulated: at least the average');
+  // The median: the simulated share below the engine's median is under a half,
+  // and the share at or below it is over a half, within the simulation's error.
+  var cdfBelow = 1 - d.chanceAtLeast(d.median);
+  near(below / years, cdfBelow, se(cdfBelow), 'Premium Bonds £' + h + ' simulated: below the median');
+  check(sorted[years / 2] >= d.quantile(0.49) && sorted[years / 2] <= d.quantile(0.51), 'Premium Bonds £' + h + ' simulated median £' + sorted[years / 2] + ' near the engine\'s £' + d.median);
+  // The mean of the total capped at £5,000 (the rare large prizes make the
+  // plain mean too noisy to test at 100,000 years).
+  var cappedMean = 0, cappedSq = 0;
+  for (var x = 0; x < d.probs.length; x++) { var v = Math.min(x * d.step, 5000); cappedMean += d.probs[x] * v; cappedSq += d.probs[x] * v * v; }
+  near(sumSmall / years, cappedMean, 4 * Math.sqrt((cappedSq - cappedMean * cappedMean) / years), 'Premium Bonds £' + h + ' simulated: mean capped at £5,000');
+});
+// 4c. Every outcome counted, on a small invented table: 20 Bonds, prizes of 50
+// (one) and 25 (two); a holding of 3 over 2 draws is 6 chances, each winning
+// 50, 25 or nothing: all 3^6 sequences.
+(function () {
+  var small = { eligible: 20, prizes: [{ value: 50, count: 1 }, { value: 25, count: 2 }] };
+  var outcomes = [[50, 1 / 20], [25, 2 / 20], [0, 17 / 20]], exact = {};
+  (function walk(i, total, p) {
+    if (i === 6) { exact[total] = (exact[total] || 0) + p; return; }
+    outcomes.forEach(function (o) { walk(i + 1, total + o[0], p * o[1]); });
+  })(0, 0, 1);
+  var d = M.bondPrizeDistribution(3, small, 2), seen = 0;
+  Object.keys(exact).forEach(function (t) {
+    seen += exact[t];
+    near(d.probs[t / 25] || 0, exact[t], 1e-15, 'small table: chance of a total of ' + t);
+  });
+  for (var x = 0; x < d.probs.length; x++) if (d.probs[x] && !(String(x * 25) in exact)) check(false, 'small table: a total of ' + x * 25 + ' cannot happen');
+  near(d.mean, 6 * (50 + 2 * 25) / 20, 1e-12, 'small table: mean');
+})();
+
 if (failures.length) { console.error('Money engine:\n  ' + failures.slice(0, 30).join('\n  ') + (failures.length > 30 ? '\n  … and ' + (failures.length - 30) + ' more' : '')); process.exit(1); }
-console.log('money engine: the lessons\' mortgage, compound interest, credit card and pension figures; every closed form against a month-by-month loop; the last payment and when it needs saying; snowball and avalanche against a hand-worked case and a separate loop');
+console.log('money engine: the lessons\' mortgage, compound interest, credit card and pension figures; every closed form against a month-by-month loop; the last payment and when it needs saying; snowball and avalanche against a hand-worked case and a separate loop; Premium Bonds: the spread\'s mean against holding × rate, a seeded simulation of 100,000 years, every outcome of a small table');

@@ -312,6 +312,28 @@ assert.strictEqual(problems('x', ok + '<script>tax += d * ' + T.dividend.ordinar
 assert.strictEqual(problems('x', ok + '<span data-tax="dividend.ordinary">8.5%</span>', T).length, 1, 'a data-tax element showing the wrong figure is caught');
 assert.strictEqual(T.statePensionYearly(), Math.round(T.statePension.fullWeekly * 52 * 100) / 100, 'the yearly full new State Pension is the weekly rate times 52');
 assert.strictEqual(T.statePension.weeks, 52, 'the State Pension year is 52 weeks');
+// Premium Bonds (Q61): the prize table adds up to NS&I's stated totals, and the
+// stated odds and prize fund rate are the table's own, rounded as NS&I rounds them.
+var PB = T.premiumBonds;
+assert.ok(PB && /^[A-Z][a-z]+ \d{4}$/.test(PB.draw), 'premiumBonds names its draw');
+assert.strictEqual(PB.prizes.reduce(function (a, p) { return a + p.count; }, 0), PB.prizeCount, 'the Premium Bond prizes add up to prizeCount');
+assert.strictEqual(PB.prizes.reduce(function (a, p) { return a + p.value * p.count; }, 0), PB.prizeTotal, 'the Premium Bond prizes add up to prizeTotal');
+assert.strictEqual((PB.eligible / PB.prizeCount).toFixed(1), PB.odds.toFixed(1), 'eligible Bonds ÷ prizes is the stated odds, to one place');
+assert.strictEqual((PB.prizeTotal * 12 / PB.eligible * 100).toFixed(2), (PB.prizeFundRate * 100).toFixed(2), 'a year of prize money ÷ eligible Bonds is the stated prize fund rate, to two places');
+PB.prizes.forEach(function (p, i) { assert.ok(i === 0 || p.value < PB.prizes[i - 1].value, 'the prize table runs from the largest prize down'); });
+// Savings tax, worked by hand: PA 12,570; basic band 37,700; PSA 1,000/500/0; starting rate 5,000 at 0%.
+[
+  [1000, 40000, 0, 'basic'],      // all within the basic-rate allowance
+  [1000, 60000, 200, 'higher'],   // 500 allowance, 500 × 40%
+  [500, 130000, 225, 'additional'], // no allowance, 500 × 45%
+  [6000, 15000, 486, 'basic'],    // other taxable 2,430; 2,570 at 0%; 1,000 allowance; 2,430 × 20%
+  [20000, 0, 286, 'basic'],       // 12,570 covered by the allowance; 5,000 at 0%; 1,000; 1,430 × 20%
+  [3000, 10000, 0, 'basic']       // 430 taxable, inside the starting rate
+].forEach(function (c) {
+  var r = T.savingsTax(c[0], c[1]);
+  near(r.tax, c[2], 'savingsTax(' + c[0] + ', ' + c[1] + ')');
+  assert.strictEqual(r.band, c[3], 'savingsTax(' + c[0] + ', ' + c[1] + ') band');
+});
 assert.ok(problems('x', ok + '<script>const STATE_PENSION = 12547.6;</script>', T).length >= 1, 'a typed State Pension in a script is caught');
 assert.strictEqual(problems('x', ok + '<p>The full new State Pension is &pound;11,502 a year.</p>', T).length, 1, 'an earlier year\'s State Pension in a page is caught');
 ['autoEnrolment.minimumTotal', 'autoEnrolment.minimumEmployer'].forEach(function (p) { assert.strictEqual(T.show(p), Math.round(T.get(p) * 100) + '%', p + ' shows as a percentage'); });
