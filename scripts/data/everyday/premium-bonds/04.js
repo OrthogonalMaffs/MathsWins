@@ -2,7 +2,7 @@
  *
  * Content only. scripts/build-lessons.js turns this into
  * everyday/premium-bonds/module-4/index.html (a free series). NS&I figures
- * (premiumBonds, December 2026 draw) and tax figures (the Personal Savings
+ * (premiumBonds, and the draw as text: taxText) and tax figures (the Personal Savings
  * Allowance and income tax rates, 2026/27) are named by path into
  * /assets/tax-rates.js. The savings rate, salaries and inflation are
  * suppositions, stated as such.
@@ -53,6 +53,7 @@ module.exports = {
   next: 'That is the end of this topic. Its formula cards together are a summary of the arithmetic of Premium Bonds.',
   taxYear: '2026/27',
 
+  taxText: { draw: 'premiumBonds.draw' },
   tax: {
     rate: 'premiumBonds.prizeFundRate', maximum: 'premiumBonds.maximum',
     psaBasic: 'personalSavingsAllowance.basic', psaHigher: 'personalSavingsAllowance.higher', psaAdd: 'personalSavingsAllowance.additional',
@@ -73,7 +74,7 @@ module.exports = {
   results: results,
 
   problem: [
-    'Suppose a savings account pays {{sRate|pct1}} a year, and you earn a salary of {{salaryHigh|gbp}}. You have {{maximum|gbp}} to put either there or in Premium Bonds, whose prize fund rate in NS&I\'s December 2026 draw was {{rate|pct2}}.',
+    'Suppose a savings account pays {{sRate|pct1}} a year, and you earn a salary of {{salaryHigh|gbp}}. You have {{maximum|gbp}} to put either there or in Premium Bonds, whose prize fund rate in NS&I\'s {{draw}} draw was {{rate|pct2}}.',
     'What does each give in a year once tax is counted?',
     'By the end of this module you\'ll be able to work it out. (The answer is in section 2.)'
   ],
@@ -90,7 +91,7 @@ module.exports = {
     {
       title: 'Tax on savings interest',
       body: [
-        'In this module the prize figures are from NS&I\'s December 2026 draw and the tax figures are for {tax year}, from GOV.UK\'s guide to tax on savings interest. The savings rate, the salaries and inflation are suppositions, and the rate is taken to stay the same for the year.',
+        'In this module the prize figures are from NS&I\'s {{draw}} draw and the tax figures are for {tax year}, from GOV.UK\'s guide to tax on savings interest. The savings rate, the salaries and inflation are suppositions, and the rate is taken to stay the same for the year.',
         { term: 'The <dfn>Personal Savings Allowance</dfn> is the interest a year taxed at nothing: {{psaBasic|gbp}} if your income puts you in the basic-rate band, {{psaHigher|gbp}} in the higher-rate band, and {{psaAdd|gbp}} in the additional-rate band. Interest above it is taxed at your band\'s rate.' },
         { box: 'met', tag: 'You\'ve already met this', body: [
           'A shop gives the first few items free and charges for the rest. The allowance is the free part: only interest past it is charged, at the rate of the band you are in.'

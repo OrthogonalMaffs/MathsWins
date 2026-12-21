@@ -2,12 +2,12 @@
  *
  * Content only. scripts/build-lessons.js turns this into
  * everyday/premium-bonds/module-3/index.html (a free series). Every NS&I
- * figure is named by path into /assets/tax-rates.js (premiumBonds, NS&I's
- * December 2026 draw). The holdings are the example's own.
+ * figure is named by path into /assets/tax-rates.js (premiumBonds), and its
+ * draw is the table's text (taxText: premiumBonds.draw). The holdings are the example's own.
  *
  * The medians and the chances of at least the average are typed from the money
  * engine's exact spread of a year's prizes (bondPrizeDistribution in
- * /assets/money-engine.js, on the December 2026 prize table) with this note;
+ * /assets/money-engine.js, on the table's prize table) with this note;
  * scripts/test-money-engine.js works each out again from engineChecks below
  * and fails if the engine or the table no longer gives it.
  *
@@ -45,9 +45,10 @@ module.exports = {
   module: 3,
   title: 'Mean and median',
   sub: 'Why most Premium Bond holdings get less than the prize fund rate: where the prize money goes, the median against the mean, and the chance of at least the average.',
-  description: 'Premium Bonds prizes in NS&I\'s December 2026 draw: most of the money in small prizes, the median year against the mean, and the chance of the mean.',
+  description: 'Premium Bonds prizes in NS&I\'s {{draw}} draw: most of the money in small prizes, the median year against the mean, and the chance of the mean.',
   next: 'Module 4 compares prizes with interest on savings after tax, and with prices.',
 
+  taxText: { draw: 'premiumBonds.draw' },
   tax: {
     rate: 'premiumBonds.prizeFundRate', fund: 'premiumBonds.prizeTotal', maximum: 'premiumBonds.maximum',
     v100: 'premiumBonds.prizes.8.value', c100: 'premiumBonds.prizes.8.count',
@@ -79,7 +80,7 @@ module.exports = {
   results: results,
 
   problem: [
-    'NS&I\'s December 2026 draw gave a prize fund rate of {{rate|pct2}}. On the largest holding, {{maximum|gbp}}, the average prize money is {{meanMax}} a year.',
+    'NS&I\'s {{draw}} draw gave a prize fund rate of {{rate|pct2}}. On the largest holding, {{maximum|gbp}}, the average prize money is {{meanMax}} a year.',
     'What does a typical year bring, and how likely is a year of at least {{meanMax}}?',
     'By the end of this module you\'ll be able to work it out. (The answers are in sections 2 and 3.)'
   ],
@@ -95,7 +96,7 @@ module.exports = {
     {
       title: 'Where the prize money goes',
       body: [
-        'Every figure in this module is from NS&I\'s December 2026 draw.',
+        'Every figure in this module is from NS&I\'s {{draw}} draw.',
         { table: {
           head: ['Prize', 'Number of prizes'],
           numeric: [true, true],
@@ -233,7 +234,7 @@ module.exports = {
   ],
 
   practice: [
-    { q: 'What share of the December 2026 prize money was paid as {{v25|gbp}}, {{v50|gbp}} and {{v100|gbp}} prizes?', answer: 'smallShare', explain: '{{smallSum}} ÷ {{fund|gbp}} = {{smallShare}}.' },
+    { q: 'What share of the {{draw}} prize money was paid as {{v25|gbp}}, {{v50|gbp}} and {{v100|gbp}} prizes?', answer: 'smallShare', explain: '{{smallSum}} ÷ {{fund|gbp}} = {{smallShare}}.' },
     { q: 'At a rate of {{rate|pct2}}, what yearly rate do those small prizes give on average?', answer: 'smallRate', explain: '{{rate|pct2}} × {{smallShare}} = {{smallRate}}.' },
     { q: 'What is the mean prize money a year on {{ten|gbp}}?', answer: 'meanTen', explain: '{{ten|gbp}} × {{rate|pct2}} = {{meanTen}}.' },
     { q: 'The median year on {{ten|gbp}} brings {{medTen|gbp}}. What rate is that?', answer: 'medRateTen', explain: '{{medTen|gbp}} ÷ {{ten|gbp}} = {{medRateTen}}.' },

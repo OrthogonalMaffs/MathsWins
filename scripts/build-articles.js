@@ -226,7 +226,7 @@ function hubStart(t) { return '<!-- LEARN-CARDS:START ' + t + ' generated from s
 function hubEnd(t) { return '<!-- LEARN-CARDS:END ' + t + ' -->'; }
 
 function hubCards(articles) {
-  var byTopic = {};
+  var T = loadTax(), byTopic = {};
   TOPICS.forEach(function (t) { byTopic[t] = []; });
   articles.forEach(function (a) {
     if (!a.hub || TOPICS.indexOf(a.hub.topic) === -1 || !a.hub.eyebrow || typeof a.hub.order !== 'number') throw new Error(a.slug + ': hub needs a topic (' + TOPICS.join(', ') + '), an eyebrow and an order');
@@ -237,7 +237,7 @@ function hubCards(articles) {
     var list = byTopic[t].sort(function (x, y) { return x.hub.order - y.hub.order; });
     list.forEach(function (a, i) { if (i && list[i - 1].hub.order === a.hub.order) throw new Error(a.slug + ': two articles share hub order ' + a.hub.order + ' in ' + t); });
     out[t] = list.map(function (a) {
-      return '<a href="/learn/' + a.slug + '/" class="article-card">\n  <div class="card-eyebrow">' + esc(a.hub.eyebrow) + '</div>\n  <h3>' + esc(a.title) + '</h3>\n  <p>' + esc(a.description) + '</p>\n  <span class="read-more">Read article &rarr;</span>\n</a>';
+      return '<a href="/learn/' + a.slug + '/" class="article-card">\n  <div class="card-eyebrow">' + esc(a.hub.eyebrow) + '</div>\n  <h3>' + esc(a.title) + '</h3>\n  <p>' + esc(taxFigures.shownDescription(a, T)) + '</p>\n  <span class="read-more">Read article &rarr;</span>\n</a>';
     }).join('\n\n');
   });
   return out;

@@ -2,8 +2,8 @@
  *
  * Content only. scripts/build-lessons.js turns this into
  * everyday/premium-bonds/module-2/index.html (a free series). Every NS&I
- * figure is named by path into /assets/tax-rates.js (premiumBonds, NS&I's
- * December 2026 draw). The holdings are the example's own. The chances are
+ * figure is named by path into /assets/tax-rates.js (premiumBonds), and its
+ * draw is the table's text (taxText: premiumBonds.draw). The holdings are the example's own. The chances are
  * worked as the money engine works them (bondChances in /assets/money-engine.js,
  * through never() in /assets/tool-numbers.js), here as formulas the builder and
  * the test work out separately.
@@ -36,10 +36,11 @@ module.exports = {
   course: 'premium-bonds',
   module: 2,
   title: 'Chance of a prize',
-  sub: 'The chance that a holding gets no prize in a year, the average number of prizes, and how rare the largest prize is, from NS&I\'s December 2026 draw.',
-  description: 'Premium Bonds chances from NS&I\'s December 2026 draw: no prize in a year on £1,000 and £10,000, average prizes, and the chance of a £1 million prize.',
+  sub: 'The chance that a holding gets no prize in a year, the average number of prizes, and how rare the largest prize is, from NS&I\'s {{draw}} draw.',
+  description: 'Premium Bonds chances from NS&I\'s {{draw}} draw: no prize in a year on £1,000 and £10,000, average prizes, and the chance of a £1 million prize.',
   next: 'Module 3 looks at the prize money itself: why most holdings get less than the average, and by how much.',
 
+  taxText: { draw: 'premiumBonds.draw' },
   tax: {
     odds: 'premiumBonds.odds', eligible: 'premiumBonds.eligible', maximum: 'premiumBonds.maximum',
     top: 'premiumBonds.prizes.0.count', topValue: 'premiumBonds.prizes.0.value'
@@ -49,7 +50,7 @@ module.exports = {
   results: results,
 
   problem: [
-    'You hold {{small|gbp}} of Premium Bonds. With NS&I\'s odds from the December 2026 draw, one chance in {{odds|count}} for each £1 Bond each month, you have {{cSmall}} chances a year.',
+    'You hold {{small|gbp}} of Premium Bonds. With NS&I\'s odds from the {{draw}} draw, one chance in {{odds|count}} for each £1 Bond each month, you have {{cSmall}} chances a year.',
     'What is the chance you get no prize at all this year?',
     'By the end of this module you\'ll be able to work it out. (The answer is in section 1.)'
   ],
@@ -66,7 +67,7 @@ module.exports = {
     {
       title: 'No prize in a year',
       body: [
-        'Every figure in this module is from NS&I\'s December 2026 draw. In this module each chance is taken to be separate from all the others: whether one Bond gets a prize says nothing about another, or about the same Bond next month.',
+        'Every figure in this module is from NS&I\'s {{draw}} draw. In this module each chance is taken to be separate from all the others: whether one Bond gets a prize says nothing about another, or about the same Bond next month.',
         { term: '<dfn>Independent</dfn> chances are ones where the result of one does not change the chance of another. The chance that independent things all happen is their chances multiplied.' },
         { box: 'met', tag: 'You\'ve already met this', body: [
           'Roll a die twice: the chance of no six is five sixths times five sixths. A year of Premium Bonds is the same sum with thousands of rolls, each very unlikely to hit.'
@@ -134,7 +135,7 @@ module.exports = {
     {
       title: 'The largest prize',
       body: [
-        'The December 2026 draw had {{top}} prizes of {{topValue|gbp}} among {{eligible|count}} eligible Bonds, so each Bond\'s chance of one in a month was {{top}} in {{eligible|count}}.',
+        'The {{draw}} draw had {{top}} prizes of {{topValue|gbp}} among {{eligible|count}} eligible Bonds, so each Bond\'s chance of one in a month was {{top}} in {{eligible|count}}.',
         { box: 'example', tag: 'Worked example: the largest holding for a year', body: [
           { mb: [
             'Chances: {{maximum|gbp}} × {{months}} = {{cMax}}',
