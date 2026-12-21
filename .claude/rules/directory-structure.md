@@ -265,6 +265,6 @@ scripts/
   test-betting-engine.js            # /assets/betting-engine.js against exact whole-number and fraction arithmetic and a search of every fraction
   test-tool-numbers.js              # /assets/tool-numbers.js: halves away from zero, huge figures in digits, enough places for the working; no lesson tool or tool page makes a percentage by hand
   test-publish-scope.js             # _config.yml excludes every internal file and nothing the site loads or the sitemap lists
-  test-purchase-notice.js           # Every buy section, and every page with a payment link, carries the purchase notice
+  test-purchase-notice.js           # Every payment link on every page sits in a buy box (#mw-buy-section or #mw-premium-section) that holds the purchase notice
   test-privacy-kv.js                # Every KV prefix worker.js writes has a row in the privacy notice
 ```

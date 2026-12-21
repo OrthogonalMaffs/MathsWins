@@ -285,6 +285,6 @@ function main(argv) {
   return 0;
 }
 
-module.exports = { relatedTiles: relatedTiles, hubHtml: hubHtml, hubCards: hubCards, HUB: HUB, TOPICS: TOPICS, prepare: function (order, T) { var c = citer(order); return function (t) { return lessons.withTaxYear(c(t), T.year); }; }, list: list, load: load, render: render, context: context, withTax: withTax, citationOrder: citationOrder, citer: citer, loadTax: loadTax, CITE: CITE };
+module.exports = { relatedTiles: relatedTiles, hubHtml: hubHtml, hubCards: hubCards, HUB: HUB, TOPICS: TOPICS, prepare: function (order, article) { var c = citer(order); return function (t) { return lessons.withTaxYear(c(t), article.taxYearLabel, article.taxTexts); }; }, list: list, load: load, render: render, context: context, withTax: withTax, citationOrder: citationOrder, citer: citer, loadTax: loadTax, CITE: CITE };
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));

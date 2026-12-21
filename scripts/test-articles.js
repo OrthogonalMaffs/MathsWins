@@ -140,7 +140,7 @@ articles.forEach(function (entry) {
 
   var article = builder.withTax(raw, ctx.tax);
   var order = builder.citationOrder(raw);
-  var checks = contentChecks.make({ blocks: articleBlocks, prepare: builder.prepare(order, ctx.tax) });
+  var checks = contentChecks.make({ blocks: articleBlocks, prepare: builder.prepare(order, article) });
   checks.mathsProblems(article, html).forEach(fail);
   checks.lineLengthProblems(html).forEach(fail);
   var n = checks.nudgedWorkingProblems(article, []);
@@ -171,6 +171,23 @@ articles.forEach(function (entry) {
     var stale = JSON.parse(JSON.stringify(raw)); stale.taxYear = '2019/20';
     assert.throws(function () { builder.render(stale, entry, ctx); }, /tax table is for/, entry.slug + ': a taxYear the table has moved past is refused');
   }
+  // Text from the table follows the table: a changed entry in a scratch copy changes the page, as
+  // often as the content file writes it; and the content never types the table's text itself (its
+  // sources and checked date, which name what was read and when, aside).
+  Object.keys(raw.taxText || {}).forEach(function (name) {
+    var scratch = JSON.parse(JSON.stringify(ctx.tax)), p = raw.taxText[name].split('.'), o = scratch;
+    p.slice(0, -1).forEach(function (k) { o = o[k]; });
+    o[p[p.length - 1]] = 'Scratch 2099';
+    var page = builder.render(raw, entry, Object.assign({}, ctx, { tax: scratch }));
+    var uses = (JSON.stringify(raw).match(new RegExp('\\{\\{\\s*' + name + '\\s*\\}\\}', 'g')) || []).length;
+    assert.ok(uses > 0, entry.slug + ': names ' + name + ' under taxText but never writes {{' + name + '}}');
+    // The FAQ is written twice, on the page and in its FAQPage JSON-LD.
+    var faqUses = (JSON.stringify(raw.faq || []).match(new RegExp('\\{\\{\\s*' + name + '\\s*\\}\\}', 'g')) || []).length;
+    assert.strictEqual(page.split('Scratch 2099').length - 1, uses + faqUses, entry.slug + ': {{' + name + '}} follows ' + raw.taxText[name] + ' when the table changes');
+    var now = builder.withTax(raw, ctx.tax).taxTexts[name];
+    var words = JSON.stringify(Object.assign({}, raw, { sources: null, checked: null }));
+    if (words.indexOf(now) !== -1) fail('types "' + now + '", which the table holds as ' + raw.taxText[name] + ': write {{' + name + '}}');
+  });
   if (raw.tax && Object.keys(raw.tax).length) {
     var both = JSON.parse(JSON.stringify(raw)); var name = Object.keys(raw.tax)[0]; both.inputs[name] = 1;
     assert.throws(function () { builder.render(both, entry, ctx); }, /both typed in inputs and named under tax/, entry.slug + ': a tax figure typed as an input is refused');
