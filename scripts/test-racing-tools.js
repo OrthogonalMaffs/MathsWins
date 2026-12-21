@@ -158,6 +158,91 @@ has('rseason', record('rseason', ['8/1', '200', '20', '20'], null, true), ['Run 
 var runEngine = B.losingRun(200, 8 / 9, 20);
 if (Math.abs(runEngine - 0.9266469431) > 1e-9) failures.push('rseason: the betting engine\'s losingRun(200, 8/9, 20) should be 92.66%');
 
+// --- The free calculator pages -------------------------------------------------------------
+// Each mounts its course tool and keeps no arithmetic of its own, and its worked examples are written
+// by hand: every figure in them must be what the engines give.
+(function () {
+  var fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
+  var N = harness.context.mwNumbers;
+  function gbp(x) { return '£' + N.decimals(x, 2); }
+  function pc(x) { return N.decimals(x * 100, 2) + '%'; }
+  function check(slug, tool, want) {
+    var file = 'tools/' + slug + '/index.html', page = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    want = ['<section class="tool" data-tool="' + tool + '">'].concat(want);
+    want.forEach(function (w) { if (page.indexOf(w) === -1) failures.push(file + ': missing "' + w + '" (its examples must match the engines and it must mount its course tool)'); });
+    ['/assets/tool-numbers.js', '/assets/lesson-tools.js', '/assets/betting-engine.js', '/assets/racing-engine.js', '/assets/racing-tools.js'].forEach(function (s) {
+      if (page.split('<script src="' + s + '"></script>').length !== 2) failures.push(file + ': should load ' + s + ' once');
+    });
+    if ((page.match(/data-tool="/g) || []).length !== 1) failures.push(file + ': should mount exactly one tool');
+    if (/<script>/.test(page.replace(/<!-- gen:[a-z-]+ -->[\s\S]*?<!-- \/gen:[a-z-]+ -->/g, ''))) failures.push(file + ': has a script of its own; the arithmetic belongs to the engines');
+    ['guaranteed profit', 'value bet', 'sure thing', 'beat the bookies'].forEach(function (w) { if (page.toLowerCase().indexOf(w) !== -1) failures.push(file + ': says "' + w + '"'); });
+  }
+  // Each-way: £5 each-way at 10/1, a fifth the odds, three places; break-even placed at 5/1 (a fifth) and 4/1 (a quarter).
+  var fifth = R.eachWayTerms(10, false, 'tattersalls'), won = R.eachWay(5, 10, 1, fifth, 1, 0), placed = R.eachWay(5, 10, 1, fifth, 2, 0);
+  check('each-way-calculator', 'eachway', [
+    'Staked: £5 × 2 = ' + gbp(won.staked),
+    'Win:   £5 × 10 ÷ 1 = ' + gbp(B.profit(5, 11)),
+    '  back ' + gbp(B.profit(5, 11)) + ' + £5 = ' + gbp(won.win),
+    'Place: £5 × 2 ÷ 1 = ' + gbp(B.profit(5, 3)),
+    '  back ' + gbp(B.profit(5, 3)) + ' + £5 = ' + gbp(won.place),
+    'Total: ' + gbp(won.win) + ' + ' + gbp(won.place) + ' = ' + gbp(won.total),
+    'Place part only: ' + gbp(placed.total),
+    'A winner returns ' + gbp(won.total) + ' for ' + gbp(won.staked) + ' staked',
+    '5/1 at a fifth: 5/1 × 1/5 = 1/1\n  Place part: £5 + £5 = ' + gbp(R.eachWay(5, 5, 1, fifth, 2, 0).total),
+    '4/1 at a quarter: 4/1 × 1/4 = 1/1\n  Place part: £5 + £5 = ' + gbp(R.eachWay(5, 4, 1, { places: 3, fraction: [1, 4] }, 2, 0).total)
+  ]);
+  // Rule 4: £10 at 4/1, a 2/1 non-runner; the whole Tattersalls table; the cap.
+  var d = R.rule4(2, 1).pence, kept = R.afterRule4(B.profit(10, 5), d);
+  check('rule-4-calculator', 'rule4', [
+    'Winnings: £10 × 4 ÷ 1 = ' + gbp(B.profit(10, 5)),
+    'Deduction: ' + d + 'p',
+    'Kept: ' + gbp(B.profit(10, 5)) + ' × (100 − ' + d + ') ÷ 100\n  = ' + gbp(kept),
+    'Returns: ' + gbp(kept) + ' + £10 = ' + gbp(kept + 10),
+    'up to a most of ' + R.RULE4_MOST + 'p in the pound'
+  ].concat(R.RULE4.map(function (b) {
+    var to = b.to[0] + '/' + b.to[1];
+    return '<tr><td>' + (b.from ? b.from[0] + '/' + b.from[1] + ' to ' + to : to + ' or shorter') + '</td><td>' + b.pence + 'p</td></tr>';
+  })));
+  // Lucky 15: the line counts, and the £1 Yankee at 2/1, 3/1, 5/2 and evens with the 5/2 losing.
+  var yk = R.fullCoverReturn(1, [3, 4, 3.5, 2], [true, true, false, true], false);
+  check('lucky-15-calculator', 'multiples', [
+    'Trixie: ' + R.namedBets('trixie'), 'Patent: ' + R.namedBets('patent'), 'Yankee: ' + R.namedBets('yankee'), 'Lucky 15: ' + R.namedBets('lucky15'),
+    'Canadian: ' + R.namedBets('canadian'), 'Lucky 31: ' + R.namedBets('lucky31'), 'Heinz: ' + R.namedBets('heinz'), 'Lucky 63: ' + R.namedBets('lucky63'),
+    'Super Heinz: ' + R.namedBets('superHeinz'), 'Goliath: ' + R.namedBets('goliath'),
+    'Yankee: 2⁴ − 1 − 4 = ' + yk.lines + ' bets',
+    'Staked: £1 × ' + yk.lines + ' = £' + yk.staked,
+    '2/1, 3/1:   £1 × 3 × 4 = £' + 1 * 3 * 4,
+    '2/1, evens: £1 × 3 × 2 = £' + 1 * 3 * 2,
+    '3/1, evens: £1 × 4 × 2 = £' + 1 * 4 * 2,
+    'All three:  £1 × 3 × 4 × 2 = £' + 1 * 3 * 4 * 2,
+    'Back: £12 + £6 + £8 + £24 = £' + yk.returns,
+    'a single pays on average ' + pc(B.accumulatorReturn(1.1, 1)) + ' of its fair return, and a four-fold ' + pc(B.accumulatorReturn(1.1, 4))
+  ]);
+  if (yk.winning.length !== 4) failures.push('lucky-15-calculator: the Yankee example should have four winning bets');
+  // Dutching: £100 across 3/1, 4/1 and 6/1.
+  var ds = [4, 5, 7], sp = B.spread(100, ds), st = sp.stakes.map(function (x) { return Number(N.decimals(x, 2)); });
+  check('dutching-calculator', 'dutch', [
+    '3/1: 1 ÷ 4 = ' + pc(1 / 4), '4/1: 1 ÷ 5 = ' + pc(1 / 5), '6/1: 1 ÷ 7 = ' + pc(1 / 7), 'Together: ' + pc(B.book(ds)),
+    'Stake 1: £100 × ' + pc(1 / 4) + ' ÷ ' + pc(B.book(ds)) + '\n  = ' + gbp(sp.stakes[0]),
+    'Stake 2: £100 × ' + pc(1 / 5) + ' ÷ ' + pc(B.book(ds)) + '\n  = ' + gbp(sp.stakes[1]),
+    'Stake 3: £100 × ' + pc(1 / 7) + ' ÷ ' + pc(B.book(ds)) + '\n  = ' + gbp(sp.stakes[2]),
+    'The stakes add up to ' + gbp(st[0] + st[1] + st[2]),
+    'each winner would return ' + gbp(sp.returns),
+    'If 3/1 wins: ' + gbp(st[0]) + ' × 4 = ' + gbp(st[0] * 4),
+    'If 4/1 wins: ' + gbp(st[1]) + ' × 5 = ' + gbp(st[1] * 5),
+    'If 6/1 wins: ' + gbp(st[2]) + ' × 7 = ' + gbp(st[2] * 7),
+    'rounded to the penny they return ' + gbp(st[0] * 4) + ', ' + gbp(st[1] * 5) + ' or ' + gbp(st[2] * 7),
+    'a decimal price of about ' + N.decimals(1 / B.book(ds), 2),
+    'a chance of ' + pc(B.book(ds)) + ' here',
+    'Dutching guarantees nothing'
+  ]);
+  // The tools give the pages' figures.
+  has('eachway', use('eachway', ['10/1', '5', '10'], ['no', 'tattersalls', '1']), ['Back in all: ' + gbp(won.total)]);
+  has('rule4', use('rule4', ['4/1', '10'], [String(R.RULE4.findIndex(function (b) { return b.pence === d; })), 'none']), ['= ' + gbp(kept + 10)]);
+  has('multiples', use('multiples', ['2/1, 3/1, 5/2, evens', '1, 2, 4', '1', '110'], ['no']), ['= £' + N.decimals(yk.returns, 2)]);
+  has('dutch', use('dutch', ['3/1, 4/1, 6/1', '100'], null), [gbp(sp.stakes[0]), gbp(sp.stakes[1]), gbp(sp.stakes[2])]);
+})();
+
 // Every racing tool must be run here; a new tool without cases fails.
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-racing-tools.js'); });
 

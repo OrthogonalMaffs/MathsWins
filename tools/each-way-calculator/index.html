@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Each way calculator: returns and place terms | MathsWins</title>
+<meta name="description" content="Work out what an each-way bet returns if the horse wins or is placed, with the place terms set by the runners and the race type.">
+<meta property="og:title" content="Each way calculator: returns and place terms">
+<meta property="og:description" content="Work out what an each-way bet returns if the horse wins or is placed, with the place terms set by the runners and the race type.">
+<meta property="og:url" content="https://mathswins.co.uk/tools/each-way-calculator/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta property="og:type" content="website">
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<link rel="stylesheet" href="/assets/content.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Each way calculator: returns and place terms">
+<meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
+<link rel="canonical" href="https://mathswins.co.uk/tools/each-way-calculator/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Each Way Calculator","url":"https://mathswins.co.uk/tools/each-way-calculator/","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does an each-way bet work?","acceptedAnswer":{"@type":"Answer","text":"It is two bets of the same stake: one for the horse to win, one for it to be placed. £5 each-way costs £10. If the horse wins, both parts pay; if it is placed but does not win, only the place part pays."}},{"@type":"Question","name":"What are each-way place terms?","acceptedAnswer":{"@type":"Answer","text":"The fraction of the win odds the place part pays at, and how many places count. With 8 or more runners in a race that is not a handicap they are a fifth the odds, three places, on course and off."}},{"@type":"Question","name":"What does £5 each-way at 10/1 return?","acceptedAnswer":{"@type":"Answer","text":"With a fifth the odds and three places, £70 if the horse wins (£55 from the win part and £15 from the place part) and £15 if it is placed second or third."}},{"@type":"Question","name":"Can an each-way bet lose money even if the horse is placed?","acceptedAnswer":{"@type":"Answer","text":"Yes. A placed horse returns only the place part. At 5/1 with a fifth the odds, or 4/1 with a quarter, the place part returns exactly the total staked; at shorter prices it returns less."}},{"@type":"Question","name":"Are on-course and off-course each-way terms the same?","acceptedAnswer":{"@type":"Answer","text":"Mostly. They differ in handicaps of 16 to 21 runners: Tattersalls' racecourse rules give a fifth the odds, four places, and the customary off-course terms a quarter, four places."}}]}
+</script>
+</head>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
+<script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="−">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Each way calculator</span></p>
+<h1>Each way calculator</h1>
+<p>An each-way bet is two bets: one on the horse to win, one on it to be placed. Type the price, the stake and the field, and see what comes back for each finishing position.</p>
+<p class="fs-start"><a class="fs-btn" href="/academy/horse-racing/">Horse Racing Maths course</a></p>
+</div>
+<div class="container">
+
+<div class="lesson">
+<section class="tool" data-tool="eachway">
+<h2>Each way calculator</h2>
+<div class="tool-ui"></div>
+<noscript><p>This calculator needs JavaScript. The maths it uses is set out below.</p></noscript>
+</section>
+</div>
+
+<div class="how-section">
+<h2>How an each-way bet is settled</h2>
+<p>An <strong>each-way</strong> bet is two bets of the same stake. The <strong>win part</strong> pays at the full price if the horse wins. The <strong>place part</strong> pays at a fraction of the price, the <strong>place terms</strong>, if the horse finishes in one of the paid places, and that includes winning. So £5 each-way costs £10.</p>
+<p>The place terms depend on the number of runners and whether the race is a <strong>handicap</strong> (a race where horses carry different weights to even out their chances). On the racecourse, Tattersalls' rules set them. Off the course, most bookmakers use the customary terms, which differ only in handicaps of 16 to 21 runners.</p>
+<table>
+<thead><tr><th>Runners</th><th>On course (Tattersalls)</th><th>Off course (customary)</th></tr></thead>
+<tbody>
+<tr><td>Fewer than 5</td><td>Win only</td><td>Win only</td></tr>
+<tr><td>5 to 7</td><td>A quarter, 2 places</td><td>A quarter, 2 places</td></tr>
+<tr><td>8 or more</td><td>A fifth, 3 places</td><td>A fifth, 3 places</td></tr>
+<tr><td>Handicap, 12 to 15</td><td>A quarter, 3 places</td><td>A quarter, 3 places</td></tr>
+<tr><td>Handicap, 16 to 21</td><td>A fifth, 4 places</td><td>A quarter, 4 places</td></tr>
+<tr><td>Handicap, 22 or more</td><td>A quarter, 4 places</td><td>A quarter, 4 places</td></tr>
+</tbody>
+</table>
+<p>Sources: Tattersalls Committee, <em>Rules on Betting and Racecourse Each Way Terms</em>, Rule 3, issued 1 January 2015, published by The Jockey Club; Starting Price Regulatory Commission, <em>Rules for Returning the SP</em>, table of customary each-way terms, from 1 May 2022. A bookmaker can offer other terms and must show them: check the terms shown before you bet.</p>
+
+<h3>Worked example: £5 each-way at 10/1</h3>
+<p>Ten runners, not a handicap, so a fifth the odds, three places. The place part pays at 10/1 × 1/5 = 2/1.</p>
+<div class="mb">Staked: £5 × 2 = £10.00
+If it wins, both parts pay:
+Win:   £5 × 10 ÷ 1 = £50.00
+  back £50.00 + £5 = £55.00
+Place: £5 × 2 ÷ 1 = £10.00
+  back £10.00 + £5 = £15.00
+Total: £55.00 + £15.00 = £70.00
+If it is placed 2nd or 3rd:
+Place part only: £15.00</div>
+<div class="pln">A winner returns £70.00 for £10.00 staked. A horse placed second or third returns £15.00, because the win part is lost.</div>
+
+<h3>When a placed horse still loses money</h3>
+<p>A placed horse returns only the place part, so it shows a profit only if the place part pays more than the whole £10 staked. That needs place odds longer than evens.</p>
+<div class="mb">5/1 at a fifth: 5/1 × 1/5 = 1/1
+  Place part: £5 + £5 = £10.00
+4/1 at a quarter: 4/1 × 1/4 = 1/1
+  Place part: £5 + £5 = £10.00</div>
+<div class="pln">At 5/1 with a fifth the odds, or 4/1 with a quarter, a placed horse gives back exactly the £10.00 staked. At any shorter price on those terms, being placed loses money.</div>
+
+<h3>Rule 4 and dead heats</h3>
+<p>A Rule 4 deduction for a withdrawn horse comes off the winnings of both parts. In a dead heat for the last paid place, the place part is settled as a dead heat: the stake is shared between the horses that tied. The <a href="/tools/rule-4-calculator/">Rule 4 calculator</a> works out the deduction.</p>
+</div>
+
+<div class="cta-card">
+<h3>Horse Racing Maths</h3>
+<p>Twelve modules on the maths of betting on horses: prices and the book, each-way terms, place chances, Rule 4, dead heats, the Starting Price, dutching, forecasts, multiple bets and pool betting. Module 3 covers each-way bets and Module 4 the chance of a place. Module 1 is free.</p>
+<a href="/academy/horse-racing/" class="cta-link">See the course →</a>
+</div>
+
+<div class="rg">
+<p>This is a maths education tool, not betting advice.</p>
+</div>
+
+</div>
+
+<div class="faq-section">
+<h2 class="faq-title">Frequently asked questions</h2>
+<details class="faq-item"><summary>How does an each-way bet work?</summary><p>It is two bets of the same stake: one for the horse to win, one for it to be placed. £5 each-way costs £10. If the horse wins, both parts pay; if it is placed but does not win, only the place part pays.</p></details>
+<details class="faq-item"><summary>What are each-way place terms?</summary><p>The fraction of the win odds the place part pays at, and how many places count. With 8 or more runners in a race that is not a handicap they are a fifth the odds, three places, on course and off.</p></details>
+<details class="faq-item"><summary>What does £5 each-way at 10/1 return?</summary><p>With a fifth the odds and three places, £70 if the horse wins (£55 from the win part and £15 from the place part) and £15 if it is placed second or third.</p></details>
+<details class="faq-item"><summary>Can an each-way bet lose money even if the horse is placed?</summary><p>Yes. A placed horse returns only the place part. At 5/1 with a fifth the odds, or 4/1 with a quarter, the place part returns exactly the total staked; at shorter prices it returns less.</p></details>
+<details class="faq-item"><summary>Are on-course and off-course each-way terms the same?</summary><p>Mostly. They differ in handicaps of 16 to 21 runners: Tattersalls' racecourse rules give a fifth the odds, four places, and the customary off-course terms a quarter, four places.</p></details>
+</div>
+<!-- LESSON-LINKS -->
+<h2 class="fs-band">Modules that teach this</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/horse-racing/module-3/"><span class="fs-tile-title">Each-way bets</span><span class="fs-tile-desc">Each-way bets on horse racing: the win and place parts, Tattersalls and off-course place terms, settling a bet, and the price where a place breaks even.</span><span class="fs-tile-foot">Horse Racing Maths, module 3</span></a>
+<a class="fs-tile" href="/academy/horse-racing/module-4/"><span class="fs-tile-title">Chances of a place</span><span class="fs-tile-desc">Place chances in horse racing: the Harville model from win chances on an invented race, what each part of an each-way bet is worth, and the limits.</span><span class="fs-tile-foot">Horse Racing Maths, module 4</span></a>
+</div>
+<!-- /LESSON-LINKS -->
+</main>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/racing-engine.js"></script>
+<script src="/assets/racing-tools.js"></script>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+</body>
+</html>
