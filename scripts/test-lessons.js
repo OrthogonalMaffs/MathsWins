@@ -245,6 +245,22 @@ assert.throws(function () { builder.fill('{{tiny}}', builder.compute({ inputs: {
   assert.throws(function () { builder.fill('in the {tax year} tax year', builder.compute({ inputs: { a: 1 } })); }, /\{tax year\} used, but this file has no tax table/, 'fill() refuses {tax year} in content with no tax table');
   assert.throws(function () { builder.fill('in the {tax yr} tax year', withYear); }, /unknown \{word\} token/, 'fill() refuses an unknown single-brace token');
 })();
+// Text from the tax table (taxText, scripts/tax-figures.js): fill() writes {{name}} as the table's
+// words, and follows the table when it changes; it is text, so a format, a number in the table, a
+// name that is also a figure, or a path the table lacks is refused.
+(function () {
+  var T = taxFigures.loadTax(), path = 'premiumBonds.draw';
+  var text = taxFigures.taxText(T, path);
+  var nums = builder.compute(taxFigures.withTax({ inputs: { a: 1 }, taxText: { draw: path } }, T));
+  assert.strictEqual(builder.fill('the {{draw}} draw', nums), 'the ' + text + ' draw', 'fill() writes {{draw}} as the tax table\'s text');
+  var moved = JSON.parse(JSON.stringify(T)); moved.premiumBonds.draw = 'Scratch 2099';
+  assert.strictEqual(builder.fill('the {{draw}} draw', builder.compute(taxFigures.withTax({ inputs: { a: 1 }, taxText: { draw: path } }, moved))), 'the Scratch 2099 draw', 'fill() follows a changed text in the table');
+  assert.throws(function () { builder.fill('the {{draw|int}} draw', nums); }, /takes no format/, 'fill() refuses a format on table text');
+  assert.throws(function () { taxFigures.withTax({ inputs: {}, taxText: { odds: 'premiumBonds.odds' } }, T); }, /is not text/, 'a number in the table is not text');
+  assert.throws(function () { taxFigures.withTax({ inputs: {}, taxText: { x: 'premiumBonds.nowhere' } }, T); }, /is not text/, 'a path the table lacks is refused');
+  assert.throws(function () { taxFigures.withTax({ inputs: { draw: 1 }, taxText: { draw: path } }, T); }, /also a figure/, 'a name both typed and table text is refused');
+  assert.throws(function () { builder.fill('the {{draw}} draw', builder.compute({ inputs: { a: 1 } })); }, /unknown value \{\{draw\}\}/, 'fill() refuses table text the content does not name');
+})();
 
 
 

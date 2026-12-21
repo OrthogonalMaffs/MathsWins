@@ -95,7 +95,7 @@ module.exports = {
           ['5/4 to 6/4', '40p'], ['8/5 to 7/4', '35p'], ['9/5 to 9/4', '30p'], ['12/5 to 3/1', '25p'], ['16/5 to 4/1', '20p'],
           ['9/2 to 11/2', '15p'], ['6/1 to 9/1', '10p'], ['10/1 to 14/1', '5p'], ['Over 14/1', 'No deduction']
         ] } },
-        '(Source: Tattersalls Committee, <em>Rules on Betting and Racecourse Each Way Terms</em>, Rule 4(C) and its scale of deductions, issued 1 January 2015, published by The Jockey Club.) The deduction comes off winnings only; the stake is returned in full. A price that falls between two rows, such as 13/8, isn\'t on the table: ask the bookmaker how they settle it.',
+        '(Source: Tattersalls Committee, <em>Rules on Betting and Racecourse Each Way Terms</em>, Rule 4(C) and its scale of deductions, issued 1 January 2015, published by The Jockey Club.) The deduction comes off winnings only; the stake is returned in full. A price that falls between two rows, such as 4/15, which is longer than 1/4 and shorter than 2/7, isn\'t on the table: ask the bookmaker how they settle it.',
         { box: 'example', tag: 'Worked example: the opening problem', body: [
           'The {{wn}}/{{wd}} shot is in the row 9/5 to 9/4: {{pen}}p in the pound.',
           { mb: [

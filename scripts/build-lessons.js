@@ -193,7 +193,8 @@ var FORMATS = {
 };
 
 // { values: name -> number or true/false, formats: name -> default format,
-//   taxYear: the tax table's year, for content that came through withTax(), else undefined }
+//   taxYear: the tax table's year, for content that came through withTax(), else undefined,
+//   texts: name -> text from the tax table (taxText in the content file), never a number }
 function compute(lesson) {
   var values = {}, formats = {};
   Object.keys(lesson.inputs || {}).forEach(function (k) {
@@ -214,7 +215,9 @@ function compute(lesson) {
       if (!(r.sign === 'positive' ? values[k] > 0 : values[k] < 0)) throw new Error('result "' + k + '" is declared ' + r.sign + ' but comes to ' + values[k] + ' at these figures; the words around it say which way it goes, so change the words or the figures');
     }
   });
-  return { values: values, formats: formats, taxYear: lesson.taxYearLabel };
+  var texts = lesson.taxTexts || {};
+  Object.keys(texts).forEach(function (k) { if (k in values) throw new Error('"' + k + '" is both text from the tax table and a figure'); });
+  return { values: values, formats: formats, taxYear: lesson.taxYearLabel, texts: texts };
 }
 
 // ---------------------------------------------------------------------------
@@ -233,17 +236,24 @@ function card(code, large) {
   return '<span class="' + cls + ' pc-' + suit + '">' + rank + (large ? '<i>' + SUIT[suit] + '</i>' : SUIT[suit]) + '</span>';
 }
 
-// {tax year} -> the tax table's year. The one substitution, used by fill() and by
-// the article test's prepare (build-articles.js), which shows text without fill().
-function withTaxYear(text, year) {
+// {tax year} -> the tax table's year, and {{name}} -> text the content file names
+// from the table under taxText (no format: it is text, not a figure). The one
+// substitution of the table's words, used by fill() and by the article test's
+// prepare (build-articles.js), which shows text without fill().
+function withTaxYear(text, year, texts) {
   text = String(text);
+  if (texts) text = text.replace(TOKEN, function (m, name, fmt) {
+    if (!Object.prototype.hasOwnProperty.call(texts, name)) return m;
+    if (fmt) throw new Error('{{' + name + '|' + fmt + '}}: ' + name + ' is text from the tax table and takes no format');
+    return texts[name];
+  });
   if (text.indexOf('{tax year}') === -1) return text;
   if (year === undefined) throw new Error('{tax year} used, but this file has no tax table');
   return text.split('{tax year}').join(year);
 }
 
 function fill(text, nums) {
-  var out = withTaxYear(text, nums.taxYear).replace(TOKEN, function (m, name, fmt) {
+  var out = withTaxYear(text, nums.taxYear, nums.texts).replace(TOKEN, function (m, name, fmt) {
     if (!(name in nums.values)) throw new Error('unknown value {{' + name + '}}');
     fmt = fmt || nums.formats[name];
     if (!FORMATS[fmt]) throw new Error('unknown format in ' + m);

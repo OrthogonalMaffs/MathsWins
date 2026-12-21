@@ -243,6 +243,54 @@ if (Math.abs(runEngine - 0.9266469431) > 1e-9) failures.push('rseason: the betti
   has('dutch', use('dutch', ['3/1, 4/1, 6/1', '100'], null), [gbp(sp.stakes[0]), gbp(sp.stakes[1]), gbp(sp.stakes[2])]);
 })();
 
+// --- Claims about the Rule 4 table ---------------------------------------------------------
+// Which prices are on the Tattersalls table is the engine's to say (R.rule4), never a page's. Every
+// sentence that calls a price off the table ("such as 4/15 ... isn't on the table", "3/7 is on
+// neither") is read from the racing lessons, the articles, the tool pages and their built pages, and
+// the price it names must be off the table in the engine. Prices it gives as the rows either side
+// ("longer than 1/4 and shorter than 2/7") must be on the table, and on either side of it.
+(function () {
+  var fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '..');
+  var OFF = /\b(?:not|isn(?:\\'|'|’)t) on the table\b|\bis on neither\b|\bbetween two rows\b/;
+  var files = [];
+  function walk(dir, keep) {
+    fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).forEach(function (d) {
+      var rel = dir + '/' + d.name;
+      if (d.isDirectory()) walk(rel, keep); else if (keep.test(d.name)) files.push(rel);
+    });
+  }
+  walk('scripts/data/lessons/horse-racing', /\.js$/);
+  walk('scripts/data/articles', /\.js$/);
+  walk('academy/horse-racing', /^index\.html$/);
+  walk('learn', /^index\.html$/);
+  walk('tools', /^index\.html$/);
+  var decimal = function (f) { return f[0] / f[1]; }, claims = 0;
+  files.forEach(function (file) {
+    var text = fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/<[^>]+>/g, ' ');
+    text.split(/(?<=[.!?])\s+|\n/).forEach(function (sentence) {
+      if (!OFF.test(sentence)) return;
+      var sides = {}, named = [], m, re = /\b(longer than |shorter than )?(\d+)\/(\d+)\b/g;
+      while ((m = re.exec(sentence))) {
+        var f = [Number(m[2]), Number(m[3])];
+        if (m[1]) sides[m[1].trim()] = f; else named.push(f);
+      }
+      named.forEach(function (f) {
+        claims++;
+        var said = file + ': calls ' + f.join('/') + ' off the Rule 4 table';
+        if (!R.rule4(f[0], f[1]).offTable) failures.push(said + ', but the engine gives it ' + R.rule4(f[0], f[1]).pence + 'p');
+        ['longer than', 'shorter than'].forEach(function (k) {
+          var g = sides[k];
+          if (!g) return;
+          if (R.rule4(g[0], g[1]).offTable) failures.push(said + ' and names ' + g.join('/') + ' as a row beside it, but ' + g.join('/') + ' is off the table too');
+          if (k === 'longer than' ? !(decimal(f) > decimal(g)) : !(decimal(f) < decimal(g))) failures.push(said + ', but it is not ' + k + ' ' + g.join('/'));
+        });
+      });
+    });
+  });
+  // Module 5 and the article each make one such claim, in source and built page, and the calculator one.
+  if (claims < 5) failures.push('Rule 4 table claims: found ' + claims + ' prices called off the table; expected the Module 5, calculator and article claims in source and built pages');
+})();
+
 // Every racing tool must be run here; a new tool without cases fails.
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-racing-tools.js'); });
 

@@ -5,14 +5,14 @@
  * .claude/rules/article-standard.md.
  *
  * Every NS&I and tax figure is named by path into /assets/tax-rates.js
- * (premiumBonds, NS&I's December 2026 draw; personalSavingsAllowance and
- * incomeTax for {tax year}). The medians and the chance of at least the average
+ * (premiumBonds; personalSavingsAllowance and incomeTax for {tax year}), and so
+ * is the draw they are from (taxText: premiumBonds.draw, written as {{draw}}).
+ * The medians and the chance of at least the average
  * are worked here, at build time, by the money engine's exact spread of a
  * year's prizes on that same table (bondPrizeDistribution in
  * /assets/money-engine.js, tested by scripts/test-money-engine.js), so they
  * follow the table. The title names no figure because the build cannot fill
- * one into a title. The prose names the draw as December 2026: when the table
- * moves to a later draw, update that sentence and the sources.
+ * one into a title.
  * Written 21 Dec 2026 (Q63), from the Premium Bonds maths topic.
  */
 'use strict';
@@ -42,6 +42,7 @@ module.exports = {
     psaBasic: 'personalSavingsAllowance.basic', psaHigher: 'personalSavingsAllowance.higher', psaAdd: 'personalSavingsAllowance.additional',
     basic: 'incomeTax.basic', higher: 'incomeTax.higher'
   },
+  taxText: { draw: 'premiumBonds.draw' },
   inputs: {
     whole: 1, bond: 1, months: 12, small: small, ten: ten,
     // From the money engine's spread of a year's prizes (see the note above).
@@ -76,7 +77,7 @@ module.exports = {
     {
       title: 'What the odds and the rate are',
       body: [
-        'Every figure here is from NS&I\'s December 2026 draw.^[nsi-draw] NS&I quotes two figures: odds of {{odds|count}} to 1 for each {{bond|gbp}} Bond in each monthly draw, and a prize fund rate of {{rate|pct2}} a year.^[nsi-product]',
+        'Every figure here is from NS&I\'s {{draw}} draw.^[nsi-draw] NS&I quotes two figures: odds of {{odds|count}} to 1 for each {{bond|gbp}} Bond in each monthly draw, and a prize fund rate of {{rate|pct2}} a year.^[nsi-product]',
         { term: 'The <dfn>prize fund rate</dfn> is the prize money paid out in a year as a share of all the Bonds in the draws: an average over every Bond, not a rate any one holding earns.' },
         { box: 'example', tag: 'Worked example: where the odds come from', body: [
           { mb: [
@@ -84,7 +85,7 @@ module.exports = {
             '  {{count|count}} ÷ {{eligible|count}}',
             '  = {{perBond}}'
           ] },
-          { pln: 'The December 2026 draw had {{count|count}} prizes among {{eligible|count}} eligible Bonds: about one chance in {{odds|count}} for each {{bond|gbp}} Bond.' }
+          { pln: 'The {{draw}} draw had {{count|count}} prizes among {{eligible|count}} eligible Bonds: about one chance in {{odds|count}} for each {{bond|gbp}} Bond.' }
         ] },
         { box: 'example', tag: 'Worked example: the average prize money', body: [
           { mb: [
@@ -144,7 +145,7 @@ module.exports = {
             '  {{smallSum}} ÷ {{fund|gbp}}',
             '  = {{smallShare}}'
           ] },
-          { pln: 'Prizes of {{v25|gbp}} to {{v100|gbp}} took {{smallShare}} of the {{fund|gbp}} paid out in the December 2026 draw. The large prizes are few, and they lift the average that every holding is quoted.' }
+          { pln: 'Prizes of {{v25|gbp}} to {{v100|gbp}} took {{smallShare}} of the {{fund|gbp}} paid out in the {{draw}} draw. The large prizes are few, and they lift the average that every holding is quoted.' }
         ] }
       ]
     },
@@ -152,7 +153,7 @@ module.exports = {
       title: 'Why most holdings get less than the average',
       body: [
         { term: 'The <dfn>median</dfn> year is the middle one: half of years pay less, half pay more. The <dfn>mean</dfn> is the average.' },
-        'The rare large prizes pull the mean up without changing what a typical year pays, so the median is below the mean. Working out every possible year from the December 2026 prize table gives:',
+        'The rare large prizes pull the mean up without changing what a typical year pays, so the median is below the mean. Working out every possible year from the {{draw}} prize table gives:',
         { table: {
           head: ['Holding', 'Mean a year', 'Median a year', 'Years below the mean'],
           numeric: [1, 2, 3],
@@ -187,10 +188,10 @@ module.exports = {
   ],
 
   faq: [
-    { q: 'What are the odds of winning a Premium Bonds prize?', a: '{{odds|count}} to 1 for each {{bond|gbp}} Bond in each monthly draw, from NS&I\'s December 2026 draw. A holding of {{small|gbp}} has {{cSmall}} chances a year.' },
+    { q: 'What are the odds of winning a Premium Bonds prize?', a: '{{odds|count}} to 1 for each {{bond|gbp}} Bond in each monthly draw, from NS&I\'s {{draw}} draw. A holding of {{small|gbp}} has {{cSmall}} chances a year.' },
     { q: 'What is the chance of no prize in a year?', a: 'For {{small|gbp}}, {{noneSmall}}; for {{ten|gbp}}, {{noneTen}}. It is the chance of missing once, multiplied once for every Bond in every draw.' },
     { q: 'Does the prize fund rate mean every holding earns {{rate|pct2}}?', a: 'No. It is an average over every Bond. For {{maximum|gbp}}, the mean is {{meanMax}} a year but the median year pays {{medMax|gbp}}.' },
-    { q: 'Where does most of the prize money go?', a: 'To the smallest prizes. In the December 2026 draw, prizes of {{v25|gbp}} to {{v100|gbp}} took {{smallShare}} of the money paid out.' },
+    { q: 'Where does most of the prize money go?', a: 'To the smallest prizes. In the {{draw}} draw, prizes of {{v25|gbp}} to {{v100|gbp}} took {{smallShare}} of the money paid out.' },
     { q: 'Are Premium Bond prizes taxed?', a: 'No, they are free of UK income tax. Savings interest is taxed above the Personal Savings Allowance, which depends on your tax band.' }
   ],
 
@@ -200,5 +201,5 @@ module.exports = {
     'gov-psa': { publisher: 'GOV.UK', title: 'Tax on savings interest', url: 'https://www.gov.uk/apply-tax-free-interest-on-savings', checked: '21 December 2026' }
   },
   related: { tools: ['savings-goal'], lessons: ['premium-bonds/1', 'premium-bonds/2', 'premium-bonds/3'] },
-  closing: 'This is a mathematical education article, not financial advice. NS&I changes the prize fund rate, the odds and the prize table from time to time; every figure here is from the December 2026 draw.'
+  closing: 'This is a mathematical education article, not financial advice. NS&I changes the prize fund rate, the odds and the prize table from time to time; every figure here is from the {{draw}} draw.'
 };

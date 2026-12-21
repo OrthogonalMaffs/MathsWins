@@ -7,6 +7,11 @@
  * declares `taxYear`; when the table moves to another year the build stops
  * until the file is brought up to date. Used by scripts/build-articles.js and
  * scripts/build-lessons.js, and by their tests.
+ *
+ * A dated fact the table holds as text (the Premium Bonds draw the figures are
+ * from) is named the same way, under `taxText` ({ draw: 'premiumBonds.draw' }),
+ * and written where the text says {{draw}}, so the words follow the table as
+ * the figures do. It is text, never a number: it takes no format and no sum.
  */
 'use strict';
 var fs = require('fs');
@@ -29,6 +34,12 @@ function taxValue(T, p) {
   return v;
 }
 
+function taxText(T, p) {
+  var v = p.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, T);
+  if (typeof v !== 'string' || !v.trim()) throw new Error('tax text "' + p + '" is not text in assets/tax-rates.js');
+  return v;
+}
+
 // The inputs a content file's sums use: its own, plus each tax figure it names.
 // A name may not be both typed and taken from the tax table.
 function withTax(content, T) {
@@ -41,8 +52,15 @@ function withTax(content, T) {
     if (Object.prototype.hasOwnProperty.call(inputs, name)) throw new Error('"' + name + '" is both typed in inputs and named under tax: take it from the tax table only');
     inputs[name] = taxValue(T, content.tax[name]);
   });
-  // taxYearLabel: the table's year, which fill() in build-lessons.js writes for {tax year}.
-  return Object.assign({}, content, { inputs: inputs, results: content.results || {}, taxYearLabel: T.year });
+  // Text from the table: never also a figure, an input or a result.
+  var texts = {};
+  Object.keys(content.taxText || {}).forEach(function (name) {
+    if (Object.prototype.hasOwnProperty.call(inputs, name) || Object.prototype.hasOwnProperty.call(content.results || {}, name)) throw new Error('"' + name + '" is named under taxText and is also a figure: give the text its own name');
+    texts[name] = taxText(T, content.taxText[name]);
+  });
+  // taxYearLabel: the table's year, which fill() in build-lessons.js writes for {tax year};
+  // taxTexts: the table's text, which it writes for {{name}}.
+  return Object.assign({}, content, { inputs: inputs, results: content.results || {}, taxYearLabel: T.year, taxTexts: texts });
 }
 
-module.exports = { loadTax: loadTax, taxValue: taxValue, withTax: withTax };
+module.exports = { loadTax: loadTax, taxValue: taxValue, taxText: taxText, withTax: withTax };

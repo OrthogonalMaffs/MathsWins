@@ -68,7 +68,8 @@ function make(opts) {
     });
     var values = {};
     names.forEach(function (n, i) { values[n] = vals[i]; });
-    return { values: values, formats: formats };
+    // Text from the tax table (taxText): words, not figures, shown as the table has them.
+    return { values: values, formats: formats, texts: lesson.taxTexts || {} };
   }
   var money = function (v, dp) {
     var parts = (Math.round(Math.abs(v) * Math.pow(10, dp)) / Math.pow(10, dp)).toFixed(dp).split('.');
@@ -110,6 +111,7 @@ function make(opts) {
   };
   function show(text, nums) {
     return text.replace(/\{\{\s*(\w+)\s*(?:\|\s*(\w+)\s*)?\}\}/g, function (m, name, fmt) {
+      if (!fmt && nums.texts && Object.prototype.hasOwnProperty.call(nums.texts, name)) return nums.texts[name];
       assert.ok(name in nums.values, 'value ' + name + ' exists');
       return SHOW[fmt || nums.formats[name]](nums.values[name]);
     });
