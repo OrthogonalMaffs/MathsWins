@@ -2004,3 +2004,50 @@ SUCCESS CONDITION:
 
 STOP IF: Q61 or Q62 is not merged; NS&I has changed the figures since Q61 (report; the article follows the table); a title cannot be brought under 60 characters without losing its search words (report the options).
 ```
+
+## Q64. Terms rewrite, a purchase notice on every buy button, the one-off Annual pass, and Privacy kept in step with the Worker (CC implements; Worker change) — after Q63
+
+```
+TASK: Rewrite terms/index.html to match the site and Jon's decisions of 21 Dec 2026, add one shared purchase notice to every buy button, switch Annual Premium to a one-off 12-month pass (new Stripe price and link), give the Worker's upgrade-promo record an expiry, and make a test fail whenever the Worker stores a KV record the Privacy Notice does not list.
+
+ROOT CAUSE:
+- The Terms are out of date: they name an "All Access Pass" and a "Card Counter Tool" subscription that do not exist, "13 free games" (there are 7), an Everyday Maths list without Premium Bonds, a not-advice section naming only Trading, a liability line about losing access when browser data is cleared (sign-in restores it), hosting on GitHub Pages only (sign-in and purchases run on Cloudflare), and a "Last updated" date that is not shown. They never describe Premium Annual or Lifetime, or upgrade credit.
+- The digital-content waiver (§6) relied on consent the checkout did not collect. Since 21 Dec every Payment Link requires the buyer to tick "I agree to MathsWins's Terms of Service" (Jon), but no page tells the buyer, before paying, that access starts at once and the 14-day right to cancel is lost.
+- Annual Premium is a Stripe subscription with no customer portal and, per Jon, no subscribers. Jon decided (21 Dec) to sell it as a one-off 12-month pass that does not renew: price price_1Up4NF5tIQAZCUbi7MyK0Hly, one-off £99.99 on the MathsWins Premium product, link https://buy.stripe.com/5kQ4gs9ff8xN9J18iRcwg0R (terms acceptance, promotion codes, tax and the /academy/?session_id redirect set by Jon).
+- Q56 (#119) added upgrade-promo:<email> in KV with no expiry; the Privacy Notice says everything held is short-lived. Nothing checks the Notice against what the Worker stores.
+
+CLASS CHECK: Yes on two points. (1) The purchase notice is one statement shown wherever something is bought (course pages, lesson buy panels, the Academy hub's Premium section, the account page's upgrade banner): it is one partial, placed by the shared builders and mw-auth.js, never typed per page, and a test checks every buy section carries it. (2) Privacy drift is the absence of a check between two layers: the fix is a test that reads every KV key prefix the Worker writes and fails if the Privacy Notice's retention table lacks it, not a one-off edit. The 365-day rule is generalised in the Worker (a list of one-off 12-month Premium prices), not a second special case. The Terms text is local to its page.
+
+EXACT CHANGE:
+1. Worker (cloudflare-worker/worker.js):
+   - PRICE_MAP gains price_1Up4NF5tIQAZCUbi7MyK0Hly as PREMIUM.
+   - LEGACY_PREMIUM_365_DAY_PRICE becomes PREMIUM_365_DAY_PRICES, a list holding the legacy price and the new one; the session check uses it.
+   - ANNUAL_LINK becomes the new link.
+   - upgrade-promo:<email> is written with a 90-day expiry (expirationTtl). The old subscription price stays in PRICE_MAP so any past buyer is still recognised.
+   - test-price-map.mjs gains the new row (99.99, one-off). A test buys the new price at a fixed time and checks access lasts 365 days and then ends.
+2. assets/pricing.js: links.annual becomes the new link. The hub's "Annual: £99.99 a year" line and any account-page wording that says or implies renewal ("a year of Premium" is fine; "renews", "per year subscription", "cancel any time" are not) become "12 months, one payment, no renewal".
+3. The purchase notice: scripts/partials/purchase-notice.html with exactly "Access starts straight away. By buying, you agree to the <a href="/terms/">Terms</a> and accept that you lose the 14-day right to cancel once access begins. Faulty content is still put right or refunded." Placed in every #mw-buy-section (course pages and lesson buy panels, through build-lessons.js and the course-page markers), #mw-premium-section on academy/index.html, and the account page's upgrade banner (rendered from the same text by mw-auth.js or the page script, read from one place). A test (scripts/test-purchase-notice.js) fails if any buy section or Premium offer lacks it.
+4. terms/index.html, rewritten in plain English, noindex kept, a visible "Last updated 21 December 2026":
+   - §1: the trading name and contact email; the full trader-identity clause stays as it is (Jon is deciding the address; see STOP IF).
+   - What is sold: Academy courses by tier; Premium Lifetime (every course, for as long as MathsWins operates and offers them); Premium Annual (every course for 12 months from purchase, one payment, no renewal); upgrade credit (spend on single courses counted towards Premium, through a single-use code).
+   - Age: Everyday Maths and the games are open to all ages. The Academy, including every free Module 1, and the betting and crypto tools and articles are for adults aged 18 and over.
+   - Cancellation: the buyer ticks the Terms box at checkout and is told before paying that access starts at once and the 14-day right to cancel is lost once access begins (Consumer Contracts Regulations 2013); faulty, misdescribed or unfit content is put right or refunded (Consumer Rights Act 2015); a refunded purchase loses its access.
+   - Not advice: Academy gambling courses, Trading, Options and Crypto Trading (with "Cryptoassets are not regulated in the UK. Capital at risk."), Everyday Maths.
+   - Hosting: GitHub Pages for the site, Cloudflare for sign-in and purchases, Stripe for payments.
+   - Removed: All Access Pass, Card Counter Tool, the subscription section, "13 free games", the browser-data liability line.
+   - Kept: licence, intellectual property, liability (with the statutory carve-outs), changes, governing law, contact.
+   - No marketing phrase (marketing-phrases.js).
+5. privacy/index.html: the retention table gains "Your upgrade discount code, held by our Cloudflare Worker: up to 90 days, or until it is used or replaced", and the "nothing of ours beyond the short-lived copies" sentence stays true. scripts/test-privacy-kv.js: collects every KV key prefix the Worker writes (put calls with a template key) and fails if the Privacy Notice's retention table does not name each; a mutation adding a new prefix to a stub must fail it.
+6. PROJECT.md: §Pricing (Annual is a one-off 12-month pass; the new price ID; the old subscription price kept for recognition), §Access & Purchase Flow (365-day rule as a list), Open Item 4 (Terms read through, 21 Dec 2026, except the trader address), Open Item 6 (closed: coupons checked 17 Dec, no minimum), Open Item 9 (closed: removals filed 15 Dec), §Compliance (the purchase notice), §Technical Stack, User data (upgrade-promo 90 days). payment-config.md: the 365-day list and the expiry.
+7. Run node scripts/build.js, the build check and every test; mutations: remove the notice from one course page (test fails), add a fake KV prefix (test fails), both restored; check a course page, a locked lesson, the hub and the account page at 390px.
+
+DO NOT TOUCH: course prices, tiers and links other than Annual; Lifetime; the upgrade-credit amounts and thresholds; Stripe (Jon's side is done); the Terms' trader-identity clause beyond its current wording.
+
+SUCCESS CONDITION:
+- Every test passes, including test-price-map.mjs, test-purchase-notice.js and test-privacy-kv.js; the build check is clean.
+- `grep -c "All Access\|Card Counter\|13 free games" terms/index.html` gives 0.
+- `grep -c "price_1Up4NF5tIQAZCUbi7MyK0Hly" cloudflare-worker/worker.js` gives at least 2 (PRICE_MAP and the 365-day list); `grep -c "5kQ4gs9ff8xN9J18iRcwg0R" assets/pricing.js cloudflare-worker/worker.js` gives 1 for each.
+- The report says worker.js changed and gives the commit for Jon to paste, and tells Jon to deactivate the old Annual subscription link (https://buy.stripe.com/4gMcMY4YZdS7bR9gPncwg0n) only after the paste.
+
+STOP IF: the Worker treats a one-off Premium payment in any way other than the 365-day rule (report how); a buy section is drawn somewhere no shared builder or mw-auth.js reaches (report where); writing the Terms needs a legal choice the contract does not make (report it; the trader-identity clause in particular stays as it is until Jon decides).
+```
