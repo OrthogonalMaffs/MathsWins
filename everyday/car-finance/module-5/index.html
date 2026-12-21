@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparing deals: Car finance maths Module 5 | MathsWins</title>
+<meta name="description" content="Comparing car finance: the net cost of HP, PCP and cash over four years, and how a longer term or a bigger balloon lowers the payment and raises interest.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/car-finance/module-5/">
+<meta property="og:title" content="Comparing deals: Car finance maths Module 5">
+<meta property="og:description" content="Comparing car finance: the net cost of HP, PCP and cash over four years, and how a longer term or a bigger balloon lowers the payment and raises interest.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/car-finance/module-5/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Comparing deals","description":"Comparing car finance: the net cost of HP, PCP and cash over four years, and how a longer term or a bigger balloon lowers the payment and raises interest.","url":"https://mathswins.co.uk/everyday/car-finance/module-5/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Car finance maths","url":"https://mathswins.co.uk/everyday/car-finance/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/car-finance/05.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="car-finance" data-module="5">
+
+<div class="kicker"><a href="/everyday/car-finance/">Car finance maths</a> · Module 5</div>
+<h1>Comparing deals</h1>
+<p class="sub">Why the monthly payment is not the cost, the net cost of each way to have the example car for four years, and what a longer term or a bigger balloon does.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You can have the example £18,000 car for four years on HP at £401.80 a month, or on a PCP at £273.70 a month and then pay the balloon, or hand it back.</p>
+<p>Which costs least over the four years, once what you own at the end is counted?</p>
+<p>By the end of this module you'll be able to work it out. (The answer is in section 1.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>The cost of a deal is what you pay less what you own at the end; a lower monthly payment usually comes from a longer term or a bigger balloon, and both mean more interest.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Net cost over four years</div>
+<div><b>2</b>A longer term</div>
+<div><b>3</b>A bigger balloon</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the net cost of a deal over its term.</li>
+<li>Compare HP, PCP and cash by net cost.</li>
+<li>Show what a longer term or a bigger balloon does to the payment and the interest.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Car finance is sold by the monthly payment. Two deals with different payments can cost the same, and the deal with the lower payment can cost more.</div>
+
+<h2><span class="num">1</span>Net cost over four years</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>The <dfn>net cost</dfn> of having a car for a time is everything you pay, less what the car is worth to you at the end if you own it.</p></div>
+<p>In this module we assume the car is worth £8,000 after four years, an invented figure, the same whichever way it was paid for. We also leave aside the month between the last monthly payment and the balloon, and what the money could have earned elsewhere.</p>
+<div class="box example"><span class="tag">Worked example: four ways, net</span>
+<div class="mb">Cash: £18,000 − £8,000
+  = £10,000.00
+HP: £21,296.40 − £8,000
+  = <span class="hl">£13,296.40</span>
+PCP, keep: £22,647.60 − £8,000
+  = <span class="hl">£14,647.60</span>
+PCP, hand back:
+  £2,000 + £13,137.60
+  = <span class="hl">£15,137.60</span></div>
+<p class="pln">Paying cash costs £10,000.00 over four years: what the car loses. HP costs £13,296.40, and the PCP £14,647.60 if you pay the balloon and keep the car, £1,351.20 more than HP. Handed back, the PCP costs £15,137.60 and leaves you with no car, because a car worth £8,000 is given up to avoid a £7,500 balloon.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"What do I pay, and what do I have at the end? Same car, same value at the end, so the differences are the interest and the fees."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Net cost = what you pay − what you own at the end.</li>
+<li>Here: cash £10,000.00, HP £13,296.40, PCP kept £14,647.60.</li></ol></div>
+
+<h2><span class="num">2</span>A longer term</h2>
+<p>Spread the same £16,000 over 5 years instead of 4, at the same APR, and each payment is smaller; but the loan is owed for longer, so more interest builds up.</p>
+<div class="box example"><span class="tag">Worked example: HP over 5 years</span>
+<div class="mb">Factor:
+  (1 + 9.9%) to the power 5
+Factor: 1.603203
+Less one: 1.603203 − 1 = 0.603203
+Payment:
+  £126.3640 × 1.603203 ÷ 0.603203
+  = <span class="hl">£335.85</span>
+Interest: £335.85 × 60 − £16,000
+  = £4,151.00
+More: £4,151.00 − £3,286.40
+  = £864.60</div>
+<p class="pln">Over 5 years the payment falls by £65.95 to £335.85, and the interest rises by £864.60 to £4,151.00.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A longer term: a lower payment, more interest.</li>
+<li>Here £65.95 a month less costs £864.60 more.</li></ol></div>
+
+<h2><span class="num">3</span>A bigger balloon</h2>
+<p>Raise the PCP's balloon from £7,500 to £10,000, at the same APR and term. More of the loan is left to the end, so the payments fall, and more is owed for the whole term, so the interest rises.</p>
+<div class="box example"><span class="tag">Worked example: a £10,000 balloon</span>
+<div class="mb">Worth today:
+  £10,000 ÷ balloon's factor
+  = £6,801.31
+Rest: £16,000 − £6,801.31 = £9,198.69
+First month's interest on it:
+  £9,198.69 × monthly rate
+  = £72.6489
+Payment:
+  £72.6489 × 1.458783 ÷ 0.458783
+  = <span class="hl">£231.00</span>
+Interest:
+  £11,088.00 + £10,000 − £16,000
+  = £5,088.00</div>
+<p class="pln">With a £10,000 balloon the payment falls by £42.70 to £231.00, and the interest rises by £450.40 to £5,088.00.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Deal A is £401.80 a month; deal B, for the same car, is £231.00 a month. Is B cheaper?</p>
+<details><summary>Show the answer</summary>
+<p><strong>Not by that alone.</strong> B is the PCP with a £10,000 balloon: its interest is £5,088.00 against A's £3,286.40. Compare the total amount payable, the APR, the balloon and what you will own at the end.</p>
+</details></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is the net cost of the HP over four years, at an end value of £8,000?</p>
+<p><strong>Q2.</strong> How much more interest does the 5-year HP charge?</p>
+<p><strong>Q3.</strong> By how much does the £10,000 balloon lower the PCP payment?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £13,296.40.</strong> £21,296.40 − £8,000 = £13,296.40.<br>
+<em>Think: "Everything I paid, less what the car is worth."</em></p>
+<p><strong>Q2. £864.60.</strong> £4,151.00 − £3,286.40 = £864.60.<br>
+<em>Think: "Same rate, owed for longer."</em></p>
+<p><strong>Q3. £42.70.</strong> £273.70 − £231.00 = £42.70.<br>
+<em>Think: "More is left to the end, so less each month."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> choosing the deal with the lowest monthly payment. <span class="right">Right:</span> compare net costs: the PCP kept costs £1,351.20 more than the HP here.</li>
+<li><span class="wrong">Wrong:</span> stretching the term to make a payment affordable without counting the interest. <span class="right">Right:</span> one more year adds £864.60 here.</li>
+<li><span class="wrong">Wrong:</span> forgetting that handing a PCP car back leaves you with no car. <span class="right">Right:</span> its net cost is everything paid: £15,137.60 here.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Net cost = total paid
+  − value owned at the end
+Longer term: lower payment,
+  more interest
+Bigger balloon: lower payment,
+  more interest</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The payment is not the cost: compare net costs.</li>
+<li>Lower payments usually mean more interest.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="10000">
+<p class="pq-q"><strong>1.</strong> What is the net cost of paying cash, at an end value of £8,000?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£10,000.00</strong></p>
+<p>£18,000 − £8,000 = £10,000.00.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="14647.599999999999">
+<p class="pq-q"><strong>2.</strong> What is the net cost of the PCP if you pay the balloon and keep the car?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£14,647.60</strong></p>
+<p>£22,647.60 − £8,000 = £14,647.60.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="15137.599999999999">
+<p class="pq-q"><strong>3.</strong> What does the PCP cost if you hand the car back?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£15,137.60</strong></p>
+<p>£2,000 + £13,137.60 = £15,137.60, with no car at the end.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="335.85">
+<p class="pq-q"><strong>4.</strong> What is the HP payment over 5 years?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£335.85</strong></p>
+<p>£126.3640 × 1.603203 ÷ 0.603203 = £335.85.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="5088">
+<p class="pq-q"><strong>5.</strong> What interest does the PCP with a £10,000 balloon charge?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£5,088.00</strong></p>
+<p>£11,088.00 + £10,000 − £16,000 = £5,088.00.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Total paid less what you own at the end&quot;,&quot;The monthly payment&quot;,&quot;The deposit&quot;]" data-answer="Total paid less what you own at the end">
+<p class="pq-q"><strong>6.</strong> Two deals for the same car: which comparison tells you which costs less?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Total paid less what you own at the end</strong></p>
+<p>The monthly payment falls with a longer term or a bigger balloon, both of which add interest; only the net cost counts everything.</p>
+</details>
+</div>
+</div>
+
+<p class="next">That is the last module of Car finance maths. The topic page lists all five.</p>
+<p class="next-link"><a class="fs-btn" href="/everyday/car-finance/">Back to Car finance maths</a></p>
+</div>
+</main>
+<!-- gen:debt-notice -->
+<aside class="mw-notice" role="note"><strong>Struggling with debt?</strong> Free, confidential help: <a href="https://www.stepchange.org/">StepChange</a> and <a href="https://www.moneyhelper.org.uk/en/money-troubles">MoneyHelper</a>. This page teaches the mathematics; it does not recommend any product.</aside>
+<!-- /gen:debt-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>

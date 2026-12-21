@@ -98,7 +98,8 @@ function phi(x) {
   return 0.5 + total * Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI);
 }
 // pence(x): x rounded to the nearest penny, halves up, as a lender rounds a monthly payment.
-var FUNCTIONS = { sqrt: Math.sqrt, exp: Math.exp, ln: Math.log, phi: phi, pence: function (x) { return Math.round(x * 100) / 100; } };
+// ceil(x): the smallest whole number at or above x, as the payment in which a running total reaches a point.
+var FUNCTIONS = { sqrt: Math.sqrt, exp: Math.exp, ln: Math.log, phi: phi, pence: function (x) { return Math.round(x * 100) / 100; }, ceil: Math.ceil };
 
 // A formula is + - * / ( ) > < over numbers, names already worked out, and
 // the functions above.

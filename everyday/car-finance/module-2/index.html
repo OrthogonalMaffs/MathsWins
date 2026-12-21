@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hire purchase: Car finance maths Module 2 | MathsWins</title>
+<meta name="description" content="Hire purchase worked: who owns the car until the last payment, HP against a personal loan at the same APR, and the third paid that protects the car.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/car-finance/module-2/">
+<meta property="og:title" content="Hire purchase: Car finance maths Module 2">
+<meta property="og:description" content="Hire purchase worked: who owns the car until the last payment, HP against a personal loan at the same APR, and the third paid that protects the car.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/car-finance/module-2/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Hire purchase","description":"Hire purchase worked: who owns the car until the last payment, HP against a personal loan at the same APR, and the third paid that protects the car.","url":"https://mathswins.co.uk/everyday/car-finance/module-2/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Car finance maths","url":"https://mathswins.co.uk/everyday/car-finance/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/car-finance/02.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="car-finance" data-module="2">
+
+<div class="kicker"><a href="/everyday/car-finance/">Car finance maths</a> · Module 2</div>
+<h1>Hire purchase</h1>
+<p class="sub">Who owns the car while you pay, how hire purchase compares with a personal loan at the same APR, and when the car is protected.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A dealer offers hire purchase on the £18,000 car of Module 1 at an APR of 9.9%. Your bank offers a personal loan for the same £16,000 at the same APR, over the same 48 months.</p>
+<p>Which costs more, and what else is different?</p>
+<p>By the end of this module you'll be able to answer both. (The answers are in sections 2 and 3.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>At the same APR, term and amount, hire purchase and a personal loan have the same payment; what differs is who owns the car while you pay, and the rights that come with that.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Who owns the car</div>
+<div><b>2</b>HP against a personal loan</div>
+<div><b>3</b>When a third is paid</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Describe what you pay under hire purchase, and when the car becomes yours.</li>
+<li>Show that HP and a personal loan at the same APR cost the same, apart from fees.</li>
+<li>Work out when one-third of the total price has been paid.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Dealers often present hire purchase as its own kind of product. Seeing that its arithmetic is a loan's lets you compare it with any other loan, and leaves the real differences, which are legal, plain to see.</div>
+
+<h2><span class="num">1</span>Who owns the car</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>Under <dfn>hire purchase</dfn> (HP) you pay a deposit, then monthly payments, and hire the car from the finance company until the end. A final <dfn>option-to-purchase fee</dfn> makes the car yours.</p></div>
+<p>Until the final payment and the fee, the finance company owns the car: you can't sell it without its permission, and it can take the car back if you don't pay. MoneyHelper puts a typical option fee at about £100 (<a href="https://www.moneyhelper.org.uk/en/everyday-money/buying-and-running-a-car/buying-a-car-through-hire-purchase">MoneyHelper, Buying a car with Hire Purchase</a>); the example's is £10.</p>
+<div class="box example"><span class="tag">Worked example: what the HP is made of</span>
+<div class="mb">Deposit: £2,000
+Payments: £401.80 × 48 = £19,286.40
+Fee: £10
+Total:
+  £2,000 + £19,286.40 + £10
+  = <span class="hl">£21,296.40</span></div>
+<p class="pln">The three parts of the example HP come to £21,296.40, the total amount payable from Module 1. The car is yours only once all of it is paid.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>HP is a deposit, monthly payments and an option fee.</li>
+<li>The finance company owns the car until the last of them.</li></ol></div>
+
+<h2><span class="num">2</span>HP against a personal loan</h2>
+<p>A personal loan for the same £16,000 at the same APR over the same 48 months is worked with the same formula from the same figures, so its payment is the same £401.80. In this module we assume both charge exactly the APR, and that the loan has no fee of its own.</p>
+<div class="box example"><span class="tag">Worked example: the two side by side</span>
+<div class="mb">HP total:
+  £2,000 + £19,286.40 + £10
+  = £21,296.40
+Loan total:
+  £2,000 + £19,286.40 = £21,286.40
+Gap: £21,296.40 − £21,286.40
+  = <span class="hl">£10.00</span></div>
+<p class="pln">The payments are the same, so the totals differ only by the HP's option fee, £10.00. With a personal loan you own the car from the start; with HP you own it at the end.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Same amount, same rate, same months: the formula can only give one payment. So any difference is in the fees, or in what I'm allowed to do with the car."</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Is HP at 9.9% dearer than a personal loan at 9.9%, because the car is secured on it?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: at the same APR the payments are the same.</strong> Security can change the rate a lender offers, but once both rates are 9.9%, the arithmetic is identical. Only fees separate them.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Same APR, amount and term: same payment.</li>
+<li>The differences are fees and who owns the car.</li></ol></div>
+
+<h2><span class="num">3</span>When a third is paid</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>The <dfn>total price</dfn> of an HP agreement, in the Consumer Credit Act, is everything you must pay under it, including the option fee: the total amount payable of Module 1.</p></div>
+<p>Once you have paid a third or more of the total price, the car is protected: if you fall behind, the finance company can take it back only with a court order (<a href="https://www.legislation.gov.uk/ukpga/1974/39/section/90">Consumer Credit Act 1974, section 90</a>; the total price is defined in <a href="https://www.legislation.gov.uk/ukpga/1974/39/section/189">section 189</a>). The deposit counts as paid.</p>
+<div class="box example"><span class="tag">Worked example: the third</span>
+<div class="mb">A third: £21,296.40 ÷ 3 = £7,098.80
+Payments needed:
+  (£7,098.80 − £2,000) ÷ £401.80
+  = 12.69
+Paid after payment 13:
+  £2,000 + 13 × £401.80
+  = <span class="hl">£7,223.40</span></div>
+<p class="pln">A third of £21,296.40 is £7,098.80. After the deposit, that takes 12.69 payments' worth, so the car is protected from payment 13 on, when £7,223.40 has been paid.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is the HP's total amount payable?</p>
+<p><strong>Q2.</strong> By how much does the HP's total beat the personal loan's?</p>
+<p><strong>Q3.</strong> What is a third of the total price?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £21,296.40.</strong> £2,000 + £19,286.40 + £10 = £21,296.40.<br>
+<em>Think: "Deposit, every payment, and the fee."</em></p>
+<p><strong>Q2. By £10.00, the option fee.</strong> £21,296.40 − £21,286.40 = £10.00.<br>
+<em>Think: "Same payments, so only the fee is left."</em></p>
+<p><strong>Q3. £7,098.80.</strong> £21,296.40 ÷ 3 = £7,098.80.<br>
+<em>Think: "The total price includes the deposit and the fee."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> thinking HP is a cheaper or dearer kind of borrowing in itself. <span class="right">Right:</span> compare the APR and the fees; the arithmetic is a loan's.</li>
+<li><span class="wrong">Wrong:</span> assuming the car is yours while you pay. <span class="right">Right:</span> under HP it is the finance company's until the fee is paid.</li>
+<li><span class="wrong">Wrong:</span> counting only the monthly payments towards a third. <span class="right">Right:</span> the deposit counts as paid: here a third is reached at payment 13.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">HP total = deposit + payments + fee
+Same APR, amount, term
+  = same payment
+A third = total price ÷ three
+Payments to a third =
+  (third − deposit) ÷ payment,
+  rounded up</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A third of £21,296.40 is reached with payment 13.</li>
+<li>From then on, taking the car back needs a court.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="401.8">
+<p class="pq-q"><strong>1.</strong> What is the monthly payment on a personal loan of £16,000 at 9.9% over 48 months?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£401.80</strong></p>
+<p>The same as the HP's: £126.3640 × 1.458783 ÷ 0.458783 = £401.80.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="21296.4">
+<p class="pq-q"><strong>2.</strong> What is the total amount payable on the HP, fee included?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£21,296.40</strong></p>
+<p>£2,000 + £19,286.40 + £10 = £21,296.40.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="10">
+<p class="pq-q"><strong>3.</strong> How much more does the HP cost than the personal loan?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£10.00</strong></p>
+<p>£21,296.40 − £21,286.40 = £10.00, the option fee.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="7098.8">
+<p class="pq-q"><strong>4.</strong> What is a third of the HP's total price?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£7,098.80</strong></p>
+<p>£21,296.40 ÷ 3 = £7,098.80.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="13">
+<p class="pq-q"><strong>5.</strong> With which payment has a third of the total price been paid?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>13</strong></p>
+<p>(£7,098.80 − £2,000) ÷ £401.80 = 12.69, so payment 13.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;When the last payment and the option fee are paid&quot;,&quot;When the deposit is paid&quot;,&quot;When a third of the total price is paid&quot;]" data-answer="When the last payment and the option fee are paid">
+<p class="pq-q"><strong>6.</strong> Under HP, when does the car become yours?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>When the last payment and the option fee are paid</strong></p>
+<p>The finance company owns the car until everything due, the option fee included, is paid.</p>
+</details>
+</div>
+</div>
+
+<p class="next">Module 3 turns to personal contract purchase, where a large final payment makes the monthly payment smaller and the interest larger.</p>
+<p class="next-link"><a class="fs-btn" href="/everyday/car-finance/module-3/">Module 3: PCP and the balloon</a></p>
+</div>
+</main>
+<!-- gen:debt-notice -->
+<aside class="mw-notice" role="note"><strong>Struggling with debt?</strong> Free, confidential help: <a href="https://www.stepchange.org/">StepChange</a> and <a href="https://www.moneyhelper.org.uk/en/money-troubles">MoneyHelper</a>. This page teaches the mathematics; it does not recommend any product.</aside>
+<!-- /gen:debt-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>

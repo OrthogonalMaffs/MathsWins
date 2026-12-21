@@ -49,7 +49,7 @@ function normalTail(y) {
 function phiByArea(x) {
   return x <= 0 ? normalTail(x) : 1 - normalTail(-x);
 }
-var FORMULA_FUNCTIONS = { sqrt: function (x) { return Math.pow(x, 0.5); }, exp: function (x) { return Math.pow(Math.E, x); }, ln: function (x) { return Math.log2(x) * Math.LN2; }, phi: phiByArea, pence: function (x) { return Math.floor(x * 100 + 0.5) / 100; } };
+var FORMULA_FUNCTIONS = { sqrt: function (x) { return Math.pow(x, 0.5); }, exp: function (x) { return Math.pow(Math.E, x); }, ln: function (x) { return Math.log2(x) * Math.LN2; }, phi: phiByArea, pence: function (x) { return Math.floor(x * 100 + 0.5) / 100; }, ceil: function (x) { return -Math.floor(-x); } };
 
 function make(opts) {
   var allBlocks = opts.blocks;

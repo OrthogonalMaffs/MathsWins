@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCP and the balloon: Car finance maths Module 3 | MathsWins</title>
+<meta name="description" content="PCP worked: a £7,500 balloon makes the monthly payment lower than HP's and the interest higher, and the three choices at the end, with equity worked.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/car-finance/module-3/">
+<meta property="og:title" content="PCP and the balloon: Car finance maths Module 3">
+<meta property="og:description" content="PCP worked: a £7,500 balloon makes the monthly payment lower than HP's and the interest higher, and the three choices at the end, with equity worked.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/car-finance/module-3/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"PCP and the balloon","description":"PCP worked: a £7,500 balloon makes the monthly payment lower than HP's and the interest higher, and the three choices at the end, with equity worked.","url":"https://mathswins.co.uk/everyday/car-finance/module-3/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Car finance maths","url":"https://mathswins.co.uk/everyday/car-finance/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/car-finance/03.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="car-finance" data-module="3">
+
+<div class="kicker"><a href="/everyday/car-finance/">Car finance maths</a> · Module 3</div>
+<h1>PCP and the balloon</h1>
+<p class="sub">How a personal contract purchase's monthly payment is worked out, why it is lower than hire purchase's, and why it costs more interest.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>The same £18,000 car, the same £2,000 deposit and the same APR of 9.9%, but now on a personal contract purchase with a final payment of £7,500.</p>
+<p>The monthly payment is lower than hire purchase's £401.80. By how much, and does the PCP cost less?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in sections 1 and 2.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A PCP's monthly payments clear only the part of the loan the final payment doesn't, so they are lower; but the final payment is owed, and charged interest, for the whole term, so the interest is higher.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The PCP payment</div>
+<div><b>2</b>Why the interest is higher</div>
+<div><b>3</b>The end of the agreement</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the present value of a final payment due in the future.</li>
+<li>Work out a PCP's monthly payment from the loan, the APR and the final payment.</li>
+<li>Explain why a PCP's interest is higher than an HP's at the same APR.</li>
+<li>Work out the equity at the end for a given value of the car.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>MoneyHelper notes that most dealers are more likely to offer a PCP than hire purchase (<a href="https://www.moneyhelper.org.uk/en/everyday-money/buying-and-running-a-car/buying-a-car-through-hire-purchase">MoneyHelper, Buying a car with Hire Purchase</a>). Its lower monthly payment is easy to compare; the arithmetic shows what that payment leaves out.</div>
+
+<h2><span class="num">1</span>The PCP payment</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>A <dfn>personal contract purchase</dfn> (PCP) is car finance with a deposit, monthly payments and a large final payment, the <dfn>balloon</dfn>. The balloon is set at the start as the <dfn>guaranteed minimum future value</dfn>: what the lender says the car will be worth at the end, at the least.</p></div>
+<p>In this module the final payment falls one month after the 48th monthly payment, so the agreement runs 49 months. Many quotes instead show 47 monthly payments with the final payment in month 48; the arithmetic is the same with one payment fewer.</p>
+<p>The balloon is paid in month 49. Today it is worth less: the amount that would grow, at the APR, to the balloon by then. The monthly payments clear the rest of the loan, as in Module 1.</p>
+<div class="box example"><span class="tag">Worked example: the PCP payment</span>
+<div class="mb">Balloon's factor:
+  (1 + 9.9%) to the power
+  49 ÷ 12
+Factor: 1.470304
+Worth today:
+  £7,500 ÷ balloon's factor
+  = £5,100.98
+Rest: £16,000 − £5,100.98
+  = £10,899.02
+First month's interest on it:
+  £10,899.02 × monthly rate
+  = £86.0777
+Payment:
+  £86.0777 × 1.458783 ÷ 0.458783
+  = <span class="hl">£273.70</span></div>
+<p class="pln">The £7,500 due in month 49 is worth £5,100.98 today. The monthly payments clear the other £10,899.02 of the loan, with the factor of Module 1, at £273.70 a month: £128.10 less than the HP's £401.80.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Part of the loan is paid with the balloon at the very end. The monthly payments only have to clear what's left of it today, so they're smaller."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Payments clear the loan less what the balloon is worth today.</li>
+<li>Here that is £273.70 a month, £128.10 below HP.</li></ol></div>
+
+<h2><span class="num">2</span>Why the interest is higher</h2>
+<div class="box example"><span class="tag">Worked example: interest, HP and PCP</span>
+<div class="mb">HP: £401.80 × 48 = £19,286.40
+HP interest:
+  £19,286.40 − £16,000 = £3,286.40
+PCP: £273.70 × 48 = £13,137.60
+PCP interest:
+  £13,137.60 + £7,500 − £16,000
+  = <span class="hl">£4,637.60</span>
+More: £4,637.60 − £3,286.40
+  = £1,351.20</div>
+<p class="pln">At the same APR, the PCP charges £4,637.60 of interest against the HP's £3,286.40: £1,351.20 more. Of the PCP's interest, £2,399.02 is the interest on the balloon: £7,500 owed in month 49, against £5,100.98 of the loan today.</p></div>
+<p>The rate is the same. The difference is how much is owed, and for how long: under HP the whole loan falls month by month, but under a PCP the balloon's share is owed in full until the end, and charged interest all that time.</p>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>The PCP's payment is £273.70 and the HP's £401.80, at the same APR. Is the PCP cheaper?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: it costs £1,351.20 more in interest.</strong> The lower payment is lower because £7,500 is left to pay at the end, and that sum is charged interest for the whole term.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Same APR, but more owed for longer: more interest.</li>
+<li>Here the PCP costs £1,351.20 more in interest than the HP.</li></ol></div>
+
+<h2><span class="num">3</span>The end of the agreement</h2>
+<p>At the end of a PCP there are three choices: pay the balloon (and the option fee) and keep the car; hand the car back and pay nothing more, if it is within the agreed miles and in fair condition; or part-exchange it for another car (<a href="https://www.moneyhelper.org.uk/en/everyday-money/buying-and-running-a-car/financing-buying-car-personal-contract-purchase-pcp">MoneyHelper, Personal Contract Purchase</a>).</p>
+<div class="box term"><span class="tag">Term</span>
+<p>The <dfn>equity</dfn> in the car at the end is what it is worth, less the balloon still to pay. When the car is worth less than the balloon, the gap is <dfn>negative equity</dfn>.</p></div>
+<p>The two values below are invented, to show both cases; no one knows at the start what a car will be worth in four years.</p>
+<div class="box example"><span class="tag">Worked example: two end values</span>
+<div class="mb">Worth £9,000:
+  £9,000 − £7,500
+  = <span class="hl">£1,500.00</span> equity
+Worth £6,200:
+  £7,500 − £6,200
+  = <span class="hl">£1,300.00</span> short</div>
+<p class="pln">Worth £9,000, the car has £1,500.00 of equity: sell it, or part-exchange it, and that sum is yours after the balloon is paid. Worth £6,200, it is £1,300.00 short of the balloon: handing it back costs nothing more, which is the point of the guarantee.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is the £7,500 balloon worth today?</p>
+<p><strong>Q2.</strong> How much more interest does the PCP charge than the HP?</p>
+<p><strong>Q3.</strong> The car ends up worth £9,000. What is the equity?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £5,100.98.</strong> £7,500, discounted over 49 months at the APR (its factor is 1.470304), is £5,100.98.<br>
+<em>Think: "Undo 49 months of growth at the APR."</em></p>
+<p><strong>Q2. £1,351.20.</strong> £4,637.60 − £3,286.40 = £1,351.20.<br>
+<em>Think: "PCP interest counts the balloon as paid back too."</em></p>
+<p><strong>Q3. £1,500.00.</strong> £9,000 − £7,500 = £1,500.00.<br>
+<em>Think: "Value less what I still owe."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> reading the lower PCP payment as a cheaper deal. <span class="right">Right:</span> at the same APR the PCP charges £1,351.20 more interest here.</li>
+<li><span class="wrong">Wrong:</span> leaving the balloon out of what the PCP costs. <span class="right">Right:</span> the total amount payable counts it: £22,647.60 here.</li>
+<li><span class="wrong">Wrong:</span> treating the guaranteed minimum future value as what the car will be worth. <span class="right">Right:</span> it is a floor set at the start; the real value may be higher or lower.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Balloon today = balloon
+  ÷ (one + APR) to (months ÷ twelve)
+Rest = loan − balloon today
+PCP payment = HP payment on rest
+PCP interest = payments
+  + balloon − loan
+Equity = value − balloon</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Equity is the car's value less the balloon.</li>
+<li>If it is negative, handing the car back caps the loss.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="5100.984681535078">
+<p class="pq-q"><strong>1.</strong> What is the £7,500 balloon, due in month 49, worth today?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£5,100.98</strong></p>
+<p>£7,500, discounted over 49 months at the APR (its factor is 1.470304), is £5,100.98.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="273.7">
+<p class="pq-q"><strong>2.</strong> What is the PCP's monthly payment?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£273.70</strong></p>
+<p>£86.0777 × 1.458783 ÷ 0.458783 = £273.70, where £10,899.02 is the loan less the balloon's worth today.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="128.10000000000002">
+<p class="pq-q"><strong>3.</strong> How much lower is the PCP's payment than the HP's?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£128.10</strong></p>
+<p>£401.80 − £273.70 = £128.10.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="4637.5999999999985">
+<p class="pq-q"><strong>4.</strong> What interest does the PCP charge in all?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£4,637.60</strong></p>
+<p>£13,137.60 + £7,500 − £16,000 = £4,637.60.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="1300">
+<p class="pq-q"><strong>5.</strong> The car ends up worth £6,200. How far short of the balloon is it?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£1,300.00</strong></p>
+<p>£7,500 − £6,200 = £1,300.00.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;The balloon is owed, and charged interest, for the whole term&quot;,&quot;PCP rates are always higher&quot;,&quot;The option fee is larger&quot;]" data-answer="The balloon is owed, and charged interest, for the whole term">
+<p class="pq-q"><strong>6.</strong> At the same APR, why does a PCP charge more interest than HP?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>The balloon is owed, and charged interest, for the whole term</strong></p>
+<p>The rate is the same; more is owed for longer, so more interest builds up.</p>
+</details>
+</div>
+</div>
+
+<p class="next">Module 4 works out what it costs to end an HP or a PCP early, and what going over the agreed miles adds when the car goes back.</p>
+<p class="next-link"><a class="fs-btn" href="/everyday/car-finance/module-4/">Module 4: Ending early</a></p>
+</div>
+</main>
+<!-- gen:debt-notice -->
+<aside class="mw-notice" role="note"><strong>Struggling with debt?</strong> Free, confidential help: <a href="https://www.stepchange.org/">StepChange</a> and <a href="https://www.moneyhelper.org.uk/en/money-troubles">MoneyHelper</a>. This page teaches the mathematics; it does not recommend any product.</aside>
+<!-- /gen:debt-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>
