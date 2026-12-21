@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blackjack strategy calculator: the best play | MathsWins</title>
+<meta name="description" content="Choose your two cards and the dealer's upcard, and see what standing, hitting, doubling and splitting give back on average, and which play is best.">
+<meta property="og:title" content="Blackjack strategy calculator: the best play">
+<meta property="og:description" content="Choose your two cards and the dealer's upcard, and see what standing, hitting, doubling and splitting give back on average, and which play is best.">
+<meta property="og:url" content="https://mathswins.co.uk/tools/blackjack-strategy-calculator/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta property="og:type" content="website">
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<link rel="stylesheet" href="/assets/content.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blackjack strategy calculator: the best play">
+<meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
+<link rel="canonical" href="https://mathswins.co.uk/tools/blackjack-strategy-calculator/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Blackjack Strategy Calculator","url":"https://mathswins.co.uk/tools/blackjack-strategy-calculator/","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I hit or stand on 16 against a dealer 10?","acceptedAnswer":{"@type":"Answer","text":"Hit, in this game. Standing loses £5.77 on a £10 stake on average and hitting £5.71: both lose, and hitting loses £0.06 less."}},{"@type":"Question","name":"Should I hit or stand on 16 against a dealer 6?","acceptedAnswer":{"@type":"Answer","text":"Stand. A dealer showing a 6 busts often, and standing saves £2.68 on a £10 stake on average compared with hitting."}},{"@type":"Question","name":"What is basic strategy?","acceptedAnswer":{"@type":"Answer","text":"The play with the highest average result for every hand against every dealer upcard, under a given set of table rules. It is worked out from every way the rest of the hand can go."}},{"@type":"Question","name":"Does basic strategy win in the long run?","acceptedAnswer":{"@type":"Answer","text":"No. It gives the smallest average loss the rules allow: a house edge of 0.57% in this game. The best play still loses on average."}},{"@type":"Question","name":"Do the table rules change the best play?","acceptedAnswer":{"@type":"Answer","text":"Sometimes. Whether the dealer hits soft 17, the number of decks and when the dealer takes a second card all move the values, and a few hands change their best play. The calculator lets you change those rules."}}]}
+</script>
+</head>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
+<script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="+">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Blackjack strategy calculator</span></p>
+<h1>Blackjack strategy calculator</h1>
+<p>Choose your two cards and the dealer's face-up card. See what each play gives back on average, from every way the rest of the hand can go, and which play loses least.</p>
+<p class="fs-start"><a class="fs-btn" href="/academy/blackjack/">Blackjack Academy course</a></p>
+</div>
+<div class="container">
+
+<p><strong>The rules it starts with:</strong> 6 decks shuffled together, the dealer stands on soft 17, you may double on any two cards and after a split, blackjack pays 3 to 2, and the dealer takes a second card only after every player has finished (no hole card), so doubles and splits lose in full to a dealer blackjack. You can change the dealer's second card, soft 17 and the number of decks.</p>
+
+<div class="lesson">
+<section class="tool" data-tool="bjplay">
+<h2>Blackjack strategy calculator</h2>
+<div class="tool-ui"></div>
+<noscript><p>This calculator needs JavaScript. The maths it uses is set out below.</p></noscript>
+</section>
+</div>
+
+<div class="how-section">
+<h2>How the best play is found</h2>
+<p>You can <strong>stand</strong> (take no more cards), <strong>hit</strong> (take a card), <strong>double</strong> (double your stake for exactly one more card) or, with a pair, <strong>split</strong> it into two hands. A <strong>hard</strong> hand has no ace counted as 11; a <strong>soft</strong> hand has one. The dealer has no choices: they must draw to 16 and stand on 17. The <strong>value</strong> of a play is its average result per £1 staked over every way the rest of the hand can go, and the best play is the one with the highest value, even when every play loses.</p>
+
+<h3>Worked example: hitting 16 against a 10</h3>
+<p>You hold a 10 and a 6, and the dealer shows a 10. Three cards are out of the six-deck shoe. Any 6, 7, 8, 9 or ten-value card busts you.</p>
+<div class="mb">Cards left: 312 − 3 = 309
+Sixes to nines left:
+  24 × 4 − 1 = 95
+Ten-value cards left: 96 − 2 = 94
+Bust cards: 95 + 94 = 189
+Chance: 189 ÷ 309 = 61.17%</div>
+<div class="pln">Hitting 16 busts you 61.17% of the time. That is only half the comparison: standing loses too whenever the dealer finishes on 17 or more.</div>
+
+<h3>Worked example: stand or hit?</h3>
+<div class="mb">16 against a 10, on £10:
+  Stand: £10 × 57.66% = £5.77 lost
+  Hit: £10 × 57.06% = £5.71 lost
+  Hitting saves £0.06
+16 against a 6: standing saves £2.68</div>
+<div class="pln">Against a 10 both plays lose more than half the stake on average, and hitting loses £0.06 less on £10: a small margin, but the better play. Against a 6 the answer flips, because a dealer showing a 6 busts far more often.</div>
+
+<h3>The best play still loses</h3>
+<p>Playing every hand this way gives the lowest average loss the rules allow, not a profit. In this game the house edge against the best play is 0.57%: that share of every stake is lost on average. Card counting, which can change that, is Blackjack Academy Module 8.</p>
+</div>
+
+<div class="cta-card">
+<h3>Blackjack Academy</h3>
+<p>The maths of blackjack: hard and soft hands, splitting, side bets, myths, bankrolls, table rules, card counting and index plays. Module 1 covers hard hands, and it is free.</p>
+<a href="/academy/blackjack/" class="cta-link">See the course →</a>
+</div>
+
+<div class="rg">
+<p>This is a maths education tool, not betting advice.</p>
+</div>
+
+</div>
+
+<div class="faq-section">
+<h2 class="faq-title">Frequently asked questions</h2>
+<details class="faq-item"><summary>Should I hit or stand on 16 against a dealer 10?</summary><p>Hit, in this game. Standing loses £5.77 on a £10 stake on average and hitting £5.71: both lose, and hitting loses £0.06 less.</p></details>
+<details class="faq-item"><summary>Should I hit or stand on 16 against a dealer 6?</summary><p>Stand. A dealer showing a 6 busts often, and standing saves £2.68 on a £10 stake on average compared with hitting.</p></details>
+<details class="faq-item"><summary>What is basic strategy?</summary><p>The play with the highest average result for every hand against every dealer upcard, under a given set of table rules. It is worked out from every way the rest of the hand can go.</p></details>
+<details class="faq-item"><summary>Does basic strategy win in the long run?</summary><p>No. It gives the smallest average loss the rules allow: a house edge of 0.57% in this game. The best play still loses on average.</p></details>
+<details class="faq-item"><summary>Do the table rules change the best play?</summary><p>Sometimes. Whether the dealer hits soft 17, the number of decks and when the dealer takes a second card all move the values, and a few hands change their best play. The calculator lets you change those rules.</p></details>
+</div>
+<!-- LESSON-LINKS -->
+<h2 class="fs-band">Modules that teach this</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/blackjack/module-1/"><span class="fs-tile-title">Hard hands</span><span class="fs-tile-desc">Blackjack hard hands worked out: dealer bust chances by upcard, why 16 against a 10 is hit and 16 against a 6 stood on, and when doubling pays.</span><span class="fs-tile-foot">Free module</span></a>
+</div>
+<!-- /LESSON-LINKS -->
+</main>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/blackjack-engine.js"></script>
+<script src="/assets/blackjack-tools.js"></script>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+</body>
+</html>

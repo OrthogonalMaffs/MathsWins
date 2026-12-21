@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Options profit calculator: payoff at expiry | MathsWins</title>
+<meta name="description" content="What a call or put pays at expiry, the profit after the premium, the break-even share price, and the most a buyer or seller can make and lose.">
+<meta property="og:title" content="Options profit calculator: payoff at expiry">
+<meta property="og:description" content="What a call or put pays at expiry, the profit after the premium, the break-even share price, and the most a buyer or seller can make and lose.">
+<meta property="og:url" content="https://mathswins.co.uk/tools/options-profit-calculator/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta property="og:type" content="website">
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<link rel="stylesheet" href="/assets/content.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Options profit calculator: payoff at expiry">
+<meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
+<link rel="canonical" href="https://mathswins.co.uk/tools/options-profit-calculator/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Options Profit Calculator","url":"https://mathswins.co.uk/tools/options-profit-calculator/","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you work out an option's profit at expiry?","acceptedAnswer":{"@type":"Answer","text":"Work out the payoff, then take off the premium. A call at strike £100 bought for £4 with the share at £115 pays £115 − £100 = £15, a profit of £11."}},{"@type":"Question","name":"What is the break-even of a call option?","acceptedAnswer":{"@type":"Answer","text":"The strike plus the premium: £100 + £4 = £104. Above that share price at expiry the buyer is ahead."}},{"@type":"Question","name":"What is the break-even of a put option?","acceptedAnswer":{"@type":"Answer","text":"The strike less the premium: £100 − £4 = £96. Below that share price at expiry the buyer is ahead."}},{"@type":"Question","name":"What is the most I can lose buying an option?","acceptedAnswer":{"@type":"Answer","text":"The premium. If the option is not worth using at expiry, it pays nothing and the premium is gone."}},{"@type":"Question","name":"What is the most a seller can lose?","acceptedAnswer":{"@type":"Answer","text":"For a call, there is no limit, because a share price has none. For a put, the strike less the premium, if the share falls to nothing."}}]}
+</script>
+</head>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
+<script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="×">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Options profit calculator</span></p>
+<h1>Options profit calculator</h1>
+<p>Choose a call or a put, and whether you buy it or sell it. Type the strike, the premium and the share price at expiry, and see the payoff, the profit and the break-even.</p>
+<p class="fs-start"><a class="fs-btn" href="/academy/options/">Options Maths course</a></p>
+</div>
+<div class="container">
+
+<p><strong>What it works out:</strong> a European option on one share, held to expiry: the payoff at expiry only, with costs and interest left out. It does not price an option before expiry or say whether any trade is worth making.</p>
+
+<div class="lesson">
+<section class="tool" data-tool="optpayoff">
+<h2>Options profit calculator</h2>
+<div class="tool-ui"></div>
+<noscript><p>This calculator needs JavaScript. The maths it uses is set out below.</p></noscript>
+</section>
+</div>
+
+<div class="how-section">
+<h2>Calls, puts and payoffs</h2>
+<p>An <strong>option</strong> is a right, not a duty. A <strong>call</strong> is the right to buy a share at a fixed price, the <strong>strike</strong>; a <strong>put</strong> is the right to sell it at the strike. The buyer pays the seller a <strong>premium</strong> for the right. At <strong>expiry</strong>, the date the right ends, the option is used only if that helps the buyer, so its <strong>payoff</strong> is never below nothing.</p>
+<div class="mb">Call payoff: the larger of
+  S − K and £0
+Put payoff: the larger of
+  K − S and £0
+Buyer's profit = payoff − premium</div>
+<div class="pln">S is the share price at expiry and K the strike. The buyer's profit is the payoff less the premium paid; the seller's is the premium less the payoff.</div>
+
+<h3>Worked example: a call at strike £100, premium £4</h3>
+<p>The share is at £115 at expiry.</p>
+<div class="mb">Call pays: £115 − £100 = £15
+Profit: £15 − £4 = £11
+Return: £11 ÷ £4 = 275%
+The share instead:
+  £15 ÷ £100 = 15%
+Call break-even:
+  £100 + £4 = £104</div>
+<div class="pln">The call turns £4 into £11 profit, 275%, where the share itself rose 15%. The buyer is ahead only above £104. Had the share ended at £95, the call would not be used and the buyer would lose the £4.</div>
+
+<h3>Worked example: a put at strike £100, premium £4</h3>
+<p>The share is at £82 at expiry.</p>
+<div class="mb">Put pays: £100 − £82 = £18
+Profit: £18 − £4 = £14
+Break-even:
+  £100 − £4 = £96</div>
+<div class="pln">The put pays £18 and makes £14 after the premium. The buyer is ahead only below £96.</div>
+
+<h3>The most each side can make and lose</h3>
+<p>A buyer can lose at most the premium. A call's gain has no limit, because a share price has none; a put gains most, the strike less the premium, if the share falls to nothing. The seller's position is the mirror image: the seller can make at most the premium, and a call seller's loss has no limit.</p>
+</div>
+
+<div class="cta-card">
+<h3>Options Maths</h3>
+<p>The maths of options: payoffs, how far a price spreads, binomial trees, Black-Scholes, delta and the Greeks, implied volatility, strategies and risk. Module 1 covers payoffs and break-even, and it is free.</p>
+<a href="/academy/options/" class="cta-link">See the course →</a>
+</div>
+
+<div class="rg">
+<p>This is a maths education tool. It does not recommend any trade or investment.</p>
+</div>
+
+</div>
+
+<div class="faq-section">
+<h2 class="faq-title">Frequently asked questions</h2>
+<details class="faq-item"><summary>How do you work out an option's profit at expiry?</summary><p>Work out the payoff, then take off the premium. A call at strike £100 bought for £4 with the share at £115 pays £115 − £100 = £15, a profit of £11.</p></details>
+<details class="faq-item"><summary>What is the break-even of a call option?</summary><p>The strike plus the premium: £100 + £4 = £104. Above that share price at expiry the buyer is ahead.</p></details>
+<details class="faq-item"><summary>What is the break-even of a put option?</summary><p>The strike less the premium: £100 − £4 = £96. Below that share price at expiry the buyer is ahead.</p></details>
+<details class="faq-item"><summary>What is the most I can lose buying an option?</summary><p>The premium. If the option is not worth using at expiry, it pays nothing and the premium is gone.</p></details>
+<details class="faq-item"><summary>What is the most a seller can lose?</summary><p>For a call, there is no limit, because a share price has none. For a put, the strike less the premium, if the share falls to nothing.</p></details>
+</div>
+<!-- LESSON-LINKS -->
+<h2 class="fs-band">Modules that teach this</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/options/module-1/"><span class="fs-tile-title">Calls and puts</span><span class="fs-tile-desc">What calls and puts pay at expiry, profit and break-even for buyer and seller, intrinsic and time value, and how a call and a put are tied together.</span><span class="fs-tile-foot">Free module</span></a>
+</div>
+<!-- /LESSON-LINKS -->
+</main>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/options-engine.js"></script>
+<script src="/assets/options-tools.js"></script>
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:risk-notice -->
+<aside class="mw-notice" role="note"><strong>Capital at risk.</strong> The value of an investment can fall as well as rise, and leveraged products can lose more than the money first put in, or lose it quickly.</aside>
+<!-- /gen:risk-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+</body>
+</html>

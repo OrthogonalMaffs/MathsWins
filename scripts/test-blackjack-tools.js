@@ -146,6 +146,39 @@ if (TOOLS.indexOf('bjsession') !== -1) {
 }
 
 // Every blackjack tool must be run here; a new tool without cases fails.
+// The blackjack strategy calculator page mounts the bjplay tool, and its worked examples, from Module 1, are
+// written by hand: every figure must be what the engine gives, in the course's game (rules()), which the page
+// states above the calculator.
+(function () {
+  var N = require('../assets/tool-numbers.js'), page = require('./free-tool-page.js').freeToolPageProblems;
+  function gbp(x) { return '£' + N.decimals(x, 2); }
+  function pc(x) { return N.decimals(x * 100, 2) + '%'; }
+  var r = B.rules(), v10 = B.hand(r, 9, 5, 9).options, v6 = B.hand(r, 9, 5, 5).options;
+  var shoe = 52 * r.decks, perValue = 4 * r.decks, tens = 16 * r.decks;
+  var left = shoe - 3, sixToNine = perValue * 4 - 1, tensLeft = tens - 2, bust = sixToNine + tensLeft;
+  failures.push.apply(failures, page('blackjack-strategy-calculator', 'bjplay', [
+    r.decks + ' decks shuffled together, the dealer stands on soft 17, you may double on any two cards and after a split, blackjack pays 3 to 2, and the dealer takes a second card only after every player has finished (no hole card)',
+    'Cards left: ' + shoe + ' − 3 = ' + left,
+    '  ' + perValue + ' × 4 − 1 = ' + sixToNine,
+    'Ten-value cards left: ' + tens + ' − 2 = ' + tensLeft,
+    'Bust cards: ' + sixToNine + ' + ' + tensLeft + ' = ' + bust,
+    'Chance: ' + bust + ' ÷ ' + left + ' = ' + pc(bust / left),
+    '  Stand: £10 × ' + pc(-v10.stand) + ' = ' + gbp(-10 * v10.stand) + ' lost',
+    '  Hit: £10 × ' + pc(-v10.hit) + ' = ' + gbp(-10 * v10.hit) + ' lost',
+    '  Hitting saves ' + gbp(10 * (v10.hit - v10.stand)),
+    '16 against a 6: standing saves ' + gbp(10 * (v6.stand - v6.hit)),
+    'hitting loses ' + gbp(10 * (v10.hit - v10.stand)) + ' less on £10',
+    'the house edge against the best play is ' + pc(B.houseEdge(r)),
+    // The FAQ
+    'Standing loses ' + gbp(-10 * v10.stand) + ' on a £10 stake on average and hitting ' + gbp(-10 * v10.hit) + ': both lose, and hitting loses ' + gbp(10 * (v10.hit - v10.stand)) + ' less',
+    'standing saves ' + gbp(10 * (v6.stand - v6.hit)) + ' on a £10 stake',
+    'a house edge of ' + pc(B.houseEdge(r)) + ' in this game'
+  ]));
+  if (!(r.decks === 6 && !r.hitSoft17 && r.double === 'any' && r.doubleAfterSplit && r.blackjackPays === 1.5 && !r.holeCard)) failures.push('blackjack-strategy-calculator: the page states the course\'s game, and rules() has changed');
+  if (!(v10.hit > v10.stand && v10.stand < 0 && v6.stand > v6.hit)) failures.push('blackjack-strategy-calculator: the page says hit 16 against a 10 (both losing) and stand against a 6');
+  has(use('bjplay', ['10'], ['9', '5', '9', 'no', 'stand', '6']), 'Hit: £10.00 × −' + pc(-v10.hit).replace('%', '') + '% = −' + gbp(-10 * v10.hit));
+})();
+
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-blackjack-tools.js'); });
 
 if (failures.length) {

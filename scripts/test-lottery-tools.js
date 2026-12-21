@@ -136,6 +136,46 @@ if (TOOLS.indexOf('annuity') !== -1) {
 }
 
 // Every lottery tool must be run here; a new tool without cases fails.
+// The lottery odds calculator page mounts the lines tool, and its worked examples, from Module 1, are
+// written by hand: every figure must be what the engine gives.
+(function () {
+  var L = require('../assets/lottery-engine.js'), N = require('../assets/tool-numbers.js');
+  var page = require('./free-tool-page.js').freeToolPageProblems;
+  function grouped(x) { return String(N.nearest(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function pc(x, n) { return N.decimals(x * 100, n) + '%'; }
+  var t = L.tiers(59, 6, true), lines = t.lines, ways = {};
+  t.tiers.forEach(function (x) { ways[x.match + (x.bonus === true ? 'b' : '')] = x.ways; });
+  var ordered = 59 * 58 * 57 * 56 * 55 * 54, orders = 6 * 5 * 4 * 3 * 2 * 1;
+  var win = ways['6'] + ways['5b'] + ways['5'] + ways['4'] + ways['3'] + ways['2'], q = win / lines;
+  var qShown = Number(N.decimals(q * 100, 2)), noneShown = N.decimals(100 - qShown, 2), bothShown = N.decimals(Math.pow(Number(noneShown) / 100, 2) * 100, 1);
+  if (ordered / orders !== lines || L.choose(59, 6) !== lines) failures.push('lottery-odds-calculator: the lines should be C(59, 6)');
+  if (L.choose(6, 3) * L.choose(53, 3) !== ways['3']) failures.push('lottery-odds-calculator: Match 3 should be C(6, 3) × C(53, 3)');
+  failures.push.apply(failures, page('lottery-odds-calculator', 'lines', [
+    '= ' + grouped(ordered) + '\nOrders of one set of six:\n  6 × 5 × 4 × 3 × 2 × 1 = ' + orders + '\nLines: ' + grouped(ordered) + ' ÷ ' + orders + '\n= ' + grouped(lines),
+    '= ' + L.choose(6, 3) + '\nThree of the 53 not drawn:',
+    '= ' + grouped(L.choose(53, 3)) + '\nLines: ' + L.choose(6, 3) + ' × ' + grouped(L.choose(53, 3)) + ' = ' + grouped(ways['3']),
+    'Odds, 1 in: ' + grouped(lines) + ' ÷ ' + grouped(ways['3']) + '\n= ' + N.decimals(lines / ways['3'], 1),
+    '<tr><td>Match 6</td><td>' + ways['6'] + '</td><td>' + grouped(lines) + '</td></tr>',
+    '<tr><td>Match 5 + Bonus</td><td>' + ways['5b'] + '</td><td>' + grouped(lines / ways['5b']) + '</td></tr>',
+    '<tr><td>Match 5</td><td>' + ways['5'] + '</td><td>' + grouped(lines / ways['5']) + '</td></tr>',
+    '<tr><td>Match 4</td><td>' + grouped(ways['4']) + '</td><td>' + grouped(lines / ways['4']) + '</td></tr>',
+    '<tr><td>Match 3</td><td>' + grouped(ways['3']) + '</td><td>' + N.decimals(lines / ways['3'], 1) + '</td></tr>',
+    '<tr><td>Match 2</td><td>' + grouped(ways['2']) + '</td><td>' + N.decimals(lines / ways['2'], 1) + '</td></tr>',
+    '<tr><td>Any prize</td><td>' + grouped(win) + '</td><td>' + N.decimals(lines / win, 1) + '</td></tr>',
+    '  100% − ' + qShown.toFixed(2) + '% = ' + noneShown + '%',
+    '  ' + noneShown + '% × ' + noneShown + '% = ' + bothShown + '%',
+    'Something: 100% − ' + bothShown + '% = ' + N.decimals(100 - Number(bothShown), 1) + '%',
+    'A line wins something ' + pc(N.atLeastOnce(q, 2), 1) + ' of the time',
+    '1 in ' + grouped(lines) + ' of matching all six',
+    // The FAQ
+    'In one round, 1 in ' + grouped(lines),
+    'in one round ' + pc(q, 2) + ' of the time, and in at least one of two rounds ' + pc(N.atLeastOnce(q, 2), 1) + ' of the time: not twice as often',
+    ways['5b'] + ' of the ' + (ways['5b'] + ways['5']) + ' lines that match five'
+  ]));
+  var r = use('lines', ['59', '6', '2'], ['yes', '2']);
+  if (r.lines.join('\n').indexOf('Lines: C(59, 6) = ' + grouped(lines)) === -1) failures.push('lines: with the page\'s game it should show "Lines: C(59, 6) = ' + grouped(lines) + '"');
+})();
+
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-lottery-tools.js'); });
 
 if (failures.length) {
