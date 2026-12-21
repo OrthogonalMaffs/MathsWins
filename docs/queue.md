@@ -2357,3 +2357,21 @@ SUCCESS CONDITION:
 
 STOP IF: the tool needs a sum the engine lacks (report it; it goes in the engine with a test, not in car-tools.js); Q73's figures and the tool's disagree; lesson-tools.js needs a change for an Everyday lesson to carry a tool (report what).
 ```
+
+## Q75. Car finance Module 3: source the "47 payments" sentence (CC implements) — after #139
+
+```
+TASK: Give the sentence in Car finance Module 3 that says many PCP quotes show 47 monthly payments with the final payment in month 48 a cited source, as the topic's other real-world claims have.
+
+ROOT CAUSE: #138 added the sentence Jon approved (21 Dec 2026) without a source; every other claim in the topic about how agreements work is cited, and PROJECT.md §Content Currency asks that real-world rules be cited in-page.
+
+CLASS CHECK: Local. One uncited sentence in one content file; the topic's citation mechanism works and is used everywhere else in it.
+
+EXACT CHANGE: scripts/data/everyday/car-finance/03.js: cite the sentence to a lender's published PCP representative example showing 47 monthly payments over a 48-month term (PC found Lloyds Bank's PCP page, https://www.lloydsbank.com/car-finance/landing/pcp.asp, which shows "47 x £187.82" over 48 months; CC checks it still says so on the date of the change, and records that date), in the topic's usual citation form. The lender is named only as the source of the example, with no comment on its product. Run node scripts/build.js.
+
+DO NOT TOUCH: the figures, the other modules, the calculator.
+
+SUCCESS CONDITION: the sentence carries a citation to a page that shows a 47-payment, 48-month PCP example; every test passes; the build check is clean.
+
+STOP IF: the Lloyds page no longer shows such an example and no other lender's or regulator's page does (report what was found); naming a lender breaks the topic's "no lender named" test, in which case report it and Jon decides between a test exception for sources and a non-lender source.
+```
