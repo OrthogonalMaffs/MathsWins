@@ -1249,9 +1249,11 @@ async function createUpgradeCoupon(cappedPence, email, stripeKey) {
     name: 'MathsWins Upgrade Credit',
   }, stripeKey);
 
-  // Generate unique promo code: MW-{hash8}
-  const hash = await sha256(email + ':' + Date.now());
-  const codeStr = 'MW-' + hash.substring(0, 8).toUpperCase();
+  // A new promo code, MW- and 8 random hex digits. Random, not made from the
+  // email and the time: two codes for one buyer made in the same millisecond
+  // would be the same, and Stripe refuses a code that is already active.
+  const bytes = crypto.getRandomValues(new Uint8Array(4));
+  const codeStr = 'MW-' + Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
 
   // Create promotion code from coupon (at the pinned API version the coupon
   // is given as promotion[type]=coupon + promotion[coupon], not a top-level coupon)
