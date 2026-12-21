@@ -161,6 +161,36 @@ if (TOOLS.indexOf('optcase') !== -1) {
   has(oc, 'Straddle: £6.50 + £6.00 = £12.50'); has(oc, '= 8.33%'); has(oc, '= 4.25%'); has(oc, '= £156.50'); has(oc, '  and £150.00 + £12.50 = £162.50');
   refuses('optcase', [['0', '1', '1', '5'], ['150', '150', '1', '5'], ['150', '1', '1', ''], ['150', '1', '1', 'a'], ['150', '1', '1', '100']]);
 }
+// The options profit calculator page mounts the optpayoff tool, and its worked examples, from Module 1, are
+// written by hand: every figure must be what the engine gives.
+(function () {
+  var page = require('./free-tool-page.js').freeToolPageProblems;
+  function gbp(x) { return '£' + x; }
+  var K = 100, prem = 4;
+  var cPay = O7.payoff('call', 115, K), cProf = O7.profit('call', 'buy', 115, K, prem), cBe = O7.breakEven('call', K, prem);
+  var pPay = O7.payoff('put', 82, K), pProf = O7.profit('put', 'buy', 82, K, prem), pBe = O7.breakEven('put', K, prem);
+  var below = O7.profit('call', 'buy', 95, K, prem);
+  failures.push.apply(failures, page('options-profit-calculator', 'optpayoff', [
+    'Call pays: £115 − £100 = ' + gbp(cPay),
+    'Profit: ' + gbp(cPay) + ' − £4 = ' + gbp(cProf),
+    'Return: ' + gbp(cProf) + ' ÷ £4 = ' + (cProf / prem * 100) + '%',
+    '  ' + gbp(115 - 100) + ' ÷ £100 = ' + ((115 - 100) / 100 * 100) + '%',
+    'Call break-even:\n  £100 + £4 = ' + gbp(cBe),
+    'turns £4 into ' + gbp(cProf) + ' profit, ' + (cProf / prem * 100) + '%',
+    'ahead only above ' + gbp(cBe) + '. Had the share ended at £95, the call would not be used and the buyer would lose the ' + gbp(-below),
+    'Put pays: £100 − £82 = ' + gbp(pPay),
+    'Profit: ' + gbp(pPay) + ' − £4 = ' + gbp(pProf),
+    'Break-even:\n  £100 − £4 = ' + gbp(pBe),
+    'The put pays ' + gbp(pPay) + ' and makes ' + gbp(pProf) + ' after the premium. The buyer is ahead only below ' + gbp(pBe),
+    // The FAQ
+    'pays £115 − £100 = ' + gbp(cPay) + ', a profit of ' + gbp(cProf),
+    'The strike plus the premium: £100 + £4 = ' + gbp(cBe),
+    'The strike less the premium: £100 − £4 = ' + gbp(pBe)
+  ]));
+  if (O7.payoff('call', 95, K) !== 0 || below !== -prem) failures.push('options-profit-calculator: a call below its strike pays nothing and the buyer loses the premium');
+  has(use('optpayoff', ['100', '4', '115'], ['call', 'buy']), 'Profit: £15.00 − £4.00 = £' + cProf.toFixed(2));
+})();
+
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-options-tools.js'); });
 if (failures.length) {
   console.error('Options tools: working that does not give the result shown, or valid input refused:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));

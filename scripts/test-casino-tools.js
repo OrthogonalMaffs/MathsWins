@@ -217,6 +217,34 @@ if (TOOLS.indexOf('slotsession') !== -1) {
   [['5.01', '10'], ['0', '10'], ['1', '0'], ['1', '2001'], ['1', '10.5']].forEach(function (v) { runs++; if (!use('slotsession', v, ['steady']).error) failures.push('slotsession ' + JSON.stringify(v) + ': accepted an input it should refuse'); });
 }
 
+// The roulette odds calculator page mounts the wheel tool, and its worked examples, from Roulette Module 1,
+// are written by hand: every figure must be what the engine gives.
+(function () {
+  var N = require('../assets/tool-numbers.js'), page = require('./free-tool-page.js').freeToolPageProblems;
+  function gbp(x) { return '£' + N.decimals(x, 2); }
+  function pc(x) { return N.decimals(x * 100, 2) + '%'; }
+  var one = C.rouletteBet('european', 'straight'), red = C.rouletteBet('european', 'even');
+  var am = C.rouletteBet('american', 'even'), five = C.rouletteBet('american', 'five');
+  function back(b) { return 10 * b.covers * (b.payout + 1) / b.pockets; }
+  failures.push.apply(failures, page('roulette-odds-calculator', 'wheel', [
+    '  £10 × ' + (one.payout + 1) + ' ÷ ' + one.pockets + '\n= ' + gbp(back(one)) + '\nLoss: £10 − ' + gbp(back(one)) + '\n= ' + gbp(10 - back(one)) + '\nEdge: 1 ÷ ' + one.pockets + ' = ' + pc(-one.value),
+    '  £10 × ' + red.covers + ' × ' + (red.payout + 1) + ' ÷ ' + red.pockets + '\n= ' + gbp(back(red)) + '\nLoss: £10 − ' + gbp(back(red)) + '\n= ' + gbp(10 - back(red)),
+    'American edge: 2 ÷ ' + am.pockets + '\n  = ' + pc(-am.value),
+    'Five-number bet: 3 ÷ ' + five.pockets + '\n  = ' + pc(-five.value),
+    'pays ' + five.payout + ' to 1, fair for 35 pockets',
+    'gives back ' + gbp(back(one)) + ' on average: a loss of ' + gbp(10 - back(one)) + ', or ' + pc(-one.value) + ' of the stake',
+    'single number pays ' + one.payout + ' to 1',
+    // The FAQ
+    'On a European wheel, 1 ÷ 37, or ' + pc(-one.value) + ', on every bet. On an American wheel, 2 ÷ 38, or ' + pc(-am.value) + ', on every bet but the five-number bet, which is 3 ÷ 38, or ' + pc(-five.value),
+    'wins most often, ' + red.covers + ' times in ' + red.pockets,
+    '£10 × 36 ÷ 37 = ' + gbp(back(one)) + ': a loss of ' + gbp(10 - back(one)) + ', the ' + pc(-one.value) + ' edge'
+  ]));
+  if (one.covers !== 1 || Math.abs(one.value + 1 / 37) > 1e-12 || Math.abs(red.value + 1 / 37) > 1e-12 || Math.abs(am.value + 2 / 38) > 1e-12 || Math.abs(five.value + 3 / 38) > 1e-12) {
+    failures.push('roulette-odds-calculator: the page\'s edges are 1/37 on every European bet, 2/38 on the American wheel and 3/38 on the five-number bet');
+  }
+  has(use('wheel', ['10'], ['european', 'straight']), 'Edge: 1 ÷ 37 = ' + pc(-one.value));
+})();
+
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-casino-tools.js'); });
 
 if (failures.length) {

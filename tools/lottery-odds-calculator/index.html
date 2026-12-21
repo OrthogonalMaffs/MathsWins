@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lottery odds calculator: chances for any draw | MathsWins</title>
+<meta name="description" content="Work out the odds of every prize in a lottery draw from the balls in the machine and the numbers drawn, for one round or several.">
+<meta property="og:title" content="Lottery odds calculator: chances for any draw">
+<meta property="og:description" content="Work out the odds of every prize in a lottery draw from the balls in the machine and the numbers drawn, for one round or several.">
+<meta property="og:url" content="https://mathswins.co.uk/tools/lottery-odds-calculator/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta property="og:type" content="website">
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<link rel="stylesheet" href="/assets/content.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lottery odds calculator: chances for any draw">
+<meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
+<link rel="canonical" href="https://mathswins.co.uk/tools/lottery-odds-calculator/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Lottery Odds Calculator","url":"https://mathswins.co.uk/tools/lottery-odds-calculator/","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the odds of winning the Lotto jackpot?","acceptedAnswer":{"@type":"Answer","text":"In one round, 1 in 45,057,474: there are that many different lines of 6 numbers from 59, and exactly one matches. Each £2 line plays two rounds."}},{"@type":"Question","name":"How do you work out lottery odds?","acceptedAnswer":{"@type":"Answer","text":"Count every line, count the lines that win a prize, and divide. The lines matching exactly m numbers are C(6, m) × C(53, 6 − m) for Lotto."}},{"@type":"Question","name":"Does playing two rounds double my chance of a prize?","acceptedAnswer":{"@type":"Answer","text":"Nearly, for the jackpot; not for the small prizes. A line wins something in one round 10.83% of the time, and in at least one of two rounds 20.5% of the time: not twice as often, because some lines win in both."}},{"@type":"Question","name":"Do lucky numbers or hot numbers make a difference?","acceptedAnswer":{"@type":"Answer","text":"No: they make no difference. Every line has the same chance in every draw, and the balls have no memory of earlier draws."}},{"@type":"Question","name":"What does the bonus ball do?","acceptedAnswer":{"@type":"Answer","text":"In Lotto it only counts for a line that matches five of the six main numbers: 6 of the 318 lines that match five also have the bonus ball."}}]}
+</script>
+</head>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
+<script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="÷">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Lottery odds calculator</span></p>
+<h1>Lottery odds calculator</h1>
+<p>Type how many balls are in the machine and how many are drawn. See how many lines there are, the odds of every prize, and the chance a line wins something over several rounds.</p>
+<p class="fs-start"><a class="fs-btn" href="/academy/lottery/">Lottery Maths course</a></p>
+</div>
+<div class="container">
+
+
+<div class="lesson">
+<section class="tool" data-tool="lines">
+<h2>Lottery odds calculator</h2>
+<div class="tool-ui"></div>
+<noscript><p>This calculator needs JavaScript. The maths it uses is set out below.</p></noscript>
+</section>
+</div>
+
+<div class="how-section">
+<h2>Counting the lines</h2>
+<p>A <strong>line</strong> is one set of numbers you choose. UK Lotto draws 6 numbers from 59, plus a <strong>bonus ball</strong> that only counts for a line matching five, and each £2 line plays two separate draws, Round 1 and Round 2. Order doesn't matter: a line wins whichever ball came out first. A choice where the order doesn't matter is a <strong>combination</strong>, and the number of combinations of k things from n is written C(n, k).</p>
+<p>Count the ways the balls can come out in order, then divide by the orders one set of six can come out in.</p>
+
+<h3>Worked example: 6 from 59</h3>
+<div class="mb">In order:
+  59 × 58 × 57 × 56 × 55 × 54
+= 32,441,381,280
+Orders of one set of six:
+  6 × 5 × 4 × 3 × 2 × 1 = 720
+Lines: 32,441,381,280 ÷ 720
+= 45,057,474</div>
+<div class="pln">There are 45,057,474 different Lotto lines. In one draw exactly one of them matches all six numbers.</div>
+
+<h3>Worked example: matching three</h3>
+<p>A line that matches exactly three has three of the six drawn numbers and three of the 53 that weren't drawn.</p>
+<div class="mb">Three of the six drawn:
+  6 × 5 × 4 ÷ (3 × 2 × 1)
+= 20
+Three of the 53 not drawn:
+  53 × 52 × 51 ÷ (3 × 2 × 1)
+= 23,426
+Lines: 20 × 23,426 = 468,520
+Odds, 1 in: 45,057,474 ÷ 468,520
+= 96.2</div>
+<div class="pln">About 1 line in 96.2 matches exactly three numbers in a round.</div>
+
+<h3>Every prize in one round</h3>
+<table>
+<thead><tr><th>Tier</th><th>Lines</th><th>1 in</th></tr></thead>
+<tbody>
+<tr><td>Match 6</td><td>1</td><td>45,057,474</td></tr>
+<tr><td>Match 5 + Bonus</td><td>6</td><td>7,509,579</td></tr>
+<tr><td>Match 5</td><td>312</td><td>144,415</td></tr>
+<tr><td>Match 4</td><td>20,670</td><td>2,180</td></tr>
+<tr><td>Match 3</td><td>468,520</td><td>96.2</td></tr>
+<tr><td>Match 2</td><td>4,392,375</td><td>10.3</td></tr>
+<tr><td>Any prize</td><td>4,881,884</td><td>9.2</td></tr>
+</tbody>
+</table>
+<p>Source: The National Lottery, Lotto Online Game Procedures, Edition 22 (effective 7 June 2026).</p>
+
+<h3>Worked example: two rounds per line</h3>
+<p>The two rounds are <strong>independent</strong>: what happens in one doesn't change the chance of the other. So the chance of winning nothing in both is the product of the chances of winning nothing in each.</p>
+<div class="mb">Nothing, one round:
+  100% − 10.83% = 89.17%
+Nothing, both rounds:
+  89.17% × 89.17% = 79.5%
+Something: 100% − 79.5% = 20.5%</div>
+<div class="pln">A line wins something 20.5% of the time over its two rounds: more than in one round, but not twice as often, because doubling would count a line that wins in both rounds twice.</div>
+
+<h3>Lucky, hot and due numbers</h3>
+<p>Every line has the same chance: 1 in 45,057,474 of matching all six in a round. The balls have no memory of earlier draws, so lucky numbers, numbers drawn often lately (hot) and numbers not drawn for a while (due) make no difference to that chance. Lottery Maths Module 3 tests this against the draws.</p>
+</div>
+
+<div class="cta-card">
+<h3>Lottery Maths</h3>
+<p>The maths of lotteries: counting the lines, what a ticket is worth, hot numbers, rollovers, the cost of playing every week, and jackpots paid in instalments. Module 1 covers counting the lines, and it is free.</p>
+<a href="/academy/lottery/" class="cta-link">See the course →</a>
+</div>
+
+<div class="rg">
+<p>This is a maths education tool, not betting advice.</p>
+</div>
+
+</div>
+
+<div class="faq-section">
+<h2 class="faq-title">Frequently asked questions</h2>
+<details class="faq-item"><summary>What are the odds of winning the Lotto jackpot?</summary><p>In one round, 1 in 45,057,474: there are that many different lines of 6 numbers from 59, and exactly one matches. Each £2 line plays two rounds.</p></details>
+<details class="faq-item"><summary>How do you work out lottery odds?</summary><p>Count every line, count the lines that win a prize, and divide. The lines matching exactly m numbers are C(6, m) × C(53, 6 − m) for Lotto.</p></details>
+<details class="faq-item"><summary>Does playing two rounds double my chance of a prize?</summary><p>Nearly, for the jackpot; not for the small prizes. A line wins something in one round 10.83% of the time, and in at least one of two rounds 20.5% of the time: not twice as often, because some lines win in both.</p></details>
+<details class="faq-item"><summary>Do lucky numbers or hot numbers make a difference?</summary><p>No: they make no difference. Every line has the same chance in every draw, and the balls have no memory of earlier draws.</p></details>
+<details class="faq-item"><summary>What does the bonus ball do?</summary><p>In Lotto it only counts for a line that matches five of the six main numbers: 6 of the 318 lines that match five also have the bonus ball.</p></details>
+</div>
+<!-- LESSON-LINKS -->
+<h2 class="fs-band">Modules that teach this</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/lottery/module-1/"><span class="fs-tile-title">Counting the lines</span><span class="fs-tile-desc">How many Lotto lines there are, the odds of every prize tier worked out from scratch, and what playing two rounds per line does to them.</span><span class="fs-tile-foot">Free module</span></a>
+</div>
+<!-- /LESSON-LINKS -->
+</main>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/lottery-engine.js"></script>
+<script src="/assets/lottery-tools.js"></script>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+</body>
+</html>

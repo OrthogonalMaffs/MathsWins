@@ -76,6 +76,7 @@ everyday/                           # Everyday Maths: free topics, declared in s
 tools/                              # Calculators (see tools-list.md)
   index.html                        # Hub with filter pills; cards and tool counts generated from scripts/data/tools.js
   accumulator-calculator/
+  blackjack-strategy-calculator/  # Mounts the Blackjack tool `bjplay`
   child-benefit/
   childcare-costs/
   compound-interest/
@@ -90,14 +91,19 @@ tools/                              # Calculators (see tools-list.md)
   impermanent-loss/
   invoice-tax-reserve/
   ir35-calculator/
+  kelly-criterion-calculator/  # Mounts the Sports Betting tool `stake`
   life-insurance/
+  lottery-odds-calculator/     # Mounts the Lottery tool `lines`
   lucky-15-calculator/         # Mounts `multiples`
   mileage-expenses/
   mortgage-overpayment/
+  odds-converter/              # Mounts the Sports Betting tool `odds`
+  options-profit-calculator/   # Mounts the Options tool `optpayoff`
   overround/
   pension-gap/
   poker-odds/
   rent-vs-buy/
+  roulette-odds-calculator/    # Mounts the Roulette tool `wheel`
   rule-4-calculator/           # Mounts `rule4`
   salary-sacrifice/
   savings-goal/
@@ -231,6 +237,7 @@ scripts/
   working-check.js                  # The one check that shown working gives the shown result, and the one reader of shown figures and bounds (readShown); used by test-lessons.js and the tool tests
   test-working-check.js             # working-check.js: a correct rounding passes at any size of figure, superscript powers, bounds as results, bounds refused as operands
   tool-harness.js                   # Runs lesson tools in Node in a stand-in page; used by test-betting-tools.js, test-lottery-tools.js and test-casino-tools.js
+  free-tool-page.js                 # The one check of a free tool page that mounts a course tool: its one tool, the scripts TOOLS lists in order, no script of its own, its engine-checked examples, its FAQ JSON-LD matching the page, no banned phrase; used by the course tool tests
   test-headings.js                  # No heading or module tile name is typed in capitals
   test-tax-rates.js                 # Tools read tax figures from tax-rates.js; no page types one or shows an earlier year's; the shared sums against hand-worked figures
   test-tax-tools.js                 # No tool page defines its own tax sum; the eleven tax tools show hand-worked figures

@@ -65,6 +65,11 @@ var PAGE_PARTIALS = {
     'tools/rule-4-calculator/index.html',
     'tools/lucky-15-calculator/index.html',
     'tools/dutching-calculator/index.html',
+    'tools/odds-converter/index.html',
+    'tools/kelly-criterion-calculator/index.html',
+    'tools/lottery-odds-calculator/index.html',
+    'tools/roulette-odds-calculator/index.html',
+    'tools/blackjack-strategy-calculator/index.html',
     'learn/how-to-calculate-poker-odds/index.html',
     'learn/how-to-calculate-pot-odds/index.html',
     'learn/is-card-counting-illegal-uk/index.html',
@@ -81,7 +86,8 @@ var PAGE_PARTIALS = {
   'nfa-notice': [
     'academy/trading/index.html',
     'academy/options/index.html',
-    'academy/crypto-trading/index.html'
+    'academy/crypto-trading/index.html',
+    'tools/options-profit-calculator/index.html'
   ],
   // Trading and Options teach leveraged products (Jon, 13 Dec 2026); Crypto
   // Trading's own notice already says "Capital at risk."
@@ -92,7 +98,8 @@ var PAGE_PARTIALS = {
   'debt-notice': [],
   'risk-notice': [
     'academy/trading/index.html',
-    'academy/options/index.html'
+    'academy/options/index.html',
+    'tools/options-profit-calculator/index.html'
   ]
 };
 

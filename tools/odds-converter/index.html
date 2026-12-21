@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odds converter and implied probability | MathsWins</title>
+<meta name="description" content="Convert fractional odds to decimal and back, see the implied probability in any price, and the profit and returns on a winning bet.">
+<meta property="og:title" content="Odds converter and implied probability">
+<meta property="og:description" content="Convert fractional odds to decimal and back, see the implied probability in any price, and the profit and returns on a winning bet.">
+<meta property="og:url" content="https://mathswins.co.uk/tools/odds-converter/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta property="og:type" content="website">
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<link rel="stylesheet" href="/assets/content.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Odds converter and implied probability">
+<meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
+<link rel="canonical" href="https://mathswins.co.uk/tools/odds-converter/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Odds Converter","url":"https://mathswins.co.uk/tools/odds-converter/","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert fractional odds to decimal?","acceptedAnswer":{"@type":"Answer","text":"Divide the top number by the bottom one and add 1. 11/4 is 11 ÷ 4 + 1 = 3.75. The 1 is your stake: fractional odds give the profit, decimal odds give the returns, stake included."}},{"@type":"Question","name":"How do I convert decimal odds to fractional?","acceptedAnswer":{"@type":"Answer","text":"Take 1 away and write what is left as a fraction. 3.70 less 1 is 2.70, which is 27/10. Some decimal prices have no tidy fraction, because the two formats are rounded separately."}},{"@type":"Question","name":"What is implied probability?","acceptedAnswer":{"@type":"Answer","text":"The chance of winning at which a price would exactly break even. It is 1 ÷ the decimal price, or b ÷ (a + b) for a fractional price a/b: 11/4 implies 4 ÷ 15, or 26.7%."}},{"@type":"Question","name":"Is 5/1 a one-in-five chance?","acceptedAnswer":{"@type":"Answer","text":"No. 5/1 means five losses for every win, six bets in all, so it implies one in six: 1 ÷ 6, or 16.7%."}},{"@type":"Question","name":"Why do a bookmaker's prices add up to more than 100%?","acceptedAnswer":{"@type":"Answer","text":"One result must happen, so the true chances add up to exactly 100%. A bookmaker's prices imply more, 104.8% for home 2.10, draw 3.40 and away 3.60, so together they pay less than the true chances would justify. That extra is the bookmaker's margin, the overround."}},{"@type":"Question","name":"Is the implied probability the real chance?","acceptedAnswer":{"@type":"Answer","text":"No. It is what the price assumes, with the bookmaker's margin built in. The true chance of a result is not known from the price alone."}}]}
+</script>
+</head>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
+<script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="÷">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Odds converter</span></p>
+<h1>Odds converter</h1>
+<p>Type a price, fractional or decimal, and a stake. See the other format, the chance the price implies, and what a winning bet pays.</p>
+<p class="fs-start"><a class="fs-btn" href="/academy/sports-betting/">Sports Betting Maths course</a></p>
+</div>
+<div class="container">
+
+
+<div class="lesson">
+<section class="tool" data-tool="odds">
+<h2>Odds converter</h2>
+<div class="tool-ui"></div>
+<noscript><p>This calculator needs JavaScript. The maths it uses is set out below.</p></noscript>
+</section>
+</div>
+
+<div class="how-section">
+<h2>Reading a price</h2>
+<p>A <strong>stake</strong> is the money you bet. A <strong>price</strong>, also called <strong>odds</strong>, says what a bookmaker pays if the bet wins. <strong>Returns</strong> are everything you get back from a winning bet, your stake included; <strong>profit</strong> is the returns minus the stake.</p>
+<p><strong>Fractional odds</strong>, written like 11/4, give the profit for a stake: £11 profit for every £4 staked, with the stake back as well. <strong>Decimal odds</strong>, written like 3.75, give the returns for each £1 staked, the £1 included. So a decimal price is the fraction plus 1: the 1 is your stake coming back.</p>
+
+<h3>Worked example: £10 at 11/4</h3>
+<div class="mb">Profit:  £10 × 11 ÷ 4 = £27.50
+Returns: £10 + £27.50 = £37.50
+Decimal: 11 ÷ 4 + 1 = 3.75
+Returns: £10 × 3.75 = £37.50</div>
+<div class="pln">Both formats describe the same bet: a winning £10 stake at 11/4, or 3.75, makes £27.50 profit and £37.50 back in all.</div>
+
+<h3>The probability inside a price</h3>
+<p>The <strong>implied probability</strong> of a price is the chance of winning at which the price would exactly break even: over many bets you would get back what you staked, no more and no less. From decimal odds it is 1 ÷ the price. From fractional odds a/b it is b ÷ (a + b).</p>
+<div class="mb">3.75: 1 ÷ 3.75 = 26.7%
+11/4: 4 ÷ (11 + 4) = 26.7%
+5/1:  1 ÷ (5 + 1) = 16.7%
+  not 1 ÷ 5 = 20.0%</div>
+<div class="pln">11/4 breaks even if the bet wins about one time in four. 5/1 means five losses for every win, six bets in all, so it implies one in six, not one in five.</div>
+
+<h3>Worked example: 11/4 or 3.70?</h3>
+<p>Two bookmakers price the same team, one at 11/4 and one at 3.70. Put both in decimal, then compare.</p>
+<div class="mb">11/4: 11 ÷ 4 + 1 = 3.75
+3.75 &gt; 3.70
+Returns on £10:
+  £10 × 3.75 = £37.50
+  £10 × 3.70 = £37.00
+Difference: £0.50
+Implied: 26.7% against 27.0%</div>
+<div class="pln">11/4 is the bigger price and returns £0.50 more on a £10 winner. The bigger price implies the smaller chance, because a price that pays more assumes the result is less likely.</div>
+
+<h3>Why the prices on one match add to more than 100%</h3>
+<p>Take the three prices on one football match, home win, draw and away win, and add up what they imply.</p>
+<div class="mb">Home 2.10: 1 ÷ 2.10 = 47.6%
+Draw 3.40: 1 ÷ 3.40 = 29.4%
+Away 3.60: 1 ÷ 3.60 = 27.8%
+Total: 47.6% + 29.4% + 27.8%
+  = 104.8%</div>
+<div class="pln">One of the three must happen, so the true chances add up to exactly 100%. These prices add up to 104.8%: together they pay less than the true chances would justify, and the extra is how the bookmaker is paid. The <a href="/tools/overround/">overround calculator</a> works it out for any market.</div>
+<p>An implied probability is the bookmaker's figure, not the true chance of the result. On its own it doesn't tell you whether a bet is worth taking. The prices on this page are examples chosen for the arithmetic, not quotes from any bookmaker.</p>
+</div>
+
+<div class="cta-card">
+<h3>Sports Betting Maths</h3>
+<p>The maths of betting prices: reading odds, the bookmaker's margin, fair chances, expected value, accumulators, goals models, staking and the exchanges. Module 1 covers reading the odds, and it is free.</p>
+<a href="/academy/sports-betting/" class="cta-link">See the course →</a>
+</div>
+
+<div class="rg">
+<p>This is a maths education tool, not betting advice.</p>
+</div>
+
+</div>
+
+<div class="faq-section">
+<h2 class="faq-title">Frequently asked questions</h2>
+<details class="faq-item"><summary>How do I convert fractional odds to decimal?</summary><p>Divide the top number by the bottom one and add 1. 11/4 is 11 ÷ 4 + 1 = 3.75. The 1 is your stake: fractional odds give the profit, decimal odds give the returns, stake included.</p></details>
+<details class="faq-item"><summary>How do I convert decimal odds to fractional?</summary><p>Take 1 away and write what is left as a fraction. 3.70 less 1 is 2.70, which is 27/10. Some decimal prices have no tidy fraction, because the two formats are rounded separately.</p></details>
+<details class="faq-item"><summary>What is implied probability?</summary><p>The chance of winning at which a price would exactly break even. It is 1 ÷ the decimal price, or b ÷ (a + b) for a fractional price a/b: 11/4 implies 4 ÷ 15, or 26.7%.</p></details>
+<details class="faq-item"><summary>Is 5/1 a one-in-five chance?</summary><p>No. 5/1 means five losses for every win, six bets in all, so it implies one in six: 1 ÷ 6, or 16.7%.</p></details>
+<details class="faq-item"><summary>Why do a bookmaker's prices add up to more than 100%?</summary><p>One result must happen, so the true chances add up to exactly 100%. A bookmaker's prices imply more, 104.8% for home 2.10, draw 3.40 and away 3.60, so together they pay less than the true chances would justify. That extra is the bookmaker's margin, the overround.</p></details>
+<details class="faq-item"><summary>Is the implied probability the real chance?</summary><p>No. It is what the price assumes, with the bookmaker's margin built in. The true chance of a result is not known from the price alone.</p></details>
+</div>
+<!-- LESSON-LINKS -->
+<h2 class="fs-band">Modules that teach this</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/sports-betting/module-1/"><span class="fs-tile-title">Reading the odds</span><span class="fs-tile-desc">Fractional and decimal odds, stakes, returns and profit, converting between formats, and the implied probability inside every betting price.</span><span class="fs-tile-foot">Free module</span></a>
+</div>
+<!-- /LESSON-LINKS -->
+</main>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/betting-engine.js"></script>
+<script src="/assets/betting-tools.js"></script>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+</body>
+</html>

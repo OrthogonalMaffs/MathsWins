@@ -310,6 +310,68 @@ if (TOOLS.indexOf('inplay') !== -1) {
   });
 })();
 // Every betting tool must be run here; a new tool without cases fails.
+// The odds converter and Kelly criterion calculator pages mount the odds and stake tools, and their
+// worked examples, from Modules 1 and 10, are written by hand: every figure must be what the engine gives.
+(function () {
+  var E = context.mwBetting, N2 = context.mwNumbers, page = require('./free-tool-page.js').freeToolPageProblems;
+  function gbp(x) { return '£' + N2.decimals(x, 2); }
+  function pc(x, n) { return N2.decimals(x * 100, n) + '%'; }
+  var f = E.price('11/4').decimal, r = 3.70, five = E.price('5/1').decimal, match = [2.10, 3.40, 3.60];
+  var frac = E.simplestFraction(r);
+  failures.push.apply(failures, page('odds-converter', 'odds', [
+    'Profit:  £10 × 11 ÷ 4 = ' + gbp(E.profit(10, f)),
+    'Returns: £10 + ' + gbp(E.profit(10, f)) + ' = ' + gbp(E.returns(10, f)),
+    'Decimal: 11 ÷ 4 + 1 = ' + N2.decimals(f, 2),
+    'Returns: £10 × ' + N2.decimals(f, 2) + ' = ' + gbp(E.returns(10, f)),
+    N2.decimals(f, 2) + ': 1 ÷ ' + N2.decimals(f, 2) + ' = ' + pc(E.implied(f), 1),
+    '11/4: 4 ÷ (11 + 4) = ' + pc(E.implied(f), 1),
+    '5/1:  1 ÷ (5 + 1) = ' + pc(E.implied(five), 1) + '\n  not 1 ÷ 5 = ' + pc(1 / 5, 1),
+    N2.decimals(f, 2) + ' &gt; ' + N2.decimals(r, 2),
+    '  £10 × ' + N2.decimals(f, 2) + ' = ' + gbp(E.returns(10, f)) + '\n  £10 × ' + N2.decimals(r, 2) + ' = ' + gbp(E.returns(10, r)),
+    'Difference: ' + gbp(E.returns(10, f) - E.returns(10, r)),
+    'Implied: ' + pc(E.implied(f), 1) + ' against ' + pc(E.implied(r), 1),
+    'returns ' + gbp(E.returns(10, f) - E.returns(10, r)) + ' more on a £10 winner',
+    'Home 2.10: 1 ÷ 2.10 = ' + pc(E.implied(2.10), 1),
+    'Draw 3.40: 1 ÷ 3.40 = ' + pc(E.implied(3.40), 1),
+    'Away 3.60: 1 ÷ 3.60 = ' + pc(E.implied(3.60), 1),
+    'Total: ' + pc(E.implied(2.10), 1) + ' + ' + pc(E.implied(3.40), 1) + ' + ' + pc(E.implied(3.60), 1) + '\n  = ' + pc(E.book(match), 1),
+    'These prices add up to ' + pc(E.book(match), 1),
+    // The FAQ
+    'is ' + N2.decimals(r - 1, 2) + ', which is ' + frac.num + '/' + frac.den,
+    'implies 4 ÷ 15, or ' + pc(E.implied(f), 1),
+    'implies one in six: 1 ÷ 6, or ' + pc(E.implied(five), 1),
+    'imply more, ' + pc(E.book(match), 1) + ' for home 2.10'
+  ]));
+  if (!frac.exact) failures.push('odds-converter: 3.70 should be exactly 27/10');
+
+  // Kelly: 55% at 2.00 on £1,000; the true chance 52%; runs of 10 losses in 1,000 bets.
+  var p = 0.55, d = 2.00, k = E.kelly(p, d), tk = E.kelly(0.52, d);
+  function grow(share, chance) { return N2.decimals(Math.exp(100 * E.growth(share, chance, d)), 2); }
+  failures.push.apply(failures, page('kelly-criterion-calculator', 'stake', [
+    'Edge:  55% × 2.00 − 1 = ' + N2.decimals(E.edge(p, d), 2),
+    'Kelly: ' + N2.decimals(E.edge(p, d), 2) + ' ÷ (2.00 − 1)\n  = ' + pc(k, 0),
+    'Stake: £1,000 × ' + pc(k, 0) + ' = £' + N2.decimals(1000 * k, 0),
+    'Half Kelly is £' + N2.decimals(500 * k, 0),
+    'Half Kelly, ' + pc(k / 2, 0) + ':   × ' + grow(k / 2, p),
+    'Kelly, ' + pc(k, 0) + ':       × ' + grow(k, p),
+    'Twice Kelly, ' + pc(2 * k, 0) + ': × ' + grow(2 * k, p),
+    'True edge:  52% × 2.00 − 1 = ' + N2.decimals(E.edge(0.52, d), 2),
+    'True Kelly: ' + N2.decimals(E.edge(0.52, d), 2) + ' ÷ (2.00 − 1)\n  = ' + pc(tk, 0),
+    'Staking ' + pc(k, 0) + ': × ' + grow(k, 0.52),
+    'Staking ' + pc(k / 2, 0) + ':  × ' + grow(k / 2, 0.52),
+    'to ' + grow(k, 0.52) + ' of itself every 100 bets',
+    'a run of 10 or more losses in a row happens in about ' + pc(E.losingRun(1000, 1 - p, 10), 0) + ' of seasons',
+    'At 55% and a price of 2.00 it is ' + pc(k, 0)
+  ]));
+  if (!(E.growth(k / 2, 0.52, d) > 0 && E.growth(k, 0.52, d) < 0 && E.growth(2 * k, p, d) < 0)) failures.push('kelly-criterion-calculator: the page says full Kelly shrinks and half Kelly grows at a true 52%, and twice Kelly shrinks at 55%');
+  if (E.kelly(0.5, d) > 0) failures.push('kelly-criterion-calculator: the page says no edge means no Kelly stake');
+
+  // The tools give the pages' figures.
+  [['odds', ['11/4', '10'], '= £' + N2.decimals(E.returns(10, f), 2)], ['stake', ['55', '2.00', '1000', '1000', '10'], '= £' + N2.decimals(1000 * k, 2)]].forEach(function (c) {
+    if (use(c[0], c[1]).lines.join('\n').indexOf(c[2]) === -1) failures.push(c[0] + ': with the page\'s example it should show "' + c[2] + '"');
+  });
+})();
+
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-betting-tools.js'); });
 
 if (failures.length) {

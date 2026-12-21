@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roulette odds calculator: payouts and house edge | MathsWins</title>
+<meta name="description" content="The chance of winning, the payout and the house edge for every roulette bet on a European or American wheel, and what a stake gives back on average.">
+<meta property="og:title" content="Roulette odds calculator: payouts and house edge">
+<meta property="og:description" content="The chance of winning, the payout and the house edge for every roulette bet on a European or American wheel, and what a stake gives back on average.">
+<meta property="og:url" content="https://mathswins.co.uk/tools/roulette-odds-calculator/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta property="og:type" content="website">
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<link rel="stylesheet" href="/assets/content.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roulette odds calculator: payouts and house edge">
+<meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
+<link rel="canonical" href="https://mathswins.co.uk/tools/roulette-odds-calculator/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Roulette Odds Calculator","url":"https://mathswins.co.uk/tools/roulette-odds-calculator/","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the house edge in roulette?","acceptedAnswer":{"@type":"Answer","text":"On a European wheel, 1 ÷ 37, or 2.70%, on every bet. On an American wheel, 2 ÷ 38, or 5.26%, on every bet but the five-number bet, which is 3 ÷ 38, or 7.89%."}},{"@type":"Question","name":"Which roulette bet has the best odds?","acceptedAnswer":{"@type":"Answer","text":"An even-money bet such as red wins most often, 18 times in 37 on a European wheel, but every bet on that wheel loses the same 2.70% of its stake on average. A bet that wins more often pays less."}},{"@type":"Question","name":"What does £10 on one number give back on average?","acceptedAnswer":{"@type":"Answer","text":"On a European wheel, £10 × 36 ÷ 37 = £9.73: a loss of £0.27, the 2.70% edge."}},{"@type":"Question","name":"Can a betting system beat roulette?","acceptedAnswer":{"@type":"Answer","text":"No. Every bet loses the edge on average, so any sequence of bets loses the edge times everything staked. A system changes how the losses arrive, not their average."}},{"@type":"Question","name":"Why is the American wheel worse?","acceptedAnswer":{"@type":"Answer","text":"It has a second zero, 38 pockets in all, but pays the same odds. Each bet keeps 2 parts in 38 instead of 1 in 37."}}]}
+</script>
+</head>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
+<script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="−">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Roulette odds calculator</span></p>
+<h1>Roulette odds calculator</h1>
+<p>Choose a wheel and a bet, and type a stake. See the chance of winning, what the bet gives back on average, and the edge the wheel keeps.</p>
+<p class="fs-start"><a class="fs-btn" href="/academy/roulette/">Roulette Reality Check course</a></p>
+</div>
+<div class="container">
+
+
+<div class="lesson">
+<section class="tool" data-tool="wheel">
+<h2>Roulette odds calculator</h2>
+<div class="tool-ui"></div>
+<noscript><p>This calculator needs JavaScript. The maths it uses is set out below.</p></noscript>
+</section>
+</div>
+
+<div class="how-section">
+<h2>The wheel and its bets</h2>
+<p>A <strong>European wheel</strong> has 37 pockets: the numbers 1 to 36 and one zero. An <strong>American wheel</strong> has 38: it adds a second zero, 00. A bet's <strong>payout</strong>, such as 35 to 1, is the profit on a win for each £1 staked; a winning bet also keeps its stake. The <strong>house edge</strong> is the share of every stake the wheel keeps on average.</p>
+<p>Every bet is paid as if the wheel had 36 pockets. A single number pays 35 to 1, so a win gives back 36 stakes, which would be fair if one pocket in 36 won. There are 37, so the wheel keeps 1 part in 37.</p>
+
+<h3>Worked example: £10 on one number</h3>
+<div class="mb">Back on average:
+  £10 × 36 ÷ 37
+= £9.73
+Loss: £10 − £9.73
+= £0.27
+Edge: 1 ÷ 37 = 2.70%</div>
+<div class="pln">Each £10 on one number gives back £9.73 on average: a loss of £0.27, or 2.70% of the stake.</div>
+
+<h3>Worked example: £10 on red</h3>
+<div class="mb">Back on average:
+  £10 × 18 × 2 ÷ 37
+= £9.73
+Loss: £10 − £9.73
+= £0.27</div>
+<div class="pln">Red covers 18 pockets of 37 and a win gives back 2 stakes. The average is the same £9.73 as for one number: on a European wheel every bet has the same edge.</div>
+
+<h3>The American wheel</h3>
+<div class="mb">American edge: 2 ÷ 38
+  = 5.26%
+Five-number bet: 3 ÷ 38
+  = 7.89%</div>
+<div class="pln">The second zero nearly doubles the edge. The five-number bet on 0, 00, 1, 2 and 3 pays 6 to 1, fair for 35 pockets, so it keeps 3 parts in 38.</div>
+
+<h3>No system beats the edge</h3>
+<p>Combining bets, or changing the stake after wins or losses, never changes the edge: the average loss on each bet is the edge times its stake, and averages add. A system changes how the losses arrive, not their average. Roulette Reality Check <a href="/academy/roulette/module-2/">Module 2</a> works through the Martingale and <a href="/academy/roulette/module-3/">Module 3</a> the other systems.</p>
+</div>
+
+<div class="cta-card">
+<h3>Roulette Reality Check</h3>
+<p>The maths of roulette: the wheel and its edge, the Martingale, other staking systems, streaks, and what a session costs. Module 1 covers the wheel, and it is free.</p>
+<a href="/academy/roulette/" class="cta-link">See the course →</a>
+</div>
+
+<div class="rg">
+<p>This is a maths education tool, not betting advice.</p>
+</div>
+
+</div>
+
+<div class="faq-section">
+<h2 class="faq-title">Frequently asked questions</h2>
+<details class="faq-item"><summary>What is the house edge in roulette?</summary><p>On a European wheel, 1 ÷ 37, or 2.70%, on every bet. On an American wheel, 2 ÷ 38, or 5.26%, on every bet but the five-number bet, which is 3 ÷ 38, or 7.89%.</p></details>
+<details class="faq-item"><summary>Which roulette bet has the best odds?</summary><p>An even-money bet such as red wins most often, 18 times in 37 on a European wheel, but every bet on that wheel loses the same 2.70% of its stake on average. A bet that wins more often pays less.</p></details>
+<details class="faq-item"><summary>What does £10 on one number give back on average?</summary><p>On a European wheel, £10 × 36 ÷ 37 = £9.73: a loss of £0.27, the 2.70% edge.</p></details>
+<details class="faq-item"><summary>Can a betting system beat roulette?</summary><p>No. Every bet loses the edge on average, so any sequence of bets loses the edge times everything staked. A system changes how the losses arrive, not their average.</p></details>
+<details class="faq-item"><summary>Why is the American wheel worse?</summary><p>It has a second zero, 38 pockets in all, but pays the same odds. Each bet keeps 2 parts in 38 instead of 1 in 37.</p></details>
+</div>
+<!-- LESSON-LINKS -->
+<h2 class="fs-band">Modules that teach this</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/roulette/module-1/"><span class="fs-tile-title">The wheel</span><span class="fs-tile-desc">Every roulette bet's chance and payout, what each gives back on average, and why every bet on a European wheel has the same 2.70% edge.</span><span class="fs-tile-foot">Free module</span></a>
+</div>
+<!-- /LESSON-LINKS -->
+</main>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/casino-engine.js"></script>
+<script src="/assets/casino-tools.js"></script>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+</body>
+</html>
