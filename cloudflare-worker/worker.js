@@ -95,7 +95,8 @@ const PRICE_MAP = {
   price_1TBDHX5tIQAZCUbiLwFWc6uW: { key: 'mw_access_baccarat', value: 'true' },            // 1.99
   // Premium
   price_1TBLoK5tIQAZCUbi3dRdR2fh: PREMIUM, // Lifetime 149.99
-  price_1TBLnT5tIQAZCUbir1J9czLr: PREMIUM, // Annual 99.99/yr
+  price_1Up4NF5tIQAZCUbi7MyK0Hly: PREMIUM, // Annual 99.99, one-off 12-month pass (from 21 Dec 2026)
+  price_1TBLnT5tIQAZCUbir1J9czLr: PREMIUM, // Annual 99.99/yr subscription, no longer sold; kept so a past buyer is recognised
   price_1TBLlx5tIQAZCUbiUlacboBR: PREMIUM, // legacy one-off 99.99
   price_1TBDKf5tIQAZCUbi6tdVAmBk: PREMIUM, // legacy 39.99
 };
@@ -312,9 +313,15 @@ async function stripePost(path, params, apiKey) {
 // Purchase validity — which checkout sessions still grant access
 // ---------------------------------------------------------------------------
 
-// The legacy one-off Premium at 99.99: valid for 365 days from purchase.
-const LEGACY_PREMIUM_365_DAY_PRICE = 'price_1TBLlx5tIQAZCUbiUlacboBR';
-const LEGACY_PREMIUM_VALID_S = 365 * 86400;
+// One-off 12-month Premium passes: each grants Premium for 365 days from
+// purchase (session.created), then nothing. The legacy one-off at 99.99 and
+// the Annual pass sold since 21 Dec 2026. A new one-off 12-month price is
+// added here as well as to PRICE_MAP.
+const PREMIUM_365_DAY_PRICES = [
+  'price_1TBLlx5tIQAZCUbiUlacboBR', // legacy one-off 99.99
+  'price_1Up4NF5tIQAZCUbi7MyK0Hly', // Annual pass 99.99, from 21 Dec 2026
+];
+const PREMIUM_PASS_VALID_S = 365 * 86400;
 
 function isPaidSession(session) {
   // 'no_payment_required' = a 100%-off checkout; it grants access like a paid one.
@@ -428,9 +435,9 @@ function entitlementFor(session, facts, nowSec) {
     reason = 'subscription_paid_up';
   } else {
     granted = items.filter(
-      (i) => i.priceId !== LEGACY_PREMIUM_365_DAY_PRICE || nowSec < session.created + LEGACY_PREMIUM_VALID_S,
+      (i) => !PREMIUM_365_DAY_PRICES.includes(i.priceId) || nowSec < session.created + PREMIUM_PASS_VALID_S,
     );
-    if (granted.length === 0) return none('legacy_premium_expired');
+    if (granted.length === 0) return none('premium_pass_expired');
     reason = session.payment_status === 'no_payment_required' ? 'no_payment_required' : 'paid';
   }
 
@@ -1223,7 +1230,7 @@ async function handleRefreshPurchases(request, env) {
 const LIFETIME_PRICE = 149.99;
 const ANNUAL_PRICE = 99.99;
 const LIFETIME_LINK = 'https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m';
-const ANNUAL_LINK = 'https://buy.stripe.com/4gMcMY4YZdS7bR9gPncwg0n';
+const ANNUAL_LINK = 'https://buy.stripe.com/5kQ4gs9ff8xN9J18iRcwg0R';
 
 // The credit a coupon is made for: capped at the lifetime price (no point
 // giving more credit).
@@ -1263,11 +1270,14 @@ async function createUpgradeCoupon(cappedPence, email, stripeKey) {
 }
 
 // One live upgrade code per buyer. KV upgrade-promo:<email> = { promoId, code,
-// couponId, pence } records the last code made, with no expiry (the 24-hour
-// upgrade-credit cache and its clearing don't touch it). While the credit is
+// couponId, pence } records the last code made, for UPGRADE_PROMO_TTL_S (the
+// 24-hour upgrade-credit cache and its clearing don't touch it); after that a
+// new code is made, as if none had been recorded. While the credit is
 // unchanged and the code is active and unredeemed, it is reused; otherwise the
 // old code, if still active, is switched off and a new one made. A Stripe error
 // on the lookup or the switch-off is logged and a new code is made, as before.
+const UPGRADE_PROMO_TTL_S = 90 * 86400;
+
 async function upgradePromoCode(spendPence, email, env) {
   const pence = upgradeCreditPence(spendPence);
   const key = `upgrade-promo:${email}`;
@@ -1298,7 +1308,7 @@ async function upgradePromoCode(spendPence, email, env) {
   try {
     await env.RESTORE_KV.put(key, JSON.stringify({
       promoId: created.promoId, code: created.promoCode, couponId: created.couponId, pence,
-    }));
+    }), { expirationTtl: UPGRADE_PROMO_TTL_S });
   } catch (err) {
     console.error('Failed to record upgrade promo code:', err.message);
   }

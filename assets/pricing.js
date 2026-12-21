@@ -37,7 +37,7 @@
   var P = {
     annual: 99.99,
     lifetime: 149.99,
-    links: { annual: 'https://buy.stripe.com/4gMcMY4YZdS7bR9gPncwg0n', lifetime: 'https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m' },
+    links: { annual: 'https://buy.stripe.com/5kQ4gs9ff8xN9J18iRcwg0R', lifetime: 'https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m' },
     courses: [
     {
       slug: 'blackjack', name: "BLACKJACK ACADEMY", accent: 'var(--gold)', modules: 11,

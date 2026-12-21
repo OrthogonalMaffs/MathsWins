@@ -29,11 +29,11 @@ function sign(payload, secret = SECRET) {
   return `${b64}.${createHmac('sha256', secret).update(json).digest('hex')}`;
 }
 function makeKV() {
-  const store = new Map();
+  const store = new Map(), options = new Map();
   return {
-    store,
+    store, options,
     async get(k) { return store.has(k) ? store.get(k) : null; },
-    async put(k, v) { store.set(k, v); },
+    async put(k, v, o) { store.set(k, v); options.set(k, o); },
     async delete(k) { store.delete(k); },
   };
 }
@@ -114,6 +114,7 @@ const switchOffs = () => calls.filter(([m, p, b]) => m === 'POST' && /^promotion
   assert.ok(first.promoCode, 'a code on the first call');
   assert.equal(coupons.length, 1);
   assert.deepEqual(record(env), { promoId: 'promo_1', code: first.promoCode, couponId: 'co_1', pence: 199 }, 'the record is written');
+  assert.deepEqual(env.RESTORE_KV.options.get(`upgrade-promo:${EMAIL}`), { expirationTtl: 90 * 86400 }, 'the record expires after 90 days (Privacy Notice)');
   const second = await credit(env);
   assert.equal(second.promoCode, first.promoCode, 'same credit: the code is reused');
   assert.ok(second.lifetimeLink.endsWith('?prefilled_promo_code=' + encodeURIComponent(first.promoCode)));

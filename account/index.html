@@ -95,6 +95,11 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 <div id="account-content" aria-live="polite">
 <div class="fs-text"><p>Loading your account.</p></div>
 </div>
+<template id="mw-purchase-notice">
+<!-- gen:purchase-notice -->
+<p class="mw-purchase-notice">Access starts straight away. By buying, you agree to the <a href="/terms/">Terms</a> and accept that you lose the 14-day right to cancel once access begins. Faulty content is still put right or refunded.</p>
+<!-- /gen:purchase-notice -->
+</template>
 
 </main>
 <!-- gen:site-footer -->
@@ -267,14 +272,17 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
     } else if (d.state === 'partial_credit') {
       h += '<h2>Premium, less what you have spent</h2>' +
         '<p>You have spent ' + spent + ' on single courses. That comes off the price of Premium, which opens every course.</p>' +
-        '<div class="fs-acc-actions">' + btn(d.lifetimeLink, 'Lifetime: ' + pounds(d.lifetimeEffective)) + btn(d.annualLink, 'Annual: ' + pounds(d.annualEffective) + ' a year', true) + '</div>';
+        '<div class="fs-acc-actions">' + btn(d.lifetimeLink, 'Lifetime: ' + pounds(d.lifetimeEffective)) + btn(d.annualLink, 'Annual: ' + pounds(d.annualEffective) + ' for 12 months', true) + '</div>';
       if (!d.promoCode && d.totalSpend > 0) h += '<p>To claim your ' + spent + ' credit, email contact@mathswins.co.uk.</p>';
     } else {
       h += '<h2>Premium opens every course</h2>' +
-        '<p>All ' + MP.courseCount + ' Academy courses, with one payment or by the year.</p>' +
-        '<div class="fs-acc-actions">' + btn(d.lifetimeLink, 'Lifetime: ' + pounds(d.lifetimeEffective)) + btn(d.annualLink, 'Annual: ' + pounds(d.annualEffective) + ' a year', true) + '</div>';
+        '<p>All ' + MP.courseCount + ' Academy courses. Lifetime is one payment; Annual is 12 months, one payment, no renewal.</p>' +
+        '<div class="fs-acc-actions">' + btn(d.lifetimeLink, 'Lifetime: ' + pounds(d.lifetimeEffective)) + btn(d.annualLink, 'Annual: ' + pounds(d.annualEffective) + ' for 12 months', true) + '</div>';
     }
     if (d.promoCode) h += '<p>Your code ' + esc(d.promoCode) + ' is applied at checkout.</p>';
+    // The purchase notice, from the page's template (filled from scripts/partials/purchase-notice.html).
+    var notice = document.getElementById('mw-purchase-notice');
+    if (notice) h += notice.innerHTML;
 
     h += '</section>';
     slot.innerHTML = h;

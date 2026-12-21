@@ -5,13 +5,14 @@ How a purchase is recognised, cached and turned into access. Prices, what is on 
 ## Recognising a purchase — `cloudflare-worker/worker.js`
 - **`PRICE_MAP`** maps each Stripe price ID to `{ key, value }` (plus `premium: true` for Premium). `key` is `mw_access_<slug>` or `mw_premium`; `value` is the tier name for a tiered course, `'true'` otherwise. `mapPrice()` returns null, with a warning, for an unknown ID.
 - A purchase is identified by price ID only, never by a product name (names are editable in Stripe).
+- **One-off Premium passes** count for 365 days from purchase. The prices this applies to are one list, `PREMIUM_365_DAY_PRICES` in `worker.js`, used by `entitlementFor()`; a new one-off pass price joins that list as well as `PRICE_MAP`. `test-entitlement.mjs` checks every price in it.
 - **A new Stripe price must be added to `PRICE_MAP`, and the Worker redeployed, or its buyers get nothing.** `test-price-map.mjs` holds the same list by hand, with each amount, and checks it against `PRICE_MAP` and `assets/pricing.js`; add the new price there too.
 - `lookupPurchases()` reads the buyer's Stripe checkout sessions by email. The highest tier bought for a course wins. Premium sets every course key.
 - **`getPurchases(email, env, { force })`** is the only read path: KV cache first, Stripe on a miss. Only `/auth/refresh-purchases` forces a fresh Stripe lookup.
 - If Stripe is unavailable, `/auth/session` answers from the purchases in the session token and marks the response `stale: true`.
 
 ## Cache and webhook
-- KV namespace `RESTORE_KV`: `purchases:<email>`, `upgrade-credit:<email>` and `upgrade-promo:<email>` (lifetimes: PROJECT.md §Technical Stack, User data; the upgrade-credit result is kept for 24 hours).
+- KV namespace `RESTORE_KV`: `purchases:<email>`, `upgrade-credit:<email>` and `upgrade-promo:<email>` (lifetimes: PROJECT.md §Technical Stack, User data; the upgrade-credit result is kept for 24 hours, and the upgrade-promo record expires after `UPGRADE_PROMO_TTL_S`). Every KV prefix the Worker writes has a row in the privacy notice's "What we collect" table, marked `data-kv`; `scripts/test-privacy-kv.js` checks this.
 - `POST /stripe/webhook` verifies Stripe's signature with `STRIPE_WEBHOOK_SECRET` and, on `checkout.session.completed` or `charge.refunded`, deletes both of the buyer's cache keys (`invalidatePurchases()`). A bad signature gets a 400 and deletes nothing.
 - `STRIPE_SECRET_KEY` needs Read on Checkout Sessions and Customers, and Write on Coupons and Promotion Codes.
 
