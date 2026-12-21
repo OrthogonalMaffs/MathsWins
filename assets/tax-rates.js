@@ -196,6 +196,34 @@
     // gov.uk/government/publications/benefit-and-pension-rates-2026-to-2027
     // (Full rate, 2025/26 230.25, 2026/27 241.30). Checked 19 Dec 2026.
     statePension: { fullWeekly: 241.30, weeks: 52 },
+    // Savings interest. personalSavingsAllowance: the interest a year taxed at
+    // nothing, by the band of the saver's income (basic, higher, additional).
+    // savingsStartingRate: up to `limit` of interest taxed at `rate`, the limit
+    // cut by every pound of other income above the personal allowance. Savings
+    // interest is otherwise taxed at incomeTax's basic, higher and additional
+    // rates, in every part of the UK (the Scottish rates are not for savings).
+    // Source: gov.uk/apply-tax-free-interest-on-savings. Checked 20 Dec 2026.
+    personalSavingsAllowance: { basic: 1000, higher: 500, additional: 0 },
+    savingsStartingRate: { limit: 5000, rate: 0 },
+    // NS&I Premium Bonds, from the December 2026 draw (variable; NS&I changes
+    // them). prizeFundRate a year; odds: one chance in odds for each £1 Bond in
+    // each monthly draw (eligible ÷ prizeCount, rounded); holdings from minimum
+    // to maximum; eligible: the £1 Bonds in the draw; prizes: the draw's prize
+    // table, adding up to prizeCount prizes and prizeTotal pounds
+    // (scripts/test-tax-rates.js checks the totals, the odds and the rate).
+    // Source: nsandi.com/about-us/press-releases/2026/december-premium-bonds-two-
+    // millionaires-east-riding-yorkshire-and-wiltshire and
+    // nsandi.com/products/premium-bonds. Checked 20 Dec 2026.
+    premiumBonds: {
+      draw: 'December 2026', prizeFundRate: 0.0435, odds: 21000, minimum: 25, maximum: 50000,
+      eligible: 138883679429, prizeCount: 6613509, prizeTotal: 503453350,
+      prizes: [
+        { value: 1000000, count: 2 }, { value: 100000, count: 97 }, { value: 50000, count: 193 },
+        { value: 25000, count: 386 }, { value: 10000, count: 968 }, { value: 5000, count: 1933 },
+        { value: 1000, count: 20138 }, { value: 500, count: 60414 }, { value: 100, count: 2395289 },
+        { value: 50, count: 2395289 }, { value: 25, count: 1738800 }
+      ]
+    },
     // Childcare, England. taxFree: Tax-Free Childcare adds rate (£2 for every £8
     // paid in) up to cap a year (quarterCap a quarter) for each child, or
     // disabledCap (disabledQuarterCap) for a disabled child; a child counts until
@@ -387,6 +415,37 @@
     return Math.round(T.statePension.fullWeekly * T.statePension.weeks * 100) / 100;
   };
 
+  // Income tax on a year's savings interest, stacked on top of other income
+  // (earnings, pensions: gross, before the personal allowance). The personal
+  // allowance (tapered on the two together) covers other income first, then
+  // interest. Interest in the first savingsStartingRate.limit of taxable income,
+  // less other taxable income, is taxed at its rate; the next
+  // personalSavingsAllowance (by the band the two together reach: higher above
+  // basicBand of taxable income, additional above additionalFrom) at nothing;
+  // the rest at the band rates. Both nil bands still use up band, as HMRC
+  // applies them. Returns { tax, band, allowance, startingRate, nil, taxable,
+  // slices: [{ rate, amount, tax }] for the interest taxed at each rate above nothing }.
+  T.savingsTax = function (interest, otherIncome) {
+    var s = Math.max(0, interest || 0), o = Math.max(0, otherIncome || 0);
+    var pa = T.personalAllowance(o + s);
+    var otherTaxable = Math.max(0, o - pa), taxable = Math.max(0, s - Math.max(0, pa - o));
+    var top = otherTaxable + taxable, it = T.incomeTax;
+    var band = top > it.additionalFrom ? 'additional' : top > it.basicBand ? 'higher' : 'basic';
+    var starting = Math.min(taxable, Math.max(0, T.savingsStartingRate.limit - otherTaxable));
+    var nil = Math.min(taxable - starting, T.personalSavingsAllowance[band]);
+    var bands = [{ to: it.basicBand, rate: it.basic }, { to: it.additionalFrom, rate: it.higher }, { to: Infinity, rate: it.additional }];
+    var pos = otherTaxable + starting + nil, left = taxable - starting - nil, tax = starting * T.savingsStartingRate.rate, slices = [];
+    if (starting && T.savingsStartingRate.rate) slices.push({ rate: T.savingsStartingRate.rate, amount: starting, tax: starting * T.savingsStartingRate.rate });
+    for (var i = 0; i < bands.length && left > 0; i++) {
+      if (pos >= bands[i].to) continue;
+      var take = Math.min(left, bands[i].to - pos);
+      tax += take * bands[i].rate;
+      slices.push({ rate: bands[i].rate, amount: take, tax: take * bands[i].rate });
+      pos += take; left -= take;
+    }
+    return { tax: tax, band: band, allowance: T.personalSavingsAllowance[band], startingRate: starting, nil: nil, taxable: taxable, slices: slices };
+  };
+
   // Tax on buying a home: the total of propertyTaxBands.
   T.propertyTaxOn = function (nation, price, opts) {
     return T.propertyTaxBands(nation, price, opts).total;
@@ -425,6 +484,7 @@
     if (typeof v !== 'number') return String(v);
     if (/freeHours|AgeLimit|ageLimit|minHours|homeWorking\.bands\.\d+\.(from|to)$/.test(path)) return String(v);
     if (/Miles$/.test(path)) return v.toLocaleString('en-GB');
+    if (/^premiumBonds\.(odds|eligible|prizeCount|prizes\.\d+\.count)$/.test(path)) return v.toLocaleString('en-GB');
     if (/^mileage\./.test(path) && v < 1) return Math.round(v * 100) + 'p';
     if (v < 1 && (/rate|ordinary|upper|additional|share|main|basic|higher/i.test(path) || /^autoEnrolment\.minimum/.test(path))) {
       return (Math.round(v * 10000) / 100).toString() + '%';

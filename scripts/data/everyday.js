@@ -53,5 +53,10 @@ module.exports = [
     slug: 'probability', title: 'Everyday probability', modules: 4,
     description: 'Base rates and false positives, Bayes\' theorem, the Monty Hall problem and shared birthdays, worked by counting every case.',
     notices: [], related: { tools: [] }
+  },
+  {
+    slug: 'premium-bonds', title: 'Premium Bonds maths', modules: 4,
+    description: 'How NS&I Premium Bonds work: the prize fund rate, the chance of a prize, why most holders get less than the average, and prizes against taxed interest.',
+    notices: [], related: { tools: ['savings-goal'] }
   }
 ];

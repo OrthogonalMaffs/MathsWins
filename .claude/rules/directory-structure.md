@@ -71,6 +71,7 @@ everyday/                           # Everyday Maths: free topics, declared in s
   pensions/
   inflation/
   probability/
+  premium-bonds/
 
 tools/                              # Calculators (see tools-list.md)
   index.html                        # Hub with filter pills; cards and tool counts generated from scripts/data/tools.js
@@ -130,7 +131,7 @@ qf-dapp/index.html                  # Notice that QF Games has closed (noindex)
 
 assets/
   pricing.js                        # Single source for prices, course data and the access ladder
-  tax-rates.js                      # Single source for the tax figures the tools use, one tax year, each sourced and dated; the shared tax sums (allowance taper, income tax, NI, student loan, Child Benefit charge, marginal rate, the change in tax between two incomes, dividend tax, corporation tax, property tax and its bands); and the childcare scheme figures
+  tax-rates.js                      # Single source for the tax figures the tools use, one tax year, each sourced and dated; the shared tax sums (allowance taper, income tax, NI, student loan, Child Benefit charge, marginal rate, the change in tax between two incomes, dividend tax, corporation tax, property tax and its bands, the tax on savings interest); the childcare scheme figures; and NS&I's Premium Bonds figures from a named draw
   og-image.png                      # Social sharing image
   mathswins-wordmark.svg            # The wordmark in the top bar (dark backgrounds only)
   mathswins-favicon.svg             # The tab icon, linked from the fonts partial
@@ -158,7 +159,8 @@ assets/
   crypto-tools.js                   # The crypto trading lesson tools (chaincost, cryptovol, liqprice, poolloss, fundcost, tokensupply, forcedsell, cryptomix, apycalc, fattail), registered with lesson-tools.js
   options-engine.js                 # Options: payoffs and profits, intrinsic and time value, put-call parity, price ranges on the log scale, the normal curve, Black-Scholes and its Greeks (delta, gamma, theta, vega, rho), the one-step hedge and risk-neutral chance, binomial trees and the Cox-Ross-Rubinstein tree, implied volatility, the straddle, strategies built from legs with their limits, break-evens, risk-neutral average and chance of a profit, the Kelly fraction and the normal curve's far tails; tested by scripts/test-options-engine.js
   options-tools.js                  # The options lesson tools (optpayoff, optrange, optbinom, bsprice, optdelta, greeks, impliedvol, optstrategy, optrisk, optcase), registered with lesson-tools.js
-  money-engine.js                   # Saving, borrowing and paying off: the monthly rate behind a yearly rate, effective (an AER, an APR, a yearly growth) or nominal (a mortgage rate, or a rate compounded a given number of times a year), compound growth, future value, the payment that clears a loan (to the penny), what is still owed, months to clear or to a target, the payment a target needs, month-by-month repayment and saving, when a loan's last payment needs saying, and snowball and avalanche payoff; used by the compound interest, mortgage overpayment, savings goal, debt snowball, pension gap, habit cost and rent vs buy tools; tested by scripts/test-money-engine.js
+  bonds-tools.js                    # The Premium Bonds maths tools (bondodds, bondspread, bondcompare), registered with lesson-tools.js; they use tax-rates.js (premiumBonds, savingsTax) and money-engine.js
+  money-engine.js                   # Saving, borrowing and paying off: the monthly rate behind a yearly rate, effective (an AER, an APR, a yearly growth) or nominal (a mortgage rate, or a rate compounded a given number of times a year), compound growth, future value, the payment that clears a loan (to the penny), what is still owed, months to clear or to a target, the payment a target needs, month-by-month repayment and saving, when a loan's last payment needs saying, snowball and avalanche payoff, and Premium Bonds (the chance of a prize, and the exact spread of a year's prizes from a draw's table); used by the Premium Bonds tools and the compound interest, mortgage overpayment, savings goal, debt snowball, pension gap, habit cost and rent vs buy tools; tested by scripts/test-money-engine.js
   poker-tools.js                    # The poker lesson tools (combos, shove, deal, bubble, bluff, sizing, reads, bankroll, swings, tilt, bully), registered with lesson-tools.js
   poker-engine.js                   # Poker hands, ranges, equity, short-stack sums, ICM, deals, all-in pressure, bluffs, bet sizes, reads, bankroll, swings, the hand ranking and equity against several opponents (equityMulti); tested by scripts/test-poker-engine.js
   cards.css                         # How a playing card looks; the four-colour deck
@@ -229,7 +231,8 @@ scripts/
   tax-tools-baseline.js             # Records the tax tools' figures over a grid of incomes, profits and prices, and compares two such records (docs/audits/tax-tools-*.{json,md})
   test-engine-tools.js              # poker-odds, crypto-liquidation and impermanent-loss carry no copy of their engine's arithmetic, show the engine's figures, and follow the engine when it is changed
   engine-tools-baseline.js          # Records those three tools' figures over a grid of hands, leverages and price ratios, and compares two such records (docs/audits/engine-tools-*.{json,md})
-  test-money-engine.js              # /assets/money-engine.js against the Everyday Maths lessons' figures, a month-by-month loop for every closed form, and a hand-worked snowball and avalanche
+  test-money-engine.js              # /assets/money-engine.js against the Everyday Maths lessons' figures, a month-by-month loop for every closed form, and a hand-worked snowball and avalanche; Premium Bonds against holding × rate, a seeded simulation and every outcome of a small table, and the Premium Bonds modules' engine figures
+  test-bonds-tools.js               # Runs the Premium Bonds tools on many inputs; every line of working must give the result shown (working-check.js), and the modules' examples come out
   test-money-tools.js               # The seven savings, debt and mortgage tools carry no copy of the engine's sums, show its figures, follow it when it is changed, state a loan's last payment when it is a pound or more off the others, turn a yearly rate into a month's only through monthlyRate, read a 0% rate as 0, and show engine figures in worked examples only in spans filled from the engine
   money-tools-baseline.js           # Records those seven tools' figures over a grid of amounts, rates, terms, overpayments and debts, and compares two such records (docs/audits/money-tools-*.{json,md})
   test-page-jsonld.js               # Every marked page's JSON-LD is build-page-jsonld.js's output from its own head, and parses

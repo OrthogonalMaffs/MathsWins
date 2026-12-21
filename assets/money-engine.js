@@ -4,7 +4,9 @@
  * payment that clears a loan (rounded to the penny, as a lender rounds it), what
  * is still owed after some payments, how long a balance takes to clear or a
  * saving to reach a target, the payment a target needs, and a month-by-month
- * repayment, saving or debt payoff (snowball or avalanche).
+ * repayment, saving or debt payoff (snowball or avalanche), and Premium Bonds:
+ * the chance of a prize, and the exact spread of a year's prizes from a draw's
+ * prize table (bondChances, bondPrizeDistribution).
  *
  * A rate is per period (a month's rate for monthly payments): the caller turns a
  * yearly rate into a month's through monthlyRate(), saying which kind of yearly
@@ -201,11 +203,105 @@
     };
   }
 
+  // Premium Bonds (NS&I). Each £1 Bond is one chance in each monthly draw.
+  // `odds` is NS&I's "odds of each £1 Bond winning": one chance in `odds` (the
+  // draw's eligible Bonds divided by its prizes). Over `draws` draws a holding
+  // of `holding` pounds has holding × draws chances. Returns the average number
+  // of prizes, and the chance of none and of at least one, worked through
+  // never() and atLeastOnce() in tool-numbers.js.
+  function bondChances(holding, odds, draws) {
+    var chances = holding * draws, p = 1 / odds;
+    return { chances: chances, expected: chances / odds, none: N.never(p, chances), atLeastOne: N.atLeastOnce(p, chances) };
+  }
+
+  function gcd(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
+
+  // The exact spread of a year's prize money. `table` is a draw's prize table,
+  // { eligible, prizes: [{ value, count }] } (premiumBonds in tax-rates.js).
+  // Each of the holding × draws chances wins at most one prize, prize i with
+  // chance count_i ÷ eligible, independently of the others (a draw of over a
+  // hundred billion Bonds makes the dependence between Bonds negligible). The
+  // number of prizes won is binomial; the prizes won are drawn from the table in
+  // proportion to their counts. The total is worked on steps of the prizes'
+  // greatest common divisor (£25 in NS&I's table): the chance of every total is
+  // the sum over k of P(k prizes) times the k-fold convolution of one prize's
+  // value. Two things are left out, and reported as `truncated`: numbers of
+  // prizes beyond the point where the rest of the binomial is below `tol`, and
+  // totals above the grid's top, which is doubled until what falls beyond it is
+  // below `tol` too. Returns { step, probs (chance of each total, index × step),
+  // expected (holding × draws × prize money ÷ eligible), mean (from the spread,
+  // the check against expected), median, atLeastMean (chance of a total at or
+  // above expected to the penny: a total is in pounds, and NS&I's rounded rate
+  // can leave expected a fraction of a penny off a whole step), none,
+  // truncated, chanceAtLeast(x), quantile(q) }.
+  function bondPrizeDistribution(holding, table, draws, tol) {
+    tol = tol || 1e-15;
+    var n = holding * draws, prizes = table.prizes, count = 0, money = 0, step = 0, top = 0;
+    prizes.forEach(function (p) { count += p.count; money += p.value * p.count; step = gcd(p.value, step); top = Math.max(top, p.value); });
+    var q = count / table.eligible;
+    var f = prizes.map(function (p) { return { at: p.value / step, chance: p.count / count }; });
+    var cap = 4 * top / step, res;
+    for (;;) {
+      res = spread(n, q, f, cap, tol);
+      if (res.beyond < tol) break;
+      cap *= 2;
+    }
+    var probs = res.probs, total = 0, mean = 0;
+    for (var x = 0; x < probs.length; x++) { total += probs[x]; mean += probs[x] * x * step; }
+    var expected = n * money / table.eligible;
+    function chanceAtLeast(v) {
+      var s = 0;
+      for (var y = Math.max(0, Math.ceil(v / step - 1e-9)); y < probs.length; y++) s += probs[y];
+      return s;
+    }
+    function quantile(level) {
+      var c = 0;
+      for (var y = 0; y < probs.length; y++) { c += probs[y]; if (c >= level) return y * step; }
+      return (probs.length - 1) * step;
+    }
+    return { step: step, probs: probs, expected: expected, mean: mean, median: quantile(0.5), atLeastMean: chanceAtLeast(N.nearest(expected * 100) / 100),
+      none: probs[0], truncated: res.tail + res.beyond, chanceAtLeast: chanceAtLeast, quantile: quantile };
+  }
+
+  // The sum over k of binomial(n, q) at k times the k-fold convolution of f, on
+  // a grid of cap + 1 steps.
+  function spread(n, q, f, cap, tol) {
+    var out = new Float64Array(cap + 1), g = new Float64Array(cap + 1), hi = 0, beyond = 0, missing = 0;
+    var pk = Math.exp(n * Math.log1p(-q)), k = 0, reach = 0, tail = 0;
+    f.forEach(function (p) { reach = Math.max(reach, p.at); });
+    g[0] = 1; out[0] = pk;
+    while (k < n) {
+      var ratio = (n - k) / (k + 1) * q / (1 - q);
+      // Past the binomial's peak the terms fall by at least `ratio` each, so the
+      // rest is below pk × ratio ÷ (1 − ratio).
+      if (k > n * q && ratio < 1 && pk * ratio / (1 - ratio) < tol) { tail = pk * ratio / (1 - ratio); break; }
+      k++;
+      pk = pk * ratio;
+      var next = new Float64Array(cap + 1), lost = 0;
+      for (var x = 0; x <= hi; x++) {
+        var v = g[x];
+        if (!v) continue;
+        for (var j = 0; j < f.length; j++) {
+          var y = x + f[j].at;
+          if (y <= cap) next[y] += v * f[j].chance; else lost += v * f[j].chance;
+        }
+      }
+      hi = Math.min(cap, hi + reach);
+      g = next;
+      // What fell beyond the top stays beyond it at every later k.
+      missing += lost;
+      beyond += pk * missing;
+      for (var z = 0; z <= hi; z++) if (g[z]) out[z] += pk * g[z];
+    }
+    return { probs: out, tail: tail, beyond: beyond };
+  }
+
   var api = {
     monthlyRate: monthlyRate, monthlyFromApr: monthlyFromApr, growth: growth, futureValue: futureValue, requiredPayment: requiredPayment, payment: payment,
     totalInterest: totalInterest, balanceAfter: balanceAfter, monthsToClear: monthsToClear,
     monthsToTarget: monthsToTarget, savingSchedule: savingSchedule,
-    repay: repay, lastPaymentNote: lastPaymentNote, payoffSchedule: payoffSchedule
+    repay: repay, lastPaymentNote: lastPaymentNote, payoffSchedule: payoffSchedule,
+    bondChances: bondChances, bondPrizeDistribution: bondPrizeDistribution
   };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.mwMoney = api;

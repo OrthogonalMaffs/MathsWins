@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taxed interest: Premium Bonds maths Module 4 | MathsWins</title>
+<meta name="description" content="Premium Bond prizes against savings interest after tax: the Personal Savings Allowance, £50,000 at each tax band, and real returns after inflation.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/premium-bonds/module-4/">
+<meta property="og:title" content="Taxed interest: Premium Bonds maths Module 4">
+<meta property="og:description" content="Premium Bond prizes against savings interest after tax: the Personal Savings Allowance, £50,000 at each tax band, and real returns after inflation.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/premium-bonds/module-4/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Taxed interest","description":"Premium Bond prizes against savings interest after tax: the Personal Savings Allowance, £50,000 at each tax band, and real returns after inflation.","url":"https://mathswins.co.uk/everyday/premium-bonds/module-4/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Premium Bonds maths","url":"https://mathswins.co.uk/everyday/premium-bonds/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/premium-bonds/04.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="premium-bonds" data-module="4">
+
+<div class="kicker"><a href="/everyday/premium-bonds/">Premium Bonds maths</a> · Module 4</div>
+<h1>Taxed interest</h1>
+<p class="sub">Premium Bond prizes are free of tax; savings interest above the Personal Savings Allowance is not. How the two compare at each tax band, and after prices rise.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Suppose a savings account pays 4.5% a year, and you earn a salary of £60,000. You have £50,000 to put either there or in Premium Bonds, whose prize fund rate in NS&I's December 2026 draw was 4.35%.</p>
+<p>What does each give in a year once tax is counted?</p>
+<p>By the end of this module you'll be able to work it out. (The answer is in section 2.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Prizes are free of tax but uncertain; interest is certain but taxed above an allowance that depends on your band, so how they compare depends on the band, the holding and the rates.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Tax on savings interest</div>
+<div><b>2</b>Prizes against interest</div>
+<div><b>3</b>After prices rise</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the tax on a year's savings interest from the Personal Savings Allowance and the band.</li>
+<li>Compare interest after tax with the mean and median prizes on a holding.</li>
+<li>Work out a real return after inflation.</li>
+<li>Explain why being free of tax does not settle the comparison.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Prizes are often described as better because they are free of tax. Whether that matters depends on how much interest is taxed at all, and on comparing the right Premium Bond figure.</div>
+
+<h2><span class="num">1</span>Tax on savings interest</h2>
+<p>In this module the prize figures are from NS&I's December 2026 draw and the tax figures are for 2026/27, from GOV.UK's guide to tax on savings interest. The savings rate, the salaries and inflation are suppositions, and the rate is taken to stay the same for the year.</p>
+<div class="box term"><span class="tag">Term</span>
+<p>The <dfn>Personal Savings Allowance</dfn> is the interest a year taxed at nothing: £1,000 if your income puts you in the basic-rate band, £500 in the higher-rate band, and £0 in the additional-rate band. Interest above it is taxed at your band's rate.</p></div>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>A shop gives the first few items free and charges for the rest. The allowance is the free part: only interest past it is charged, at the rate of the band you are in.</p></div>
+<div class="box example"><span class="tag">Worked example: £50,000 at a higher-rate salary</span>
+<p>With a salary of £60,000 you pay higher-rate tax, and the interest stays below the additional-rate band. The salary uses up the starting rate for savings, which applies only on low incomes.</p>
+<div class="mb">Interest: £50,000 × 4.5%
+  = £2,250
+Above allowance: £2,250 − £500
+  = £1,750
+Tax: £1,750 × 40%
+  = £700
+After tax: £2,250 − £700
+  = <span class="hl">£1,550</span>
+As a rate: £1,550 ÷ £50,000
+  = 3.10%</div>
+<p class="pln">£2,250 of interest loses £700 in tax, leaving £1,550: 3.10% of the £50,000.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Tax = (interest − allowance) × your band's rate.</li>
+<li>The allowance is £1,000, £500 or £0 by band.</li></ol></div>
+
+<h2><span class="num">2</span>Prizes against interest</h2>
+<div class="box example"><span class="tag">Worked example: £50,000, two bands</span>
+<div class="mb">Higher rate, after tax: £1,550
+Basic rate: £2,250 − £1,000
+  = £1,250
+Tax: £1,250 × 20%
+  = £250
+After tax: £2,250 − £250
+  = £2,000
+Bonds, mean: £50,000 × 4.35%
+  = £2,175
+Bonds, median: £1,900</div>
+<p class="pln">On a supposed 4.5%, the higher-rate saver keeps £1,550 and the basic-rate saver on £30,000 keeps £2,000. Premium Bonds give a mean of £2,175 and a median year of £1,900 (Module 3), free of tax.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Put the after-tax interest next to two Bond figures, not one: the mean, which counts the rare large prizes, and the median, the typical year. Here the higher-rate saver's interest is below both; the basic-rate saver's is between them."</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>A higher-rate taxpayer has £10,000. Prizes are free of tax, so do Premium Bonds always come out ahead of 4.5% interest for them?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> £10,000 at 4.5% is £450 of interest, inside the £500 allowance, so none of it is taxed. Premium Bonds give a mean of £435 and a median year of £350, both below the £450. Being free of tax matters only for interest above the allowance.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Compare after-tax interest with both the mean and the median prize.</li>
+<li>Interest inside the allowance is free of tax too.</li></ol></div>
+
+<h2><span class="num">3</span>After prices rise</h2>
+<div class="box example"><span class="tag">Worked example: real returns at a supposed 3% inflation</span>
+<div class="mb">Bonds, median year:
+  (1 + 3.800%) ÷ (1 + 3%)
+  − 1 = <span class="hl">0.78%</span>
+Higher rate, interest:
+  (1 + 3.100%) ÷ (1 + 3%)
+  − 1 = 0.10%</div>
+<p class="pln">If prices rise 3% in the year, the median year on £50,000 of Bonds (3.80%) buys 0.78% more than the money did a year before, and the higher-rate saver's interest after tax (3.10%) 0.10% more. <a href="/everyday/inflation/module-2/">Inflation &amp; real returns, Module 2</a>, works real returns in full.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> A basic-rate saver earns £2,250 of interest. How much is taxed, and what is the tax?</p>
+<p><strong>Q2.</strong> An additional-rate saver earns £2,250 of interest. What is left after tax?</p>
+<p><strong>Q3.</strong> What is the real return on the higher-rate saver's 3.10% after tax, with 3% inflation?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £1,250 is taxed; the tax is £250.</strong> £2,250 − £1,000 = £1,250; £1,250 × 20% = £250.<br>
+<em>Think: "Take off the allowance, then the band's rate."</em></p>
+<p><strong>Q2. £1,237.50.</strong> No allowance: £2,250 × 45% = £1,012.50; £2,250 − £1,012.50 = £1,237.50.<br>
+<em>Think: "No allowance at this band: all of it is taxed."</em></p>
+<p><strong>Q3. 0.10%.</strong> (1 + 3.100%) ÷ (1 + 3%) − 1 = 0.10%.<br>
+<em>Think: "Divide, don't subtract."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> taxing all of the interest. <span class="right">Right:</span> only interest above the allowance is taxed: £1,750 of £2,250 at the higher rate.</li>
+<li><span class="wrong">Wrong:</span> comparing interest with the prize fund rate alone. <span class="right">Right:</span> compare with the median year too: £1,900 against a mean of £2,175 on £50,000.</li>
+<li><span class="wrong">Wrong:</span> assuming free of tax always means more. <span class="right">Right:</span> on £10,000 the higher-rate saver's £450 is untaxed and above both Bond figures.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Interest: holding × savings rate
+Tax: (interest − allowance)
+  × your band's rate
+After tax: interest − tax
+Real: (one + rate)
+  ÷ (one + inflation) − one</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Real returns divide by one plus inflation.</li>
+<li>Tax, the holding, the rates and luck all decide the comparison.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 5 correct</p>
+<div class="box pq" data-format="int" data-answer="500">
+<p class="pq-q"><strong>1.</strong> What is the Personal Savings Allowance for a higher-rate taxpayer in 2026/27?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>500</strong></p>
+<p>GOV.UK gives £1,000 for the basic rate, £500 for the higher rate and £0 for the additional rate.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="700">
+<p class="pq-q"><strong>2.</strong> How much tax does a higher-rate taxpayer pay on £2,250 of interest?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£700</strong></p>
+<p>(£2,250 − £500) × 40%: £1,750 × 40% = £700.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.04">
+<p class="pq-q"><strong>3.</strong> What yearly rate is £2,000 on £50,000?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>4.00%</strong></p>
+<p>£2,000 ÷ £50,000 = 4.00%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="450">
+<p class="pq-q"><strong>4.</strong> How much interest does £10,000 at 4.5% earn in a year?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£450</strong></p>
+<p>£10,000 × 4.5% = £450, inside the higher-rate allowance of £500.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Only when the interest would be above the allowance&quot;,&quot;Always&quot;,&quot;Never&quot;]" data-answer="Only when the interest would be above the allowance">
+<p class="pq-q"><strong>5.</strong> When does being free of tax help Premium Bonds against interest?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Only when the interest would be above the allowance</strong></p>
+<p>Interest inside the Personal Savings Allowance is taxed at nothing too, so prizes being free of tax makes a difference only to interest above it.</p>
+</details>
+</div>
+</div>
+
+<section class="tool" data-tool="bondcompare">
+<h2>Tool: Prizes against taxed interest</h2>
+<p>Type a holding, a supposed savings rate and your other income to compare a year's interest after tax with the mean and median prizes.</p>
+<div class="tool-ui"></div>
+<noscript><p>This tool needs JavaScript. Everything it works out is taught in the module above.</p></noscript>
+</section>
+
+<p class="next">That is the end of this topic. Its formula cards together are a summary of the arithmetic of Premium Bonds.</p>
+<p class="next-link"><a class="fs-btn" href="/everyday/premium-bonds/">Back to Premium Bonds maths</a></p>
+</div>
+</main>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/tax-rates.js"></script>
+<script src="/assets/money-engine.js"></script>
+<script src="/assets/bonds-tools.js"></script>
+</body>
+</html>
