@@ -107,9 +107,9 @@ To change a price: **any new Stripe price must be added to `PRICE_MAP` in `worke
 
 **Games (7, free):** Countdown Numbers, Cryptarithmetic Club, Don't Press It, Memory Matrix, RPS vs Machine, Sudoku Duel, Towers of Hanoi.
 
-**Learn articles (7, all built from content files to the article standard, 14 Dec 2026; the index cards are generated from them):** How to Calculate Poker Odds, How to Calculate Pot Odds, Is Card Counting Illegal in the UK?, Overround Explained, Salary Sacrifice Explained, What Is Impermanent Loss?, Why Your Pay Rise Is Making You Poorer.
+**Learn articles (10, all built from content files to the article standard, 14 Dec 2026; the index cards are generated from them):** Each-Way Bets Explained, How to Calculate Poker Odds, How to Calculate Pot Odds, Is Card Counting Illegal in the UK?, Overround Explained, Premium Bonds Odds Explained, Rule 4 Deductions Explained, Salary Sacrifice Explained, What Is Impermanent Loss?, Why Your Pay Rise Is Making You Poorer. The three added 21 Dec 2026 (Q63) link to the racing calculators, Horse Racing Modules 3 to 5 and the Premium Bonds topic; the Rule 4 article reads its scale from the racing engine, and the Premium Bonds article its medians from the money engine on the table's draw (its prose names the December 2026 draw, to be updated with the table).
 
-**Sitemap:** 68 URLs.
+**Sitemap:** 217 URLs (21 Dec 2026).
 
 ---
 
