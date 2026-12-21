@@ -2172,3 +2172,25 @@ SUCCESS CONDITION:
 
 STOP IF: a course tool needs changes to work outside a lesson page (report what; the fix goes in lesson-tools.js or the course's tools file for both uses, not in the page); a module's example figure differs from the engine's (report both); a module has no example that suits a free page; a tool's assumed rules or defaults are not stated anywhere the page can quote; no tools.js section suits the options page.
 ```
+
+## Q69. Tools hub: the Crypto filter button names trading too (CC implements) — after #131 merges
+
+```
+TASK: Rename the tools hub's "Crypto" filter button to "Crypto & trading", to match the section heading it filters.
+
+ROOT CAUSE: #131 put the options profit calculator in the crypto section, whose heading on tools/index.html reads "Crypto & trading", but the filter button that shows that section still reads "Crypto", so a visitor looking for the options tool has no button that names it.
+
+CLASS CHECK: Local. One hand-written label in tools/index.html (line 118 at #131) disagrees with one hand-written heading on the same page; neither is generated from scripts/data/tools.js, and no other page has filter buttons.
+
+EXACT CHANGE: tools/index.html: the button with onclick="filterTools('crypto')" reads "Crypto &amp; trading". The filter key 'crypto' and the section key stay as they are.
+
+DO NOT TOUCH: the filter script and its keys; scripts/data/tools.js; the generated cards and counts; every other page.
+
+SUCCESS CONDITION:
+- `grep -n "filterTools('crypto')" tools/index.html` shows "Crypto &amp; trading".
+- The button still shows the crypto section's cards, options profit calculator included.
+- The filter row has no horizontal scroll at 390px.
+- Every test passes; the build check is clean.
+
+STOP IF: the longer label makes the filter row wrap badly or scroll at 390px (report a screenshot; "Crypto & markets" or similar is Jon's call); the button text turns out to be generated.
+```
