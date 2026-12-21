@@ -161,6 +161,20 @@ const switchOffs = () => calls.filter(([m, p, b]) => m === 'POST' && /^promotion
   assert.ok(errors.some((e) => /Upgrade promo lookup or switch-off failed/.test(e)), 'the error is logged');
 }
 
+// 5. Two codes made in the same millisecond are different (they were once made from the email and the time).
+{
+  const env = reset();
+  const realNow = Date.now, frozen = realNow();
+  Date.now = () => frozen;
+  try {
+    const first = await credit(env);
+    lookupFails = true;
+    const second = await credit(env);
+    assert.notEqual(second.promoCode, first.promoCode, 'same millisecond: a different code');
+    assert.match(first.promoCode, /^MW-[0-9A-F]{8}$/, 'the code keeps its form');
+  } finally { Date.now = realNow; }
+}
+
 console.error = realError;
 globalThis.fetch = realFetch;
-console.log('test-upgrade-credit: same credit reuses the code; a changed credit switches the old one off; a redeemed code is not reused; a lookup error still returns a code');
+console.log('test-upgrade-credit: same credit reuses the code; a changed credit switches the old one off; a redeemed code is not reused; a lookup error still returns a code; codes made in the same millisecond differ');
