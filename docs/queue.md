@@ -2294,3 +2294,66 @@ SUCCESS CONDITION: the new check passes now and fails under the mutation; every 
 
 STOP IF: the check finds a page showing a wrong year now (report it; don't fix content in this contract); the article build has the same gap and fixing it there needs changes beyond the shared check.
 ```
+
+## Q73. Car finance maths: a free Everyday topic, five modules (CC implements) — after Q72
+
+```
+TASK: Build a free Everyday Maths topic, everyday/car-finance, of five modules on the maths of hire purchase (HP) and personal contract purchase (PCP), with the money engine gaining the payment for a loan with a final lump sum (a balloon).
+
+ROOT CAUSE: Jon wants more people reaching the site and chose car finance as the next free topic after Premium Bonds (21 Dec 2026). How PCP and HP are priced, and why a lower monthly payment can cost more, is widely searched and is pure loan arithmetic the site already has, except the balloon.
+
+CLASS CHECK: Not a bug. New content on the shared free series (lesson-standard.md §Free series), and one new function in the shared engine, not in a lesson or a page: the balloon payment goes in /assets/money-engine.js with a test, so the later PCP calculator (Q74) and these modules use one sum.
+
+EXACT CHANGE:
+1. /assets/money-engine.js: `paymentWithBalloon(loan, rate, periods, balloon)`, the level monthly payment that, with a final lump sum `balloon` paid with the last payment, clears `loan` at monthly rate `rate`; rounded to the penny as `payment` is, with the same last-payment handling where `repay` needs it. scripts/test-money-engine.js: checked against a month-by-month loop for many loans, rates, terms and balloons; a balloon of 0 gives `payment`'s answer; a 0% rate gives (loan − balloon) ÷ periods.
+2. A formula function if the lesson build needs one to show the balloon payment (added once to FUNCTIONS in build-lessons.js and FORMULA_FUNCTIONS in test-lessons.js, as the standard says), or the payment worked as a result from its parts; CC's choice, stated in the report.
+3. scripts/data/everyday.js: topic { slug: 'car-finance', title: 'Car finance maths', modules: 5, description (factual, under 155 characters), notices: ['debt-notice'], related tools: [] until Q74 }.
+4. scripts/data/everyday/car-finance/01.js to 05.js, to the lesson standard. One example car runs through every module, stated as invented: a price of £18,000, a deposit of £2,000, 48 monthly payments, an APR of 9.9% (effective, turned into a monthly rate through monthlyRate, as PROJECT.md §Catalogue says APRs are), a PCP final payment (the guaranteed minimum future value) of £7,500, an option-to-purchase fee of £10, a mileage allowance of 8,000 a year and an excess-mileage charge of 10p a mile. Every other figure is a result.
+   - Module 1, What a car loan costs: the amount borrowed, the monthly rate from the APR, the HP payment, the total amount payable and the total interest; what APR includes (required fees) and what it doesn't. Source: FCA Handbook CONC (the APR rules).
+   - Module 2, Hire purchase: the car is the lender's until the last payment and the option fee; at the same APR an HP and a personal loan for the same amount cost the same, and the differences are legal (ownership, voluntary termination), not arithmetic. Source: MoneyHelper on HP.
+   - Module 3, PCP and the balloon: the PCP payment from paymentWithBalloon; why it is lower than HP's; why the PCP's total interest is higher at the same APR (the balloon is owed, and charged interest, for the whole term); the three choices at the end (pay the balloon and fee, hand the car back, part-exchange), and equity as the car's value at the end less the balloon, with two invented end values, one above and one below the balloon. Sources: MoneyHelper on PCP.
+   - Module 4, Ending early and going over the miles: the voluntary termination right (Consumer Credit Act 1974 sections 99 and 100: the hirer may end an HP or PCP agreement by returning the goods and paying up to half the total amount payable, less what is paid, plus arrears); the month in which each example agreement reaches half, worked from its payments (late for the PCP, because the balloon counts in the total amount payable); the excess-mileage charge for an invented overrun. Sources: legislation.gov.uk for sections 99 and 100; MoneyHelper.
+   - Module 5, Comparing deals: the monthly payment is not the cost; the net cost of each way to have the example car for four years (total paid, less what is owned at the end, at an invented end value stated as such); a longer term or bigger balloon lowers the payment and raises the interest, worked; a trap: comparing two deals by payment alone.
+   No product, lender or dealer is named or recommended; the topic says it teaches the arithmetic and leaves the choice to the reader. It does not cover motor finance commission claims or redress: the FCA withdrew its redress scheme on 15 December 2026 and the position is changing; the topic says nothing about it.
+5. Practice sets of 4 to 6 questions per module, every answer a result or a fixed option.
+6. Run node scripts/build.js (topic page, hub card, sitemap as the free series does); PROJECT.md §Catalogue (the topic and its five modules) and §Roadmap; directory-structure.md (everyday/car-finance/).
+7. Run the build check and every test; check the five modules and the topic page at 390px.
+
+DO NOT TOUCH: the existing money-engine functions and the seven money tools; other topics; tax-rates.js; any tool page.
+
+SUCCESS CONDITION:
+- Every test passes, including test-money-engine.js (with the new checks), test-lessons.js, test-everyday.js, test-everyday-hub.js and test-seo.js; the build check is clean.
+- The Everyday hub shows Car finance maths with five modules; each module builds open, with the debt notice.
+- No page names a lender, dealer or product, uses a phrase in marketing-phrases.js, or mentions commission claims.
+- No horizontal scroll at 390px.
+
+STOP IF: the balloon payment's month-by-month check disagrees with the closed form by more than a penny on any case (report the case); a lender's real method of charging the balloon (paid with the last payment, or a month after) would change the module's figures and the sources don't settle which to teach (report both, and Jon decides); a source above can't be reached or doesn't say what the module needs; a module needs a figure no input or engine gives.
+```
+
+## Q74. A free PCP and HP calculator (CC implements) — after Q73
+
+```
+TASK: Add tools/car-finance-calculator, a free tool page that works out the HP and PCP payments, totals and the half point for any car, price, deposit, term, APR and final payment, through the money engine, mounted the same way in Car finance Module 3.
+
+ROOT CAUSE: "PCP calculator" and "car finance calculator" are common searches; Q73 teaches the sums but gives no tool to try other figures.
+
+CLASS CHECK: Not a bug. A new tool on the shared layer: registered as `carfinance` in a new /assets/car-tools.js with /assets/lesson-tools.js, doing no sums of its own (every figure from money-engine.js: monthlyRate, payment, paymentWithBalloon), mounted on the free page with <section class="tool" data-tool="carfinance"> and on Car finance Module 3 as its lesson tool, so the page and the module run one tool.
+
+EXACT CHANGE:
+1. /assets/car-tools.js: the `carfinance` tool: inputs price, deposit, months, APR (its hint says an APR is an effective yearly rate) and final payment (0 for HP); shows, in maths boxes with plain-English lines, the monthly rate, the payment, the total amount payable, the total interest, and the month the payments reach half the total amount payable; states its assumptions above the inputs (the final payment is made with the last monthly payment; fees beyond those typed are not included). Percentages through percent(); a typed 0% APR is 0.
+2. build-lessons.js TOOLS: the tool and its scripts; Car finance Module 3's content file gains `tool: { name: 'carfinance', intro }`.
+3. tools/car-finance-calculator/index.html, built as tools-list.md requires, title "Car finance calculator: PCP and HP payments | MathsWins" (shortened if needed, searched words first), teaching text and worked examples from Car finance Modules 1 and 3's own figures, a FAQ of 4 to 6 factual questions, the debt notice through PAGE_PARTIALS, a link to the topic. A GOV.UK or legislation.gov.uk link on voluntary termination, as tools-list.md asks for a scheme or entitlement.
+4. scripts/data/tools.js: an entry in 'debt-savings' (alsoIn 'popular' if Jon agrees in his reply to this contract's report; default no), lessons car-finance/1 and car-finance/3; everyday.js car-finance related tools: ['car-finance-calculator']. Run node scripts/build.js.
+5. A test (scripts/test-car-tools.js, or in test-money-tools.js): the tool on many inputs, every line of working gives the result shown (working-check.js); the page's typed worked figures against the engine; the page carries no arithmetic of its own and no lender's name.
+6. sitemap.xml, PROJECT.md §Catalogue, directory-structure.md, tools-list.md's line listing the money tools if it should name this one.
+7. Run the build, the build check and every test; mutate one worked figure on the page and see the test fail, restored; check the page and Module 3 at 390px.
+
+DO NOT TOUCH: the engine's existing functions; the seven existing money tools; other topics and pages.
+
+SUCCESS CONDITION:
+- Every test passes, the new test included; the build check is clean.
+- The tools hub shows the new card; Car finance Modules 1 and 3 link to it and it links back; Module 3 runs the same tool.
+- No horizontal scroll at 390px.
+
+STOP IF: the tool needs a sum the engine lacks (report it; it goes in the engine with a test, not in car-tools.js); Q73's figures and the tool's disagree; lesson-tools.js needs a change for an Everyday lesson to carry a tool (report what).
+```
