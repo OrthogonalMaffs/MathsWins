@@ -108,8 +108,8 @@ tools/                              # Calculators (see tools-list.md)
   overround/
   pension-gap/
   poker-odds/
-  position-size-calculator/    # Mounts the Trading tool `possize`
   rent-vs-buy/
+  risk-per-trade-calculator/   # Mounts the Trading tool `possize`
   roulette-odds-calculator/    # Mounts the Roulette tool `wheel`
   rule-4-calculator/           # Mounts `rule4`
   salary-sacrifice/

@@ -95,7 +95,7 @@ var PAGE_PARTIALS = {
     'academy/options/index.html',
     'academy/crypto-trading/index.html',
     'tools/options-profit-calculator/index.html',
-    'tools/position-size-calculator/index.html',
+    'tools/risk-per-trade-calculator/index.html',
     'tools/black-scholes-calculator/index.html',
     'tools/apy-calculator/index.html'
   ],
@@ -110,7 +110,7 @@ var PAGE_PARTIALS = {
     'academy/trading/index.html',
     'academy/options/index.html',
     'tools/options-profit-calculator/index.html',
-    'tools/position-size-calculator/index.html',
+    'tools/risk-per-trade-calculator/index.html',
     'tools/black-scholes-calculator/index.html'
   ]
 };
