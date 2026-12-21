@@ -2194,3 +2194,39 @@ SUCCESS CONDITION:
 
 STOP IF: the longer label makes the filter row wrap badly or scroll at 390px (report a screenshot; "Crypto & markets" or similar is Jon's call); the button text turns out to be generated.
 ```
+
+## Q70. Two Learn articles: converting odds, and the Kelly criterion (CC implements)
+
+```
+TASK: Write and build two Learn articles to the article standard, learn/how-to-convert-odds and learn/kelly-criterion-explained, each linking to its free calculator (#131) and the modules that teach it.
+
+ROOT CAUSE: Jon wants more people reaching the site (20 Dec 2026). The odds converter and Kelly calculator answer the "calculator" searches; an article answers the "how to" and "explained" searches for the same subjects, giving each a second way in from search, linked both ways.
+
+CLASS CHECK: Not a bug; new content on the shared article build (article-standard.md). Every figure through inputs and results, worked in checked maths boxes; no arithmetic outside the build; sources as the standard requires.
+
+EXACT CHANGE:
+1. scripts/data/articles/how-to-convert-odds.js:
+   - title "How to convert odds: fractional, decimal and implied probability | MathsWins", shortened to under 60 keeping "How to convert odds" first;
+   - sections: what fractional and decimal prices say (profit per stake against returns per stake); fractional to decimal and back, including a price with no exact short fraction, as Sports Betting Module 1 works it; implied probability from either; profit and returns on a stake; a trap: why the implied chances of a whole market add to more than 100%, in a paragraph, linking to overround-explained rather than repeating it; American (moneyline) prices only if Module 1 or the betting engine covers them, otherwise left out and not mentioned;
+   - worked examples from Sports Betting Module 1's own figures;
+   - hub betting; related: tools odds-converter and overround, course sports-betting, lessons sports-betting/1 and sports-betting/2.
+2. scripts/data/articles/kelly-criterion-explained.js:
+   - title "The Kelly criterion explained: how much to stake | MathsWins", shortened to under 60 if needed;
+   - sections: the question Kelly answers (a share of a bankroll, not a stake in pounds); edge and odds, and the formula; a worked example from Sports Betting Module 10; why staking more than Kelly grows more slowly and, beyond twice Kelly, shrinks the bankroll; half Kelly and what an over-confident chance does, as the module shows it; with no edge, stake nothing; where it comes from, in a sentence, cited (Kelly's 1956 paper);
+   - worked examples from Sports Betting Module 10's own figures; nothing that says or implies the reader has an edge;
+   - hub betting; related: tool kelly-criterion-calculator, course sports-betting, lessons sports-betting/10 and sports-betting/12.
+3. Each article: sources as `sources` with publisher, title, url and checked date (Kelly: J. L. Kelly Jr., "A New Interpretation of Information Rate", Bell System Technical Journal, 1956, at a stable address for the paper); a factual claim with no source is cut; a FAQ of 4 to 6 questions; a closing line saying it is not advice; the gambling notice on both through PAGE_PARTIALS.
+4. Run node scripts/build.js (Learn hub cards and module links are generated); sitemap.xml (two addresses); PROJECT.md §Catalogue; directory-structure.md.
+5. Run the build check and every test; check both pages at 390px.
+
+DO NOT TOUCH: the calculators, the course and its modules, the engines; other articles, overround-explained included.
+
+SUCCESS CONDITION:
+- Every test passes, including test-articles.js, test-seo.js and test-lesson-links.js; the build check is clean.
+- The Learn hub shows both articles under betting.
+- Sports Betting Modules 1, 2, 10 and 12 each show a link to the article that names them.
+- Neither page uses a phrase in marketing-phrases.js, and neither says a reader can expect to win.
+- No horizontal scroll at 390px.
+
+STOP IF: a module's figure differs from the engine's (report both); a section needs a figure no module or engine works (report which, rather than adding arithmetic); no stable address for Kelly's paper can be found (report what was found; the citation may then name the journal issue without a link only if the article standard allows it); a title cannot fit under 60 characters with its searched words first.
+```
