@@ -82,6 +82,8 @@ tools/                              # Calculators (see tools-list.md)
   crypto-liquidation/
   debt-snowball/
   dividend-vs-salary/
+  dutching-calculator/         # Mounts the Horse Racing tool `dutch`, as free-bet-calculator/ mounts `freebet`
+  each-way-calculator/         # Mounts `eachway`
   emergency-fund/
   free-bet-calculator/
   habit-cost/
@@ -89,12 +91,14 @@ tools/                              # Calculators (see tools-list.md)
   invoice-tax-reserve/
   ir35-calculator/
   life-insurance/
+  lucky-15-calculator/         # Mounts `multiples`
   mileage-expenses/
   mortgage-overpayment/
   overround/
   pension-gap/
   poker-odds/
   rent-vs-buy/
+  rule-4-calculator/           # Mounts `rule4`
   salary-sacrifice/
   savings-goal/
   self-employment-tax/
