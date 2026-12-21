@@ -2105,3 +2105,28 @@ SUCCESS CONDITION:
 
 STOP IF: the old link appears anywhere a generator does not reach (report where).
 ```
+
+## Q67. Premium Bonds pages name their draw from the table, with a check that every page names the table's draw (CC implements) — after Q66
+
+```
+TASK: Make the four Premium Bonds modules read the draw month from assets/tax-rates.js as the article now does, and add a test that fails if any page names an NS&I draw other than the table's.
+
+ROOT CAUSE: #128 moved the Premium Bonds article's draw month to the table, but the four modules in scripts/data/everyday/premium-bonds/ still type "December 2026", and the article's NS&I source is the December 2026 press release by name. When the table moves to a later draw, the figures follow and these words don't.
+
+CLASS CHECK: Yes: the same typed date in five places beside figures read from the table. The fix is the shared path #128 used for the article (the draw read by path), applied to the modules, plus one test across every page that quotes NS&I's figures: the source and the prose must name the table's draw. The source's title and address stay typed (they are the document that was read), but the test makes them fail when the table moves, so they are updated with it.
+
+EXACT CHANGE:
+1. scripts/data/everyday/premium-bonds/01.js to 04.js: every "December 2026" draw reference comes from the table by the path the article uses; no typed draw month remains in their prose.
+2. A test (in scripts/test-tax-rates.js or a new scripts/test-bonds-draw.js): every built page that reads premiumBonds figures, and its sources list, names only the table's draw month and year; a scratch change of the table's draw makes it fail until the sources are updated.
+3. Mutation: type "November 2026" into one module's prose: the test fails; restored.
+4. Run node scripts/build.js, the build check and every test.
+
+DO NOT TOUCH: the figures and the engine; the article's other text; other topics.
+
+SUCCESS CONDITION:
+- `grep -rn "December 2026" scripts/data/everyday/premium-bonds` finds nothing.
+- The new test passes now and fails under the mutation.
+- Every test passes; the build check is clean.
+
+STOP IF: a page names a draw for another reason (a history of rate changes, say), in which case report it and leave it typed with a stated exception in the test.
+```
