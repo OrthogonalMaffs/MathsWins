@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rule 4 deductions explained: non-runners | MathsWins</title>
+<meta name="description" content="What a Rule 4 deduction is: why a non-runner changes the other prices, the Tattersalls scale in full, settling a bet, and several withdrawals.">
+<link rel="canonical" href="https://mathswins.co.uk/learn/rule-4-deductions-explained/">
+<meta property="og:title" content="Rule 4 deductions explained: non-runners">
+<meta property="og:description" content="What a Rule 4 deduction is: why a non-runner changes the other prices, the Tattersalls scale in full, settling a bet, and several withdrawals.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/learn/rule-4-deductions-explained/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Rule 4 deductions explained: non-runners","description":"What a Rule 4 deduction is: why a non-runner changes the other prices, the Tattersalls scale in full, settling a bet, and several withdrawals.","url":"https://mathswins.co.uk/learn/rule-4-deductions-explained/","inLanguage":"en-GB","dateModified":"2026-12-21","isAccessibleForFree":true,"author":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"publisher":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a Rule 4 deduction?","acceptedAnswer":{"@type":"Answer","text":"A cut in the winnings of a bet struck at a fixed price before a horse was withdrawn: a number of pence in each pound of winnings, set by the withdrawn horse's price on the Tattersalls scale."}},{"@type":"Question","name":"Does Rule 4 come off the stake?","acceptedAnswer":{"@type":"Answer","text":"No. It comes off the winnings only. £10 at 4/1 with a 2/1 non-runner keeps £28.00 of the £40.00 winnings and returns £38.00."}},{"@type":"Question","name":"How much is deducted for a 2/1 non-runner?","acceptedAnswer":{"@type":"Answer","text":"30p in each pound of winnings."}},{"@type":"Question","name":"What happens if two horses are withdrawn?","acceptedAnswer":{"@type":"Answer","text":"Their deductions are added together, up to a limit of 90p in the pound."}},{"@type":"Question","name":"Does Rule 4 apply to Starting Price bets?","acceptedAnswer":{"@type":"Answer","text":"Not when there is time to form a new market: the Starting Price is formed after the withdrawal. When there is not, the same scale applies."}}]}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-articles.js from scripts/data/articles/rule-4-deductions-explained.js. Do not edit by hand. -->
+<main class="lesson article">
+
+<div class="kicker"><a href="/learn/">Learn</a> · Checked 21 December 2026</div>
+<h1>Rule 4 deductions explained: non-runners</h1>
+<p class="sub">Why a horse withdrawn before the off cuts the winnings on bets already struck, how much the Tattersalls scale takes, and what it leaves out.</p>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>When a horse is withdrawn, the rest had better chances than their prices said, so Rule 4 takes a set number of pence from each pound of winnings, by the withdrawn horse's price.</p></div>
+
+<h2>Why a withdrawal changes the other prices</h2>
+<p>A price says what chance the bookmaker gives a horse: at 2/1, one in 2 + 1, about 33.3%. When a horse at 2/1 is withdrawn after the betting has formed, the horses left had, between them, only about 66.7% of the chances. Now they share all of it, so each one's chance has gone up, and the price it was backed at is longer than it would be now.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Rule 4</dfn> puts that right for bets already struck at a fixed price: it takes a number of pence from each pound of winnings, set by the withdrawn horse's price at the time it was withdrawn.</p></div>
+<p>The deduction comes off the winnings only. The stake is returned in full.<sup><a href="#src-tatts">1</a></sup></p>
+
+<h2>The Tattersalls scale</h2>
+<p>The scale is in Rule 4(C) of the Tattersalls Committee's rules.<sup><a href="#src-tatts">1</a></sup></p>
+<div class="tw"><table><thead><tr><th>Withdrawn horse's price</th><th>Deduction per pound of winnings</th></tr></thead>
+<tbody><tr><td>1/9 or shorter</td><td>90p</td></tr><tr><td>2/11 to 2/17</td><td>85p</td></tr><tr><td>1/4 to 1/5</td><td>80p</td></tr><tr><td>3/10 to 2/7</td><td>75p</td></tr><tr><td>2/5 to 1/3</td><td>70p</td></tr><tr><td>8/15 to 4/9</td><td>65p</td></tr><tr><td>8/13 to 4/7</td><td>60p</td></tr><tr><td>4/5 to 4/6</td><td>55p</td></tr><tr><td>20/21 to 5/6</td><td>50p</td></tr><tr><td>1/1 to 6/5</td><td>45p</td></tr><tr><td>5/4 to 6/4</td><td>40p</td></tr><tr><td>8/5 to 7/4</td><td>35p</td></tr><tr><td>9/5 to 9/4</td><td>30p</td></tr><tr><td>12/5 to 3/1</td><td>25p</td></tr><tr><td>16/5 to 4/1</td><td>20p</td></tr><tr><td>9/2 to 11/2</td><td>15p</td></tr><tr><td>6/1 to 9/1</td><td>10p</td></tr><tr><td>10/1 to 14/1</td><td>5p</td></tr><tr><td>Longer than 14/1</td><td>None</td></tr></tbody></table></div>
+
+<h2>Settling a bet</h2>
+<p>Take £10 at 4/1. A horse at 2/1 is withdrawn after the bet is struck, and your horse wins. On the scale, 2/1 is 30p in the pound.</p>
+<div class="box example"><span class="tag">Worked example: one withdrawal</span>
+<div class="mb">Winnings:
+  £10 × 4 ÷ 1 = £40.00
+Kept:
+  £40.00 × (100 − 30) ÷ 100
+  = £28.00
+Returns: £10 + £28.00 = £38.00</div>
+<p class="pln">The deduction takes £12.00 of the £40.00 winnings. With the stake back, the bet returns £38.00 instead of £50.00.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Does the 30p in the pound come off the £50.00 the bet would have returned?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> It comes off the winnings only, £40.00 here. The stake comes back in full.</p>
+</details></div>
+
+<h2>Several withdrawals, and the limit</h2>
+<p>When more than one horse is withdrawn, the deductions are added together, up to a limit of 90p in the pound.<sup><a href="#src-tatts">1</a></sup></p>
+<div class="box example"><span class="tag">Worked example: two withdrawals</span>
+<div class="mb">At 30p and 10p:
+  30 + 10 = 40 pence
+Kept:
+  £40.00 × (100 − 40) ÷ 100
+  = £24.00</div>
+<p class="pln">Withdrawals at 2/1 and 6/1 take 40p in the pound between them, leaving £24.00 of the £40.00 winnings.</p></div>
+<div class="box example"><span class="tag">Worked example: over the limit</span>
+<div class="mb">1/3 and 5/4 withdrawn:
+  70 + 40 = 110 pence
+Most allowed: 90 pence
+Kept:
+  £40.00 × (100 − 90) ÷ 100
+  = £4.00</div>
+<p class="pln">The two deductions add up to 110p, more than the limit, so 90p is taken: 10p of each pound of winnings is kept.</p></div>
+
+<h2>Each-way bets and Starting Price bets</h2>
+<p>On an each-way bet, the deduction comes off the winnings of both parts, the win part and the place part.<sup><a href="#src-tatts">1</a></sup></p>
+<p>A bet struck at the Starting Price has no deduction, because the Starting Price is formed after the withdrawal and already reflects the smaller field; when there is no time to form a new market, the same scale applies.<sup><a href="#src-tatts">1</a></sup></p>
+
+<h2>What the table does not cover</h2>
+<p>Each row of the scale is a run of prices. A price that falls between two rows, such as 3/7, which is longer than 2/5 and shorter than 4/9, is on neither, and the table does not say how to settle it. How such a bet is settled is the bookmaker's to say; this article does not guess.</p>
+
+<h2>Questions people ask</h2>
+<h3>What is a Rule 4 deduction?</h3>
+<p>A cut in the winnings of a bet struck at a fixed price before a horse was withdrawn: a number of pence in each pound of winnings, set by the withdrawn horse's price on the Tattersalls scale.</p>
+<h3>Does Rule 4 come off the stake?</h3>
+<p>No. It comes off the winnings only. £10 at 4/1 with a 2/1 non-runner keeps £28.00 of the £40.00 winnings and returns £38.00.</p>
+<h3>How much is deducted for a 2/1 non-runner?</h3>
+<p>30p in each pound of winnings.</p>
+<h3>What happens if two horses are withdrawn?</h3>
+<p>Their deductions are added together, up to a limit of 90p in the pound.</p>
+<h3>Does Rule 4 apply to Starting Price bets?</h3>
+<p>Not when there is time to form a new market: the Starting Price is formed after the withdrawal. When there is not, the same scale applies.</p>
+
+<h2>Sources</h2>
+<ol class="sources">
+<li id="src-tatts">Tattersalls Committee (The Jockey Club), <a href="https://int.thejockeyclub.co.uk/globalassets/racecourses/sandown-park/plan-your-day/tatts_rules_each_way_betting_terms_jan_2015.pdf">Rules on Betting and Racecourse Each Way Terms, issued 1 January 2015</a>. Checked 19 December 2026.</li>
+</ol>
+
+<p class="next">This is a mathematical education article, not betting advice. Every race and price on this page is an example.</p>
+</main>
+<h2 class="fs-band">More on MathsWins</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/horse-racing/"><span class="fs-tile-title">Horse Racing Maths</span><span class="fs-tile-desc">The book on a race, each-way terms, Rule 4 and dead heats, forecasts, multiples and pools, worked out exactly.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/tools/rule-4-calculator/"><span class="fs-tile-title">Rule 4 calculator</span><span class="fs-tile-desc">A withdrawn horse's Rule 4 deduction from the Tattersalls scale, for one or two non-runners, and what a winning bet returns.</span><span class="fs-tile-foot">Open the tool</span></a>
+<a class="fs-tile" href="/tools/each-way-calculator/"><span class="fs-tile-title">Each way calculator</span><span class="fs-tile-desc">What an each-way bet returns if the horse wins or is placed, with the place terms set by the runners and the race type.</span><span class="fs-tile-foot">Open the tool</span></a>
+</div>
+<h2 class="fs-band">Modules that teach this</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/horse-racing/module-5/"><span class="fs-tile-title">Rule 4 deductions</span><span class="fs-tile-desc">Rule 4 in horse racing: why a non-runner changes the other prices, the Tattersalls scale of deductions, several withdrawals, and settling a bet.</span><span class="fs-tile-foot">Horse Racing Maths, module 5</span></a>
+</div>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+</body>
+</html>

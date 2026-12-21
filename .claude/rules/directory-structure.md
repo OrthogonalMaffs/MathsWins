@@ -119,10 +119,13 @@ games/                              # Games, one single-file page each
 
 learn/                              # Articles
   index.html                        # Hub; its article cards generated from scripts/data/articles/ by scripts/build-articles.js
+  each-way-bets-explained/          # Built, as salary-sacrifice-explained/
   how-to-calculate-poker-odds/      # Built, as salary-sacrifice-explained/
   how-to-calculate-pot-odds/        # Built, as salary-sacrifice-explained/
   is-card-counting-illegal-uk/      # Built, as salary-sacrifice-explained/
   overround-explained/              # Built, as salary-sacrifice-explained/
+  premium-bonds-odds-explained/     # Built, as salary-sacrifice-explained/; medians from money-engine.js at build time
+  rule-4-deductions-explained/      # Built, as salary-sacrifice-explained/; scale from racing-engine.js
   salary-sacrifice-explained/       # Built by scripts/build-articles.js from scripts/data/articles/ (article-standard.md); never edited by hand
   pay-rises-prices-and-frozen-tax-thresholds/  # Built, as salary-sacrifice-explained/ (moved 15 Dec 2026)
   what-is-impermanent-loss/         # Built, as salary-sacrifice-explained/
