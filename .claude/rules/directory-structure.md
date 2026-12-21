@@ -128,7 +128,9 @@ learn/                              # Articles
   each-way-bets-explained/          # Built, as salary-sacrifice-explained/
   how-to-calculate-poker-odds/      # Built, as salary-sacrifice-explained/
   how-to-calculate-pot-odds/        # Built, as salary-sacrifice-explained/
+  how-to-convert-odds/              # Built, as salary-sacrifice-explained/; Sports Betting Module 1's figures
   is-card-counting-illegal-uk/      # Built, as salary-sacrifice-explained/
+  kelly-criterion-explained/        # Built, as salary-sacrifice-explained/; Sports Betting Module 10's figures
   overround-explained/              # Built, as salary-sacrifice-explained/
   premium-bonds-odds-explained/     # Built, as salary-sacrifice-explained/; medians from money-engine.js at build time
   rule-4-deductions-explained/      # Built, as salary-sacrifice-explained/; scale from racing-engine.js

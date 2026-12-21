@@ -75,7 +75,9 @@ var PAGE_PARTIALS = {
     'learn/is-card-counting-illegal-uk/index.html',
     'learn/overround-explained/index.html',
     'learn/each-way-bets-explained/index.html',
-    'learn/rule-4-deductions-explained/index.html'
+    'learn/rule-4-deductions-explained/index.html',
+    'learn/how-to-convert-odds/index.html',
+    'learn/kelly-criterion-explained/index.html'
   ],
   'crypto-notice': [
     'academy/crypto-trading/index.html',
