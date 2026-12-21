@@ -2080,3 +2080,28 @@ SUCCESS CONDITION:
 
 STOP IF: a direct Stripe link exists on a page no builder or shared script reaches (report where); the table holds no draw field for Premium Bonds in a form the article can read (report its shape before adding one).
 ```
+
+## Q66. Swap the Annual Premium link to the one-off pass's working link (CC implements; Worker change) — after Q65, or before it if Q65 is still running
+
+```
+TASK: Replace the Annual Premium Payment Link https://buy.stripe.com/5kQ4gs9ff8xN9J18iRcwg0R with https://buy.stripe.com/bJe3co0IJ4hx6wP8iRcwg0S in assets/pricing.js and the Worker's ANNUAL_LINK, everywhere either holds it.
+
+ROOT CAUSE: The link Q64 installed (…0R, created 21 Dec 2026 11:06) was attached in Stripe to the yearly subscription price, not to the one-off pass price price_1Up4NF5tIQAZCUbi7MyK0Hly; when Jon archived the yearly price, Stripe deactivated it. Every "Get Annual" button now leads to a dead link. Jon created a new link from the one-off price on 21 Dec 2026 (…0S).
+
+CLASS CHECK: No: a data correction. The link is held in pricing.js (the one place for the site) and the Worker's copy, which test-price-map.mjs checks against pricing.js; changing both and running that test is the whole fix.
+
+EXACT CHANGE:
+1. assets/pricing.js: links.annual = 'https://buy.stripe.com/bJe3co0IJ4hx6wP8iRcwg0S'.
+2. cloudflare-worker/worker.js: ANNUAL_LINK = the same.
+3. Any test that types the old link (test-price-map.mjs, test-upgrade-credit.mjs) follows; node scripts/build.js rewrites every data-link href.
+4. Run the build check and every test.
+
+DO NOT TOUCH: price IDs, PRICE_MAP, PREMIUM_365_DAY_PRICES, the Lifetime link, any other link.
+
+SUCCESS CONDITION:
+- `grep -rn "5kQ4gs9ff8xN9J18iRcwg0R" --exclude-dir=docs .` finds nothing; `grep -c "bJe3co0IJ4hx6wP8iRcwg0S"` gives 1 in assets/pricing.js and 1 in cloudflare-worker/worker.js.
+- Every test passes; the build check is clean.
+- The report says worker.js changed and gives the commit for Jon to paste.
+
+STOP IF: the old link appears anywhere a generator does not reach (report where).
+```
