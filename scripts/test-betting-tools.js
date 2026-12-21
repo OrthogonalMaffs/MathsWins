@@ -372,6 +372,59 @@ if (TOOLS.indexOf('inplay') !== -1) {
   });
 })();
 
+// The Asian handicap, lay bet and hedge bet calculator pages mount the asian, exchange and hedge tools, and their
+// worked examples, from Modules 9, 13 and 15, are written by hand: every figure must be what the engine gives.
+(function () {
+  var E = context.mwBetting, N2 = context.mwNumbers, page = require('./free-tool-page.js').freeToolPageProblems;
+  function gbp(x) { return '£' + N2.decimals(x, 2); }
+  function pc(x, n) { return N2.decimals(x * 100, n) + '%'; }
+  function d(x, n) { return N2.decimals(x, n); }
+
+  var h = 1.620, a = 0.968, lb = E.asianSplit(0, h, a), half = E.asianSplit(-0.5, h, a), one = E.asianSplit(-1, h, a), q = E.asianSplit(-0.75, h, a);
+  failures.push.apply(failures, page('asian-handicap-calculator', 'asian', [
+    'Wins by 2+: both halves win\n  £10 × 2.05 = ' + gbp(10 * E.asianReturn(-0.75, 2, 2.05)),
+    '  £10 ÷ 2 × 2.05 + £10 ÷ 2\n  = ' + gbp(10 * E.asianReturn(-0.75, 1, 2.05)),
+    '  win ' + pc(lb.won, 2) + ', push ' + pc(lb.pushed, 2) + '\n  (1 − ' + pc(lb.pushed, 2) + ') ÷ ' + pc(lb.won, 2) + '\n  = ' + d(E.asianFair(0, h, a), 2),
+    '  (' + pc(half.won, 2) + ' + ' + pc(one.won, 2) + ') ÷ 2\n  = ' + pc(q.won, 2) + ' won\n  ' + pc(one.pushed, 2) + ' ÷ 2 = ' + pc(q.pushed, 2) + ' pushed\n  (1 − ' + pc(q.pushed, 2) + ') ÷ ' + pc(q.won, 2) + '\n  = ' + d(E.asianFair(-0.75, h, a), 2),
+    'falls from ' + d(E.asianFair(-0.5, h, a), 2) + ' for the plain win to ' + d(E.asianFair(0, h, a), 2) + ' at level ball',
+    'each £1 at 2.05 returns ' + gbp(q.won * 2.05 + q.pushed) + ' on average',
+    // The FAQ
+    '£10 at 2.05 returns ' + gbp(10 * E.asianReturn(-0.75, 1, 2.05)),
+    'wins ' + pc(lb.won, 2) + ' and pushes ' + pc(lb.pushed, 2) + ': a fair price of ' + d(E.asianFair(0, h, a), 2)
+  ]));
+  if (E.asianReturn(-1, 1, 2.05) !== 1 || E.asianSplit(-0.5, h, a).pushed !== 0) failures.push('asian-handicap-calculator: the page says a one-goal win at −1 pushes and a half-goal line never pushes');
+
+  var c = 0.05, after = E.afterCommission(3.06, c), layBe = (1 - c) / (3.10 - c);
+  failures.push.apply(failures, page('lay-bet-calculator', 'exchange', [
+    '  £10 × (3.06 − 1) × (1 − 5%)\n  = ' + gbp(10 * (after - 1)) + '\nAs a bookmaker\'s price:\n  1 + (3.06 − 1) × (1 − 5%)\n  = ' + d(after, 3),
+    '  £10 × (1 − 5%) = ' + gbp(10 * (1 - c)) + '\nResult happens: lose the liability\n  £10 × (3.10 − 1) = ' + gbp(E.liability(10, 3.10)),
+    '  1 ÷ ' + d(after, 3) + ' = ' + pc(E.breakEven(3.06, c), 1),
+    '  (1 − 5%) ÷ (3.10 − 5%)\n  = ' + pc(layBe, 1),
+    'imply ' + pc(E.book([2.26, 3.10, 4.20]), 1),
+    // The FAQ
+    'has a liability of ' + gbp(E.liability(10, 3.10)),
+    'At 5% commission, 3.06 is worth ' + d(after, 3)
+  ]));
+  // The lay breaks even where the result happens (1 − c) ÷ (price − c) of the time.
+  if (Math.abs(layBe * (-E.liability(1, 3.10)) + (1 - layBe) * (1 - c)) > 1e-12) failures.push('lay-bet-calculator: the lay\'s break-even chance should leave it even on average');
+
+  var ls = E.equalLay(10, 5, 2.52, c), locked = E.equalLayResult(10, 5, 2.52, c), fair = E.fairCashOut(10, 5, 1 / 2.52);
+  var ls2 = E.equalLay(10, 5, 7, c), locked2 = E.equalLayResult(10, 5, 7, c);
+  failures.push.apply(failures, page('hedge-bet-calculator', 'hedge', [
+    '  £10 × 5.00 ÷ (2.52 − 5%)\n  = ' + gbp(ls) + '\nEither way:\n  ' + gbp(ls) + ' × (1 − 5%) − £10\n  = ' + gbp(locked),
+    'Chance now: 1 ÷ 2.52 = ' + pc(1 / 2.52, 1) + '\nWorth on average:\n  £10 × 5.00 ÷ 2.52 − £10\n  = ' + gbp(fair - 10) + '\nHedged: ' + gbp(locked) + ' either way\nGiven up: ' + gbp(fair - 10 - locked),
+    'gives a lay of ' + gbp(ls2) + ' and fixes a loss of ' + gbp(-locked2),
+    '  £10 × 5.00 ÷ 2.52 = ' + gbp(fair) + '\nOffered: £18, ' + pc(18 / fair, 0) + ' of fair\nHedging yourself: £10 + ' + gbp(locked) + '\n  = ' + gbp(10 + locked) + ' back either way',
+    'An offer of £18 is ' + gbp(fair - 18) + ' short of that',
+    // The FAQ
+    'that is ' + gbp(ls) + ', which leaves ' + gbp(locked) + ' either way',
+    'fixes a loss of ' + gbp(-locked2) + ' either way'
+  ]));
+  // The lay stake makes both outcomes the same.
+  if (Math.abs((10 * 4 - ls * 1.52) - locked) > 1e-9) failures.push('hedge-bet-calculator: the hedge should leave the same result if the team wins');
+  if (use('hedge', ['10', '5.00', '2.52', '5', '18']).lines.join('\n').indexOf(gbp(ls)) === -1) failures.push('hedge: with the page\'s example it should show ' + gbp(ls));
+})();
+
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-betting-tools.js'); });
 
 if (failures.length) {

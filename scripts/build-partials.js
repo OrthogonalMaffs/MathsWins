@@ -70,6 +70,10 @@ var PAGE_PARTIALS = {
     'tools/lottery-odds-calculator/index.html',
     'tools/roulette-odds-calculator/index.html',
     'tools/blackjack-strategy-calculator/index.html',
+    'tools/martingale-calculator/index.html',
+    'tools/asian-handicap-calculator/index.html',
+    'tools/lay-bet-calculator/index.html',
+    'tools/hedge-bet-calculator/index.html',
     'learn/how-to-calculate-poker-odds/index.html',
     'learn/how-to-calculate-pot-odds/index.html',
     'learn/is-card-counting-illegal-uk/index.html',
@@ -83,13 +87,17 @@ var PAGE_PARTIALS = {
     'academy/crypto-trading/index.html',
     'tools/crypto-liquidation/index.html',
     'tools/impermanent-loss/index.html',
-    'learn/what-is-impermanent-loss/index.html'
+    'learn/what-is-impermanent-loss/index.html',
+    'tools/apy-calculator/index.html'
   ],
   'nfa-notice': [
     'academy/trading/index.html',
     'academy/options/index.html',
     'academy/crypto-trading/index.html',
-    'tools/options-profit-calculator/index.html'
+    'tools/options-profit-calculator/index.html',
+    'tools/position-size-calculator/index.html',
+    'tools/black-scholes-calculator/index.html',
+    'tools/apy-calculator/index.html'
   ],
   // Trading and Options teach leveraged products (Jon, 13 Dec 2026); Crypto
   // Trading's own notice already says "Capital at risk."
@@ -101,7 +109,9 @@ var PAGE_PARTIALS = {
   'risk-notice': [
     'academy/trading/index.html',
     'academy/options/index.html',
-    'tools/options-profit-calculator/index.html'
+    'tools/options-profit-calculator/index.html',
+    'tools/position-size-calculator/index.html',
+    'tools/black-scholes-calculator/index.html'
   ]
 };
 

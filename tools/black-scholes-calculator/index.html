@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black-Scholes calculator: option price | MathsWins</title>
+<meta name="description" content="The Black-Scholes price of a European call and put from the share price, strike, time, volatility and interest rate, with d₁, d₂ and N worked.">
+<meta property="og:title" content="Black-Scholes calculator: option price">
+<meta property="og:description" content="The Black-Scholes price of a European call and put from the share price, strike, time, volatility and interest rate, with d₁, d₂ and N worked.">
+<meta property="og:url" content="https://mathswins.co.uk/tools/black-scholes-calculator/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta property="og:type" content="website">
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<link rel="stylesheet" href="/assets/content.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Black-Scholes calculator: option price">
+<meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
+<link rel="canonical" href="https://mathswins.co.uk/tools/black-scholes-calculator/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Black-Scholes Calculator","url":"https://mathswins.co.uk/tools/black-scholes-calculator/","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the Black-Scholes formula?","acceptedAnswer":{"@type":"Answer","text":"Call = S × N(d₁) − K e^(−rT) × N(d₂), with d₁ = (ln(S ÷ K) + (r + σ² ÷ 2) × T) ÷ (σ√T) and d₂ = d₁ − σ√T. The put follows from put-call parity: put = call − S + K e^(−rT)."}},{"@type":"Question","name":"What does N(d₂) mean?","acceptedAnswer":{"@type":"Answer","text":"The chance that a call ends in the money in the model's risk-neutral world, where the share grows on average only as fast as money in the bank. It is not the real chance, which nobody knows exactly."}},{"@type":"Question","name":"What is a three-month at-the-money call worth?","acceptedAnswer":{"@type":"Answer","text":"With a £100 share and strike, 20% volatility and a 4% rate, the model gives £4.49 for the call and £3.49 for the put."}},{"@type":"Question","name":"Does doubling the volatility double the price?","acceptedAnswer":{"@type":"Answer","text":"Nearly, not exactly. In the example the call goes from £4.49 at 20% to £8.43 at 40%."}},{"@type":"Question","name":"Is the Black-Scholes price what an option is worth?","acceptedAnswer":{"@type":"Answer","text":"It is what the model gives under its assumptions: a fixed volatility, smooth moves, no costs, a fixed rate and European exercise with no dividends. Real markets break all of them, so it is a reference, not a forecast."}}]}
+</script>
+</head>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
+<script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="×">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Black-Scholes calculator</span></p>
+<h1>Black-Scholes calculator</h1>
+<p>Type the share price, the strike, the time to expiry, the volatility and the interest rate. The calculator works d₁ and d₂, the two values of N, and the Black-Scholes price of the call and the put.</p>
+<p class="fs-start"><a class="fs-btn" href="/academy/options/">Options Maths course</a></p>
+</div>
+<div class="container">
+
+<p><strong>What it works out:</strong> a model price for a European option on a share with no dividends, in a model where the log of the share price moves smoothly with a fixed volatility and money earns a fixed rate. Real markets break every one of those assumptions, so the price is a reference, not a forecast.</p>
+
+<div class="lesson">
+<section class="tool" data-tool="bsprice">
+<h2>Black-Scholes calculator</h2>
+<div class="tool-ui"></div>
+<noscript><p>This calculator needs JavaScript. The maths it uses is set out below.</p></noscript>
+</section>
+</div>
+
+<div class="how-section">
+<h2>The formula</h2>
+<p><strong>N(x)</strong> is the share of a standard normal curve below x standard deviations: N(0) is 50%. <strong>d₁</strong> and <strong>d₂</strong> are two distances, in standard deviations of the log price at expiry, that the formula feeds to N. S is the share price, K the strike, T the years to expiry, r the yearly rate taken continuously and σ the volatility.</p>
+<div class="mb">Call = S × N(d₁) − K e^(−rT) × N(d₂)
+d₁ = (ln(S ÷ K)
+  + (r + σ² ÷ 2) × T) ÷ (σ√T)
+d₂ = d₁ − σ√T
+Put = call − S + K e^(−rT)</div>
+<div class="pln">K e^(−rT) is the strike's value today. The put comes from the call by put-call parity, without a second formula.</div>
+<h3>Worked example: £100 share, £100 strike, three months</h3>
+<p>Volatility 20% a year, and money earning 4% a year, taken continuously. Three months is 0.25 of a year, and its square root is 0.5.</p>
+<div class="mb">σ√T: 0.20 × 0.5 = 0.1
+d₁: (0 + (0.04 + 0.02) × 0.25) ÷ 0.1
+  = 0.1500
+d₂: 0.1500 − 0.1 = 0.0500
+N(d₁) = 0.5596, N(d₂) = 0.5199
+Strike today: £100 × e^(−0.01)
+  = £99.0050
+Call: £100 × N(d₁)
+  − £99.0050 × N(d₂)
+  = £55.9618 − £51.4765
+  = £4.49
+Put: £4.4852 − £100 + £99.0050
+  = £3.49</div>
+<div class="pln">The call is worth £4.49 and the put £3.49. Both are at the money, so all of each price is time value. The pieces are kept to four places so that the subtraction gives the price to the penny.</div>
+<p>Doubling the volatility to 40% takes the call to £8.43: close to twice £4.49, but not exactly. N(d₂), 0.5199 here, is the chance of ending in the money in the model's risk-neutral world, where the share grows on average only as fast as money in the bank; it is not a forecast of the real chance.</p>
+<h2>What the model assumes</h2>
+<table><thead><tr><th>The model assumes</th><th>Real markets</th></tr></thead><tbody>
+<tr><td>A fixed volatility</td><td>Volatility changes, and options at different strikes trade at different implied volatilities.</td></tr>
+<tr><td>The log price moves smoothly, like a normal curve</td><td>Prices jump, and large moves come more often than a normal curve allows.</td></tr>
+<tr><td>No costs, and trading at any moment</td><td>Spreads and commissions are paid, and markets close.</td></tr>
+<tr><td>A fixed interest rate</td><td>Rates change; for a few months the effect is small.</td></tr>
+<tr><td>European exercise, no dividends</td><td>Many traded share options can be exercised early, and many shares pay dividends.</td></tr>
+</tbody></table>
+</div>
+
+<div class="cta-card">
+<h3>Options Maths</h3>
+<p>The maths of options: payoffs, price ranges, trees, Black-Scholes, the Greeks, implied volatility, strategies and risk. Module 4 covers the Black-Scholes price. Module 1 is free.</p>
+<a href="/academy/options/" class="cta-link">See the course →</a>
+</div>
+
+<div class="rg">
+<p>This is a maths education tool, not financial advice. A Black-Scholes price is a model's price, not a forecast of what an option will be worth.</p>
+</div>
+
+</div>
+
+<div class="faq-section">
+<h2 class="faq-title">Frequently asked questions</h2>
+<details class="faq-item"><summary>What is the Black-Scholes formula?</summary><p>Call = S × N(d₁) − K e^(−rT) × N(d₂), with d₁ = (ln(S ÷ K) + (r + σ² ÷ 2) × T) ÷ (σ√T) and d₂ = d₁ − σ√T. The put follows from put-call parity: put = call − S + K e^(−rT).</p></details>
+<details class="faq-item"><summary>What does N(d₂) mean?</summary><p>The chance that a call ends in the money in the model's risk-neutral world, where the share grows on average only as fast as money in the bank. It is not the real chance, which nobody knows exactly.</p></details>
+<details class="faq-item"><summary>What is a three-month at-the-money call worth?</summary><p>With a £100 share and strike, 20% volatility and a 4% rate, the model gives £4.49 for the call and £3.49 for the put.</p></details>
+<details class="faq-item"><summary>Does doubling the volatility double the price?</summary><p>Nearly, not exactly. In the example the call goes from £4.49 at 20% to £8.43 at 40%.</p></details>
+<details class="faq-item"><summary>Is the Black-Scholes price what an option is worth?</summary><p>It is what the model gives under its assumptions: a fixed volatility, smooth moves, no costs, a fixed rate and European exercise with no dividends. Real markets break all of them, so it is a reference, not a forecast.</p></details>
+</div>
+<!-- LESSON-LINKS -->
+<h2 class="fs-band">Modules that teach this</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/options/module-4/"><span class="fs-tile-title">The Black-Scholes price</span><span class="fs-tile-desc">The Black-Scholes formula piece by piece: a call priced by hand, the put from parity, what each input does, and the assumptions that break.</span><span class="fs-tile-foot">Options Maths, module 4</span></a>
+</div>
+<!-- /LESSON-LINKS -->
+</main>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/options-engine.js"></script>
+<script src="/assets/options-tools.js"></script>
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:risk-notice -->
+<aside class="mw-notice" role="note"><strong>Capital at risk.</strong> The value of an investment can fall as well as rise, and leveraged products can lose more than the money first put in, or lose it quickly.</aside>
+<!-- /gen:risk-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+</body>
+</html>

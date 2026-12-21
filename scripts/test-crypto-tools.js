@@ -151,6 +151,28 @@ if (TOOLS.indexOf('fattail') !== -1) {
 var src = require('fs').readFileSync(require('path').join(__dirname, '..', 'assets', 'crypto-tools.js'), 'utf8');
 if (!/banned the sale of crypto-derivatives to retail consumers since 6 January 2021/.test(src)) failures.push('liqprice: the help text must state the FCA ban on crypto-derivatives for UK retail consumers from 6 January 2021');
 
+// The APY calculator page mounts the apycalc tool, and its worked examples, from Module 9, are written by
+// hand: every figure must be what the engine gives.
+(function () {
+  var Kc = require('../assets/crypto-engine.js'), N = require('../assets/tool-numbers.js'), page = require('./free-tool-page.js').freeToolPageProblems;
+  function pc(x, n) { return N.decimals(x * 100, n) + '%'; }
+  function pounds(x) { return '£' + N.nearest(x).toLocaleString('en-GB'); }
+  var best = Kc.bestCompounding(10000, 0.1, 5, 365), y3 = Math.pow(1 + 0.1 / 3, 3), y365 = Math.pow(1 + 0.1 / 365, 365);
+  var tok = 1 + Kc.tokenReturn(0.8, -0.7);
+  failures.push.apply(failures, page('apy-calculator', 'apycalc', [
+    'A year: 1.083333 to the power 12\n= ' + N.decimals(Math.pow(1 + 1 / 12, 12), 4) + '\nAPY: ' + N.decimals(Math.pow(1 + 1 / 12, 12), 4) + ' − 1 = ' + pc(Kc.apy(1, 12), 2),
+    'Paid daily it is ' + pc(Kc.apy(1, 365), 2) + ', and however often it is paid it never passes e to the power APR, less 1: ' + pc(Kc.apyLimit(1), 2),
+    '  (1 + 80%) × (1 − 70%) = ' + N.decimals(tok, 2) + '\nLoss: 1 − ' + N.decimals(tok, 2) + ' = ' + pc(1 - tok, 0) + '\nFall that wipes out the yield:\n  1 − 1 ÷ (1 + 80%)\n= ' + pc(Kc.breakEvenFall(0.8), 2),
+    '  £10,000 × (' + N.decimals(y3, 6) + ' − 1 − 10%)\n= ' + pounds(10000 * (y3 - 1.1)) + '\nCosts: 3 × £5 = £15\nAfter costs: ' + pounds(10000 * (y3 - 1.1)) + ' − £15\n= ' + pounds(best.gain),
+    '  £10,000 × (' + N.decimals(y365, 6) + ' − 1 − 10%)\n= ' + pounds(10000 * (y365 - 1.1)) + '\nCosts: 365 × £5 = £1,825\nBehind: £1,825 − ' + pounds(10000 * (y365 - 1.1)) + '\n= ' + pounds(-Kc.compoundGain(10000, 0.1, 365, 5)),
+    'compounding ' + best.n + ' times a year leaves the most at these figures, ' + pounds(best.gain),
+    // The FAQ
+    '100% APR paid monthly is ' + pc(Kc.apy(1, 12), 2) + ' APY',
+    best.n + ' times a year leaves the most, ' + pounds(best.gain) + ' over simple interest'
+  ]));
+  if (best.n !== 3) failures.push('apy-calculator: the page says 3 compoundings a year leave the most on £10,000 at 10% with £5 each');
+})();
+
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-crypto-tools.js'); });
 if (failures.length) {
   console.error('Crypto tools: working that does not give the result shown, or valid input refused:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));

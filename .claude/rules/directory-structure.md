@@ -76,6 +76,9 @@ everyday/                           # Everyday Maths: free topics, declared in s
 tools/                              # Calculators (see tools-list.md)
   index.html                        # Hub with filter pills; cards and tool counts generated from scripts/data/tools.js
   accumulator-calculator/
+  apy-calculator/              # Mounts the Crypto Trading tool `apycalc`
+  asian-handicap-calculator/   # Mounts the Sports Betting tool `asian`
+  black-scholes-calculator/    # Mounts the Options tool `bsprice`
   blackjack-strategy-calculator/  # Mounts the Blackjack tool `bjplay`
   child-benefit/
   childcare-costs/
@@ -88,13 +91,16 @@ tools/                              # Calculators (see tools-list.md)
   emergency-fund/
   free-bet-calculator/
   habit-cost/
+  hedge-bet-calculator/        # Mounts the Sports Betting tool `hedge`
   impermanent-loss/
   invoice-tax-reserve/
   ir35-calculator/
   kelly-criterion-calculator/  # Mounts the Sports Betting tool `stake`
+  lay-bet-calculator/          # Mounts the Sports Betting tool `exchange`
   life-insurance/
   lottery-odds-calculator/     # Mounts the Lottery tool `lines`
   lucky-15-calculator/         # Mounts `multiples`
+  martingale-calculator/       # Mounts the Roulette tool `martingale`
   mileage-expenses/
   mortgage-overpayment/
   odds-converter/              # Mounts the Sports Betting tool `odds`
@@ -102,6 +108,7 @@ tools/                              # Calculators (see tools-list.md)
   overround/
   pension-gap/
   poker-odds/
+  position-size-calculator/    # Mounts the Trading tool `possize`
   rent-vs-buy/
   roulette-odds-calculator/    # Mounts the Roulette tool `wheel`
   rule-4-calculator/           # Mounts `rule4`
