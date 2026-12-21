@@ -2230,3 +2230,67 @@ SUCCESS CONDITION:
 
 STOP IF: a module's figure differs from the engine's (report both); a section needs a figure no module or engine works (report which, rather than adding arithmetic); no stable address for Kelly's paper can be found (report what was found; the citation may then name the journal issue without a link only if the article standard allows it); a title cannot fit under 60 characters with its searched words first.
 ```
+
+## Q71. Seven more free calculators from course tools (CC implements) — after Q70
+
+```
+TASK: Add seven free tool pages that mount existing course tools, as Q68 (#131) did: tools/martingale-calculator (martingale), tools/asian-handicap-calculator (asian), tools/lay-bet-calculator (exchange), tools/hedge-bet-calculator (hedge), tools/position-size-calculator (possize), tools/black-scholes-calculator (bsprice) and tools/apy-calculator (apycalc).
+
+ROOT CAUSE: Jon wants more people reaching the site (20 Dec 2026). These seven tested course tools answer common searches by name ("martingale calculator", "Asian handicap calculator", "lay bet calculator", "hedge bet" and "cash out calculator", "position size calculator", "Black-Scholes calculator", "APY calculator") but sit only inside paid modules.
+
+CLASS CHECK: Not a bug; new pages on the shared layer, exactly as Q68: each mounts its course tool with <section class="tool" data-tool="<name>"> and loads /assets/tool-numbers.js, /assets/lesson-tools.js, then the scripts TOOLS in build-lessons.js lists for that tool. No page keeps arithmetic of its own; a figure a page needs that an engine lacks goes into that engine, with a test.
+
+EXACT CHANGE:
+1. Seven pages, built as tools-list.md requires and modelled on the #131 pages. Titles start with the searched words, under 60 characters with " | MathsWins":
+   - "Martingale calculator: losing runs and stakes"
+   - "Asian handicap calculator: how each line settles"
+   - "Lay bet calculator: liability and commission"
+   - "Hedge bet calculator: cash out and lock in a result" (the page's text says that "cash out" here means hedging at the prices given, not a bookmaker's offer)
+   - "Position size calculator: risk per trade"
+   - "Black-Scholes calculator: option price"
+   - "APY calculator: APR, APY and compounding"
+   Shorten any that breaks test-seo.js's limit, keeping the searched words first. Descriptions under 155 characters, factual.
+2. Below each calculator: plain-English teaching of what it works out, every term explained, one or two worked examples from the matching module's own figures (martingale: Roulette Module 2; Asian handicap: Sports Betting Module 9; lay bet: Sports Betting Module 13; hedge: Sports Betting Module 15; position size: Trading Module 3; Black-Scholes: Options Module 4; APY: Crypto Trading Module 9), a FAQ of 4 to 6 factual questions, a link to the course.
+   Content limits, each stated on its page:
+   - Martingale: the chance of the losing run that ends a session and what it costs, as the module shows; no staking system changes the edge.
+   - Lay bet and hedge: no claim of guaranteed or risk-free profit; a hedge fixes a result at the prices given and costs the margin on the second bet.
+   - Position size: it limits the loss if the stop is hit; a stop can be passed through (gaps, slippage) as the module says.
+   - Black-Scholes: the model's assumptions as the module states them; a model price, not a forecast.
+   - APY: a stated rate is not a promise; a fixed cost against compounding as the module works it; no comparison of named products.
+3. Notices through PAGE_PARTIALS: the gambling notice on the four betting and casino pages; the risk and not-financial-advice notices on position size and Black-Scholes, as their academy pages carry them; the crypto, risk and not-financial-advice notices on APY, as academy/crypto-trading carries them.
+4. scripts/data/tools.js: seven entries, the four betting pages in 'betting', the other three in 'crypto' (the hub's "Crypto & trading"); each with lessons: martingale roulette/2 (and roulette/3 if it fits); asian sports-betting/9; lay sports-betting/13; hedge sports-betting/15; position size trading/3; Black-Scholes options/4; APY crypto-trading/9. Run node scripts/build.js.
+5. Tests: each page's typed worked figures checked against the engine in its course's tool test (test-casino-tools.js, test-betting-tools.js, test-trading-tools.js, test-options-tools.js, test-crypto-tools.js); each page mounts its tool and loads no arithmetic of its own; none uses a phrase in marketing-phrases.js or says "guaranteed profit", "risk-free", "sure thing", "winning system" or "beat the bookies".
+6. sitemap.xml (seven addresses), PROJECT.md §Catalogue, directory-structure.md (seven folders).
+7. Run the build, the build check and every test; mutate one typed worked figure on one page and see its test fail, restored; check the seven pages at 390px.
+
+DO NOT TOUCH: the course tools and engines (except a missing figure, as CLASS CHECK says); the courses and their modules; other tool pages; the hub's filter buttons.
+
+SUCCESS CONDITION:
+- Every test passes, including test-seo.js, test-tool-cards.js, test-lesson-links.js and the five course tool tests; the build check is clean.
+- The tools hub shows seven new cards in the right sections, counts updated by the generator.
+- Each module named in step 4 shows a link to its calculator.
+- No horizontal scroll at 390px.
+
+STOP IF: a course tool needs changes to work outside a lesson page (report what; the fix goes in lesson-tools.js or the course's tools file, not the page); a module's figure differs from the engine's (report both); a tool's assumptions are not stated anywhere the page can quote; a page's subject would need advice wording to explain (report the sentence).
+```
+
+## Q72. The lesson test checks every {tax year} sentence (CC implements) — after Q71, or any time
+
+```
+TASK: Make test-lessons.js check that every sentence built from a content file's `{tax year}` shows the table's tax year, including sentences that hold no other figure.
+
+ROOT CAUSE: CC reported on #130 (21 Dec 2026) that the lesson test re-checks a built sentence only when it holds a {{figure}}, so a sentence whose only filled part is `{tax year}` is never compared with the table. fill() writes it from the table today, so nothing wrong is shown, but a change to how it is written would go unseen.
+
+CLASS CHECK: Yes, in the shared check: the gap is in the comparison test-lessons.js runs for every lesson, not in any one lesson. The fix is there (or in scripts/content-checks.js if the article check has the same gap; report whether it does, and fix it in the shared check if so).
+
+EXACT CHANGE:
+1. scripts/test-lessons.js (or the shared check in content-checks.js): every text in a content file that contains `{tax year}` is found in the built page with the table's year in its place.
+2. Mutation: make fill() write a fixed wrong year for `{tax year}` in a scratch copy; the test fails; restored.
+3. Run the build check and every test.
+
+DO NOT TOUCH: fill(), the content files, tax-rates.js, the built pages.
+
+SUCCESS CONDITION: the new check passes now and fails under the mutation; every test passes; the build check is clean.
+
+STOP IF: the check finds a page showing a wrong year now (report it; don't fix content in this contract); the article build has the same gap and fixing it there needs changes beyond the shared check.
+```
