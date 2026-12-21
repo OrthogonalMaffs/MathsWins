@@ -142,7 +142,7 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
 
 <div class="container">
 
-        <p class="last-updated">Last updated: 9 December 2026</p>
+        <p class="last-updated">Last updated: 21 December 2026</p>
 
     <p>MathsWins is a mathematical education platform. This notice explains what data we collect, why, and what we do with it. No legalese, no hiding behind walls of text.</p>
 
@@ -164,17 +164,22 @@ if(mwAnalyticsAllowed())mwLoadAnalytics();
                 <td>To sign you in and show what you own</td>
                 <td>In a session token held in your own browser. We keep no account database</td>
             </tr>
-            <tr>
+            <tr data-kv="purchases">
                 <td>Purchases</td>
                 <td>So you can open what you've paid for, on any device</td>
                 <td>Recorded by Stripe. Our Cloudflare Worker looks them up by your email address and keeps a copy for up to 1 hour</td>
             </tr>
-            <tr>
+            <tr data-kv="upgrade-credit">
                 <td>Upgrade credit (what you have spent on single courses, and a discount code for Premium)</td>
                 <td>To take what you've already paid off the price of Premium</td>
                 <td>Worked out from Stripe when you are signed in; kept by our Cloudflare Worker for up to 24 hours. The discount code is created in Stripe</td>
             </tr>
-            <tr>
+            <tr data-kv="upgrade-promo">
+                <td>Your upgrade discount code</td>
+                <td>So the same code is offered again while your credit is unchanged, instead of a new one each day</td>
+                <td>Held by our Cloudflare Worker for up to 90 days; it is replaced sooner if the code is used or your credit changes</td>
+            </tr>
+            <tr data-kv="rl used">
                 <td>Sign-in email requests</td>
                 <td>To email you a sign-in link, and to limit requests to 3 an hour per address</td>
                 <td>Sent through Resend. Our Cloudflare Worker keeps a request count for up to 1 hour, and a marker that a link has been used until that link expires (up to 1 hour)</td>

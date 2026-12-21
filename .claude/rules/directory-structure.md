@@ -30,7 +30,7 @@ cloudflare-worker/
   test-mw-auth.mjs                  # Only a 401 signs out; checkout-return handling
   test-price-map.mjs                # PRICE_MAP against the hand-kept Stripe price list and pricing.js
   test-purchases-cache.mjs          # getPurchases cache and webhook invalidation
-  test-upgrade-credit.mjs           # One live upgrade promotion code per buyer: reused, switched off, replaced
+  test-upgrade-credit.mjs           # One live upgrade promotion code per buyer: reused, switched off, replaced; the record's 90-day expiry
   test-typed-tokens.mjs             # Token types per endpoint; magic-link sign-in
 
 academy/                            # Courses (see academy-courses.md)
@@ -207,6 +207,7 @@ scripts/
   partials/analytics.html           # The one analytics snippet; defines mwTrack()
   partials/cookie-banner.html       # The one cookie banner
   partials/risk-notice.html         # "Capital at risk." on Trading and Options and their lessons
+  partials/purchase-notice.html     # The notice in every buy section: access starts at once, the Terms, the right to cancel
   test-course-cards.js              # A pricing.js change reaches both pages
   test-course-jsonld.js             # Every course page's Course JSON-LD is the generator's output, parses, and carries the lowest tier price
   test-course-copy.js               # No marketing phrase in any course's name, desc, tile or meta in pricing.js
@@ -264,4 +265,6 @@ scripts/
   test-betting-engine.js            # /assets/betting-engine.js against exact whole-number and fraction arithmetic and a search of every fraction
   test-tool-numbers.js              # /assets/tool-numbers.js: halves away from zero, huge figures in digits, enough places for the working; no lesson tool or tool page makes a percentage by hand
   test-publish-scope.js             # _config.yml excludes every internal file and nothing the site loads or the sitemap lists
+  test-purchase-notice.js           # Every buy section, and every page with a payment link, carries the purchase notice
+  test-privacy-kv.js                # Every KV prefix worker.js writes has a row in the privacy notice
 ```

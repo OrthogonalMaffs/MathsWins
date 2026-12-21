@@ -567,7 +567,8 @@ function buyPanel(course, courseName, links) {
       '<div class="range">' + (course.unlocks ? '<span data-tier-range="' + key + '"></span>' : 'Every module') + '</div>' +
       '<a class="buy" href="' + links[tier] + '" data-link="' + key + '" target="_blank" rel="noopener">' + (tiers.length > 1 ? 'Get ' + name : 'Get the full course') + '</a></div>\n';
   });
-  return out + '</div>\n</div>\n' +
+  // The purchase notice (scripts/partials/purchase-notice.html), filled in by applyToHtml.
+  return out + '</div>\n<!-- gen:purchase-notice -->\n<!-- /gen:purchase-notice -->\n</div>\n' +
     '<p class="more"><a href="/academy/' + course.slug + '/">See everything in ' + esc(courseName) + '</a></p>\n' +
     '</section>';
 }

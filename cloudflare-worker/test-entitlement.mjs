@@ -26,7 +26,7 @@ const warnings = [];
 const fakeConsole = { warn: (...a) => warnings.push(a.join(' ')), error: (...a) => warnings.push(a.join(' ')), log() {} };
 const W = new Function('fetch', 'console', `${worker.replace('export default {', 'const __worker = {')}
 return { entitlementFor, lastPaidPeriod, lookupPurchases, buildProductList, createUpgradeCoupon, stripeGet, stripePost,
-  STRIPE_API_VERSION, LEGACY_PREMIUM_365_DAY_PRICE, PRICE_MAP };`)(stubFetch, fakeConsole);
+  STRIPE_API_VERSION, PREMIUM_365_DAY_PRICES, PRICE_MAP };`)(stubFetch, fakeConsole);
 const { entitlementFor } = W;
 
 // --- Price IDs (from PRICE_MAP, so the test cannot drift from it) -----------
@@ -40,9 +40,11 @@ const POKER_PRO = priceFor('mw_access_poker', 'pro');
 const LOTTERY = priceFor('mw_access_lottery', 'true');
 const LIFETIME = 'price_1TBLoK5tIQAZCUbi3dRdR2fh';
 const ANNUAL = 'price_1TBLnT5tIQAZCUbir1J9czLr';
-const LEGACY_9999 = W.LEGACY_PREMIUM_365_DAY_PRICE;
+const LEGACY_9999 = 'price_1TBLlx5tIQAZCUbiUlacboBR';
+const PASS_9999 = 'price_1Up4NF5tIQAZCUbi7MyK0Hly';
+assert.deepEqual(W.PREMIUM_365_DAY_PRICES, [LEGACY_9999, PASS_9999], 'the one-off 12-month Premium prices');
 const LEGACY_3999 = 'price_1TBDKf5tIQAZCUbi6tdVAmBk';
-for (const id of [LIFETIME, ANNUAL, LEGACY_9999, LEGACY_3999]) {
+for (const id of [LIFETIME, ANNUAL, LEGACY_9999, PASS_9999, LEGACY_3999]) {
   assert.equal(W.PRICE_MAP[id] && W.PRICE_MAP[id].premium, true, `${id} is a Premium price in PRICE_MAP`);
 }
 assert.equal(LEGACY_9999, 'price_1TBLlx5tIQAZCUbiUlacboBR');
@@ -194,16 +196,25 @@ for (const status of ['active', 'canceled', 'past_due']) {
 // Subscription session whose subscription could not be identified → nothing.
 assert.equal(entitlementFor(subSession({ subscription: null }), { lineItems: [li(ANNUAL)], charges: [] }, NOW).grants.length, 0);
 
-// --- 2f. Legacy one-off 99.99 Premium: 365 days from session.created ------------
-{
+// --- 2f. One-off 12-month Premium (the legacy 99.99 and the Annual pass sold from
+// 21 Dec 2026): 365 days from session.created, then nothing ----------------------
+for (const price of [LEGACY_9999, PASS_9999]) {
   const created = NOW - 365 * DAY;
-  const facts = { lineItems: [li(LEGACY_9999)], charges: [charge({ amount: 9999 })] };
+  const facts = { lineItems: [li(price)], charges: [charge({ amount: 9999 })] };
   const at = (now) => entitlementFor(oneOff({ created, amount_total: 9999 }), facts, now);
-  assert.ok(isPremium(at(created + 364 * DAY)), 'day 364: Premium');
-  assert.ok(isPremium(at(created + 365 * DAY - 1)), '1 s before day 365: Premium');
-  assert.equal(at(created + 365 * DAY).reason, 'legacy_premium_expired', 'at day 365: expired');
-  assert.equal(at(created + 366 * DAY).grants.length, 0, 'day 366: expired');
+  assert.ok(isPremium(at(created)), `${price}: Premium at purchase`);
+  assert.ok(isPremium(at(created + 364 * DAY)), `${price}: day 364: Premium`);
+  assert.ok(isPremium(at(created + 365 * DAY - 1)), `${price}: 1 s before day 365: Premium`);
+  assert.equal(at(created + 365 * DAY).reason, 'premium_pass_expired', `${price}: at day 365: expired`);
+  assert.equal(at(created + 366 * DAY).grants.length, 0, `${price}: day 366: expired`);
   assert.equal(at(created + 364 * DAY).spendPence, 0);
+}
+// The Annual pass bought at a fixed time: Premium for a year, then it ends.
+{
+  const bought = Date.UTC(2026, 11, 21, 12, 0, 0) / 1000;
+  const e = (now) => entitlementFor(oneOff({ created: bought, amount_total: 9999 }), { lineItems: [li(PASS_9999)], charges: [charge({ amount: 9999 })] }, now);
+  assert.ok(isPremium(e(Date.UTC(2027, 11, 20, 12, 0, 0) / 1000)), 'Annual pass bought 21 Dec 2026: Premium on 20 Dec 2027');
+  assert.ok(!isPremium(e(Date.UTC(2027, 11, 21, 12, 0, 0) / 1000)), 'Annual pass bought 21 Dec 2026: ended on 21 Dec 2027');
 }
 
 // --- 2g. Lifetime, legacy 39.99 and course tiers are permanent ------------------

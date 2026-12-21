@@ -44,7 +44,8 @@ const TABLE = [
   ['price_1TBDEf5tIQAZCUbihOyVJ8AP', 'mw_access_lottery', 'true', false, 'lottery', 'full', 1.99],
   ['price_1TBDHX5tIQAZCUbiLwFWc6uW', 'mw_access_baccarat', 'true', false, 'baccarat', 'full', 1.99],
   ['price_1TBLoK5tIQAZCUbi3dRdR2fh', 'mw_premium', 'true', true, null, 'lifetime', 149.99],
-  ['price_1TBLnT5tIQAZCUbir1J9czLr', 'mw_premium', 'true', true, null, 'annual', 99.99],
+  ['price_1Up4NF5tIQAZCUbi7MyK0Hly', 'mw_premium', 'true', true, null, 'annual', 99.99], // one-off 12-month pass, from 21 Dec 2026
+  ['price_1TBLnT5tIQAZCUbir1J9czLr', 'mw_premium', 'true', true, null, null, 99.99], // Annual subscription, no longer sold
   ['price_1TBLlx5tIQAZCUbiUlacboBR', 'mw_premium', 'true', true, null, null, 99.99], // legacy one-off, not on sale
   ['price_1TBDKf5tIQAZCUbi6tdVAmBk', 'mw_premium', 'true', true, null, null, 39.99], // legacy, not on sale
 ];
@@ -58,8 +59,8 @@ const fakeConsole = { warn: (msg) => warnings.push(String(msg)) };
 const { PRICE_MAP, mapPrice } = new Function('console', `${m[1]}\nreturn { PRICE_MAP, mapPrice };`)(fakeConsole);
 
 // --- 1. mapping ---
-assert.equal(TABLE.length, 30);
-assert.equal(Object.keys(PRICE_MAP).length, 30, 'PRICE_MAP must hold exactly the 30 contracted IDs');
+assert.equal(TABLE.length, 31);
+assert.equal(Object.keys(PRICE_MAP).length, 31, 'PRICE_MAP must hold exactly the 31 contracted IDs');
 for (const [id, key, value, premium] of TABLE) {
   const expected = premium ? { key, value, premium: true } : { key, value };
   assert.deepEqual(mapPrice({ price: { id } }), expected, id);
