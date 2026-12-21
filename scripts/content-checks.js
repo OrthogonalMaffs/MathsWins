@@ -147,9 +147,12 @@ function make(opts) {
     // Results quoted outside the boxes (tables, prose) are worked out again too.
     var plain = function (s) { return s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); };
     var pageText = plain(html);
+    // A text with only {tax year} filled is checked too: the year is written here from the
+    // tax table (nums.taxYear), before the builder's own substitution in prepare() can.
     JSON.stringify(lesson, function (k, v) {
-      if (typeof v === 'string' && /\{\{/.test(v)) {
-        var want = plain(show(prepare(v), nums).replace(/\[\[(\w+)\]\]/g, function (m, code) { return opts.card(code, false); }));
+      if (typeof v === 'string' && (/\{\{/.test(v) || v.indexOf('{tax year}') !== -1)) {
+        var year = nums.taxYear !== undefined ? v.split('{tax year}').join(nums.taxYear) : v;
+        var want = plain(show(prepare(year), nums).replace(/\[\[(\w+)\]\]/g, function (m, code) { return opts.card(code, false); }));
         if (pageText.indexOf(want) === -1) out.push('text on the page differs from the sum worked out again: ' + v.slice(0, 70));
       }
       return v;
