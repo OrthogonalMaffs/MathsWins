@@ -9,6 +9,8 @@
  * - Premium Bonds (the draw in /assets/tax-rates.js): the spread's mean against
  *   holding × rate, a seeded simulation of 100,000 years, every outcome of a
  *   small invented table, and the Premium Bonds modules' engine figures.
+ * - paymentWithBalloon against a search by month-by-month loop, and the Car
+ *   finance modules' payments.
  */
 'use strict';
 var M = require('../assets/money-engine.js');
@@ -318,5 +320,54 @@ function simulateYears(h, years, seed) {
   check(m4.salaryHigh - TAX.incomeTax.personalAllowance > TAX.incomeTax.basicBand && m4.salaryHigh + m4.intMax < TAX.incomeTax.taperFrom, 'Module 4: the higher-rate salary is in the higher-rate band, with a full allowance');
 })();
 
+// 5. paymentWithBalloon (Q73): the level payment that, with a final lump sum
+// paid with the last payment or some months after it, clears the loan. A
+// separate search finds, by a month-by-month loop alone, the payment that leaves
+// exactly the balloon owed when it falls due; rounded to the penny it must be
+// the engine's. A balloon of 0 is payment()'s answer, a 0% rate (loan −
+// balloon) ÷ periods, and the Car finance modules' figures are the engine's.
+function loopBalloonPayment(loan, rate, n, balloon, after) {
+  function left(pay) { var b = loan; for (var k = 0; k < n; k++) b = b * (1 + rate) - pay; for (var j = 0; j < after; j++) b = b * (1 + rate); return b - balloon; }
+  var lo = -loan, hi = loan * 2;
+  for (var it = 0; it < 200; it++) { var mid = (lo + hi) / 2; if (left(mid) > 0) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+var balloonCases = 0, balloonWorst = 0;
+[5000, 16000, 23456.78, 60000].forEach(function (loan) {
+  [0, 0.001, 0.0079, 0.012, 0.02].forEach(function (rate) {
+    [12, 24, 36, 48, 60].forEach(function (n) {
+      [0.1, 0.3, 0.47, 0.6].forEach(function (share) {
+        [0, 1, 2].forEach(function (after) {
+          var balloon = Math.round(loan * share), got = M.paymentWithBalloon(loan, rate, n, balloon, after);
+          var exact = loopBalloonPayment(loan, rate, n, balloon, after);
+          balloonCases++;
+          balloonWorst = Math.max(balloonWorst, Math.abs(got - exact));
+          check(Math.abs(got - exact) <= 0.005 + 1e-9, 'paymentWithBalloon(' + [loan, rate, n, balloon, after].join(', ') + ') = ' + got + ', the loop gives ' + exact);
+          if (rate === 0) check(Math.abs(got - (loan - balloon) / n) <= 0.005 + 1e-9, 'paymentWithBalloon at 0%: (loan − balloon) ÷ periods, to the penny, for ' + [loan, n, balloon].join(', '));
+        });
+      });
+      check(M.paymentWithBalloon(loan, rate, n, 0) === M.payment(loan, rate, n) && M.paymentWithBalloon(loan, rate, n, 0, 1) === M.payment(loan, rate, n), 'paymentWithBalloon with no balloon is payment() for ' + [loan, rate, n].join(', '));
+    });
+  });
+});
+check(balloonCases === 1200 && balloonWorst <= 0.005 + 1e-9, 'paymentWithBalloon: ' + balloonCases + ' cases, worst gap from the loop £' + balloonWorst);
+['x', -1, 0.5].forEach(function (bad) {
+  var threw = false; try { M.paymentWithBalloon(16000, 0.01, 48, 7500, bad); } catch (e) { threw = true; }
+  check(threw, 'paymentWithBalloon refuses monthsAfter ' + bad);
+});
+(function () {
+  var dir = path.join(__dirname, 'data', 'everyday', 'car-finance'), B = require('./build-lessons.js');
+  if (!fs.existsSync(dir)) return;
+  fs.readdirSync(dir).filter(function (f) { return /^\d\d\.js$/.test(f); }).forEach(function (f) {
+    var lesson = require(path.join(dir, f)), v = B.compute(lesson).values, where = 'car-finance/' + f;
+    var rate = M.monthlyRate(v.apr, 'effective');
+    if ('i' in v) near(v.i, rate, 1e-15, where + ': the monthly rate is monthlyRate(apr, \'effective\')');
+    if ('M' in v) check(money(v.M) === money(M.payment(v.loan, rate, v.n)), where + ': the HP payment is payment(): ' + v.M + ' against ' + M.payment(v.loan, rate, v.n));
+    if ('P' in v) check(money(v.P) === money(M.paymentWithBalloon(v.loan, rate, v.n, v.balloon, 1)), where + ': the PCP payment is paymentWithBalloon(…, 1): ' + v.P + ' against ' + M.paymentWithBalloon(v.loan, rate, v.n, v.balloon, 1));
+    if ('M60' in v) check(money(v.M60) === money(M.payment(v.loan, rate, v.n60)), where + ': the longer HP payment is payment()');
+    if ('P2' in v) check(money(v.P2) === money(M.paymentWithBalloon(v.loan, rate, v.n, v.balloon2, 1)), where + ': the bigger-balloon PCP payment is paymentWithBalloon()');
+  });
+})();
+
 if (failures.length) { console.error('Money engine:\n  ' + failures.slice(0, 30).join('\n  ') + (failures.length > 30 ? '\n  … and ' + (failures.length - 30) + ' more' : '')); process.exit(1); }
-console.log('money engine: the lessons\' mortgage, compound interest, credit card and pension figures; every closed form against a month-by-month loop; the last payment and when it needs saying; snowball and avalanche against a hand-worked case and a separate loop; Premium Bonds: the spread\'s mean against holding × rate, a seeded simulation of 100,000 years, every outcome of a small table');
+console.log('money engine: the lessons\' mortgage, compound interest, credit card and pension figures; every closed form against a month-by-month loop; the last payment and when it needs saying; snowball and avalanche against a hand-worked case and a separate loop; Premium Bonds: the spread\'s mean against holding × rate, a seeded simulation of 100,000 years, every outcome of a small table; the payment with a balloon against a search by month-by-month loop, and the Car finance modules\' payments');

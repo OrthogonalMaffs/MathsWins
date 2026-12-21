@@ -6,7 +6,8 @@
  * saving to reach a target, the payment a target needs, and a month-by-month
  * repayment, saving or debt payoff (snowball or avalanche), and Premium Bonds:
  * the chance of a prize, and the exact spread of a year's prizes from a draw's
- * prize table (bondChances, bondPrizeDistribution).
+ * prize table (bondChances, bondPrizeDistribution), and the payment on a loan
+ * with a final lump sum, as a PCP has (paymentWithBalloon).
  *
  * A rate is per period (a month's rate for monthly payments): the caller turns a
  * yearly rate into a month's through monthlyRate(), saying which kind of yearly
@@ -69,6 +70,22 @@
   // The level payment that clears `loan` in `periods`, rounded to the penny.
   function payment(loan, rate, periods) {
     var exact = rate === 0 ? loan / periods : loan * rate * factor(rate, periods) / (factor(rate, periods) - 1);
+    return N.nearest(exact * 100) / 100;
+  }
+
+  // The level payment when a final lump sum, `balloon`, also falls due (a PCP's
+  // guaranteed minimum future value): `periods` payments of it and the balloon
+  // clear `loan` at `rate` a period. The balloon is paid `monthsAfter` periods
+  // after the last level payment: 0 (the default) pays it with the last
+  // payment, 1 a period later. Rounded to the penny as payment() is; with a
+  // balloon of 0 it is payment()'s answer. As with payment(), a lender's
+  // final payment takes up the pence the rounding left.
+  function paymentWithBalloon(loan, rate, periods, balloon, monthsAfter) {
+    var after = monthsAfter || 0;
+    if (!(after >= 0) || Math.floor(after) !== after) throw new Error('paymentWithBalloon: monthsAfter must be a whole number from 0, got ' + monthsAfter);
+    if (!balloon) return payment(loan, rate, periods);
+    var exact = rate === 0 ? (loan - balloon) / periods
+      : (loan - balloon / factor(rate, periods + after)) * rate * factor(rate, periods) / (factor(rate, periods) - 1);
     return N.nearest(exact * 100) / 100;
   }
 
@@ -297,7 +314,7 @@
   }
 
   var api = {
-    monthlyRate: monthlyRate, monthlyFromApr: monthlyFromApr, growth: growth, futureValue: futureValue, requiredPayment: requiredPayment, payment: payment,
+    monthlyRate: monthlyRate, monthlyFromApr: monthlyFromApr, growth: growth, futureValue: futureValue, requiredPayment: requiredPayment, payment: payment, paymentWithBalloon: paymentWithBalloon,
     totalInterest: totalInterest, balanceAfter: balanceAfter, monthsToClear: monthsToClear,
     monthsToTarget: monthsToTarget, savingSchedule: savingSchedule,
     repay: repay, lastPaymentNote: lastPaymentNote, payoffSchedule: payoffSchedule,

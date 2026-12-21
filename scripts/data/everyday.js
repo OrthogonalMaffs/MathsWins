@@ -58,5 +58,10 @@ module.exports = [
     slug: 'premium-bonds', title: 'Premium Bonds maths', modules: 4,
     description: 'How NS&I Premium Bonds work: the prize fund rate, the chance of a prize, why most holders get less than the average, and prizes against taxed interest.',
     notices: [], related: { tools: ['savings-goal'] }
+  },
+  {
+    slug: 'car-finance', title: 'Car finance maths', modules: 5,
+    description: 'How car finance is priced: the HP payment, a PCP\'s balloon and why it costs more interest, ending early at the half point, and comparing deals.',
+    notices: ['debt-notice'], related: { tools: [] }
   }
 ];

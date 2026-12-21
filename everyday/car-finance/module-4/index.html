@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ending early: Car finance maths Module 4 | MathsWins</title>
+<meta name="description" content="Ending HP or PCP early: the half-the-total-price rule worked, why a PCP reaches it late, and what going 6,000 miles over the allowance costs.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/car-finance/module-4/">
+<meta property="og:title" content="Ending early: Car finance maths Module 4">
+<meta property="og:description" content="Ending HP or PCP early: the half-the-total-price rule worked, why a PCP reaches it late, and what going 6,000 miles over the allowance costs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/car-finance/module-4/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Ending early","description":"Ending HP or PCP early: the half-the-total-price rule worked, why a PCP reaches it late, and what going 6,000 miles over the allowance costs.","url":"https://mathswins.co.uk/everyday/car-finance/module-4/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Car finance maths","url":"https://mathswins.co.uk/everyday/car-finance/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/car-finance/04.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="car-finance" data-module="4">
+
+<div class="kicker"><a href="/everyday/car-finance/">Car finance maths</a> · Module 4</div>
+<h1>Ending early</h1>
+<p class="sub">The legal right to end an HP or PCP early, the month each example agreement reaches half of what it costs, and the charge for going over the agreed miles.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A year into the example HP of Modules 1 and 2, your circumstances change and you want to give the car back.</p>
+<p>How much more would you have to pay, and how would the answer differ on the PCP of Module 3?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in section 2.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>You may end an HP or a PCP by handing the car back once you have paid half the total price; until then you pay the difference, and a PCP reaches half late because its balloon counts in the total.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The right to end early</div>
+<div><b>2</b>Why a PCP reaches half late</div>
+<div><b>3</b>Going over the miles</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out half the total price of an HP or a PCP.</li>
+<li>Work out the payment with which an agreement reaches half.</li>
+<li>Work out what ending early costs at a given point.</li>
+<li>Work out an excess-mileage charge.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Plans change over four years. Knowing what it costs to stop, and when stopping costs nothing more, is part of what an agreement costs.</div>
+
+<h2><span class="num">1</span>The right to end early</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Voluntary termination</dfn> is your legal right to end a regulated hire purchase agreement, which most PCPs are as well, at any time before the final payment falls due (<a href="https://www.legislation.gov.uk/ukpga/1974/39/section/99">Consumer Credit Act 1974, section 99</a>). You give notice and hand the car back.</p></div>
+<p>When you end it, you must bring what you have paid, plus anything already due and unpaid, up to half the total price, unless the agreement asks for less (<a href="https://www.legislation.gov.uk/ukpga/1974/39/section/100">section 100</a>). The total price is the total amount payable, deposit and option fee included (<a href="https://www.legislation.gov.uk/ukpga/1974/39/section/189">section 189</a>). In this module we assume every payment has been made on time and the car is in reasonable condition, so nothing else is owed.</p>
+<div class="box example"><span class="tag">Worked example: half the HP's total price</span>
+<div class="mb">HP total:
+  £2,000 + £19,286.40 + £10
+  = £21,296.40
+Half: £21,296.40 × 50%
+  = <span class="hl">£10,648.20</span>
+Payments needed:
+  (£10,648.20 − £2,000) ÷ £401.80
+  = 21.52
+Paid after payment 22:
+  £2,000 + 22 × £401.80
+  = £10,839.60</div>
+<p class="pln">Half of the HP's £21,296.40 is £10,648.20. With the deposit counted, that takes 21.52 payments' worth, so from payment 22 of 48 on, you can hand the car back owing nothing more.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Ending early costs up to half the total price, less what is paid.</li>
+<li>The example HP reaches half with payment 22.</li></ol></div>
+
+<h2><span class="num">2</span>Why a PCP reaches half late</h2>
+<p>A PCP's total price counts the balloon, which you have not paid until the very end. So half of it is a larger sum, reached with smaller payments (<a href="https://www.moneyhelper.org.uk/en/everyday-money/buying-and-running-a-car/financing-buying-car-personal-contract-purchase-pcp">MoneyHelper, Personal Contract Purchase</a>).</p>
+<div class="box example"><span class="tag">Worked example: half the PCP's total price</span>
+<div class="mb">PCP total:
+  £2,000 + £13,137.60 + £7,500 + £10
+  = £22,647.60
+Half: £22,647.60 × 50%
+  = <span class="hl">£11,323.80</span>
+Payments needed:
+  (£11,323.80 − £2,000) ÷ £273.70
+  = 34.07
+Paid after payment 35:
+  £2,000 + 35 × £273.70
+  = £11,579.50</div>
+<p class="pln">Half of the PCP's £22,647.60 is £11,323.80. At £273.70 a month that takes until payment 35 of 48: far later than the HP's payment 22.</p></div>
+<div class="box example"><span class="tag">Worked example: ending after a year</span>
+<div class="mb">HP paid: £2,000 + 12 × £401.80
+  = £6,821.60
+HP to pay: £10,648.20 − £6,821.60
+  = <span class="hl">£3,826.60</span>
+PCP paid: £2,000 + 12 × £273.70
+  = £5,284.40
+PCP to pay: £11,323.80 − £5,284.40
+  = <span class="hl">£6,039.40</span></div>
+<p class="pln">After 12 payments, handing the car back costs £3,826.60 more on the HP and £6,039.40 more on the PCP, with the car gone either way.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"The rule is half of everything, balloon included. On the PCP, most of what I've paid is small monthly payments, so I'm a long way from half for most of the term."</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>The PCP's payments are lower, so do you reach the half point sooner?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: later, with payment 35 against the HP's 22.</strong> Half the PCP's total price is larger, because it includes the £7,500 balloon, and the payments that reach it are smaller.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A PCP's balloon counts in its total price.</li>
+<li>So its half point comes late: payment 35 here.</li></ol></div>
+
+<h2><span class="num">3</span>Going over the miles</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>A PCP sets a <dfn>mileage allowance</dfn>, the miles you may drive in the agreement. If you hand the car back having driven more, an <dfn>excess-mileage charge</dfn> is made for each mile over.</p></div>
+<p>In the example the allowance is 8,000 miles a year and the charge £0.10 a mile. Suppose, as an invented case, the car is driven 9,500 miles a year.</p>
+<div class="box example"><span class="tag">Worked example: the excess-mileage charge</span>
+<div class="mb">Allowed: 8,000 × 4 = 32,000
+Driven: 9,500 × 4 = 38,000
+Over: 38,000 − 32,000 = 6,000
+Charge: 6,000 × £0.10
+  = <span class="hl">£600.00</span></div>
+<p class="pln">Over 4 years the car is driven 6,000 miles beyond the allowance, so handing it back costs £600.00. Paying the balloon and keeping the car avoids the charge; a car driven further is usually worth less, too.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> What is half the HP's total price?</p>
+<p><strong>Q2.</strong> After 12 payments, what does ending the PCP cost?</p>
+<p><strong>Q3.</strong> What is the charge for 6,000 miles over at £0.10 a mile?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £10,648.20.</strong> £21,296.40 × 50% = £10,648.20.<br>
+<em>Think: "Half of everything, deposit and fee included."</em></p>
+<p><strong>Q2. £6,039.40.</strong> £11,323.80 − £5,284.40 = £6,039.40.<br>
+<em>Think: "Half the total, less what I've paid."</em></p>
+<p><strong>Q3. £600.00.</strong> 6,000 × £0.10 = £600.00.<br>
+<em>Think: "Miles over times the rate."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> taking half of the amount borrowed. <span class="right">Right:</span> it is half the total price: £10,648.20 on the HP.</li>
+<li><span class="wrong">Wrong:</span> leaving the balloon out of a PCP's total price. <span class="right">Right:</span> it counts, so half is £11,323.80 here.</li>
+<li><span class="wrong">Wrong:</span> forgetting the miles when comparing deals. <span class="right">Right:</span> going over costs £0.10 a mile in the example.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Half = total price × half
+To pay = half − paid so far
+Payment that reaches half =
+  (half − deposit) ÷ payment,
+  rounded up
+Excess = (driven − allowed)
+  × charge a mile</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Miles over the allowance are charged when the car goes back.</li>
+<li>Here 6,000 miles over cost £600.00.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="10648.2">
+<p class="pq-q"><strong>1.</strong> What is half the HP's total price?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£10,648.20</strong></p>
+<p>£21,296.40 × 50% = £10,648.20.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="22">
+<p class="pq-q"><strong>2.</strong> With which payment does the HP reach half its total price?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>22</strong></p>
+<p>(£10,648.20 − £2,000) ÷ £401.80 = 21.52, so payment 22.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="11323.8">
+<p class="pq-q"><strong>3.</strong> What is half the PCP's total price?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£11,323.80</strong></p>
+<p>£22,647.60 × 50% = £11,323.80.</p>
+</details>
+</div>
+<div class="box pq" data-format="int" data-answer="35">
+<p class="pq-q"><strong>4.</strong> With which payment does the PCP reach half its total price?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>35</strong></p>
+<p>(£11,323.80 − £2,000) ÷ £273.70 = 34.07, so payment 35.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="3826.6000000000004">
+<p class="pq-q"><strong>5.</strong> After 12 payments, how much does ending the HP cost?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£3,826.60</strong></p>
+<p>£10,648.20 − £6,821.60 = £3,826.60.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="600">
+<p class="pq-q"><strong>6.</strong> What is the excess-mileage charge at 9,500 miles a year?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£600.00</strong></p>
+<p>(38,000 − 32,000) × £0.10 = £600.00.</p>
+</details>
+</div>
+</div>
+
+<p class="next">Module 5 puts every way to have the car side by side: what each costs over four years once what you own at the end is counted.</p>
+<p class="next-link"><a class="fs-btn" href="/everyday/car-finance/module-5/">Module 5: Comparing deals</a></p>
+</div>
+</main>
+<!-- gen:debt-notice -->
+<aside class="mw-notice" role="note"><strong>Struggling with debt?</strong> Free, confidential help: <a href="https://www.stepchange.org/">StepChange</a> and <a href="https://www.moneyhelper.org.uk/en/money-troubles">MoneyHelper</a>. This page teaches the mathematics; it does not recommend any product.</aside>
+<!-- /gen:debt-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>

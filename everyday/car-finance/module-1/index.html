@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What a loan costs: Car finance maths Module 1 | MathsWins</title>
+<meta name="description" content="What a car loan costs: the monthly rate behind an APR, the payment on £16,000 over four years at 9.9%, the total amount payable and the interest.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/car-finance/module-1/">
+<meta property="og:title" content="What a loan costs: Car finance maths Module 1">
+<meta property="og:description" content="What a car loan costs: the monthly rate behind an APR, the payment on £16,000 over four years at 9.9%, the total amount payable and the interest.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/car-finance/module-1/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"What a loan costs","description":"What a car loan costs: the monthly rate behind an APR, the payment on £16,000 over four years at 9.9%, the total amount payable and the interest.","url":"https://mathswins.co.uk/everyday/car-finance/module-1/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Car finance maths","url":"https://mathswins.co.uk/everyday/car-finance/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/car-finance/01.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="car-finance" data-module="1">
+
+<div class="kicker"><a href="/everyday/car-finance/">Car finance maths</a> · Module 1</div>
+<h1>What a loan costs</h1>
+<p class="sub">The amount borrowed, the monthly rate behind an APR, the monthly payment, and what the loan costs in all.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>A car costs £18,000. You put down £2,000 and borrow the rest over 48 months at an APR of 9.9%.</p>
+<p>What is the monthly payment, and how much more than £18,000 do you pay in all?</p>
+<p>By the end of this module you'll be able to work it out. (The answers are in sections 2 and 3.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>An APR is a yearly rate with the compounding counted, so the month's rate is a little under a twelfth of it; the payment is set so that the same amount each month clears the loan and its interest.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The amount borrowed and the monthly rate</div>
+<div><b>2</b>The monthly payment</div>
+<div><b>3</b>What it costs in all</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the amount borrowed from the price and the deposit.</li>
+<li>Turn an APR into the monthly rate behind it.</li>
+<li>Work out the monthly payment that clears a car loan.</li>
+<li>Work out the total amount payable and the interest.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>The monthly payment is the easiest figure in a quote to compare, but it is not the cost. The total amount payable and the interest are what the car costs you; you can only compare two quotes once you can work them out.</div>
+
+<h2><span class="num">1</span>The amount borrowed and the monthly rate</h2>
+<p>In these five modules the car, its price and the finance are one invented example, not a quote: real rates depend on the lender, the car and the borrower. In this module we assume the yearly rate quoted is the rate charged on the loan, with no fee in it.</p>
+<div class="box example"><span class="tag">Worked example: the amount borrowed</span>
+<div class="mb">Borrowed: £18,000 − £2,000
+  = <span class="hl">£16,000</span></div>
+<p class="pln">The deposit is paid at the start, so the loan is the price less the deposit: £16,000.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p>An <dfn>APR</dfn> (annual percentage rate) is the yearly rate a UK lender must show for a loan. It counts the interest and any fee you must pay to get the credit, and it is an effective rate: a year of monthly charges, compounded.</p></div>
+<p>The FCA's rules work the APR so that the payments, counted over years of twelve equal months, equal the credit taken, and they count in it any fee the loan requires, such as a broker's fee the lender knows of. They leave out charges for missing a payment, and costs you would pay whether you bought with cash or on credit (<a href="https://handbook.fca.org.uk/handbook/concapp1/concapp1s2">FCA Handbook, CONC App 1.2</a>).</p>
+<div class="box example"><span class="tag">Worked example: the monthly rate</span>
+<div class="mb">Monthly rate:
+  (1 + 9.9%) to the power
+  one twelfth, less one
+Monthly: <span class="hl">0.790%</span></div>
+<p class="pln">Twelve months at 0.790%, compounded, come to 9.9% in a year. That is why the monthly rate is a little less than 9.9% ÷ 12.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>The APR is 9.9%. Is the monthly rate 9.9% ÷ 12, which is 0.825%?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: it is 0.790%.</strong> Dividing by twelve leaves out interest on interest. An APR already counts it, so the month's rate is the twelfth root of one plus the APR, less one.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Borrowed = price − deposit: £16,000 here.</li>
+<li>An APR is effective, so the monthly rate is 0.790%, not 0.825%.</li></ol></div>
+
+<h2><span class="num">2</span>The monthly payment</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>The <dfn>growth factor</dfn> over the term is what each pound owed would grow to if nothing were paid. For an APR it is one plus the APR, to the power of the number of years.</p></div>
+<p>The level payment that clears the loan in 48 months is the first month's interest × factor ÷ (factor − one), the same formula as a repayment mortgage's (<a href="/everyday/mortgages/module-1/">Mortgage maths, Module 1</a>).</p>
+<div class="box example"><span class="tag">Worked example: the HP payment</span>
+<div class="mb">Months: 4 × 12 = 48
+First month's interest:
+  £16,000 × monthly rate
+  = £126.3640
+Factor:
+  (1 + 9.9%) to the power 4
+Factor: 1.458783
+Less one: 1.458783 − 1 = 0.458783
+Payment:
+  £126.3640 × 1.458783 ÷ 0.458783
+  = <span class="hl">£401.80</span></div>
+<p class="pln">The first month's interest on £16,000 is £126.36. Times 1.458783 ÷ 0.458783, that gives £401.80 a month, rounded to the penny as lenders round it. (A lender's last payment takes up the pence the rounding leaves; these modules leave that out.)</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"The payment must cover each month's interest and pay some of the loan, or it never ends. The factor says how much more than the interest, for this many years."</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Why not divide the loan by the number of months?</p>
+<p>That would repay £16,000 with no interest at all. Each month's interest is charged on what is still owed, which falls slowly at first, and the formula pays it as it goes.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Payment = first month's interest × factor ÷ (factor − one).</li>
+<li>Here that is £401.80 a month for 48 months.</li></ol></div>
+
+<h2><span class="num">3</span>What it costs in all</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>The <dfn>total amount payable</dfn> is everything you pay under the agreement: the deposit, every monthly payment and any fee. The interest is what the monthly payments come to, less the amount borrowed.</p></div>
+<p>Hire purchase, the kind of agreement in this example (Module 2), ends with a small fee to make the car yours. In the example it is £10.</p>
+<div class="box example"><span class="tag">Worked example: the total and the interest</span>
+<div class="mb">Payments: £401.80 × 48 = £19,286.40
+Interest: £19,286.40 − £16,000
+  = <span class="hl">£3,286.40</span>
+Total amount payable:
+  £2,000 + £19,286.40 + £10
+  = <span class="hl">£21,296.40</span>
+Above the price:
+  £21,296.40 − £18,000 = £3,296.40</div>
+<p class="pln">The 48 payments come to £19,286.40, of which £3,286.40 is interest. With the deposit and the fee, the car costs £21,296.40: £3,296.40 more than its price.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> How much is borrowed on a £18,000 car with £2,000 down?</p>
+<p><strong>Q2.</strong> What do 48 payments of £401.80 come to?</p>
+<p><strong>Q3.</strong> How much of that is interest?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £16,000.</strong> £18,000 − £2,000 = £16,000.<br>
+<em>Think: "The deposit is paid now; the rest is the loan."</em></p>
+<p><strong>Q2. £19,286.40.</strong> £401.80 × 48 = £19,286.40.<br>
+<em>Think: "Payment times the number of months."</em></p>
+<p><strong>Q3. £3,286.40.</strong> £19,286.40 − £16,000 = £3,286.40.<br>
+<em>Think: "What I paid back, less what I borrowed."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> dividing the APR by twelve for the monthly rate. <span class="right">Right:</span> take the twelfth root of one plus the APR, less one: 0.790%.</li>
+<li><span class="wrong">Wrong:</span> judging a deal by its monthly payment. <span class="right">Right:</span> work out the total amount payable: £21,296.40 here.</li>
+<li><span class="wrong">Wrong:</span> leaving the deposit and fees out of what the car costs. <span class="right">Right:</span> the total counts the deposit, every payment and every fee.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Borrowed = price − deposit
+Monthly rate = (one + APR)
+  to one twelfth, less one
+Factor = (one + APR) to the years
+Payment = first interest × factor
+  ÷ (factor − one)
+Interest = payments − borrowed
+Total = deposit + payments + fees</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>The total amount payable is what the car costs on finance.</li>
+<li>Here it is £21,296.40, of which £3,286.40 is interest.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbp" data-answer="16000">
+<p class="pq-q"><strong>1.</strong> How much is borrowed?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£16,000</strong></p>
+<p>£18,000 − £2,000 = £16,000.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct3" data-answer="0.007897746915740855">
+<p class="pq-q"><strong>2.</strong> What monthly rate is behind an APR of 9.9%?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.790%</strong></p>
+<p>The twelfth root of (1 + 9.9%), less one, is 0.790%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="401.8">
+<p class="pq-q"><strong>3.</strong> What is the monthly payment on £16,000 over 48 months at 9.9%?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£401.80</strong></p>
+<p>£126.3640 × 1.458783 ÷ 0.458783 = £401.80.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="3286.4000000000015">
+<p class="pq-q"><strong>4.</strong> How much interest do the 48 payments include?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£3,286.40</strong></p>
+<p>£401.80 × 48 = £19,286.40, and £19,286.40 − £16,000 = £3,286.40.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="21296.4">
+<p class="pq-q"><strong>5.</strong> What is the total amount payable, with the deposit and the £10 fee?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£21,296.40</strong></p>
+<p>£2,000 + £19,286.40 + £10 = £21,296.40.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;A charge for a missed payment&quot;,&quot;A fee you must pay to get the loan&quot;,&quot;The interest&quot;]" data-answer="A charge for a missed payment">
+<p class="pq-q"><strong>6.</strong> Which of these does an APR leave out?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>A charge for a missed payment</strong></p>
+<p>The FCA's rules count the interest and the fees the loan requires, and leave out charges for not keeping to the agreement.</p>
+</details>
+</div>
+</div>
+
+<p class="next">Module 2 looks at hire purchase itself: who owns the car while you pay, and whether it costs more than a personal loan at the same APR.</p>
+<p class="next-link"><a class="fs-btn" href="/everyday/car-finance/module-2/">Module 2: Hire purchase</a></p>
+</div>
+</main>
+<!-- gen:debt-notice -->
+<aside class="mw-notice" role="note"><strong>Struggling with debt?</strong> Free, confidential help: <a href="https://www.stepchange.org/">StepChange</a> and <a href="https://www.moneyhelper.org.uk/en/money-troubles">MoneyHelper</a>. This page teaches the mathematics; it does not recommend any product.</aside>
+<!-- /gen:debt-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>
