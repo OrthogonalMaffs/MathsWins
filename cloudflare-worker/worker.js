@@ -1230,7 +1230,7 @@ async function handleRefreshPurchases(request, env) {
 const LIFETIME_PRICE = 149.99;
 const ANNUAL_PRICE = 99.99;
 const LIFETIME_LINK = 'https://buy.stripe.com/28E6oA8bb8xNaN5bv3cwg0m';
-const ANNUAL_LINK = 'https://buy.stripe.com/5kQ4gs9ff8xN9J18iRcwg0R';
+const ANNUAL_LINK = 'https://buy.stripe.com/bJe3co0IJ4hx6wP8iRcwg0S';
 
 // The credit a coupon is made for: capped at the lifetime price (no point
 // giving more credit).
