@@ -68,8 +68,9 @@ function make(opts) {
     });
     var values = {};
     names.forEach(function (n, i) { values[n] = vals[i]; });
-    // Text from the tax table (taxText): words, not figures, shown as the table has them.
-    return { values: values, formats: formats, texts: lesson.taxTexts || {} };
+    // Text from the tax table (taxText) and its year ({tax year}): words, not figures,
+    // shown as the table has them.
+    return { values: values, formats: formats, texts: lesson.taxTexts || {}, taxYear: lesson.taxYearLabel };
   }
   var money = function (v, dp) {
     var parts = (Math.round(Math.abs(v) * Math.pow(10, dp)) / Math.pow(10, dp)).toFixed(dp).split('.');
@@ -110,6 +111,7 @@ function make(opts) {
     oneIn: function (v) { var n = 1 / v; return '1 in ' + (n < 10 ? (Math.round(n * 10) / 10).toFixed(1) : money(Math.round(n), 0).slice(1)); }
   };
   function show(text, nums) {
+    if (nums.taxYear !== undefined) text = text.split('{tax year}').join(nums.taxYear);
     return text.replace(/\{\{\s*(\w+)\s*(?:\|\s*(\w+)\s*)?\}\}/g, function (m, name, fmt) {
       if (!fmt && nums.texts && Object.prototype.hasOwnProperty.call(nums.texts, name)) return nums.texts[name];
       assert.ok(name in nums.values, 'value ' + name + ' exists');

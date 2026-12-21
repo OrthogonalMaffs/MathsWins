@@ -3,12 +3,12 @@
  * Content only. scripts/build-lessons.js turns this into
  * everyday/premium-bonds/module-1/index.html (a free series:
  * .claude/rules/lesson-standard.md, "Free series"). Every NS&I figure is named
- * by path into /assets/tax-rates.js (premiumBonds, NS&I's December 2026 draw:
- * nsandi.com/about-us/press-releases/2026/december-premium-bonds-two-
- * millionaires-east-riding-yorkshire-and-wiltshire and
- * nsandi.com/products/premium-bonds). The £1,000 holding is the example's own.
- * scripts/test-money-engine.js checks that every Premium Bonds module names the
- * table's draw.
+ * by path into /assets/tax-rates.js (premiumBonds, with its NS&I sources), and
+ * the draw they come from is the table's text (taxText: premiumBonds.draw,
+ * written as {{draw}}). The £1,000 holding is the example's own.
+ * scripts/test-money-engine.js checks that every Premium Bonds module takes its
+ * draw from the table, and scripts/test-bonds-draw.js that every page names
+ * only the table's draw.
  *
  * Written 20 Dec 2026 from docs/specs/premium-bonds.md (Q61).
  */
@@ -35,9 +35,10 @@ module.exports = {
   module: 1,
   title: 'Prize fund rate',
   sub: 'What NS&I\'s prize fund rate means: a pool of prize money shared out each month, not interest paid on each pound, and the odds that come with it.',
-  description: 'The Premium Bonds prize fund rate from NS&I\'s December 2026 draw: the monthly prize pool, the odds per £1 Bond, and what the rate means for £1,000.',
+  description: 'The Premium Bonds prize fund rate from NS&I\'s {{draw}} draw: the monthly prize pool, the odds per £1 Bond, and what the rate means for £1,000.',
   next: 'Module 2 works out the chance that a holding gets no prize at all in a year, and the chance of the largest prize.',
 
+  taxText: { draw: 'premiumBonds.draw' },
   tax: {
     rate: 'premiumBonds.prizeFundRate', odds: 'premiumBonds.odds', eligible: 'premiumBonds.eligible',
     prizes: 'premiumBonds.prizeCount', fund: 'premiumBonds.prizeTotal',
@@ -48,7 +49,7 @@ module.exports = {
   results: results,
 
   problem: [
-    'NS&I\'s December 2026 draw gave Premium Bonds a prize fund rate of {{rate|pct2}} a year. You hold {{holding|gbp}} of Bonds.',
+    'NS&I\'s {{draw}} draw gave Premium Bonds a prize fund rate of {{rate|pct2}} a year. You hold {{holding|gbp}} of Bonds.',
     'Do you get {{average}} in prizes this year?',
     'By the end of this module you\'ll be able to work it out. (The answer is in section 3.)'
   ],
@@ -65,13 +66,13 @@ module.exports = {
     {
       title: 'A pool, not interest',
       body: [
-        'Every figure in this module is from NS&I\'s December 2026 draw. NS&I changes the rate and the prizes from time to time.',
+        'Every figure in this module is from NS&I\'s {{draw}} draw. NS&I changes the rate and the prizes from time to time.',
         { term: 'A <dfn>Premium Bond</dfn> is a £1 unit of savings with NS&I, the government\'s savings bank. You can hold from {{minimum|gbp}} to {{maximum|gbp}} of them. Each month every eligible Bond is one entry in a draw for prizes, instead of earning interest, and you can cash your Bonds in for what you paid.' },
         { term: 'The <dfn>prize fund rate</dfn> is the yearly rate NS&I uses to set how much prize money there is: a twelfth of it, times all the eligible Bonds, goes into each month\'s draw.' },
         { box: 'met', tag: 'You\'ve already met this', body: [
           'An office collects for an end-of-year meal and adds a fixed share of the total to a prize pot, shared out by drawing names. The pot depends on everyone\'s money together; whose name comes out decides who gets it. The analogy stops at the stake: with Premium Bonds your own money stays yours, and only the prizes are shared out.'
         ] },
-        { box: 'example', tag: 'Worked example: the December 2026 prize pool', body: [
+        { box: 'example', tag: 'Worked example: the {{draw}} prize pool', body: [
           { mb: [
             'Eligible Bonds: {{eligible|count}}',
             'Monthly pool: {{eligible|count}}',
@@ -105,7 +106,7 @@ module.exports = {
           'Odds written "to 1" usually count the chances that miss against each one that hits, which would make the chance one in a Bond more than NS&I\'s figure. NS&I uses the words differently: its figure is the Bonds for each prize, so the chance is 1 in {{odds|count}}. With figures this large the two readings barely differ, but this topic uses NS&I\'s meaning throughout.'
         ] } },
         { recap: [
-          'Odds = eligible Bonds ÷ prizes: {{oddsTable}} in December 2026.',
+          'Odds = eligible Bonds ÷ prizes: {{oddsTable}} in {{draw}}.',
           'Each £1 Bond has one chance in {{odds|count}} each month.'
         ] }
       ]
@@ -184,7 +185,7 @@ module.exports = {
   ],
 
   practice: [
-    { q: 'NS&I\'s December 2026 draw had {{eligible|count}} eligible Bonds and {{prizes|count}} prizes. What are the odds for each Bond, to the nearest whole number?', answer: 'oddsTable', explain: '{{eligible|count}} ÷ {{prizes|count}} = {{oddsTable}}.' },
+    { q: 'NS&I\'s {{draw}} draw had {{eligible|count}} eligible Bonds and {{prizes|count}} prizes. What are the odds for each Bond, to the nearest whole number?', answer: 'oddsTable', explain: '{{eligible|count}} ÷ {{prizes|count}} = {{oddsTable}}.' },
     { q: 'How many chances a year does {{holding|gbp}} of Bonds have?', answer: 'chances', explain: 'One chance for each £1 Bond in each of {{months}} draws: {{holding|gbp}} × {{months}} = {{chances}}.' },
     { q: 'How many prizes a year does {{holding|gbp}} of Bonds get on average?', answer: 'perYear', explain: '{{chances}} ÷ {{odds|count}} = {{perYear}}.' },
     { q: 'What is the average prize money a year on {{holding|gbp}} at {{rate|pct2}}?', answer: 'average', explain: '{{holding|gbp}} × {{rate|pct2}} = {{average}}.' },

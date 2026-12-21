@@ -60,7 +60,35 @@ function withTax(content, T) {
   });
   // taxYearLabel: the table's year, which fill() in build-lessons.js writes for {tax year};
   // taxTexts: the table's text, which it writes for {{name}}.
-  return Object.assign({}, content, { inputs: inputs, results: content.results || {}, taxYearLabel: T.year, taxTexts: texts });
+  var out = Object.assign({}, content, { inputs: inputs, results: content.results || {}, taxYearLabel: T.year, taxTexts: texts });
+  // The description is shown as it is (meta tags, JSON-LD, cards and tiles), never
+  // through fill(), so the table's words are written into it here, once.
+  if (typeof content.description === 'string') out.description = tableWords(content.description, T.year, texts);
+  return out;
 }
 
-module.exports = { loadTax: loadTax, taxValue: taxValue, taxText: taxText, withTax: withTax };
+var TEXT_TOKEN = /\{\{\s*([A-Za-z_]\w*)\s*(?:\|\s*(\w+)\s*)?\}\}/g;
+
+// {tax year} -> the table's year, and {{name}} -> text the content names from the
+// table under taxText (no format: it is text, not a figure); any other {{ }} is left
+// for fill(). The one substitution of the table's words: build-lessons.js's
+// withTaxYear() and fill() use it, and withTax() applies it to the description.
+function tableWords(text, year, texts) {
+  text = String(text);
+  if (texts) text = text.replace(TEXT_TOKEN, function (m, name, fmt) {
+    if (!Object.prototype.hasOwnProperty.call(texts, name)) return m;
+    if (fmt) throw new Error('{{' + name + '|' + fmt + '}}: ' + name + ' is text from the tax table and takes no format');
+    return texts[name];
+  });
+  if (text.indexOf('{tax year}') === -1) return text;
+  if (year === undefined) throw new Error('{tax year} used, but this file has no tax table');
+  return text.split('{tax year}').join(year);
+}
+
+// The description a page, card or tile shows for a content file, with the table's
+// words written in: for a caller that shows it without building the page.
+function shownDescription(content, T) {
+  return withTax(content, T).description;
+}
+
+module.exports = { loadTax: loadTax, taxValue: taxValue, taxText: taxText, withTax: withTax, tableWords: tableWords, shownDescription: shownDescription };

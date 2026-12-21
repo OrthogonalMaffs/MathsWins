@@ -287,7 +287,7 @@ function simulateYears(h, years, seed) {
   near(d.mean, 6 * (50 + 2 * 25) / 20, 1e-12, 'small table: mean');
 })();
 
-// 4d. The Premium Bonds modules: each names the table's draw; every figure
+// 4d. The Premium Bonds modules: each names the table's draw, read from it; every figure
 // typed from the engine or worked with a stated band (engineChecks) is what
 // the engine and T.savingsTax give; and the comparisons the modules make in
 // words still hold at the table's figures.
@@ -296,7 +296,7 @@ function simulateYears(h, years, seed) {
   var V = {};
   fs.readdirSync(dir).filter(function (f) { return /^\d\d\.js$/.test(f); }).forEach(function (f) {
     var lesson = require(path.join(dir, f)), where = 'premium-bonds/' + f;
-    check(JSON.stringify(lesson).indexOf(PB.draw + ' draw') !== -1, where + ' names the draw its figures come from (' + PB.draw + ')');
+    check(lesson.taxText && lesson.taxText.draw === 'premiumBonds.draw' && JSON.stringify(lesson).indexOf('{{draw}} draw') !== -1, where + ' names the draw its figures come from, from the table (taxText draw: premiumBonds.draw, written {{draw}})');
     var v = B.compute(TF.withTax(lesson, TAX)).values;
     V[lesson.module] = v;
     (lesson.engineChecks || []).forEach(function (c) {

@@ -20,6 +20,7 @@ var fs = require('fs');
 var path = require('path');
 var index = require('./lessons-index.js');
 var toolsData = require('./data/tools.js');
+var taxFigures = require('./tax-figures.js');
 
 var ROOT = index.ROOT;
 var ARTICLES = path.join(__dirname, 'data', 'articles');
@@ -63,7 +64,7 @@ function articleList(dir) {
 
 // An article content file's declaration: its related.lessons.
 function articleDecl(a) {
-  return { kind: 'article', slug: a.slug, url: '/learn/' + a.slug + '/', title: a.title, desc: a.description, lessons: (a.related && a.related.lessons) || [] };
+  return { kind: 'article', slug: a.slug, url: '/learn/' + a.slug + '/', title: a.title, desc: taxFigures.shownDescription(a, taxFigures.loadTax()), lessons: (a.related && a.related.lessons) || [] };
 }
 
 // Every page that names lessons, tools first in the hub's order, then the
@@ -99,7 +100,7 @@ function lessonTile(entry) {
   var lesson = lessonsBuild.load(entry);
   var series = lessonsBuild.seriesOf(entry, lessonsCtx);
   var foot = series.free || entry.module === 1 ? 'Free module' : series.name + ', module ' + entry.module;
-  return tile(entry.url, lesson.title, lesson.description, foot);
+  return tile(entry.url, lesson.title, taxFigures.shownDescription(lesson, lessonsCtx.tax), foot);
 }
 
 // The block on a tool or article page: one tile per lesson it names.

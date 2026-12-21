@@ -237,20 +237,10 @@ function card(code, large) {
 }
 
 // {tax year} -> the tax table's year, and {{name}} -> text the content file names
-// from the table under taxText (no format: it is text, not a figure). The one
-// substitution of the table's words, used by fill() and by the article test's
-// prepare (build-articles.js), which shows text without fill().
-function withTaxYear(text, year, texts) {
-  text = String(text);
-  if (texts) text = text.replace(TOKEN, function (m, name, fmt) {
-    if (!Object.prototype.hasOwnProperty.call(texts, name)) return m;
-    if (fmt) throw new Error('{{' + name + '|' + fmt + '}}: ' + name + ' is text from the tax table and takes no format');
-    return texts[name];
-  });
-  if (text.indexOf('{tax year}') === -1) return text;
-  if (year === undefined) throw new Error('{tax year} used, but this file has no tax table');
-  return text.split('{tax year}').join(year);
-}
+// from the table under taxText: tableWords() in tax-figures.js, the one substitution
+// of the table's words, used by fill() and by the article test's prepare
+// (build-articles.js), which shows text without fill().
+var withTaxYear = taxFigures.tableWords;
 
 function fill(text, nums) {
   var out = withTaxYear(text, nums.taxYear, nums.texts).replace(TOKEN, function (m, name, fmt) {

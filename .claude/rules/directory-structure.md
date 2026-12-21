@@ -184,7 +184,7 @@ scripts/
   data/everyday/<topic>/<NN>.js     # One free lesson's content, as data/lessons/. Build-time only
   build-everyday.js                 # Each free topic's page, once content files exist for all its modules; refuses a partial topic
   build-everyday-hub.js             # The Everyday Maths hub's cards (from data/everyday.js) and its tax year (from tax-rates.js), between EVERYDAY-CARDS and EVERYDAY-TAXYEAR markers
-  tax-figures.js                    # Tax figures by path from assets/tax-rates.js, and the taxYear check; shared by the lesson and article builds
+  tax-figures.js                    # Tax figures by path from assets/tax-rates.js, the table's words (taxText, {tax year}: tableWords, also written into descriptions), and the taxYear check; shared by the lesson and article builds
   build-articles.js                 # Learn articles (learn/<slug>/) from data/articles/ (article-standard.md)
   data/articles/<slug>.js           # One article's content, inputs, tax figures by path, and sources. Build-time only
   build-redirects.js                # A forwarding page at each old address in data/redirects.js
@@ -240,6 +240,7 @@ scripts/
   test-engine-tools.js              # poker-odds, crypto-liquidation and impermanent-loss carry no copy of their engine's arithmetic, show the engine's figures, and follow the engine when it is changed
   engine-tools-baseline.js          # Records those three tools' figures over a grid of hands, leverages and price ratios, and compares two such records (docs/audits/engine-tools-*.{json,md})
   test-money-engine.js              # /assets/money-engine.js against the Everyday Maths lessons' figures, a month-by-month loop for every closed form, and a hand-worked snowball and avalanche; Premium Bonds against holding × rate, a seeded simulation and every outcome of a small table, and the Premium Bonds modules' engine figures
+  test-bonds-draw.js                # Every page that mentions Premium Bonds names only the table's draw (sources included); the modules, topic page and article follow a scratch draw; no page shows an unfilled {{name}}
   test-bonds-tools.js               # Runs the Premium Bonds tools on many inputs; every line of working must give the result shown (working-check.js), and the modules' examples come out
   test-money-tools.js               # The seven savings, debt and mortgage tools carry no copy of the engine's sums, show its figures, follow it when it is changed, state a loan's last payment when it is a pound or more off the others, turn a yearly rate into a month's only through monthlyRate, read a 0% rate as 0, and show engine figures in worked examples only in spans filled from the engine
   money-tools-baseline.js           # Records those seven tools' figures over a grid of amounts, rates, terms, overpayments and debts, and compares two such records (docs/audits/money-tools-*.{json,md})
