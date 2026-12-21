@@ -2130,3 +2130,45 @@ SUCCESS CONDITION:
 
 STOP IF: a page names a draw for another reason (a history of rate changes, say), in which case report it and leave it typed with a stated exception in the test.
 ```
+
+## Q68. Six free calculators from course tools: odds converter, Kelly, lottery odds, roulette odds, blackjack strategy, options profit (CC implements)
+
+```
+TASK: Add six free tool pages that mount existing course tools, as the racing calculators do (#125): tools/odds-converter (odds), tools/kelly-criterion-calculator (stake), tools/lottery-odds-calculator (lines), tools/roulette-odds-calculator (wheel), tools/blackjack-strategy-calculator (bjplay) and tools/options-profit-calculator (optpayoff).
+
+ROOT CAUSE: Jon wants more people reaching the site (20 Dec 2026). Calculators searched for by name are the site's best route in, and six tested course tools answer common searches but sit only inside modules, five of them paid, which search engines mostly can't use. (An implied probability calculator was considered as a seventh page; the odds tool already gives the implied probability, so a second page would mount the same tool to the same purpose. It is covered by the odds converter's title, text and FAQ instead.)
+
+CLASS CHECK: Not a bug; new pages on the shared layer. Each page mounts its course tool with <section class="tool" data-tool="<name>"> and loads /assets/tool-numbers.js, /assets/lesson-tools.js, then the engine and tools file the tool's lesson loads (TOOLS in build-lessons.js says which), as tools-list.md requires. No page keeps arithmetic of its own; a figure a page needs that an engine lacks goes into that engine, with a test.
+
+EXACT CHANGE:
+1. Six pages, each built as tools-list.md requires and modelled on tools/each-way-calculator/index.html (three generated marker pairs, WebApplication and FAQPage JSON-LD, title, description, canonical, Open Graph and twitter tags, LESSON-LINKS markers). Titles start with the searched words, under 60 characters with " | MathsWins":
+   - "Odds converter: fractional, decimal and implied probability"
+   - "Kelly criterion calculator: stake size and bankroll growth"
+   - "Lottery odds calculator: chances for any draw"
+   - "Roulette odds calculator: chances, payouts and house edge"
+   - "Blackjack strategy calculator: the best play for any hand"
+   - "Options profit calculator: payoff and break-even at expiry"
+   Shorten any that breaks test-seo.js's limit, keeping the searched words first. Descriptions under 155 characters, factual.
+2. Below each calculator: plain-English teaching of what it works out, every term explained, one or two worked examples taken from the matching module's own examples and figures (odds: Sports Betting Module 1; Kelly: Sports Betting Module 10; lottery: Lottery Module 1; roulette: Roulette Module 1; blackjack: Blackjack Module 1; options: Options Module 1), not new figures; a FAQ of 4 to 6 factual questions (the odds converter's covers implied probability and how a bookmaker's prices add to more than 100%); a link to the course.
+   Content limits, each stated on its page:
+   - Kelly: it needs the bettor's own chance, and gives growth only when that chance is truly better than the price's; with no edge the Kelly stake is nothing. No claim that any staking plan wins.
+   - Lottery: every line has the same chance; nothing about lucky, hot or due numbers except that they make no difference.
+   - Roulette: the edge on each bet as the module gives it; no system beats it (with a link to the Roulette module on systems).
+   - Blackjack: the rules the tool assumes, stated above the calculator as the tool states them; that the best play still loses on average against a house edge.
+   - Options: the payoff at expiry only, as the tool works it; no recommendation of any trade.
+3. Notices through PAGE_PARTIALS in build-partials.js: the gambling notice on the odds, Kelly, lottery, roulette and blackjack pages; the risk and not-financial-advice notices on the options page, as academy/options carries them.
+4. scripts/data/tools.js: six entries; section 'betting' for the first five and the section the crypto and options-style tools use for options (or 'betting' with alsoIn if no finance-trading section exists: report which); each with lessons: odds sports-betting/1; Kelly sports-betting/10; lottery lottery/1; roulette roulette/1; blackjack blackjack/1; options options/1. Run node scripts/build.js.
+5. Tests: each page's typed worked figures checked against the engine in the course's tool test (test-betting-tools.js for odds and Kelly, test-lottery-tools.js, test-casino-tools.js, test-blackjack-tools.js, test-options-tools.js), each page mounts its tool and loads no arithmetic of its own, and none says "guaranteed profit", "value bet", "sure thing", "beat the bookies", "beat the casino", "lucky numbers" (except where saying they make no difference) or "winning system".
+6. sitemap.xml (six addresses), PROJECT.md §Catalogue, directory-structure.md (six folders).
+7. Run the build, the build check and every test; mutate one typed worked figure on one page and see its test fail, restored; check the six pages at 390px.
+
+DO NOT TOUCH: the course tools and engines (except a missing figure, as CLASS CHECK says); the courses and their modules; other tool pages; the existing overround page.
+
+SUCCESS CONDITION:
+- Every test passes, including test-seo.js, test-tool-cards.js, test-lesson-links.js and the five course tool tests; the build check is clean.
+- The tools hub shows six new cards, with counts updated by the generator.
+- Each module named in step 4 shows a link to its calculator.
+- No horizontal scroll at 390px.
+
+STOP IF: a course tool needs changes to work outside a lesson page (report what; the fix goes in lesson-tools.js or the course's tools file for both uses, not in the page); a module's example figure differs from the engine's (report both); a module has no example that suits a free page; a tool's assumed rules or defaults are not stated anywhere the page can quote; no tools.js section suits the options page.
+```
