@@ -2051,3 +2051,32 @@ SUCCESS CONDITION:
 
 STOP IF: the Worker treats a one-off Premium payment in any way other than the 365-day rule (report how); a buy section is drawn somewhere no shared builder or mw-auth.js reaches (report where); writing the Terms needs a legal choice the contract does not make (report it; the trader-identity clause in particular stays as it is until Jon decides).
 ```
+
+## Q65. Three loose ends from Q62–Q64: the off-table Rule 4 example, the purchase notice on every direct payment link, and the Premium Bonds article's draw from the table (CC implements)
+
+```
+TASK: Correct the Rule 4 pages' "13/8 is not on the table" example and check every such claim against the engine; give every direct Stripe link on the site the purchase notice, enforced by a test of links rather than of sections; and make the Premium Bonds article name its draw from assets/tax-rates.js.
+
+ROOT CAUSE:
+- Horse Racing Module 5 and tools/rule-4-calculator say "A price between two rows, such as 13/8, is not on the table". 13/8 is 2.625 decimal, inside the 8/5 to 7/4 band (2.6 to 2.75), and the racing engine gives it 35p (test-racing-engine.js checks 13/8 at 35p). The pages typed a claim the engine contradicts. Prices that really fall between two bands include 3/16 and 4/15 (the engine reports both as off the table).
+- Q64's purchase notice is placed in buy sections, but a Stripe link can sit outside one: every course page's "Want every course? MathsWins Premium" link goes straight to the Lifetime Payment Link with no notice. Q64's test looks for sections, so it can't see this.
+- The Premium Bonds article types "December 2026" in its prose (its own header comment says to update it by hand when the table moves), while its figures come from the table by path. When NS&I's next draw goes into the table, the figures change and the sentence doesn't.
+
+CLASS CHECK: Yes, all three. (1) A typed claim about the Rule 4 table: claims about which prices are on it belong to the engine; the test checks any price a racing page calls "not on the table" with mwRacing.rule4. (2) The notice must go with every payment link, wherever it sits: the test should check every <a data-link> pointing at buy.stripe.com (after build-pay-links.js), not each kind of section. (3) A dated fact typed beside figures read from the table: the draw goes into premiumBonds (it is already there as the draw month) and is read by path, like the figures.
+
+EXACT CHANGE:
+1. scripts/data/lessons/horse-racing/05.js and tools/rule-4-calculator/index.html: the example becomes 4/15 (between 1/4 and 2/7), or 3/16; scripts/test-racing-tools.js reads each racing page and lesson for "such as X/Y" or "X/Y ... not on the table" and checks mwRacing.rule4(X, Y).offTable is true. The Rule 4 article gets the same check if it makes such a claim.
+2. The purchase notice on direct links: the "Want every course?" line on every course page (and any other <a data-link> to buy.stripe.com outside a buy section, if CC finds one) carries the notice partial, or the line links to the Academy hub's Premium section instead of to Stripe (CC's choice: linking to the hub is simpler and keeps one place to buy Premium; say which). scripts/test-purchase-notice.js is rewritten to check every built page: each <a data-link> whose href is a Stripe Payment Link has the notice in the same buy box (its nearest ancestor carrying data-buy, or a sibling the partial marks), and fails otherwise. Mutation: remove the notice from one course page's tier box: fails; restored.
+3. scripts/data/articles/premium-bonds-odds-explained.js: the draw is read by path (premiumBonds.draw or the table's field for it, through the `tax` mechanism), with no typed month; drop the header comment's manual-update instruction. If the article build cannot put a text field from the table into prose, add that to scripts/tax-figures.js for text values (shared by lessons and articles) with a test, rather than typing it.
+4. Run node scripts/build.js, the build check and every test; check Module 5, the Rule 4 calculator and one course page at 390px.
+
+DO NOT TOUCH: the Rule 4 table and engine; the notice's wording; prices and links; the Premium Bonds figures.
+
+SUCCESS CONDITION:
+- `grep -rn "such as 13/8" scripts tools academy` finds nothing; test-racing-tools.js fails if a page claims an on-table price is off it (shown by a mutation putting 13/8 back, restored).
+- test-purchase-notice.js checks links, not sections, and passes; the mutation fails.
+- The Premium Bonds article's built page shows the draw month from the table; changing the table's draw in a scratch copy changes the page.
+- Every test passes; the build check is clean; no horizontal scroll at 390px.
+
+STOP IF: a direct Stripe link exists on a page no builder or shared script reaches (report where); the table holds no draw field for Premium Bonds in a form the article can read (report its shape before adding one).
+```
