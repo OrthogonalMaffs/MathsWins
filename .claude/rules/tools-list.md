@@ -27,7 +27,7 @@ A tool page shows every percentage through `percent()` or `signedPercent()` from
 
 ## Every tool is tested
 Each tool page is run by a test, in Node, in a stand-in page or the lesson tool harness:
-- the course tools (free bet, overround, accumulator) by their course's tool test;
+- the course tools (free bet, overround, accumulator) by their course's tool test, and the car finance calculator, which mounts the Car finance maths tool `carfinance`, by `scripts/test-car-tools.js`;
 - the tax tools by `scripts/test-tax-tools.js`, and every page's tax figures by `scripts/test-tax-rates.js`;
 - poker odds, crypto liquidation and impermanent loss by `scripts/test-engine-tools.js`;
 - the savings, debt and mortgage tools by `scripts/test-money-tools.js`;

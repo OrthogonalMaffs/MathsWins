@@ -533,6 +533,7 @@ var TOOLS = {
   bondodds: { title: 'Premium Bonds chances calculator', scripts: ['/assets/tax-rates.js', '/assets/money-engine.js', '/assets/bonds-tools.js'] },
   bondspread: { title: 'Premium Bonds prize spread', scripts: ['/assets/tax-rates.js', '/assets/money-engine.js', '/assets/bonds-tools.js'] },
   bondcompare: { title: 'Prizes against taxed interest', scripts: ['/assets/tax-rates.js', '/assets/money-engine.js', '/assets/bonds-tools.js'] },
+  carfinance: { title: 'Car finance calculator', scripts: ['/assets/money-engine.js', '/assets/car-tools.js'] },
 };
 
 // The empty tool, with its heading and a line on what it does. Without

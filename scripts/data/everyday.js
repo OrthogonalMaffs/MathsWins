@@ -62,6 +62,6 @@ module.exports = [
   {
     slug: 'car-finance', title: 'Car finance maths', modules: 5,
     description: 'How car finance is priced: the HP payment, a PCP\'s balloon and why it costs more interest, ending early at the half point, and comparing deals.',
-    notices: ['debt-notice'], related: { tools: [] }
+    notices: ['debt-notice'], related: { tools: ['car-finance-calculator'] }
   }
 ];

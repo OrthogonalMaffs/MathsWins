@@ -206,6 +206,8 @@ module.exports = {
     }
   ],
 
+  tool: { name: 'carfinance', intro: 'Works out the HP or PCP payment, the total amount payable, the interest and the payment that reaches half the total, for any price, deposit, term, APR and final payment.' },
+
   practice: [
     { q: 'What is the {{balloon|gbp}} balloon, due in month {{n1|count}}, worth today?', answer: 'pvb', explain: '{{balloon|gbp}}, discounted over {{n1|count}} months at the APR (its factor is {{Fb}}), is {{pvb}}.' },
     { q: 'What is the PCP\'s monthly payment?', answer: 'P', explain: '{{restInt|gbp4}} × {{F}} ÷ {{G}} = {{P}}, where {{rest}} is the loan less the balloon\'s worth today.' },
