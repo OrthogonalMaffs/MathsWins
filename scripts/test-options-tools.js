@@ -191,6 +191,27 @@ if (TOOLS.indexOf('optcase') !== -1) {
   has(use('optpayoff', ['100', '4', '115'], ['call', 'buy']), 'Profit: £15.00 − £4.00 = £' + cProf.toFixed(2));
 })();
 
+// The Black-Scholes calculator page mounts the bsprice tool, and its worked example, from Module 4, is
+// written by hand: every figure must be what the engine gives.
+(function () {
+  var N = require('../assets/tool-numbers.js'), page = require('./free-tool-page.js').freeToolPageProblems;
+  function gbp(x) { return '£' + N.decimals(x, 2); }
+  function f4(x) { return N.decimals(x, 4); }
+  var c = O7.blackScholes('call', 100, 100, 0.04, 0.2, 0.25), p = O7.blackScholes('put', 100, 100, 0.04, 0.2, 0.25);
+  var disc = 100 * Math.exp(-0.04 * 0.25), c40 = O7.blackScholes('call', 100, 100, 0.04, 0.4, 0.25);
+  failures.push.apply(failures, page('black-scholes-calculator', 'bsprice', [
+    'd₁: (0 + (0.04 + 0.02) × 0.25) ÷ 0.1\n  = ' + f4(c.d1) + '\nd₂: ' + f4(c.d1) + ' − 0.1 = ' + f4(c.d2),
+    'N(d₁) = ' + f4(c.n1) + ', N(d₂) = ' + f4(c.n2) + '\nStrike today: £100 × e^(−0.01)\n  = £' + f4(disc),
+    '  − £' + f4(disc) + ' × N(d₂)\n  = £' + f4(100 * c.n1) + ' − £' + f4(disc * c.n2) + '\n  = ' + gbp(c.price) + '\nPut: £' + f4(c.price) + ' − £100 + £' + f4(disc) + '\n  = ' + gbp(p.price),
+    'takes the call to ' + gbp(c40.price) + ': close to twice ' + gbp(c.price),
+    // The FAQ
+    'the model gives ' + gbp(c.price) + ' for the call and ' + gbp(p.price) + ' for the put',
+    'goes from ' + gbp(c.price) + ' at 20% to ' + gbp(c40.price) + ' at 40%'
+  ]));
+  // The working is to four places so that the subtraction gives the price to the penny.
+  if (N.decimals(Number(f4(100 * c.n1)) - Number(f4(disc * c.n2)), 2) !== N.decimals(c.price, 2) || N.decimals(Number(f4(c.price)) - 100 + Number(f4(disc)), 2) !== N.decimals(p.price, 2)) failures.push('black-scholes-calculator: the working shown should give the prices shown');
+})();
+
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-options-tools.js'); });
 if (failures.length) {
   console.error('Options tools: working that does not give the result shown, or valid input refused:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));

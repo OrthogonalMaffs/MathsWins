@@ -85,6 +85,26 @@ if (TOOLS.indexOf('drawdown') !== -1) {
   refuses('drawdown', [['45', '1.5', '2', '1001', '20'], ['45', '1.5', '0', '100', '20'], ['45', '1.5', '2', '100', '0'], ['45', '1.5', '2', '100', '20.5']]);
 }
 
+// The risk per trade calculator page mounts the possize tool, and its worked examples, from Module 3, are
+// written by hand: every figure must be what the engine gives.
+(function () {
+  var Tr = require('../assets/trading-engine.js'), N = require('../assets/tool-numbers.js'), page = require('./free-tool-page.js').freeToolPageProblems;
+  function pc(x, n) { return N.decimals(x * 100, n) + '%'; }
+  function g(f) { return N.decimals(Math.exp(Tr.growth(0.55, 2, f)), 4); }
+  var k = Tr.kelly(0.55, 2), fk = Tr.fallChance(0.55, 2, k, 300, 0.5), f10 = Tr.fallChance(0.55, 2, 0.1, 300, 0.5);
+  failures.push.apply(failures, page('risk-per-trade-calculator', 'possize', [
+    '  £10,000 − 5 × £1,000 = £' + N.decimals(Tr.afterLosses(10000, 5, { amount: 1000 }), 2) + '\nGain to get back:\n  £10,000 ÷ £5,000.00 − 1 = ' + pc(Tr.recoveryGain(0.5), 0),
+    '  £10,000 − 5 × £200 = £' + N.decimals(Tr.afterLosses(10000, 5, { amount: 200 }), 2) + '\nGain to get back:\n  £10,000 ÷ £9,000.00 − 1 = ' + pc(Tr.recoveryGain(0.1), 1),
+    'five losses leave £5,904.90',
+    'Kelly: 55% − 45% ÷ 2 = ' + pc(k, 1) + '\nTypical growth a trade:\n  at 10%: × ' + g(0.1) + '\n  at ' + pc(k, 1) + ' (Kelly): × ' + g(k) + '\n  at 65%: × ' + g(0.65),
+    'is ' + pc(fk, 1) + ' risking the Kelly fraction, and ' + pc(f10, 1) + ' risking 10%',
+    // The FAQ
+    'has a Kelly fraction of ' + pc(k, 1),
+    'halves at some point in 300 trades ' + pc(fk, 1) + ' of the time at the Kelly fraction, against ' + pc(f10, 1) + ' at 10%'
+  ]));
+  if (N.decimals(Tr.afterLosses(10000, 5, { fraction: 0.1 }), 2) !== '5904.90' || Math.abs(2 * k - 0.65) > 1e-12) failures.push('risk-per-trade-calculator: five 10% losses leave £5,904.90, and twice Kelly is 65%');
+})();
+
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-trading-tools.js'); });
 if (failures.length) {
   console.error('Trading tools: working that does not give the result shown, or valid input refused:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));

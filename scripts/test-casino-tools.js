@@ -245,6 +245,29 @@ if (TOOLS.indexOf('slotsession') !== -1) {
   has(use('wheel', ['10'], ['european', 'straight']), 'Edge: 1 ÷ 37 = ' + pc(-one.value));
 })();
 
+// The Martingale calculator page mounts the martingale tool, and its worked examples, from Roulette Module 2,
+// are written by hand: every figure must be what the engine gives.
+(function () {
+  var N = require('../assets/tool-numbers.js'), page = require('./free-tool-page.js').freeToolPageProblems;
+  function gbp(x) { return '£' + N.decimals(x, 2); }
+  function pc(x, n) { return N.decimals(x * 100, n) + '%'; }
+  var lose = 1 - C.rouletteBet('european', 'even').covers / 37, ten = Math.pow(lose, 10), in300 = C.runChance(300, 10, lose);
+  var s = C.martingale({ bankroll: 1000, base: 10, tableMax: 5000, spins: 100, p: 1 - lose });
+  failures.push.apply(failures, page('martingale-calculator', 'martingale', [
+    'Lost in six bets: £630\nSeventh bet wins: £640\nResult: £640 − £630\n= £10',
+    'Next bet: £10 × 2¹⁰\n= £10,240\nLost so far: £10 × (2¹⁰ − 1)\n= £10,230',
+    'Lose one: 19 ÷ 37 = ' + pc(lose, 2) + '\nLose ten in a row:\n  ' + pc(lose, 2) + ', 10 times over\n= ' + pc(ten, 2) + ', about 1 in ' + Math.round(1 / ten),
+    'somewhere in 300 spins is ' + pc(in300, 1),
+    'Ends ahead: ' + pc(s.ahead, 1) + '\nEnds with under £10 left: ' + pc(s.stopped, 1) + '\nStaked on average: ' + gbp(s.staked) + '\nAverage loss:\n  ' + gbp(s.staked) + ' ÷ 37\n= ' + gbp(-s.average),
+    // The FAQ
+    'a session loses ' + gbp(-s.average) + ' on average',
+    'all lose ' + pc(ten, 2) + ' of the time, about 1 in ' + Math.round(1 / ten) + '. Somewhere in 300 spins, at least one such run comes ' + pc(in300, 1),
+    'In the example ' + pc(s.ahead, 1) + ' of sessions end ahead, while ' + pc(s.stopped, 1)
+  ]));
+  if (Math.abs(-s.average - s.staked / 37) > 1e-6) failures.push('martingale-calculator: the page says a session\'s average loss is what it stakes ÷ 37');
+  has(use('martingale', ['10', '1,000', '5,000', '100'], ['european']), gbp(-s.average));
+})();
+
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-casino-tools.js'); });
 
 if (failures.length) {
