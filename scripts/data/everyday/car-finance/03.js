@@ -9,6 +9,9 @@
  * the module says in one sentence that many quotes show 47 payments with the
  * final payment in month 48. The PCP payment is the engine's
  * paymentWithBalloon(loan, rate, 48, balloon, 1) (scripts/test-money-engine.js).
+ * The 47-payment sentence (Q75) is cited to Lloyds Bank's PCP page, whose
+ * monthly payment example shows 47 payments over a 48-month agreement (read
+ * 22 Dec 2026); the bank is named only as the source of that example.
  * The two end values are invented. Source, read 21 Dec 2026: MoneyHelper,
  * Personal Contract Purchase (deposit, monthly payments, a final balloon
  * payment set at the start as the guaranteed minimum future value, and the
@@ -78,7 +81,7 @@ module.exports = {
       title: 'The PCP payment',
       body: [
         { term: 'A <dfn>personal contract purchase</dfn> (PCP) is car finance with a deposit, monthly payments and a large final payment, the <dfn>balloon</dfn>. The balloon is set at the start as the <dfn>guaranteed minimum future value</dfn>: what the lender says the car will be worth at the end, at the least.' },
-        'In this module the final payment falls one month after the {{n|count}}th monthly payment, so the agreement runs {{n1|count}} months. Many quotes instead show {{nLess|count}} monthly payments with the final payment in month {{n|count}}; the arithmetic is the same with one payment fewer.',
+        'In this module the final payment falls one month after the {{n|count}}th monthly payment, so the agreement runs {{n1|count}} months. Many quotes instead show {{nLess|count}} monthly payments with the final payment in month {{n|count}}, as a bank\'s published PCP example does (<a href="https://www.lloydsbank.com/car-finance/landing/pcp.html">Lloyds Bank, Car finance: PCP</a>, checked 22 December 2026); the arithmetic is the same with one payment fewer.',
         'The balloon is paid in month {{n1|count}}. Today it is worth less: the amount that would grow, at the APR, to the balloon by then. The monthly payments clear the rest of the loan, as in Module 1.',
         { box: 'example', tag: 'Worked example: the PCP payment', body: [
           { mb: [
