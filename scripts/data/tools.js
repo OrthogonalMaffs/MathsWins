@@ -125,6 +125,11 @@ var TOOLS = [
     title: "Emergency fund calculator",
     desc: "How many months could you survive without income? Set your 3, 6 or 12 month target and see how long it takes to build.",
     course: "→ Financial planning" },
+  { slug: "car-finance-calculator", section: "debt-savings", alsoIn: ['popular'], icon: "🚗", accent: 'var(--green)', badge: 'New',
+    title: "Car finance calculator",
+    desc: "PCP or HP: the monthly payment, the total amount payable, the interest, and the payment that reaches half the total, for any car and APR.",
+    course: "→ Car finance maths",
+    lessons: ['car-finance/1', 'car-finance/3'] },
 
   // lifestyle
   { slug: "habit-cost", section: "lifestyle", icon: "🚬", accent: 'var(--orange)', badge: 'New',

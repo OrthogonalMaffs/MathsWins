@@ -105,7 +105,9 @@ var PAGE_PARTIALS = {
   // (they take it from the topic's notices in scripts/data/everyday.js).
   'mortgage-notice': [],
   // Where to get free debt help, on the Compound interest & debt topic and its lessons.
-  'debt-notice': [],
+  'debt-notice': [
+    'tools/car-finance-calculator/index.html'
+  ],
   'risk-notice': [
     'academy/trading/index.html',
     'academy/options/index.html',
