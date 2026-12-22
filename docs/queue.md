@@ -2375,3 +2375,60 @@ SUCCESS CONDITION: the sentence carries a citation to a page that shows a 47-pay
 
 STOP IF: the Lloyds page no longer shows such an example and no other lender's or regulator's page does (report what was found); naming a lender breaks the topic's "no lender named" test, in which case report it and Jon decides between a test exception for sources and a non-lender source.
 ```
+
+## Q76. A position size calculator that sizes by the stop (CC implements)
+
+```
+TASK: Add tools/position-size-calculator, a free tool page that works out how many units to buy or sell so that a loss at the stop equals the amount the trader chose to risk, through a new sum in the trading engine.
+
+ROOT CAUSE: "Position size calculator" is a common search, and searchers expect to type an account, a share to risk, an entry and a stop and get a number of units. The site's only sizing tool, `possize` (now on tools/risk-per-trade-calculator, #136), works out how much of an account to risk, not how many units that buys; PC's Q71 contract wrongly treated them as the same (21 Dec 2026).
+
+CLASS CHECK: Not a bug; a new sum. It goes in the shared engine, /assets/trading-engine.js, with a test, and a new tool `stopsize` in /assets/trading-tools.js registered with lesson-tools.js and listed in TOOLS in build-lessons.js; the page mounts it, as the other free pages do, and keeps no arithmetic of its own.
+
+EXACT CHANGE:
+1. /assets/trading-engine.js: `sizeByStop(account, riskShare, entry, stop, valuePerPoint)`: the amount at risk (account × riskShare), the distance to the stop (|entry − stop|), the units (amount at risk ÷ (distance × valuePerPoint), valuePerPoint defaulting to 1 for shares or coins priced in pounds), the units rounded down to a whole unit and to two decimals (both returned: a whole share, or a fractional coin), the loss at the stop at each rounding, and the position's value at entry. Errors for a stop equal to the entry, a non-positive account or price, or a share outside 0 to 100%. scripts/test-trading-engine.js: against direct arithmetic on many cases, rounding down never risking more than the amount chosen, a long and a short giving the same units for the same distance, valuePerPoint scaling the units inversely.
+2. /assets/trading-tools.js: tool `stopsize` with inputs account (£), share of the account to risk (%), entry price, stop price, value of a one-point move per unit (£, default 1, its hint saying what that means for shares, and that for spread bets and CFDs it is the stake per point); shows in maths boxes with plain-English lines the amount at risk, the distance, the units, the loss at the stop after rounding and the position's value at entry; states above the inputs that the sum assumes the trade is closed exactly at the stop, and that a price can jump past a stop (a gap), when the loss is larger. Percentages through percent().
+3. build-lessons.js TOOLS: `stopsize`, with title and scripts. It is mounted by no lesson; if test-lessons.js or free-tool-page.js require every tool to belong to a lesson, add it to Trading Module 3 as that module's tool only if the module has none of its own; otherwise STOP.
+4. tools/position-size-calculator/index.html, built as tools-list.md requires (free-tool-page.js check), title "Position size calculator: units from your stop | MathsWins" (shortened if needed, searched words first), teaching text, two worked examples with stated, invented figures (a share bought at a price with a stop below; a short with the stop above), a FAQ of 4 to 6 factual questions (including how it differs from the risk per trade calculator, with a link to it), the risk and not-financial-advice notices as academy/trading carries them through PAGE_PARTIALS, a link to the Trading course.
+5. scripts/data/tools.js: section 'crypto' (the hub's "Crypto & trading"), lessons trading/3; the risk per trade page's FAQ or teaching text gains one line linking to the new page. Run node scripts/build.js.
+6. The page's worked figures checked against the engine in test-trading-tools.js; the tool run on many inputs with working-check.js.
+7. sitemap.xml, PROJECT.md §Catalogue, directory-structure.md.
+8. Run the build, the build check and every test; mutate one worked figure and see the test fail, restored; check the page at 390px.
+
+DO NOT TOUCH: the engine's existing functions; `possize` and the risk per trade page beyond the one linking line; the Trading modules' content (except step 3's case).
+
+SUCCESS CONDITION:
+- Every test passes, including the new engine checks and test-trading-tools.js; the build check is clean.
+- The hub shows the new card under Crypto & trading; the two sizing pages link to each other.
+- No page says or implies that a stop guarantees the loss.
+- No horizontal scroll at 390px.
+
+STOP IF: the shared checks require a free tool to belong to a lesson and Trading Module 3 already has one (report; Jon decides between a module change and a test change); a worked example needs a real share, coin or broker named (it must not).
+```
+
+## Q77. Three Learn articles: PCP vs HP, the Martingale system, Asian handicaps (CC implements) — after Q76, or before it
+
+```
+TASK: Write and build three Learn articles to the article standard: learn/pcp-vs-hp-explained, learn/martingale-system-explained and learn/asian-handicap-explained, each linking to its free calculator and the modules that teach it.
+
+ROOT CAUSE: Jon wants more people reaching the site. The car finance, Martingale and Asian handicap calculators (#139, #136) answer the "calculator" searches; an article answers the "explained" and "vs" searches for the same subjects, giving each a second way in, linked both ways, as the each-way and Rule 4 pairs do.
+
+CLASS CHECK: Not a bug; new content on the shared article build (article-standard.md). Figures through inputs and results, worked in checked maths boxes, taken from the modules; sources as the standard requires.
+
+EXACT CHANGE:
+1. scripts/data/articles/pcp-vs-hp-explained.js: title "PCP vs HP explained: what each costs | MathsWins" (under 60, searched words first); sections from Car finance Modules 2, 3 and 5 and their example car's figures: what each agreement is; the payments and totals side by side; why PCP's interest is higher at the same APR; the three choices at the end of a PCP; the half rule, with the month each reaches half (Module 4); comparing by net cost, not the monthly payment. Sources as the modules cite them (MoneyHelper, legislation.gov.uk sections 99 and 100). hub finance; related: tool car-finance-calculator, lessons car-finance/2, car-finance/3, car-finance/5. Debt notice through PAGE_PARTIALS. No mention of commission claims.
+2. scripts/data/articles/martingale-system-explained.js: title "The Martingale system explained: why it fails | MathsWins" (or shorter); sections from Roulette Module 2 (and Module 3 where it fits): the system; why it usually wins a little; the losing run that ends it, its chance and its cost, with the module's figures; table limits; the edge is unchanged by any staking. hub betting; related: tools martingale-calculator and roulette-odds-calculator, lessons roulette/2 and roulette/3. Gambling notice.
+3. scripts/data/articles/asian-handicap-explained.js: title "Asian handicaps explained: how each line settles | MathsWins" (or shorter); sections from Sports Betting Module 9: whole, half and quarter lines; settling each, with the module's figures; why a quarter line is two bets; the fair price as the module works it. hub betting; related: tool asian-handicap-calculator, course sports-betting, lessons sports-betting/9. Gambling notice.
+4. Each: a FAQ of 4 to 6 questions; a closing line saying it is not advice; examples stated as invented and never put against a real fixture, firm or person.
+5. Run node scripts/build.js; sitemap (three addresses); PROJECT.md §Catalogue; directory-structure.md.
+6. Run the build check and every test; check the three pages at 390px.
+
+DO NOT TOUCH: the calculators, the courses and topics and their modules, the engines; other articles.
+
+SUCCESS CONDITION:
+- Every test passes, including test-articles.js, test-seo.js and test-lesson-links.js; the build check is clean.
+- The Learn hub shows the three; each module named links back to its article (at most three links per module, as test-lesson-links.js allows).
+- No page uses a phrase in marketing-phrases.js or says a system or bet can be expected to win.
+
+STOP IF: a module's figure differs from the engine's (report both); a module would exceed the three-link limit (report which, and Jon decides which link goes); a section needs a figure no module or engine works.
+```
