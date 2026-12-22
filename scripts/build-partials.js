@@ -81,7 +81,9 @@ var PAGE_PARTIALS = {
     'learn/each-way-bets-explained/index.html',
     'learn/rule-4-deductions-explained/index.html',
     'learn/how-to-convert-odds/index.html',
-    'learn/kelly-criterion-explained/index.html'
+    'learn/kelly-criterion-explained/index.html',
+    'learn/martingale-system-explained/index.html',
+    'learn/asian-handicap-explained/index.html'
   ],
   'crypto-notice': [
     'academy/crypto-trading/index.html',
@@ -96,6 +98,7 @@ var PAGE_PARTIALS = {
     'academy/crypto-trading/index.html',
     'tools/options-profit-calculator/index.html',
     'tools/risk-per-trade-calculator/index.html',
+    'tools/position-size-calculator/index.html',
     'tools/black-scholes-calculator/index.html',
     'tools/apy-calculator/index.html'
   ],
@@ -106,13 +109,15 @@ var PAGE_PARTIALS = {
   'mortgage-notice': [],
   // Where to get free debt help, on the Compound interest & debt topic and its lessons.
   'debt-notice': [
-    'tools/car-finance-calculator/index.html'
+    'tools/car-finance-calculator/index.html',
+    'learn/pcp-vs-hp-explained/index.html'
   ],
   'risk-notice': [
     'academy/trading/index.html',
     'academy/options/index.html',
     'tools/options-profit-calculator/index.html',
     'tools/risk-per-trade-calculator/index.html',
+    'tools/position-size-calculator/index.html',
     'tools/black-scholes-calculator/index.html'
   ]
 };

@@ -111,6 +111,7 @@ tools/                              # Calculators (see tools-list.md)
   overround/
   pension-gap/
   poker-odds/
+  position-size-calculator/    # Mounts the Trading tool `stopsize` (by no lesson)
   rent-vs-buy/
   risk-per-trade-calculator/   # Mounts the Trading tool `possize`
   roulette-odds-calculator/    # Mounts the Roulette tool `wheel`
@@ -135,13 +136,16 @@ games/                              # Games, one single-file page each
 
 learn/                              # Articles
   index.html                        # Hub; its article cards generated from scripts/data/articles/ by scripts/build-articles.js
+  asian-handicap-explained/         # Built, as salary-sacrifice-explained/; Sports Betting Module 9's figures
   each-way-bets-explained/          # Built, as salary-sacrifice-explained/
   how-to-calculate-poker-odds/      # Built, as salary-sacrifice-explained/
   how-to-calculate-pot-odds/        # Built, as salary-sacrifice-explained/
   how-to-convert-odds/              # Built, as salary-sacrifice-explained/; Sports Betting Module 1's figures
   is-card-counting-illegal-uk/      # Built, as salary-sacrifice-explained/
   kelly-criterion-explained/        # Built, as salary-sacrifice-explained/; Sports Betting Module 10's figures
+  martingale-system-explained/      # Built, as salary-sacrifice-explained/; Roulette Module 2's figures, its engine figures from casino-engine.js
   overround-explained/              # Built, as salary-sacrifice-explained/
+  pcp-vs-hp-explained/              # Built, as salary-sacrifice-explained/; the Car finance modules' figures
   premium-bonds-odds-explained/     # Built, as salary-sacrifice-explained/; medians from money-engine.js at build time
   rule-4-deductions-explained/      # Built, as salary-sacrifice-explained/; scale from racing-engine.js
   salary-sacrifice-explained/       # Built by scripts/build-articles.js from scripts/data/articles/ (article-standard.md); never edited by hand
@@ -178,8 +182,8 @@ assets/
   blackjack-engine.js               # Blackjack: rules, the dealer's results, the value of every play, the strategy table, the house edge, insurance and side bets, a round's results and ruin, dealt rounds, Hi-Lo counting and index numbers, playing styles; tested by scripts/test-blackjack-engine.js
   blackjack-tools.js                # The blackjack lesson tools (bjplay, bjsoft, bjsplit, bjside, bjmyth, bjruin, bjrules, bjcount, bjdrill, bjindex, bjsession), registered with lesson-tools.js
   casino-tools.js                   # The casino lesson tools (wheel, martingale, systems, streak, session, dice, passline, oddsbet, crapsbet, crapshour, coup, shoe, commission, scorecard, slotcost, paytable, nearmiss, volatility, feature, jackpot, slotsession), registered with lesson-tools.js
-  trading-engine.js                 # Trading: pips and spreads, leverage and margin under the FCA's retail CFD rules, expectancy and break-even win rates, losing runs, position sizing, the Kelly fraction and growth, the chance of a fall, worked exactly; tested by scripts/test-trading-engine.js
-  trading-tools.js                  # The trading lesson tools (tradecost, rr, possize, tradeedge, survivors, drawdown), registered with lesson-tools.js
+  trading-engine.js                 # Trading: pips and spreads, leverage and margin under the FCA's retail CFD rules, expectancy and break-even win rates, losing runs, position sizing (and the units a stop sets, sizeByStop), the Kelly fraction and growth, the chance of a fall, worked exactly; tested by scripts/test-trading-engine.js
+  trading-tools.js                  # The trading lesson tools (tradecost, rr, possize, tradeedge, survivors, drawdown) and stopsize (the free position size page's), registered with lesson-tools.js
   crypto-engine.js                  # Crypto trading: fixed fees and the rise to break even, stablecoin peg bands, loans against crypto and their liquidation, simple and log returns, volatility over time, the normal curve's tails, volatility drag, liquidation prices for long and short positions, the chance of touching them under a random walk, funding, the constant-product pool and impermanent loss, funding over time and the cash-and-carry, token supply and unlocks, Bitcoin's issuance, signals found by chance, a trade placed ahead of a swap and a liquidation cascade in a stated model, portfolio spread and correlation, rebalancing, APR and APY and compounding against a fixed cost, value at risk and expected shortfall under a normal and a Student's t model, and the continuous Kelly fraction; tested by scripts/test-crypto-engine.js
   crypto-tools.js                   # The crypto trading lesson tools (chaincost, cryptovol, liqprice, poolloss, fundcost, tokensupply, forcedsell, cryptomix, apycalc, fattail), registered with lesson-tools.js
   options-engine.js                 # Options: payoffs and profits, intrinsic and time value, put-call parity, price ranges on the log scale, the normal curve, Black-Scholes and its Greeks (delta, gamma, theta, vega, rho), the one-step hedge and risk-neutral chance, binomial trees and the Cox-Ross-Rubinstein tree, implied volatility, the straddle, strategies built from legs with their limits, break-evens, risk-neutral average and chance of a profit, the Kelly fraction and the normal curve's far tails; tested by scripts/test-options-engine.js
