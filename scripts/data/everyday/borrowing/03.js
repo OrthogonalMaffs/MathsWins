@@ -107,6 +107,13 @@ module.exports = {
           ] },
           { pln: 'Paying {{pay}} a month on the old card leaves {{left}} still owed after {{m}} months, and costs {{oldInt}} in interest. The {{fee}} fee saves {{saving}}.' }
         ] },
+        { wonder: {
+          title: 'Why is what is still owed the same as the saving?',
+          body: [
+            'Still owed, {{left}}, is the balance plus the interest, less what you paid. The saving, {{saving}}, is the interest less the fee. Take the saving from what is still owed and the interest cancels: what is left is the balance plus the fee, less what you paid, which is what you owe on the new card less your payments.',
+            'The payment was set to clear what you owe on the new card, so the two figures match whenever the payments add up to it exactly. When the payment has to be rounded to the penny, they differ by the few pence the payments miss it by.'
+          ]
+        } },
         { box: 'trap', tag: 'Trap question', body: [
           'You owe {{small|gbp}} and will clear it next month. Is a {{share|pct0}} transfer fee worth it to save a month\'s interest at {{apr|pct1}}?',
           { details: { summary: 'Show the answer', body: [
