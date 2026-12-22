@@ -83,7 +83,10 @@ var PAGE_PARTIALS = {
     'learn/how-to-convert-odds/index.html',
     'learn/kelly-criterion-explained/index.html',
     'learn/martingale-system-explained/index.html',
-    'learn/asian-handicap-explained/index.html'
+    'learn/asian-handicap-explained/index.html',
+    'learn/lay-betting-explained/index.html',
+    'learn/hedging-bets-explained/index.html',
+    'learn/lottery-odds-explained/index.html'
   ],
   'crypto-notice': [
     'academy/crypto-trading/index.html',
