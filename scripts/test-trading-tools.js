@@ -85,6 +85,27 @@ if (TOOLS.indexOf('drawdown') !== -1) {
   refuses('drawdown', [['45', '1.5', '2', '1001', '20'], ['45', '1.5', '0', '100', '20'], ['45', '1.5', '2', '100', '0'], ['45', '1.5', '2', '100', '20.5']]);
 }
 
+if (TOOLS.indexOf('stopsize') !== -1) {
+  for (var z = 0; z < 600; z++) {
+    var vz = [pick(['10,000', '2,500.50', '500', '1,000,000', '0.01']), pick(['1', '2', '0.5', '0.25', '10', '100']), pick(['250', '1.2345', '0.00052', '7,500', '31.6', '19.99']), pick(['240', '1.23', '0.0005', '7,560', '33', '20.01', '1.2346']), pick(['1', '1', '2', '0.1', '10', '0.0001'])];
+    if (vz[2].replace(/,/g, '') === vz[3].replace(/,/g, '')) continue;
+    var rz = use('stopsize', vz, []);
+    // More than a million million units is refused on purpose (binary error would reach the units shown).
+    record('stopsize', vz, rz, !(rz.error && /million million/.test(rz.error)));
+  }
+  var st = use('stopsize', ['10,000', '1', '250', '240', '1'], []);
+  has(st, 'Amount at risk: 1% × £10,000 = £100.00'); has(st, '  250 − 240 = 10'); has(st, '  1% × £10,000 ÷ (10 × £1)'); has(st, '= 10.0000');
+  has(st, '  10 × 10 × £1 = £100.00'); has(st, '  10 × £1 × 250 = £2,500.00');
+  var sh = use('stopsize', ['5,000', '2', '1.2345', '1.2390', '10'], []);
+  has(sh, '  1.2390 − 1.2345 = 0.0045'); has(sh, '= 2222.2222'.replace('2222.2222', '2,222.2222')); has(sh, 'Whole units, rounded down: 2,222'); has(sh, '  2,222 × 0.0045 × £10 = £99.99');
+  if (sh.text.indexOf('A sell at 1.2345') === -1) failures.push('stopsize: a stop above the entry is a sell');
+  if (st.text.indexOf('A buy at 250') === -1) failures.push('stopsize: a stop below the entry is a buy');
+  var tiny = use('stopsize', ['100', '1', '500', '400', '1'], []); record('stopsize', ['100', '1', '500', '400', '1'], tiny, true);
+  has(tiny, 'Whole units, rounded down: 0');
+  if (tiny.text.indexOf('does not cover one whole unit') === -1) failures.push('stopsize: says when the amount does not cover one unit');
+  refuses('stopsize', [['0', '1', '250', '240', '1'], ['10000', '0', '250', '240', '1'], ['10000', '101', '250', '240', '1'], ['10000', '1.255', '250', '240', '1'], ['10000', '1', '250', '250', '1'], ['10000', '1', '0', '240', '1'], ['10000', '1', '250', '0', '1'], ['10000', '1', '250', '240', '0'], ['10000', '1', '250', '240', 'x'], ['1000000000', '100', '1.00001', '1', '0.0001']]);
+}
+
 // The risk per trade calculator page mounts the possize tool, and its worked examples, from Module 3, are
 // written by hand: every figure must be what the engine gives.
 (function () {
@@ -103,6 +124,25 @@ if (TOOLS.indexOf('drawdown') !== -1) {
     'halves at some point in 300 trades ' + pc(fk, 1) + ' of the time at the Kelly fraction, against ' + pc(f10, 1) + ' at 10%'
   ]));
   if (N.decimals(Tr.afterLosses(10000, 5, { fraction: 0.1 }), 2) !== '5904.90' || Math.abs(2 * k - 0.65) > 1e-12) failures.push('risk-per-trade-calculator: five 10% losses leave £5,904.90, and twice Kelly is 65%');
+})();
+
+// The position size calculator page mounts the stopsize tool; its two worked examples (invented
+// figures) are written by hand: every figure must be what the engine gives.
+(function () {
+  var Tr = require('../assets/trading-engine.js'), N = require('../assets/tool-numbers.js'), page = require('./free-tool-page.js').freeToolPageProblems;
+  function f(x, d) { var p = N.decimals(x, d).split('.'); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (p[1] ? '.' + p[1] : ''); }
+  var a = Tr.sizeByStop(20000, 0.01, 42.5, 40), b = Tr.sizeByStop(8000, 0.02, 12.4, 13);
+  failures.push.apply(failures, page('position-size-calculator', 'stopsize', [
+    '  1% × £20,000 = £' + f(a.amount, 2) + '\nDistance to the stop:\n  42.50 − 40.00 = ' + f(a.distance, 2) + '\nUnits:\n  £' + f(a.amount, 2) + ' ÷ (' + f(a.distance, 2) + ' × £1) = ' + f(a.units, 0) +
+      '\nLoss at the stop:\n  ' + f(a.whole.units, 0) + ' × ' + f(a.distance, 2) + ' × £1 = £' + f(a.whole.loss, 2) + '\nValue at entry:\n  ' + f(a.whole.units, 0) + ' × £42.50 = £' + f(a.whole.value, 2),
+    '  2% × £8,000 = £' + f(b.amount, 2) + '\nDistance to the stop:\n  13.00 − 12.40 = ' + f(b.distance, 2) + '\nUnits:\n  £' + f(b.amount, 2) + ' ÷ (' + f(b.distance, 2) + ' × £1) = ' + f(b.units, 4) +
+      '\nWhole shares, rounded down: ' + f(b.whole.units, 0) + '\nLoss at the stop:\n  ' + f(b.whole.units, 0) + ' × ' + f(b.distance, 2) + ' × £1 = £' + f(b.whole.loss, 2) + '\nValue at entry:\n  ' + f(b.whole.units, 0) + ' × £12.40 = £' + f(b.whole.value, 2),
+    'one more share would lose £' + f((b.whole.units + 1) * b.distance, 2),
+    // The FAQ
+    '£' + f(a.amount, 2) + ' ÷ (' + f(a.distance, 2) + ' × £1) = ' + f(a.units, 0) + ' shares',
+    f(b.whole.units, 0) + ' whole shares lose £' + f(b.whole.loss, 2) + ' at the stop, just under the £' + f(b.amount, 2) + ' chosen; ' + f(b.whole.units + 1, 0) + ' would lose £' + f((b.whole.units + 1) * b.distance, 2)
+  ]));
+  if (a.whole.units !== 80 || b.whole.units !== 266 || b.side !== 'short' || a.side !== 'long') failures.push('position-size-calculator: the examples are a buy of 80 and a sell of 266');
 })();
 
 TOOLS.forEach(function (name) { if (!ran[name]) failures.push(name + ': no inputs are run for this tool in scripts/test-trading-tools.js'); });

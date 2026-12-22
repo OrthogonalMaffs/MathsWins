@@ -12,7 +12,8 @@
  * sent.
  *
  * Tools: tradecost (Trading Module 1), rr (Module 2), possize (Module 3),
- * tradeedge (Module 4), survivors (Module 5), drawdown (Module 6).
+ * tradeedge (Module 4), survivors (Module 5), drawdown (Module 6), and stopsize,
+ * mounted by the free position size calculator page and by no lesson.
  */
 (function () {
   'use strict';
@@ -262,10 +263,74 @@
     run();
   }
 
+  // --- Free page: the position size that a stop sets ----------------------------------------
+  // Mounted by tools/position-size-calculator/, by no lesson. The working uses the
+  // figures as typed, so no line is worked from a rounded figure.
+  function stopSizeTool(ui) {
+    var form = el('form', 'tool-form');
+    form.appendChild(el('p', 'tool-help', 'The sum takes the trade to be closed exactly at the stop. A price can jump past a stop (a gap), for example between one day\'s close and the next day\'s open, and the loss is then larger than the amount chosen. Type the account, the share of it to risk, the entry and stop prices and what a one-point move is worth on one unit. A stop below the entry is a buy (long); a stop above it is a sell (short).'));
+    var accIn = field(form, 'Account (£)', '10,000');
+    var shareIn = field(form, 'Share of the account to risk (%)', '1');
+    var entryIn = field(form, 'Entry price', '250');
+    var stopIn = field(form, 'Stop price', '240');
+    var vIn = field(form, 'Value of a one-point move on one unit (£)', '1', 'For shares or coins priced in pounds, 1: each unit gains or loses £1 when the price moves by 1. For a spread bet or CFD, the stake per point.');
+    button(form, 'Work it out');
+    var out = el('div', 'tool-out');
+    ui.appendChild(form); ui.appendChild(out);
+
+    // A typed figure shown as typed, thousands grouped: "10,000", "1.2345".
+    function asTypedText(text) { var t = String(text).replace(/[\s,\u00a3]/g, ''), dp = (t.split('.')[1] || '').length; return fixed(Number(t), dp); }
+    function dpOf(text) { return (String(text).replace(/[\s,\u00a3]/g, '').split('.')[1] || '').length; }
+
+    function run() {
+      var acc = number(accIn.value, 1000000000), share = number(shareIn.value, 100), entry = number(entryIn.value, 10000000), stop = number(stopIn.value, 10000000), v = number(vIn.value, 1000000);
+      if (!(acc > 0) || !placesOk(accIn.value, 2)) return show(out, [problem('The account must be pounds above 0 and no more than 1,000,000,000, with at most two decimal places, such as 10,000.')]);
+      if (!(share > 0) || !placesOk(shareIn.value, 2)) return show(out, [problem('The share to risk must be a percentage above 0 and no more than 100, with at most two decimal places, such as 1.')]);
+      if (!(entry > 0) || !placesOk(entryIn.value, 5)) return show(out, [problem('The entry price must be above 0, with at most five decimal places, such as 250.')]);
+      if (!(stop > 0) || !placesOk(stopIn.value, 5)) return show(out, [problem('The stop price must be above 0, with at most five decimal places, such as 240.')]);
+      if (!(v > 0) || !placesOk(vIn.value, 4)) return show(out, [problem('The value of a one-point move must be pounds above 0, with at most four decimal places, such as 1.')]);
+      var s = R.sizeByStop(acc, share / 100, entry, stop, v);
+      if (!s) return show(out, [problem('The stop must be a different price from the entry: below it for a buy, above it for a sell.')]);
+      if (s.units > 1e12) return show(out, [problem('That comes to more than a million million units: check the stop and the value of a one-point move.')]);
+      // The exact units to four places, fewer for a very large number, so binary error never reaches the last place shown.
+      var uDp = Math.min(4, Math.max(0, 11 - Math.floor(Math.log(s.units) / Math.LN10)));
+      var dDp = Math.max(dpOf(entryIn.value), dpOf(stopIn.value)), accT = '£' + asTypedText(accIn.value), shareT = asTypedText(shareIn.value) + '%', vT = '£' + asTypedText(vIn.value);
+      var distT = fixed(s.distance, dDp), hi = s.side === 'long' ? entryIn.value : stopIn.value, lo = s.side === 'long' ? stopIn.value : entryIn.value;
+      var entryT = asTypedText(entryIn.value);
+      function units(r, dp) { return fixed(r.units, dp); }
+      var lines = [
+        'Amount at risk: ' + shareT + ' × ' + accT + ' = ' + money(s.amount),
+        'Distance to the stop:',
+        '  ' + asTypedText(hi) + ' − ' + asTypedText(lo) + ' = ' + distT,
+        'Units:',
+        '  ' + shareT + ' × ' + accT + ' ÷ (' + distT + ' × ' + vT + ')',
+        '= ' + fixed(s.units, uDp),
+        'Whole units, rounded down: ' + grouped(s.whole.units),
+        'Loss at the stop:',
+        '  ' + grouped(s.whole.units) + ' × ' + distT + ' × ' + vT + ' = ' + money(s.whole.loss),
+        'Value at entry:',
+        '  ' + grouped(s.whole.units) + ' × ' + vT + ' × ' + entryT + ' = ' + money(s.whole.value),
+        'To two decimals, rounded down: ' + units(s.twoPlaces, 2),
+        'Loss at the stop:',
+        '  ' + units(s.twoPlaces, 2) + ' × ' + distT + ' × ' + vT + ' = ' + money(s.twoPlaces.loss),
+        'Value at entry:',
+        '  ' + units(s.twoPlaces, 2) + ' × ' + vT + ' × ' + entryT + ' = ' + money(s.twoPlaces.value)
+      ];
+      var side = s.side === 'long' ? 'A buy at ' + entryT + ' with the stop at ' + asTypedText(stopIn.value) + ', below it' : 'A sell at ' + entryT + ' with the stop at ' + asTypedText(stopIn.value) + ', above it';
+      var text = side + ', is ' + distT + ' points from its stop. Risking ' + shareT + ' of ' + accT + ', ' + money(s.amount) + ', sets the size at ' + fixed(s.units, uDp) + ' units. ' +
+        (s.whole.units > 0 ? 'Rounded down to whole units, ' + grouped(s.whole.units) + ' lose ' + money(s.whole.loss) + ' at the stop, ' + N.percent(s.whole.loss / acc, 2) + ' of the account, in a position worth ' + money(s.whole.value) + ' at entry. ' : 'The amount at risk does not cover one whole unit at this stop: a whole-unit trade would risk more than the amount chosen. ') +
+        'Where fractions of a unit can be bought, ' + units(s.twoPlaces, 2) + ' units lose ' + money(s.twoPlaces.loss) + ' at the stop. These losses hold only if the trade closes at the stop; a gap past it loses more.';
+      show(out, [mathsBox(lines), plain(text)]);
+    }
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+    run();
+  }
+
   T.register('tradecost', tradeCostTool);
   T.register('rr', rrTool);
   T.register('possize', sizingTool);
   T.register('tradeedge', edgeTool);
   T.register('survivors', survivorTool);
   T.register('drawdown', drawdownTool);
+  T.register('stopsize', stopSizeTool);
 })();

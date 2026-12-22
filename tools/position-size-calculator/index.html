@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Position size calculator: units from your stop | MathsWins</title>
+<meta name="description" content="How many shares or units to trade so that a loss at your stop is the amount you chose to risk: the distance, units rounded down and the position value.">
+<meta property="og:title" content="Position size calculator: units from your stop">
+<meta property="og:description" content="How many shares or units to trade so that a loss at your stop is the amount you chose to risk: the distance, units rounded down and the position value.">
+<meta property="og:url" content="https://mathswins.co.uk/tools/position-size-calculator/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta property="og:type" content="website">
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<link rel="stylesheet" href="/assets/content.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Position size calculator: units from your stop">
+<meta name="twitter:image" content="https://mathswins.co.uk/assets/og-image.png">
+<link rel="canonical" href="https://mathswins.co.uk/tools/position-size-calculator/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Position Size Calculator","url":"https://mathswins.co.uk/tools/position-size-calculator/","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a position size calculator work out?","acceptedAnswer":{"@type":"Answer","text":"How many shares, coins or units to trade so that, if the price reaches the stop and the trade is closed there, the loss is the amount chosen to risk. It takes the account, the share of it to risk, the entry price, the stop price and the value of a one-point move on one unit."}},{"@type":"Question","name":"How is a position size worked out from a stop?","acceptedAnswer":{"@type":"Answer","text":"Units = amount at risk ÷ (distance to the stop × value of a one-point move). In the first example, £200.00 ÷ (2.50 × £1) = 80 shares."}},{"@type":"Question","name":"Does a stop limit the loss to the amount at risk?","acceptedAnswer":{"@type":"Answer","text":"No. The sum assumes the trade is closed exactly at the stop. A price can jump past a stop, from one day’s close to the next day’s open for example, and the trade is then closed at a worse price, so the loss is larger than the amount chosen."}},{"@type":"Question","name":"Why are the units rounded down?","acceptedAnswer":{"@type":"Answer","text":"Rounding up would risk more than the amount chosen. In the second example 266 whole shares lose £159.60 at the stop, just under the £160.00 chosen; 267 would lose £160.20."}},{"@type":"Question","name":"How is this different from the risk per trade calculator?","acceptedAnswer":{"@type":"Answer","text":"The risk per trade calculator looks at how much of an account to risk on each trade: what losing runs leave, the Kelly fraction and the chance of halving. This calculator takes that amount as given and turns it into a number of units from an entry and a stop."}}]}
+</script>
+</head>
+<body class="fs fs-page fs-tool">
+<a class="fs-skip" href="#main">Skip to content</a>
+<script src="/auth/mw-auth.js"></script>
+<div class="fs-site">
+<main id="main">
+<div class="fs-head t-ink" data-sign="÷">
+<p class="fs-crumbs"><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span>Position size calculator</span></p>
+<h1>Position size calculator</h1>
+<p>Type an account, the share of it to risk, an entry price, a stop price and what a one-point move is worth on one unit. The calculator gives the number of units that loses the amount chosen if the trade is closed at the stop, rounded down to whole units and to two decimals, and the position's value at entry.</p>
+<p class="fs-start"><a class="fs-btn" href="/academy/trading/">Trading Maths course</a></p>
+</div>
+<div class="container">
+
+<p><strong>What it works out:</strong> the size of a trade from its stop, taking the share of the account to risk as already decided. The <a href="/tools/risk-per-trade-calculator/">risk per trade calculator</a> looks at that share itself. Neither says whether a trade is worth taking.</p>
+
+<div class="lesson">
+<section class="tool" data-tool="stopsize">
+<h2>Position size calculator</h2>
+<div class="tool-ui"></div>
+<noscript><p>This calculator needs JavaScript. The maths it uses is set out below.</p></noscript>
+</section>
+</div>
+
+<div class="how-section">
+<h2>The sum</h2>
+<p>The <strong>entry price</strong> is the price the trade is opened at. A <strong>stop</strong> (a stop-loss order) is a price at which the trade is to be closed if the market moves against it: below the entry for a buy, above it for a sell. The <strong>distance to the stop</strong> is the gap between the two prices, in points. The <strong>value of a one-point move</strong> is what one unit gains or loses when the price moves by one: £1 for a share or coin priced in pounds, and the stake per point for a spread bet or CFD.</p>
+<p>Units = amount at risk ÷ (distance to the stop × value of a one-point move). A closer stop gives more units for the same amount at risk, and a further stop fewer. The units are rounded down, never up, so that the loss at the stop is never more than the amount chosen.</p>
+<h3>Worked example: a buy with the stop below</h3>
+<p>Invented figures: an account of £20,000, risking 1% of it, buying a share at £42.50 with a stop at £40.00.</p>
+<div class="mb">Amount at risk:
+  1% × £20,000 = £200.00
+Distance to the stop:
+  42.50 − 40.00 = 2.50
+Units:
+  £200.00 ÷ (2.50 × £1) = 80
+Loss at the stop:
+  80 × 2.50 × £1 = £200.00
+Value at entry:
+  80 × £42.50 = £3,400.00</div>
+<div class="pln">80 shares lose £200.00 if the trade is closed at £40.00. The position is worth £3,400.00 at entry, many times the amount at risk: the stop, not the position's value, sets what is at risk.</div>
+<h3>Worked example: a sell with the stop above</h3>
+<p>Invented figures: an account of £8,000, risking 2% of it, selling a share at £12.40 (a short, through a CFD) with a stop at £13.00.</p>
+<div class="mb">Amount at risk:
+  2% × £8,000 = £160.00
+Distance to the stop:
+  13.00 − 12.40 = 0.60
+Units:
+  £160.00 ÷ (0.60 × £1) = 266.6667
+Whole shares, rounded down: 266
+Loss at the stop:
+  266 × 0.60 × £1 = £159.60
+Value at entry:
+  266 × £12.40 = £3,298.40</div>
+<div class="pln">The sum gives 266.6667 shares. Rounded down, 266 lose £159.60 at the stop, just under the £160.00 chosen; one more share would lose £160.20. A short loses when the price rises, so its stop sits above the entry; the distance, and so the size, is worked the same way.</div>
+<h2>When the loss is bigger than the sum says</h2>
+<p>Every figure here assumes the trade is closed exactly at the stop. A price can jump past a stop, from one day's close to the next day's open for example (a <strong>gap</strong>), and the trade is then closed at a worse price, so the loss is larger than the amount chosen. Costs such as the spread add to it too.</p>
+</div>
+
+<div class="cta-card">
+<h3>Trading Maths</h3>
+<p>The maths of trading: costs, reward and risk, position sizing, whether an edge is real, survivorship and drawdowns. Module 3 covers position sizing. Module 1 is free.</p>
+<a href="/academy/trading/" class="cta-link">See the course →</a>
+</div>
+
+<div class="rg">
+<p>This is a maths education tool, not financial advice. The figures in the examples are invented.</p>
+</div>
+
+</div>
+
+<div class="faq-section">
+<h2 class="faq-title">Frequently asked questions</h2>
+<details class="faq-item"><summary>What does a position size calculator work out?</summary><p>How many shares, coins or units to trade so that, if the price reaches the stop and the trade is closed there, the loss is the amount chosen to risk. It takes the account, the share of it to risk, the entry price, the stop price and the value of a one-point move on one unit.</p></details>
+<details class="faq-item"><summary>How is a position size worked out from a stop?</summary><p>Units = amount at risk ÷ (distance to the stop × value of a one-point move). In the first example, £200.00 ÷ (2.50 × £1) = 80 shares.</p></details>
+<details class="faq-item"><summary>Does a stop limit the loss to the amount at risk?</summary><p>No. The sum assumes the trade is closed exactly at the stop. A price can jump past a stop, from one day’s close to the next day’s open for example, and the trade is then closed at a worse price, so the loss is larger than the amount chosen.</p></details>
+<details class="faq-item"><summary>Why are the units rounded down?</summary><p>Rounding up would risk more than the amount chosen. In the second example 266 whole shares lose £159.60 at the stop, just under the £160.00 chosen; 267 would lose £160.20.</p></details>
+<details class="faq-item"><summary>How is this different from the risk per trade calculator?</summary><p>The <a href="/tools/risk-per-trade-calculator/">risk per trade calculator</a> looks at how much of an account to risk on each trade: what losing runs leave, the Kelly fraction and the chance of halving. This calculator takes that amount as given and turns it into a number of units from an entry and a stop.</p></details>
+</div>
+<!-- LESSON-LINKS -->
+<h2 class="fs-band">Modules that teach this</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/trading/module-3/"><span class="fs-tile-title">Position sizing</span><span class="fs-tile-desc">Position sizing for traders: fixed amounts and fixed shares, the gain needed to recover from a fall, the Kelly fraction, and the chance of halving.</span><span class="fs-tile-foot">Trading Maths, module 3</span></a>
+</div>
+<!-- /LESSON-LINKS -->
+</main>
+<script src="/assets/tool-numbers.js"></script>
+<script src="/assets/lesson-tools.js"></script>
+<script src="/assets/trading-engine.js"></script>
+<script src="/assets/trading-tools.js"></script>
+<!-- gen:nfa-notice -->
+<aside class="mw-notice" role="note"><strong>Not financial advice.</strong> This page teaches the mathematics; it does not recommend any trade or investment.</aside>
+<!-- /gen:nfa-notice -->
+<!-- gen:risk-notice -->
+<aside class="mw-notice" role="note"><strong>Capital at risk.</strong> The value of an investment can fall as well as rise, and leveraged products can lose more than the money first put in, or lose it quickly.</aside>
+<!-- /gen:risk-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+</div>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+</body>
+</html>

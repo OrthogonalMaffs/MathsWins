@@ -484,6 +484,7 @@ var TOOLS = {
   tradecost: { title: 'Trading costs calculator', scripts: ['/assets/trading-engine.js', '/assets/trading-tools.js'] },
   rr: { title: 'Reward and risk calculator', scripts: ['/assets/trading-engine.js', '/assets/trading-tools.js'] },
   possize: { title: 'Position sizing calculator', scripts: ['/assets/trading-engine.js', '/assets/trading-tools.js'] },
+  stopsize: { title: 'Position size calculator', scripts: ['/assets/trading-engine.js', '/assets/trading-tools.js'] },
   tradeedge: { title: 'Edge calculator', scripts: ['/assets/trading-engine.js', '/assets/trading-tools.js'] },
   survivors: { title: 'Survivorship calculator', scripts: ['/assets/trading-engine.js', '/assets/trading-tools.js'] },
   drawdown: { title: 'Drawdown calculator', scripts: ['/assets/trading-engine.js', '/assets/trading-tools.js'] },
