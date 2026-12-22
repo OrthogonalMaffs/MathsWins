@@ -2432,3 +2432,35 @@ SUCCESS CONDITION:
 
 STOP IF: a module's figure differs from the engine's (report both); a module would exceed the three-link limit (report which, and Jon decides which link goes); a section needs a figure no module or engine works.
 ```
+
+## Q78. Borrowing maths: a free Everyday topic on loans, cards and overdrafts, four modules (CC implements) — after Q77
+
+```
+TASK: Build a free Everyday Maths topic, everyday/borrowing, of four modules: representative APR, personal loans and paying them off early, balance transfers and 0% cards, and overdrafts, linking to the existing card-minimum module rather than repeating it.
+
+ROOT CAUSE: Jon wants more people reaching the site and approved credit cards and loans as the next free topic (22 Dec 2026). The site already teaches what paying only a card's minimum costs (Compound interest Module 2, "The minimum"), so a topic on that alone would duplicate it; what is missing is how borrowing is priced and compared: what a representative APR promises, what a shorter loan term saves, what repaying early costs, what a balance transfer fee buys, and what an overdraft costs by the day.
+
+CLASS CHECK: Not a bug; new content on the shared free series (lesson-standard.md §Free series), every sum through /assets/money-engine.js. If a module needs a sum the engine lacks (a daily rate from an effective yearly rate, interest over a number of days), it goes in the engine with a test (as paymentWithBalloon did in Q73), not in a content file.
+
+EXACT CHANGE:
+1. scripts/data/everyday.js: topic { slug: 'borrowing', title: 'Borrowing maths', modules: 4, description (factual, under 155 characters), notices: ['debt-notice'], related tools: ['car-finance-calculator', 'debt-snowball', 'compound-interest'] (those that exist) }.
+2. scripts/data/everyday/borrowing/01.js to 04.js, to the lesson standard. Every rate, fee and balance is stated as invented, and every other figure is a result. No lender, card or product is named or recommended; the topic teaches the arithmetic and leaves the choice to the reader.
+   - Module 1, Representative APR: what an APR is (the total cost of credit as a yearly rate, effective, as PROJECT.md §Catalogue says), what "representative" promises and doesn't (the rate the firm reasonably expects at least 51% of those who take the deal to get; others may be offered more); the payment and total payable on one invented loan at the advertised APR and at a higher offered APR. Source: FCA Handbook CONC 3.5 (the representative APR and representative example rules).
+   - Module 2, Personal loans: the same amount over a shorter and a longer term, payment against total interest; paying off early: what is still owed after some payments (balanceAfter), and the most a lender may charge for early settlement, as Consumer Credit Act 1974 section 95A sets it (where the amount repaid early exceeds £8,000 in a year and the rate is fixed: 1% of the amount repaid if more than a year of the agreement remains, 0.5% if a year or less), worked on an invented example above £8,000; that no charge may be claimed under section 95A below that amount. Sources: legislation.gov.uk sections 94, 95 and 95A.
+   - Module 3, Balance transfers and 0% cards: a transfer fee as a share of the balance against the interest the old card would charge over the same months, worked from invented rates; the monthly payment that clears the balance within the 0% months (balance ÷ months) against paying less and what is left when the 0% ends; a trap: a fee that costs more than it saves on a small balance or a short period. A link to Compound interest Module 2 for what paying only the minimum costs, instead of repeating it.
+   - Module 4, Overdrafts: interest by the day from a yearly rate; the cost of an invented overdraft of a set size for a set number of days, against the same sum on a card or loan at invented rates; that since 2020 an arranged overdraft is charged by a single interest rate with no fixed daily or monthly fees, and that unarranged overdraft prices may be no higher than arranged ones (FCA, high-cost credit review: overdrafts, PS19/16). Source: the FCA's policy statement.
+3. Practice sets of 4 to 6 questions per module, every answer a result or a fixed option.
+4. Compound interest Module 2 gains no edit; the link is one way, from Borrowing Module 3, unless lesson-links can add the reverse from declarations (report which).
+5. Run node scripts/build.js (topic page, hub card, sitemap as the free series does); PROJECT.md §Catalogue and §Roadmap; directory-structure.md (everyday/borrowing/).
+6. Run the build check and every test; check the four modules and the topic page at 390px.
+
+DO NOT TOUCH: existing money-engine functions (new ones only, with tests); the other topics, Compound interest Module 2 included; the money tools and their pages; tax-rates.js.
+
+SUCCESS CONDITION:
+- Every test passes, including test-money-engine.js (with any new checks), test-lessons.js, test-everyday.js, test-everyday-hub.js and test-seo.js; the build check is clean.
+- The Everyday hub shows Borrowing maths with four modules, each built open with the debt notice.
+- No page names a lender, card or product, uses a phrase in marketing-phrases.js, or repeats Compound interest Module 2's minimum-payment worked example.
+- No horizontal scroll at 390px.
+
+STOP IF: legislation.gov.uk shows section 95A amended or awaiting changes in force that alter the £8,000, 1% or 0.5% figures (report what it says); the FCA's overdraft rules page or PS19/16 says something other than the module needs; how a lender turns a yearly rate into a daily one is not settled by a source and the choice changes a figure by a penny or more (report both ways; Jon decides); the topic's slug or title clashes with an existing page.
+```
