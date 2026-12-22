@@ -63,5 +63,10 @@ module.exports = [
     slug: 'car-finance', title: 'Car finance maths', modules: 5,
     description: 'How car finance is priced: the HP payment, a PCP\'s balloon and why it costs more interest, ending early at the half point, and comparing deals.',
     notices: ['debt-notice'], related: { tools: ['car-finance-calculator'] }
+  },
+  {
+    slug: 'borrowing', title: 'Borrowing maths', modules: 4,
+    description: 'What borrowing costs: a representative APR, personal loans and paying off early, balance transfers and 0% cards, and overdraft interest by the day.',
+    notices: ['debt-notice'], related: { tools: ['car-finance-calculator', 'debt-snowball', 'compound-interest'] }
   }
 ];

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overdrafts: Borrowing maths Module 4 | MathsWins</title>
+<meta name="description" content="Overdraft maths: the day's rate behind an invented 39.9% EAR, what £500 overdrawn for 20 days costs, the same on a card, and the rules since April 2020.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/borrowing/module-4/">
+<meta property="og:title" content="Overdrafts: Borrowing maths Module 4">
+<meta property="og:description" content="Overdraft maths: the day's rate behind an invented 39.9% EAR, what £500 overdrawn for 20 days costs, the same on a card, and the rules since April 2020.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/borrowing/module-4/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Overdrafts","description":"Overdraft maths: the day's rate behind an invented 39.9% EAR, what £500 overdrawn for 20 days costs, the same on a card, and the rules since April 2020.","url":"https://mathswins.co.uk/everyday/borrowing/module-4/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Borrowing maths","url":"https://mathswins.co.uk/everyday/borrowing/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/borrowing/04.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="borrowing" data-module="4">
+
+<div class="kicker"><a href="/everyday/borrowing/">Borrowing maths</a> · Module 4</div>
+<h1>Overdrafts</h1>
+<p class="sub">How an overdraft's yearly rate becomes a day's interest, what a few weeks overdrawn costs, and how it compares with a card.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You are £500 overdrawn for 20 days. The overdraft rate is 39.9% a year.</p>
+<p>How much interest does that cost, and how much less would the same £500 cost on a card at 22.9% APR?</p>
+<p>By the end of this module you'll be able to work out both. (The answers are in sections 2 and 3.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>An overdraft's rate is yearly and its interest is charged by the day, so a day's rate is the yearly rate spread over the days of a year, compounded; what it costs is the balance times the growth over the days overdrawn.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>How overdrafts are priced</div>
+<div><b>2</b>Interest by the day</div>
+<div><b>3</b>Against a card</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Say how overdrafts have been priced since April 2020.</li>
+<li>Turn an overdraft's yearly rate into a day's rate.</li>
+<li>Work out the interest on an overdraft for a number of days.</li>
+<li>Compare it with the same sum on a card.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>An overdraft is easy to slip into and is charged by the day, so its cost is easy to miss. A yearly rate is hard to feel; the interest on the days you are actually overdrawn is a sum you can do.</div>
+
+<h2><span class="num">1</span>How overdrafts are priced</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>An <dfn>arranged overdraft</dfn> is borrowing on a current account that you agreed with the bank in advance, up to a limit. Going below zero without that agreement, or past the limit, is an unarranged overdraft.</p></div>
+<p>Since 6 April 2020 the FCA's rules say a bank must price overdrafts with a single yearly rate of interest, with no fixed daily or monthly fees for borrowing, and an unarranged overdraft may cost less than an arranged one but not more (<a href="https://www.fca.org.uk/publication/policy/ps19-16.pdf">FCA PS19/16</a>). Fees for a refused payment are a separate matter.</p>
+<div class="box term"><span class="tag">Term</span>
+<p>An <dfn>EAR</dfn> (effective annual rate) is a yearly rate with the compounding counted: what a year at that rate actually adds. Overdraft rates are usually given this way.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Is an EAR the same as an APR?</p>
+<p>Both are effective yearly rates. An APR also counts any fees the credit requires; with no fees, as overdrafts have had since 2020, the two describe the same cost of borrowing.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Overdrafts: one yearly rate, no fixed borrowing fees, unarranged no dearer than arranged.</li>
+<li>The rate is an EAR: effective, with the compounding counted.</li></ol></div>
+
+<h2><span class="num">2</span>Interest by the day</h2>
+<p>In this module every rate and balance is invented. We assume the balance stays at £500 for the whole time, a year of 365 days, and interest charged every day at the rate that, compounded over a year, gives the EAR. Banks state their own method in their terms; this is the one these modules use.</p>
+<div class="box example"><span class="tag">Worked example: 20 days at 39.9%</span>
+<div class="mb">Day's rate:
+  (1 + 39.9%) to the power
+  one 365th, less one
+Daily: 0.092%
+Growth over 20 days:
+  (1 + 39.9%) to the power
+  20 ÷ 365
+Growth: 1.018568
+Less one: 1.018568 − 1 = 0.018568
+Interest: £500 × 0.018568
+  = <span class="hl">£9.28</span></div>
+<p class="pln">At 0.092% a day, compounded, £500 overdrawn for 20 days costs £9.28.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"The rate is for a year, but I am only overdrawn for 20 days. So I take the share of a year I borrowed for, and let the rate compound over just those days."</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Is a day's interest the yearly rate divided by 365, so 20 days cost £500 × 39.9% × 20 ÷ 365 = £10.93?</p>
+<details><summary>Show the answer</summary>
+<p><strong>Not for an effective rate.</strong> An EAR already counts the interest on interest, so dividing it by 365 charges that twice. Compounded, the 20 days cost £9.28, £1.65 less.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Day's rate: the 365th root of one plus the EAR, less one.</li>
+<li>Interest for some days: balance × (growth over those days − one).</li></ol></div>
+
+<h2><span class="num">3</span>Against a card</h2>
+<p>The same £500 on a credit card at 22.9% APR, for the same 20 days, works the same way at the card's rate. We assume the card charges interest from the day you borrow, with no interest-free period.</p>
+<div class="box example"><span class="tag">Worked example: the card for 20 days</span>
+<div class="mb">Growth over 20 days:
+  (1 + 22.9%) to the power
+  20 ÷ 365
+Growth: 1.011363
+Less one: 1.011363 − 1 = 0.011363
+Interest: £500 × 0.011363
+  = £5.68
+Overdraft costs more by:
+  £9.28 − £5.68
+  = <span class="hl">£3.60</span></div>
+<p class="pln">On the card the 20 days cost £5.68, so the overdraft costs £3.60 more for the same borrowing.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> The growth over 20 days at 39.9% is 1.018568. What is the interest on £500?</p>
+<p><strong>Q2.</strong> The same days on the card cost £5.68. How much more does the overdraft cost?</p>
+<p><strong>Q3.</strong> What would £500 overdrawn for a whole year cost at 39.9%?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £9.28.</strong> 1.018568 − 1 = 0.018568, and £500 × 0.018568 = £9.28.<br>
+<em>Think: "Growth less one is the share added; times the balance."</em></p>
+<p><strong>Q2. £3.60.</strong> £9.28 − £5.68 = £3.60.<br>
+<em>Think: "Same balance and days; only the rate differs."</em></p>
+<p><strong>Q3. £199.50.</strong> £500 × 39.9% = £199.50.<br>
+<em>Think: "Over a full year the effective rate is exactly what is added."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> dividing the yearly rate by 365 for the day's rate. <span class="right">Right:</span> take the 365th root of one plus the EAR, less one: 0.092%.</li>
+<li><span class="wrong">Wrong:</span> thinking a few days overdrawn costs nothing because the rate is yearly. <span class="right">Right:</span> it is charged by the day: £9.28 for 20 days here.</li>
+<li><span class="wrong">Wrong:</span> assuming an unarranged overdraft costs more than an arranged one. <span class="right">Right:</span> since April 2020 it may not cost more.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Day's rate = (one + EAR)
+  to one 365th, less one
+Growth over some days =
+  (one + EAR) to (days ÷ 365)
+Interest = balance × (growth − one)
+A whole year: balance × EAR</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>An overdraft is charged by the day at a yearly rate.</li>
+<li>Here 20 days cost £9.28, £3.60 more than a card.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 5 correct</p>
+<div class="box pq" data-format="pct3" data-answer="0.0009203073209014256">
+<p class="pq-q"><strong>1.</strong> What is the day's rate behind an EAR of 39.9%?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>0.092%</strong></p>
+<p>The 365th root of (1 + 39.9%), less one, is 0.092%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="9.28">
+<p class="pq-q"><strong>2.</strong> What does £500 overdrawn for 20 days cost at 39.9%?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£9.28</strong></p>
+<p>The growth over 20 days is 1.018568; 1.018568 − 1 = 0.018568, and £500 × 0.018568 = £9.28.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="5.68">
+<p class="pq-q"><strong>3.</strong> What do the same 20 days cost on a card at 22.9% APR?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£5.68</strong></p>
+<p>The growth is 1.011363; 1.011363 − 1 = 0.011363, and £500 × 0.011363 = £5.68.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="3.5999999999999996">
+<p class="pq-q"><strong>4.</strong> How much more does the overdraft cost than the card?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£3.60</strong></p>
+<p>£9.28 − £5.68 = £3.60.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;No higher&quot;,&quot;Higher, by a daily fee&quot;,&quot;Higher, by a monthly fee&quot;]" data-answer="No higher">
+<p class="pq-q"><strong>5.</strong> Since 6 April 2020, how may an unarranged overdraft be priced against an arranged one?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>No higher</strong></p>
+<p>The FCA's rules (PS19/16) say it may be lower but not higher, and overdrafts carry no fixed daily or monthly fees for borrowing.</p>
+</details>
+</div>
+</div>
+
+<p class="next">That is the last module of Borrowing maths. The topic page lists all four modules and the free calculators that go with them.</p>
+<p class="next-link"><a class="fs-btn" href="/everyday/borrowing/">Back to Borrowing maths</a></p>
+</div>
+</main>
+<!-- gen:debt-notice -->
+<aside class="mw-notice" role="note"><strong>Struggling with debt?</strong> Free, confidential help: <a href="https://www.stepchange.org/">StepChange</a> and <a href="https://www.moneyhelper.org.uk/en/money-troubles">MoneyHelper</a>. This page teaches the mathematics; it does not recommend any product.</aside>
+<!-- /gen:debt-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>
