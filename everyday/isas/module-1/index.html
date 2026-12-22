@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savings tax: ISAs and savings tax Module 1 | MathsWins</title>
+<meta name="description" content="How savings interest is taxed in 2026/27: the Personal Savings Allowance at each band and the starting rate for savings, worked for four savers.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/isas/module-1/">
+<meta property="og:title" content="Savings tax: ISAs and savings tax Module 1">
+<meta property="og:description" content="How savings interest is taxed in 2026/27: the Personal Savings Allowance at each band and the starting rate for savings, worked for four savers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/isas/module-1/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Savings tax","description":"How savings interest is taxed in 2026/27: the Personal Savings Allowance at each band and the starting rate for savings, worked for four savers.","url":"https://mathswins.co.uk/everyday/isas/module-1/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"ISAs and savings tax","url":"https://mathswins.co.uk/everyday/isas/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/isas/01.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="isas" data-module="1">
+
+<div class="kicker"><a href="/everyday/isas/">ISAs and savings tax</a> · Module 1</div>
+<h1>Savings tax</h1>
+<p class="sub">How savings interest is taxed: the Personal Savings Allowance by tax band, the starting rate for savings, and the tax on the same interest for four savers.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Three people each earn £1,500 of interest on their savings in a year. One earns a salary of £30,000, one £60,000 and one £150,000.</p>
+<p>How much tax does each pay on the same interest? And what does a fourth person, on £15,000, pay on £4,000 of interest?</p>
+<p>By the end of this module you'll be able to work out all four. (The answers are in sections 1 to 3.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>Savings interest is taxed at your band's rate, but only after an allowance that shrinks as the band rises, and on a low income after a starting rate band of tax-free interest too.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>The allowance by band</div>
+<div><b>2</b>The additional rate</div>
+<div><b>3</b>The starting rate for savings</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Say how much interest is free of tax at each band.</li>
+<li>Work out the tax on a year's interest for a basic, higher and additional rate taxpayer.</li>
+<li>Work out how much of the starting rate for savings is left after other income.</li>
+<li>Explain why a higher earner can pay tax on less interest than a lower earner.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>Whether tax on interest matters at all depends on your income and how much interest you earn. It decides whether an account free of tax would change anything, which is the next module's question.</div>
+
+<h2><span class="num">1</span>The allowance by band</h2>
+<p>In this module every salary and amount of interest is invented, and the tax figures are those for 2026/27. We assume the salary is each saver's only other income, and that the saver lives anywhere in the UK: savings interest is taxed at the same rates in every part of it.</p>
+<div class="box term"><span class="tag">Term</span>
+<p>The <dfn>Personal Savings Allowance</dfn> is the interest a year taxed at nothing: £1,000 if your income puts you in the basic-rate band, £500 in the higher-rate band, and £0 in the additional-rate band. Interest above it is taxed at your band's rate.</p></div>
+<div class="box met"><span class="tag">You've already met this</span>
+<p>A shop gives the first few items free and charges for the rest. The allowance is the free part. Where the comparison stops: here the free part gets smaller as you earn more.</p></div>
+<div class="box example"><span class="tag">Worked example: basic and higher rate</span>
+<div class="mb">Salary £30,000, basic rate:
+  £1,500 − £1,000 = £500
+  £500 × 20% = <span class="hl">£100</span>
+Salary £60,000, higher rate:
+  £1,500 − £500 = £1,000
+  £1,000 × 40% = <span class="hl">£400</span></div>
+<p class="pln">On the same £1,500 of interest, the basic-rate saver pays £100 and the higher-rate saver £400: a smaller allowance and a higher rate.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Which band am I in, with the interest added to my salary? That tells me the allowance. Take it off the interest, and tax what is left at the band's rate."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Allowance: £1,000 basic rate, £500 higher rate, £0 additional rate.</li>
+<li>Tax = (interest − allowance) × the band's rate.</li></ol></div>
+
+<h2><span class="num">2</span>The additional rate</h2>
+<p>With a salary of £150,000, income is in the additional-rate band, where the allowance is £0: every pound of interest is taxed.</p>
+<div class="box example"><span class="tag">Worked example: additional rate</span>
+<div class="mb">Salary £150,000, additional rate:
+  £1,500 × 45% = <span class="hl">£675</span></div>
+<p class="pln">The additional-rate saver pays £675 on the same £1,500: no allowance, and the highest rate.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>A higher earner pays more tax, so do they get a bigger Personal Savings Allowance to make up for it?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: a smaller one.</strong> It is £1,000 at the basic rate, £500 at the higher rate and £0 at the additional rate.</p>
+</details></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>At the additional rate there is no allowance.</li>
+<li>Here that is £675 on £1,500 of interest.</li></ol></div>
+
+<h2><span class="num">3</span>The starting rate for savings</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>The <dfn>personal allowance</dfn> is the income a year taxed at nothing, £12,570 in 2026/27. Other income such as a salary uses it first.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p>The <dfn>starting rate for savings</dfn> taxes up to £5,000 of interest at 0%. Every pound of other income above the personal allowance takes a pound off that £5,000, so it helps only on a low income.</p></div>
+<div class="box example"><span class="tag">Worked example: a salary of £15,000</span>
+<div class="mb">Salary above the allowance:
+  £15,000 − £12,570 = £2,430
+Starting rate left:
+  £5,000 − £2,430 = £2,570
+Interest taxed:
+  £4,000 − £2,570 − £1,000
+  = £430
+Tax: £430 × 20%
+  = <span class="hl">£86</span></div>
+<p class="pln">The salary uses £2,430 of the starting rate, leaving £2,570 of interest at 0%. The next £1,000 is the Personal Savings Allowance, and only £430 is taxed: £86.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">What if the salary is below the personal allowance?</p>
+<p>Then the unused personal allowance covers interest first, then the whole starting rate band, then the Personal Savings Allowance. Someone with little other income can earn a good deal of interest before any is taxed.</p></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> A basic-rate saver earns £1,500 of interest. How much is taxed, and what is the tax?</p>
+<p><strong>Q2.</strong> On a salary of £15,000, how much of the starting rate for savings is left?</p>
+<p><strong>Q3.</strong> An additional-rate saver earns £1,500 of interest. What is the tax?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £500 taxed; £100 of tax.</strong> £1,500 − £1,000 = £500, and £500 × 20% = £100.<br>
+<em>Think: "Take off the basic-rate allowance, then a fifth of the rest."</em></p>
+<p><strong>Q2. £2,570.</strong> £15,000 − £12,570 = £2,430 uses it up; £5,000 − £2,430 = £2,570.<br>
+<em>Think: "Every pound of salary above the allowance takes a pound off the band."</em></p>
+<p><strong>Q3. £675.</strong> There is no allowance: £1,500 × 45% = £675.<br>
+<em>Think: "No allowance at all: the rate on every pound."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> taking the £1,000 allowance whatever your band. <span class="right">Right:</span> it is £500 at the higher rate and £0 at the additional rate.</li>
+<li><span class="wrong">Wrong:</span> taxing all the interest once it passes the allowance. <span class="right">Right:</span> only the part above the allowance is taxed: £500 of £1,500 here.</li>
+<li><span class="wrong">Wrong:</span> thinking the starting rate for savings helps everyone. <span class="right">Right:</span> other income above the personal allowance uses it up; on £30,000 none is left.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Starting rate left =
+  limit − (other income − allowance)
+Then the Personal Savings Allowance:
+  basic £1,000, higher £500
+  additional £0
+Tax = the interest above both
+  × the band's rate</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>A low income leaves some of the starting rate for savings.</li>
+<li>Here £4,000 of interest on £15,000 pays £86.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbp" data-answer="100">
+<p class="pq-q"><strong>1.</strong> A saver on £30,000 earns £1,500 of interest. What is the tax on it?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£100</strong></p>
+<p>£1,500 − £1,000 = £500, and £500 × 20% = £100.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="400">
+<p class="pq-q"><strong>2.</strong> A saver on £60,000 earns the same £1,500. What is the tax?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£400</strong></p>
+<p>£1,500 − £500 = £1,000, and £1,000 × 40% = £400.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="675">
+<p class="pq-q"><strong>3.</strong> A saver on £150,000 earns the same £1,500. What is the tax?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£675</strong></p>
+<p>At the additional rate the allowance is £0: £1,500 × 45% = £675.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="2570">
+<p class="pq-q"><strong>4.</strong> On a salary of £15,000, how much of the starting rate for savings is left?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£2,570</strong></p>
+<p>£15,000 − £12,570 = £2,430; £5,000 − £2,430 = £2,570.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="86">
+<p class="pq-q"><strong>5.</strong> That saver earns £4,000 of interest. What is the tax on it?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£86</strong></p>
+<p>£4,000 − £2,570 − £1,000 = £430 is taxed, and £430 × 20% = £86.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;It gets smaller&quot;,&quot;It gets bigger&quot;,&quot;It stays the same&quot;]" data-answer="It gets smaller">
+<p class="pq-q"><strong>6.</strong> How does the Personal Savings Allowance change as income rises?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>It gets smaller</strong></p>
+<p>It is £1,000 at the basic rate, £500 at the higher rate and £0 at the additional rate.</p>
+</details>
+</div>
+</div>
+
+<p class="next">Module 2 asks when an ISA, whose interest is never taxed, makes a difference: the balance at which tax starts, and the rate a taxed account must pay to match.</p>
+<p class="next-link"><a class="fs-btn" href="/everyday/isas/module-2/">Module 2: When ISAs matter</a></p>
+</div>
+</main>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>

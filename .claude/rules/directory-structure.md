@@ -74,6 +74,7 @@ everyday/                           # Everyday Maths: free topics, declared in s
   premium-bonds/
   car-finance/                      # Car finance maths, built from scripts/data/everyday/car-finance/ (Q73)
   borrowing/                        # Borrowing maths, built from scripts/data/everyday/borrowing/ (Q78)
+  isas/                             # ISAs and savings tax, built from scripts/data/everyday/isas/ (Q81)
 
 tools/                              # Calculators (see tools-list.md)
   index.html                        # Hub with filter pills; cards and tool counts generated from scripts/data/tools.js
@@ -160,7 +161,7 @@ qf-dapp/index.html                  # Notice that QF Games has closed (noindex)
 
 assets/
   pricing.js                        # Single source for prices, course data and the access ladder
-  tax-rates.js                      # Single source for the tax figures the tools use, one tax year, each sourced and dated; the shared tax sums (allowance taper, income tax, NI, student loan, Child Benefit charge, marginal rate, the change in tax between two incomes, dividend tax, corporation tax, property tax and its bands, the tax on savings interest); the childcare scheme figures; and NS&I's Premium Bonds figures from a named draw
+  tax-rates.js                      # Single source for the tax figures the tools use, one tax year, each sourced and dated; the shared tax sums (allowance taper, income tax, NI, student loan, Child Benefit charge, marginal rate, the change in tax between two incomes, dividend tax, corporation tax, property tax and its bands, the tax on savings interest); the ISA allowance and the Lifetime ISA's figures; the childcare scheme figures; and NS&I's Premium Bonds figures from a named draw
   og-image.png                      # Social sharing image
   mathswins-wordmark.svg            # The wordmark in the top bar (dark backgrounds only)
   mathswins-favicon.svg             # The tab icon, linked from the fonts partial
@@ -263,7 +264,7 @@ scripts/
   tax-tools-baseline.js             # Records the tax tools' figures over a grid of incomes, profits and prices, and compares two such records (docs/audits/tax-tools-*.{json,md})
   test-engine-tools.js              # poker-odds, crypto-liquidation and impermanent-loss carry no copy of their engine's arithmetic, show the engine's figures, and follow the engine when it is changed
   engine-tools-baseline.js          # Records those three tools' figures over a grid of hands, leverages and price ratios, and compares two such records (docs/audits/engine-tools-*.{json,md})
-  test-money-engine.js              # /assets/money-engine.js against the Everyday Maths lessons' figures, a month-by-month loop for every closed form, and a hand-worked snowball and avalanche; Premium Bonds against holding × rate, a seeded simulation and every outcome of a small table, and the Premium Bonds modules' engine figures; the payment with a balloon against a search by month-by-month loop, and the Car finance modules' payments; the day's rate against a day-by-day loop, and the Borrowing maths modules' payments, balances and overdraft interest
+  test-money-engine.js              # /assets/money-engine.js against the Everyday Maths lessons' figures, a month-by-month loop for every closed form, and a hand-worked snowball and avalanche; Premium Bonds against holding × rate, a seeded simulation and every outcome of a small table, and the Premium Bonds modules' engine figures; the payment with a balloon against a search by month-by-month loop, and the Car finance modules' payments; the day's rate against a day-by-day loop, and the Borrowing maths modules' payments, balances and overdraft interest; the ISAs and savings tax modules' tax against T.savingsTax, and Module 4's years run a second way
   test-bonds-draw.js                # Every page that mentions Premium Bonds names only the table's draw (sources included); the modules, topic page and article follow a scratch draw; no page shows an unfilled {{name}}
   test-car-tools.js                 # Runs the car finance tool on many inputs; every line of working must give the result shown, its figures are the engine's, Modules 1 and 3's examples come out, and the free page mounts it with the engine's worked figures
   test-bonds-tools.js               # Runs the Premium Bonds tools on many inputs; every line of working must give the result shown (working-check.js), and the modules' examples come out
