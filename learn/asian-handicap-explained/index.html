@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asian handicaps explained: how lines settle | MathsWins</title>
+<meta name="description" content="Asian handicap betting worked through: level ball, half, whole and quarter lines, how each settles, why a quarter line is two bets, and fair prices.">
+<link rel="canonical" href="https://mathswins.co.uk/learn/asian-handicap-explained/">
+<meta property="og:title" content="Asian handicaps explained: how lines settle">
+<meta property="og:description" content="Asian handicap betting worked through: level ball, half, whole and quarter lines, how each settles, why a quarter line is two bets, and fair prices.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/learn/asian-handicap-explained/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Asian handicaps explained: how lines settle","description":"Asian handicap betting worked through: level ball, half, whole and quarter lines, how each settles, why a quarter line is two bets, and fair prices.","url":"https://mathswins.co.uk/learn/asian-handicap-explained/","inLanguage":"en-GB","dateModified":"2026-12-22","isAccessibleForFree":true,"author":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"publisher":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does −0.75 mean in an Asian handicap?","acceptedAnswer":{"@type":"Answer","text":"Half the stake goes on the side at −0.5 and half at −1. A win by two or more wins both halves; a win by exactly one wins the −0.5 half and pushes the −1 half; a draw or a loss loses both."}},{"@type":"Question","name":"What is a push in Asian handicap betting?","acceptedAnswer":{"@type":"Answer","text":"A result where, after the handicap, the two sides are level. The stake comes back and nothing is won or lost. Only whole-goal lines and level ball can push."}},{"@type":"Question","name":"How much does £10 at −0.75 return on a one-goal win?","acceptedAnswer":{"@type":"Answer","text":"At a price of 2.05, £15.25: £5.00 at 2.05 on the −0.5 half, and £5.00 back on the −1 half."}},{"@type":"Question","name":"Is level ball the same as draw no bet?","acceptedAnswer":{"@type":"Answer","text":"Yes. A handicap of 0 wins if the side wins and pushes on a draw."}},{"@type":"Question","name":"How is a fair price worked out for an Asian handicap?","acceptedAnswer":{"@type":"Answer","text":"Fair price = (1 − push) ÷ win, with the chances of winning and pushing as shares of the stake. In the example, home −1 wins 28.0% and pushes 24.6%, a fair price of 2.69."}}]}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-articles.js from scripts/data/articles/asian-handicap-explained.js. Do not edit by hand. -->
+<main class="lesson article">
+
+<div class="kicker"><a href="/learn/">Learn</a> · Checked 22 December 2026</div>
+<h1>Asian handicaps explained: how lines settle</h1>
+<p class="sub">Goals added to one side before the bet is settled: which lines can push, how a quarter line splits the stake, and how a fair price comes from the goal difference.</p>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>An Asian handicap adds goals to one side before the result is settled; a whole-goal line can push and give the stake back, and a quarter line is two half-stakes on the lines either side.</p></div>
+
+<h2>What a handicap does</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>An <dfn>Asian handicap</dfn> is a bet on one side with goals added to or taken from its score before the bet is settled. A handicap of −1 means the side's score counts one goal less; +1 means one goal more.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p>A <dfn>push</dfn> is a result where, after the handicap, the two sides are level: the stake comes back, and nothing is won or lost.</p></div>
+<p>Add the handicap to the score of the side backed. If it is then ahead, the bet wins; level, it pushes; behind, it loses. So every line is settled on one figure: the side's winning margin.</p>
+<p>The examples use an invented match in which the home side is expected to score 1.620 goals and the away side 0.968. Counting goals as Sports Betting Maths does, with a Poisson model, the home side's margin comes out as:</p>
+<div class="mb">Wins by 2 or more:  28.0%
+Wins by exactly 1:  24.6%
+Draw:               24.8%
+Loses:              22.6%</div>
+<p class="pln">The home side wins 52.6% of the time: by two or more 28.0%, by exactly one 24.6%.</p>
+
+<h2>Half-goal and level-ball lines</h2>
+<p>A half-goal line can never leave the sides level, so it never pushes. The home side at −0.5 wins only on a home win: it is the plain home win. At +0.5 it wins on a home win or a draw, 77.4% of the time.</p>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>Level ball</dfn> (a handicap of 0, also sold as "draw no bet") wins if the side wins and pushes on a draw.</p></div>
+<div class="box term"><span class="tag">Term</span>
+<p>A <dfn>fair price</dfn> is the decimal price at which a stake comes back in full on average, neither won nor lost. The win pays the price and the push returns the stake, so win × price + push = 1, and price = (1 − push) ÷ win, with the chances as shares of the stake.</p></div>
+<div class="box example"><span class="tag">Worked example: level ball, home</span>
+<div class="mb">Win 52.6%, push 24.8%
+Fair price:
+  (1 − 24.82%) ÷ 52.62%
+  = 1.43</div>
+<p class="pln">With the draw returned, the fair price falls from 1.90 for the plain home win to 1.43.</p></div>
+
+<h2>Whole-goal lines can push</h2>
+<p>At −1, the home side has to win by two to win the bet. Winning by exactly one leaves it level after the handicap: a push, and the stake comes back.</p>
+<div class="box example"><span class="tag">Worked example: home −1</span>
+<div class="mb">Win 28.0%, push 24.6%
+Fair price:
+  (1 − 24.57%) ÷ 28.05%
+  = 2.69</div>
+<p class="pln">Only wins by two or more pay, and a one-goal win gives the stake back, so −1 is priced well above the plain win: 2.69 against 1.90.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>At −1, does a one-goal home win lose the bet?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> After the handicap the score is level, so it pushes: the stake comes back. Only at −1.5 does a one-goal win lose.</p>
+</details></div>
+
+<h2>Why a quarter line is two bets</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>A <dfn>quarter line</dfn> (such as −0.25, −0.75 or +1.25) splits the stake in half: one half on the line a quarter below, the other on the line a quarter above. Each half is settled on its own.</p></div>
+<p>Home −0.75 is half the stake at −0.5 and half at −1. Take £10 on it at a price of 2.05, an example price.</p>
+<div class="box example"><span class="tag">Worked example: settling home −0.75</span>
+<div class="mb">Wins by 2+: both halves win
+  £10 × 2.05 = £20.50
+Wins by 1: half wins, half pushes
+  £10 ÷ 2 × 2.05 + £10 ÷ 2
+  = £15.25
+Draw or loses: both halves lose</div>
+<p class="pln">A one-goal win pays £5.00 at 2.05 on the −0.5 half and gives £5.00 back on the −1 half: £15.25 in all, sometimes called a half win.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>You back the home side at −0.25 and the match is drawn. Is the whole stake lost?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No: half is lost and half comes back.</strong> −0.25 is half at 0, which pushes on a draw, and half at −0.5, which loses.</p>
+</details></div>
+
+<h2>A quarter line's fair price</h2>
+<p>A quarter line's chances are its two halves' chances, each counted at half weight.</p>
+<div class="box example"><span class="tag">Worked example: home −0.75</span>
+<div class="mb">Won:
+  (52.62% + 28.05%) ÷ 2 = 40.34%
+Pushed:  24.57% ÷ 2 = 12.29%
+Lost:    47.38%
+Fair price:
+  (1 − 12.29%) ÷ 40.34%
+  = 2.17</div>
+<p class="pln">On average 40.34% of the stake wins and 12.29% comes back. The fair price, 2.17, sits between the two neighbouring lines' fair prices, 1.90 and 2.69.</p></div>
+<div class="box example"><span class="tag">Worked example: the example price against the model</span>
+<div class="mb">Per £1 staked, on the model's chances:
+  40.34% × 2.05 + 12.29% − £1
+  = −£0.05</div>
+<p class="pln">At 2.05, below the model's fair price of 2.17, each £1 staked loses about £0.05 on average on the model's chances. That compares the price with one model; it does not show which of the two is right.</p></div>
+
+<h2>Questions people ask</h2>
+<h3>What does −0.75 mean in an Asian handicap?</h3>
+<p>Half the stake goes on the side at −0.5 and half at −1. A win by two or more wins both halves; a win by exactly one wins the −0.5 half and pushes the −1 half; a draw or a loss loses both.</p>
+<h3>What is a push in Asian handicap betting?</h3>
+<p>A result where, after the handicap, the two sides are level. The stake comes back and nothing is won or lost. Only whole-goal lines and level ball can push.</p>
+<h3>How much does £10 at −0.75 return on a one-goal win?</h3>
+<p>At a price of 2.05, £15.25: £5.00 at 2.05 on the −0.5 half, and £5.00 back on the −1 half.</p>
+<h3>Is level ball the same as draw no bet?</h3>
+<p>Yes. A handicap of 0 wins if the side wins and pushes on a draw.</p>
+<h3>How is a fair price worked out for an Asian handicap?</h3>
+<p>Fair price = (1 − push) ÷ win, with the chances of winning and pushing as shares of the stake. In the example, home −1 wins 28.0% and pushes 24.6%, a fair price of 2.69.</p>
+
+<p class="next">This is a mathematical education article, not betting advice. The match, the price and the stake on this page are examples.</p>
+</main>
+<h2 class="fs-band">More on MathsWins</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/sports-betting/"><span class="fs-tile-title">Sports Betting Maths</span><span class="fs-tile-desc">Implied probability, the bookmaker's margin, expected value and staking, from reading a price to betting in-play.</span><span class="fs-tile-foot">Open the course</span></a>
+<a class="fs-tile" href="/tools/asian-handicap-calculator/"><span class="fs-tile-title">Asian handicap calculator</span><span class="fs-tile-desc">Settle an Asian handicap bet at any line, quarter lines included, for every winning margin, with a goals model's chances and fair price.</span><span class="fs-tile-foot">Open the tool</span></a>
+</div>
+<h2 class="fs-band">Modules that teach this</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/sports-betting/module-9/"><span class="fs-tile-title">Asian handicaps</span><span class="fs-tile-desc">Asian handicap maths: level ball, half, whole and quarter lines, how each is settled, and fair prices from the goal difference.</span><span class="fs-tile-foot">Sports Betting Maths, module 9</span></a>
+</div>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+</body>
+</html>

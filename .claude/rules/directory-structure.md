@@ -134,13 +134,16 @@ games/                              # Games, one single-file page each
 
 learn/                              # Articles
   index.html                        # Hub; its article cards generated from scripts/data/articles/ by scripts/build-articles.js
+  asian-handicap-explained/         # Built, as salary-sacrifice-explained/; Sports Betting Module 9's figures
   each-way-bets-explained/          # Built, as salary-sacrifice-explained/
   how-to-calculate-poker-odds/      # Built, as salary-sacrifice-explained/
   how-to-calculate-pot-odds/        # Built, as salary-sacrifice-explained/
   how-to-convert-odds/              # Built, as salary-sacrifice-explained/; Sports Betting Module 1's figures
   is-card-counting-illegal-uk/      # Built, as salary-sacrifice-explained/
   kelly-criterion-explained/        # Built, as salary-sacrifice-explained/; Sports Betting Module 10's figures
+  martingale-system-explained/      # Built, as salary-sacrifice-explained/; Roulette Module 2's figures, its engine figures from casino-engine.js
   overround-explained/              # Built, as salary-sacrifice-explained/
+  pcp-vs-hp-explained/              # Built, as salary-sacrifice-explained/; the Car finance modules' figures
   premium-bonds-odds-explained/     # Built, as salary-sacrifice-explained/; medians from money-engine.js at build time
   rule-4-deductions-explained/      # Built, as salary-sacrifice-explained/; scale from racing-engine.js
   salary-sacrifice-explained/       # Built by scripts/build-articles.js from scripts/data/articles/ (article-standard.md); never edited by hand
