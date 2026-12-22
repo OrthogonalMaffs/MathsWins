@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal loans: Borrowing maths Module 2 | MathsWins</title>
+<meta name="description" content="Personal loan maths: £20,000 over three years or five, what is still owed after two, and the most a lender may charge to settle early.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/borrowing/module-2/">
+<meta property="og:title" content="Personal loans: Borrowing maths Module 2">
+<meta property="og:description" content="Personal loan maths: £20,000 over three years or five, what is still owed after two, and the most a lender may charge to settle early.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/borrowing/module-2/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Personal loans","description":"Personal loan maths: £20,000 over three years or five, what is still owed after two, and the most a lender may charge to settle early.","url":"https://mathswins.co.uk/everyday/borrowing/module-2/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"Borrowing maths","url":"https://mathswins.co.uk/everyday/borrowing/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/borrowing/02.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="borrowing" data-module="2">
+
+<div class="kicker"><a href="/everyday/borrowing/">Borrowing maths</a> · Module 2</div>
+<h1>Personal loans</h1>
+<p class="sub">The same loan over a shorter and a longer time, what is still owed part of the way through, and the most a lender may charge when you pay it off early.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>You borrow £20,000 at 6.9% APR. Over 3 years the payment is higher; over 5 years it is lower. Which costs more in all, and by how much?</p>
+<p>And if you take the longer loan and pay it off after 2 years, how much do you owe, and what may the lender charge you for ending early?</p>
+<p>By the end of this module you'll be able to work out both. (The answers are in sections 1 and 3.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>A longer loan has a lower payment but more interest, because the balance is paid down more slowly; paying off early saves the interest still to come, less a charge the law caps.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Shorter or longer</div>
+<div><b>2</b>What is still owed</div>
+<div><b>3</b>Paying off early</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the payment and the total interest on a loan over two different lengths of time.</li>
+<li>Work out what is still owed on a loan after some payments.</li>
+<li>Say when a lender may charge for paying off early, and work out the most it may charge.</li>
+<li>Work out what paying off early saves.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>A lower payment is easy to see and easy to want. The cost of it is in the interest, which only shows when you add up every payment, and the choice to pay off early later depends on what is still owed and what the lender may charge.</div>
+
+<h2><span class="num">1</span>Shorter or longer</h2>
+<p>In this module the loan is one invented example, not a quote. We assume the rate is fixed for the whole loan, there is no fee, and the loan is paid back in equal monthly payments.</p>
+<p>The payment is worked as in <a href="/everyday/borrowing/module-1/">Module 1</a>: the first month's interest, times the growth factor, divided by the factor less one. Only the factor changes with the length of the loan.</p>
+<div class="box example"><span class="tag">Worked example: 3 years or 5</span>
+<div class="mb">Monthly rate: 0.558%
+First month's interest:
+  £20,000 × monthly rate
+  = £111.5158
+3 years, factor: 1.221612
+  £111.5158 × 1.221612 ÷ 0.221612
+  = £614.72
+5 years, factor: 1.396010
+  £111.5158 × 1.396010 ÷ 0.396010
+  = £393.11
+Payment less by:
+  £614.72 − £393.11 = £221.61</div>
+<p class="pln">Over 5 years the payment is £393.11, £221.61 a month less than over 3 years.</p></div>
+<div class="box example"><span class="tag">Worked example: what each costs</span>
+<div class="mb">3 years: £614.72 × 36
+  = £22,129.92
+  Interest: £22,129.92 − £20,000
+  = £2,129.92
+5 years: £393.11 × 60
+  = £23,586.60
+  Interest: £23,586.60 − £20,000
+  = £3,586.60
+Extra interest:
+  £3,586.60 − £2,129.92
+  = <span class="hl">£1,456.68</span></div>
+<p class="pln">The lower payment costs £1,456.68 more interest over the life of the loan.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Each month's interest is charged on what I still owe. Over 5 years I pay the loan down more slowly, so more is owed for longer, and that is where the extra interest comes from."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Longer loan: lower payment, more interest.</li>
+<li>Here £221.61 less a month costs £1,456.68 more in all.</li></ol></div>
+
+<h2><span class="num">2</span>What is still owed</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>The <dfn>balance</dfn> of a loan is what is still owed on it: the loan grown at its rate, less every payment grown at the same rate from the month it was paid.</p></div>
+<p>After 24 of the 60 payments on the 5-year loan, the loan has grown for 2 years and each payment for the months since it was made.</p>
+<div class="box example"><span class="tag">Worked example: owed after 24 payments</span>
+<div class="mb">Growth over 2 years:
+  (1 + 6.9%) to the power 2
+Growth: 1.142761
+Each £1 a month, grown:
+  (1.142761 − 1) ÷ monthly rate
+Per £1: 25.603727
+Loan grown: £20,000 × 1.142761
+  = £22,855.22
+Payments grown: £393.11 × 25.603727
+  = £10,065.08
+Owed: £22,855.22 − £10,065.08
+  = <span class="hl">£12,790.14</span></div>
+<p class="pln">After 24 payments, £12,790.14 is still owed: more than half the loan, because the early payments are mostly interest.</p></div>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">Why is so much still owed after 2 of the 5 years?</p>
+<p>Each payment covers that month's interest first, and the interest is largest while the balance is largest. So the balance falls slowly at first and faster near the end.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Owed = loan grown − payments grown.</li>
+<li>Here £12,790.14 after 24 payments.</li></ol></div>
+
+<h2><span class="num">3</span>Paying off early</h2>
+<p>The Consumer Credit Act 1974 gives you the right to pay off a regulated loan early, in full or in part, by telling the lender and paying (<a href="https://www.legislation.gov.uk/ukpga/1974/39/section/94">section 94</a>). When you do, you get a rebate of the charges for the time you no longer borrow (<a href="https://www.legislation.gov.uk/ukpga/1974/39/section/95">section 95</a>).</p>
+<div class="box term"><span class="tag">Term</span>
+<p>A <dfn>compensatory amount</dfn> is what a lender may claim for the cost of a loan being paid off early. It may claim one only if the rate is fixed and more than £8,000 is paid off early in any twelve months.</p></div>
+<p>It must be fair and objectively justified, and never more than the lower of two figures: 1% of the amount paid off early if more than a year of the loan is left (0.5% if a year or less), and the interest you would have paid to the end (<a href="https://www.legislation.gov.uk/ukpga/1974/39/section/95A">section 95A</a>). Below £8,000, section 95A allows no claim at all.</p>
+<div class="box example"><span class="tag">Worked example: settling after 24 payments</span>
+<div class="mb">Payments left: 60 − 24
+  = 36
+Still to pay: £393.11 × 36
+  = £14,151.96
+Interest still to come:
+  £14,151.96 − £12,790.14
+  = £1,361.82
+Most the lender may claim:
+  £12,790.14 × 1% = £127.90
+Saved by settling:
+  £1,361.82 − £127.90
+  = <span class="hl">£1,233.92</span></div>
+<p class="pln">Paying off £12,790.14, more than £8,000, with 36 months left, the lender may claim at most £127.90, well under the £1,361.82 of interest you no longer pay. Settling saves at least £1,233.92.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Paying off early always costs 1% of what you owe. True?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> 1% is the most, and only when more than a year is left. With a year or less it is at most 0.5%; with a variable rate, or £8,000 or less paid off early in twelve months, section 95A allows no claim.</p>
+</details></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> How much less a month is the 5-year payment than the 3-year one?</p>
+<p><strong>Q2.</strong> How much more interest does the 5-year loan cost?</p>
+<p><strong>Q3.</strong> You pay off £9,000 early, with less than a year of the loan left. What is the most the lender may claim?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £221.61.</strong> £614.72 − £393.11 = £221.61.<br>
+<em>Think: "Same loan and rate; the longer loan spreads it thinner."</em></p>
+<p><strong>Q2. £1,456.68.</strong> £3,586.60 − £2,129.92 = £1,456.68.<br>
+<em>Think: "Compare the interest, not the payment."</em></p>
+<p><strong>Q3. £45.00.</strong> £9,000 × 0.5% = £45.00.<br>
+<em>Think: "More than £8,000, so a claim is allowed; a year or less left, so the cap is 0.5%."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> choosing the longer loan for its lower payment without adding up the interest. <span class="right">Right:</span> compare totals: £1,456.68 more interest here.</li>
+<li><span class="wrong">Wrong:</span> thinking the balance falls by the same amount each month. <span class="right">Right:</span> it falls slowly at first: £12,790.14 is still owed after 24 of 60 payments.</li>
+<li><span class="wrong">Wrong:</span> assuming a fixed charge for paying off early. <span class="right">Right:</span> the law caps it at 1% or 0.5% of what is paid off, and only above £8,000 in twelve months.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Payment = first interest × factor
+  ÷ (factor − one)
+Owed = loan grown − payments grown
+Interest to come =
+  payments left − owed
+Most claim (fixed rate, over limit):
+  more than a year left: 1%
+  a year or less left: 0.5%
+  never above interest to come</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Paying off early saves the interest still to come.</li>
+<li>A lender's claim is capped by law, and often there is none.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbpAbs" data-answer="393.11">
+<p class="pq-q"><strong>1.</strong> What is the monthly payment on £20,000 over 5 years at 6.9%?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£393.11</strong></p>
+<p>£111.5158 × 1.396010 ÷ 0.396010 = £393.11.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="2129.920000000002">
+<p class="pq-q"><strong>2.</strong> How much interest does the 3-year loan cost in all?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£2,129.92</strong></p>
+<p>£614.72 × 36 = £22,129.92, and £22,129.92 − £20,000 = £2,129.92.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="12790.140000000001">
+<p class="pq-q"><strong>3.</strong> How much is still owed on the 5-year loan after 24 payments?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£12,790.14</strong></p>
+<p>£20,000 × 1.142761 = £22,855.22; £393.11 × 25.603727 = £10,065.08; £22,855.22 − £10,065.08 = £12,790.14.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="127.9">
+<p class="pq-q"><strong>4.</strong> You pay that off with 36 months left. What is the most the lender may claim?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£127.90</strong></p>
+<p>More than £8,000, and more than a year left: £12,790.14 × 1% = £127.90.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbpAbs" data-answer="45">
+<p class="pq-q"><strong>5.</strong> You pay off £9,000 early, with less than a year of the loan left. What is the most the lender may claim?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£45.00</strong></p>
+<p>More than £8,000, and a year or less left: £9,000 × 0.5% = £45.00.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;Nothing&quot;,&quot;Half a per cent of the amount&quot;,&quot;One per cent of the amount&quot;]" data-answer="Nothing">
+<p class="pq-q"><strong>6.</strong> A fixed-rate loan has less than £8,000 left, and nothing else has been paid off early this year. What may the lender claim under section 95A for settling it?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>Nothing</strong></p>
+<p>Section 95A allows a claim only when more than £8,000 is paid off early in twelve months.</p>
+</details>
+</div>
+</div>
+
+<p class="next">Module 3 moves to credit cards: what a balance transfer's fee buys, and what is left when a 0% offer ends.</p>
+<p class="next-link"><a class="fs-btn" href="/everyday/borrowing/module-3/">Module 3: Balance transfers</a></p>
+</div>
+</main>
+<!-- gen:debt-notice -->
+<aside class="mw-notice" role="note"><strong>Struggling with debt?</strong> Free, confidential help: <a href="https://www.stepchange.org/">StepChange</a> and <a href="https://www.moneyhelper.org.uk/en/money-troubles">MoneyHelper</a>. This page teaches the mathematics; it does not recommend any product.</aside>
+<!-- /gen:debt-notice -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>

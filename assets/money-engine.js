@@ -7,7 +7,9 @@
  * repayment, saving or debt payoff (snowball or avalanche), and Premium Bonds:
  * the chance of a prize, and the exact spread of a year's prizes from a draw's
  * prize table (bondChances, bondPrizeDistribution), and the payment on a loan
- * with a final lump sum, as a PCP has (paymentWithBalloon).
+ * with a final lump sum, as a PCP has (paymentWithBalloon), and the day's rate
+ * behind an effective yearly rate and the interest for some days at it
+ * (dailyRate, interestForDays).
  *
  * A rate is per period (a month's rate for monthly payments): the caller turns a
  * yearly rate into a month's through monthlyRate(), saying which kind of yearly
@@ -53,6 +55,26 @@
   // twelve months at this rate compound to the APR. It is not the APR divided
   // by twelve. `apr` is a fraction (0.229 for 22.9%).
   function monthlyFromApr(apr) { return monthlyRate(apr, 'effective'); }
+
+  // A day's rate behind an effective yearly rate (an overdraft's EAR, an APR),
+  // in a year of `daysInYear` days (365 unless given): the rate that,
+  // compounded every day for a year, gives the yearly rate. It is not the
+  // yearly rate divided by the days: that leaves out the interest on interest
+  // an effective rate counts. Jon chose this reading for Borrowing maths
+  // Module 4 (22 Dec 2026): the FCA's overdraft rules (PS19/16) fix the
+  // annual rate, not how a lender turns it into a day's.
+  function dailyRate(yearly, daysInYear) {
+    var d = daysInYear === undefined ? 365 : daysInYear;
+    if (!(d > 0) || Math.floor(d) !== d) throw new Error('dailyRate: daysInYear must be a whole number above 0, got ' + daysInYear);
+    if (!(yearly > -1)) throw new Error('dailyRate: the yearly rate must be above -100%, got ' + yearly);
+    return Math.expm1(Math.log1p(yearly) / d);
+  }
+  // The interest on a balance that stays the same for `days` days, at an
+  // effective yearly rate charged by the day as dailyRate() gives it.
+  function interestForDays(balance, yearly, days, daysInYear) {
+    if (!(days >= 0) || Math.floor(days) !== days) throw new Error('interestForDays: days must be a whole number from 0, got ' + days);
+    return balance * Math.expm1(days * Math.log1p(dailyRate(yearly, daysInYear)));
+  }
 
   // `amount` grown for `periods` at `rate` a period.
   function growth(amount, rate, periods) { return amount * factor(rate, periods); }
@@ -314,7 +336,7 @@
   }
 
   var api = {
-    monthlyRate: monthlyRate, monthlyFromApr: monthlyFromApr, growth: growth, futureValue: futureValue, requiredPayment: requiredPayment, payment: payment, paymentWithBalloon: paymentWithBalloon,
+    monthlyRate: monthlyRate, monthlyFromApr: monthlyFromApr, dailyRate: dailyRate, interestForDays: interestForDays, growth: growth, futureValue: futureValue, requiredPayment: requiredPayment, payment: payment, paymentWithBalloon: paymentWithBalloon,
     totalInterest: totalInterest, balanceAfter: balanceAfter, monthsToClear: monthsToClear,
     monthsToTarget: monthsToTarget, savingSchedule: savingSchedule,
     repay: repay, lastPaymentNote: lastPaymentNote, payoffSchedule: payoffSchedule,

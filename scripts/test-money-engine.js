@@ -369,5 +369,59 @@ check(balloonCases === 1200 && balloonWorst <= 0.005 + 1e-9, 'paymentWithBalloon
   });
 })();
 
+// dailyRate() and interestForDays(): the day's rate behind an effective yearly
+// rate, compounded, against a day-by-day loop and the yearly rate itself.
+(function () {
+  var cases = 0;
+  [0, 0.05, 0.229, 0.399, 0.999].forEach(function (yearly) {
+    var d = M.dailyRate(yearly), loop = 1;
+    for (var day = 0; day < 365; day++) loop *= 1 + d;
+    near(loop - 1, yearly, 1e-12, 'dailyRate(' + yearly + '): 365 days compounded give the yearly rate');
+    check(yearly === 0 ? d === 0 : d < yearly / 365, 'dailyRate(' + yearly + ') is below the yearly rate ÷ 365');
+    [100, 500, 2500].forEach(function (bal) {
+      [0, 1, 20, 31, 365].forEach(function (days) {
+        var owed = bal;
+        for (var k = 0; k < days; k++) owed += owed * d;
+        cases++;
+        near(M.interestForDays(bal, yearly, days), owed - bal, 1e-9 * Math.max(1, bal), 'interestForDays(' + [bal, yearly, days].join(', ') + ') against a day-by-day loop');
+      });
+      near(M.interestForDays(bal, yearly, 365), bal * yearly, 1e-9 * bal, 'interestForDays over a whole year is balance × yearly rate');
+    });
+  });
+  near(M.dailyRate(0.399, 366) * 1, Math.pow(1.399, 1 / 366) - 1, 1e-15, 'dailyRate with a 366-day year');
+  [[0.1, 0], [0.1, 1.5], [-1, 365]].forEach(function (bad) {
+    var threw = false; try { M.dailyRate(bad[0], bad[1]); } catch (e) { threw = true; }
+    check(threw, 'dailyRate refuses ' + bad.join(', '));
+  });
+  [-1, 2.5].forEach(function (bad) {
+    var threw = false; try { M.interestForDays(500, 0.399, bad); } catch (e) { threw = true; }
+    check(threw, 'interestForDays refuses ' + bad + ' days');
+  });
+  check(cases === 75, 'interestForDays: ' + cases + ' cases against the loop');
+})();
+// The Borrowing maths modules' figures are the engine's.
+(function () {
+  var dir = path.join(__dirname, 'data', 'everyday', 'borrowing'), B = require('./build-lessons.js');
+  if (!fs.existsSync(dir)) return;
+  var seen = 0;
+  fs.readdirSync(dir).filter(function (f) { return /^\d\d\.js$/.test(f); }).forEach(function (f) {
+    var lesson = require(path.join(dir, f)), v = B.compute(lesson).values, where = 'borrowing/' + f;
+    if ('apr' in v && 'i' in v) near(v.i, M.monthlyRate(v.apr, 'effective'), 1e-15, where + ': the monthly rate is monthlyRate(apr, \'effective\')');
+    if ('M' in v) { seen++; check(money(v.M) === money(M.payment(v.loan, M.monthlyRate(v.apr, 'effective'), v.n)), where + ': the payment at the advertised APR is payment()'); }
+    if ('M2' in v) { seen++; check(money(v.M2) === money(M.payment(v.loan, M.monthlyRate(v.offered, 'effective'), v.n)), where + ': the payment at the offered APR is payment()'); }
+    if ('MS' in v) { seen++; check(money(v.MS) === money(M.payment(v.loan, v.i, v.nS)), where + ': the shorter loan\'s payment is payment()'); }
+    if ('ML' in v) { seen++; check(money(v.ML) === money(M.payment(v.loan, v.i, v.nL)), where + ': the longer loan\'s payment is payment()'); }
+    if ('owed' in v) { seen++; check(money(v.owed) === money(M.balanceAfter(v.loan, v.i, v.ML, v.k)), where + ': what is still owed is balanceAfter(): ' + v.owed + ' against ' + M.balanceAfter(v.loan, v.i, v.ML, v.k)); }
+    if ('left' in v && 'bal' in v) { seen++; check(money(v.left) === money(M.balanceAfter(v.bal, v.i, v.pay, v.m)), where + ': the old card\'s balance is balanceAfter(): ' + v.left + ' against ' + M.balanceAfter(v.bal, v.i, v.pay, v.m)); }
+    if ('ear' in v) {
+      seen++;
+      near(v.d, M.dailyRate(v.ear, v.year), 1e-15, where + ': the day\'s rate is dailyRate()');
+      check(money(v.cost) === money(M.interestForDays(v.bal, v.ear, v.days, v.year)), where + ': the overdraft\'s interest is interestForDays()');
+      check(money(v.costCard) === money(M.interestForDays(v.bal, v.card, v.days, v.year)), where + ': the card\'s interest is interestForDays()');
+    }
+  });
+  check(seen === 7, 'the Borrowing maths modules\' engine figures: ' + seen + ' checked, want 7');
+})();
+
 if (failures.length) { console.error('Money engine:\n  ' + failures.slice(0, 30).join('\n  ') + (failures.length > 30 ? '\n  … and ' + (failures.length - 30) + ' more' : '')); process.exit(1); }
-console.log('money engine: the lessons\' mortgage, compound interest, credit card and pension figures; every closed form against a month-by-month loop; the last payment and when it needs saying; snowball and avalanche against a hand-worked case and a separate loop; Premium Bonds: the spread\'s mean against holding × rate, a seeded simulation of 100,000 years, every outcome of a small table; the payment with a balloon against a search by month-by-month loop, and the Car finance modules\' payments');
+console.log('money engine: the lessons\' mortgage, compound interest, credit card and pension figures; every closed form against a month-by-month loop; the last payment and when it needs saying; snowball and avalanche against a hand-worked case and a separate loop; Premium Bonds: the spread\'s mean against holding × rate, a seeded simulation of 100,000 years, every outcome of a small table; the payment with a balloon against a search by month-by-month loop, and the Car finance modules\' payments; the day\'s rate behind an effective yearly rate against a day-by-day loop, and the Borrowing maths modules\' figures');
