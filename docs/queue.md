@@ -2464,3 +2464,81 @@ SUCCESS CONDITION:
 
 STOP IF: legislation.gov.uk shows section 95A amended or awaiting changes in force that alter the £8,000, 1% or 0.5% figures (report what it says); the FCA's overdraft rules page or PS19/16 says something other than the module needs; how a lender turns a yearly rate into a daily one is not settled by a source and the choice changes a figure by a penny or more (report both ways; Jon decides); the topic's slug or title clashes with an existing page.
 ```
+
+## Q79. Borrowing Module 3: say why two figures are the same (CC implements)
+
+```
+TASK: Add one sentence to Borrowing Module 3 explaining why the balance left on the old card and the saving from the transfer are both the same figure.
+
+ROOT CAUSE: In Module 3 (#143), paying the 0% card's monthly payment on the old card leaves {{left}} owed, and the transfer saves the same amount ({{saving}}, both £1,183.22 at today's figures). They are equal by construction: the monthly payment was set to clear the balance plus the fee, so the old card's leftover equals its interest less the fee, which is the saving. A reader seeing one figure twice is likely to take it for a mistake.
+
+CLASS CHECK: Local. One explanation missing from one module; the figures and the engine are right.
+
+EXACT CHANGE: scripts/data/everyday/borrowing/03.js: after the place the two figures first appear together, one sentence (or a `wonder` box titled with the question a reader would ask) saying they match because the payment was set to clear the balance and the fee, so what is left on the old card is its interest less the fee, the same as the saving. Both figures by their `{{ }}` names, not typed. Run node scripts/build.js.
+
+DO NOT TOUCH: the figures, the inputs and results, the other modules.
+
+SUCCESS CONDITION: the built Module 3 carries the explanation next to the two figures; every test passes; the build check is clean.
+
+STOP IF: the two figures are not equal by construction in the content file (report the formulas); the explanation would need a new result that the nudge test shows is equal only at today's figures.
+```
+
+## Q80. Three Learn articles: lay betting, hedging, lottery odds (CC implements) — after Q79
+
+```
+TASK: Write and build three Learn articles to the article standard: learn/lay-betting-explained, learn/hedging-bets-explained and learn/lottery-odds-explained, each linking to its free calculator and the modules that teach it.
+
+ROOT CAUSE: Jon wants more people reaching the site. The lay bet, hedge and lottery odds calculators (#136, #131) answer the "calculator" searches; an article answers the "explained" searches for the same subjects and gives each page a second way in, linked both ways.
+
+CLASS CHECK: Not a bug; new content on the shared article build (article-standard.md), as Q77. Figures from the modules, through inputs and results, worked in checked maths boxes; sources as the standard requires.
+
+EXACT CHANGE:
+1. scripts/data/articles/lay-betting-explained.js: title "Lay betting explained: liability and commission | MathsWins" (under 60); sections from Sports Betting Module 13: backing and laying; the lay stake and the liability; commission on winnings; the back and lay prices side by side; what an exchange's price implies. hub betting; related: tools lay-bet-calculator and hedge-bet-calculator, lessons sports-betting/13.
+2. scripts/data/articles/hedging-bets-explained.js: title "Hedging a bet explained: locking in a result | MathsWins" (or shorter); sections from Sports Betting Module 15: what a hedge does; the stake that equalises the result; what it costs (the margin on the second bet); cash-out as a bookmaker's hedge, as the module explains it; no claim of a guaranteed profit. related: tool hedge-bet-calculator, lessons sports-betting/15.
+3. scripts/data/articles/lottery-odds-explained.js: title "Lottery odds explained: how they are worked out | MathsWins" (or shorter); sections from Lottery Module 1 (and Module 2 or 3 where they fit): counting lines; each prize tier's odds; why every line has the same chance; the chance over many draws; the published odds the module cites. hub betting (or finance, as the Lottery course's articles are grouped; report which); related: tool lottery-odds-calculator, lessons lottery/1 and lottery/3.
+4. Each: a FAQ of 4 to 6 questions; a closing line saying it is not advice; examples stated as invented and never put against a real fixture, firm or person; the gambling notice through PAGE_PARTIALS.
+5. Run node scripts/build.js; sitemap (three addresses); PROJECT.md §Catalogue; directory-structure.md.
+6. Run the build check and every test; check the three pages at 390px.
+
+DO NOT TOUCH: the calculators, courses, modules and engines; other articles.
+
+SUCCESS CONDITION:
+- Every test passes, including test-articles.js, test-seo.js and test-lesson-links.js; the build check is clean.
+- The Learn hub shows the three; each module named links back (at most three links per module).
+- No page uses a phrase in marketing-phrases.js, or says a bet, hedge or line can be expected to win.
+
+STOP IF: a module's figure differs from the engine's (report both); a module would exceed the three-link limit (report which; Jon decides); a section needs a figure no module or engine works.
+```
+
+## Q81. ISAs and savings tax: a free Everyday topic, four modules (CC implements) — after Q80
+
+```
+TASK: Build a free Everyday Maths topic, everyday/isas, of four modules on how savings interest is taxed and what an ISA and a Lifetime ISA change, with the ISA figures added to the tax table so the topic follows it.
+
+ROOT CAUSE: Jon approved ISAs and savings tax as the next free topic (22 Dec 2026). The tax table already works the tax on savings interest (savingsTax, personal savings allowance, starting rate), but holds no ISA figures, and no page teaches when an ISA makes a difference.
+
+CLASS CHECK: Not a bug. New content on the shared free series, and new figures in the one tax table, not in content files: the ISA allowance and the Lifetime ISA figures go into assets/tax-rates.js, sourced and dated, and the modules take them by path (lesson-standard.md §Tax figures), so a change of rules is one edit. Every tax sum through the table's savingsTax; every growth sum through money-engine.js; a sum either lacks goes into it with a test.
+
+EXACT CHANGE:
+1. assets/tax-rates.js: `isa: { allowance: 20000 }` and `lifetimeIsa: { limit: 4000, bonus: 0.25, withdrawalCharge: 0.25, propertyCap: 450000, aboveCapCharge: 0.20 }`, each with its GOV.UK source and the date checked (PC's research, 22 Dec 2026: the overall allowance stays £20,000 and the planned £12,000 cash limit was reversed at the Budget of 28 October 2026; the Lifetime ISA charge for a first home above the £450,000 cap is 20% for withdrawals from 29 October 2026, and 25% for other unauthorised withdrawals). CC confirms each against GOV.UK; scripts/test-tax-rates.js checks the new paths load.
+2. scripts/data/everyday.js: topic { slug: 'isas', title: 'ISAs and savings tax', modules: 4, description (factual, under 155 characters), notices: [], related tools: ['savings-goal', 'compound-interest'] }.
+3. scripts/data/everyday/isas/01.js to 04.js, to the lesson standard, every allowance and rate by path, every balance and rate of interest stated as invented, every other figure a result:
+   - Module 1, How savings interest is taxed: the personal savings allowance by band, the starting rate for savings and how other income shrinks it, worked through savingsTax for three invented savers (basic, higher, additional rate).
+   - Module 2, When an ISA makes a difference: the balance at which a year's interest at an invented rate reaches the allowance; the rate a taxed account must pay to match a tax-free one at each band; the ISA allowance a year. No verdict on what anyone should do.
+   - Module 3, Lifetime ISAs: the bonus on a year's limit; the withdrawal charge on the whole fund, so an unauthorised withdrawal returns less than was paid in (worked); the lower charge on a first home above the price cap, worked the same way. Sources: GOV.UK on Lifetime ISAs. The module says the rules are the table's as of its checked date.
+   - Module 4, Tax-free growth over years: the same invented deposit and rate grown for a run of years in an ISA and in a taxed account, the tax worked each year through savingsTax (a loop or engine function with a test, not hand-typed), and the difference.
+4. Practice sets of 4 to 6 questions per module, answers results or fixed options.
+5. Run node scripts/build.js (topic page, hub card, sitemap); PROJECT.md §Catalogue and §Roadmap; directory-structure.md (everyday/isas/).
+6. Run the build check and every test; check the four modules and the topic page at 390px.
+
+DO NOT TOUCH: savingsTax and the table's existing figures (other than adding the two blocks); other topics; the tools; any statement of tax rates after 5 April 2027 (the March tax-year contract will change the table, and these modules will follow it).
+
+SUCCESS CONDITION:
+- Every test passes, including test-tax-rates.js, test-lessons.js, test-everyday.js, test-everyday-hub.js and test-seo.js; the build check is clean.
+- The Everyday hub shows ISAs and savings tax with four modules, each built open.
+- No allowance or Lifetime ISA figure is typed in a content file; a scratch change of `isa.allowance` changes the built pages.
+- No page names a provider or product, recommends an account, or uses a phrase in marketing-phrases.js.
+- No horizontal scroll at 390px.
+
+STOP IF: GOV.UK shows any of the step 1 figures differently (report what it says); the year-by-year taxed growth needs savingsTax changed; a module would need to state 2027/28 savings rates (it must not; report the sentence).
+```
