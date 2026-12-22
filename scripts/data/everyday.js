@@ -68,5 +68,10 @@ module.exports = [
     slug: 'borrowing', title: 'Borrowing maths', modules: 4,
     description: 'What borrowing costs: a representative APR, personal loans and paying off early, balance transfers and 0% cards, and overdraft interest by the day.',
     notices: ['debt-notice'], related: { tools: ['car-finance-calculator', 'debt-snowball', 'compound-interest'] }
+  },
+  {
+    slug: 'isas', title: 'ISAs and savings tax', modules: 4,
+    description: 'How savings interest is taxed, when an ISA makes a difference, how a Lifetime ISA\'s bonus and charges work, and tax-free growth over years.',
+    notices: [], related: { tools: ['savings-goal', 'compound-interest'] }
   }
 ];

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>When ISAs matter: ISAs and savings tax Module 2 | MathsWins</title>
+<meta name="description" content="When an ISA makes a difference: the balance at which interest passes the allowance, the taxed rate that matches a tax-free one, and the 2026/27 allowance.">
+<link rel="canonical" href="https://mathswins.co.uk/everyday/isas/module-2/">
+<meta property="og:title" content="When ISAs matter: ISAs and savings tax Module 2">
+<meta property="og:description" content="When an ISA makes a difference: the balance at which interest passes the allowance, the taxed rate that matches a tax-free one, and the 2026/27 allowance.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/everyday/isas/module-2/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"When ISAs matter","description":"When an ISA makes a difference: the balance at which interest passes the allowance, the taxed rate that matches a tax-free one, and the 2026/27 allowance.","url":"https://mathswins.co.uk/everyday/isas/module-2/","inLanguage":"en-GB","learningResourceType":"lesson","isAccessibleForFree":true,"isPartOf":{"@type":"Course","name":"ISAs and savings tax","url":"https://mathswins.co.uk/everyday/isas/","isAccessibleForFree":true},"provider":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/cards.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-lessons.js from scripts/data/everyday/isas/02.js. Do not edit by hand. -->
+<main class="lesson" data-series="free" data-course="isas" data-module="2">
+
+<div class="kicker"><a href="/everyday/isas/">ISAs and savings tax</a> · Module 2</div>
+<h1>When ISAs matter</h1>
+<p class="sub">When an ISA changes the tax on savings: the balance at which interest reaches the allowance, the rate a taxed account must pay to match one free of tax, and a year's allowance.</p>
+
+<div class="paid">
+<div class="box problem"><span class="tag">The problem</span>
+<p>Suppose a savings account and a cash ISA both pay 4.0% a year.</p>
+<p>How much can you hold in the savings account before any of its interest is taxed? What rate would it have to pay to match the ISA once tax is taken? And does moving a year's allowance into the ISA save anything?</p>
+<p>By the end of this module you'll be able to work out all three, at each tax band. (The answers are in sections 1 to 3.)</p></div>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>An ISA only changes your tax once your interest passes the Personal Savings Allowance; past that, a taxed account must pay the ISA's rate divided by one less the tax rate to match it.</p></div>
+</div>
+
+<h3>Today</h3>
+<div class="roadmap">
+<div><b>1</b>Where tax starts</div>
+<div><b>2</b>The rate that matches</div>
+<div><b>3</b>A year's allowance</div>
+</div>
+
+<h3>By the end you can…</h3>
+<ul class="outcomes">
+<li>Work out the balance at which a year's interest reaches the allowance, at each band.</li>
+<li>Work out the rate a taxed account must pay to match one free of tax.</li>
+<li>Say how much can be paid into ISAs in a tax year.</li>
+<li>Work out what a year's allowance in an ISA saves at the higher rate.</li>
+</ul>
+
+<div class="paid">
+<div class="why"><span class="tag">Why it matters</span>An ISA is often described as the obvious home for savings. For many savers the allowance already covers their interest, and the ISA changes nothing; for others it does. The sums say which.</div>
+
+<h2><span class="num">1</span>Where tax starts</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>An <dfn>ISA</dfn> (individual savings account) is an account whose interest and growth are free of income tax. What you can pay in each tax year is limited.</p></div>
+<p>In this module the tax figures are those for 2026/27; the savings rate and the salary are invented, and we assume the rate stays the same for the year and the interest is the saver's only savings income. The Personal Savings Allowance, from Module 1, is £1,000 of interest at the basic rate, £500 at the higher rate and £0 at the additional rate.</p>
+<div class="box example"><span class="tag">Worked example: the balance where tax starts</span>
+<div class="mb">Basic rate:
+  £1,000 ÷ 4.0% = <span class="hl">£25,000</span>
+Higher rate:
+  £500 ÷ 4.0% = <span class="hl">£12,500</span></div>
+<p class="pln">At 4.0%, a basic-rate saver pays no tax on interest below £25,000 of savings, and a higher-rate saver below £12,500. An additional-rate saver has no allowance, so tax starts with the first pound.</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Tax starts where interest reaches the allowance: allowance ÷ rate.</li>
+<li>Below that, an ISA makes no difference to the tax.</li></ol></div>
+
+<h2><span class="num">2</span>The rate that matches</h2>
+<p>Once interest is above the allowance, each pound of it in a taxed account keeps one less the tax rate. To match an ISA paying 4.0%, the taxed account must pay more. We assume all its interest is above the allowance.</p>
+<div class="box example"><span class="tag">Worked example: matching 4.0% free of tax</span>
+<div class="mb">Basic rate:
+  4.0% ÷ (1 − 20%) = 5.00%
+Higher rate:
+  4.0% ÷ (1 − 40%) = 6.67%
+Additional rate:
+  4.0% ÷ (1 − 45%) = 7.27%</div>
+<p class="pln">On interest above the allowance, a taxed account must pay 5.00% to match 4.0% free of tax at the basic rate, 6.67% at the higher rate and 7.27% at the additional rate.</p></div>
+<div class="box think"><span class="tag">How to think through it</span>
+<p>"Tax takes a fifth, two fifths or a bit under half. What is left must still come to 4.0%, so the rate before tax is 4.0% divided by what is left."</p></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>Matching rate = the ISA's rate ÷ (one − the tax rate).</li>
+<li>It only matters for interest above the allowance.</li></ol></div>
+
+<h2><span class="num">3</span>A year's allowance</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>The <dfn>ISA allowance</dfn> is the most you can pay into ISAs in a tax year, all kinds together: £20,000 in 2026/27. What you do not use in one year is not carried to the next.</p></div>
+<div class="box example"><span class="tag">Worked example: £20,000 at 4.0%, higher rate</span>
+<div class="mb">A year's interest:
+  £20,000 × 4.0% = £800
+Above the allowance:
+  £800 − £500 = £300
+Tax in a taxed account:
+  £300 × 40% = <span class="hl">£120</span></div>
+<p class="pln">A higher-rate saver on a salary of £60,000 who holds £20,000 at 4.0% in a taxed account pays £120 of tax on its interest in a year; in an ISA, none. That is all this year's ISA allowance can hold.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>A basic-rate saver with no other savings moves £20,000 into a cash ISA paying 4.0%. Does that save them tax this year?</p>
+<details><summary>Show the answer</summary>
+<p><strong>No.</strong> The interest is £800, inside their £1,000 allowance, so it would not have been taxed anyway.</p>
+</details></div>
+<div class="box turn"><span class="tag">Your turn</span>
+<p><strong>Q1.</strong> At 4.0%, how much can a higher-rate saver hold before any interest is taxed?</p>
+<p><strong>Q2.</strong> What rate must a taxed account pay a basic-rate saver to match 4.0% free of tax, on interest above the allowance?</p>
+<p><strong>Q3.</strong> How much tax does a higher-rate saver pay in a year on £20,000 at 4.0% in a taxed account?</p>
+<details><summary>Show the answers, and how to think them through</summary>
+<p><strong>Q1. £12,500.</strong> £500 ÷ 4.0% = £12,500.<br>
+<em>Think: "Which balance earns exactly the allowance in a year?"</em></p>
+<p><strong>Q2. 5.00%.</strong> 4.0% ÷ (1 − 20%) = 5.00%.<br>
+<em>Think: "Four fifths of the rate must come to 4.0%."</em></p>
+<p><strong>Q3. £120.</strong> £20,000 × 4.0% = £800; £800 − £500 = £300; £300 × 40% = £120.<br>
+<em>Think: "Interest, less the allowance, times the rate."</em></p>
+</details></div>
+<div class="box mistakes"><span class="tag">Common mistakes: three to avoid</span>
+<ul>
+<li><span class="wrong">Wrong:</span> assuming an ISA always saves tax. <span class="right">Right:</span> below £25,000 at 4.0%, a basic-rate saver pays none anyway.</li>
+<li><span class="wrong">Wrong:</span> comparing a taxed account's rate with an ISA's as they stand. <span class="right">Right:</span> divide the ISA's rate by one less the tax rate: 6.67% matches 4.0% at the higher rate.</li>
+<li><span class="wrong">Wrong:</span> thinking an unused allowance carries over. <span class="right">Right:</span> it is £20,000 for 2026/27 only.</li>
+</ul></div>
+<div class="box card-sheet"><span class="tag">Formula card: keep this</span>
+<div class="mb">Balance where tax starts =
+  allowance ÷ rate
+Taxed rate that matches =
+  ISA rate ÷ (one − tax rate)
+Tax on a year's interest =
+  (interest − allowance) × tax rate</div></div>
+<div class="box recap"><span class="tag">Recap</span>
+<ol><li>An ISA holds up to £20,000 of new money in 2026/27.</li>
+<li>It saves tax only on interest above the allowance: £120 a year here at the higher rate.</li></ol></div>
+
+<div class="practice">
+<h2>Practice</h2>
+<p class="tally">0 of 6 correct</p>
+<div class="box pq" data-format="gbp" data-answer="25000">
+<p class="pq-q"><strong>1.</strong> At 4.0%, how much can a basic-rate saver hold before any interest is taxed?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£25,000</strong></p>
+<p>£1,000 ÷ 4.0% = £25,000.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="12500">
+<p class="pq-q"><strong>2.</strong> At 4.0%, how much can a higher-rate saver hold before any interest is taxed?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£12,500</strong></p>
+<p>£500 ÷ 4.0% = £12,500.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.06666666666666667">
+<p class="pq-q"><strong>3.</strong> What rate must a taxed account pay a higher-rate saver to match 4.0% free of tax, on interest above the allowance?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>6.67%</strong></p>
+<p>4.0% ÷ (1 − 40%) = 6.67%.</p>
+</details>
+</div>
+<div class="box pq" data-format="pct2" data-answer="0.07272727272727272">
+<p class="pq-q"><strong>4.</strong> And an additional-rate saver?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>7.27%</strong></p>
+<p>4.0% ÷ (1 − 45%) = 7.27%.</p>
+</details>
+</div>
+<div class="box pq" data-format="gbp" data-answer="800">
+<p class="pq-q"><strong>5.</strong> What is the interest on £20,000 at 4.0% for a year?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>£800</strong></p>
+<p>£20,000 × 4.0% = £800.</p>
+</details>
+</div>
+<div class="box pq" data-options="[&quot;No: it is inside the allowance&quot;,&quot;Yes: all interest is taxed&quot;,&quot;Yes: half of it is taxed&quot;]" data-answer="No: it is inside the allowance">
+<p class="pq-q"><strong>6.</strong> A basic-rate saver's only interest is £800. Would an ISA save them tax this year?</p>
+<details><summary>Show the answer</summary>
+<p class="pq-answer"><strong>No: it is inside the allowance</strong></p>
+<p>The basic-rate allowance is £1,000, and £800 is below it.</p>
+</details>
+</div>
+</div>
+
+<p class="next">Module 3 turns to the Lifetime ISA: the government's bonus, and the charges for taking money out.</p>
+<p class="next-link"><a class="fs-btn" href="/everyday/isas/module-3/">Module 3: Lifetime ISAs</a></p>
+</div>
+</main>
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/auth/mw-auth.js"></script>
+<script src="/assets/practice-check.js"></script>
+<script src="/assets/lesson.js"></script>
+</body>
+</html>

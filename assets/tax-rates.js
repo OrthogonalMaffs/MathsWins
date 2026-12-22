@@ -205,6 +205,17 @@
     // Source: gov.uk/apply-tax-free-interest-on-savings. Checked 20 Dec 2026.
     personalSavingsAllowance: { basic: 1000, higher: 500, additional: 0 },
     savingsStartingRate: { limit: 5000, rate: 0 },
+    // ISAs: the most a person may pay into ISAs in the tax year, all types
+    // together (a Lifetime ISA's payments count towards it).
+    // Source: gov.uk/individual-savings-accounts. Checked 22 Dec 2026.
+    isa: { allowance: 20000 },
+    // Lifetime ISA: up to `limit` paid in a tax year (from 18 until 50, the first
+    // payment before 40); the government adds `bonus` of each payment. Withdrawn
+    // for anything but a first home, at 60 or over, or terminal illness: a
+    // `withdrawalCharge` share of the amount withdrawn. For a first home costing
+    // more than `propertyCap`, an `aboveCapCharge` share instead.
+    // Source: gov.uk/lifetime-isa (withdrawing money). Checked 22 Dec 2026.
+    lifetimeIsa: { limit: 4000, bonus: 0.25, withdrawalCharge: 0.25, propertyCap: 450000, aboveCapCharge: 0.20 },
     // NS&I Premium Bonds, from the December 2026 draw (variable; NS&I changes
     // them). prizeFundRate a year; odds: one chance in odds for each £1 Bond in
     // each monthly draw (eligible ÷ prizeCount, rounded); holdings from minimum

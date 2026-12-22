@@ -321,6 +321,13 @@ assert.strictEqual(PB.prizes.reduce(function (a, p) { return a + p.value * p.cou
 assert.strictEqual((PB.eligible / PB.prizeCount).toFixed(1), PB.odds.toFixed(1), 'eligible Bonds ÷ prizes is the stated odds, to one place');
 assert.strictEqual((PB.prizeTotal * 12 / PB.eligible * 100).toFixed(2), (PB.prizeFundRate * 100).toFixed(2), 'a year of prize money ÷ eligible Bonds is the stated prize fund rate, to two places');
 PB.prizes.forEach(function (p, i) { assert.ok(i === 0 || p.value < PB.prizes[i - 1].value, 'the prize table runs from the largest prize down'); });
+// ISAs (Q81): the figures the ISAs and savings tax modules take by path load,
+// and a Lifetime ISA's limit counts towards the overall allowance.
+['isa.allowance', 'lifetimeIsa.limit', 'lifetimeIsa.bonus', 'lifetimeIsa.withdrawalCharge', 'lifetimeIsa.propertyCap', 'lifetimeIsa.aboveCapCharge'].forEach(function (p) {
+  assert.ok(typeof T.get(p) === 'number' && T.get(p) > 0, p + ' is a figure in the table');
+});
+assert.ok(T.lifetimeIsa.limit <= T.isa.allowance, 'the Lifetime ISA limit fits inside the ISA allowance');
+assert.ok(T.lifetimeIsa.bonus < 1 && T.lifetimeIsa.withdrawalCharge < 1 && T.lifetimeIsa.aboveCapCharge < 1, 'the Lifetime ISA bonus and charges are shares');
 // Savings tax, worked by hand: PA 12,570; basic band 37,700; PSA 1,000/500/0; starting rate 5,000 at 0%.
 [
   [1000, 40000, 0, 'basic'],      // all within the basic-rate allowance

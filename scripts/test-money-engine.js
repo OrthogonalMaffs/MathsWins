@@ -320,6 +320,51 @@ function simulateYears(h, years, seed) {
   check(m4.salaryHigh - TAX.incomeTax.personalAllowance > TAX.incomeTax.basicBand && m4.salaryHigh + m4.intMax < TAX.incomeTax.taperFrom, 'Module 4: the higher-rate salary is in the higher-rate band, with a full allowance');
 })();
 
+// 4e. The ISAs and savings tax modules (Q81): every tax figure worked with a
+// stated band (engineChecks) is T.savingsTax's; each saver is in the band the
+// text says; and Module 4's years, run a second way (the ISA by the engine's
+// growth(), the taxed account with each year's tax from T.savingsTax, both to
+// the penny each year), give every year's figures. A scratch ISA allowance
+// changes the modules' figures (they take it by path, never typed).
+(function () {
+  var dir = path.join(__dirname, 'data', 'everyday', 'isas'), B = require('./build-lessons.js'), TF = require('./tax-figures.js');
+  var V = {}, L = {};
+  fs.readdirSync(dir).filter(function (f) { return /^\d\d\.js$/.test(f); }).forEach(function (f) {
+    var lesson = require(path.join(dir, f)), where = 'isas/' + f;
+    var v = B.compute(TF.withTax(lesson, TAX)).values;
+    V[lesson.module] = v; L[lesson.module] = lesson;
+    (lesson.engineChecks || []).forEach(function (c) {
+      check(c.figure === 'savingsTax', where + ': ' + c.name + ' names a known check');
+      near(v[c.name], TAX.savingsTax(v[c.interest], v[c.otherIncome]).tax, 1e-9, where + ': ' + c.name + ' is T.savingsTax(' + c.interest + ', ' + c.otherIncome + ')');
+    });
+  });
+  var m1 = V[1], m2 = V[2], m4 = V[4];
+  check(TAX.savingsTax(m1.interest, m1.salaryA).band === 'basic' && TAX.savingsTax(m1.interest, m1.salaryB).band === 'higher' &&
+    TAX.savingsTax(m1.interest, m1.salaryC).band === 'additional' && TAX.savingsTax(m1.intD, m1.salaryD).band === 'basic', 'Module 1: the four savers are in the bands the text says');
+  check(m1.salaryB + m1.interest < TAX.incomeTax.taperFrom && m1.usedD > 0 && m1.startD > 0 && m1.overD > 0, 'Module 1: the higher-rate saver keeps a full allowance; the fourth saver uses part of the starting rate and pays some tax');
+  check(m1.salaryA - TAX.incomeTax.personalAllowance > TAX.savingsStartingRate.limit, 'Module 1 says none of the starting rate is left on the basic-rate salary');
+  check(m2.intIsa <= m2.psaBasic && m2.intIsa > m2.psaHigher, 'Module 2: a year\'s allowance earns interest inside the basic-rate allowance and above the higher-rate one');
+  check(TAX.savingsTax(m2.intIsa, m2.salaryB).band === 'higher', 'Module 2: the saver on the stated salary is a higher-rate taxpayer');
+  var years = m4.years, isa = m4.deposit, taxed = m4.deposit, taxSum = 0, r2 = function (x) { return Math.round(x * 100) / 100; };
+  for (var k = 1; k <= years; k++) {
+    isa = r2(M.growth(isa, m4.rate, 1));
+    var interest = r2(taxed * m4.rate), st = TAX.savingsTax(interest, m4.salary);
+    check(st.band === 'higher' && m4.salary + interest < TAX.incomeTax.taperFrom, 'Module 4, year ' + k + ': the saver stays a higher-rate taxpayer with a full allowance');
+    var tax = r2(st.tax);
+    taxed = r2(taxed + interest - tax); taxSum = r2(taxSum + tax);
+    near(m4['i' + k], isa, 1e-9, 'Module 4, year ' + k + ': the ISA balance is the engine\'s growth()');
+    near(m4['x' + k], tax, 1e-9, 'Module 4, year ' + k + ': the tax is T.savingsTax\'s');
+    near(m4['t' + k], taxed, 1e-9, 'Module 4, year ' + k + ': the taxed account balance');
+  }
+  near(m4.taxSum, taxSum, 1e-9, 'Module 4: the tax paid in all');
+  near(m4.diff, isa - taxed, 1e-9, 'Module 4: the gap after ' + years + ' years');
+  check(m4.extra > 0, 'Module 4 says the gap is bigger than the tax paid');
+  // A scratch ISA allowance moves Modules 2 to 4's figures.
+  var scratch = JSON.parse(JSON.stringify({ isa: TAX.isa, incomeTax: TAX.incomeTax, personalSavingsAllowance: TAX.personalSavingsAllowance, lifetimeIsa: TAX.lifetimeIsa }));
+  var T2 = Object.assign({}, TAX, { isa: { allowance: scratch.isa.allowance + 1000 } });
+  check(B.compute(TF.withTax(L[2], T2)).values.intIsa !== m2.intIsa && B.compute(TF.withTax(L[4], T2)).values.diff !== m4.diff, 'a scratch isa.allowance changes Modules 2 and 4');
+})();
+
 // 5. paymentWithBalloon (Q73): the level payment that, with a final lump sum
 // paid with the last payment or some months after it, clears the loan. A
 // separate search finds, by a month-by-month loop alone, the payment that leaves
