@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Martingale system explained: why it fails | MathsWins</title>
+<meta name="description" content="The Martingale roulette system worked out: the doubling ladder, why most sessions end ahead, the losing run that ends it, and why it loses on average.">
+<link rel="canonical" href="https://mathswins.co.uk/learn/martingale-system-explained/">
+<meta property="og:title" content="The Martingale system explained: why it fails">
+<meta property="og:description" content="The Martingale roulette system worked out: the doubling ladder, why most sessions end ahead, the losing run that ends it, and why it loses on average.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mathswins.co.uk/learn/martingale-system-explained/">
+<meta property="og:image" content="https://mathswins.co.uk/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"The Martingale system explained: why it fails","description":"The Martingale roulette system worked out: the doubling ladder, why most sessions end ahead, the losing run that ends it, and why it loses on average.","url":"https://mathswins.co.uk/learn/martingale-system-explained/","inLanguage":"en-GB","dateModified":"2026-12-22","isAccessibleForFree":true,"author":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"},"publisher":{"@type":"Organization","name":"MathsWins","url":"https://mathswins.co.uk"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the Martingale system?","acceptedAnswer":{"@type":"Answer","text":"A staking rule for even-money bets: double the bet after every loss and go back to the base bet after a win, so that each win pays back the losses before it plus one base bet."}},{"@type":"Question","name":"Does the Martingale system work?","acceptedAnswer":{"@type":"Answer","text":"It makes most sessions end a little ahead, 61.8% in the example, but about a third end with almost nothing left, and on average every session loses the edge on what it stakes: £79.46 in the example."}},{"@type":"Question","name":"What is the chance of ten losses in a row on red?","acceptedAnswer":{"@type":"Answer","text":"On a European wheel, 0.13% for any ten spins, about 1 in 784. Somewhere in 300 spins it is 16.7%."}},{"@type":"Question","name":"Why do table limits matter to the Martingale?","acceptedAnswer":{"@type":"Answer","text":"They stop the doubling. With a £10 base bet and a £5,000 maximum, the tenth bet would be £5,120, so the ladder stops after nine losses and the losses so far are not won back."}},{"@type":"Question","name":"Does any betting system beat roulette?","acceptedAnswer":{"@type":"Answer","text":"No staking plan changes the edge: every bet loses it on average, so a session's average loss is the edge times everything staked. A plan only changes how much is staked and how the results are spread."}}]}
+</script>
+<!-- gen:fonts -->
+<link rel="preload" href="/assets/fonts/unbounded-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/four-signs.css">
+<link rel="icon" type="image/svg+xml" href="/assets/mathswins-favicon.svg">
+<!-- /gen:fonts -->
+<link rel="stylesheet" href="/assets/maths-box.css">
+<link rel="stylesheet" href="/assets/lesson.css">
+<!-- gen:analytics -->
+<script>
+/* Analytics: nothing is requested from Google until the visitor accepts.
+   mwLoadAnalytics() is called by the cookie banner on Accept, and below on
+   page load when a stored choice of 'accepted' exists. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+var MW_GA_ID='G-7GTLYCZMXN';
+function mwAnalyticsAllowed(){try{return localStorage.getItem('mw_cookies')==='accepted';}catch(e){return false;}}
+function mwLoadAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=false;
+  gtag('consent','update',{analytics_storage:'granted'});
+  if(window.mwAnalyticsLoaded)return;
+  window.mwAnalyticsLoaded=true;
+  gtag('js',new Date());
+  gtag('config',MW_GA_ID,{send_page_view:true,anonymize_ip:true});
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+MW_GA_ID;document.head.appendChild(s);
+}
+function mwStopAnalytics(){
+  window['ga-disable-'+MW_GA_ID]=true;
+  if(window.mwAnalyticsLoaded)gtag('consent','update',{analytics_storage:'denied'});
+}
+/* The only way a page may send an analytics event. It sends nothing without
+   consent, and only the parameters and values listed in MW_TRACK_PARAMS:
+   numbers and free text can never leave the page. To send something new, add
+   it here (as a band or a fixed label, never a raw value). */
+var MW_TRACK_PARAMS={
+  salary_band:['under30k','30k-50k','50k-100k','over100k'],
+  income_band:['under30k','30k-50k','50k-100k','over100k'],
+  price_band:['under250k','250k-500k','500k-1m','over1m'],
+  employment_income_band:['under_pa','basic','higher','additional'],
+  side_income_band:['under_trading','small','medium','large'],
+  buyer_type:['ftb','standard','additional'],
+  location:['england','scotland','wales','ni'],
+  student_loan:['none','plan1','plan2','plan4','plan5','postgrad'],
+  winner:['buy','rent'],
+  status:['over','approaching','safe'],
+  eligible:['yes','no'],
+  used_trading_allowance:['yes','no']
+};
+var mwBand={
+  income:function(n){n=Number(n);return n<30000?'under30k':n<50000?'30k-50k':n<100000?'50k-100k':'over100k';},
+  price:function(n){n=Number(n);return n<250000?'under250k':n<500000?'250k-500k':n<1000000?'500k-1m':'over1m';},
+  yesNo:function(b){return b?'yes':'no';}
+};
+function mwTrack(eventName,params){
+  if(!mwAnalyticsAllowed()||!window.mwAnalyticsLoaded)return false;
+  if(typeof eventName!=='string'||!/^[a-z][a-z_]{0,39}$/.test(eventName))return false;
+  var out={},p=params||{};
+  if(typeof p.tool==='string'&&/^[a-z][a-z-]{0,39}$/.test(p.tool))out.tool=p.tool;
+  for(var k in MW_TRACK_PARAMS){if(typeof p[k]==='string'&&MW_TRACK_PARAMS[k].indexOf(p[k])!==-1)out[k]=p[k];}
+  gtag('event',eventName,out);
+  return true;
+}
+if(mwAnalyticsAllowed())mwLoadAnalytics();
+</script>
+<!-- /gen:analytics -->
+</head>
+<body class="lesson-page fs">
+<!-- Built by scripts/build-articles.js from scripts/data/articles/martingale-system-explained.js. Do not edit by hand. -->
+<main class="lesson article">
+
+<div class="kicker"><a href="/learn/">Learn</a> · Checked 22 December 2026</div>
+<h1>The Martingale system explained: why it fails</h1>
+<p class="sub">Double after every loss and the first win pays back everything plus one base bet: what that does to the chances, the stakes and the average result.</p>
+
+<div class="box one"><span class="tag">The one-sentence version</span>
+<p>The Martingale wins a little most of the time and loses a lot now and then, and on average it loses the edge on everything it stakes, which is more than flat betting stakes.</p></div>
+
+<h2>The system</h2>
+<div class="box term"><span class="tag">Term</span>
+<p><dfn>The Martingale</dfn> is a rule for how much to bet on even-money bets, such as red: start with a base bet; after every loss, double the bet; after a win, go back to the base bet.</p></div>
+<p>The examples use a European wheel, with 37 pockets: 18 red, 18 black and one zero. A bet on red loses on black and on the zero. The base bet is £10.</p>
+<div class="tw"><table><thead><tr><th class="n">Bet number</th><th class="n">Bet</th><th class="n">Lost if it loses</th></tr></thead>
+<tbody><tr><td class="n">1</td><td class="n">£10</td><td class="n">£10</td></tr><tr><td class="n">2</td><td class="n">£20</td><td class="n">£30</td></tr><tr><td class="n">3</td><td class="n">£40</td><td class="n">£70</td></tr><tr><td class="n">4</td><td class="n">£80</td><td class="n">£150</td></tr><tr><td class="n">5</td><td class="n">£160</td><td class="n">£310</td></tr><tr><td class="n">6</td><td class="n">£320</td><td class="n">£630</td></tr><tr><td class="n">7</td><td class="n">£640</td><td class="n"></td></tr></tbody></table></div>
+<div class="box example"><span class="tag">Worked example: six losses, then a win</span>
+<div class="mb">Lost in six bets: £630
+Seventh bet wins: £640
+Result: £640 − £630
+= £10</div>
+<p class="pln">However many losses come first, the bet that finally wins pays back everything lost, plus one base bet: £10.</p></div>
+
+<h2>Why it usually wins a little</h2>
+<p>Each run of bets ends £10 up as long as a win comes before the doubling has to stop, and on most runs it does. Over a whole session of 100 spins, with £1,000 to play with and a £5,000 table maximum, the casino engine follows every possible session exactly, not by simulation:</p>
+<div class="tw"><table><thead><tr><th>Sessions that end</th><th class="n">Share</th></tr></thead>
+<tbody><tr><td>Ahead</td><td class="n">61.8%</td></tr><tr><td>With less than £10 left</td><td class="n">32.7%</td></tr></tbody></table></div>
+<p>Most sessions end ahead, by a modest amount. About a third end with almost nothing left. That is the system's shape: frequent small wins, rare large losses.</p>
+
+<h2>The losing run that ends it</h2>
+<p>The profit stays at £10, but the bets grow fast: each loss doubles the next one.</p>
+<div class="box example"><span class="tag">Worked example: ten losses in a row</span>
+<div class="mb">Doublings: 2, 10 times
+= 1,024
+Next bet: £10 × 1,024
+= £10,240
+Lost so far:
+  £10 × (1,024 − 1)
+= £10,230</div>
+<p class="pln">After ten losses the system needs a bet of £10,240, having lost £10,230, to win back £10.</p></div>
+<div class="box example"><span class="tag">Worked example: the chance of ten losses</span>
+<div class="mb">Lose one: 19 ÷ 37 = 51.35%
+Lose ten in a row:
+  51.35%, multiplied 10 times
+= 0.13%
+About 1 in 784</div>
+<p class="pln">Any particular ten bets all lose about once in 784. That sounds rare, but a player makes a lot of bets.</p></div>
+<div class="box trap"><span class="tag">Trap question</span>
+<p>Ten losses in a row is 1 in 784. Will it hardly ever happen?</p>
+<details><summary>Show the answer</summary>
+<p><strong>It happens more often than that suggests.</strong> In 300 spins a run of ten can start in hundreds of places. Followed through every run length, the chance of at least one run of ten losses in 300 spins is 16.7%: about one week in 6 for someone who plays 300 spins a week.</p>
+</details></div>
+
+<h2>Table limits and the money to play with</h2>
+<p>Two things stop the doubling before a long run ends. A table has a maximum bet: at £5,000, the tenth bet would be £5,120, over the limit, so the ladder stops after nine losses. And the bets have to come from money you have: with £1,000, six losses leave £370, not enough for the seventh bet of £640.</p>
+<p>When the doubling stops, the run's losses are not won back: the session ends with the large loss, and that is where the sessions with almost nothing left come from.</p>
+<div class="box wonder"><span class="tag">You might be wondering</span>
+<p class="q">If most sessions end ahead, how can the system lose on average?</p>
+<p>Because the losing sessions lose far more than the winning ones win. A winning session is typically ahead by a few hundred pounds; a losing one can lose the whole £1,000. Weighted by how often each happens, the losses outweigh the wins.</p></div>
+
+<h2>No staking plan changes the edge</h2>
+<div class="box term"><span class="tag">Term</span>
+<p>The <dfn>edge</dfn> is the share of every pound staked that the casino keeps on average. On an even-money bet on a European wheel it is 2.70%: one part in 37.</p></div>
+<p>Every bet loses its edge on average, whatever bets came before it. So a session's average loss is the edge times everything it stakes, whatever the plan. A plan can change only how much is staked and how the results are spread.</p>
+<div class="box example"><span class="tag">Worked example: Martingale against flat betting</span>
+<div class="mb">Martingale, staked on average:
+  £2,940.19
+Average loss:
+  £2,940.19 ÷ 37 = £79.46
+Flat £10 a spin, staked:
+  £10 × 100 = £1,000
+Average loss:
+  £1,000 ÷ 37 = £27.03</div>
+<p class="pln">The Martingale's sessions stake about 2.9 times as much as betting £10 on every spin, so they lose about that many times as much on average: £79.46 against £27.03. Flat betting ends a session ahead less often, 35.5% of the time, but never loses everything in it.</p></div>
+<p>The same rule settles the gentler systems, the Fibonacci, D'Alembert, Labouchère and Paroli: each changes the bet sizes and the spread of results, and each loses the edge on what it stakes.</p>
+
+<h2>Questions people ask</h2>
+<h3>What is the Martingale system?</h3>
+<p>A staking rule for even-money bets: double the bet after every loss and go back to the base bet after a win, so that each win pays back the losses before it plus one base bet.</p>
+<h3>Does the Martingale system work?</h3>
+<p>It makes most sessions end a little ahead, 61.8% in the example, but about a third end with almost nothing left, and on average every session loses the edge on what it stakes: £79.46 in the example.</p>
+<h3>What is the chance of ten losses in a row on red?</h3>
+<p>On a European wheel, 0.13% for any ten spins, about 1 in 784. Somewhere in 300 spins it is 16.7%.</p>
+<h3>Why do table limits matter to the Martingale?</h3>
+<p>They stop the doubling. With a £10 base bet and a £5,000 maximum, the tenth bet would be £5,120, so the ladder stops after nine losses and the losses so far are not won back.</p>
+<h3>Does any betting system beat roulette?</h3>
+<p>No staking plan changes the edge: every bet loses it on average, so a session's average loss is the edge times everything staked. A plan only changes how much is staked and how the results are spread.</p>
+
+<p class="next">This is a mathematical education article, not gambling advice. The base bet, table limit and money to play with on this page are examples.</p>
+</main>
+<h2 class="fs-band">More on MathsWins</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/tools/martingale-calculator/"><span class="fs-tile-title">Martingale calculator</span><span class="fs-tile-desc">Follow every possible Martingale session on a roulette wheel: how often it ends ahead, how often it loses nearly everything, and its average loss.</span><span class="fs-tile-foot">Open the tool</span></a>
+<a class="fs-tile" href="/tools/roulette-odds-calculator/"><span class="fs-tile-title">Roulette odds calculator</span><span class="fs-tile-desc">The chance of winning, the payout and the house edge for every bet on a European or American wheel.</span><span class="fs-tile-foot">Open the tool</span></a>
+</div>
+<h2 class="fs-band">Modules that teach this</h2>
+<div class="fs-tiles">
+<a class="fs-tile" href="/academy/roulette/module-2/"><span class="fs-tile-title">The Martingale</span><span class="fs-tile-desc">The Martingale roulette system worked out exactly: the doubling ladder, the chance of a losing run, and what a whole session does on average.</span><span class="fs-tile-foot">Roulette Reality Check, module 2</span></a>
+<a class="fs-tile" href="/academy/roulette/module-3/"><span class="fs-tile-title">Other systems</span><span class="fs-tile-desc">Fibonacci, D'Alembert, Labouchère and Paroli roulette systems: how each sizes its bets, and why every one loses the edge on what it stakes.</span><span class="fs-tile-foot">Roulette Reality Check, module 3</span></a>
+</div>
+<!-- gen:gambling-notice -->
+<aside class="mw-notice" role="note"><strong>18+.</strong> Gambling can cause harm. If gambling is affecting you or someone close to you, free confidential support is available 24 hours a day from the National Gambling Helpline on <a href="tel:08088020133">0808 8020 133</a>, or online from <a href="https://www.gamcare.org.uk/" rel="noopener">GamCare</a>.</aside>
+<!-- /gen:gambling-notice -->
+<!-- gen:site-footer -->
+<footer class="fs-foot"><p>MathsWins: maths education for adults, 18 and over. <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/restore/">Restore access</a> · <a href="mailto:contact@mathswins.co.uk">contact@mathswins.co.uk</a></p></footer>
+<!-- /gen:site-footer -->
+<!-- gen:cookie-banner -->
+<div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#181719;border-top:2px solid #ccff37;padding:14px 24px;z-index:99999;font-family:'Instrument Sans',system-ui,sans-serif;font-size:15px;line-height:1.4;color:#faf8ee;align-items:center;justify-content:center;gap:12px 16px;flex-wrap:wrap">
+<span>We use cookies for analytics, and only if you accept. No personal data is sold or shared. <a href="/privacy/" style="color:#faf8ee">Privacy</a></span>
+<button onclick="acceptCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Accept</button>
+<button onclick="declineCookies()" style="background:#faf8ee;color:#181719;border:2px solid #faf8ee;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;min-height:44px">Decline</button>
+</div>
+<script>
+function acceptCookies(){localStorage.setItem('mw_cookies','accepted');mwLoadAnalytics();document.getElementById('cookieConsent').style.display='none';}
+function declineCookies(){localStorage.setItem('mw_cookies','declined');mwStopAnalytics();mwClearAnalyticsCookies();document.getElementById('cookieConsent').style.display='none';}
+function mwClearAnalyticsCookies(){var h=location.hostname.split('.'),d=[''];for(var i=0;i<h.length-1;i++)d.push(';domain=.'+h.slice(i).join('.'));document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0)d.forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});});}
+function mwCookieSettings(){document.getElementById('cookieConsent').style.display='flex';}
+(function(){if(!localStorage.getItem('mw_cookies'))document.getElementById('cookieConsent').style.display='flex';})();
+</script>
+<!-- /gen:cookie-banner -->
+<script src="/assets/pricing.js"></script>
+<script src="/auth/mw-auth.js"></script>
+</body>
+</html>
