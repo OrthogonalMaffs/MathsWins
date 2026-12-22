@@ -4,7 +4,7 @@
  * Costs (pips, spreads, a month of trading), leverage and margin under the
  * FCA's rules for retail CFDs, expectancy and the break-even win rate for any
  * reward-to-risk ratio, losing runs, position sizing (fixed amount and fixed
- * fraction), the Kelly fraction and the growth it maximises, the chance of an
+ * fraction, and the units that a stop sets), the Kelly fraction and the growth it maximises, the chance of an
  * account falling to a level, worked exactly, whether a record shows an edge,
  * and survivorship.
  *
@@ -88,6 +88,39 @@
   }
   function recoveryGain(drop) { return drop < 1 ? 1 / (1 - drop) - 1 : Infinity; }
 
+  // Sizing by the stop: how many units to buy or sell so that a loss at the stop
+  // is the amount chosen to risk. The amount at risk is account × riskShare
+  // (riskShare a fraction above 0, at most 1); the distance to the stop is
+  // |entry − stop|, the same for a long (stop below) and a short (stop above);
+  // and units = amount ÷ (distance × valuePerPoint), where valuePerPoint is
+  // what a one-point move is worth on one unit: 1 for shares or coins priced in
+  // pounds, the stake per point for a spread bet or CFD. The units are also
+  // rounded down, to a whole unit and to two decimals (rounding down never
+  // risks more than the amount chosen), with the loss at the stop and the
+  // position's value at entry (units × valuePerPoint × entry) at each. All of
+  // it assumes the trade is closed exactly at the stop: a price that jumps past
+  // it loses more. Null for a stop equal to the entry, a price, account or
+  // value per point that is not above 0, or a share outside 0 to 100%.
+  function sizeByStop(account, riskShare, entry, stop, valuePerPoint) {
+    var v = valuePerPoint == null ? 1 : valuePerPoint;
+    if (!(account > 0 && entry > 0 && stop > 0 && v > 0 && riskShare > 0 && riskShare <= 1) || entry === stop) return null;
+    var amount = account * riskShare, distance = Math.abs(entry - stop), perUnit = distance * v, units = amount / perUnit;
+    // Rounded down at `scale` (1 or 100); the tiny allowance undoes binary error
+    // (10 stored as 9.999...), and the check after it makes sure the loss at the
+    // stop never comes out above the amount chosen.
+    function down(scale) {
+      var n = Math.floor(units * scale * (1 + 1e-12)) / scale;
+      while (n > 0 && n * perUnit > amount * (1 + 1e-12)) n = Math.round((n - 1 / scale) * scale) / scale;
+      return n;
+    }
+    function at(n) { return { units: n, loss: n * perUnit, value: n * v * entry }; }
+    var w = down(1), c = down(100);
+    return {
+      amount: amount, distance: distance, units: units, side: stop < entry ? 'long' : 'short',
+      value: units * v * entry, whole: at(w), twoPlaces: at(c)
+    };
+  }
+
   // The Kelly fraction: the share of the account to risk on each trade that
   // makes it grow fastest over many trades, win − (1 − win) ÷ reward. Below 0,
   // the trade has no edge and the answer is to risk nothing.
@@ -158,7 +191,7 @@
     FCA_MOST_LEVERAGE: FCA_MOST_LEVERAGE, FCA_LEAST_LEVERAGE: FCA_LEAST_LEVERAGE, FCA_CLOSE_OUT: FCA_CLOSE_OUT,
     PIP: PIP, STANDARD_LOT: STANDARD_LOT, pipValue: pipValue, spreadCost: spreadCost, leverage: leverage,
     expectancy: expectancy, breakEvenWin: breakEvenWin, lossRun: lossRun,
-    afterLosses: afterLosses, recoveryGain: recoveryGain, kelly: kelly, growth: growth,
+    afterLosses: afterLosses, recoveryGain: recoveryGain, sizeByStop: sizeByStop, kelly: kelly, growth: growth,
     MOST_TRADES: MOST_TRADES, fallChance: fallChance, edgeStats: edgeStats, aheadByLuck: aheadByLuck, survivors: survivors
   };
   if (typeof module === 'object' && module.exports) module.exports = api;

@@ -126,6 +126,49 @@ check(T.fallChance(0.55, 2, 0, 10, 0.5) === null && T.fallChance(0.55, 2, 0.1, T
   check(near(T.survivors(1000, 5, 0.5).expected, 31.25, 1e-9) && Math.abs(hits / sims - sv.atLeastOne) < 4 * se, 'survivors: 31.25 of 1,000; at least one of 50, against a simulation');
 })();
 
+// 7b. Sizing by the stop, against direct arithmetic in whole pennies and price steps.
+(function () {
+  var seed = 97;
+  function rn(m) { seed = (seed * 16807) % 2147483647; return Math.floor(seed / 2147483647 * m); }
+  var cases = 0;
+  for (var i = 0; i < 4000; i++) {
+    // Typed figures: an account in pennies, a share in hundredths of a percent, prices in steps of 0.0001 to 1.
+    var step = [0.0001, 0.01, 0.5, 1][rn(4)];
+    var acc = (1 + rn(5000000)) / 100, share = (1 + rn(10000)) / 10000, entry = (1 + rn(20000)) * step, stop = (1 + rn(20000)) * step;
+    var vpp = [1, 1, 0.1, 2, 10, 0.25][rn(6)];
+    if (Math.abs(entry - stop) < step / 2) continue;
+    var s = T.sizeByStop(acc, share, entry, stop, vpp);
+    var amount = acc * share, dist = Math.abs(entry - stop), units = amount / (dist * vpp);
+    cases++;
+    if (!s) { check(false, 'sizeByStop refused ' + [acc, share, entry, stop, vpp]); continue; }
+    check(near(s.amount, amount, 1e-9 * amount) && near(s.distance, dist, 1e-12) && near(s.units, units, 1e-9 * units) && near(s.value, units * vpp * entry, 1e-9 * units * vpp * entry), 'sizeByStop direct arithmetic at ' + [acc, share, entry, stop, vpp]);
+    check(s.side === (stop < entry ? 'long' : 'short'), 'sizeByStop side at ' + [entry, stop]);
+    // Rounding down: never more than the amount, and one more step would be more.
+    [[s.whole, 1], [s.twoPlaces, 100]].forEach(function (x) {
+      var r = x[0], sc = x[1];
+      check(Math.abs(r.units * sc - Math.round(r.units * sc)) < 1e-6, 'sizeByStop rounds to steps of ' + 1 / sc);
+      check(r.loss <= amount * (1 + 1e-9) && near(r.loss, r.units * dist * vpp, 1e-9 * Math.max(1, r.loss)), 'sizeByStop: the loss at the stop after rounding down is at most the amount at ' + [acc, share, entry, stop, vpp]);
+      check((Math.round(r.units * sc) + 1) / sc * dist * vpp > amount * (1 - 1e-9), 'sizeByStop rounds down by no more than a step at ' + [acc, share, entry, stop, vpp]);
+      check(near(r.value, r.units * vpp * entry, 1e-9 * Math.max(1, r.value)), 'sizeByStop value at entry');
+    });
+    // A long and a short with the same distance: the same units.
+    var mirror = entry + (entry - stop);
+    if (mirror > 0) { var m = T.sizeByStop(acc, share, entry, mirror, vpp); check(m && near(m.units, s.units, 1e-9 * s.units) && m.side !== s.side, 'sizeByStop: a long and a short the same distance from the entry give the same units'); }
+    // Doubling the value of a point halves the units.
+    var d = T.sizeByStop(acc, share, entry, stop, vpp * 2); check(near(d.units, s.units / 2, 1e-9 * s.units), 'sizeByStop: twice the value per point, half the units');
+  }
+  // Exact cases where binary error would round a whole answer down: 1% of £10,000, a 10-point stop: 10 units, £100 at the stop.
+  var e = T.sizeByStop(10000, 0.01, 250, 240);
+  check(e.units === 10 && e.whole.units === 10 && e.twoPlaces.units === 10 && e.whole.loss === 100 && e.value === 2500, 'sizeByStop(10,000, 1%, 250, 240) is 10 units, £100 at the stop, £2,500 at entry');
+  var fx = T.sizeByStop(5000, 0.02, 1.2345, 1.2300, 10);
+  check(fx.twoPlaces.units === 2222.22 && fx.whole.units === 2222, 'sizeByStop on a 0.0045 stop: 2,222.22 and 2,222 (not one step lower from binary error)');
+  var c3 = T.sizeByStop(3000, 0.03, 0.3, 0.2);
+  check(c3.whole.units === 900 && c3.twoPlaces.units === 900, 'sizeByStop: 3% of £3,000 over a 0.1 stop is 900 units exactly, though 0.3 − 0.2 is not 0.1 in binary');
+  check(T.sizeByStop(1000, 0.01, 100, 100) === null && T.sizeByStop(0, 0.01, 100, 90) === null && T.sizeByStop(1000, 0, 100, 90) === null && T.sizeByStop(1000, 1.01, 100, 90) === null && T.sizeByStop(1000, 0.01, 0, 10) === null && T.sizeByStop(1000, 0.01, 100, -5) === null && T.sizeByStop(1000, 0.01, 100, 90, 0) === null, 'sizeByStop refuses a stop at the entry, no account, a share outside 0 to 100%, a price or value per point not above 0');
+  check(T.sizeByStop(1000, 1, 100, 90).whole.units === 100, 'sizeByStop accepts a share of 100%');
+  check(cases > 3000, 'sizeByStop: enough cases run (' + cases + ')');
+})();
+
 // 8. The figures the Trading lessons type are checked here as lessons arrive.
 var lessonsDir = require('path').join(__dirname, 'data', 'lessons', 'trading');
 if (require('fs').existsSync(lessonsDir)) {
@@ -150,4 +193,4 @@ if (failures.length) {
   console.error('Trading engine:\n  ' + failures.slice(0, 25).join('\n  ') + (failures.length > 25 ? '\n  …and ' + (failures.length - 25) + ' more' : ''));
   process.exit(1);
 }
-console.log('trading engine: pips, spreads and leverage against direct sums and the FCA rules; expectancy, losing runs and falls against every sequence; Kelly against a search; falls against a simulation');
+console.log('trading engine: pips, spreads and leverage against direct sums and the FCA rules; expectancy, losing runs and falls against every sequence; Kelly against a search; falls against a simulation; sizing by the stop against direct arithmetic');
